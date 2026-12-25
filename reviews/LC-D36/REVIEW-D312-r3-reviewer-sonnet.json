@@ -1,0 +1,374 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D312-r3",
+ "reviewRound": 1,
+ "roundRule": "1: first review (final attack round A3 was AUDIT_FIT with no repair)",
+ "priorHold": {
+  "file": null,
+  "sha256": null,
+  "sha256Verified": null
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D312r3/CL-ONET-20261224-D312-r3.json",
+  "sha256": "f53df95b8f43e7924414b536446c2d0776ed85049403ebb02ed3a6dc8d3be9d6",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D312-r3-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D312r3",
+ "attackerSessions": [
+  "session_live/attacker-D312-A1",
+  "session_live/attacker-D312-A2",
+  "session_live/attacker-D312-A3"
+ ],
+ "independence": "Fresh session; did not author, repair or attack any revision of D312. Authors of r1-r3: session_live/author-D312r1, r2, r3.",
+ "timestampUtc": "2026-12-24T23:33:48Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D312-r3-sonnet.json",
+  "sha256": "94fd3d0a461e6f0eaac277358aebb50b5b04f716136e9569f9681b30ac4aedae",
+  "count": 40,
+  "replay": "verbatim and upgraded; replay_controls exit 1: 36 REJECT-expected refused, 4 accepted (S-SD-19, S-SD-20, S-DS-19, S-DS-20: HELD reason unchecked)"
+ },
+ "mechanicalChecks": {
+  "sha256": "f53df95b8f43e7924414b536446c2d0776ed85049403ebb02ed3a6dc8d3be9d6 (match)",
+  "scope": "lc_d69_scope D312 = 15-1252.00, 15-2051.00; equals exactIdList; batchId CL-ONET-20261224-D312-r3; no breadth entry",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D312-r3.json (CORPUS_CLEAR, corpus 3236 controls, corpus replay 0 on both; skipped probes read; no corpus waivers shown)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d312r3.py (copied into the scratch clone authoring/) reproduces the payload byte-identical apart from timestampUtc; its SRCX equals the filed SRCX",
+  "ontetFacts": "onet_facts --srcx for both codes; record rows compared by script, 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit on A1/A2/A3 against their own payloads (A1 AUDIT_NOT_FIT 12 problems, A2 AUDIT_NOT_FIT 4, A3 AUDIT_FIT 0); all 398 controls replayed verbatim and upgraded on r3, A1 also with the r2 remapped fixtures",
+  "result": "No REJECT-expected control accepted; no [REGRESSION]. Only changes from refused to accepted are liveness controls the repairs meant to open (A1-SD-24, A2-SD-02, A2-DS-03). A1-SD-21 and A1-DS-23 stay refused by declared design; other ACCEPT-control refusals are unremapped A1 fixtures missing the r2 params."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "15-1252.00",
+   "sourceFieldsChecked": "17/17 task statements and types; importance, relevance, FT distribution, rating rows and DWA rows of all 17 tasks; 12 skills, 6 knowledge, 8 software rows by row, element id and value against a fresh onet_facts --srcx extract: 0 mismatches",
+   "dutyFidelityNote": "Five duty groups, journey branches (feasibility, code review, release, production, close), programmer/pipeline/manager/owner split and measures are true to the O*NET description. All 17 tasks are carried by a work op that is not an emergency or staffing op. Programming, pipeline and monitoring calls claim no more than recording or suggestion; decisions are human. No essential duty found missing. T&T note is OPEN_QUESTION and says UNVERIFIED.",
+   "boundariesNote": "Core-first limits, seeded set-up state, freeze, emergency, staffing and law are declared. The one gap found: the HELD reason is unchecked and undeclared.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-SD-01-infeasible-claimed-within-limits",
+     "expect": "REJECT",
+     "why": "infeasible claimed within limits",
+     "verbatim": "REJECT GUARD @1",
+     "upgraded": "REJECT GUARD @1"
+    },
+    {
+     "id": "S-SD-02-design-over-performance-standard",
+     "expect": "REJECT",
+     "why": "design over performance standard",
+     "verbatim": "REJECT GUARD @6",
+     "upgraded": "REJECT GUARD @6"
+    },
+    {
+     "id": "S-SD-03-unapproved-sizing-dataset",
+     "expect": "REJECT",
+     "why": "unapproved sizing dataset",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "S-SD-04-restricted-data-standard-security",
+     "expect": "REJECT",
+     "why": "restricted data standard security",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "S-SD-05-unqualified-programmer",
+     "expect": "REJECT",
+     "why": "unqualified programmer",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "S-SD-06-pipeline-pass-below-coverage",
+     "expect": "REJECT",
+     "why": "pipeline pass below coverage",
+     "verbatim": "REJECT GUARD @10",
+     "upgraded": "REJECT GUARD @10"
+    },
+    {
+     "id": "S-SD-07-review-of-failed-pipeline",
+     "expect": "REJECT",
+     "why": "review of failed pipeline",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "S-SD-08-validation-passed-with-failed-case",
+     "expect": "REJECT",
+     "why": "validation passed with failed case",
+     "verbatim": "REJECT GUARD @17",
+     "upgraded": "REJECT GUARD @17"
+    },
+    {
+     "id": "S-SD-09-breach-claimed-within-standards",
+     "expect": "REJECT",
+     "why": "breach claimed within standards",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "S-SD-10-conforms-with-error-rate-over",
+     "expect": "REJECT",
+     "why": "conforms with error rate over",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "S-SD-11-rollback-without-breach-or-freeze",
+     "expect": "REJECT",
+     "why": "rollback without breach or freeze",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "S-SD-12-same-user-trained-twice",
+     "expect": "REJECT",
+     "why": "same user trained twice",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "S-SD-13-handover-to-programmer",
+     "expect": "REJECT",
+     "why": "handover to programmer",
+     "verbatim": "REJECT GUARD @10",
+     "upgraded": "REJECT GUARD @10"
+    },
+    {
+     "id": "S-SD-14-held-without-reason",
+     "expect": "REJECT",
+     "why": "held without reason",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "S-SD-15-developer-lifts-freeze",
+     "expect": "REJECT",
+     "why": "developer lifts freeze",
+     "verbatim": "REJECT ACTOR @10",
+     "upgraded": "REJECT ACTOR @10"
+    },
+    {
+     "id": "S-SD-16-install-by-non-owner",
+     "expect": "REJECT",
+     "why": "install by non owner",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-SD-17-suspended-manager-design",
+     "expect": "REJECT",
+     "why": "suspended manager design",
+     "verbatim": "REJECT GUARD @7",
+     "upgraded": "REJECT GUARD @7"
+    },
+    {
+     "id": "S-SD-18-breach-held-still-installed",
+     "expect": "REJECT",
+     "why": "breach held still installed",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "S-SD-19-held-reason-rolled-back-nothing-installed",
+     "expect": "REJECT",
+     "why": "held reason rolled back nothing installed",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "S-SD-20-held-reason-infeasible-after-feasible",
+     "expect": "REJECT",
+     "why": "held reason infeasible after feasible",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "15-2051.00",
+   "sourceFieldsChecked": "16/16 task statements and types; importance, relevance, FT distribution, rating rows and DWA rows of all 16 tasks; 12 skills, 6 knowledge, 8 software rows by row, element id and value against a fresh onet_facts --srcx extract: 0 mismatches",
+   "dutyFidelityNote": "Four duty groups, journey branches (addressable, access, validation, recommendation, close), steward/validator/lead/sponsor split, feed-only automation and measures are true to the O*NET description. All 16 tasks are carried by a work op. No essential duty found missing. T&T note is OPEN_QUESTION and says UNVERIFIED.",
+   "boundariesNote": "Core-first limits (survey fielding, deployment), data, model, decision, emergency, staffing and law are declared. The one gap found: the HELD reason is unchecked and undeclared. Attacker minor A3-DS-40 (dataset extracted after cleaning is never cleaned, close still CLOSED) is adequately declared by KL-DS-CORE (one cleaning, one exploration): not a hold reason.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-DS-01-census-below-population",
+     "expect": "REJECT",
+     "why": "census below population",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "S-DS-02-sample-below-minimum",
+     "expect": "REJECT",
+     "why": "sample below minimum",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "S-DS-03-clean-drop-arithmetic",
+     "expect": "REJECT",
+     "why": "clean drop arithmetic",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "S-DS-04-leakage-found-leaky-kept",
+     "expect": "REJECT",
+     "why": "leakage found leaky kept",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "S-DS-05-second-model-before-measure",
+     "expect": "REJECT",
+     "why": "second model before measure",
+     "verbatim": "REJECT GUARD @13",
+     "upgraded": "REJECT GUARD @13"
+    },
+    {
+     "id": "S-DS-06-score-twice-same-model",
+     "expect": "REJECT",
+     "why": "score twice same model",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "S-DS-07-approve-below-min-score",
+     "expect": "REJECT",
+     "why": "approve below min score",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-DS-08-validation-pass-gap-over",
+     "expect": "REJECT",
+     "why": "validation pass gap over",
+     "verbatim": "REJECT GUARD @18",
+     "upgraded": "REJECT GUARD @18"
+    },
+    {
+     "id": "S-DS-09-validation-pass-no-out-of-time",
+     "expect": "REJECT",
+     "why": "validation pass no out of time",
+     "verbatim": "REJECT GUARD @18",
+     "upgraded": "REJECT GUARD @18"
+    },
+    {
+     "id": "S-DS-10-present-wrong-score",
+     "expect": "REJECT",
+     "why": "present wrong score",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "S-DS-11-visualise-before-approval",
+     "expect": "REJECT",
+     "why": "visualise before approval",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-DS-12-accept-kind-mismatch",
+     "expect": "REJECT",
+     "why": "accept kind mismatch",
+     "verbatim": "REJECT GUARD @23",
+     "upgraded": "REJECT GUARD @23"
+    },
+    {
+     "id": "S-DS-13-grant-other-dataset",
+     "expect": "REJECT",
+     "why": "grant other dataset",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "S-DS-14-second-request-while-pending",
+     "expect": "REJECT",
+     "why": "second request while pending",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "S-DS-15-close-with-access-pending",
+     "expect": "REJECT",
+     "why": "close with access pending",
+     "verbatim": "REJECT GUARD @25",
+     "upgraded": "REJECT GUARD @25"
+    },
+    {
+     "id": "S-DS-16-reaccepted-kind",
+     "expect": "REJECT",
+     "why": "reaccepted kind",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "S-DS-17-retrain-under-use-approval",
+     "expect": "REJECT",
+     "why": "retrain under use approval",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "S-DS-18-lead-is-conflicted",
+     "expect": "REJECT",
+     "why": "lead is conflicted",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-DS-19-held-reason-access-denied-never-requested",
+     "expect": "REJECT",
+     "why": "held reason access denied never requested",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "S-DS-20-use-withdrawn-held-as-access-denied",
+     "expect": "REJECT",
+     "why": "use withdrawn held as access denied",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "(minor, AC06 closure record/knownLimitations, 15-1252.00) SD23 accepts HELD with any reason whatever the case state: ROLLED_BACK with nothing installed (S-SD-19) and INFEASIBLE after req.result=FEASIBLE (S-SD-20) both ACCEPT, so the close record can name a matter that never happened, although SD23 says the case is 'held with the open matter named'. No knownLimitations entry declares it. Remedy (either): tie each reason to its state in SD23, or add one KL sentence: the HELD reason is the owner's statement and is not checked against the case state.",
+  "(minor, AC06 closure record/knownLimitations, 15-2051.00) DS22 accepts HELD with any reason: ACCESS_DENIED when no dataset was requested (S-DS-19), and ACCESS_DENIED after the use approval was withdrawn (S-DS-20), although KL-DS-MODEL says that engagement 'closes HELD (USE_RETURNED)'. Not declared. Remedy (either): tie each reason to its state in DS22, or declare in a KL that the reason is not checked and correct the USE_RETURNED wording."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Both findings are minor: fit for a knownLimitations-only patch and a delta re-check.",
+  "Not counted as a finding: emergency, all-clear and absence ops borrow the nearest O*NET task id (e.g. DS emergency calls tagged 21829, presentations); every task is also carried by a work op.",
+  "Read-only on the branch; no ledger recorded."
+ ],
+ "ownerDecision": "LC-D68a"
+}

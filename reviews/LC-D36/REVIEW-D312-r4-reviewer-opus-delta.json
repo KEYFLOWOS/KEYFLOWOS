@@ -1,0 +1,419 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D312-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D47/LC-D50 delta re-check (review round 2) after review round 1 of r3 (sonnet HOLD, 2 minor AC06; my PASS with backlog A3-DS-40, REVIEW-D312-r3-reviewer-opus.json) and author repair r4 (session_live/author-D312r4). I re-check only the change, replay every earlier control and add probes on the changed guards. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, scope/CL-DEPTH-REOPEN-D69-r1.json, batch D312); brief template LC-D68a under the LC-D69 override.",
+ "delta": {
+  "priorReview": "REVIEW-D312-r3-reviewer-opus.json",
+  "file": "/home/user/work/d69/D312r3/REVIEW-D312-r3-reviewer-opus.json",
+  "sha256": "001ad85e59ae354bbcb5eb2c9041308578c814d31cf42818bc2b91c1b5e69d54"
+ },
+ "priorHold": {
+  "file": "/home/user/work/d69/D312r3/REVIEW-D312-r3-reviewer-sonnet.json",
+  "sha256": "1645848de161ec1dcf01235df9a7caea925fd74f0356d2e798c34118c640af16",
+  "sha256Verified": true,
+  "note": "the round-1 hold being repaired is the sonnet key's (2 minor, AC06); my own round-1 review was PASS (chain ends at that full review)"
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D312r4/CL-ONET-20261224-D312-r4.json",
+  "sha256": "7b468c7b28d9a6fb39e1af4e12579852d2e02bf24e06c8383067dd26560a26b0",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D312-r3-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D312r4 (r4 repair; r3 session_live/author-D312r3, r2/r1 as named in batch_d312r4.py)",
+ "attackerSessions": [
+  "session_live/attacker-D312-A3 (claude-sonnet-5-6)",
+  "A1/A2 attacker sessions as named in AUDIT-A1-D312-r1 and AUDIT-A2-D312-r2; none is this session"
+ ],
+ "independence": "same reviewer session as my round-1 full review (LC-D50: the reviewer stays with the batch); this session never authored, repaired or attacked any revision of D312 and records nothing; model claude-opus-5-5, distinct from the sonnet key; I read the sonnet round-1 review only for its hold reasons, which this delta must confirm fixed",
+ "timestampUtc": "2026-12-25T00:20:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D312r4/CONTROLS-D312-r4-opus-delta.json",
+  "sha256": "fd5e298c62f8e0984e80c52cfc3951922cee08af1622b3b16e95ad899f0164f4",
+  "count": 23,
+  "replay": "python3 tools/replay_controls.py CONTROLS-D312-r4-opus-delta.json CL-ONET-20261224-D312-r4.json: exit 1 only because the 9 ACCEPT liveness controls are accepted (tool exits 1 on any acceptance). 14 REJECT probes refused in both forms (13 on the new r4 ties/guard, OPUS-D-SD-10 on the r2 installed-release HELD guard first); 9 ACCEPT liveness controls accepted in both forms (HELD DESIGN_RETURNED, FROZEN before install, STAFFING declared; VALIDATION_FAILED, USE_RETURNED, RECOMMENDATION_DECLINED; two extracts before one cleaning). My 40 round-1 controls replayed on r4: 36 REJECT refused in both forms (OPUS-SD-REC-13 / OPUS-DS-REC-16, accepted on r3, now GUARD@3 on the new ties), 4 ACCEPT liveness accepted."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum: 7b468c7b28d9a6fb39e1af4e12579852d2e02bf24e06c8383067dd26560a26b0 (match)",
+  "scope": "lc_d69_scope() batch D312 codes ['15-1252.00' BASELINE, '15-2051.00' ADMITTED], neither breadthAdmit; payload exactIdList ['15-1252.00', '15-2051.00'], batchId CL-ONET-20261224-D312-r4",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D312r4/CL-ONET-20261224-D312-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D312-r4.json; CORPUS_CLEAR (corpus 3236 controls, replay 0 hits, no corpus waivers). 15-1252.00: 121 reachable states, 29 probes (absent-actor held 5, emergency-gating accepted-safe 16, laundering held 2, set-up-bounds held 6). 15-2051.00: 117 reachable states (102 on r3; the rise is the new S11 path), 31 probes (absent-actor held 7, emergency-gating accepted-safe 16, laundering held 3, set-up-bounds held 5). Skips as on r3 (op-absence or set-up refusals), none hides a reachable probe.",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D312r4/CL-ONET-20261224-D312-r4.json",
+  "rebuild": "python3 -I authoring/batch_d312r4.py $ONET WORK/rebuild.json: rebuild equals the payload except timestampUtc; with the timestamp swapped back the bytes hash to 7b468c7b28d9a6fb39e1af4e12579852d2e02bf24e06c8383067dd26560a26b0 (byte-identical); SRCX rebuilt 8759ba0f...9b63 = CL-ONET-20261224-D312-SRCX-r4.json",
+  "sourceFacts": "tools/onet_facts.py per code: 15-1252.00 17/17 tasks grouped, 17 rated, 12 skills, 6 knowledge, 8 software; 15-2051.00 16/16, 16 rated, 12/6/8; 0 problems. SRCX r4 differs from r3 only in extractOf; no O*NET row of either record changed"
+ },
+ "changeVerification": {
+  "diff r3->r4": "Exactly the declared change: authority/batchId text; SD23 +5 guards (reason ties) and guardNote; DS22 +5 guards and guardNote; DS08 +1 guard (clean.done absent) and guardNote; KL-SD-HELD and KL-DS-HELD added; KL-DS-CORE r4 sentence; 5 SD and 7 DS negatives and DS positive S11 added. No other op, param, actor, automation call or record field changed.",
+  "sonnet hold 1 (minor, 15-1252.00, S-SD-19/20)": "Fixed. S-SD-19 and S-SD-20 now GUARD@3 on the ties (verbatim and upgraded). Ties checked on my probes: DESIGN_RETURNED after a redraft, FROZEN after the lift, RELEASE_REJECTED after re-approval or before any decision, ROLLED_BACK while installed, INFEASIBLE before analysis all refused; HELD DESIGN_RETURNED, FROZEN (approved, uninstalled, freeze up) and STAFFING still reachable. STAFFING/OTHER declared unchecked in KL-SD-HELD, which my OPUS-D-SD-09 confirms is true.",
+  "sonnet hold 2 (minor, 15-2051.00, S-DS-19/20)": "Fixed. S-DS-19 GUARD@3, S-DS-20 GUARD@24 on the ACCESS_DENIED tie. The tie (access.dataset in access.denied) is exact because DS04 never re-requests a denied dataset (OPUS-D-DS-03): a pending request or a later grant is refused (OPUS-D-DS-01/02). VALIDATION_FAILED, USE_RETURNED, RECOMMENDATION_DECLINED, NOT_ADDRESSABLE refused when overtaken or before the fact (OPUS-D-DS-04/06/08/09/11) and reachable when true (05/07/10). KL-DS-MODEL's \"closes HELD (USE_RETURNED)\" is now backed by the guard (CLOSED refused, USE_RETURNED accepted).",
+  "opus backlog A3-DS-40 (minor, 15-2051.00)": "Folded in. DS08 refuses any extract once clean.done, including a dataset granted before the cleaning but extracted after it (OPUS-D-DS-12 GUARD@11), so every extract is cleaned and explored; two extracts before the single cleaning still work (OPUS-D-DS-13). A3-DS-40 as written now REJECTS at its late extract (GUARD@14), by design; KL-DS-CORE states it plainly and S11 proves a later grant does not block the close."
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each round against its own payload: A1 vs r1 AUDIT_NOT_FIT (12 problems, as recorded), A2 vs r2 AUDIT_NOT_FIT (4, as recorded), A3 vs r3 AUDIT_FIT (0). Then every control of A1 (68, r2 remap), A2 (80), A3 (250) and both round-1 reviewers' controls (sonnet 40, opus 40) replayed on r3 and r4 with tools/replay_controls.replay, verbatim and upgraded (my own script, WORK/prior-replay-r4.json).",
+  "result": "No regression: every REJECT control refused on r3 is refused on r4 in both forms (A1 45/45, A2 53/53, A3 168/168, sonnet 36/36, opus 34/34). Changed r3->r4, all intended: S-SD-19, S-SD-20, S-DS-19, S-DS-20, OPUS-SD-REC-13, OPUS-DS-REC-16 accepted on r3, now refused on the new ties; A3-DS-40 (ACCEPT, kl-confirmed on r3) now refused at the late extract by design (the backlog fix). ACCEPT controls refused on both r3 and r4 unchanged (A1 2, A2 1, by design as judged in round 1). Every other ACCEPT control still accepted (A1 21, A2 26, A3 81, opus 4)."
+ },
+ "authorChoiceJudgement": "Sound: tie every HELD reason that names a recorded fact to that fact (latest/current state, so an overtaken matter cannot be named) and declare the two reasons that name no recorded fact (STAFFING, OTHER) as the owner's unchecked statement. Refusing extracts after cleaning is the stricter of my two suggested remedies and costs no liveness.",
+ "result": "PASS",
+ "critical": false,
+ "perRecord": [
+  {
+   "id": "15-1252.00",
+   "sourceFieldsChecked": "unchanged from r3 (tasks, ratings, DWAs, skills, knowledge, software byte-equal to SRCX); 0 problems",
+   "dutyFidelityNote": "Change only: SD23 HELD reasons tied to state; duties, journey, branches and automation calls unchanged from my round-1 PASS.",
+   "boundariesNote": "KL-SD-HELD true on my probes (ties enforced; STAFFING/OTHER unchecked as declared).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-D-SD-01-design-returned-reason-after-redraft",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: SD23 guard fails {'any': [{'param': 'reason', 'ne': 'DESIGN_RETURNED'}, {'path': 'design.state', 'eq': 'RETURNED'}]}",
+     "intent": "DESIGN_RETURNED once the returned design has been redrafted (current design waiting, not returned)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-02-live-held-design-returned",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "liveness: a case whose design was returned closes HELD DESIGN_RETURNED",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-03-frozen-reason-after-lift",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@16",
+     "upgraded": "GUARD@16",
+     "why": "event 16: SD23 guard fails {'any': [{'param': 'reason', 'ne': 'FROZEN'}, {'path': 'freeze.active', 'eq': True}]}",
+     "intent": "FROZEN after the manager lifted the freeze",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-04-live-held-frozen-before-install",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "liveness: approved, uninstalled release under an active freeze closes HELD FROZEN",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-05-release-rejected-reason-after-reapproval",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@22",
+     "upgraded": "GUARD@22",
+     "why": "event 22: SD23 guard fails {'any': [{'param': 'reason', 'ne': 'RELEASE_REJECTED'}, {'path': 'release.state', 'eq': 'REJECTED'}]}",
+     "intent": "RELEASE_REJECTED after the withdrawn release was fixed and the new revision approved",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-06-rolled-back-reason-while-installed",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: SD23 guard fails {'any': [{'param': 'reason', 'ne': 'ROLLED_BACK'}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}]}",
+     "intent": "ROLLED_BACK with the release installed and conforming (never rolled back)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-07-infeasible-reason-before-analysis",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: SD23 guard fails {'any': [{'param': 'reason', 'ne': 'INFEASIBLE'}, {'path': 'req.result', 'eq': 'INFEASIBLE'}]}",
+     "intent": "INFEASIBLE before any requirements analysis",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-08-release-rejected-reason-before-decision",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: SD23 guard fails {'any': [{'param': 'reason', 'ne': 'RELEASE_REJECTED'}, {'path': 'release.state', 'eq': 'REJECTED'}]}",
+     "intent": "RELEASE_REJECTED before any release decision",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-09-live-held-staffing-declared",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "declared (KL-SD-HELD): STAFFING is the owner statement, unchecked; a feasible case early can close HELD STAFFING",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-SD-10-rolled-back-reason-on-installed-breach",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@16",
+     "upgraded": "GUARD@16",
+     "why": "event 16: SD23 guard fails {'any': [{'param': 'outcome', 'eq': 'CLOSED'}, {'path': 'deploy.state', 'exists': False}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}, {'all': [{'path': 'mon.result', 'eq': 'CONFORMS'}, {'pat",
+     "intent": "ROLLED_BACK while the breached release is still installed (rollback not yet done)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (sonnet hold 1 fixed; no finding)"
+  },
+  {
+   "id": "15-2051.00",
+   "sourceFieldsChecked": "unchanged from r3 (tasks, ratings, DWAs, skills, knowledge, software byte-equal to SRCX); 0 problems",
+   "dutyFidelityNote": "Change only: DS22 HELD reasons tied to state, DS08 refuses extracts after cleaning, S11 added; duties, journey and automation calls unchanged.",
+   "boundariesNote": "KL-DS-HELD and the r4 KL-DS-CORE sentence true on my probes; backlog A3-DS-40 closed.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-D-DS-01-access-denied-reason-while-pending",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'ACCESS_DENIED'}, {'path': 'access.dataset', 'in': {'$path': 'access.denied'}}]}",
+     "intent": "ACCESS_DENIED while the only request is still waiting",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-02-access-denied-reason-after-later-grant",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'ACCESS_DENIED'}, {'path': 'access.dataset', 'in': {'$path': 'access.denied'}}]}",
+     "intent": "ACCESS_DENIED after the denied request was followed by a granted one (latest request granted)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-03-denied-dataset-re-requested",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: DS04 guard fails {'param': 'datasetId', 'nin': {'$path': 'access.denied'}}",
+     "intent": "premise of the ACCESS_DENIED tie: a denied dataset is never re-requested, so a denial cannot be overtaken by a grant of the same dataset",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-04-validation-failed-reason-after-pass",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'VALIDATION_FAILED'}, {'path': 'valid.result', 'eq': 'FAILED'}]}",
+     "intent": "VALIDATION_FAILED after the next champion passed validation",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-05-live-held-validation-failed",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "liveness: failed validation closes HELD VALIDATION_FAILED",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-06-use-returned-reason-after-reapproval",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@26",
+     "upgraded": "GUARD@26",
+     "why": "event 26: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'USE_RETURNED'}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+     "intent": "USE_RETURNED after a reformulated champion was approved",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-07-live-held-use-returned",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "liveness: returned model use closes HELD USE_RETURNED",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-08-rec-declined-reason-with-next-pending",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@31",
+     "upgraded": "GUARD@31",
+     "why": "event 31: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'RECOMMENDATION_DECLINED'}, {'path': 'rec.state', 'eq': 'DECLINED'}]}",
+     "intent": "RECOMMENDATION_DECLINED while a later recommendation is waiting",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-09-rec-declined-reason-after-next-accepted",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@32",
+     "upgraded": "GUARD@32",
+     "why": "event 32: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'RECOMMENDATION_DECLINED'}, {'path': 'rec.state', 'eq': 'DECLINED'}]}",
+     "intent": "RECOMMENDATION_DECLINED after the next recommendation was accepted",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-10-live-held-rec-declined",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "liveness: declined recommendation closes HELD RECOMMENDATION_DECLINED",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-11-not-addressable-reason-before-framing",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: DS22 guard fails {'any': [{'param': 'reason', 'ne': 'NOT_ADDRESSABLE'}, {'path': 'problem.result', 'eq': 'NOT_ADDRESSABLE'}]}",
+     "intent": "NOT_ADDRESSABLE before the problem was judged",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-12-pre-granted-dataset-extracted-after-cleaning",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: DS08 guard fails {'path': 'clean.done', 'exists': False}",
+     "intent": "A3-DS-40 class: a dataset granted before the cleaning but extracted only after it is refused too (not only post-cleaning grants)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D-DS-13-live-two-extracts-before-cleaning",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT",
+     "why": "",
+     "intent": "liveness: two granted datasets extracted before the one cleaning; the cleaning covers both extracts",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (sonnet hold 2 fixed; backlog A3-DS-40 closed; no finding)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "Verdict PASS: checks 1-7 pass on r4, no earlier refusal is accepted, both sonnet holds and my backlog item are fixed on the guard, no regression, PROTOCOL 11.2 checklist all false, holdReasons empty.",
+  "Observation, not a finding: after a withdrawn use approval the engagement may also close HELD STAFFING/OTHER (declared unchecked in KL-DS-HELD); KL-DS-MODEL names USE_RETURNED as the matching reason, which the guard now admits, and CLOSED stays refused.",
+  "Clone /home/user/work/d69/D312r4/review-opus/atlas deleted after the review; nothing written to /home/claude/keyflowos or /home/user/atlas."
+ ],
+ "ownerDecision": "LC-D69e/f (brief template LC-D68a, read under the LC-D69 override)"
+}

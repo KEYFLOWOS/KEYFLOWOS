@@ -1,0 +1,641 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D312-r4",
+ "reviewRound": 2,
+ "roundRule": "2: delta re-check of own HOLD (LC-D47/D50)",
+ "priorHold": {
+  "file": "REVIEW-D312-r3-reviewer-sonnet.json",
+  "sha256": "1645848de161ec1dcf01235df9a7caea925fd74f0356d2e798c34118c640af16",
+  "sha256Verified": true
+ },
+ "delta": {
+  "priorReview": "REVIEW-D312-r3-reviewer-sonnet.json",
+  "sha256": "1645848de161ec1dcf01235df9a7caea925fd74f0356d2e798c34118c640af16"
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D312r4/CL-ONET-20261224-D312-r4.json",
+  "sha256": "7b468c7b28d9a6fb39e1af4e12579852d2e02bf24e06c8383067dd26560a26b0",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D312-r3-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D312r4",
+ "attackerSessions": [
+  "session_live/attacker-D312-A1",
+  "session_live/attacker-D312-A2",
+  "session_live/attacker-D312-A3"
+ ],
+ "independence": "Same sonnet key continuing its own r3 review; never authored, repaired or attacked D312.",
+ "timestampUtc": "2026-12-25T00:08:23Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D312-r4-sonnet-delta.json",
+  "sha256": "ea86e261aeb0370254a4f1ae53b1bf4cfec74c9c4f494ae1d9c2c5b4a18f536d",
+  "count": 91,
+  "replay": "40 carried r3 controls plus 51 new delta probes, verbatim and upgraded: all 68 REJECT-expected refused, all 23 ACCEPT-expected accepted"
+ },
+ "mechanicalChecks": {
+  "sha256": "7b468c7b28d9a6fb39e1af4e12579852d2e02bf24e06c8383067dd26560a26b0 (match)",
+  "scope": "lc_d69_scope D312 = 15-1252.00, 15-2051.00; equals exactIdList; batchId CL-ONET-20261224-D312-r4",
+  "depthCheck": "DEPTH_OK  CL-ONET-20261224-D312-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D312-r4.json",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d312r4.py run twice in the scratch clone: both payloads equal the filed one apart from timestampUtc; SRCX sha256 8759ba0fa51199ae29be8257744e5b258f62b2c2180e00f3f1f05b5fb8549b63 matches the filed SRCX",
+  "ontetFacts": "onet_facts --srcx for both codes; identical to the round 1 extracts"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit on A1-A3 against their own payloads (A1 AUDIT_NOT_FIT 12 problems, A2 AUDIT_NOT_FIT 4, A3 AUDIT_FIT 0, as in round 1); 1092 replays on r3 and r4: A1 (also r2-remapped), A2, A3 and both keys' r3 controls, verbatim and upgraded",
+  "result": "No REJECT-expected control accepted on r4. r3 to r4 changes: the six HELD-reason probes of the two keys now refused; A3-DS-40 (ACCEPT-expected) now refused at its late extract by declared design. Against each audit's own round, the only refused-to-accepted changes are A2-SD-02 and A2-DS-03, the liveness controls already opened in r3. No [REGRESSION]."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "15-1252.00",
+   "sourceFieldsChecked": "Unchanged since r3: the structural diff shows no change to any task, rating, DWA, skill, knowledge or software row. A fresh onet_facts --srcx extract is byte-identical to the one compared row by row in round 1; the filed r4 SRCX differs from r3 only by the batch name in extractOf.",
+   "dutyFidelityNote": "Five duty groups, journey branches (feasibility, code review, release, production, close), programmer/pipeline/manager/owner split and measures are true to the O*NET description. All 17 tasks are carried by a work op that is not an emergency or staffing op. Programming, pipeline and monitoring calls claim no more than recording or suggestion; decisions are human. No essential duty found missing. T&T note is OPEN_QUESTION and says UNVERIFIED.",
+   "boundariesNote": "Hold 1 fixed. SD23 ties INFEASIBLE, DESIGN_RETURNED, RELEASE_REJECTED, ROLLED_BACK and FROZEN to recorded state; KL-SD-HELD declares that STAFFING and OTHER are unchecked. S-SD-19 and S-SD-20 now reject on the guard. Legitimate HELD closes for each reason still accept.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-SD-01-infeasible-claimed-within-limits",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @1",
+     "upgraded": "REJECT GUARD @1"
+    },
+    {
+     "id": "S-SD-02-design-over-performance-standard",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @6",
+     "upgraded": "REJECT GUARD @6"
+    },
+    {
+     "id": "S-SD-03-unapproved-sizing-dataset",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "S-SD-04-restricted-data-standard-security",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "S-SD-05-unqualified-programmer",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "S-SD-06-pipeline-pass-below-coverage",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @10",
+     "upgraded": "REJECT GUARD @10"
+    },
+    {
+     "id": "S-SD-07-review-of-failed-pipeline",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "S-SD-08-validation-passed-with-failed-case",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @17",
+     "upgraded": "REJECT GUARD @17"
+    },
+    {
+     "id": "S-SD-09-breach-claimed-within-standards",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "S-SD-10-conforms-with-error-rate-over",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "S-SD-11-rollback-without-breach-or-freeze",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "S-SD-12-same-user-trained-twice",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "S-SD-13-handover-to-programmer",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @10",
+     "upgraded": "REJECT GUARD @10"
+    },
+    {
+     "id": "S-SD-14-held-without-reason",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "S-SD-15-developer-lifts-freeze",
+     "expect": "REJECT",
+     "verbatim": "REJECT ACTOR @10",
+     "upgraded": "REJECT ACTOR @10"
+    },
+    {
+     "id": "S-SD-16-install-by-non-owner",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-SD-17-suspended-manager-design",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @7",
+     "upgraded": "REJECT GUARD @7"
+    },
+    {
+     "id": "S-SD-18-breach-held-still-installed",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "S-SD-19-held-reason-rolled-back-nothing-installed",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "S-SD-20-held-reason-infeasible-after-feasible",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "DT-SD-01-S2-8-held-DESIGN_RETURNED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-02-S2-9-held-DESIGN_RETURNED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @9",
+     "upgraded": "REJECT GUARD @9"
+    },
+    {
+     "id": "DT-SD-03-S2-10-held-DESIGN_RETURNED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @10",
+     "upgraded": "REJECT GUARD @10"
+    },
+    {
+     "id": "DT-SD-04-S2-20-held-RELEASE_REJECTED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-05-S2-20-held-ROLLED_BACK",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "DT-SD-06-S2-20-held-FROZEN",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "DT-SD-07-S2-20-held-INFEASIBLE",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "DT-SD-08-S2-15-held-RELEASE_REJECTED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @15",
+     "upgraded": "REJECT GUARD @15"
+    },
+    {
+     "id": "DT-SD-09-S9-17-held-RELEASE_REJECTED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-10-S9-22-held-RELEASE_REJECTED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @22",
+     "upgraded": "REJECT GUARD @22"
+    },
+    {
+     "id": "DT-SD-11-S3-15-held-ROLLED_BACK",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @15",
+     "upgraded": "REJECT GUARD @15"
+    },
+    {
+     "id": "DT-SD-12-S3-16-held-ROLLED_BACK",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @16",
+     "upgraded": "REJECT GUARD @16"
+    },
+    {
+     "id": "DT-SD-13-S3-17-held-ROLLED_BACK",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-14-S4-3-held-INFEASIBLE",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-15-S4-3-held-DESIGN_RETURNED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "DT-SD-16-S7-15-held-FROZEN",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-17-S7-16-held-FROZEN",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @16",
+     "upgraded": "REJECT GUARD @16"
+    },
+    {
+     "id": "DT-SD-18-S12-16-held-FROZEN",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-19-S12-16-held-RELEASE_REJECTED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-20-S10-16-held-STAFFING",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-21-S10-16-held-OTHER",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-22-S10-16-held-ROLLED_BACK",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @16",
+     "upgraded": "REJECT GUARD @16"
+    },
+    {
+     "id": "DT-SD-23-S11-17-held-ROLLED_BACK",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-24-S11-17-held-FROZEN",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-SD-25-S11-17-held-NONE",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @17",
+     "upgraded": "REJECT GUARD @17"
+    },
+    {
+     "id": "DT-SD-26-S10-16-held-rolled_back",
+     "expect": "REJECT",
+     "verbatim": "REJECT PARAM @16",
+     "upgraded": "REJECT PARAM @16"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "15-2051.00",
+   "sourceFieldsChecked": "Unchanged since r3: the structural diff shows no change to any task, rating, DWA, skill, knowledge or software row. A fresh onet_facts --srcx extract is byte-identical to the one compared row by row in round 1; the filed r4 SRCX differs from r3 only by the batch name in extractOf.",
+   "dutyFidelityNote": "Four duty groups, journey branches (addressable, access, validation, recommendation, close), steward/validator/lead/sponsor split, feed-only automation and measures are true to the O*NET description. All 16 tasks are carried by a work op. No essential duty found missing. T&T note is OPEN_QUESTION and says UNVERIFIED.",
+   "boundariesNote": "Hold 2 fixed. DS22 ties NOT_ADDRESSABLE, ACCESS_DENIED, VALIDATION_FAILED, USE_RETURNED and RECOMMENDATION_DECLINED to recorded state; KL-DS-HELD declares that STAFFING and OTHER are unchecked. S-DS-19 and S-DS-20 now reject on the guard. A3-DS-40 is closed: DS08 refuses an extract after cleaning, KL-DS-CORE says so, and extraction of a second dataset before cleaning still accepts.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-DS-01-census-below-population",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "S-DS-02-sample-below-minimum",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "S-DS-03-clean-drop-arithmetic",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "S-DS-04-leakage-found-leaky-kept",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "S-DS-05-second-model-before-measure",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @13",
+     "upgraded": "REJECT GUARD @13"
+    },
+    {
+     "id": "S-DS-06-score-twice-same-model",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "S-DS-07-approve-below-min-score",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-DS-08-validation-pass-gap-over",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @18",
+     "upgraded": "REJECT GUARD @18"
+    },
+    {
+     "id": "S-DS-09-validation-pass-no-out-of-time",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @18",
+     "upgraded": "REJECT GUARD @18"
+    },
+    {
+     "id": "S-DS-10-present-wrong-score",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "S-DS-11-visualise-before-approval",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-DS-12-accept-kind-mismatch",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @23",
+     "upgraded": "REJECT GUARD @23"
+    },
+    {
+     "id": "S-DS-13-grant-other-dataset",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "S-DS-14-second-request-while-pending",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "S-DS-15-close-with-access-pending",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @25",
+     "upgraded": "REJECT GUARD @25"
+    },
+    {
+     "id": "S-DS-16-reaccepted-kind",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "S-DS-17-retrain-under-use-approval",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "S-DS-18-lead-is-conflicted",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @19",
+     "upgraded": "REJECT GUARD @19"
+    },
+    {
+     "id": "S-DS-19-held-reason-access-denied-never-requested",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "S-DS-20-use-withdrawn-held-as-access-denied",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "DT-DS-01-S2-4-held-ACCESS_DENIED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-02-S2-3-held-ACCESS_DENIED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "DT-DS-03-S1-5-held-ACCESS_DENIED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "DT-DS-04-S3-16-held-VALIDATION_FAILED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-05-S3-19-held-VALIDATION_FAILED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-06-S3-20-held-VALIDATION_FAILED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "DT-DS-07-S3-21-held-USE_RETURNED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-08-S3-26-held-USE_RETURNED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @26",
+     "upgraded": "REJECT GUARD @26"
+    },
+    {
+     "id": "DT-DS-09-S3-30-held-RECOMMENDATION_DECLINED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-10-S3-31-held-RECOMMENDATION_DECLINED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @31",
+     "upgraded": "REJECT GUARD @31"
+    },
+    {
+     "id": "DT-DS-11-S3-32-held-RECOMMENDATION_DECLINED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @32",
+     "upgraded": "REJECT GUARD @32"
+    },
+    {
+     "id": "DT-DS-12-S4-2-held-NOT_ADDRESSABLE",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-13-S2-2-held-NOT_ADDRESSABLE",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "DT-DS-14-S9-24-held-USE_RETURNED",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-15-S9-24-held-RECOMMENDATION_DECLINED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "DT-DS-16-S1-24-held-OTHER",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-17-S1-24-held-USE_RETURNED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "DT-DS-18-S1-24-held-VALIDATION_FAILED",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "DT-DS-19-S1-9-held-STAFFING",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-20-denied-then-new-request-pending",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "DT-DS-21-denied-then-other-granted",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @6",
+     "upgraded": "REJECT GUARD @6"
+    },
+    {
+     "id": "DT-DS-22-denied-then-other-denied",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "DT-DS-23-rerequest-denied-dataset",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "DT-DS-24-second-extract-after-cleaning",
+     "expect": "REJECT",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "DT-DS-25-second-extract-before-cleaning",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "Change reviewed by structural diff of the r3 and r4 payloads: authority and batch ids, SD23, DS08 and DS22 guards and guard notes, KL-SD-HELD, KL-DS-HELD, KL-DS-CORE and the new scenarios. Nothing else changed.",
+  "RELEASE_REJECTED, VALIDATION_FAILED and similar mean the latest recorded decision, even if rework has started since; the KLs say 'current' or 'latest'. Not a finding.",
+  "Read-only on the branch; no ledger recorded."
+ ],
+ "ownerDecision": "LC-D69e"
+}

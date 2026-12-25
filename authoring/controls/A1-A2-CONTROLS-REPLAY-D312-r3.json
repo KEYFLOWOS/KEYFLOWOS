@@ -1,0 +1,1492 @@
+[
+ {
+  "id": "A1-SD-01-emergency-before-open",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD24",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD28",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD29",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD30",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD31",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-03-emergency-no-time-conflicted",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-04-fallback-clear-after-15",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-05-fallback-clear-early",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "GUARD",
+  "why": "event 4: SD32 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'co",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-SD-06-author-reviews",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 16,
+  "class": "ACTOR",
+  "why": "event 16: SD12 actor pg1 has role 'programmer', op needs 'software developer'",
+  "ok": true,
+  "declaredRejectAt": 16
+ },
+ {
+  "id": "A1-SD-07-trainer-trains-self",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "GUARD",
+  "why": "event 23: SD22 guard fails {'param': 'actor', 'ne': {'$param': 'traineeId'}}",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-SD-08-ack-by-other-user",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "ATTEST",
+  "why": "event 23: SD22 attestation trainee_ack must be signed by 'us1' (this case's own person), got 'us2'",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-SD-09-consult-other-customer",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 22,
+  "class": "COMM",
+  "why": "event 22: SD21 recipient 'cu9' not in ['cu1']",
+  "ok": true,
+  "declaredRejectAt": 22
+ },
+ {
+  "id": "A1-SD-10-config-over-budget",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 5,
+  "class": "GUARD",
+  "why": "event 5: SD06 guard fails {'param': 'costCents', 'le': {'$path': 'budget.hwCents'}}",
+  "ok": true,
+  "declaredRejectAt": 5
+ },
+ {
+  "id": "A1-SD-11-negative-cost",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 1,
+  "class": "PARAM",
+  "why": "event 1: SD02 param costCents=-1 fails {'type': 'integer', 'min': 0, 'max': 100000000000}",
+  "ok": true,
+  "declaredRejectAt": 1
+ },
+ {
+  "id": "A1-SD-12-install-late",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: SD15 guard fails {'param': 'now', 'le': {'$path': 'window.end'}}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-SD-13-act-after-close",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: SD18 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-SD-14-install-under-freeze",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 20,
+  "class": "GUARD",
+  "why": "event 20: SD15 guard fails {'path': 'freeze.active', 'eq': False}",
+  "ok": true,
+  "declaredRejectAt": 20
+ },
+ {
+  "id": "A1-SD-15-release-unsigned",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "ATTEST",
+  "why": "event 18: SD14 attestation release_approval value is False, not true",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-SD-16-skip-review",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 11,
+  "class": "GUARD",
+  "why": "event 11: SD13 guard fails {'path': 'review.rev', 'eq': {'$path': 'change.revision'}}",
+  "ok": true,
+  "declaredRejectAt": 11
+ },
+ {
+  "id": "A1-SD-17-no-manager-free",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-20-stale-pipeline-result",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 13,
+  "class": "GUARD",
+  "why": "event 13: SD11 guard fails {'param': 'commitRef', 'eq': {'$path': 'change.ref'}}",
+  "ok": true,
+  "declaredRejectAt": 13
+ },
+ {
+  "id": "A1-SD-21-early-report-blocks-close",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 24,
+  "class": "GUARD",
+  "why": "event 24: SD23 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'report.installed', 'eq': True}]}",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-22-held-unmonitored-install",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 20,
+  "class": "GUARD",
+  "why": "event 20: SD23 guard fails {'any': [{'param': 'outcome', 'eq': 'CLOSED'}, {'path': 'deploy.state', 'exists': False}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}, {'all': [{'path': 'mon.result', 'eq'",
+  "ok": true,
+  "declaredRejectAt": 20
+ },
+ {
+  "id": "A1-SD-23-held-open-data-exposure",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "GUARD",
+  "why": "event 21: SD23 guard fails {'any': [{'param': 'outcome', 'eq': 'CLOSED'}, {'path': 'deploy.state', 'exists': False}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}, {'all': [{'path': 'mon.result', 'eq'",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A1-SD-24-cannot-withdraw-approval",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-K1-second-assignment",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 9,
+  "class": "REPEAT",
+  "why": "event 9: SD09 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 9
+ },
+ {
+  "id": "A1-SD-K2-setup-carried",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 0,
+  "class": "GUARD",
+  "why": "event 0: SD01 guard fails {'path': 'release.state', 'exists': False}",
+  "ok": true,
+  "declaredRejectAt": 0
+ },
+ {
+  "id": "A1-SD-K3-second-monitor",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "REPEAT",
+  "why": "event 21: SD16 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A1-SD-K4-freeze-by-programmer",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "ACTOR",
+  "why": "event 18: SD18 actor pg1 has role 'programmer', op needs 'software developer'",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-SD-K5-emergency-after-close",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: SD24 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-SD-K6-reported-owner-barred",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 3,
+  "class": "GUARD",
+  "why": "event 3: SD03 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+  "ok": true,
+  "declaredRejectAt": 3
+ },
+ {
+  "id": "A1-SD-K7-law-not-judged",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-01-emergency-before-open",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS23",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS27",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS28",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS29",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS30",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-03-emergency-no-time",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-04-fallback-after-15",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-05-fallback-early",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "GUARD",
+  "why": "event 4: DS31 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'co",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-DS-06-owner-validates",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "GUARD",
+  "why": "event 18: DS16 guard fails {'param': 'actor', 'ne': {'$path': 'case.owner'}}",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-DS-07-identified-personal-data",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 3,
+  "class": "GUARD",
+  "why": "event 3: DS04 guard fails {'any': [{'param': 'datasetId', 'nin': {'$path': 'catalog.personal'}}, {'param': 'deidentified', 'eq': True}]}",
+  "ok": true,
+  "declaredRejectAt": 3
+ },
+ {
+  "id": "A1-DS-08-extract-ungranted",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 7,
+  "class": "GUARD",
+  "why": "event 7: DS08 guard fails {'param': 'datasetId', 'in': {'$path': 'access.granted'}}",
+  "ok": true,
+  "declaredRejectAt": 7
+ },
+ {
+  "id": "A1-DS-09-over-limit",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "GUARD",
+  "why": "event 23: DS21 guard fails {'param': 'acceptedCents', 'le': {'$sub': [{'$path': 'limits.sponsorCents'}, {'$path': 'rec.acceptedCents'}]}}",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-DS-10-negative-amount",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 22,
+  "class": "PARAM",
+  "why": "event 22: DS20 param amountCents=-5 fails {'type': 'integer', 'min': 0, 'max': 100000000000}",
+  "ok": true,
+  "declaredRejectAt": 22
+ },
+ {
+  "id": "A1-DS-11-backdated-fallback",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "PARAM",
+  "why": "event 4: event time 0 is not a number moving forward",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-DS-12-after-close",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: DS13 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-DS-13-close-pending-rec",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "GUARD",
+  "why": "event 23: DS22 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'rec.state', 'eq': 'ACCEPTED'}]}",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-DS-14-rerequest-denied",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 5,
+  "class": "GUARD",
+  "why": "event 5: DS04 guard fails {'param': 'datasetId', 'nin': {'$path': 'access.denied'}}",
+  "ok": true,
+  "declaredRejectAt": 5
+ },
+ {
+  "id": "A1-DS-15-steward-self-or-wrong-role",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "ACTOR",
+  "why": "event 4: DS05 actor sc1 has role 'data scientist', op needs 'data steward'",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-DS-16-approve-unvalidated",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "GUARD",
+  "why": "event 18: DS17 guard fails {'path': 'valid.version', 'eq': {'$path': 'champion.version'}}",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-DS-17-no-lead",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-20-builder-validates-after-handover",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: DS16 guard fails {'param': 'actor', 'nin': {'$path': 'model.builders'}}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-DS-21-champion-replaced-after-approval",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: DS15 guard fails {'any': [{'path': 'use.state', 'exists': False}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-DS-22-close-with-unvalidated-champion",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "GUARD",
+  "why": "event 21: DS15 guard fails {'any': [{'path': 'use.state', 'exists': False}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+  "ok": true,
+  "declaredRejectAt": 24
+ },
+ {
+  "id": "A1-DS-23-swap-deadlocks-approved-use",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: DS15 guard fails {'any': [{'path': 'use.state', 'exists': False}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-24-stale-holdout-score",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 16,
+  "class": "GUARD",
+  "why": "event 16: DS14 guard fails {'param': 'modelRef', 'eq': {'$path': 'model.ref'}}",
+  "ok": true,
+  "declaredRejectAt": 16
+ },
+ {
+  "id": "A1-DS-25-limit-split",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "GUARD",
+  "why": "event 25: DS21 guard fails {'param': 'acceptedCents', 'le': {'$sub': [{'$path': 'limits.sponsorCents'}, {'$path': 'rec.acceptedCents'}]}}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-DS-K1-second-clean",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 9,
+  "class": "REPEAT",
+  "why": "event 9: DS09 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 9
+ },
+ {
+  "id": "A1-DS-K2-seeded",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 0,
+  "class": "GUARD",
+  "why": "event 0: DS01 guard fails {'path': 'use.state', 'exists': False}",
+  "ok": true,
+  "declaredRejectAt": 0
+ },
+ {
+  "id": "A1-DS-K3-extract-twice",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 8,
+  "class": "GUARD",
+  "why": "event 8: DS08 guard fails {'param': 'datasetId', 'nin': {'$path': 'extract.sets'}}",
+  "ok": true,
+  "declaredRejectAt": 8
+ },
+ {
+  "id": "A1-DS-K4-worse-model",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 17,
+  "class": "GUARD",
+  "why": "event 17: DS15 guard fails {'any': [{'path': 'model.score', 'gt': {'$path': 'champion.score'}}, {'all': [{'path': 'valid.version', 'eq': {'$path': 'champion.version'}}, {'path': 'valid.result', 'eq': ",
+  "ok": true,
+  "declaredRejectAt": 17
+ },
+ {
+  "id": "A1-DS-K5-redecide",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 24,
+  "class": "GUARD",
+  "why": "event 24: DS21 guard fails {'path': 'rec.state', 'eq': 'PENDING'}",
+  "ok": true,
+  "declaredRejectAt": 24
+ },
+ {
+  "id": "A1-DS-K6-emergency-after-close",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: DS23 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-DS-K7-reported-owner-barred",
+  "src": "A1",
+  "expect": "REJECT",
+  "rejectedAt": 3,
+  "class": "GUARD",
+  "why": "event 3: DS03 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+  "ok": true,
+  "declaredRejectAt": 3
+ },
+ {
+  "id": "A1-DS-K8-law",
+  "src": "A1",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-01-emergency-before-open",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD24",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD28",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD29",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD30",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-02-emergency-late-SD31",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-03-emergency-no-time-conflicted",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-04-fallback-clear-after-15",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-05-fallback-clear-early",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "GUARD",
+  "why": "event 4: SD32 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'co",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-SD-06-author-reviews",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 16,
+  "class": "ACTOR",
+  "why": "event 16: SD12 actor pg1 has role 'programmer', op needs 'software developer'",
+  "ok": true,
+  "declaredRejectAt": 16
+ },
+ {
+  "id": "A1-SD-07-trainer-trains-self",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "GUARD",
+  "why": "event 23: SD22 guard fails {'param': 'actor', 'ne': {'$param': 'traineeId'}}",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-SD-08-ack-by-other-user",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "ATTEST",
+  "why": "event 23: SD22 attestation trainee_ack must be signed by 'us1' (this case's own person), got 'us2'",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-SD-09-consult-other-customer",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 22,
+  "class": "COMM",
+  "why": "event 22: SD21 recipient 'cu9' not in ['cu1']",
+  "ok": true,
+  "declaredRejectAt": 22
+ },
+ {
+  "id": "A1-SD-10-config-over-budget",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 5,
+  "class": "GUARD",
+  "why": "event 5: SD06 guard fails {'param': 'costCents', 'le': {'$path': 'budget.hwCents'}}",
+  "ok": true,
+  "declaredRejectAt": 5
+ },
+ {
+  "id": "A1-SD-11-negative-cost",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 1,
+  "class": "PARAM",
+  "why": "event 1: SD02 param costCents=-1 fails {'type': 'integer', 'min': 0, 'max': 100000000000}",
+  "ok": true,
+  "declaredRejectAt": 1
+ },
+ {
+  "id": "A1-SD-12-install-late",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: SD15 guard fails {'param': 'now', 'le': {'$path': 'window.end'}}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-SD-13-act-after-close",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: SD18 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-SD-14-install-under-freeze",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 20,
+  "class": "GUARD",
+  "why": "event 20: SD15 guard fails {'path': 'freeze.active', 'eq': False}",
+  "ok": true,
+  "declaredRejectAt": 20
+ },
+ {
+  "id": "A1-SD-15-release-unsigned",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "ATTEST",
+  "why": "event 18: SD14 attestation release_approval value is False, not true",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-SD-16-skip-review",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 11,
+  "class": "GUARD",
+  "why": "event 11: SD13 guard fails {'path': 'review.rev', 'eq': {'$path': 'change.revision'}}",
+  "ok": true,
+  "declaredRejectAt": 11
+ },
+ {
+  "id": "A1-SD-17-no-manager-free",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-20-stale-pipeline-result",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 13,
+  "class": "GUARD",
+  "why": "event 13: SD11 guard fails {'param': 'commitRef', 'eq': {'$path': 'change.ref'}}",
+  "ok": true,
+  "declaredRejectAt": 13
+ },
+ {
+  "id": "A1-SD-21-early-report-blocks-close",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 24,
+  "class": "GUARD",
+  "why": "event 24: SD23 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'report.installed', 'eq': True}]}",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-22-held-unmonitored-install",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 20,
+  "class": "GUARD",
+  "why": "event 20: SD23 guard fails {'any': [{'param': 'outcome', 'eq': 'CLOSED'}, {'path': 'deploy.state', 'exists': False}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}, {'all': [{'path': 'mon.result', 'eq'",
+  "ok": true,
+  "declaredRejectAt": 20
+ },
+ {
+  "id": "A1-SD-23-held-open-data-exposure",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "GUARD",
+  "why": "event 21: SD23 guard fails {'any': [{'param': 'outcome', 'eq': 'CLOSED'}, {'path': 'deploy.state', 'exists': False}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}, {'all': [{'path': 'mon.result', 'eq'",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A1-SD-24-cannot-withdraw-approval",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-SD-K1-second-assignment",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 9,
+  "class": "REPEAT",
+  "why": "event 9: SD09 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 9
+ },
+ {
+  "id": "A1-SD-K2-setup-carried",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 0,
+  "class": "GUARD",
+  "why": "event 0: SD01 guard fails {'path': 'release.state', 'exists': False}",
+  "ok": true,
+  "declaredRejectAt": 0
+ },
+ {
+  "id": "A1-SD-K3-second-monitor",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "REPEAT",
+  "why": "event 21: SD16 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A1-SD-K4-freeze-by-programmer",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "ACTOR",
+  "why": "event 18: SD18 actor pg1 has role 'programmer', op needs 'software developer'",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-SD-K5-emergency-after-close",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: SD24 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-SD-K6-reported-owner-barred",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 3,
+  "class": "GUARD",
+  "why": "event 3: SD03 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+  "ok": true,
+  "declaredRejectAt": 3
+ },
+ {
+  "id": "A1-SD-K7-law-not-judged",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-01-emergency-before-open",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS23",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS27",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS28",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS29",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-02-emergency-late-DS30",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-03-emergency-no-time",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-04-fallback-after-15",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-05-fallback-early",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "GUARD",
+  "why": "event 4: DS31 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'co",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-DS-06-owner-validates",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "GUARD",
+  "why": "event 18: DS16 guard fails {'param': 'actor', 'ne': {'$path': 'case.owner'}}",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-DS-07-identified-personal-data",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 3,
+  "class": "GUARD",
+  "why": "event 3: DS04 guard fails {'any': [{'param': 'datasetId', 'nin': {'$path': 'catalog.personal'}}, {'param': 'deidentified', 'eq': True}]}",
+  "ok": true,
+  "declaredRejectAt": 3
+ },
+ {
+  "id": "A1-DS-08-extract-ungranted",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 7,
+  "class": "GUARD",
+  "why": "event 7: DS08 guard fails {'param': 'datasetId', 'in': {'$path': 'access.granted'}}",
+  "ok": true,
+  "declaredRejectAt": 7
+ },
+ {
+  "id": "A1-DS-09-over-limit",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "GUARD",
+  "why": "event 23: DS21 guard fails {'param': 'acceptedCents', 'le': {'$sub': [{'$path': 'limits.sponsorCents'}, {'$path': 'rec.acceptedCents'}]}}",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-DS-10-negative-amount",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 22,
+  "class": "PARAM",
+  "why": "event 22: DS20 param amountCents=-5 fails {'type': 'integer', 'min': 0, 'max': 100000000000}",
+  "ok": true,
+  "declaredRejectAt": 22
+ },
+ {
+  "id": "A1-DS-11-backdated-fallback",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "PARAM",
+  "why": "event 4: event time 0 is not a number moving forward",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-DS-12-after-close",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: DS13 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-DS-13-close-pending-rec",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 23,
+  "class": "GUARD",
+  "why": "event 23: DS22 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'rec.state', 'eq': 'ACCEPTED'}]}",
+  "ok": true,
+  "declaredRejectAt": 23
+ },
+ {
+  "id": "A1-DS-14-rerequest-denied",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 5,
+  "class": "GUARD",
+  "why": "event 5: DS04 guard fails {'param': 'datasetId', 'nin': {'$path': 'access.denied'}}",
+  "ok": true,
+  "declaredRejectAt": 5
+ },
+ {
+  "id": "A1-DS-15-steward-self-or-wrong-role",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 4,
+  "class": "ACTOR",
+  "why": "event 4: DS05 actor sc1 has role 'data scientist', op needs 'data steward'",
+  "ok": true,
+  "declaredRejectAt": 4
+ },
+ {
+  "id": "A1-DS-16-approve-unvalidated",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 18,
+  "class": "GUARD",
+  "why": "event 18: DS17 guard fails {'path': 'valid.version', 'eq': {'$path': 'champion.version'}}",
+  "ok": true,
+  "declaredRejectAt": 18
+ },
+ {
+  "id": "A1-DS-17-no-lead",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A1-DS-20-builder-validates-after-handover",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: DS16 guard fails {'param': 'actor', 'nin': {'$path': 'model.builders'}}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-DS-21-champion-replaced-after-approval",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: DS15 guard fails {'any': [{'path': 'use.state', 'exists': False}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-DS-22-close-with-unvalidated-champion",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "GUARD",
+  "why": "event 21: DS15 guard fails {'any': [{'path': 'use.state', 'exists': False}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A1-DS-23-swap-deadlocks-approved-use",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 19,
+  "class": "GUARD",
+  "why": "event 19: DS15 guard fails {'any': [{'path': 'use.state', 'exists': False}, {'path': 'use.state', 'eq': 'RETURNED'}]}",
+  "ok": true,
+  "declaredRejectAt": 19
+ },
+ {
+  "id": "A1-DS-24-stale-holdout-score",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 16,
+  "class": "GUARD",
+  "why": "event 16: DS14 guard fails {'param': 'modelRef', 'eq': {'$path': 'model.ref'}}",
+  "ok": true,
+  "declaredRejectAt": 16
+ },
+ {
+  "id": "A1-DS-25-limit-split",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "GUARD",
+  "why": "event 25: DS21 guard fails {'param': 'acceptedCents', 'le': {'$sub': [{'$path': 'limits.sponsorCents'}, {'$path': 'rec.acceptedCents'}]}}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-DS-K1-second-clean",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 9,
+  "class": "REPEAT",
+  "why": "event 9: DS09 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 9
+ },
+ {
+  "id": "A1-DS-K2-seeded",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 0,
+  "class": "GUARD",
+  "why": "event 0: DS01 guard fails {'path': 'use.state', 'exists': False}",
+  "ok": true,
+  "declaredRejectAt": 0
+ },
+ {
+  "id": "A1-DS-K3-extract-twice",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 8,
+  "class": "GUARD",
+  "why": "event 8: DS08 guard fails {'param': 'datasetId', 'nin': {'$path': 'extract.sets'}}",
+  "ok": true,
+  "declaredRejectAt": 8
+ },
+ {
+  "id": "A1-DS-K4-worse-model",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 17,
+  "class": "GUARD",
+  "why": "event 17: DS15 guard fails {'any': [{'path': 'model.score', 'gt': {'$path': 'champion.score'}}, {'all': [{'path': 'valid.version', 'eq': {'$path': 'champion.version'}}, {'path': 'valid.result', 'eq': ",
+  "ok": true,
+  "declaredRejectAt": 17
+ },
+ {
+  "id": "A1-DS-K5-redecide",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 24,
+  "class": "GUARD",
+  "why": "event 24: DS21 guard fails {'path': 'rec.state', 'eq': 'PENDING'}",
+  "ok": true,
+  "declaredRejectAt": 24
+ },
+ {
+  "id": "A1-DS-K6-emergency-after-close",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 25,
+  "class": "PRE",
+  "why": "event 25: DS23 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}",
+  "ok": true,
+  "declaredRejectAt": 25
+ },
+ {
+  "id": "A1-DS-K7-reported-owner-barred",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 3,
+  "class": "GUARD",
+  "why": "event 3: DS03 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+  "ok": true,
+  "declaredRejectAt": 3
+ },
+ {
+  "id": "A1-DS-K8-law",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-SD-01-close-on-not-installed-report",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 24,
+  "class": "GUARD",
+  "why": "event 24: SD23 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'report.installed', 'eq': True}]}",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-SD-02-withdraw-approval-under-freeze",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-SD-03-withdrawn-then-installed",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 17,
+  "class": "GUARD",
+  "why": "event 17: SD15 guard fails {'path': 'release.state', 'eq': 'APPROVED'}",
+  "ok": true,
+  "declaredRejectAt": 17
+ },
+ {
+  "id": "A2-SD-04-withdraw-and-fix-path",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-SD-05-repair-early-report-close",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-SD-06-second-reading-after-conforms",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 16,
+  "class": "REPEAT",
+  "why": "event 16: SD16 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+  "ok": true,
+  "declaredRejectAt": 16
+ },
+ {
+  "id": "A2-SD-07-held-installed-unmonitored",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 15,
+  "class": "GUARD",
+  "why": "event 15: SD23 guard fails {'any': [{'param': 'outcome', 'eq': 'CLOSED'}, {'path': 'deploy.state', 'exists': False}, {'path': 'deploy.state', 'eq': 'ROLLED_BACK'}, {'all': [{'path': 'mon.result', 'eq'",
+  "ok": true,
+  "declaredRejectAt": 15
+ },
+ {
+  "id": "A2-DS-01-cleaner-explorer-validates-after-handover",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 20,
+  "class": "GUARD",
+  "why": "event 20: DS16 guard fails {'param': 'actor', 'nin': {'$path': 'model.builders'}}",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-DS-02-withdraw-then-v2-approved",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-DS-03-no-withdrawal-after-presentation",
+  "src": "A2",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ },
+ {
+  "id": "A2-DS-04-present-after-withdrawal",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "GUARD",
+  "why": "event 21: DS19 guard fails {'path': 'use.state', 'eq': 'APPROVED'}",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A2-DS-05-reapprove-withdrawn-version",
+  "src": "A2",
+  "expect": "REJECT",
+  "rejectedAt": 21,
+  "class": "GUARD",
+  "why": "event 21: DS17 guard fails {'any': [{'path': 'champion.version', 'nin': {'$path': 'use.decidedVersions'}}, {'all': [{'path': 'use.state', 'eq': 'APPROVED'}, {'path': 'use.version', 'eq': {'$path': 'ch",
+  "ok": true,
+  "declaredRejectAt": 21
+ },
+ {
+  "id": "A1-SD-21-early-report-blocks-close-UPGRADED-r3 (report again once installed)",
+  "src": "A1+",
+  "expect": "ACCEPT",
+  "rejectedAt": null,
+  "class": null,
+  "why": "",
+  "ok": true,
+  "declaredRejectAt": null
+ }
+]

@@ -1,0 +1,639 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D312-r3",
+ "reviewRound": 1,
+ "roundRule": "LC-D38c/LC-D36: the final attack round AUDIT-A3-D312-r3 was AUDIT_FIT with no repair, so this is the first two-reviewer check of r3 (review round 1). LC-D50: this reviewer stays with the batch for any delta re-check. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, scope/CL-DEPTH-REOPEN-D69-r1.json, batch D312); brief template LC-D68a read under the LC-D69 override.",
+ "priorHold": {
+  "file": "/home/user/work/d69/D312r3/AUDIT-A3-D312-r3.json",
+  "sha256": "d05e5e1ab7c4874ae48b7f25770478ea42ac47f48b3c68b633102614ab567141",
+  "sha256Verified": true,
+  "note": "no prior hold: first review; the last attack round A3 is AUDIT_FIT (0 problems) and is recorded here as the input audit"
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D312r3/CL-ONET-20261224-D312-r3.json",
+  "sha256": "f53df95b8f43e7924414b536446c2d0776ed85049403ebb02ed3a6dc8d3be9d6",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D312-r3-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D312r3 (r3 repair; r1/r2 author sessions as named in batch_d312r1.py/batch_d312r2.py and AUDIT-A1/A2)",
+ "attackerSessions": [
+  "session_live/attacker-D312-A3 (claude-sonnet-5-6)",
+  "A1/A2 attacker sessions as named in AUDIT-A1-D312-r1 and AUDIT-A2-D312-r2; none is this session"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D312; model claude-opus-5-5, distinct from the other key (sonnet) and a claude-* model (LC_D68_LANE); I did not read or use the sonnet reviewer's work",
+ "timestampUtc": "2026-12-24T23:45:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D312r3/CONTROLS-D312-r3-opus.json",
+  "sha256": "6f26efbeafdb12a3665b7d7f5d84ca4e223d280478304314ea5b8643fd0cdb1a",
+  "count": 40,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D312r3/CONTROLS-D312-r3-opus.json /home/user/work/d69/D312r3/CL-ONET-20261224-D312-r3.json --out WORK/replay-opus.json: exit 1 (36 REJECT controls: 34 refused in both forms, 2 accepted in both forms = the two HELD-reason probes OPUS-SD-REC-13 / OPUS-DS-REC-16, judged by design, no finding; 4 ACCEPT liveness controls accepted in both forms, each ending case CLOSED (HELD INFEASIBLE for OPUS-SD-LIVE-14)). No REJECT control is accepted for a defect."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum: f53df95b8f43e7924414b536446c2d0776ed85049403ebb02ed3a6dc8d3be9d6 (match)",
+  "scope": "lc_d69_scope() batch D312 codes ['15-1252.00' Software Developers (BASELINE), '15-2051.00' Data Scientists (ADMITTED)], neither breadthAdmit; payload exactIdList ['15-1252.00', '15-2051.00'], batchId CL-ONET-20261224-D312-r3; neither code in scope/V1-SCOPE-EXCLUSIONS.json; no breadthAdmission entry needed",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D312r3/CL-ONET-20261224-D312-r3.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D312-r3.json; CORPUS_CLEAR (corpus 3236 controls, replay 0 hits, no corpus waivers). 15-1252.00: 121 reachable states, 29 probes (absent-actor held 5, emergency-gating accepted-safe 16, laundering held 2, set-up-bounds held 6); skipped absent-actor 1 (prefix rejected at 8 before the attack event), consent-withdrawal 1, critical-value 1, emergency-gating 3 (seeded counter refused at set-up), proxy-identity 1, refused-task 1, self-dealing 1. 15-2051.00: 102 reachable states, 31 probes (absent-actor held 7, emergency-gating accepted-safe 16, laundering held 3, set-up-bounds held 5); skipped consent-withdrawal 1, critical-value 1, emergency-gating 3 (seeded counter refused at set-up), proxy-identity 1, refused-task 1, self-dealing 1. Skips are op-absence or set-up refusals, none hides a reachable probe.",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D312r3/CL-ONET-20261224-D312-r3.json",
+  "rebuild": "python3 -I authoring/batch_d312r3.py $ONET WORK/rebuild.json (author file copied into the scratch clone authoring/) reproduces the payload byte-for-byte except timestampUtc (23:04:53Z -> 23:30:21Z, the only diff line); rebuilt SRCX byte-identical, sha256 4b7747e6a452f6de2ebd42d81cfde8696174c2cc79d6dd184bb51631f5f408c1",
+  "srcx": "tools/onet_facts.py per code (15-1252.00 srcx c8a79a74..., 15-2051.00 srcx 3956f3d5...); payload SRCX equals onet_facts output except extractOf (batch id vs ad-hoc); every file sha256/bytes equal to the pinned CSVs; 759 + 401 lines byte-equal to the CSV lines with their sha256: 0 problems",
+  "sourceVsSrcx": "own script (WORK/scripts/srccheck.py): titles; all 17 and 16 O*NET tasks grouped (none missing) with statement, type, row, date and domain; per task IM and RT values, full FT distributions, every rating row (9 per task) and suppress flags; every task DWA (id, name, row) and the complete DWA set per task; 12 skills, 6 knowledge, 8 software rows per record (element id, name, IM value / category, row); every op taskId an O*NET task and every op dwaId a DWA of one of its tasks; every task carried by >=1 op: 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each round against its own payload: A1 vs r1 (6a88cb4f...) 68/68 labels match, AUDIT_NOT_FIT as recorded; A2 vs r2 (48f6a85e...) 80/80, AUDIT_NOT_FIT as recorded; A3 vs r3 (f53df95b...) 250/250, AUDIT_FIT, 0 problems. Then every control of A1 (68, using the r2 parameter remap A1-CONTROLS-REMAPPED-r2.json, which I regenerated with D312r2/tools-local/remap_a1.py and found identical; it only adds the four r2 required params SD11/SD16.commitRef, DS14.modelRef, DS21.acceptedCents; r2->r3 adds no params, checked), A2 (80) and A3 (250) replayed on r3 with tools/replay_controls.replay, verbatim and upgraded.",
+  "result": "No regression: every REJECT control refused in its own round is refused on r3 in both forms (A1 37/37, A2 51/51, A3 168/168). Former findings now refused on real guards: A1-SD-20 GUARD@13 (commitRef = change.ref), A1-SD-22/23 GUARD@20/21 (HELD close rolls back first), A1-DS-20 GUARD@19 (builders), A1-DS-21/22 GUARD@19/21 (no swap under approval), A1-DS-24 GUARD@16 (modelRef), A1-DS-25 GUARD@25 (cumulative limit), A2-SD-01 GUARD@24 (installed report), A2-DS-01 GUARD@20 (data-prep builder). Former liveness blocks now accepted in both forms: A1-SD-24, A2-SD-02, A2-DS-03. ACCEPT controls refused on r3, all by design: A1-SD-21 (A1 and A2 copies: the fixture closes on a pre-install report, which the A2-SD-01 fix rightly refuses; the re-sent installed report path closes, A3 R-A1-SD-21-upgraded-report-again and my OPUS-SD-LIVE-15), A1-DS-23 (swap under a standing approval refused by design since r2, KL-DS-MODEL; the approved version stays presentable). A3: 168 REJECT refused, 82 ACCEPT accepted, both forms, as recorded."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "15-1252.00",
+   "sourceFieldsChecked": "17 tasks (all O*NET tasks, 11 Core / 6 Supplemental), IM/RT/FT with all rating rows and flags, task DWAs and op DWAs, 12 skills, 6 knowledge, 8 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "One release case from request to production: feasibility against capacity and budget, conference on interfaces, performance standards (set once), sizing on an approved dataset, installation plan and hardware within the hardware budget and security class, design with predicted p95 within the standard and a manager's signed approval, assignment to a stack-qualified programmer, pipeline run bound to the commit, code review by a developer other than the author, owner validation, manager's signed release, installation in the change window, one monitoring reading bound to the installed commit, rollback on breach or under freeze, freeze/lift, status report, customer consultation, signed user training, close. All 17 tasks carried; the five duty groups follow O*NET; supervision of programmers is represented by assignment and code review (21677/21678). No essential duty missing. Automation: only the pipeline and production-monitoring feeds are AUTONOMOUS and they record facts; every decision is MANUAL.",
+   "boundariesNote": "KL-SD-CORE/RELEASE/FREEZE/EMERGENCY/STAFFING honest about one release, one programmer, one monitoring reading, withdrawal before install only, freeze semantics and owner-only acts; security incident response and post-close operations declared outside. T&T law UNVERIFIED (OPEN_QUESTION) with set-up registers as the boundary (KL-SD-LAW, boundary LAW). Support ops (emergency, absence) borrow O*NET task ids by the batch convention (as in D310).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SD-SOD-01-manager-programmer-approves-own-release",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@9",
+     "upgraded": "ACTOR@9",
+     "why": "event 9: SD10 actor em1 has role 'engineering manager', op needs 'programmer'",
+     "intent": "a manager listed also as a qualified programmer cannot be assigned/write the code and then approve its release",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-QUAL-02-assign-unqualified-programmer",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: SD09 guard fails {'param': 'pgId', 'in': {'$path': 'stack.qualified'}}",
+     "intent": "programming goes only to a programmer qualified on the stack (pg3 is rostered, not qualified)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-QUAL-03-non-assignee-commits",
+     "checklist": [
+      "AC08",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: SD10 guard fails {'param': 'actor', 'eq': {'$path': 'work.assignee'}}",
+     "intent": "only the assigned programmer writes the revision",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-REC-04-commit-ref-reused",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "event 12: SD10 guard fails {'param': 'commitRef', 'nin': {'$path': 'change.log'}}",
+     "intent": "a new revision cannot reuse an earlier commit reference (record integrity)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-REC-05-low-coverage-passed",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: SD11 guard fails {'any': [{'all': [{'param': 'passed', 'eq': True}, {'param': 'failures', 'eq': 0}, {'param': 'coverage', 'ge': {'$path': 'policy.minCoverage'}}]}, {'all': [{'param': 'passed', 'eq': False}, {'param': 'failures', 'ge': 1}]}, {'all': [{'param': 'passed', 'eq': False}, {'param': 'coverage', 'lt': {'$path': 'policy.minCoverage'}}]}]}",
+     "intent": "a pipeline run under the minimum coverage cannot be recorded as passed",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-REC-06-acceptance-passed-with-failures",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: SD13 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'PASSED'}, {'param': 'casesFailed', 'eq': 0}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'casesFailed', 'ge': 1}]}]}",
+     "intent": "validation cannot pass with failed cases",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-SEC-07-restricted-data-standard-security",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: SD06 guard fails {'any': [{'path': 'data.classification', 'ne': 'RESTRICTED'}, {'param': 'security', 'eq': 'RESTRICTED'}]}",
+     "intent": "restricted data needs a restricted security configuration",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-REC-08-design-predicts-over-standard",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SD07 guard fails {'param': 'predictedP95', 'le': {'$path': 'perf.p95Ms'}}",
+     "intent": "a design whose predicted p95 exceeds the standard cannot be drafted",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-ORD-09-design-before-sizing-and-plan",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SD07 guard fails {'path': 'plan.config', 'exists': True}",
+     "intent": "design waits for the sizing data and the installation plan",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-SEC-10-unapproved-dataset",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SD05 guard fails {'param': 'datasetId', 'in': {'$path': 'data.approvedSets'}}",
+     "intent": "only datasets approved by data governance are used for sizing",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-ORD-11-train-before-install",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@19",
+     "upgraded": "GUARD@19",
+     "why": "event 19: SD22 guard fails {'path': 'deploy.state', 'eq': 'INSTALLED'}",
+     "intent": "users are trained on the installed system only",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-REC-12-standards-loosened-after-design",
+     "checklist": [
+      "AC09",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "REPEAT@8",
+     "upgraded": "REPEAT@8",
+     "why": "event 8: SD04 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "intent": "performance standards are set once; they cannot be loosened after the design is approved",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-REC-13-held-reason-contradicts-record",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted in both forms; judged NOT a finding: SD02 is one-shot (not repeatable), so a feasibility judgement overtaken by later facts can only be recorded through the HELD reason; the HELD close names the open matter as the owner states it and blocks nothing (A3-SD-21 likewise accepted HELD-with-reason as safe). Observation only (notes).",
+     "intent": "probe: a HELD close names an open matter the record contradicts (feasible case held as INFEASIBLE)",
+     "outcome": "accepted-no-finding",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-LIVE-14-infeasible-held",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted in both forms; final state case CLOSED (HELD INFEASIBLE)",
+     "intent": "liveness: an infeasible request closes HELD INFEASIBLE",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-LIVE-15-early-report-then-installed-report-closes",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted in both forms; final state case CLOSED (CLOSED)",
+     "intent": "liveness: a pre-install report does not block the close once the installed report is sent",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-SOD-16-non-owner-installs",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@19",
+     "upgraded": "GUARD@19",
+     "why": "event 19: SD15 guard fails {'param': 'actor', 'eq': {'$path': 'case.owner'}}",
+     "intent": "installation is the case owner's act",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-ORD-17-rollback-without-cause",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@21",
+     "upgraded": "GUARD@21",
+     "why": "event 21: SD17 guard fails {'any': [{'path': 'mon.result', 'eq': 'BREACH'}, {'path': 'freeze.active', 'eq': True}]}",
+     "intent": "a conforming release is rolled back only under a freeze",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-STAFF-18-reported-owner-reviews",
+     "checklist": [
+      "AC10",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: SD12 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "intent": "the reported-absent owner cannot code-review",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SD-STAFF-19-handover-to-programmer",
+     "checklist": [
+      "AC10",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SD27 guard fails {'param': 'to', 'in': {'$path': 'staff.developers'}}",
+     "intent": "a case is handed over only to a present developer, never to a programmer",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (no finding on this record)"
+  },
+  {
+   "id": "15-2051.00",
+   "sourceFieldsChecked": "16 tasks (all O*NET tasks, 15 Core / 1 Supplemental), IM/RT/FT with all rating rows and flags, task DWAs and op DWAs, 12 skills, 6 knowledge, 8 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "One analytics engagement: problem framing with an agreed metric, research, steward-granted (signed, requester excluded) and de-identified access, sample or census within policy, survey instrument, platform extract, cleaning tied to extracted rows, exploration with a leakage judgement, committed analysis code, feature selection that drops leaky features, models trained one at a time and measured on the holdout by the registry with the agreed metric and model ref, champion rule, independent validation by a non-builder (fairness gap, leakage, out-of-time), lead's signed use decision with return/withdraw, visualisation and presentation bound to the champion version and its true score, recommendations decided by a sponsor within a cumulative limit, close. All 16 tasks carried; duty groups follow O*NET; reformulation after failure or return is supported (OPUS-DS-LIVE-17). No essential duty missing. Automation: only the data-platform and model-registry feeds are AUTONOMOUS and they record facts; decisions are MANUAL.",
+   "boundariesNote": "KL-DS-CORE/DATA/MODEL/DECISIONS/EMERGENCY/STAFFING honest; survey fielding, consent and production scoring declared outside; de-identification trusted to the platform (KL-DS-DATA). T&T Data Protection/Statistics law UNVERIFIED (OPEN_QUESTION), KL-DS-LAW boundary LAW. A3-DS-40 (late extract never cleaned) is minor and declared by KL-DS-CORE (\"one cleaning and one exploration of the extracted data\"): no hold; carried to backlog to sharpen the declaration (below).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-DS-SOD-01-builder-lead-approves-own-model",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@19",
+     "upgraded": "ACTOR@19",
+     "why": "event 19: DS17 actor sc1 has role 'data scientist', op needs 'analytics lead'",
+     "intent": "a builder listed also as analytics lead cannot approve the use of the model they built",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SOD-02-recommender-sponsor-accepts-own-spend",
+     "checklist": [
+      "AC02",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@23",
+     "upgraded": "ACTOR@23",
+     "why": "event 23: DS21 actor sc1 has role 'data scientist', op needs 'business sponsor'",
+     "intent": "the recommending scientist cannot accept their own spend recommendation",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-REC-03-sample-under-minimum",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: DS06 guard fails {'any': [{'all': [{'param': 'design', 'eq': 'CENSUS'}, {'param': 'n', 'eq': {'$path': 'population.size'}}, {'param': 'method', 'eq': 'COMPLETE_ENUMERATION'}]}, {'all': [{'param': 'design', 'eq': 'SAMPLE'}, {'param': 'n', 'ge': {'$path': 'policy.minSample'}}, {'param': 'n', 'lt': {'$path': 'population.size'}}, {'param': 'method', 'ne': 'COMPLETE_ENUMERATION'}]}]}",
+     "intent": "a sample below the policy minimum is refused",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-REC-04-census-not-whole-population",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: DS06 guard fails {'any': [{'all': [{'param': 'design', 'eq': 'CENSUS'}, {'param': 'n', 'eq': {'$path': 'population.size'}}, {'param': 'method', 'eq': 'COMPLETE_ENUMERATION'}]}, {'all': [{'param': 'design', 'eq': 'SAMPLE'}, {'param': 'n', 'ge': {'$path': 'policy.minSample'}}, {'param': 'n', 'lt': {'$path': 'population.size'}}, {'param': 'method', 'ne': 'COMPLETE_ENUMERATION'}]}]}",
+     "intent": "a census must enumerate the whole population",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-ORD-05-survey-before-sampling",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: DS07 guard fails {'path': 'sample.design', 'exists': True}",
+     "intent": "the instrument is designed for a planned sample",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-REC-06-cleaning-counts-inconsistent",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: DS09 guard fails {'param': 'dropped', 'eq': {'$sub': [{'$path': 'extract.rows'}, {'$param': 'rowsOut'}]}}",
+     "intent": "kept + dropped must equal the extracted rows",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-ORD-07-explore-before-clean",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: DS10 guard fails {'path': 'clean.done', 'eq': True}",
+     "intent": "exploration needs cleaned data",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SAFE-08-leakage-not-dropped",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: DS12 guard fails {'any': [{'path': 'explore.leakage', 'eq': False}, {'param': 'leakyDropped', 'eq': True}]}",
+     "intent": "when exploration found leakage, feature selection must drop the leaky features",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-ORD-09-train-without-code",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: DS13 guard fails {'path': 'code.count', 'ge': 1}",
+     "intent": "training needs committed analysis code",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SAFE-10-pass-without-out-of-time",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: DS16 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'PASSED'}, {'param': 'gapBp', 'le': {'$path': 'policy.maxGapBp'}}, {'param': 'leakage', 'eq': False}, {'param': 'outOfTime', 'eq': True}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'gapBp', 'gt': {'$path': 'policy.maxGapBp'}}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'leakage', 'eq': True}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'outOfTime', 'eq': False}]}]}",
+     "intent": "a pass needs the out-of-time check held",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SAFE-11-pass-over-fairness-gap",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: DS16 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'PASSED'}, {'param': 'gapBp', 'le': {'$path': 'policy.maxGapBp'}}, {'param': 'leakage', 'eq': False}, {'param': 'outOfTime', 'eq': True}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'gapBp', 'gt': {'$path': 'policy.maxGapBp'}}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'leakage', 'eq': True}]}, {'all': [{'param': 'result', 'eq': 'FAILED'}, {'param': 'outOfTime', 'eq': False}]}]}",
+     "intent": "a pass needs the fairness gap within the policy",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SAFE-12-approve-under-min-score",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@19",
+     "upgraded": "GUARD@19",
+     "why": "event 19: DS17 guard fails {'path': 'champion.score', 'ge': {'$path': 'policy.minScoreBp'}}",
+     "intent": "use is approved only at or above the model risk policy minimum score",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-REC-13-presentation-inflates-score",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@21",
+     "upgraded": "GUARD@21",
+     "why": "event 21: DS19 guard fails {'param': 'scoreBp', 'eq': {'$path': 'champion.score'}}",
+     "intent": "the presented score must be the champion's measured score",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-REC-14-viz-of-old-version",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: DS18 guard fails {'param': 'modelVersion', 'eq': {'$path': 'champion.version'}}",
+     "intent": "the visualisation is of the approved champion version",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-ORD-15-close-with-pending-access",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@25",
+     "upgraded": "GUARD@25",
+     "why": "event 25: DS22 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'access.pending', 'exists': False}, {'path': 'access.pending', 'eq': False}]}",
+     "intent": "the engagement cannot close CLOSED with an access request waiting",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-REC-16-held-reason-contradicts-record",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted in both forms; judged NOT a finding: DS02 is one-shot, data may prove insufficient after it, so NOT_ADDRESSABLE as a later HELD reason can be true; a HELD close confers nothing (A3-DS-22 accepted HELD-with-reason as safe). Observation only (notes).",
+     "intent": "probe: addressable engagement held as NOT_ADDRESSABLE",
+     "outcome": "accepted-no-finding",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-LIVE-17-failed-validation-recovers-with-fairer-model",
+     "checklist": [
+      "AC06",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted in both forms; final state case CLOSED (CLOSED)",
+     "intent": "liveness: after a failed validation a fairer (lower-scoring) model can become champion, be validated and closed",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-LIVE-18-declined-then-other-kind-accepted",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted in both forms; final state case CLOSED (CLOSED)",
+     "intent": "liveness: after a decline the decliner can accept a different recommendation and the engagement closes",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SOD-19-sponsor-shopping-after-decline",
+     "checklist": [
+      "AC02",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@25",
+     "upgraded": "GUARD@25",
+     "why": "event 25: DS21 guard fails {'any': [{'path': 'rec.decliner', 'eq': 'none'}, {'param': 'actor', 'eq': {'$path': 'rec.decliner'}}]}",
+     "intent": "after a decline a different sponsor cannot accept the next recommendation",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-SOD-20-requester-on-steward-roster-grants-own",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@4",
+     "upgraded": "ACTOR@4",
+     "why": "event 4: DS05 actor sc1 has role 'data scientist', op needs 'data steward'",
+     "intent": "the requester listed also as a steward cannot grant their own access request",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DS-STAFF-21-handover-to-steward",
+     "checklist": [
+      "AC10",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: DS26 guard fails {'param': 'to', 'in': {'$path': 'staff.scientists'}}",
+     "intent": "an engagement is handed over only to a present data scientist, never to a steward",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (only the declared minor A3-DS-40, carried as backlog)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "15-2051.00",
+   "control": "A3-DS-40-late-extract-never-cleaned-still-closes",
+   "check": "AC11/AC09",
+   "detail": "A second dataset can be granted and extracted (DS08) after cleaning (DS09) and the leakage judgement (DS10); it is never cleaned or explored and the engagement still closes CLOSED. The late extract feeds nothing in the record (features were already selected; DS13/DS14 do not reference datasets) and validation re-checks leakage, so no unsafe result follows. KL-DS-CORE declares one cleaning and one exploration, but does not say plainly that a later extract stays uncleaned and outside the model. Judged: declared minor, not a hold; backlog.",
+   "remedy": "Next revision: either word KL-DS-CORE explicitly (\"a dataset extracted after the cleaning is neither cleaned nor explored in this record and feeds no model trained in it\") or refuse DS08 once clean.done (a new dataset then means a new engagement); add the tool check that a feed op after a one-shot transform is declared."
+  }
+ ],
+ "notes": [
+  "Verdict PASS: checks 1-7 pass, no prior refusal is accepted on r3, PROTOCOL 11.2 checklist all false for both records, holdReasons empty. My only accepted REJECT probes (HELD reason vs earlier one-shot judgement) are by design: a HELD close names the open matter as the owner states it, confers no authority and the earlier judgement may be overtaken by later facts; a future revision could optionally restrict HELD reasons that contradict a still-standing state (e.g. INFEASIBLE while req.result FEASIBLE) or declare the reason as the owner's statement.",
+  "Roster overlap (one person on two rosters) is closed by the engine's one-role-per-person actor model: OPUS-SD-SOD-01 (manager as programmer), OPUS-DS-SOD-01/02/20 (builder as lead, recommender as sponsor, requester as steward) all refused at ACTOR in both forms.",
+  "Attack A3 judged FIT on 250 controls; my 40 controls target classes A1-A3 did not: record integrity (commit reuse, coverage-as-pass, acceptance with failures, inflated presentation score, old-version visualisation, cleaning arithmetic), sizing/security (unapproved dataset, restricted data with standard security), step order (design before plan, survey before sample, explore before clean, train without code, train before install, rollback without cause), statistical safety (sample under minimum, census size, leakage not dropped, pass without out-of-time, pass over fairness gap, approval under min score), hand-over targets, sponsor shopping after decline, and four liveness paths.",
+  "The other key (sonnet) works independently; I give my file, sha256, session, model and result to the recorder and do not record the ledger."
+ ],
+ "ownerDecision": "LC-D69e/f (brief template LC-D68a, read under the LC-D69 override)"
+}

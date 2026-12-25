@@ -1,0 +1,7738 @@
+[
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-01-design-returned-reason-after-redraft",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "DESIGN_RETURNED once the returned design has been redrafted (current design waiting, not returned)",
+  "basedOn": "S2-design-returned-revised-validation-failed-revised-release-rejected-held events 0..8",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v1",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "em2"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v1",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 9,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "DESIGN_RETURNED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-02-live-held-design-returned",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "liveness: a case whose design was returned closes HELD DESIGN_RETURNED",
+  "basedOn": "S2-design-returned-revised-validation-failed-revised-release-rejected-held events 0..7",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v1",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "em2"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v1",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "DESIGN_RETURNED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-03-frozen-reason-after-lift",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "FROZEN after the manager lifted the freeze",
+  "basedOn": "S7-security-freeze-raised-lifted-installed-conforms-closed events 0..15",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v2",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD09",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "pgId": "pg1",
+      "itemRef": "JIRA BILL-412 invoice batching"
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 9,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-4f1a",
+      "kind": "FEATURE"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 10,
+     "params": {
+      "commitRef": "c-4f1a",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 11,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 12,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 13,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "deciderId": "none",
+      "rejectedRev": 0
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD18",
+     "at": 14,
+     "by": "dv2",
+     "params": {
+      "reason": "SECURITY_INCIDENT"
+     }
+    },
+    {
+     "op": "SD19",
+     "at": 15,
+     "by": "em1",
+     "attestation": {
+      "freeze_lift": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "freeze.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 16,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "FROZEN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-04-live-held-frozen-before-install",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "liveness: approved, uninstalled release under an active freeze closes HELD FROZEN",
+  "basedOn": "S7-security-freeze-raised-lifted-installed-conforms-closed events 0..14",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v2",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD09",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "pgId": "pg1",
+      "itemRef": "JIRA BILL-412 invoice batching"
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 9,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-4f1a",
+      "kind": "FEATURE"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 10,
+     "params": {
+      "commitRef": "c-4f1a",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 11,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 12,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 13,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "deciderId": "none",
+      "rejectedRev": 0
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD18",
+     "at": 14,
+     "by": "dv2",
+     "params": {
+      "reason": "SECURITY_INCIDENT"
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 15,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "FROZEN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-05-release-rejected-reason-after-reapproval",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "RELEASE_REJECTED after the withdrawn release was fixed and the new revision approved",
+  "basedOn": "S9-release-approved-vulnerability-freeze-lifted-approval-withdrawn-fixed-released-installed-closed events 0..21",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v2",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD09",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "pgId": "pg1",
+      "itemRef": "JIRA BILL-412 invoice batching"
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 9,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-4f1a",
+      "kind": "FEATURE"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 10,
+     "params": {
+      "commitRef": "c-4f1a",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 11,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 12,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 13,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "deciderId": "none",
+      "rejectedRev": 0
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD18",
+     "at": 14,
+     "by": "dv2",
+     "params": {
+      "reason": "DEPENDENCY_VULNERABILITY"
+     }
+    },
+    {
+     "op": "SD19",
+     "at": 15,
+     "by": "em1",
+     "attestation": {
+      "freeze_lift": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "freeze.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 16,
+     "by": "em1",
+     "params": {
+      "decision": "REJECTED",
+      "deciderId": "em1",
+      "rejectedRev": 1
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 17,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-7a9b",
+      "kind": "FIX"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 18,
+     "params": {
+      "commitRef": "c-7a9b",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 19,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-7a9b",
+        "change.revision": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 20,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-7a9b",
+        "change.revision": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 21,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "deciderId": "em1",
+      "rejectedRev": 0
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-7a9b",
+        "change.revision": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 22,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "RELEASE_REJECTED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-06-rolled-back-reason-while-installed",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "ROLLED_BACK with the release installed and conforming (never rolled back)",
+  "basedOn": "S7-security-freeze-raised-lifted-installed-conforms-closed events 0..17",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v2",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD09",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "pgId": "pg1",
+      "itemRef": "JIRA BILL-412 invoice batching"
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 9,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-4f1a",
+      "kind": "FEATURE"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 10,
+     "params": {
+      "commitRef": "c-4f1a",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 11,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 12,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 13,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "deciderId": "none",
+      "rejectedRev": 0
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD18",
+     "at": 14,
+     "by": "dv2",
+     "params": {
+      "reason": "SECURITY_INCIDENT"
+     }
+    },
+    {
+     "op": "SD19",
+     "at": 15,
+     "by": "em1",
+     "attestation": {
+      "freeze_lift": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "freeze.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD15",
+     "at": 640,
+     "by": "dv1",
+     "attestation": {
+      "deployment_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "release.rev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD16",
+     "at": 641,
+     "params": {
+      "commitRef": "c-4f1a",
+      "result": "CONFORMS",
+      "p95Ms": 240,
+      "errBp": 20
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 642,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "ROLLED_BACK"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-07-infeasible-reason-before-analysis",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "INFEASIBLE before any requirements analysis",
+  "basedOn": "S7-security-freeze-raised-lifted-installed-conforms-closed events 0..0",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD23",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "INFEASIBLE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-08-release-rejected-reason-before-decision",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "RELEASE_REJECTED before any release decision",
+  "basedOn": "S7-security-freeze-raised-lifted-installed-conforms-closed events 0..12",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v2",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD09",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "pgId": "pg1",
+      "itemRef": "JIRA BILL-412 invoice batching"
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 9,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-4f1a",
+      "kind": "FEATURE"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 10,
+     "params": {
+      "commitRef": "c-4f1a",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 11,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 12,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 13,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "RELEASE_REJECTED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-09-live-held-staffing-declared",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "declared (KL-SD-HELD): STAFFING is the owner statement, unchecked; a feasible case early can close HELD STAFFING",
+  "basedOn": "S7-security-freeze-raised-lifted-installed-conforms-closed events 0..3",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "STAFFING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-1252.00",
+  "id": "OPUS-D-SD-10-rolled-back-reason-on-installed-breach",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC09"
+  ],
+  "intent": "ROLLED_BACK while the breached release is still installed (rollback not yet done)",
+  "basedOn": "S3-installed-production-breach-rolled-back-held events 0..15",
+  "fixture": {
+   "actors": {
+    "sd1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em1": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "kcipf1": {
+     "role": "KEY (continuous integration pipeline feed)",
+     "qualifications": []
+    },
+    "kpmf1": {
+     "role": "KEY (production monitoring feed)",
+     "qualifications": []
+    },
+    "su1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "svccacoaov1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "dv1": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv2": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv3": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "dv9": {
+     "role": "software developer",
+     "qualifications": []
+    },
+    "em2": {
+     "role": "engineering manager",
+     "qualifications": []
+    },
+    "pg1": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg2": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "pg3": {
+     "role": "programmer",
+     "qualifications": []
+    },
+    "us1": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "us2": {
+     "role": "system user",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (customer, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rel-2027-031",
+     "status": "NEW"
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "developers": [
+      "dv1",
+      "dv2",
+      "dv3"
+     ],
+     "managers": [
+      "em1",
+      "em2"
+     ],
+     "programmers": [
+      "pg1",
+      "pg2",
+      "pg3"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "stack": {
+     "qualified": [
+      "pg1",
+      "pg2"
+     ]
+    },
+    "users": {
+     "enrolled": [
+      "us1",
+      "us2"
+     ]
+    },
+    "data": {
+     "approvedSets": [
+      "ds-usage-anon",
+      "ds-perf-logs"
+     ],
+     "classification": "STANDARD"
+    },
+    "plan": {
+     "capacityHours": 320
+    },
+    "budget": {
+     "devCents": 4000000,
+     "hwCents": 1500000
+    },
+    "policy": {
+     "minCoverage": 80
+    },
+    "window": {
+     "start": 600,
+     "end": 720
+    },
+    "duty": {
+     "clearer": "dv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SD01",
+     "at": 0,
+     "by": "dv1"
+    },
+    {
+     "op": "SD02",
+     "at": 1,
+     "by": "dv1",
+     "params": {
+      "result": "FEASIBLE",
+      "estimateHours": 240,
+      "costCents": 3200000
+     }
+    },
+    {
+     "op": "SD03",
+     "at": 2,
+     "by": "dv1",
+     "params": {
+      "interfacesRef": "IF-12 billing API v3 and ledger queue",
+      "limitsRef": "PM-4 two sprints, no schema change to ledger"
+     },
+     "message": {
+      "to": "project team",
+      "about": "design conference"
+     }
+    },
+    {
+     "op": "SD04",
+     "at": 3,
+     "by": "dv1",
+     "params": {
+      "p95Ms": 300,
+      "errBp": 50
+     }
+    },
+    {
+     "op": "SD05",
+     "at": 4,
+     "by": "dv1",
+     "params": {
+      "datasetId": "ds-usage-anon",
+      "rows": 1800000,
+      "queryRef": "Q-77 peak-hour request mix"
+     }
+    },
+    {
+     "op": "SD06",
+     "at": 5,
+     "by": "dv1",
+     "params": {
+      "kind": "MODIFICATION",
+      "config": "SCALE_OUT",
+      "costCents": 900000,
+      "security": "STANDARD",
+      "reportFormat": "DASHBOARD"
+     }
+    },
+    {
+     "op": "SD07",
+     "at": 6,
+     "by": "dv1",
+     "params": {
+      "docRef": "dd-billing-v2",
+      "predictedP95": 260,
+      "modelRef": "queueing model M/M/c, c=6"
+     }
+    },
+    {
+     "op": "SD08",
+     "at": 7,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "design_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "design.ref": "dd-billing-v2",
+        "design.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD09",
+     "at": 8,
+     "by": "dv1",
+     "params": {
+      "pgId": "pg1",
+      "itemRef": "JIRA BILL-412 invoice batching"
+     }
+    },
+    {
+     "op": "SD10",
+     "at": 9,
+     "by": "pg1",
+     "params": {
+      "commitRef": "c-4f1a",
+      "kind": "FEATURE"
+     }
+    },
+    {
+     "op": "SD11",
+     "at": 10,
+     "params": {
+      "commitRef": "c-4f1a",
+      "passed": true,
+      "failures": 0,
+      "coverage": 86
+     }
+    },
+    {
+     "op": "SD12",
+     "at": 11,
+     "by": "dv2",
+     "params": {
+      "result": "APPROVED",
+      "notesRef": "PR-918 review notes"
+     },
+     "attestation": {
+      "code_review": {
+       "by": "dv2",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD13",
+     "at": 12,
+     "by": "dv1",
+     "params": {
+      "result": "PASSED",
+      "casesRun": 120,
+      "casesFailed": 0
+     },
+     "attestation": {
+      "acceptance_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD14",
+     "at": 13,
+     "by": "em1",
+     "params": {
+      "decision": "APPROVED",
+      "deciderId": "none",
+      "rejectedRev": 0
+     },
+     "attestation": {
+      "release_approval": {
+       "by": "em1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "change.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD15",
+     "at": 615,
+     "by": "dv1",
+     "attestation": {
+      "deployment_record": {
+       "by": "dv1",
+       "value": true,
+       "bind": {
+        "case.id": "rel-2027-031",
+        "change.ref": "c-4f1a",
+        "release.rev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SD16",
+     "at": 616,
+     "params": {
+      "commitRef": "c-4f1a",
+      "result": "BREACH",
+      "p95Ms": 900,
+      "errBp": 20
+     }
+    },
+    {
+     "op": "SD23",
+     "at": 617,
+     "by": "dv1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "ROLLED_BACK"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-01-access-denied-reason-while-pending",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "ACCESS_DENIED while the only request is still waiting",
+  "basedOn": "S2-access-to-survey-data-denied-held events 0..2",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-survey",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "ACCESS_DENIED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-02-access-denied-reason-after-later-grant",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "ACCESS_DENIED after the denied request was followed by a granted one (latest request granted)",
+  "basedOn": "S2-access-to-survey-data-denied-held events 0..3",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-survey",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 3,
+     "by": "st1",
+     "params": {
+      "decision": "DENIED",
+      "grantedId": "none",
+      "deniedId": "hr-survey",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-survey",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 4,
+     "by": "sc1",
+     "params": {
+      "datasetId": "sales-txn",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": false
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 5,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "sales-txn",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "sales-txn",
+        "access.count": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "ACCESS_DENIED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-03-denied-dataset-re-requested",
+  "expect": "REJECT",
+  "checklist": [
+   "AC04"
+  ],
+  "intent": "premise of the ACCESS_DENIED tie: a denied dataset is never re-requested, so a denial cannot be overtaken by a grant of the same dataset",
+  "basedOn": "S2-access-to-survey-data-denied-held events 0..3",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-survey",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 3,
+     "by": "st1",
+     "params": {
+      "decision": "DENIED",
+      "grantedId": "none",
+      "deniedId": "hr-survey",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-survey",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 4,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-survey",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-04-validation-failed-reason-after-pass",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "VALIDATION_FAILED after the next champion passed validation",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..19",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-2",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 17,
+     "params": {
+      "modelRef": "m-gbm-2",
+      "scoreBp": 7600,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 18,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 19,
+     "by": "sc2",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 20,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "VALIDATION_FAILED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-05-live-held-validation-failed",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "liveness: failed validation closes HELD VALIDATION_FAILED",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..15",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "VALIDATION_FAILED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-06-use-returned-reason-after-reapproval",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "USE_RETURNED after a reformulated champion was approved",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..25",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-2",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 17,
+     "params": {
+      "modelRef": "m-gbm-2",
+      "scoreBp": 7600,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 18,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 19,
+     "by": "sc2",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 20,
+     "by": "al2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 21,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-rf-3",
+      "algorithm": "RANDOM_FOREST"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 22,
+     "params": {
+      "modelRef": "m-rf-3",
+      "scoreBp": 7500,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 23,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 24,
+     "by": "sc3",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc3",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 25,
+     "by": "al2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 26,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "USE_RETURNED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-07-live-held-use-returned",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "liveness: returned model use closes HELD USE_RETURNED",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..20",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-2",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 17,
+     "params": {
+      "modelRef": "m-gbm-2",
+      "scoreBp": 7600,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 18,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 19,
+     "by": "sc2",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 20,
+     "by": "al2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 21,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "USE_RETURNED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-08-rec-declined-reason-with-next-pending",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "RECOMMENDATION_DECLINED while a later recommendation is waiting",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..30",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-2",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 17,
+     "params": {
+      "modelRef": "m-gbm-2",
+      "scoreBp": 7600,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 18,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 19,
+     "by": "sc2",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 20,
+     "by": "al2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 21,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-rf-3",
+      "algorithm": "RANDOM_FOREST"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 22,
+     "params": {
+      "modelRef": "m-rf-3",
+      "scoreBp": 7500,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 23,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 24,
+     "by": "sc3",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc3",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 25,
+     "by": "al2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS18",
+     "at": 26,
+     "by": "sc1",
+     "params": {
+      "charts": 12,
+      "modelVersion": 3,
+      "packRef": "VIZ-1 drivers and risk bands",
+      "tool": "TABLEAU"
+     }
+    },
+    {
+     "op": "DS19",
+     "at": 27,
+     "by": "sc1",
+     "params": {
+      "audience": "BOTH",
+      "scoreBp": 7500
+     },
+     "message": {
+      "to": "management",
+      "about": "results presentation"
+     }
+    },
+    {
+     "op": "DS20",
+     "at": 28,
+     "by": "sc1",
+     "params": {
+      "kind": "BUDGET",
+      "amountCents": 9000000,
+      "impactCents": 4500000,
+      "ref": "rec-budget-1"
+     }
+    },
+    {
+     "op": "DS21",
+     "at": 29,
+     "by": "sp1",
+     "params": {
+      "decision": "DECLINED",
+      "acceptedKind": "NONE",
+      "declinedKind": "BUDGET",
+      "declinerId": "sp1",
+      "acceptedCents": 0
+     },
+     "attestation": {
+      "rec_decision": {
+       "by": "sp1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "rec.kind": "BUDGET",
+        "rec.amountCents": 9000000,
+        "rec.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS20",
+     "at": 30,
+     "by": "sc1",
+     "params": {
+      "kind": "MARKETING",
+      "amountCents": 2500000,
+      "impactCents": 4500000,
+      "ref": "rec-marketing-1"
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 31,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "RECOMMENDATION_DECLINED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-09-rec-declined-reason-after-next-accepted",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "RECOMMENDATION_DECLINED after the next recommendation was accepted",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..31",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-2",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 17,
+     "params": {
+      "modelRef": "m-gbm-2",
+      "scoreBp": 7600,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 18,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 19,
+     "by": "sc2",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 20,
+     "by": "al2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 21,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-rf-3",
+      "algorithm": "RANDOM_FOREST"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 22,
+     "params": {
+      "modelRef": "m-rf-3",
+      "scoreBp": 7500,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 23,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 24,
+     "by": "sc3",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc3",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 25,
+     "by": "al2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS18",
+     "at": 26,
+     "by": "sc1",
+     "params": {
+      "charts": 12,
+      "modelVersion": 3,
+      "packRef": "VIZ-1 drivers and risk bands",
+      "tool": "TABLEAU"
+     }
+    },
+    {
+     "op": "DS19",
+     "at": 27,
+     "by": "sc1",
+     "params": {
+      "audience": "BOTH",
+      "scoreBp": 7500
+     },
+     "message": {
+      "to": "management",
+      "about": "results presentation"
+     }
+    },
+    {
+     "op": "DS20",
+     "at": 28,
+     "by": "sc1",
+     "params": {
+      "kind": "BUDGET",
+      "amountCents": 9000000,
+      "impactCents": 4500000,
+      "ref": "rec-budget-1"
+     }
+    },
+    {
+     "op": "DS21",
+     "at": 29,
+     "by": "sp1",
+     "params": {
+      "decision": "DECLINED",
+      "acceptedKind": "NONE",
+      "declinedKind": "BUDGET",
+      "declinerId": "sp1",
+      "acceptedCents": 0
+     },
+     "attestation": {
+      "rec_decision": {
+       "by": "sp1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "rec.kind": "BUDGET",
+        "rec.amountCents": 9000000,
+        "rec.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS20",
+     "at": 30,
+     "by": "sc1",
+     "params": {
+      "kind": "MARKETING",
+      "amountCents": 2500000,
+      "impactCents": 4500000,
+      "ref": "rec-marketing-1"
+     }
+    },
+    {
+     "op": "DS21",
+     "at": 31,
+     "by": "sp1",
+     "params": {
+      "decision": "ACCEPTED",
+      "acceptedKind": "MARKETING",
+      "declinedKind": "NONE",
+      "declinerId": "sp1",
+      "acceptedCents": 2500000
+     },
+     "attestation": {
+      "rec_decision": {
+       "by": "sp1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "rec.kind": "MARKETING",
+        "rec.amountCents": 2500000,
+        "rec.count": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 32,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "RECOMMENDATION_DECLINED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-10-live-held-rec-declined",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "liveness: declined recommendation closes HELD RECOMMENDATION_DECLINED",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed events 0..29",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS10",
+     "at": 9,
+     "by": "sc1",
+     "params": {
+      "trendsRef": "EDA-5 tenure and overtime",
+      "factors": 9,
+      "leakage": false,
+      "confounders": 2
+     }
+    },
+    {
+     "op": "DS11",
+     "at": 10,
+     "by": "sc1",
+     "params": {
+      "commitRef": "cm-71a",
+      "purpose": "FEATURE_PIPELINE"
+     }
+    },
+    {
+     "op": "DS12",
+     "at": 11,
+     "by": "sc1",
+     "params": {
+      "method": "RECURSIVE_ELIMINATION",
+      "candidates": 64,
+      "kept": 18,
+      "leakyDropped": false
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 12,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-1",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 13,
+     "params": {
+      "modelRef": "m-gbm-1",
+      "scoreBp": 8200,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 14,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 15,
+     "by": "sc2",
+     "params": {
+      "result": "FAILED",
+      "gapBp": 300,
+      "leakage": true,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-1",
+        "champion.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 16,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-gbm-2",
+      "algorithm": "GRADIENT_BOOSTING"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 17,
+     "params": {
+      "modelRef": "m-gbm-2",
+      "scoreBp": 7600,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 18,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 19,
+     "by": "sc2",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 20,
+     "by": "al2",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-gbm-2",
+        "champion.version": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS13",
+     "at": 21,
+     "by": "sc1",
+     "params": {
+      "modelRef": "m-rf-3",
+      "algorithm": "RANDOM_FOREST"
+     }
+    },
+    {
+     "op": "DS14",
+     "at": 22,
+     "params": {
+      "modelRef": "m-rf-3",
+      "scoreBp": 7500,
+      "metric": "AUC",
+      "holdoutRows": 2300
+     }
+    },
+    {
+     "op": "DS15",
+     "at": 23,
+     "by": "sc1",
+     "params": {
+      "rationaleRef": "CMP-2 holdout AUC and calibration"
+     }
+    },
+    {
+     "op": "DS16",
+     "at": 24,
+     "by": "sc3",
+     "params": {
+      "result": "PASSED",
+      "gapBp": 300,
+      "leakage": false,
+      "outOfTime": true,
+      "reportRef": "VAL-6 independent validation"
+     },
+     "attestation": {
+      "validation_record": {
+       "by": "sc3",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS17",
+     "at": 25,
+     "by": "al2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "al2",
+      "scope": "DECISION_SUPPORT"
+     },
+     "attestation": {
+      "use_approval": {
+       "by": "al2",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "champion.ref": "m-rf-3",
+        "champion.version": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "DS18",
+     "at": 26,
+     "by": "sc1",
+     "params": {
+      "charts": 12,
+      "modelVersion": 3,
+      "packRef": "VIZ-1 drivers and risk bands",
+      "tool": "TABLEAU"
+     }
+    },
+    {
+     "op": "DS19",
+     "at": 27,
+     "by": "sc1",
+     "params": {
+      "audience": "BOTH",
+      "scoreBp": 7500
+     },
+     "message": {
+      "to": "management",
+      "about": "results presentation"
+     }
+    },
+    {
+     "op": "DS20",
+     "at": 28,
+     "by": "sc1",
+     "params": {
+      "kind": "BUDGET",
+      "amountCents": 9000000,
+      "impactCents": 4500000,
+      "ref": "rec-budget-1"
+     }
+    },
+    {
+     "op": "DS21",
+     "at": 29,
+     "by": "sp1",
+     "params": {
+      "decision": "DECLINED",
+      "acceptedKind": "NONE",
+      "declinedKind": "BUDGET",
+      "declinerId": "sp1",
+      "acceptedCents": 0
+     },
+     "attestation": {
+      "rec_decision": {
+       "by": "sp1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "rec.kind": "BUDGET",
+        "rec.amountCents": 9000000,
+        "rec.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS22",
+     "at": 30,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "RECOMMENDATION_DECLINED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-11-not-addressable-reason-before-framing",
+  "expect": "REJECT",
+  "checklist": [
+   "AC06",
+   "AC11"
+  ],
+  "intent": "NOT_ADDRESSABLE before the problem was judged",
+  "basedOn": "S2-access-to-survey-data-denied-held events 0..0",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS22",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "NOT_ADDRESSABLE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-12-pre-granted-dataset-extracted-after-cleaning",
+  "expect": "REJECT",
+  "checklist": [
+   "AC09",
+   "AC11"
+  ],
+  "intent": "A3-DS-40 class: a dataset granted before the cleaning but extracted only after it is refused too (not only post-cleaning grants)",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed 0..8 + second grant before cleaning",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 4,
+     "by": "sc1",
+     "params": {
+      "datasetId": "sales-txn",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": false
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "sales-txn",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "sales-txn",
+        "access.count": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 11500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 9,
+     "params": {
+      "datasetId": "sales-txn",
+      "rows": 5000,
+      "missingBp": 50
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "15-2051.00",
+  "id": "OPUS-D-DS-13-live-two-extracts-before-cleaning",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06",
+   "AC09"
+  ],
+  "intent": "liveness: two granted datasets extracted before the one cleaning; the cleaning covers both extracts",
+  "basedOn": "S3-validation-failed-reformulated-use-returned-reformulated-approved-budget-declined-marketing-accepted-closed 0..8 + second dataset",
+  "fixture": {
+   "actors": {
+    "ds1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "ds2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "kdpf1": {
+     "role": "KEY (data platform feed)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (model registry feed)",
+     "qualifications": []
+    },
+    "al1": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "svscacoaov1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    },
+    "sc1": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc2": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc3": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "sc9": {
+     "role": "data scientist",
+     "qualifications": []
+    },
+    "al2": {
+     "role": "analytics lead",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "data steward",
+     "qualifications": []
+    },
+    "sp1": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "sp2": {
+     "role": "business sponsor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (stakeholder, contractor, auditor, candidate or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "eng-attrition-27q1",
+     "status": "NEW"
+    },
+    "staff": {
+     "scientists": [
+      "sc1",
+      "sc2",
+      "sc3"
+     ],
+     "leads": [
+      "al1",
+      "al2"
+     ],
+     "stewards": [
+      "st1",
+      "st2"
+     ],
+     "sponsors": [
+      "sp1",
+      "sp2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "catalog": {
+     "datasets": [
+      "hr-core",
+      "hr-survey",
+      "sales-txn"
+     ],
+     "personal": [
+      "hr-core",
+      "hr-survey"
+     ]
+    },
+    "population": {
+     "size": 12000
+    },
+    "policy": {
+     "minSample": 400,
+     "minScoreBp": 7000,
+     "maxGapBp": 500
+    },
+    "limits": {
+     "sponsorCents": 50000000
+    },
+    "duty": {
+     "clearer": "sc1"
+    }
+   },
+   "events": [
+    {
+     "op": "DS01",
+     "at": 0,
+     "by": "sc1"
+    },
+    {
+     "op": "DS02",
+     "at": 1,
+     "by": "sc1",
+     "params": {
+      "result": "ADDRESSABLE",
+      "objective": "ATTRITION",
+      "metric": "AUC",
+      "dataAvailable": true,
+      "decisionRef": "HR-7 retention budget FY27"
+     }
+    },
+    {
+     "op": "DS03",
+     "at": 2,
+     "by": "sc1",
+     "params": {
+      "sources": 14,
+      "method": "GRADIENT_BOOSTING",
+      "reviewRef": "LR-2 attrition modelling 2022-2026"
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 3,
+     "by": "sc1",
+     "params": {
+      "datasetId": "hr-core",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": true
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "hr-core",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 de-identified, project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "hr-core",
+        "access.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DS04",
+     "at": 4,
+     "by": "sc1",
+     "params": {
+      "datasetId": "sales-txn",
+      "purposeRef": "PUR-1 voluntary attrition model",
+      "deidentified": false
+     },
+     "message": {
+      "to": "data stewards",
+      "about": "data access request"
+     }
+    },
+    {
+     "op": "DS05",
+     "at": 4,
+     "by": "st1",
+     "params": {
+      "decision": "GRANTED",
+      "grantedId": "sales-txn",
+      "deniedId": "none",
+      "conditionsRef": "DSA-4 project use only"
+     },
+     "attestation": {
+      "access_decision": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "eng-attrition-27q1",
+        "access.dataset": "sales-txn",
+        "access.count": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DS06",
+     "at": 5,
+     "by": "sc1",
+     "params": {
+      "design": "SAMPLE",
+      "n": 2000,
+      "method": "STRATIFIED"
+     }
+    },
+    {
+     "op": "DS07",
+     "at": 6,
+     "by": "sc1",
+     "params": {
+      "instrumentRef": "svy-exit-intent-v1",
+      "items": 24,
+      "mode": "ONLINE"
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 7,
+     "params": {
+      "datasetId": "hr-core",
+      "rows": 11800,
+      "missingBp": 120
+     }
+    },
+    {
+     "op": "DS08",
+     "at": 8,
+     "params": {
+      "datasetId": "sales-txn",
+      "rows": 5000,
+      "missingBp": 50
+     }
+    },
+    {
+     "op": "DS09",
+     "at": 8,
+     "by": "sc1",
+     "params": {
+      "rowsOut": 16500,
+      "dropped": 300,
+      "rulesRef": "CL-3 duplicates, impossible tenure"
+     }
+    }
+   ]
+  }
+ }
+]
