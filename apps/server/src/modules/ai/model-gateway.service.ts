@@ -16,6 +16,12 @@ import {
   traceGatewayAttemptUsage,
   type GatewayTraceMeta,
 } from './model-gateway-trace.helper';
+import { FederatedInferenceAdapter } from './federated-inference.adapter';
+import {
+  buildFederatedFabricStatus,
+  dispatchViaFederatedAdapter,
+  isFederatedAdapterConfigured,
+} from './federated-gateway-bridge';
 
 /**
  * RR-PROMPT-CACHE-PREFIX: Anthropic's prompt caching requires >= 1,024 tokens
@@ -794,6 +800,7 @@ export class ModelGatewayService {
     private readonly llmCost: LLMCostService,
     private readonly langfuse: LangfuseService,
     @Optional() @Inject(MODEL_LIFECYCLE_CATALOG_TOKEN) lifecycleCatalog?: readonly ModelLifecycleEntry[],
+    @Optional() @Inject(FederatedInferenceAdapter) private readonly federatedAdapter?: FederatedInferenceAdapter,
   ) {
     this.lifecycleCatalog = lifecycleCatalog ?? MODEL_LIFECYCLE_CATALOG;
     // A MISSING KEY MUST NOT TAKE THE WHOLE SERVER DOWN.
@@ -867,7 +874,7 @@ export class ModelGatewayService {
       configured: !!process.env.NATIVE_AI_API_KEY,
     });
     this.providerClients.set('ollama', {
-      configured: !!process.env.OLLAMA_BASE_URL,
+      configured: !!process.env.OLLAMA_BASE_URL || isFederatedAdapterConfigured(this.federatedAdapter),
     });
     this.providerClients.set('openrouter', {
       configured: !!process.env.OPENROUTER_API_KEY,
@@ -2560,12 +2567,15 @@ export class ModelGatewayService {
     } else if (provider === 'native') {
       configured = !!(preferences.byokNative || process.env.NATIVE_AI_API_KEY || process.env.KEYFLOW_NATIVE_AI_URL);
     } else if (provider === 'ollama') {
-      configured = !!process.env.OLLAMA_BASE_URL;
+      configured = !!process.env.OLLAMA_BASE_URL || isFederatedAdapterConfigured(this.federatedAdapter);
     } else if (provider === 'openrouter') {
       configured = !!process.env.OPENROUTER_API_KEY;
     } else if (provider === 'opensource') {
       const resolved = this.resolveOpensourceAlias('opensource', 'configured');
-      configured = resolved === 'openrouter' ? !!process.env.OPENROUTER_API_KEY : !!process.env.OLLAMA_BASE_URL;
+      configured =
+        resolved === 'openrouter'
+          ? !!process.env.OPENROUTER_API_KEY
+          : !!process.env.OLLAMA_BASE_URL || isFederatedAdapterConfigured(this.federatedAdapter);
     }
 
     return configured;
@@ -3528,11 +3538,18 @@ export class ModelGatewayService {
     return this.callOpenAiCompatDirect(client, messages, model, request);
   }
 
+  getFederatedFabricStatus() {
+    return buildFederatedFabricStatus(this.federatedAdapter);
+  }
+
   private async callOllama(
     messages: GatewayMessage[],
     model: string,
     request: GatewayRequest,
   ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
+    if (isFederatedAdapterConfigured(this.federatedAdapter)) {
+      return dispatchViaFederatedAdapter(this.federatedAdapter, messages, model, request);
+    }
     const ollamaBase = process.env.OLLAMA_BASE_URL;
     if (!ollamaBase) {
       throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');

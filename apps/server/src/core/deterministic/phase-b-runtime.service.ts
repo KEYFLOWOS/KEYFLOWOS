@@ -175,6 +175,10 @@ export class DeterministicRuntimeService {
     return this.computeClient.simulateQueue(input);
   }
 
+  planEventCashflow(input: Parameters<ComputeSidecarClient['planEventCashflow']>[0]) {
+    return this.computeClient.planEventCashflow(input);
+  }
+
   signPlanClearance(input: Parameters<typeof signPlanClearanceEnvelope>[0]) {
     return signPlanClearanceEnvelope(input);
   }
