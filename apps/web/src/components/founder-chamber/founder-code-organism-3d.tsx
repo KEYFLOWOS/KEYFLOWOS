@@ -4,7 +4,6 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { WebGLRecoveryHandler } from "@/components/ui/webgl-recovery-handler";
 import { PHI, fibonacciSphereOffsets } from "@/lib/key-avatar/key-geometry-math";
 import type {
   ChamberModuleCluster,
@@ -422,7 +421,6 @@ export function FounderCodeOrganism3D({
       camera={{ position: [0, 2.4, 12.2], fov: 46 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
-      <WebGLRecoveryHandler />
       <OrganismScene
         graph={graph}
         visibleModules={visibleModules}
