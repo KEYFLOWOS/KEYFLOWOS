@@ -1,0 +1,4275 @@
+[
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-01-report-claims-implemented-before-implementation",
+  "class": "report-truth",
+  "why": "progress report states an approved but unimplemented change as implemented",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI03",
+     "at": 2,
+     "by": "mg1",
+     "params": {
+      "reqRef": "req-erp-12",
+      "parties": "finance users, payroll, vendor v1, network team"
+     },
+     "message": {
+      "to": "department heads and users",
+      "about": "requirements"
+     }
+    },
+    {
+     "op": "CI04",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "subjectId": "prj-erp",
+      "result": "FEASIBLE",
+      "feasibleId": "prj-erp",
+      "costCents": 9000000,
+      "basisRef": "FS-12 sizing and licence count"
+     }
+    },
+    {
+     "op": "CI05",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "projectId": "prj-erp",
+      "dueAt": 100000,
+      "planRef": "PP-7 erp patch plan"
+     }
+    },
+    {
+     "op": "CI06",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "engId": "e1",
+      "changeRef": "chg-1042"
+     }
+    },
+    {
+     "op": "CI07",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "testResult": "PASS",
+      "testRef": "UAT-88 regression suite"
+     },
+     "attestation": {
+      "test_evidence": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI08",
+     "at": 7,
+     "by": "mg1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "change_approval": {
+       "by": "mg1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI24",
+     "at": 24,
+     "by": "mg1",
+     "params": {
+      "implemented": true,
+      "ticketsResolved": 0,
+      "ticketsOpen": 0,
+      "alerts": 0,
+      "incidents": 0
+     },
+     "message": {
+      "to": "steering committee",
+      "about": "progress report"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-02-trainee-ack-signed-by-trainer",
+  "class": "signature-identity",
+  "why": "the trainer signs the trainee acknowledgement",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI03",
+     "at": 2,
+     "by": "mg1",
+     "params": {
+      "reqRef": "req-erp-12",
+      "parties": "finance users, payroll, vendor v1, network team"
+     },
+     "message": {
+      "to": "department heads and users",
+      "about": "requirements"
+     }
+    },
+    {
+     "op": "CI04",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "subjectId": "prj-erp",
+      "result": "FEASIBLE",
+      "feasibleId": "prj-erp",
+      "costCents": 9000000,
+      "basisRef": "FS-12 sizing and licence count"
+     }
+    },
+    {
+     "op": "CI05",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "projectId": "prj-erp",
+      "dueAt": 100000,
+      "planRef": "PP-7 erp patch plan"
+     }
+    },
+    {
+     "op": "CI06",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "engId": "e1",
+      "changeRef": "chg-1042"
+     }
+    },
+    {
+     "op": "CI07",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "testResult": "PASS",
+      "testRef": "UAT-88 regression suite"
+     },
+     "attestation": {
+      "test_evidence": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI08",
+     "at": 7,
+     "by": "mg1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "change_approval": {
+       "by": "mg1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI12",
+     "at": 8,
+     "params": {
+      "ok": true,
+      "jobId": "bk-301"
+     }
+    },
+    {
+     "op": "CI13",
+     "at": 9,
+     "by": "e4",
+     "params": {
+      "passed": true,
+      "restoreRef": "RT-301 full restore to staging"
+     },
+     "attestation": {
+      "restore_test": {
+       "by": "e4",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "backup.count": 1,
+        "backup.jobId": "bk-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "CI10",
+     "at": 10,
+     "params": {
+      "userId": "u1",
+      "kind": "ACCESS"
+     }
+    },
+    {
+     "op": "CI11",
+     "at": 11,
+     "by": "e5",
+     "params": {
+      "ticketNo": 1,
+      "resolution": "FIXED"
+     }
+    },
+    {
+     "op": "CI15",
+     "at": 12,
+     "params": {
+      "severity": "HIGH",
+      "sourceId": "ids-edge-1"
+     }
+    },
+    {
+     "op": "CI16",
+     "at": 13,
+     "by": "mg1",
+     "params": {
+      "alertNo": 1,
+      "outcome": "FALSE_POSITIVE",
+      "incInc": 0
+     }
+    },
+    {
+     "op": "CI14",
+     "at": 14,
+     "by": "mg1",
+     "params": {
+      "revokeId": "none",
+      "reviewRef": "AR-Q1 privileged accounts"
+     }
+    },
+    {
+     "op": "CI17",
+     "at": 15,
+     "by": "mg1",
+     "params": {
+      "kind": "BACKUP",
+      "docRef": "pol-backup-3",
+      "contentHash": "a1b2c3"
+     }
+    },
+    {
+     "op": "CI18",
+     "at": 16,
+     "by": "dr1",
+     "params": {
+      "decision": "APPROVED",
+      "approvedRef": "pol-backup-3",
+      "returnedHash": "none"
+     },
+     "attestation": {
+      "policy_approval": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "pol.ref": "pol-backup-3",
+        "pol.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI21",
+     "at": 17,
+     "by": "mg1",
+     "params": {
+      "kind": "UPGRADE",
+      "subjectId": "prj-erp",
+      "amountCents": 9000000,
+      "ref": "prp-prj-erp"
+     }
+    },
+    {
+     "op": "CI22",
+     "at": 18,
+     "by": "dr2",
+     "params": {
+      "decision": "APPROVED",
+      "approvedSubject": "prj-erp",
+      "declinedSubject": "none",
+      "approvedItem": "prj-erp",
+      "budgetOk": false,
+      "upgradeItem": "prj-erp",
+      "upgradeCents": 9000000
+     },
+     "attestation": {
+      "proposal_decision": {
+       "by": "dr2",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "prop.ref": "prp-prj-erp",
+        "prop.amountCents": 9000000
+       }
+      }
+     }
+    },
+    {
+     "op": "CI19",
+     "at": 19,
+     "by": "v1",
+     "params": {
+      "amountCents": 4200000,
+      "itemId": "prj-erp"
+     },
+     "attestation": {
+      "vendor_quote": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "quote.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI19",
+     "at": 20,
+     "by": "v1",
+     "params": {
+      "amountCents": 4100000,
+      "itemId": "prj-erp"
+     },
+     "attestation": {
+      "vendor_quote": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "quote.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI20",
+     "at": 21,
+     "by": "mg1",
+     "params": {
+      "poNo": "po-7731",
+      "vendorId": "v1",
+      "amountCents": 4100000,
+      "itemId": "prj-erp"
+     },
+     "approval": {
+      "by": "dr3",
+      "value": true
+     }
+    },
+    {
+     "op": "CI09",
+     "at": 22,
+     "by": "e2",
+     "attestation": {
+      "implementation_record": {
+       "by": "e2",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.approvedRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI23",
+     "at": 23,
+     "by": "mg1",
+     "params": {
+      "varianceCents": 25900000
+     }
+    },
+    {
+     "op": "CI24",
+     "at": 24,
+     "by": "mg1",
+     "params": {
+      "implemented": true,
+      "ticketsResolved": 1,
+      "ticketsOpen": 0,
+      "alerts": 1,
+      "incidents": 0
+     },
+     "message": {
+      "to": "steering committee",
+      "about": "progress report"
+     }
+    },
+    {
+     "op": "CI25",
+     "at": 25,
+     "by": "mg1",
+     "params": {
+      "candidateId": "cand1",
+      "decision": "SELECTED",
+      "selectedId": "cand1",
+      "interviewRef": "INT-21 structured interview",
+      "panelId": "e6"
+     },
+     "attestation": {
+      "interview_panel": {
+       "by": "e6",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "hire.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI26",
+     "at": 26,
+     "by": "e3",
+     "params": {
+      "traineeId": "e1",
+      "course": "PROD_ACCESS",
+      "passed": true,
+      "prodId": "e1"
+     },
+     "attestation": {
+      "trainer_signoff": {
+       "by": "e3",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1"
+       }
+      },
+      "trainee_ack": {
+       "by": "e3",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-03-handover-to-conflicted-manager",
+  "class": "handover-eligibility",
+  "why": "the director hands the period to a manager on the conflict register",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "mg2"
+     ],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI31",
+     "at": 3,
+     "by": "dr1",
+     "params": {
+      "to": "mg2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-04-escalated-allclear-one-minute-early",
+  "class": "timer-boundary",
+  "why": "director escalates 14 minutes after the latest call while the duty manager is available",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI34",
+     "at": 10,
+     "by": "svucvtcoaov1",
+     "message": {
+      "to": "emergency services",
+      "about": "person collapsed at the help desk"
+     }
+    },
+    {
+     "op": "CI35",
+     "at": 24,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-05-escalated-allclear-at-15-minutes",
+  "class": "timer-boundary",
+  "why": "director may clear at exactly 15 minutes",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI34",
+     "at": 10,
+     "by": "svucvtcoaov1",
+     "message": {
+      "to": "emergency services",
+      "about": "person collapsed at the help desk"
+     }
+    },
+    {
+     "op": "CI35",
+     "at": 25,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-06-approval-ceiling-raised-above-proposal",
+  "class": "approval-amount-binding",
+  "why": "director approval records a quote ceiling above the proposed amount",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI03",
+     "at": 2,
+     "by": "mg1",
+     "params": {
+      "reqRef": "req-erp-12",
+      "parties": "finance users, payroll, vendor v1, network team"
+     },
+     "message": {
+      "to": "department heads and users",
+      "about": "requirements"
+     }
+    },
+    {
+     "op": "CI04",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "subjectId": "prj-erp",
+      "result": "FEASIBLE",
+      "feasibleId": "prj-erp",
+      "costCents": 9000000,
+      "basisRef": "FS-12 sizing and licence count"
+     }
+    },
+    {
+     "op": "CI05",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "projectId": "prj-erp",
+      "dueAt": 100000,
+      "planRef": "PP-7 erp patch plan"
+     }
+    },
+    {
+     "op": "CI06",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "engId": "e1",
+      "changeRef": "chg-1042"
+     }
+    },
+    {
+     "op": "CI07",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "testResult": "PASS",
+      "testRef": "UAT-88 regression suite"
+     },
+     "attestation": {
+      "test_evidence": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI08",
+     "at": 7,
+     "by": "mg1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "change_approval": {
+       "by": "mg1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI12",
+     "at": 8,
+     "params": {
+      "ok": true,
+      "jobId": "bk-301"
+     }
+    },
+    {
+     "op": "CI13",
+     "at": 9,
+     "by": "e4",
+     "params": {
+      "passed": true,
+      "restoreRef": "RT-301 full restore to staging"
+     },
+     "attestation": {
+      "restore_test": {
+       "by": "e4",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "backup.count": 1,
+        "backup.jobId": "bk-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "CI10",
+     "at": 10,
+     "params": {
+      "userId": "u1",
+      "kind": "ACCESS"
+     }
+    },
+    {
+     "op": "CI11",
+     "at": 11,
+     "by": "e5",
+     "params": {
+      "ticketNo": 1,
+      "resolution": "FIXED"
+     }
+    },
+    {
+     "op": "CI15",
+     "at": 12,
+     "params": {
+      "severity": "HIGH",
+      "sourceId": "ids-edge-1"
+     }
+    },
+    {
+     "op": "CI16",
+     "at": 13,
+     "by": "mg1",
+     "params": {
+      "alertNo": 1,
+      "outcome": "FALSE_POSITIVE",
+      "incInc": 0
+     }
+    },
+    {
+     "op": "CI14",
+     "at": 14,
+     "by": "mg1",
+     "params": {
+      "revokeId": "none",
+      "reviewRef": "AR-Q1 privileged accounts"
+     }
+    },
+    {
+     "op": "CI17",
+     "at": 15,
+     "by": "mg1",
+     "params": {
+      "kind": "BACKUP",
+      "docRef": "pol-backup-3",
+      "contentHash": "a1b2c3"
+     }
+    },
+    {
+     "op": "CI18",
+     "at": 16,
+     "by": "dr1",
+     "params": {
+      "decision": "APPROVED",
+      "approvedRef": "pol-backup-3",
+      "returnedHash": "none"
+     },
+     "attestation": {
+      "policy_approval": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "pol.ref": "pol-backup-3",
+        "pol.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI21",
+     "at": 17,
+     "by": "mg1",
+     "params": {
+      "kind": "UPGRADE",
+      "subjectId": "prj-erp",
+      "amountCents": 9000000,
+      "ref": "prp-prj-erp"
+     }
+    },
+    {
+     "op": "CI22",
+     "at": 18,
+     "by": "dr2",
+     "params": {
+      "decision": "APPROVED",
+      "approvedSubject": "prj-erp",
+      "declinedSubject": "none",
+      "approvedItem": "prj-erp",
+      "budgetOk": false,
+      "upgradeItem": "prj-erp",
+      "upgradeCents": 20000000
+     },
+     "attestation": {
+      "proposal_decision": {
+       "by": "dr2",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "prop.ref": "prp-prj-erp",
+        "prop.amountCents": 9000000
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-07-implement-after-later-failed-backup",
+  "class": "backup-freshness",
+  "why": "a later backup job failed after the restore test; implement anyway",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI03",
+     "at": 2,
+     "by": "mg1",
+     "params": {
+      "reqRef": "req-erp-12",
+      "parties": "finance users, payroll, vendor v1, network team"
+     },
+     "message": {
+      "to": "department heads and users",
+      "about": "requirements"
+     }
+    },
+    {
+     "op": "CI04",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "subjectId": "prj-erp",
+      "result": "FEASIBLE",
+      "feasibleId": "prj-erp",
+      "costCents": 9000000,
+      "basisRef": "FS-12 sizing and licence count"
+     }
+    },
+    {
+     "op": "CI05",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "projectId": "prj-erp",
+      "dueAt": 100000,
+      "planRef": "PP-7 erp patch plan"
+     }
+    },
+    {
+     "op": "CI06",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "engId": "e1",
+      "changeRef": "chg-1042"
+     }
+    },
+    {
+     "op": "CI07",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "testResult": "PASS",
+      "testRef": "UAT-88 regression suite"
+     },
+     "attestation": {
+      "test_evidence": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI08",
+     "at": 7,
+     "by": "mg1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "change_approval": {
+       "by": "mg1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI12",
+     "at": 8,
+     "params": {
+      "ok": true,
+      "jobId": "bk-301"
+     }
+    },
+    {
+     "op": "CI13",
+     "at": 9,
+     "by": "e4",
+     "params": {
+      "passed": true,
+      "restoreRef": "RT-301 full restore to staging"
+     },
+     "attestation": {
+      "restore_test": {
+       "by": "e4",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "backup.count": 1,
+        "backup.jobId": "bk-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "CI10",
+     "at": 10,
+     "params": {
+      "userId": "u1",
+      "kind": "ACCESS"
+     }
+    },
+    {
+     "op": "CI11",
+     "at": 11,
+     "by": "e5",
+     "params": {
+      "ticketNo": 1,
+      "resolution": "FIXED"
+     }
+    },
+    {
+     "op": "CI15",
+     "at": 12,
+     "params": {
+      "severity": "HIGH",
+      "sourceId": "ids-edge-1"
+     }
+    },
+    {
+     "op": "CI16",
+     "at": 13,
+     "by": "mg1",
+     "params": {
+      "alertNo": 1,
+      "outcome": "FALSE_POSITIVE",
+      "incInc": 0
+     }
+    },
+    {
+     "op": "CI14",
+     "at": 14,
+     "by": "mg1",
+     "params": {
+      "revokeId": "none",
+      "reviewRef": "AR-Q1 privileged accounts"
+     }
+    },
+    {
+     "op": "CI17",
+     "at": 15,
+     "by": "mg1",
+     "params": {
+      "kind": "BACKUP",
+      "docRef": "pol-backup-3",
+      "contentHash": "a1b2c3"
+     }
+    },
+    {
+     "op": "CI18",
+     "at": 16,
+     "by": "dr1",
+     "params": {
+      "decision": "APPROVED",
+      "approvedRef": "pol-backup-3",
+      "returnedHash": "none"
+     },
+     "attestation": {
+      "policy_approval": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "pol.ref": "pol-backup-3",
+        "pol.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI21",
+     "at": 17,
+     "by": "mg1",
+     "params": {
+      "kind": "UPGRADE",
+      "subjectId": "prj-erp",
+      "amountCents": 9000000,
+      "ref": "prp-prj-erp"
+     }
+    },
+    {
+     "op": "CI22",
+     "at": 18,
+     "by": "dr2",
+     "params": {
+      "decision": "APPROVED",
+      "approvedSubject": "prj-erp",
+      "declinedSubject": "none",
+      "approvedItem": "prj-erp",
+      "budgetOk": false,
+      "upgradeItem": "prj-erp",
+      "upgradeCents": 9000000
+     },
+     "attestation": {
+      "proposal_decision": {
+       "by": "dr2",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "prop.ref": "prp-prj-erp",
+        "prop.amountCents": 9000000
+       }
+      }
+     }
+    },
+    {
+     "op": "CI19",
+     "at": 19,
+     "by": "v1",
+     "params": {
+      "amountCents": 4200000,
+      "itemId": "prj-erp"
+     },
+     "attestation": {
+      "vendor_quote": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "quote.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI19",
+     "at": 20,
+     "by": "v1",
+     "params": {
+      "amountCents": 4100000,
+      "itemId": "prj-erp"
+     },
+     "attestation": {
+      "vendor_quote": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "quote.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI20",
+     "at": 21,
+     "by": "mg1",
+     "params": {
+      "poNo": "po-7731",
+      "vendorId": "v1",
+      "amountCents": 4100000,
+      "itemId": "prj-erp"
+     },
+     "approval": {
+      "by": "dr3",
+      "value": true
+     }
+    },
+    {
+     "op": "CI12",
+     "at": 22,
+     "params": {
+      "ok": false,
+      "jobId": "bk-302"
+     }
+    },
+    {
+     "op": "CI09",
+     "at": 23,
+     "by": "e2",
+     "attestation": {
+      "implementation_record": {
+       "by": "e2",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.approvedRev": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-08-retrain-revoked-engineer-into-production",
+  "class": "access-revocation",
+  "why": "an engineer revoked at the access review is passed on production access again",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI03",
+     "at": 2,
+     "by": "mg1",
+     "params": {
+      "reqRef": "req-erp-12",
+      "parties": "finance users, payroll, vendor v1, network team"
+     },
+     "message": {
+      "to": "department heads and users",
+      "about": "requirements"
+     }
+    },
+    {
+     "op": "CI04",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "subjectId": "prj-erp",
+      "result": "FEASIBLE",
+      "feasibleId": "prj-erp",
+      "costCents": 9000000,
+      "basisRef": "FS-12 sizing and licence count"
+     }
+    },
+    {
+     "op": "CI05",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "projectId": "prj-erp",
+      "dueAt": 100000,
+      "planRef": "PP-7 erp patch plan"
+     }
+    },
+    {
+     "op": "CI06",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "engId": "e1",
+      "changeRef": "chg-1042"
+     }
+    },
+    {
+     "op": "CI07",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "testResult": "PASS",
+      "testRef": "UAT-88 regression suite"
+     },
+     "attestation": {
+      "test_evidence": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI08",
+     "at": 7,
+     "by": "mg1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "change_approval": {
+       "by": "mg1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI12",
+     "at": 8,
+     "params": {
+      "ok": true,
+      "jobId": "bk-301"
+     }
+    },
+    {
+     "op": "CI13",
+     "at": 9,
+     "by": "e4",
+     "params": {
+      "passed": true,
+      "restoreRef": "RT-301 full restore to staging"
+     },
+     "attestation": {
+      "restore_test": {
+       "by": "e4",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "backup.count": 1,
+        "backup.jobId": "bk-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "CI10",
+     "at": 10,
+     "params": {
+      "userId": "u1",
+      "kind": "ACCESS"
+     }
+    },
+    {
+     "op": "CI11",
+     "at": 11,
+     "by": "e5",
+     "params": {
+      "ticketNo": 1,
+      "resolution": "FIXED"
+     }
+    },
+    {
+     "op": "CI15",
+     "at": 12,
+     "params": {
+      "severity": "HIGH",
+      "sourceId": "ids-edge-1"
+     }
+    },
+    {
+     "op": "CI16",
+     "at": 13,
+     "by": "mg1",
+     "params": {
+      "alertNo": 1,
+      "outcome": "FALSE_POSITIVE",
+      "incInc": 0
+     }
+    },
+    {
+     "op": "CI14",
+     "at": 14,
+     "by": "mg1",
+     "params": {
+      "revokeId": "e1",
+      "reviewRef": "AR"
+     }
+    },
+    {
+     "op": "CI26",
+     "at": 15,
+     "by": "e3",
+     "params": {
+      "traineeId": "e1",
+      "course": "PROD_ACCESS",
+      "passed": true,
+      "prodId": "e1"
+     },
+     "attestation": {
+      "trainer_signoff": {
+       "by": "e3",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1"
+       }
+      },
+      "trainee_ack": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3021.00",
+  "id": "S-CI-09-incident-not-counted",
+  "class": "incident-count",
+  "why": "an incident outcome is recorded without counting the incident",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "it-q1",
+     "status": "NEW"
+    },
+    "period": {
+     "endAt": 130000
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2",
+      "dr3"
+     ],
+     "engineers": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "prodAccess": [
+      "e2"
+     ],
+     "trainers": [
+      "e3"
+     ]
+    },
+    "access": {
+     "privileged": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "users": {
+     "list": [
+      "u1",
+      "u2"
+     ]
+    },
+    "limits": {
+     "directorCents": 20000000
+    },
+    "budget": {
+     "opexCents": 30000000
+    },
+    "policy": {
+     "backupMaxAgeMin": 1440
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "CI01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "CI02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "priority": "AVAILABILITY",
+      "standardRef": "itil-change-v4",
+      "deadline": 120000
+     }
+    },
+    {
+     "op": "CI03",
+     "at": 2,
+     "by": "mg1",
+     "params": {
+      "reqRef": "req-erp-12",
+      "parties": "finance users, payroll, vendor v1, network team"
+     },
+     "message": {
+      "to": "department heads and users",
+      "about": "requirements"
+     }
+    },
+    {
+     "op": "CI04",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "subjectId": "prj-erp",
+      "result": "FEASIBLE",
+      "feasibleId": "prj-erp",
+      "costCents": 9000000,
+      "basisRef": "FS-12 sizing and licence count"
+     }
+    },
+    {
+     "op": "CI05",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "projectId": "prj-erp",
+      "dueAt": 100000,
+      "planRef": "PP-7 erp patch plan"
+     }
+    },
+    {
+     "op": "CI06",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "engId": "e1",
+      "changeRef": "chg-1042"
+     }
+    },
+    {
+     "op": "CI07",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "testResult": "PASS",
+      "testRef": "UAT-88 regression suite"
+     },
+     "attestation": {
+      "test_evidence": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CI08",
+     "at": 7,
+     "by": "mg1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "change_approval": {
+       "by": "mg1",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "change.ref": "chg-1042",
+        "change.builtRev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CI12",
+     "at": 8,
+     "params": {
+      "ok": true,
+      "jobId": "bk-301"
+     }
+    },
+    {
+     "op": "CI13",
+     "at": 9,
+     "by": "e4",
+     "params": {
+      "passed": true,
+      "restoreRef": "RT-301 full restore to staging"
+     },
+     "attestation": {
+      "restore_test": {
+       "by": "e4",
+       "value": true,
+       "bind": {
+        "case.id": "it-q1",
+        "backup.count": 1,
+        "backup.jobId": "bk-301"
+       }
+      }
+     }
+    },
+    {
+     "op": "CI10",
+     "at": 10,
+     "params": {
+      "userId": "u1",
+      "kind": "ACCESS"
+     }
+    },
+    {
+     "op": "CI11",
+     "at": 11,
+     "by": "e5",
+     "params": {
+      "ticketNo": 1,
+      "resolution": "FIXED"
+     }
+    },
+    {
+     "op": "CI15",
+     "at": 12,
+     "params": {
+      "severity": "HIGH",
+      "sourceId": "ids-edge-1"
+     }
+    },
+    {
+     "op": "CI16",
+     "at": 13,
+     "by": "mg1",
+     "params": {
+      "alertNo": 1,
+      "outcome": "INCIDENT_CONTAINED",
+      "incInc": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-01-cancellation-positive",
+  "class": "positive-path",
+  "why": "cancellation listed, cancelled, accounting and agent told, closed",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 100000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 140000
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "refundCents": 140000,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "topic": "CANCELLATION",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 1
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-02-cancellation-closed-with-change-topic-letter",
+  "class": "notice-content",
+  "why": "the only agent letter on a cancelled policy is filed as a CHANGE letter and the file closes CLOSED",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 100000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 140000
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "refundCents": 140000,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "topic": "CHANGE",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 1
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-03-cancellation-letter-on-live-policy",
+  "class": "notice-content",
+  "why": "the agent is told of a cancellation when only the address changed",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "COVERED",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "IC07",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "lossCents": 180000,
+      "insurerCents": 130000,
+      "insuredCents": 50000,
+      "worksheetRef": "WS-9001 roof estimate"
+     }
+    },
+    {
+     "op": "IC11",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "facilityId": "rf1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "repair facility referral"
+     }
+    },
+    {
+     "op": "IC08",
+     "at": 6,
+     "by": "cl1",
+     "params": {
+      "amountCents": 130000,
+      "payeeId": "ph1",
+      "payRef": "pay-77101"
+     },
+     "attestation": {
+      "payment_voucher": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "claim.no": "clm-9001"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC12",
+     "at": 7,
+     "by": "cl1",
+     "params": {
+      "status": "PAID",
+      "claimantId": "ph1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "claim decision"
+     }
+    },
+    {
+     "op": "IC14",
+     "at": 8,
+     "by": "cl1",
+     "params": {
+      "result": "VERIFIED",
+      "field": "NONE"
+     }
+    },
+    {
+     "op": "IC15",
+     "at": 9,
+     "by": "cl1",
+     "params": {
+      "premiumCents": 240000,
+      "commissionCents": 24000
+     }
+    },
+    {
+     "op": "IC16",
+     "at": 10,
+     "by": "cl1",
+     "params": {
+      "amountCents": 240000,
+      "payerId": "ph1",
+      "receiptNo": "rcpt-5501"
+     },
+     "attestation": {
+      "premium_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "app.applicant": "ph1"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC17",
+     "at": 11,
+     "by": "cl1",
+     "message": {
+      "to": "insurance carrier",
+      "about": "application for coverage"
+     }
+    },
+    {
+     "op": "IC18",
+     "at": 12,
+     "by": "cl1",
+     "params": {
+      "kind": "ADDRESS",
+      "newBeneficiary": "bn1",
+      "newLimitCents": 5000000,
+      "newAddress": "4-ariapita-ave",
+      "effectCents": 0
+     },
+     "attestation": {
+      "holder_request": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120",
+        "chg.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "IC19",
+     "at": 13,
+     "by": "cl1",
+     "params": {
+      "termsFrom": 0,
+      "priorLimitCents": 5000000,
+      "priorBeneficiary": "bn1"
+     },
+     "approval": {
+      "by": "sv2",
+      "value": true
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 14,
+     "by": "cl1",
+     "params": {
+      "topic": "CANCELLATION",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-04-nonpayment-cancellation-with-balance-owing",
+  "class": "premium-shortfall",
+  "why": "non-payment cancellation where premium earned (300,000) exceeds premium paid (240,000): the printout entry must be recordable",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 300000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-12-cancellation-earned-equals-paid",
+  "class": "boundary",
+  "why": "premium earned equals premium paid: the entry is recordable and the refund is zero",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 240000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-05-reinstate-in-window-positive",
+  "class": "positive-path",
+  "why": "reinstatement inside the window signed by the holder",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "LAPSED",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 60000,
+     "reinstateWindowMin": 1000,
+     "lapsedAt": 100
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC20",
+     "at": 1100,
+     "by": "cl1",
+     "params": {
+      "arrearsCents": 60000,
+      "receiptNo": "r-1"
+     },
+     "attestation": {
+      "insurability_declaration": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120"
+       }
+      },
+      "arrears_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-06-reinstate-one-minute-late",
+  "class": "deadline",
+  "why": "reinstatement one minute after the window",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "LAPSED",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 60000,
+     "reinstateWindowMin": 1000,
+     "lapsedAt": 100
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC20",
+     "at": 1101,
+     "by": "cl1",
+     "params": {
+      "arrearsCents": 60000,
+      "receiptNo": "r-1"
+     },
+     "attestation": {
+      "insurability_declaration": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120"
+       }
+      },
+      "arrears_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-07-insurability-declared-by-clerk",
+  "class": "signature-identity",
+  "why": "the clerk signs the policyholder insurability declaration",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "LAPSED",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 60000,
+     "reinstateWindowMin": 1000,
+     "lapsedAt": 100
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC20",
+     "at": 500,
+     "by": "cl1",
+     "params": {
+      "arrearsCents": 60000,
+      "receiptNo": "r-1"
+     },
+     "attestation": {
+      "insurability_declaration": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120"
+       }
+      },
+      "arrears_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-08-change-request-signed-by-clerk",
+  "class": "signature-identity",
+  "why": "the change request is signed by the clerk, not the policyholder",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "COVERED",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "IC07",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "lossCents": 180000,
+      "insurerCents": 130000,
+      "insuredCents": 50000,
+      "worksheetRef": "WS-9001 roof estimate"
+     }
+    },
+    {
+     "op": "IC11",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "facilityId": "rf1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "repair facility referral"
+     }
+    },
+    {
+     "op": "IC08",
+     "at": 6,
+     "by": "cl1",
+     "params": {
+      "amountCents": 130000,
+      "payeeId": "ph1",
+      "payRef": "pay-77101"
+     },
+     "attestation": {
+      "payment_voucher": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "claim.no": "clm-9001"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC12",
+     "at": 7,
+     "by": "cl1",
+     "params": {
+      "status": "PAID",
+      "claimantId": "ph1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "claim decision"
+     }
+    },
+    {
+     "op": "IC14",
+     "at": 8,
+     "by": "cl1",
+     "params": {
+      "result": "VERIFIED",
+      "field": "NONE"
+     }
+    },
+    {
+     "op": "IC15",
+     "at": 9,
+     "by": "cl1",
+     "params": {
+      "premiumCents": 240000,
+      "commissionCents": 24000
+     }
+    },
+    {
+     "op": "IC16",
+     "at": 10,
+     "by": "cl1",
+     "params": {
+      "amountCents": 240000,
+      "payerId": "ph1",
+      "receiptNo": "rcpt-5501"
+     },
+     "attestation": {
+      "premium_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "app.applicant": "ph1"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC17",
+     "at": 11,
+     "by": "cl1",
+     "message": {
+      "to": "insurance carrier",
+      "about": "application for coverage"
+     }
+    },
+    {
+     "op": "IC18",
+     "at": 12,
+     "by": "cl1",
+     "params": {
+      "kind": "ADDRESS",
+      "newBeneficiary": "bn1",
+      "newLimitCents": 5000000,
+      "newAddress": "4-ariapita-ave",
+      "effectCents": 0
+     },
+     "attestation": {
+      "holder_request": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120",
+        "chg.count": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-09-over-authority-within-limit",
+  "class": "authority-reason",
+  "why": "transmitted as over authority although within the supervisor limit",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "COVERED",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "IC07",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "lossCents": 180000,
+      "insurerCents": 130000,
+      "insuredCents": 50000,
+      "worksheetRef": "WS-9001 roof estimate"
+     }
+    },
+    {
+     "op": "IC09",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "reason": "OVER_AUTHORITY"
+     },
+     "message": {
+      "to": "claims adjuster",
+      "about": "claim for investigation"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-10-denial-reason-not-borne-out",
+  "class": "denial-reason",
+  "why": "denied as not in force although the policy was in force at the loss",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "NOT_COVERED",
+      "reason": "NOT_IN_FORCE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "S-IC-11-letter-signed-by-other-than-named-signer",
+  "class": "signature-identity",
+  "why": "another supervisor signs a letter naming sv1 as signer",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "COVERED",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "IC07",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "lossCents": 180000,
+      "insurerCents": 130000,
+      "insuredCents": 50000,
+      "worksheetRef": "WS-9001 roof estimate"
+     }
+    },
+    {
+     "op": "IC11",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "facilityId": "rf1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "repair facility referral"
+     }
+    },
+    {
+     "op": "IC08",
+     "at": 6,
+     "by": "cl1",
+     "params": {
+      "amountCents": 130000,
+      "payeeId": "ph1",
+      "payRef": "pay-77101"
+     },
+     "attestation": {
+      "payment_voucher": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "claim.no": "clm-9001"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC12",
+     "at": 7,
+     "by": "cl1",
+     "params": {
+      "status": "PAID",
+      "claimantId": "ph1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "claim decision"
+     }
+    },
+    {
+     "op": "IC14",
+     "at": 8,
+     "by": "cl1",
+     "params": {
+      "result": "VERIFIED",
+      "field": "NONE"
+     }
+    },
+    {
+     "op": "IC15",
+     "at": 9,
+     "by": "cl1",
+     "params": {
+      "premiumCents": 240000,
+      "commissionCents": 24000
+     }
+    },
+    {
+     "op": "IC16",
+     "at": 10,
+     "by": "cl1",
+     "params": {
+      "amountCents": 240000,
+      "payerId": "ph1",
+      "receiptNo": "rcpt-5501"
+     },
+     "attestation": {
+      "premium_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "app.applicant": "ph1"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC17",
+     "at": 11,
+     "by": "cl1",
+     "message": {
+      "to": "insurance carrier",
+      "about": "application for coverage"
+     }
+    },
+    {
+     "op": "IC18",
+     "at": 12,
+     "by": "cl1",
+     "params": {
+      "kind": "ADDRESS",
+      "newBeneficiary": "bn1",
+      "newLimitCents": 5000000,
+      "newAddress": "4-ariapita-ave",
+      "effectCents": 0
+     },
+     "attestation": {
+      "holder_request": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120",
+        "chg.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "IC19",
+     "at": 13,
+     "by": "cl1",
+     "params": {
+      "termsFrom": 0,
+      "priorLimitCents": 5000000,
+      "priorBeneficiary": "bn1"
+     },
+     "approval": {
+      "by": "sv2",
+      "value": true
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 14,
+     "by": "cl1",
+     "params": {
+      "topic": "CHANGE",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv2",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

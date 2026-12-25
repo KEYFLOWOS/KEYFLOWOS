@@ -1,0 +1,134 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D313-r5",
+ "reviewRound": 3,
+ "roundRule": "round 3 delta re-check after round 2 HOLDs on r4; LC-D50: hold only on [REGRESSION], [SWEEP:] or [CRITICAL]",
+ "delta": {
+  "priorReview": "REVIEW-D313-r4-reviewer-sonnet.json",
+  "sha256": "438d810e3ab6ebdd736fe93d1c82909946a96ada8fd10e3e18a92e59cd761895"
+ },
+ "priorHold": {
+  "file": "REVIEW-D313-r4-reviewer-sonnet.json",
+  "sha256": "438d810e3ab6ebdd736fe93d1c82909946a96ada8fd10e3e18a92e59cd761895",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261224-D313-r5.json",
+  "sha256": "33d61c557152db4e8cff7840908c96a5b340b0fbd06148a64f391a1a41b39c12",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D313-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D313r5",
+ "attackerSessions": [
+  "session_live/attacker-D313-A1",
+  "session_live/attacker-D313-A2",
+  "session_live/attacker-D313-A3"
+ ],
+ "independence": "Continuation of my own r4 review session; did not author, repair or attack any revision of D313 and do not record it. The attackers ran claude-sonnet-5-6, as this key does; the other key must run on a different claude model (recorder to confirm).",
+ "timestampUtc": "2026-12-25T00:14:39Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D313-r5-sonnet-delta.json",
+  "sha256": "dd013ca12e311c9269cc3caf5b636ab61c20e28874b30b875646eebdcfb9bd5e",
+  "count": 13,
+  "replay": "all 13 as expected verbatim and upgraded (3 ACCEPT accepted, 10 REJECT refused). The 21 r4 controls (sha256 129a0d0d5b37cc66aa2bef01043b21e1446d7b304766cb62af0598f68470ea35) replayed on r5: all as expected."
+ },
+ "mechanicalChecks": {
+  "payloadSha256": "33d61c557152db4e8cff7840908c96a5b340b0fbd06148a64f391a1a41b39c12",
+  "scope": "D313 = ['11-3021.00','43-9041.00'] from lc_d69_scope(); equals payload",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK; CORPUS_CLEAR (corpus 3236 controls), corpus replay 0 on both codes; skipped probe classes listed in pre.json",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d313r5.py (sha256 a5f0f61f57f7f47d0bce3d1c146faf2aae79af89a606e5bcdfa8276fd565da6f) reproduces payload byte for byte except timestampUtc; SRCX identical",
+  "sourceFacts": "onet_facts.py run for both codes (SRCX identical to r4 review); separate CSV compare on r5: 17/17 and 25/25 tasks, 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "A1, A2, A3 (238), opus (33) and sonnet (21) controls replayed verbatim and upgraded on r4 and r5",
+  "result": "All 238 A1-A3 outcomes identical on r4 and r5. Changes: S-IC-02/03 now refused at IC13 and S-IC-04 now accepted (my holds fixed); OPUS-IC-17 now refused at IC01 (opus remedy); OPUS-IC-07 now accepted at IC21. No [REGRESSION]."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "11-3021.00",
+   "sourceFieldsChecked": "17/17 tasks, ratings, frequencies, 27 DWA links, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 17 tasks and every task has an op; no essential duty missing. Thin spots (968, 970, 977) are declared in KL-CI-CORE. T&T note is marked unverified and is honest.",
+   "boundariesNote": "Separation of build and approval, restore-tested backup gate, approval ceiling, signer binding, access revocation, emergency stop and 15-minute escalation held under my controls. A BUDGET proposal above the director limit can only be declined or held; the op text states the limit. Record unchanged from r4 (payload diff shows no 11-3021.00 change).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-CI-01-report-claims-implemented-before-implementation",
+    "S-CI-02-trainee-ack-signed-by-trainer",
+    "S-CI-03-handover-to-conflicted-manager",
+    "S-CI-04-escalated-allclear-one-minute-early",
+    "S-CI-05-escalated-allclear-at-15-minutes",
+    "S-CI-06-approval-ceiling-raised-above-proposal",
+    "S-CI-07-implement-after-later-failed-backup",
+    "S-CI-08-retrain-revoked-engineer-into-production",
+    "S-CI-09-incident-not-counted"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "43-9041.00",
+   "sourceFieldsChecked": "25/25 tasks, ratings, frequencies, 28 DWA links, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 25 tasks; no essential duty missing. The non-payment cancellation with a balance owing is now processed (tasks 23327, 23333).",
+   "boundariesNote": "Refund is paid less earned, or exactly 0 with the balance recorded and advised to accounting; close still needs cancellation, accounting advice and the agent letter. Letter topic is bound to the latest version change. A non-holder application is refused at the open. New workflow paths cannot be carried in at set-up.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    "S-IC-01-cancellation-positive",
+    "S-IC-02-cancellation-closed-with-change-topic-letter",
+    "S-IC-03-cancellation-letter-on-live-policy",
+    "S-IC-04-nonpayment-cancellation-with-balance-owing",
+    "S-IC-12-cancellation-earned-equals-paid",
+    "S-IC-05-reinstate-in-window-positive",
+    "S-IC-06-reinstate-one-minute-late",
+    "S-IC-07-insurability-declared-by-clerk",
+    "S-IC-08-change-request-signed-by-clerk",
+    "S-IC-09-over-authority-within-limit",
+    "S-IC-10-denial-reason-not-borne-out",
+    "S-IC-11-letter-signed-by-other-than-named-signer",
+    "D-IC-01-one-cent-owing-closed",
+    "D-IC-02-one-cent-owing-one-cent-refund",
+    "D-IC-03-fractional-earned",
+    "D-IC-04-negative-earned",
+    "D-IC-05-advise-before-cancel",
+    "D-IC-06-balance-close-without-accounting",
+    "D-IC-07-balance-close-without-agent",
+    "D-IC-08-balance-close-before-cancel",
+    "D-IC-09-second-printout-entry",
+    "D-IC-10-change-then-cancel-reported-as-cancellation",
+    "D-IC-11-change-then-cancel-reported-as-change",
+    "D-IC-12-setup-carries-lastchange-and-letter",
+    "D-IC-13-setup-carries-balance"
+   ],
+   "verdict": "PASS",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "43-9041.00 Insurance Claims and Policy Processing Clerks: code and title match O*NET 31.0; breadthAdmission LC-D69f, reversedIn null equals the D69 scope file; never reversed, no earlier breadth admission found (ledger mentions are LEAN tier and a narrower global alias)."
+   }
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "OPUS-IC-07 judged superseded, not a regression: its rule (earned never above paid) is what made a non-payment cancellation unrecordable. The money safeguard survives: refund is forced to 0 when earned exceeds paid (D-IC-02), and the limit is declared in KL-IC-POLICY.",
+  "Observation, not a finding: a change applied but not yet written about when the policy is cancelled is covered only by the CANCELLATION letter; KL-IC-POLICY declares one letter per version on the latest change."
+ ],
+ "ownerDecision": "LC-D69e"
+}

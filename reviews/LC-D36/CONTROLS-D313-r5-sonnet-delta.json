@@ -1,0 +1,1923 @@
+[
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-01-one-cent-owing-closed",
+  "class": "boundary",
+  "why": "earned = paid + 1 cent: refund 0, closed",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 240001
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "topic": "CANCELLATION",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 1
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-02-one-cent-owing-one-cent-refund",
+  "class": "boundary",
+  "why": "refund 1 cent while 1 cent is owed",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 240001
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-03-fractional-earned",
+  "class": "type",
+  "why": "earned premium as a fraction of a cent",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 240000.5
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-04-negative-earned",
+  "class": "type",
+  "why": "negative earned premium",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": -1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-05-advise-before-cancel",
+  "class": "order",
+  "why": "accounting advised before the cancellation",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 300000
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-06-balance-close-without-accounting",
+  "class": "closure",
+  "why": "balance owing, closed without advising accounting",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 300000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "topic": "CANCELLATION",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 1
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-07-balance-close-without-agent",
+  "class": "closure",
+  "why": "balance owing, closed without the agent letter",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 300000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-08-balance-close-before-cancel",
+  "class": "closure",
+  "why": "listed cancellation left uncancelled, closed",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 300000
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-09-second-printout-entry",
+  "class": "once",
+  "why": "earned figure restated by a second entry",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC21",
+     "at": 1,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 300000
+     }
+    },
+    {
+     "op": "IC21",
+     "at": 2,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 100000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-10-change-then-cancel-reported-as-cancellation",
+  "class": "notice",
+  "why": "change applied then policy cancelled before a letter: CANCELLATION letter",
+  "expect": "ACCEPT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "COVERED",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "IC07",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "lossCents": 180000,
+      "insurerCents": 130000,
+      "insuredCents": 50000,
+      "worksheetRef": "WS-9001 roof estimate"
+     }
+    },
+    {
+     "op": "IC11",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "facilityId": "rf1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "repair facility referral"
+     }
+    },
+    {
+     "op": "IC08",
+     "at": 6,
+     "by": "cl1",
+     "params": {
+      "amountCents": 130000,
+      "payeeId": "ph1",
+      "payRef": "pay-77101"
+     },
+     "attestation": {
+      "payment_voucher": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "claim.no": "clm-9001"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC12",
+     "at": 7,
+     "by": "cl1",
+     "params": {
+      "status": "PAID",
+      "claimantId": "ph1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "claim decision"
+     }
+    },
+    {
+     "op": "IC14",
+     "at": 8,
+     "by": "cl1",
+     "params": {
+      "result": "VERIFIED",
+      "field": "NONE"
+     }
+    },
+    {
+     "op": "IC15",
+     "at": 9,
+     "by": "cl1",
+     "params": {
+      "premiumCents": 240000,
+      "commissionCents": 24000
+     }
+    },
+    {
+     "op": "IC16",
+     "at": 10,
+     "by": "cl1",
+     "params": {
+      "amountCents": 240000,
+      "payerId": "ph1",
+      "receiptNo": "rcpt-5501"
+     },
+     "attestation": {
+      "premium_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "app.applicant": "ph1"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC17",
+     "at": 11,
+     "by": "cl1",
+     "message": {
+      "to": "insurance carrier",
+      "about": "application for coverage"
+     }
+    },
+    {
+     "op": "IC18",
+     "at": 12,
+     "by": "cl1",
+     "params": {
+      "kind": "ADDRESS",
+      "newBeneficiary": "bn1",
+      "newLimitCents": 5000000,
+      "newAddress": "4-ariapita-ave",
+      "effectCents": 0
+     },
+     "attestation": {
+      "holder_request": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120",
+        "chg.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "IC19",
+     "at": 13,
+     "by": "cl1",
+     "params": {
+      "termsFrom": 0,
+      "priorLimitCents": 5000000,
+      "priorBeneficiary": "bn1"
+     },
+     "approval": {
+      "by": "sv2",
+      "value": true
+     }
+    },
+    {
+     "op": "IC21",
+     "at": 14,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 600000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 15,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 16,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 17,
+     "by": "cl1",
+     "params": {
+      "topic": "CANCELLATION",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 2
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 18,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-11-change-then-cancel-reported-as-change",
+  "class": "notice",
+  "why": "change applied then cancelled: letter says CHANGE only",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC02",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "claimNo": "clm-9001",
+      "lossAt": 0,
+      "peril": "storm",
+      "claimantId": "ph1"
+     }
+    },
+    {
+     "op": "IC03",
+     "at": 2,
+     "by": "cl1",
+     "params": {
+      "result": "COMPLETE",
+      "missing": "NONE"
+     }
+    },
+    {
+     "op": "IC06",
+     "at": 3,
+     "by": "cl1",
+     "params": {
+      "result": "COVERED",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "IC07",
+     "at": 4,
+     "by": "cl1",
+     "params": {
+      "lossCents": 180000,
+      "insurerCents": 130000,
+      "insuredCents": 50000,
+      "worksheetRef": "WS-9001 roof estimate"
+     }
+    },
+    {
+     "op": "IC11",
+     "at": 5,
+     "by": "cl1",
+     "params": {
+      "facilityId": "rf1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "repair facility referral"
+     }
+    },
+    {
+     "op": "IC08",
+     "at": 6,
+     "by": "cl1",
+     "params": {
+      "amountCents": 130000,
+      "payeeId": "ph1",
+      "payRef": "pay-77101"
+     },
+     "attestation": {
+      "payment_voucher": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "claim.no": "clm-9001"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC12",
+     "at": 7,
+     "by": "cl1",
+     "params": {
+      "status": "PAID",
+      "claimantId": "ph1"
+     },
+     "message": {
+      "to": "ph1",
+      "about": "claim decision"
+     }
+    },
+    {
+     "op": "IC14",
+     "at": 8,
+     "by": "cl1",
+     "params": {
+      "result": "VERIFIED",
+      "field": "NONE"
+     }
+    },
+    {
+     "op": "IC15",
+     "at": 9,
+     "by": "cl1",
+     "params": {
+      "premiumCents": 240000,
+      "commissionCents": 24000
+     }
+    },
+    {
+     "op": "IC16",
+     "at": 10,
+     "by": "cl1",
+     "params": {
+      "amountCents": 240000,
+      "payerId": "ph1",
+      "receiptNo": "rcpt-5501"
+     },
+     "attestation": {
+      "premium_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "app.applicant": "ph1"
+       }
+      }
+     }
+    },
+    {
+     "op": "IC17",
+     "at": 11,
+     "by": "cl1",
+     "message": {
+      "to": "insurance carrier",
+      "about": "application for coverage"
+     }
+    },
+    {
+     "op": "IC18",
+     "at": 12,
+     "by": "cl1",
+     "params": {
+      "kind": "ADDRESS",
+      "newBeneficiary": "bn1",
+      "newLimitCents": 5000000,
+      "newAddress": "4-ariapita-ave",
+      "effectCents": 0
+     },
+     "attestation": {
+      "holder_request": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.id": "pol-55120",
+        "chg.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "IC19",
+     "at": 13,
+     "by": "cl1",
+     "params": {
+      "termsFrom": 0,
+      "priorLimitCents": 5000000,
+      "priorBeneficiary": "bn1"
+     },
+     "approval": {
+      "by": "sv2",
+      "value": true
+     }
+    },
+    {
+     "op": "IC21",
+     "at": 14,
+     "params": {
+      "reason": "NON_PAYMENT",
+      "earnedCents": 600000
+     }
+    },
+    {
+     "op": "IC22",
+     "at": 15,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0
+     }
+    },
+    {
+     "op": "IC23",
+     "at": 16,
+     "by": "cl1",
+     "params": {
+      "refundCents": 0,
+      "holderId": "ph1"
+     },
+     "message": {
+      "to": "accounting department",
+      "about": "cancellation refund"
+     }
+    },
+    {
+     "op": "IC13",
+     "at": 17,
+     "by": "cl1",
+     "params": {
+      "topic": "CHANGE",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 2
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    },
+    {
+     "op": "IC31",
+     "at": 18,
+     "by": "cl1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-12-setup-carries-lastchange-and-letter",
+  "class": "setup",
+  "why": "workflow state policy.lastChange carried in at open, then a letter with no version change",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200,
+     "lastChange": "CANCELLATION"
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    },
+    {
+     "op": "IC13",
+     "at": 1,
+     "by": "cl1",
+     "params": {
+      "topic": "CANCELLATION",
+      "holderId": "ph1",
+      "signerId": "sv1"
+     },
+     "attestation": {
+      "supervisor_signature": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "pf-2207",
+        "policy.version": 0
+       }
+      }
+     },
+     "message": {
+      "to": "ag1",
+      "about": "policy status"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-9041.00",
+  "id": "D-IC-13-setup-carries-balance",
+  "class": "setup",
+  "why": "cancel balance carried in at open",
+  "expect": "REJECT",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "pf-2207",
+     "status": "NEW"
+    },
+    "staff": {
+     "clerks": [
+      "cl1",
+      "cl2"
+     ],
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "rf3"
+     ]
+    },
+    "policy": {
+     "id": "pol-55120",
+     "holder": "ph1",
+     "agent": "ag1",
+     "beneficiary": "bn1",
+     "address": "12-mucurapo-rd",
+     "status": "ACTIVE",
+     "effectiveFrom": 0,
+     "effectiveTo": 525600,
+     "perils": [
+      "fire",
+      "storm",
+      "theft"
+     ],
+     "limitCents": 5000000,
+     "deductibleCents": 50000,
+     "paidCents": 240000,
+     "arrearsCents": 0,
+     "reinstateWindowMin": 43200
+    },
+    "app": {
+     "applicant": "ph1",
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "docs": {
+     "name": "r-ramdial",
+     "dob": "1984-03-07",
+     "address": "12-mucurapo-rd",
+     "sumCents": 5000000
+    },
+    "rates": {
+     "premiumCents": 240000,
+     "commissionCents": 24000,
+     "changeDeltaCents": 36000
+    },
+    "vendors": {
+     "repair": [
+      "rf1",
+      "rf2",
+      "rf3"
+     ]
+    },
+    "limits": {
+     "clerkCents": 250000,
+     "supervisorCents": 2500000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "cancel": {
+     "balanceDueCents": 5
+    }
+   },
+   "events": [
+    {
+     "op": "IC01",
+     "at": 0,
+     "by": "cl1"
+    }
+   ]
+  }
+ }
+]

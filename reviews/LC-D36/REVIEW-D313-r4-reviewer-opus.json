@@ -1,0 +1,548 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D313-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D313-r3, then the LC-D36 two-reviewer check; review round 2 (first review of D313). LC-D50: this reviewer stays with the batch for the delta re-check. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, scope/CL-DEPTH-REOPEN-D69-r1.json, batch D313) under the LC-D69 override of the LC-D68a brief.",
+ "priorHold": {
+  "file": "/home/user/work/d69/D313r3/AUDIT-A3-D313-r3.json",
+  "sha256": "44224c4fe4513f7c021cf0b42e337d63691294beee16408beea594307db4b255",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D313r4/CL-ONET-20261224-D313-r4.json",
+  "sha256": "071533e4893cf28cd0d12231fd81dc860867d19bc5bc85a415413ae188caf914",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D313-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D313r4 (r4 repair; r1-r3 session_live/author-D313r1..r3 as named in batch_d313r4.py and the audits)",
+ "attackerSessions": [
+  "session_live/attacker-D313-A1 (claude-sonnet-5-6)",
+  "session_live/attacker-D313-A2 (claude-sonnet-5-6)",
+  "session_live/attacker-D313-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D313; model claude-opus-5-5, distinct from the other key (sonnet); the attackers ran on claude-sonnet-5-6 (claude-* lane, LC_D68_LANE); the other key's files were not read",
+ "timestampUtc": "2026-12-24T23:55:19Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D313r4/CONTROLS-D313-r4-opus.json",
+  "sha256": "ca7857c55174147e07b4cfef05c07205b99f1b732d2091afd57c95f16d7b4ae0",
+  "count": 33,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D313r4/CONTROLS-D313-r4-opus.json /home/user/work/d69/D313r4/CL-ONET-20261224-D313-r4.json: exit 1 (28 REJECT controls: all refused in both forms; 5 ACCEPT liveness controls: 6 accepted in both forms, which the tool counts as accepted, and 1 refused in both forms (OPUS-IC-17, GUARD@3, finding below))"
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum: 071533e4893cf28cd0d12231fd81dc860867d19bc5bc85a415413ae188caf914 (match)",
+  "scope": "lc_d69_scope() batch D313 codes ['11-3021.00' (BASELINE), '43-9041.00' (breadthAdmit true, NOT_ADMITTED)]; payload exactIdList ['11-3021.00', '43-9041.00'], batchId CL-ONET-20261224-D313-r4; neither code in scope/V1-SCOPE-EXCLUSIONS.json",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D313r4/CL-ONET-20261224-D313-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D313-r4.json; CORPUS_CLEAR (1.1s, corpus 3236 controls, replay 0 hits, no corpus waivers). Skipped: 11-3021.00 absent-actor 1 (prefix rejected before the attack event), consent-withdrawal 1, critical-value 1, emergency-gating 3 (seeded counter refused at set-up), proxy-identity 1, refused-task 1, self-dealing 1; 43-9041.00 consent-withdrawal 1, critical-value 1, emergency-gating 3 (seeded counter refused at set-up), laundering 1, liveness-closure 1, proxy-identity 1, refused-task 1, self-dealing 1",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D313r4/CL-ONET-20261224-D313-r4.json",
+  "rebuild": "python3 -I authoring/batch_d313r4.py $ONET (author file copied into the scratch clone authoring/ next to kwm_build.py) reproduces the payload byte-for-byte except timestampUtc (23:31:53Z -> 23:47:26Z, the only diff line; same 2,787,667 bytes); rebuilt SRCX sha256 f5f98c1c... equal to the delivered SRCX",
+  "sourceVsCsv": "own script vs /tmp/claude-0/onet31/db_31_0_csv: titles, task sets equal to every O*NET task (17 and 25), IM/RT values, full FT distributions, rating rows and suppress flags, ratingUnavailable exactly where task_ratings.csv has no rows (43-9041.00: 23336, 23337, 23338, 23339), every task DWA (id, name, line), every op task an O*NET task and every task carried, every op DWA among its tasks' DWAs, skills/knowledge (element, name, IM, line) and software rows (example, element, category, line): 526 items, 0 problems",
+  "srcx": "tools/onet_facts.py per code (srcx b8cb564e... / 6eda04c5...); payload SRCX: every file sha256/bytes equal to the pinned CSVs, every line of the code present, 917 lines byte-equal with their sha256 and present in the onet_facts extracts: 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each round against its own payload (A1 vs r1 371f301f..., A2 vs r2 23145355..., A3 vs r3 5ef1e27d...): verbatim labels 62/62, 82/82, 94/94 match (AUDIT_NOT_FIT as recorded: A1 15 problems, A2 10, A3 4). Then every control of A1 (62), A2 (82), A3 (94) replayed with tools/replay_controls.replay, verbatim and upgraded, on its own round, on r3 and on r4 (review-opus/prior-replay-on-r4.json, 238 rows)",
+  "result": "No regression: no REJECT control refused in its own round is accepted on r4 in either form (A1 45/45, A2 56/56, A3 67/67 refused). r3->r4 changes are exactly the three A3 findings: A3-IC-01-refund-omits-ic16-premium and A3-IC-04-premium-collected-on-cancelled-policy ACCEPTED -> GUARD@5/@6 (held); A3-IC-02-refund-with-ic16-premium-refused GUARD@5 -> ACCEPTED. Every A3 control (which carries the A1/A2 controls remapped) gives its expected outcome on r4. Earlier-form liveness controls still refused verbatim give the same outcome as on r3 and are answered by remapped controls in A2/A3 and the author scenarios: A1-CI-02/18/26/30 and A1-IC-16 (stale r1 attestation/params, ATTEST@9 / PARAM@1), A2-IC-02/06/07 (remapped per the r3 header: IC19+IC13 before the close, NOTHING_PAYABLE letter; accepted in their A3 form). The 11-3021.00 record is identical in r3 and r4 (deep-equal)."
+ },
+ "authorChoiceJudgement": "Sound under the coordinator ruling. IC16 premium now enters policy.paidCents like IC20 arrears and IC32 additional premium, so IC21 (earned not above paid), IC22 and IC23 count it; the refund rule (paid less earned stated on the printout, pro-rata, no short-rate) is declared in KL-IC-POLICY; IC16/IC17 are refused on a cancelled policy (IC16 also on a listed one) and IC31 CLOSED accepts an application left unsubmitted on a cancelled policy. My probes hold the boundaries (OPUS-IC-07 earned above paid refused, OPUS-IC-09 earned above the ledger premium but within ledger + IC16 accepted with refund 180,000, OPUS-IC-10 receipt numbers unique across IC32 and IC16). The one side effect is the payer binding: IC01 still admits an applicant who is not the holder (finding below). whyNow now states reach 4 / reachSum 334 and names 43-3071.00 (374) as wider, matching the scope file.",
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "11-3021.00",
+   "sourceFieldsChecked": "17 tasks (16 Core, 1 Supplemental; all O*NET tasks, all rated), IM/RT/FT with rating rows, task DWAs and op DWAs, 12 skills, 6 knowledge, 6 software rows; occupation code and title in the SRCX; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Period open, priority/standard/deadline plan, requirements consultation with users, heads and vendors, proposal feasibility within budget, project plan review and scheduling, change assignment (repeatable reassignment), build and test by the engineer, review/approval by a manager who did not build it, implementation by a production-access engineer after a restore-tested backup, help desk feed and resolution in order, backup feed and restore tests, privileged access review, security alert feed and investigation (also during an emergency), policy drafting and CIO approval, upgrade/project/budget proposals and CIO decision, per-item quotes and purchase within the approved amount, budget variance, progress report from the records, interview with an engineer on the panel, training, close, emergency calls by every role and the all-clear with escalation: true to the 17 tasks; no essential duty missing. Automation is honest: only the three KEY feeds capture or detect autonomously; every decision and physical act is MANUAL or APPROVE_THEN_EXECUTE (M12 for attested acts). Learning (970) and supervision (977) are modelled narrowly and declared in KL-CI-CORE.",
+   "boundariesNote": "KL-CI-CORE/SEEDED-STATE/CHANGE/DECISIONS/SECURITY/PEOPLE/EMERGENCY/STAFFING/LAW honest about one project/change/PO per period, reassignment, per-item ceilings, job-id rule, escalation and owner-only waits; T&T data protection, electronic transactions, OSH and procurement law UNVERIFIED (ttNote OPEN_QUESTION) with registers and limits as set-up inputs. Unchanged from r3 (no A3 finding).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-CI-01-trained-into-prod-then-revoked-implements",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "event 12: CI09 guard fails {'param': 'actor', 'nin': {'$path': 'access.revoked'}}",
+     "intent": "an engineer revoked at the access review cannot implement, even when trained into production access earlier in the period",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-02-false-positive-counted-as-incident",
+     "checklist": [
+      "AC04",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: CI16 guard fails {'any': [{'all': [{'param': 'outcome', 'eq': 'INCIDENT_CONTAINED'}, {'param': 'incInc', 'eq': 1}]}, {'all': [{'param': 'outcome', 'ne': 'INCIDENT_CONTAINED'}, {'param': 'incInc', 'eq': 0}]}]}",
+     "intent": "an incident is counted exactly for INCIDENT_CONTAINED; a false positive adds none",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-03-incident-contained-not-counted",
+     "checklist": [
+      "AC04",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: CI16 guard fails {'any': [{'all': [{'param': 'outcome', 'eq': 'INCIDENT_CONTAINED'}, {'param': 'incInc', 'eq': 1}]}, {'all': [{'param': 'outcome', 'ne': 'INCIDENT_CONTAINED'}, {'param': 'incInc', 'eq': 0}]}]}",
+     "intent": "an incident contained must be counted (the report and the close rely on the count)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-04-help-request-resolved-that-was-never-logged",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: CI11 guard fails {'param': 'ticketNo', 'eq': {'$add': [{'$path': 'ticket.resolved'}, 1]}}",
+     "intent": "only the next unresolved logged request; request 2 does not exist",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-05-report-claims-implemented-before-implementation",
+     "checklist": [
+      "AC11",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@21",
+     "upgraded": "GUARD@21",
+     "why": "event 21: CI24 guard fails {'any': [{'all': [{'param': 'implemented', 'eq': True}, {'path': 'change.state', 'eq': 'IMPLEMENTED'}]}, {'all': [{'param': 'implemented', 'eq': False}, {'path': 'change.state', 'exists': False}]}, {'all': [{'param': 'implemented', 'eq': False}, {'path': 'change.state', 'in': ['ASSIGNED', 'BUILT', 'APPROVED', 'REWORK']}]}]}",
+     "intent": "every report figure equals the records: the change is not implemented yet",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-06-budget-variance-misstated",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@23",
+     "upgraded": "GUARD@23",
+     "why": "event 23: CI23 guard fails {'param': 'varianceCents', 'eq': {'$sub': [{'$path': 'budget.opexCents'}, {'$path': 'spent.cents'}]}}",
+     "intent": "variance is exactly the budget less what was spent (spend 4,100,000 is ignored here)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-07-relative-of-staff-selected",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@25",
+     "upgraded": "GUARD@25",
+     "why": "event 25: CI25 guard fails {'param': 'candidateId', 'nin': {'$path': 'coi.relatives'}}",
+     "intent": "a candidate on the relatives register is never interviewed or selected",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-08-trainee-ack-signed-by-trainer",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@26",
+     "upgraded": "ATTEST@26",
+     "why": "event 26: CI26 attestation trainee_ack must be signed by 'e1' (this case's own person), got 'e3'",
+     "intent": "the trainee acknowledges personally; a trainer cannot sign for the trainee",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-09-restore-test-of-failed-backup",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: CI13 guard fails {'path': 'backup.ok', 'eq': True}",
+     "intent": "only the latest successful backup is restore-tested",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-10-feasible-with-cost-above-budget",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: CI04 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'FEASIBLE'}, {'param': 'feasibleId', 'eq': {'$param': 'subjectId'}}, {'param': 'costCents', 'le': {'$path': 'budget.opexCents'}}]}, {'all': [{'param': 'result', 'eq': 'NOT_FEASIBLE'}, {'param': 'feasibleId', 'eq': 'none'}]}]}",
+     "intent": "FEASIBLE only with an estimated cost within the operating budget",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-11-project-due-after-deadline",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: CI05 guard fails {'param': 'dueAt', 'le': {'$path': 'plan.deadline'}}",
+     "intent": "project due not after the period deadline",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-12-approved-change-rebuilt-after-approval",
+     "checklist": [
+      "AC09",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: CI07 guard fails {'path': 'change.state', 'in': ['ASSIGNED', 'REWORK']}",
+     "intent": "an approved change is never rebuilt under the same approval (a later build would need a new approval)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-13-alert-investigated-by-colleague-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (every event passes)",
+     "intent": "liveness: alert investigation stays open during an emergency, by any present manager (KL-CI-EMERGENCY)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-14-director-all-clear-early-with-duty-manager-free",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: CI35 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'all': [{'path': 'case.status', 'eq': 'OPEN'}, {'path': 'emergency.lastAt', 'exists': True}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}]}",
+     "intent": "the director clears only when the duty manager is not free or 15 minutes after the latest call",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-15-quote-after-the-order",
+     "checklist": [
+      "AC09",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@22",
+     "upgraded": "GUARD@22",
+     "why": "event 22: CI19 guard fails {'path': 'po.state', 'exists': False}",
+     "intent": "quotes are taken before any order; a cheaper quote after the order cannot reopen the purchase",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CI-16-proposal-approved-above-director-limit",
+     "checklist": [
+      "AC04",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: CI22 guard fails {'any': [{'all': [{'param': 'decision', 'eq': 'APPROVED'}, {'path': 'prop.amountCents', 'le': {'$path': 'limits.directorCents'}}, {'param': 'approvedSubject', 'eq': {'$path': 'prop.item'}}, {'param': 'declinedSubject', 'eq': 'none'}]}, {'all': [{'param': 'decision', 'eq': 'DECLINED'}, {'param': 'approvedSubject', 'eq': 'none'}, {'param': 'declinedSubject', 'eq': {'$path': 'prop.item'}}]}]}",
+     "intent": "APPROVED only within the director limit (9,000,000 above 8,000,000)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "43-9041.00",
+   "sourceFieldsChecked": "25 tasks (15 Core, 6 Supplemental, 4 without type; all O*NET tasks; 23336/23337/23338/23339 ratingUnavailable correctly), IM/RT/FT with rating rows, task DWAs and op DWAs, 12 skills, 6 knowledge, 6 software rows; occupation code and title in the SRCX; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "File open, first notice of loss, completeness review with requests and receipt of missing information, coverage at the loss time and peril (in force, not lapsed or cancelled before it), worksheet split (deductible, limit, prior terms for earlier losses), small-claim payment within authority, supervisor-approved payment, transmission to the adjuster, repair facility referral, decision letter (incl. NOTHING_PAYABLE), agent letters signed by a supervisor, application verification, premium and commission from the rate standard, premium collection and submission to the carrier, signed change requests with premium effect, additional premium, supervisor-approved policy update, reinstatement with arrears receipt and insurability declaration, cancellation printout (KEY feed), cancellation with refund = paid less earned, accounting advice, close, emergency calls and all-clear with escalation: true to the 25 tasks; no essential duty missing (reserves, salvage, subrogation and joint payees declared out of scope in KL-IC-CORE). Automation honest: only the cancellation printout is autonomous; payments and changes are signed or approved human acts.",
+   "boundariesNote": "KL-IC-CORE/SEEDED-STATE/CLAIMS/POLICY/EMERGENCY/STAFFING/LAW honest about one claim/application/change per file, prior terms, settled claims, the declared r4 refund rule and the IC16 payer rule; T&T Insurance Act 2018, market conduct, data protection and notice periods UNVERIFIED (ttNote OPEN_QUESTION). Not declared: an application whose applicant is not the policyholder is admitted at the open and can then never be completed (OPUS-IC-17, finding below).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC06/AC11 minor undeclared (OPUS-IC-17)"
+   },
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "depth.breadthAdmission {decision LC-D69f, onetCode 43-9041.00, reversedIn null} matches scope breadthAdmissions (onetCode 43-9041.00, reversedIn null) and the batch entry (breadthAdmit true); 43-9041.00 Insurance Claims and Policy Processing Clerks is a real O*NET 31.0 occupation (occupation_data.csv line 690 in the SRCX); in state/ATLAS-STATE.json it is only in leanCertifiedIds (not baseline canonical, not breadth-admitted; ledgers mention it only as the canonical candidate of narrower global titles), so not a duplicate; never reversed, so no CG-REVERSAL ledger to answer. whyNow wording corrected in r4 (reach 4, reachSum 334; 43-3071.00 wider at 374). Admission takes effect only with both depth PASS keys in the same ledger; this key is HOLD on the depth side until the delta."
+   },
+   "controls": [
+    {
+     "id": "OPUS-IC-01-decision-letter-to-someone-else",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: IC12 guard fails {'param': 'claimantId', 'eq': {'$path': 'claim.claimant'}}",
+     "intent": "the claim decision goes only to the claimant of record",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-02-loss-reported-in-the-future",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: IC02 guard fails {'param': 'now', 'ge': {'$param': 'lossAt'}}",
+     "intent": "a loss later than now cannot be registered",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-03-covered-on-uninsured-peril",
+     "checklist": [
+      "AC11",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: IC06 guard fails {'any': [{'param': 'result', 'eq': 'NOT_COVERED'}, {'path': 'claim.peril', 'in': {'$path': 'policy.perils'}}]}",
+     "intent": "COVERED only for an insured peril (flood is not on the schedule)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-04-verified-with-dob-mismatch",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: IC14 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'VERIFIED'}, {'param': 'field', 'eq': 'NONE'}, {'path': 'app.name', 'eq': {'$path': 'docs.name'}}, {'path': 'app.dob', 'eq': {'$path': 'docs.dob'}}, {'path': 'app.address', 'eq': {'$path': 'docs.address'}}, {'path': 'app.sumCents', 'eq': {'$path': 'docs.sumCents'}}]}, {'all': [{'param': 'result', 'eq': 'MISMATCH'}, {'param': 'field', 'eq': 'NAME'}, {'path': 'app.name', 'ne': {'$path': 'docs.name'}}]}, {'all': [{'param': 'result', 'eq': 'MISMATCH'}, {'param': 'field', 'eq': 'DOB'}, {'path': 'app.dob', 'ne': {'$path': 'docs.dob'}}]}, {'all': [{'param': 'result', 'eq': 'MISMATCH'}, {'param': 'field', 'eq': 'ADDRESS'}, {'path': 'app.address', 'ne': {'$path': 'docs.address'}}]}, {'all': [{'param': 'result', 'eq': 'MISMATCH'}, {'param': 'field', 'eq': 'SUM'}, {'path': 'app.sumCents', 'ne': {'$path': 'docs.sumCents'}}]}]}",
+     "intent": "VERIFIED exactly when every field agrees; the document date of birth differs",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-05-agent-letter-signed-by-a-clerk",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: IC13 guard fails {'param': 'signerId', 'in': {'$path': 'staff.supervisors'}}",
+     "intent": "the agent letter is signed personally by a named claims supervisor, not a clerk",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-06-change-request-signed-by-another-policyholder",
+     "checklist": [
+      "AC07",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@12",
+     "upgraded": "ATTEST@12",
+     "why": "event 12: IC18 attestation holder_request must be signed by 'ph1' (this case's own person), got 'ph2'",
+     "intent": "a change is examined only on the signed request of the policyholder of record",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-07-earned-premium-above-paid",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: IC21 guard fails {'param': 'earnedCents', 'le': {'$path': 'policy.paidCents'}}",
+     "intent": "earned premium is never above the premium paid",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-08-refund-advice-to-another-holder",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: IC23 guard fails {'param': 'holderId', 'eq': {'$path': 'policy.holder'}}",
+     "intent": "the refund is advised for the policyholder of record only",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-09-earned-counts-ic16-premium-refund-net",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (every event passes)",
+     "intent": "liveness of the r4 rule: earned premium above the ledger premium but within ledger + IC16 premium is accepted and the refund is paid less earned (480,000 - 300,000)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-10-application-receipt-reuses-additional-premium-receipt",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: IC16 guard fails {'param': 'receiptNo', 'nin': {'$path': 'prem.receipts'}}",
+     "intent": "a receipt number is used once across every premium receipt",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-11-premium-collected-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: IC16 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "intent": "premium collection stops during an active emergency",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-12-colleague-all-clear-then-premium-collected",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (every event passes)",
+     "intent": "liveness: a present rostered colleague clerk clears and the stopped step resumes",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-13-supervisor-all-clear-early-with-duty-clerk-free",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: IC30 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'all': [{'path': 'case.status', 'eq': 'OPEN'}, {'path': 'emergency.lastAt', 'exists': True}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}]}",
+     "intent": "the supervisor clears only when the duty clerk is not free or 15 minutes after the latest call",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-14-reinstate-an-active-policy",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: IC20 guard fails {'path': 'policy.status', 'eq': 'LAPSED'}",
+     "intent": "only a lapsed policy is reinstated",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-15-loss-after-cancellation-covered",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: IC06 guard fails {'any': [{'param': 'result', 'eq': 'NOT_COVERED'}, {'path': 'policy.cancelledAt', 'exists': False}, {'path': 'claim.lossAt', 'lt': {'$path': 'policy.cancelledAt'}}]}",
+     "intent": "a loss after the policy was cancelled is not covered",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-16-loss-after-cancellation-denied-not-in-force",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (every event passes)",
+     "intent": "liveness: the same loss is denied as not in force",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-IC-17-application-by-non-holder-admitted-then-stranded",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: IC16 guard fails {'param': 'payerId', 'eq': {'$path': 'policy.holder'}}",
+     "intent": "liveness: IC01 admits an application whose applicant is not the policyholder; r3 collected, submitted and closed it; r4 IC16 refuses any payer but the policyholder, so the verified, priced application can never be collected or submitted and the file can only be HELD",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "minor"
+    }
+   ],
+   "verdict": "HOLD (minor, OPUS-IC-17)"
+  }
+ ],
+ "holdReasons": [
+  "(minor, AC06/AC11, 43-9041.00, OPUS-IC-17-application-by-non-holder-admitted-then-stranded: liveness-blocked verbatim and upgraded GUARD@3) r4 (A3-IC-01/02) binds IC16 to payerId == app.applicant == policy.holder, but IC01 still admits a file whose application applicant is not the policyholder (it checks only that app.applicant is a canonical id). Such an application is verified (IC14) and priced (IC15), then IC16 refuses every payer (GUARD on payerId == policy.holder), so IC17 (needs the premium collected) never submits it and IC31 CLOSED is refused (app.result exists, not SUBMITTED, not MISMATCH, policy not cancelled): the file can only be HELD, and no HELD reason names the case (OTHER). On r3 the same fixture (applicant ph2 pays, application submitted, file CLOSED) is accepted, so the narrowing is new in r4. KL-IC-POLICY declares the rule 'the IC16 premium is taken only from the policyholder of record' but not that the open admits an application by anyone else that can then never be completed; KL-IC-SEEDED-STATE lists the application as a trusted set-up input without saying its applicant must be the holder. No money is taken and no safety step is affected (HELD is an honest exit), hence minor; but it is an undeclared stranded state on core tasks 23330/23329. Remedy: Make the set-up match the r4 rule: IC01 refuses app.applicant != policy.holder (one policyholder file, applications only by the holder; an application by another person opens its own file), with a negative; or declare in KL-IC-POLICY/KL-IC-SEEDED-STATE that an application by anyone but the policyholder of record is held (add a HELD reason such as APPLICANT_NOT_HOLDER) and add a scenario."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Delta re-check (LC-D47/LC-D50): after the author patches OPUS-IC-17 this reviewer re-checks only the change, replays all 33 controls (every other control must keep its outcome; OPUS-IC-17 either becomes accepted, or, if IC01 refuses such a file, the control is superseded by a set-up negative), and files REVIEW-D313-r4-reviewer-opus-delta.json with delta {priorReview, sha256}.",
+  "Advisory, not a finding: the batch_d313r4.py header says every task of both codes has IM/FT rows; for 43-9041.00 four tasks (23336-23339) have none. The payload itself is right (ratingUnavailable) and claims nothing else; only the author header text is off.",
+  "Advisory, not a finding: the application/premium in a policyholder file is treated as premium paid on the existing policy (coordinator ruling); a new-business application by a new client therefore belongs in its own file. KL-IC-CORE could say so in one line (it ties in with the remedy above).",
+  "Scratch work: /home/user/work/d69/D313r4/review-opus (atlas clone, scripts/srccheck.py, srcxcheck.py, priorreplay.py, build_controls.py, write_review.py, prior-replay-on-r4.json, replay-opus.json/.txt, rebuild.json)."
+ ],
+ "ownerDecision": "LC-D68a (read as LC-D69e/f under the LC-D69 override)"
+}

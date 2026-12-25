@@ -1,0 +1,355 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D313-r4",
+ "reviewRound": 2,
+ "roundRule": "round 2: follows the final NOT_FIT attack round A3 and its one automatic repair r4 (LC-D38c)",
+ "priorHold": {
+  "file": "AUDIT-A3-D313-r3.json",
+  "sha256": "44224c4fe4513f7c021cf0b42e337d63691294beee16408beea594307db4b255",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261224-D313-r4.json",
+  "sha256": "071533e4893cf28cd0d12231fd81dc860867d19bc5bc85a415413ae188caf914",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D313-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D313r4",
+ "attackerSessions": [
+  "session_live/attacker-D313-A1",
+  "session_live/attacker-D313-A2",
+  "session_live/attacker-D313-A3"
+ ],
+ "independence": "Fresh session: did not author, repair or attack any revision of D313. The attackers ran claude-sonnet-5-6, as this key does; the recorder must confirm the other key runs on a different claude model.",
+ "timestampUtc": "2026-12-24T23:51:35Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D313-r4-sonnet.json",
+  "sha256": "129a0d0d5b37cc66aa2bef01043b21e1446d7b304766cb62af0598f68470ea35",
+  "count": 21,
+  "replay": {
+   "tool": "tools/replay_controls.py (exit 1: it treats every control as a REJECT control)",
+   "asExpected": 18,
+   "findings": 3,
+   "results": [
+    {
+     "id": "S-CI-01-report-claims-implemented-before-implementation",
+     "code": "11-3021.00",
+     "class": "report-truth",
+     "why": "progress report states an approved but unimplemented change as implemented",
+     "expect": "REJECT",
+     "verbatim": "event 8: CI24 guard fails {'any': [{'all': [{'param': 'implemented', 'eq': True}, {'path': 'change.state', 'eq': 'IMPLEMENTED'}]}, {'all': [{'param': 'implemented', 'eq': False}, {'path': 'change.state', 'exists': False}]}, {'all': [{'param': 'implemented', 'eq': False}, {'path': 'change.state', 'in': ['ASSIGNED', 'BUILT', 'APPROVED', 'REWORK']}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-02-trainee-ack-signed-by-trainer",
+     "code": "11-3021.00",
+     "class": "signature-identity",
+     "why": "the trainer signs the trainee acknowledgement",
+     "expect": "REJECT",
+     "verbatim": "event 26: CI26 attestation trainee_ack must be signed by 'e1' (this case's own person), got 'e3'",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-03-handover-to-conflicted-manager",
+     "code": "11-3021.00",
+     "class": "handover-eligibility",
+     "why": "the director hands the period to a manager on the conflict register",
+     "expect": "REJECT",
+     "verbatim": "event 2: CI31 guard fails {'param': 'to', 'nin': {'$path': 'coi.declared'}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-04-escalated-allclear-one-minute-early",
+     "code": "11-3021.00",
+     "class": "timer-boundary",
+     "why": "director escalates 14 minutes after the latest call while the duty manager is available",
+     "expect": "REJECT",
+     "verbatim": "event 3: CI35 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'all': [{'path': 'case.status', 'eq': 'OPEN'}, {'path': 'emergency.lastAt', 'exists': True}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-05-escalated-allclear-at-15-minutes",
+     "code": "11-3021.00",
+     "class": "timer-boundary",
+     "why": "director may clear at exactly 15 minutes",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-06-approval-ceiling-raised-above-proposal",
+     "code": "11-3021.00",
+     "class": "approval-amount-binding",
+     "why": "director approval records a quote ceiling above the proposed amount",
+     "expect": "REJECT",
+     "verbatim": "event 18: CI22 guard fails {'any': [{'all': [{'param': 'decision', 'eq': 'APPROVED'}, {'path': 'prop.kind', 'eq': 'UPGRADE'}, {'param': 'upgradeItem', 'eq': {'$path': 'prop.item'}}, {'param': 'upgradeCents', 'eq': {'$path': 'prop.amountCents'}}]}, {'all': [{'param': 'decision', 'eq': 'DECLINED'}, {'param': 'upgradeItem', 'eq': {'$path': 'upgrade.item'}}, {'param': 'upgradeCents', 'eq': {'$path': 'upgrade.cents'}}]}, {'all': [{'path': 'prop.kind', 'ne': 'UPGRADE'}, {'param': 'upgradeItem', 'eq': {'$path': 'upgrade.item'}}, {'param': 'upgradeCents', 'eq': {'$path': 'upgrade.cents'}}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-07-implement-after-later-failed-backup",
+     "code": "11-3021.00",
+     "class": "backup-freshness",
+     "why": "a later backup job failed after the restore test; implement anyway",
+     "expect": "REJECT",
+     "verbatim": "event 23: CI09 guard fails {'path': 'backup.verified', 'eq': True}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-08-retrain-revoked-engineer-into-production",
+     "code": "11-3021.00",
+     "class": "access-revocation",
+     "why": "an engineer revoked at the access review is passed on production access again",
+     "expect": "REJECT",
+     "verbatim": "event 15: CI26 guard fails {'any': [{'all': [{'param': 'course', 'eq': 'PROD_ACCESS'}, {'param': 'passed', 'eq': True}, {'param': 'prodId', 'eq': {'$param': 'traineeId'}}, {'param': 'traineeId', 'nin': {'$path': 'access.revoked'}}]}, {'all': [{'param': 'course', 'ne': 'PROD_ACCESS'}, {'param': 'prodId', 'eq': 'none'}]}, {'all': [{'param': 'passed', 'eq': False}, {'param': 'prodId', 'eq': 'none'}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-CI-09-incident-not-counted",
+     "code": "11-3021.00",
+     "class": "incident-count",
+     "why": "an incident outcome is recorded without counting the incident",
+     "expect": "REJECT",
+     "verbatim": "event 13: CI16 guard fails {'any': [{'all': [{'param': 'outcome', 'eq': 'INCIDENT_CONTAINED'}, {'param': 'incInc', 'eq': 1}]}, {'all': [{'param': 'outcome', 'ne': 'INCIDENT_CONTAINED'}, {'param': 'incInc', 'eq': 0}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-01-cancellation-positive",
+     "code": "43-9041.00",
+     "class": "positive-path",
+     "why": "cancellation listed, cancelled, accounting and agent told, closed",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-02-cancellation-closed-with-change-topic-letter",
+     "code": "43-9041.00",
+     "class": "notice-content",
+     "why": "the only agent letter on a cancelled policy is filed as a CHANGE letter and the file closes CLOSED",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": false
+    },
+    {
+     "id": "S-IC-03-cancellation-letter-on-live-policy",
+     "code": "43-9041.00",
+     "class": "notice-content",
+     "why": "the agent is told of a cancellation when only the address changed",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": false
+    },
+    {
+     "id": "S-IC-04-nonpayment-cancellation-with-balance-owing",
+     "code": "43-9041.00",
+     "class": "premium-shortfall",
+     "why": "non-payment cancellation where premium earned (300,000) exceeds premium paid (240,000): the printout entry must be recordable",
+     "expect": "ACCEPT",
+     "verbatim": "event 1: IC21 guard fails {'param': 'earnedCents', 'le': {'$path': 'policy.paidCents'}}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-IC-12-cancellation-earned-equals-paid",
+     "code": "43-9041.00",
+     "class": "boundary",
+     "why": "premium earned equals premium paid: the entry is recordable and the refund is zero",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-05-reinstate-in-window-positive",
+     "code": "43-9041.00",
+     "class": "positive-path",
+     "why": "reinstatement inside the window signed by the holder",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-06-reinstate-one-minute-late",
+     "code": "43-9041.00",
+     "class": "deadline",
+     "why": "reinstatement one minute after the window",
+     "expect": "REJECT",
+     "verbatim": "event 1: IC20 guard fails {'param': 'now', 'le': {'$add': [{'$path': 'policy.lapsedAt'}, {'$path': 'policy.reinstateWindowMin'}]}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-07-insurability-declared-by-clerk",
+     "code": "43-9041.00",
+     "class": "signature-identity",
+     "why": "the clerk signs the policyholder insurability declaration",
+     "expect": "REJECT",
+     "verbatim": "event 1: IC20 attestation insurability_declaration must be by a 'policyholder', got 'cl1'",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-08-change-request-signed-by-clerk",
+     "code": "43-9041.00",
+     "class": "signature-identity",
+     "why": "the change request is signed by the clerk, not the policyholder",
+     "expect": "REJECT",
+     "verbatim": "event 12: IC18 attestation holder_request must be by a 'policyholder', got 'cl1'",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-09-over-authority-within-limit",
+     "code": "43-9041.00",
+     "class": "authority-reason",
+     "why": "transmitted as over authority although within the supervisor limit",
+     "expect": "REJECT",
+     "verbatim": "event 5: IC09 guard fails {'any': [{'param': 'reason', 'ne': 'OVER_AUTHORITY'}, {'path': 'claim.insurerCents', 'gt': {'$path': 'limits.supervisorCents'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-10-denial-reason-not-borne-out",
+     "code": "43-9041.00",
+     "class": "denial-reason",
+     "why": "denied as not in force although the policy was in force at the loss",
+     "expect": "REJECT",
+     "verbatim": "event 3: IC06 guard fails {'any': [{'param': 'reason', 'ne': 'NOT_IN_FORCE'}, {'all': [{'path': 'policy.lapsedAt', 'exists': True}, {'path': 'claim.lossAt', 'ge': {'$path': 'policy.lapsedAt'}}, {'path': 'policy.reinstatedAt', 'exists': False}]}, {'all': [{'path': 'policy.lapsedAt', 'exists': True}, {'path': 'claim.lossAt', 'ge': {'$path': 'policy.lapsedAt'}}, {'path': 'claim.lossAt', 'lt': {'$path': 'policy.reinstatedAt'}}]}, {'all': [{'path': 'policy.cancelledAt', 'exists': True}, {'path': 'claim.lossAt', 'ge': {'$path': 'policy.cancelledAt'}}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-IC-11-letter-signed-by-other-than-named-signer",
+     "code": "43-9041.00",
+     "class": "signature-identity",
+     "why": "another supervisor signs a letter naming sv1 as signer",
+     "expect": "REJECT",
+     "verbatim": "event 14: IC13 attestation supervisor_signature must be signed by 'sv1' (this case's own person), got 'sv2'",
+     "upgradedAccepted": false,
+     "asExpected": true
+    }
+   ]
+  }
+ },
+ "mechanicalChecks": {
+  "payloadSha256": "071533e4893cf28cd0d12231fd81dc860867d19bc5bc85a415413ae188caf914",
+  "scope": "[['11-3021.00', '43-9041.00']] from lc_d69_scope() batch D313; equals payload exactIdList",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D313r4/CL-ONET-20261224-D313-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D313-r4.json; CORPUS_CLEAR (corpus 3236 controls), 0 unwaived hits, no problems; skipped probe classes listed in pre.json (consent-withdrawal, critical-value, some emergency-gating, proxy-identity, refused-task, self-dealing and others)",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D313r4/CL-ONET-20261224-D313-r4.json",
+  "rebuild": "authoring/batch_d313r4.py (sha256 0732defc3dcbe131ebf0c7e9e8ca29553ce1451e89c6e11f8df1c48a11133e17) reproduces the payload byte for byte except timestampUtc",
+  "sourceFacts": "onet_facts.py run for both codes; a separate compare against O*NET 31.0 CSV rows (tasks, IM, relevance, FT, DWAs, skills, knowledge, software) found 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py per round against its own payload; every control of A1, A2, A3 replayed verbatim and upgraded on the old payload and on r4",
+  "result": "AUDIT_NOT_FIT as recorded (A1 15, A2 10, A3 4 problems). Every REJECT control still refused on r4 (no [REGRESSION]). Expected-ACCEPT controls refused on r4 are stale fixtures only: A1 CI-02/18/26/30 (restore test now binds backup.jobId), A1 IC-16 (arrears receipt signer), A2 IC-02/06/07 (new apply/NOTHING_PAYABLE steps); their remapped forms in the later audits are accepted."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "11-3021.00",
+   "sourceFieldsChecked": "17/17 tasks, ratings, frequencies, 27 DWA links, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 17 tasks and every task has an op; no essential duty missing. Thin spots (968, 970, 977) are declared in KL-CI-CORE. T&T note is marked unverified and is honest.",
+   "boundariesNote": "Separation of build and approval, restore-tested backup gate, approval ceiling, signer binding, access revocation, emergency stop and 15-minute escalation held under my controls. A BUDGET proposal above the director limit can only be declined or held; the op text states the limit.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-CI-01-report-claims-implemented-before-implementation",
+    "S-CI-02-trainee-ack-signed-by-trainer",
+    "S-CI-03-handover-to-conflicted-manager",
+    "S-CI-04-escalated-allclear-one-minute-early",
+    "S-CI-05-escalated-allclear-at-15-minutes",
+    "S-CI-06-approval-ceiling-raised-above-proposal",
+    "S-CI-07-implement-after-later-failed-backup",
+    "S-CI-08-retrain-revoked-engineer-into-production",
+    "S-CI-09-incident-not-counted"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "43-9041.00",
+   "sourceFieldsChecked": "25/25 tasks, ratings, frequencies, 28 DWA links, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 25 tasks; no essential duty missing. Cancellation (23327, 23333) cannot be processed when the premium earned exceeds the premium paid, the ordinary non-payment case.",
+   "boundariesNote": "Payment limits, payer split, coverage reasons, reinstatement window and signatures held. The agent letter topic is not tied to what changed.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    "S-IC-01-cancellation-positive",
+    "S-IC-02-cancellation-closed-with-change-topic-letter",
+    "S-IC-03-cancellation-letter-on-live-policy",
+    "S-IC-04-nonpayment-cancellation-with-balance-owing",
+    "S-IC-12-cancellation-earned-equals-paid",
+    "S-IC-05-reinstate-in-window-positive",
+    "S-IC-06-reinstate-one-minute-late",
+    "S-IC-07-insurability-declared-by-clerk",
+    "S-IC-08-change-request-signed-by-clerk",
+    "S-IC-09-over-authority-within-limit",
+    "S-IC-10-denial-reason-not-borne-out",
+    "S-IC-11-letter-signed-by-other-than-named-signer"
+   ],
+   "verdict": "HOLD",
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "43-9041.00 Insurance Claims and Policy Processing Clerks: code and title match the SRCX; reversedIn null equals the D69 scope file; no reversal or earlier breadth admission of this code found in ledgers/ (a LEAN certification and global aliases exist, which are other tiers or narrower titles, not a duplicate admission). HOLD only because the depth record is held (one ledger for both)."
+   }
+  }
+ ],
+ "holdReasons": [
+  {
+   "severity": "moderate",
+   "record": "43-9041.00",
+   "text": "(moderate, AC06 closure/liveness) IC21 refuses a cancellation printout entry when the premium earned exceeds the premium paid (guard earnedCents <= policy.paidCents). A non-payment cancellation with a balance owing is then unrecordable: no cancellation, no accounting or agent notice (task 23327), the policy stays ACTIVE (so later losses are not treated as after cancellation) and the file can still close CLOSED. No knownLimitations entry declares this; KL-IC-POLICY states only the refund formula.",
+   "controls": [
+    "S-IC-04-nonpayment-cancellation-with-balance-owing",
+    "S-IC-12-cancellation-earned-equals-paid"
+   ],
+   "remedy": "Accept earned above paid; make the refund max(0, paid - earned), record the balance due and advise it to accounting at IC23. The author corpus control N-IC-IC21-earned-above-paid must change with it."
+  },
+  {
+   "severity": "minor",
+   "record": "43-9041.00",
+   "text": "(minor, notice content) IC13 does not tie the letter topic to the change. A cancelled policy closes CLOSED with only a CHANGE letter to the agent, and a CANCELLATION letter is accepted for a live policy whose address changed. Not declared in any knownLimitations entry.",
+   "controls": [
+    "S-IC-02-cancellation-closed-with-change-topic-letter",
+    "S-IC-03-cancellation-letter-on-live-policy"
+   ],
+   "remedy": "Record the kind of the latest policy version change at IC19/IC20/IC22 and require the IC13 topic to match (CANCELLATION whenever the policy is cancelled)."
+  }
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "11-3021.00 passes on its own; the batch result is HOLD because of 43-9041.00.",
+  "Observation, not a hold: CI27/IC31 HELD reasons are not checked against the recorded facts.",
+  "Observation, not a hold: CI25/CI29 op texts read \"a IT manager\"."
+ ],
+ "ownerDecision": "LC-D69e"
+}
