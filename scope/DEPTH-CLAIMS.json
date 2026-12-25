@@ -440,14 +440,16 @@
    "by": "Claude",
    "batch": "CL-ONET-20261224-D313-r1",
    "until": "2026-12-25T10:05:39Z",
-   "status": "CLAIMED"
+   "status": "CERTIFIED",
+   "ledger": "CL-ADMIT-20261225-A642-r1"
   },
   {
    "code": "43-9041.00",
    "by": "Claude",
    "batch": "CL-ONET-20261224-D313-r1",
    "until": "2026-12-25T10:05:39Z",
-   "status": "CLAIMED"
+   "status": "CERTIFIED",
+   "ledger": "CL-ADMIT-20261225-A642-r1"
   }
  ]
 }
