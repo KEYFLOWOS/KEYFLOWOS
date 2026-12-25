@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-galias-r5",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewedUtc": "2026-12-24",
+ "payload": {
+  "file": "GALIAS-MAP-r5.json",
+  "sha256": "0d0b0f6afa1024c9760c70d9a4f46de31ccacb42cbe38ba75cc8c1267f4fa9ee"
+ },
+ "mapSha256": "0d0b0f6afa1024c9760c70d9a4f46de31ccacb42cbe38ba75cc8c1267f4fa9ee",
+ "sourceMap": {
+  "file": "GALIAS-MAP-r5.json",
+  "sha256": "e29a46475f827e59a7531127cccd24da33ffd40b6f3064409f4dda2014665bd6",
+  "toRecordedBytes": "replace the single line value \"status\": \"AUTHORED_PENDING_REVIEW\" with \"status\": \"REVIEWED\"; nothing else"
+ },
+ "delta": {
+  "priorReview": {
+   "file": "REVIEW-GALIAS-r4.json",
+   "sha256": "0d24a51fd49d25f594ab9158c6d29c5f30e8d31d049652401ba74af637491ce5",
+   "result": "PASS"
+  },
+  "dropped": [
+   "Greenhouse grower",
+   "Transport planner"
+  ],
+  "added": 0,
+  "changed": 0
+ },
+ "result": "PASS",
+ "verdict": "PASS",
+ "findings": [
+  {
+   "severity": "backlog",
+   "text": "Map metadata is stale: branchHead 2b51b15, queueNote says the r5 queue is not committed, ownerConfirmation predates LC-D70b (CL-OWNER-DECISION-20261224-D70-r1). The queue sha256 matches the committed file.",
+   "fix": "None needed for recording."
+  }
+ ],
+ "checks": [
+  "r4 -> r5 aliases: exactly Greenhouse grower and Transport planner removed, none added or otherwise changed",
+  "map, sha256 file, DELTA-r5.csv and PROPOSE_NEEDS_DOSSIER-r5.csv rebuilt byte-identical (clone at 2b51b15 with the r5 queue from 8b6b412)",
+  "map ids and titles equal the 261 ALIAS labels of the committed queue r5 (261/211/1)",
+  "sandbox at 8b6b412 (uncommitted), map marked REVIEWED: global-alias 261, errors 0"
+ ],
+ "notes": "Delta review only; title judgements were not repeated. Nothing committed or recorded."
+}

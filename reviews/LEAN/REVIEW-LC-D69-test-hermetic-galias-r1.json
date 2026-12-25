@@ -1,0 +1,30 @@
+{
+ "verdict": "PASS",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "454d8ea14f6b2d25b39836c3bf47d7a9c81e04b9589d33162ed0b710b284eab6",
+ "findings": [
+  {
+   "severity": "INFO",
+   "text": "The patch is already applied, uncommitted, in /home/claude/keyflowos: its working-tree diff of tests/test_lc_d68_depth.py hashes to patchSha256."
+  },
+  {
+   "severity": "INFO",
+   "text": "The patch is needed: with it reverse-applied in the scratch copy, the D68 depth suite has 39 failures out of 40 tests (log mentions GALIAS_CANONICAL_UNCERTIFIED); with it, 40/40 pass."
+  },
+  {
+   "severity": "LOW",
+   "text": "d69_galias_ledger does not check schema, so a freeze ledger carrying a globalAliasCovered block and none of the listed keys would be dropped. The gate rejects such a ledger (ALIAS_UNSUPPORTED_LEDGER) when replaying the real manifest, so this is not blocking. Optional hardening: return False when schema == atlas_state.FREEZE_SCHEMA."
+  }
+ ],
+ "checksRun": [
+  "sha256 of the patch matches; patch touches only tests/test_lc_d68_depth.py; git diff HEAD on tools/ and tests/ shows only that file",
+  "tests/test_lc_d68_depth.py: 40/40 OK with patch; 39 failures without",
+  "Mutation: removed the NOT_IN_SCOPE check in tools/atlas_state.py: 4 failures (detected)",
+  "Mutation: removed the minRevision check: 1 failure (detected)",
+  "Mutation: removed the BREADTH_WITHOUT_DEPTH check: 1 failure (detected); tool restored byte-identical after mutations",
+  "Filter probes: rejects ledgers with admitted, depthCertified, leanCertified, aliasCovered, reversals or reversed entries, ledgers dated before LC_D69_FROM or undated, and ledgers without globalAliasCovered; accepts a freeze-schema ledger (see LOW finding)",
+  "Over the real manifest the filter drops only CL-GALIAS-20261224-A639-r1.json",
+  "bash tools/prepush.sh in the scratch copy with A639 present: PREPUSH_OK",
+  "File hashes of /home/claude/keyflowos (excluding .git) identical before the copy and after the checks"
+ ]
+}

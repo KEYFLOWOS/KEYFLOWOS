@@ -29,6 +29,14 @@ def load(p):
 from test_lc_d69_depth import d69_batch_ledger  # noqa: E402  (LC-D69 hermetic sandbox)
 
 
+def d69_galias_ledger(d):
+    """LC-D69g/LC-D70b: a global-alias ledger (dated from LC-D69, globalAliasCovered only) depends on D68/D69 certifications,
+    so the pre-D68 sandbox drops it too."""
+    if str(d.get("timestampUtc") or "") < atlas_state.LC_D69_FROM or not d.get("globalAliasCovered"):
+        return False
+    return not any(d.get(k) for k in ("admitted", "depthCertified", "leanCertified", "aliasCovered", "reversals", "reversed"))
+
+
 def d68_batch_ledger(d):
     """True if a real ledger records an LC-D68a scope batch, judged as the gate judges it: dated at or after the
     decision, an exact scope batch name (tools/atlas_state.lc_d68_batch), at or above minRevision. The suite tests the
@@ -62,7 +70,8 @@ class Box:
         m = load(self.p("ledgers", "MANIFEST.json"))
         # LC-D69: a D69-batch ledger (after the pinned D69 manifest prefix) is not part of the D68 sandbox either.
         m["order"] = [e for e in m["order"] if not d68_batch_ledger(load(self.p("ledgers", e["file"])))
-                      and not d69_batch_ledger(load(self.p("ledgers", e["file"])))]
+                      and not d69_batch_ledger(load(self.p("ledgers", e["file"])))
+                      and not d69_galias_ledger(load(self.p("ledgers", e["file"])))]
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             json.dump(m, f, indent=1)
         d69_prefix.repin(self.d)  # LC-D69: the rewound sandbox is its own pre-D69 history

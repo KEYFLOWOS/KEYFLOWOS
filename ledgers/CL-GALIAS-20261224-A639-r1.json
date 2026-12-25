@@ -1,0 +1,1602 @@
+{
+  "schema": "peopleworks.atlas.global-alias-coverage-ledger.v1",
+  "admissionId": "CL-GALIAS-20261224-A639-r1",
+  "ledgerSequence": "A639",
+  "program": "LC-D69g",
+  "workerName": "Claude",
+  "recorderSession": "session_live/recorder-GALIAS",
+  "timestampUtc": "2026-12-24T23:50:00Z",
+  "authority": "LC-D69g (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, \"Count as aliases\"); LC-D70b (decisions/CL-OWNER-DECISION-20261224-D70-r1.json, 261/191)",
+  "stage": "GLOBAL_ALIAS_COVERAGE_LEDGER_OF_RECORD",
+  "exactIdCount": 261,
+  "exactIdList": [
+    "PW-DISC-79fcae45e3cac4e9",
+    "PW-DISC-41593c7dfed929f5",
+    "PW-DISC-8dfc12d55e494e36",
+    "PW-DISC-4dff89a72bc291d5",
+    "PW-DISC-599d43abb7a92ab9",
+    "PW-DISC-9c30501dd1e0d4d2",
+    "PW-DISC-7ec45a75cd62cbd7",
+    "PW-DISC-863246f57e59c3dc",
+    "PW-DISC-6011674d520726b5",
+    "PW-DISC-46f4eedc072e9f75",
+    "PW-DISC-72d7649b9c7dbe55",
+    "PW-DISC-73cb803f874aa495",
+    "PW-DISC-7b184623803a2c0d",
+    "PW-DISC-7e28f4ec5719f11a",
+    "PW-DISC-621ed4b06c9d79da",
+    "PW-DISC-4cdcae11320d0364",
+    "PW-DISC-4f4c176fb4db3045",
+    "PW-DISC-9a7977e786e48a68",
+    "PW-DISC-7f1b82c693bc2b2a",
+    "PW-DISC-963c5fc906497d5b",
+    "PW-DISC-7ff0bf262cea05cf",
+    "PW-DISC-3f3a8ebd2ab92c1b",
+    "PW-DISC-7c5ddfa032b21b13",
+    "PW-DISC-83285b22666ea309",
+    "PW-DISC-91ee18a884e7bb3d",
+    "PW-DISC-84892755de06a9f2",
+    "PW-DISC-6da23db71e49bae1",
+    "PW-DISC-9b0ab4d7fcf47972",
+    "PW-DISC-9ada8e63a092b268",
+    "PW-DISC-50cfb41a0595a84e",
+    "PW-DISC-6a79b51fec89db97",
+    "PW-DISC-510a03f62164d2f6",
+    "PW-DISC-7e7da408482e6b12",
+    "PW-DISC-70bd2b45a81ee408",
+    "PW-DISC-540aa43c01c9323e",
+    "PW-DISC-990944486cd99b6f",
+    "PW-DISC-73742087dec8ef93",
+    "PW-DISC-503c46efd49d03b1",
+    "PW-DISC-465eb93108f2e0fb",
+    "PW-DISC-97b0585fd2a1d719",
+    "PW-DISC-72f84d9f025e6ff2",
+    "PW-DISC-5e0e2ac0c07c8213",
+    "PW-DISC-77c74fc99e97545f",
+    "PW-DISC-8ece4c993d73d992",
+    "PW-DISC-63dbabfe11679ae0",
+    "PW-DISC-47ddf2166dbb7926",
+    "PW-DISC-9299ffde9f6d5b02",
+    "PW-DISC-4e182a70b0ecd2de",
+    "PW-DISC-94f7fc497faeba6c",
+    "PW-DISC-44e6e63e66aa4b94",
+    "PW-DISC-511f9f12528802be",
+    "PW-DISC-573e0f9a29222c0b",
+    "PW-DISC-67824fc1cf9ba04f",
+    "PW-DISC-689e3396271e66ed",
+    "PW-DISC-69be696fd1494ada",
+    "PW-DISC-759668477bc24e28",
+    "PW-DISC-9c98bd1bbec6422d",
+    "PW-DISC-7fd07b7f541b4837",
+    "PW-DISC-6c270abda840f044",
+    "PW-DISC-826ef8ffb24a8e83",
+    "PW-DISC-6fcb4d45f479e4ca",
+    "PW-DISC-7536cd105b7f8f51",
+    "PW-DISC-65c9ac8291da9a80",
+    "PW-DISC-6c052ce9b95977cb",
+    "PW-DISC-4b0214cc9ad875e6",
+    "PW-DISC-577b2086c6465df9",
+    "PW-DISC-768f10dcfadb8c7d",
+    "PW-DISC-8258c061d99b5884",
+    "PW-DISC-4e7131e85ae1002d",
+    "PW-DISC-4073cb8f63d5fd1c",
+    "PW-DISC-59f7a7a26e893526",
+    "PW-DISC-8709863e2f00d6b0",
+    "PW-DISC-4122429e98cfb007",
+    "PW-DISC-8a17f52b1ef6a232",
+    "PW-DISC-943d1a3932493054",
+    "PW-DISC-496845a05893fd75",
+    "PW-DISC-65cc9ccfdcb9a2d0",
+    "PW-DISC-67182921d21a1363",
+    "PW-DISC-78a158f513595b79",
+    "PW-DISC-8661d8fc3cde696b",
+    "PW-DISC-64c993239f4330a4",
+    "PW-DISC-844431e5974e6e79",
+    "PW-DISC-90e6925f5cd9b853",
+    "PW-DISC-7f6be7544c58fcee",
+    "PW-DISC-9c9b7af9a81290b3",
+    "PW-DISC-5da94256a72d9fbd",
+    "PW-DISC-7134e52e9236f8c6",
+    "PW-DISC-5b195f92fb0f63c4",
+    "PW-DISC-53b3e3435d8fc9ca",
+    "PW-DISC-578b356a74b21988",
+    "PW-DISC-444d3daa895f6e90",
+    "PW-DISC-945e5315b093b96a",
+    "PW-DISC-946c386062f4788a",
+    "PW-DISC-6c446bd3c5153d79",
+    "PW-DISC-3eea9edec7a1731e",
+    "PW-DISC-4c99b41bf65869f8",
+    "PW-DISC-5abf7d4f036678b6",
+    "PW-DISC-8a81ed7bae0b97a5",
+    "PW-DISC-95d422fca4e2295d",
+    "PW-DISC-5ee47f99fa89302e",
+    "PW-DISC-76a4db5a3dc2dec5",
+    "PW-DISC-51c43dbfb9381bbb",
+    "PW-DISC-63c8fd411814d58d",
+    "PW-DISC-7003ca14f0144181",
+    "PW-DISC-7031b0c83f912d54",
+    "PW-DISC-5456843a3d1ab3db",
+    "PW-DISC-55a684f61a72a1df",
+    "PW-DISC-409859b77266151f",
+    "PW-DISC-4da98ca6d12a5f9d",
+    "PW-DISC-566ee82fb79a620b",
+    "PW-DISC-5d31bc11608adb26",
+    "PW-DISC-95bcae1e3e88c50e",
+    "PW-DISC-5a2291b634d0f376",
+    "PW-DISC-485702fda1dae412",
+    "PW-DISC-53612ce53eff839b",
+    "PW-DISC-78759051a829f515",
+    "PW-DISC-7e87bfa60d6d38b6",
+    "PW-DISC-8d2cfc3802ee2e37",
+    "PW-DISC-96261252e70840ba",
+    "PW-DISC-5d159b0e63daa602",
+    "PW-DISC-66835bc239a73ac6",
+    "PW-DISC-474fc02c270b6502",
+    "PW-DISC-92d74bb8bddbbb9c",
+    "PW-DISC-9c9a1f0476157253",
+    "PW-DISC-93ef44dbe5be7f64",
+    "PW-DISC-6e4cdf202b459391",
+    "PW-DISC-99c6b249ebfd85ee",
+    "PW-DISC-473de4c451287805",
+    "PW-DISC-6c79779a43015d98",
+    "PW-DISC-6d8e6628594ebfaa",
+    "PW-DISC-71e3a7e96ea1e963",
+    "PW-DISC-4838af84c0e2d406",
+    "PW-DISC-4cfefc69a8c947a1",
+    "PW-DISC-4bb124deeaad02a6",
+    "PW-DISC-8200669e46828ca7",
+    "PW-DISC-52cf4df716048b6f",
+    "PW-DISC-7f749025db4a387b",
+    "PW-DISC-7311e92b04d96337",
+    "PW-DISC-586a171ba04e69f1",
+    "PW-DISC-54522b652506bc38",
+    "PW-DISC-7c254740a05d88a7",
+    "PW-DISC-80e2b16f9518ce76",
+    "PW-DISC-52a469e4d8e95cc9",
+    "PW-DISC-64397b2ce6c58f3a",
+    "PW-DISC-7d7096ae243aaa77",
+    "PW-DISC-3f3fbcb769da52ff",
+    "PW-DISC-551414eb467f374b",
+    "PW-DISC-976af1cb807fb10a",
+    "PW-DISC-97979285f3d539c9",
+    "PW-DISC-4c0a504c6c22131d",
+    "PW-DISC-61808d6c76a65bf4",
+    "PW-DISC-4d5276474d7cc142",
+    "PW-DISC-95c384c09e561131",
+    "PW-DISC-77cb6ffaf6f707bc",
+    "PW-DISC-65590b905935ab4e",
+    "PW-DISC-652672a326e57f96",
+    "PW-DISC-4f597e849c1b6b31",
+    "PW-DISC-42a90af6cf522dc1",
+    "PW-DISC-4df1893ea0ff1cdc",
+    "PW-DISC-5735d2a1bef2115a",
+    "PW-DISC-87c445db6e4a0ff0",
+    "PW-DISC-92db58660d5758ba",
+    "PW-DISC-5ea495fc2d58b6a0",
+    "PW-DISC-438329091a727a30",
+    "PW-DISC-864315d474c93b72",
+    "PW-DISC-9c735eb7031b0e53",
+    "PW-DISC-5e0dcd396e5d7846",
+    "PW-DISC-61a98be6d51e08b8",
+    "PW-DISC-5415daec2f2de367",
+    "PW-DISC-6a15568a4817d5e5",
+    "PW-DISC-7a7bd4b3600c8dc2",
+    "PW-DISC-4fc10007e4ebe32c",
+    "PW-DISC-6966dc51d01bff35",
+    "PW-DISC-7564c2a3100a57de",
+    "PW-DISC-713a8ebbb88b2aef",
+    "PW-DISC-410beba930f919e8",
+    "PW-DISC-50c9c4aeb40b5b20",
+    "PW-DISC-7c8633ff02806c81",
+    "PW-DISC-7827e8eb2cb3b95f",
+    "PW-DISC-79e9589666999524",
+    "PW-DISC-84502ec6b22a9b2b",
+    "PW-DISC-42cc848a9f5ec37a",
+    "PW-DISC-9a7f9d2a0a2fb3e7",
+    "PW-DISC-994b13a056ee0664",
+    "PW-DISC-943a92cebc5db350",
+    "PW-DISC-659dd53f7719523c",
+    "PW-DISC-7617488c0d7c879e",
+    "PW-DISC-8b6f99c8066b843d",
+    "PW-DISC-58c4f7a136b63d19",
+    "PW-DISC-9503bf02c6ef3d4c",
+    "PW-DISC-53ffb4fd7b884ca6",
+    "PW-DISC-579dd52d6c694616",
+    "PW-DISC-6033c0c26659be45",
+    "PW-DISC-5aded0bdf91e2da3",
+    "PW-DISC-3bf133b761381544",
+    "PW-DISC-412f81c60e2670d6",
+    "PW-DISC-5152072551dac660",
+    "PW-DISC-69b916d42eceed0d",
+    "PW-DISC-98f3430c05d990a6",
+    "PW-DISC-77030afe3baec542",
+    "PW-DISC-637be5c8a3bbb3d1",
+    "PW-DISC-96eaff298ca28af1",
+    "PW-DISC-52337548885a17ce",
+    "PW-DISC-7c05f88039abb13a",
+    "PW-DISC-3da0ca96aefc5f61",
+    "PW-DISC-3be535481b0a20d4",
+    "PW-DISC-6bd0b63309944f95",
+    "PW-DISC-66018085ede426b9",
+    "PW-DISC-564e9e3118074a26",
+    "PW-DISC-898adbb99b5169fe",
+    "PW-DISC-3bc5649ace801b2a",
+    "PW-DISC-42abf9c429f559e1",
+    "PW-DISC-4799ac443e8712ff",
+    "PW-DISC-807d8ada96638fd6",
+    "PW-DISC-86351cbe41107947",
+    "PW-DISC-6f1ce0063326d9d3",
+    "PW-DISC-99f2c6b2d13d8779",
+    "PW-DISC-55f3aecf0e5dcd0e",
+    "PW-DISC-4fb38c8189ef20be",
+    "PW-DISC-59ca7b43de6355f5",
+    "PW-DISC-3fd8406c60896511",
+    "PW-DISC-74f97c7a9afb31e0",
+    "PW-DISC-8a901593d1c45f8e",
+    "PW-DISC-3f064fe63b8e8c2e",
+    "PW-DISC-70a065b34c4538f8",
+    "PW-DISC-932d1c1d89c0f298",
+    "PW-DISC-4ec72728c7b5c5b0",
+    "PW-DISC-626045e8d98a8968",
+    "PW-DISC-752bcc7b157b96fc",
+    "PW-DISC-8c2975d9d868615a",
+    "PW-DISC-91af87415d60be7f",
+    "PW-DISC-78d26d869bd2d54b",
+    "PW-DISC-51e736bbd0ca1de2",
+    "PW-DISC-75a3526f5fae0f9d",
+    "PW-DISC-5741c9b90becfece",
+    "PW-DISC-65728fbf8a092506",
+    "PW-DISC-6fb30db52e5dbd02",
+    "PW-DISC-8a6bf955cc83d2d6",
+    "PW-DISC-3ff7b3ab35dba3c2",
+    "PW-DISC-4a76ceb7235b0245",
+    "PW-DISC-745d32ff61e2dd2d",
+    "PW-DISC-3ae1e06682ad4720",
+    "PW-DISC-68ec3668b3affaaa",
+    "PW-DISC-3e72074dcbab8d98",
+    "PW-DISC-7d781d2bfebe7136",
+    "PW-DISC-919169eb25919d5b",
+    "PW-DISC-3efa9f4d32808bb3",
+    "PW-DISC-41da6ed71944254f",
+    "PW-DISC-8afec503a9fcbfe5",
+    "PW-DISC-8d32bb3151f5a813",
+    "PW-DISC-7f67edd250f3d4bf",
+    "PW-DISC-7e21958fb457ab27",
+    "PW-DISC-75a790474530d62a",
+    "PW-DISC-440293adade87a8d",
+    "PW-DISC-5f08194e4eb19a3c",
+    "PW-DISC-779764e6a5eed08c",
+    "PW-DISC-7f1e77c9978270b5",
+    "PW-DISC-5224be6f5ff96308",
+    "PW-DISC-46c8e037a65f6804",
+    "PW-DISC-78b718f931a3ed98",
+    "PW-DISC-5d38e5e8ff6119fa"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "globalAliasCovered": {
+    "mapFile": "scope/CL-GLOBAL-ALIASES-D69-r5.json",
+    "mapSha256": "0d0b0f6afa1024c9760c70d9a4f46de31ccacb42cbe38ba75cc8c1267f4fa9ee",
+    "review": {
+      "session": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-galias-r5",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-GALIAS-r5.json",
+      "sha256": "1ad473f75993b139f1183844d11868f6023815585fbe6caefbc35f2d45735a07"
+    },
+    "labels": [
+      {
+        "globalId": "PW-DISC-79fcae45e3cac4e9",
+        "onetCode": "15-1232.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-41593c7dfed929f5",
+        "onetCode": "13-1199.06",
+        "canonicalLedger": "CL-LEAN-20261217-A266-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8dfc12d55e494e36",
+        "onetCode": "41-9091.00",
+        "canonicalLedger": "CL-LEAN-20261217-A302-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4dff89a72bc291d5",
+        "onetCode": "11-9032.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-599d43abb7a92ab9",
+        "onetCode": "51-3023.00",
+        "canonicalLedger": "CL-LEAN-20261217-A291-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9c30501dd1e0d4d2",
+        "onetCode": "19-2041.00",
+        "canonicalLedger": "CL-LEAN-20261221-A449-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7ec45a75cd62cbd7",
+        "onetCode": "17-2011.00",
+        "canonicalLedger": "CL-LEAN-20261222-A603-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-863246f57e59c3dc",
+        "onetCode": "41-4011.00",
+        "canonicalLedger": "CL-LEAN-20261222-A603-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6011674d520726b5",
+        "onetCode": "43-6013.00",
+        "canonicalLedger": "CL-ADMIT-20261211-A012-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-46f4eedc072e9f75",
+        "onetCode": "49-9021.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A633-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-72d7649b9c7dbe55",
+        "onetCode": "31-9095.00",
+        "canonicalLedger": "CL-LEAN-20261217-A300-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-73cb803f874aa495",
+        "onetCode": "29-1141.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-7b184623803a2c0d",
+        "onetCode": "29-1141.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-7e28f4ec5719f11a",
+        "onetCode": "29-2031.00",
+        "canonicalLedger": "CL-LEAN-20261222-A579-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-621ed4b06c9d79da",
+        "onetCode": "49-9062.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4cdcae11320d0364",
+        "onetCode": "29-2032.00",
+        "canonicalLedger": "CL-LEAN-20261217-A299-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4f4c176fb4db3045",
+        "onetCode": "29-2011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A299-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9a7977e786e48a68",
+        "onetCode": "31-1132.00",
+        "canonicalLedger": "CL-LEAN-20261217-A277-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7f1b82c693bc2b2a",
+        "onetCode": "13-2053.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-963c5fc906497d5b",
+        "onetCode": "13-2053.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7ff0bf262cea05cf",
+        "onetCode": "17-2141.00",
+        "canonicalLedger": "CL-LEAN-20261218-A334-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3f3a8ebd2ab92c1b",
+        "onetCode": "51-9081.00",
+        "canonicalLedger": "CL-LEAN-20261218-A375-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7c5ddfa032b21b13",
+        "onetCode": "15-2051.02",
+        "canonicalLedger": "CL-LEAN-20261221-A496-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-83285b22666ea309",
+        "onetCode": "29-2042.00",
+        "canonicalLedger": "CL-LEAN-20261221-A501-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-91ee18a884e7bb3d",
+        "onetCode": "19-5011.00",
+        "canonicalLedger": "CL-LEAN-20261221-A504-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-84892755de06a9f2",
+        "onetCode": "53-3054.00",
+        "canonicalLedger": "CL-LEAN-20261221-A560-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6da23db71e49bae1",
+        "onetCode": "43-3031.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A629-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9b0ab4d7fcf47972",
+        "onetCode": "43-3031.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A629-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9ada8e63a092b268",
+        "onetCode": "41-3021.00",
+        "canonicalLedger": "CL-LEAN-20261212-A031-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-50cfb41a0595a84e",
+        "onetCode": "43-3071.00",
+        "canonicalLedger": "CL-LEAN-20261212-A037-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6a79b51fec89db97",
+        "onetCode": "41-2011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A302-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-510a03f62164d2f6",
+        "onetCode": "13-2011.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A631-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7e7da408482e6b12",
+        "onetCode": "13-2011.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A631-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-70bd2b45a81ee408",
+        "onetCode": "43-3011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A268-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-540aa43c01c9323e",
+        "onetCode": "13-1031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A265-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-990944486cd99b6f",
+        "onetCode": "15-1299.09",
+        "canonicalLedger": "CL-LEAN-20261222-A611-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-73742087dec8ef93",
+        "onetCode": "43-9041.00",
+        "canonicalLedger": "CL-LEAN-20261216-A258-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-503c46efd49d03b1",
+        "onetCode": "13-2052.00",
+        "canonicalLedger": "CL-LEAN-20261217-A266-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-465eb93108f2e0fb",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-97b0585fd2a1d719",
+        "onetCode": "49-2011.00",
+        "canonicalLedger": "CL-LEAN-20261222-A591-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-72f84d9f025e6ff2",
+        "onetCode": "13-2051.00",
+        "canonicalLedger": "CL-LEAN-20261217-A266-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5e0e2ac0c07c8213",
+        "onetCode": "53-7065.00",
+        "canonicalLedger": "CL-ADMIT-20261212-A013-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-77c74fc99e97545f",
+        "onetCode": "53-7065.00",
+        "canonicalLedger": "CL-ADMIT-20261212-A013-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8ece4c993d73d992",
+        "onetCode": "53-7065.00",
+        "canonicalLedger": "CL-ADMIT-20261212-A013-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-63dbabfe11679ae0",
+        "onetCode": "13-2054.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-47ddf2166dbb7926",
+        "onetCode": "13-1041.03",
+        "canonicalLedger": "CL-LEAN-20261217-A296-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9299ffde9f6d5b02",
+        "onetCode": "49-2022.00",
+        "canonicalLedger": "CL-LEAN-20261217-A305-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4e182a70b0ecd2de",
+        "onetCode": "15-1242.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-94f7fc497faeba6c",
+        "onetCode": "15-1212.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-44e6e63e66aa4b94",
+        "onetCode": "13-2099.04",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-511f9f12528802be",
+        "onetCode": "15-1252.00",
+        "canonicalLedger": "CL-LEAN-20261216-A260-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-573e0f9a29222c0b",
+        "onetCode": "15-1252.00",
+        "canonicalLedger": "CL-LEAN-20261216-A260-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-67824fc1cf9ba04f",
+        "onetCode": "15-1252.00",
+        "canonicalLedger": "CL-LEAN-20261216-A260-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-689e3396271e66ed",
+        "onetCode": "13-2053.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-69be696fd1494ada",
+        "onetCode": "13-2053.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-759668477bc24e28",
+        "onetCode": "13-2053.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9c98bd1bbec6422d",
+        "onetCode": "33-3051.04",
+        "canonicalLedger": "CL-LEAN-20261218-A361-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7fd07b7f541b4837",
+        "onetCode": "53-7062.00",
+        "canonicalLedger": "CL-LEAN-20261218-A403-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6c270abda840f044",
+        "onetCode": "29-2011.04",
+        "canonicalLedger": "CL-LEAN-20261218-A437-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-826ef8ffb24a8e83",
+        "onetCode": "15-1243.00",
+        "canonicalLedger": "CL-LEAN-20261221-A448-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6fcb4d45f479e4ca",
+        "onetCode": "15-1299.05",
+        "canonicalLedger": "CL-LEAN-20261221-A482-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7536cd105b7f8f51",
+        "onetCode": "15-1299.02",
+        "canonicalLedger": "CL-LEAN-20261221-A491-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-65c9ac8291da9a80",
+        "onetCode": "39-9031.00",
+        "canonicalLedger": "CL-LEAN-20261212-A018-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6c052ce9b95977cb",
+        "onetCode": "43-4051.00",
+        "canonicalLedger": "CL-ADMIT-20261222-A628-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4b0214cc9ad875e6",
+        "onetCode": "41-1011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-577b2086c6465df9",
+        "onetCode": "41-1011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-768f10dcfadb8c7d",
+        "onetCode": "41-1011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8258c061d99b5884",
+        "onetCode": "41-1011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4e7131e85ae1002d",
+        "onetCode": "41-9022.00",
+        "canonicalLedger": "CL-LEAN-20261217-A268-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4073cb8f63d5fd1c",
+        "onetCode": "41-3031.00",
+        "canonicalLedger": "CL-LEAN-20261212-A024-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-59f7a7a26e893526",
+        "onetCode": "41-3031.00",
+        "canonicalLedger": "CL-LEAN-20261212-A024-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8709863e2f00d6b0",
+        "onetCode": "43-6014.00",
+        "canonicalLedger": "CL-LEAN-20261217-A269-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4122429e98cfb007",
+        "onetCode": "41-3021.00",
+        "canonicalLedger": "CL-LEAN-20261212-A031-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8a17f52b1ef6a232",
+        "onetCode": "43-4111.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-943d1a3932493054",
+        "onetCode": "11-9051.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-496845a05893fd75",
+        "onetCode": "13-2081.00",
+        "canonicalLedger": "CL-LEAN-20261217-A266-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-65cc9ccfdcb9a2d0",
+        "onetCode": "13-2011.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A631-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-67182921d21a1363",
+        "onetCode": "41-9091.00",
+        "canonicalLedger": "CL-LEAN-20261217-A302-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-78a158f513595b79",
+        "onetCode": "41-9091.00",
+        "canonicalLedger": "CL-LEAN-20261217-A302-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8661d8fc3cde696b",
+        "onetCode": "41-9091.00",
+        "canonicalLedger": "CL-LEAN-20261217-A302-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-64c993239f4330a4",
+        "onetCode": "39-5092.00",
+        "canonicalLedger": "CL-LEAN-20261222-A598-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-844431e5974e6e79",
+        "onetCode": "39-9032.00",
+        "canonicalLedger": "CL-LEAN-20261217-A268-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-90e6925f5cd9b853",
+        "onetCode": "49-9094.00",
+        "canonicalLedger": "CL-LEAN-20261212-A053-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7f6be7544c58fcee",
+        "onetCode": "11-3071.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9c9b7af9a81290b3",
+        "onetCode": "13-1023.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A634-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5da94256a72d9fbd",
+        "onetCode": "23-1011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7134e52e9236f8c6",
+        "onetCode": "23-1011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5b195f92fb0f63c4",
+        "onetCode": "39-9011.00",
+        "canonicalLedger": "CL-LEAN-20261222-A616-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-53b3e3435d8fc9ca",
+        "onetCode": "37-2021.00",
+        "canonicalLedger": "CL-LEAN-20261222-A584-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-578b356a74b21988",
+        "onetCode": "43-5052.00",
+        "canonicalLedger": "CL-LEAN-20261217-A303-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-444d3daa895f6e90",
+        "onetCode": "13-1111.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-945e5315b093b96a",
+        "onetCode": "13-1131.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-946c386062f4788a",
+        "onetCode": "27-1023.00",
+        "canonicalLedger": "CL-LEAN-20261222-A599-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6c446bd3c5153d79",
+        "onetCode": "43-5041.00",
+        "canonicalLedger": "CL-LEAN-20261222-A588-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3eea9edec7a1731e",
+        "onetCode": "13-1031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A265-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4c99b41bf65869f8",
+        "onetCode": "13-1031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A265-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5abf7d4f036678b6",
+        "onetCode": "13-1031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A265-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8a81ed7bae0b97a5",
+        "onetCode": "13-1031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A265-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-95d422fca4e2295d",
+        "onetCode": "13-1031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A265-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5ee47f99fa89302e",
+        "onetCode": "49-9071.00",
+        "canonicalLedger": "CL-LEAN-20261222-A593-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-76a4db5a3dc2dec5",
+        "onetCode": "43-9041.00",
+        "canonicalLedger": "CL-LEAN-20261216-A258-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-51c43dbfb9381bbb",
+        "onetCode": "35-3031.00",
+        "canonicalLedger": "CL-LEAN-20261222-A614-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-63c8fd411814d58d",
+        "onetCode": "11-9033.00",
+        "canonicalLedger": "CL-LEAN-20261217-A308-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7003ca14f0144181",
+        "onetCode": "11-9033.00",
+        "canonicalLedger": "CL-LEAN-20261217-A308-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7031b0c83f912d54",
+        "onetCode": "11-9033.00",
+        "canonicalLedger": "CL-LEAN-20261217-A308-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5456843a3d1ab3db",
+        "onetCode": "13-1032.00",
+        "canonicalLedger": "CL-LEAN-20261222-A578-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-55a684f61a72a1df",
+        "onetCode": "37-1012.00",
+        "canonicalLedger": "CL-LEAN-20261222-A583-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-409859b77266151f",
+        "onetCode": "11-9013.00",
+        "canonicalLedger": "CL-LEAN-20261222-A596-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4da98ca6d12a5f9d",
+        "onetCode": "11-9013.00",
+        "canonicalLedger": "CL-LEAN-20261222-A596-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-566ee82fb79a620b",
+        "onetCode": "11-9013.00",
+        "canonicalLedger": "CL-LEAN-20261222-A596-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5d31bc11608adb26",
+        "onetCode": "11-9013.00",
+        "canonicalLedger": "CL-LEAN-20261222-A596-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-95bcae1e3e88c50e",
+        "onetCode": "11-9013.00",
+        "canonicalLedger": "CL-LEAN-20261222-A596-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5a2291b634d0f376",
+        "onetCode": "13-1121.00",
+        "canonicalLedger": "CL-LEAN-20261217-A266-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-485702fda1dae412",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-53612ce53eff839b",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-78759051a829f515",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-7e87bfa60d6d38b6",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-8d2cfc3802ee2e37",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-96261252e70840ba",
+        "onetCode": "13-1041.00",
+        "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json"
+      },
+      {
+        "globalId": "PW-DISC-5d159b0e63daa602",
+        "onetCode": "13-1081.00",
+        "canonicalLedger": "CL-LEAN-20261217-A296-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-66835bc239a73ac6",
+        "onetCode": "11-9032.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-474fc02c270b6502",
+        "onetCode": "27-2042.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-92d74bb8bddbbb9c",
+        "onetCode": "27-2042.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9c9a1f0476157253",
+        "onetCode": "27-2042.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-93ef44dbe5be7f64",
+        "onetCode": "23-2011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A294-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6e4cdf202b459391",
+        "onetCode": "21-1015.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-99c6b249ebfd85ee",
+        "onetCode": "29-2031.00",
+        "canonicalLedger": "CL-LEAN-20261222-A579-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-473de4c451287805",
+        "onetCode": "29-1216.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6c79779a43015d98",
+        "onetCode": "29-1216.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6d8e6628594ebfaa",
+        "onetCode": "29-1216.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-71e3a7e96ea1e963",
+        "onetCode": "37-2012.00",
+        "canonicalLedger": "CL-LEAN-20261217-A302-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4838af84c0e2d406",
+        "onetCode": "27-3031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A297-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4cfefc69a8c947a1",
+        "onetCode": "29-2056.00",
+        "canonicalLedger": "CL-LEAN-20261218-A312-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4bb124deeaad02a6",
+        "onetCode": "27-2012.04",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8200669e46828ca7",
+        "onetCode": "27-1026.00",
+        "canonicalLedger": "CL-LEAN-20261217-A295-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-52cf4df716048b6f",
+        "onetCode": "31-1122.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A630-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7f749025db4a387b",
+        "onetCode": "31-1122.00",
+        "canonicalLedger": "CL-ADMIT-20261223-A630-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7311e92b04d96337",
+        "onetCode": "13-1161.00",
+        "canonicalLedger": "CL-LEAN-20261217-A308-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-586a171ba04e69f1",
+        "onetCode": "39-4011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-54522b652506bc38",
+        "onetCode": "43-5011.01",
+        "canonicalLedger": "CL-LEAN-20261217-A303-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7c254740a05d88a7",
+        "onetCode": "49-9052.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-80e2b16f9518ce76",
+        "onetCode": "49-9052.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-52a469e4d8e95cc9",
+        "onetCode": "29-1131.00",
+        "canonicalLedger": "CL-LEAN-20261217-A298-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-64397b2ce6c58f3a",
+        "onetCode": "27-2012.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7d7096ae243aaa77",
+        "onetCode": "27-2012.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3f3fbcb769da52ff",
+        "onetCode": "21-1012.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-551414eb467f374b",
+        "onetCode": "27-1012.00",
+        "canonicalLedger": "CL-LEAN-20261217-A294-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-976af1cb807fb10a",
+        "onetCode": "27-3011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A297-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-97979285f3d539c9",
+        "onetCode": "49-3093.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4c0a504c6c22131d",
+        "onetCode": "47-4011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A304-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-61808d6c76a65bf4",
+        "onetCode": "13-2054.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4d5276474d7cc142",
+        "onetCode": "21-2011.00",
+        "canonicalLedger": "CL-LEAN-20261216-A249-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-95c384c09e561131",
+        "onetCode": "21-2011.00",
+        "canonicalLedger": "CL-LEAN-20261216-A249-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-77cb6ffaf6f707bc",
+        "onetCode": "13-1151.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-65590b905935ab4e",
+        "onetCode": "13-1081.02",
+        "canonicalLedger": "CL-LEAN-20261217-A296-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-652672a326e57f96",
+        "onetCode": "27-2022.00",
+        "canonicalLedger": "CL-LEAN-20261217-A297-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4f597e849c1b6b31",
+        "onetCode": "21-1011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-42a90af6cf522dc1",
+        "onetCode": "29-1221.00",
+        "canonicalLedger": "CL-LEAN-20261218-A312-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4df1893ea0ff1cdc",
+        "onetCode": "13-1041.08",
+        "canonicalLedger": "CL-LEAN-20261216-A247-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5735d2a1bef2115a",
+        "onetCode": "13-1041.08",
+        "canonicalLedger": "CL-LEAN-20261216-A247-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-87c445db6e4a0ff0",
+        "onetCode": "15-1232.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-92db58660d5758ba",
+        "onetCode": "29-1124.00",
+        "canonicalLedger": "CL-LEAN-20261217-A297-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5ea495fc2d58b6a0",
+        "onetCode": "35-2021.00",
+        "canonicalLedger": "CL-LEAN-20261217-A301-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-438329091a727a30",
+        "onetCode": "29-2055.00",
+        "canonicalLedger": "CL-LEAN-20261217-A300-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-864315d474c93b72",
+        "onetCode": "21-1021.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9c735eb7031b0e53",
+        "onetCode": "47-2111.00",
+        "canonicalLedger": "CL-LEAN-20261217-A304-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5e0dcd396e5d7846",
+        "onetCode": "47-4011.01",
+        "canonicalLedger": "CL-LEAN-20261217-A304-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-61a98be6d51e08b8",
+        "onetCode": "29-1222.00",
+        "canonicalLedger": "CL-LEAN-20261217-A298-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5415daec2f2de367",
+        "onetCode": "49-9063.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6a15568a4817d5e5",
+        "onetCode": "49-9063.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7a7bd4b3600c8dc2",
+        "onetCode": "49-9041.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4fc10007e4ebe32c",
+        "onetCode": "51-6041.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6966dc51d01bff35",
+        "onetCode": "15-1244.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7564c2a3100a57de",
+        "onetCode": "15-1244.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-713a8ebbb88b2aef",
+        "onetCode": "49-9051.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-410beba930f919e8",
+        "onetCode": "27-4032.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-50c9c4aeb40b5b20",
+        "onetCode": "27-2011.00",
+        "canonicalLedger": "CL-LEAN-20261214-A234-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7c8633ff02806c81",
+        "onetCode": "53-5021.00",
+        "canonicalLedger": "CL-LEAN-20261218-A313-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7827e8eb2cb3b95f",
+        "onetCode": "27-3043.00",
+        "canonicalLedger": "CL-LEAN-20261214-A236-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-79e9589666999524",
+        "onetCode": "47-2031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A303-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-84502ec6b22a9b2b",
+        "onetCode": "49-9012.00",
+        "canonicalLedger": "CL-LEAN-20261217-A306-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-42cc848a9f5ec37a",
+        "onetCode": "27-2041.00",
+        "canonicalLedger": "CL-LEAN-20261214-A240-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9a7f9d2a0a2fb3e7",
+        "onetCode": "37-3013.00",
+        "canonicalLedger": "CL-LEAN-20261217-A292-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-994b13a056ee0664",
+        "onetCode": "19-1032.00",
+        "canonicalLedger": "CL-LEAN-20261217-A308-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-943a92cebc5db350",
+        "onetCode": "21-1093.00",
+        "canonicalLedger": "CL-LEAN-20261216-A250-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-659dd53f7719523c",
+        "onetCode": "25-3041.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7617488c0d7c879e",
+        "onetCode": "25-3041.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8b6f99c8066b843d",
+        "onetCode": "25-3041.00",
+        "canonicalLedger": "CL-LEAN-20261217-A311-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-58c4f7a136b63d19",
+        "onetCode": "15-1255.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-9503bf02c6ef3d4c",
+        "onetCode": "15-1255.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-53ffb4fd7b884ca6",
+        "onetCode": "33-2022.00",
+        "canonicalLedger": "CL-LEAN-20261217-A301-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-579dd52d6c694616",
+        "onetCode": "27-4031.00",
+        "canonicalLedger": "CL-LEAN-20261217-A272-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6033c0c26659be45",
+        "onetCode": "49-9096.00",
+        "canonicalLedger": "CL-LEAN-20261217-A275-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5aded0bdf91e2da3",
+        "onetCode": "19-2043.00",
+        "canonicalLedger": "CL-LEAN-20261217-A310-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3bf133b761381544",
+        "onetCode": "17-2112.00",
+        "canonicalLedger": "CL-LEAN-20261217-A293-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-412f81c60e2670d6",
+        "onetCode": "53-3011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A284-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5152072551dac660",
+        "onetCode": "37-2011.00",
+        "canonicalLedger": "CL-LEAN-20261217-A288-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-69b916d42eceed0d",
+        "onetCode": "47-2121.00",
+        "canonicalLedger": "CL-LEAN-20261217-A292-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-98f3430c05d990a6",
+        "onetCode": "49-2094.00",
+        "canonicalLedger": "CL-LEAN-20261218-A325-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-77030afe3baec542",
+        "onetCode": "25-2021.00",
+        "canonicalLedger": "CL-LEAN-20261218-A337-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-637be5c8a3bbb3d1",
+        "onetCode": "33-3051.00",
+        "canonicalLedger": "CL-LEAN-20261218-A344-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-96eaff298ca28af1",
+        "onetCode": "33-3051.00",
+        "canonicalLedger": "CL-LEAN-20261218-A344-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-52337548885a17ce",
+        "onetCode": "33-9011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A356-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7c05f88039abb13a",
+        "onetCode": "53-2021.00",
+        "canonicalLedger": "CL-LEAN-20261218-A357-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3da0ca96aefc5f61",
+        "onetCode": "27-3042.00",
+        "canonicalLedger": "CL-LEAN-20261218-A360-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3be535481b0a20d4",
+        "onetCode": "33-3051.04",
+        "canonicalLedger": "CL-LEAN-20261218-A361-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6bd0b63309944f95",
+        "onetCode": "25-2012.00",
+        "canonicalLedger": "CL-LEAN-20261218-A362-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-66018085ede426b9",
+        "onetCode": "49-2091.00",
+        "canonicalLedger": "CL-LEAN-20261218-A371-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-564e9e3118074a26",
+        "onetCode": "17-1022.00",
+        "canonicalLedger": "CL-LEAN-20261218-A365-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-898adbb99b5169fe",
+        "onetCode": "51-3011.00",
+        "canonicalLedger": "CL-LEAN-20261222-A594-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3bc5649ace801b2a",
+        "onetCode": "47-2061.00",
+        "canonicalLedger": "CL-LEAN-20261218-A367-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-42abf9c429f559e1",
+        "onetCode": "47-2061.00",
+        "canonicalLedger": "CL-LEAN-20261218-A367-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4799ac443e8712ff",
+        "onetCode": "17-2051.00",
+        "canonicalLedger": "CL-LEAN-20261218-A388-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-807d8ada96638fd6",
+        "onetCode": "17-2051.00",
+        "canonicalLedger": "CL-LEAN-20261218-A388-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-86351cbe41107947",
+        "onetCode": "17-2051.00",
+        "canonicalLedger": "CL-LEAN-20261218-A388-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6f1ce0063326d9d3",
+        "onetCode": "53-4031.00",
+        "canonicalLedger": "CL-LEAN-20261218-A397-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-99f2c6b2d13d8779",
+        "onetCode": "25-9043.00",
+        "canonicalLedger": "CL-LEAN-20261218-A399-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-55f3aecf0e5dcd0e",
+        "onetCode": "37-3011.00",
+        "canonicalLedger": "CL-LEAN-20261218-A394-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4fb38c8189ef20be",
+        "onetCode": "45-3031.00",
+        "canonicalLedger": "CL-LEAN-20261218-A428-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-59ca7b43de6355f5",
+        "onetCode": "17-2051.01",
+        "canonicalLedger": "CL-LEAN-20261218-A434-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3fd8406c60896511",
+        "onetCode": "33-2011.00",
+        "canonicalLedger": "CL-LEAN-20261221-A442-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-74f97c7a9afb31e0",
+        "onetCode": "25-3011.00",
+        "canonicalLedger": "CL-LEAN-20261221-A444-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8a901593d1c45f8e",
+        "onetCode": "53-6051.00",
+        "canonicalLedger": "CL-LEAN-20261221-A450-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3f064fe63b8e8c2e",
+        "onetCode": "17-3021.00",
+        "canonicalLedger": "CL-LEAN-20261221-A447-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-70a065b34c4538f8",
+        "onetCode": "25-3021.00",
+        "canonicalLedger": "CL-LEAN-20261221-A448-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-932d1c1d89c0f298",
+        "onetCode": "25-3021.00",
+        "canonicalLedger": "CL-LEAN-20261221-A448-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4ec72728c7b5c5b0",
+        "onetCode": "51-8092.00",
+        "canonicalLedger": "CL-LEAN-20261221-A468-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-626045e8d98a8968",
+        "onetCode": "19-4043.00",
+        "canonicalLedger": "CL-LEAN-20261221-A470-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-752bcc7b157b96fc",
+        "onetCode": "17-3028.00",
+        "canonicalLedger": "CL-LEAN-20261221-A472-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8c2975d9d868615a",
+        "onetCode": "15-2011.00",
+        "canonicalLedger": "CL-LEAN-20261221-A470-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-91af87415d60be7f",
+        "onetCode": "51-8099.01",
+        "canonicalLedger": "CL-LEAN-20261221-A473-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-78d26d869bd2d54b",
+        "onetCode": "51-5113.00",
+        "canonicalLedger": "CL-LEAN-20261221-A475-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-51e736bbd0ca1de2",
+        "onetCode": "17-2199.07",
+        "canonicalLedger": "CL-LEAN-20261221-A476-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-75a3526f5fae0f9d",
+        "onetCode": "17-2199.07",
+        "canonicalLedger": "CL-LEAN-20261221-A476-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5741c9b90becfece",
+        "onetCode": "19-1013.00",
+        "canonicalLedger": "CL-LEAN-20261221-A478-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-65728fbf8a092506",
+        "onetCode": "19-4021.00",
+        "canonicalLedger": "CL-LEAN-20261221-A485-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-6fb30db52e5dbd02",
+        "onetCode": "51-8012.00",
+        "canonicalLedger": "CL-LEAN-20261221-A490-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8a6bf955cc83d2d6",
+        "onetCode": "51-9196.00",
+        "canonicalLedger": "CL-LEAN-20261221-A491-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3ff7b3ab35dba3c2",
+        "onetCode": "17-3031.00",
+        "canonicalLedger": "CL-LEAN-20261221-A492-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-4a76ceb7235b0245",
+        "onetCode": "19-1029.04",
+        "canonicalLedger": "CL-LEAN-20261221-A493-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-745d32ff61e2dd2d",
+        "onetCode": "19-1029.04",
+        "canonicalLedger": "CL-LEAN-20261221-A493-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3ae1e06682ad4720",
+        "onetCode": "53-7071.00",
+        "canonicalLedger": "CL-LEAN-20261221-A499-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-68ec3668b3affaaa",
+        "onetCode": "29-1212.00",
+        "canonicalLedger": "CL-LEAN-20261221-A501-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3e72074dcbab8d98",
+        "onetCode": "19-5011.00",
+        "canonicalLedger": "CL-LEAN-20261221-A504-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7d781d2bfebe7136",
+        "onetCode": "19-5011.00",
+        "canonicalLedger": "CL-LEAN-20261221-A504-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-919169eb25919d5b",
+        "onetCode": "19-2042.00",
+        "canonicalLedger": "CL-LEAN-20261221-A507-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-3efa9f4d32808bb3",
+        "onetCode": "51-4023.00",
+        "canonicalLedger": "CL-LEAN-20261221-A511-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-41da6ed71944254f",
+        "onetCode": "19-4012.00",
+        "canonicalLedger": "CL-LEAN-20261221-A517-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8afec503a9fcbfe5",
+        "onetCode": "19-4012.00",
+        "canonicalLedger": "CL-LEAN-20261221-A517-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-8d32bb3151f5a813",
+        "onetCode": "51-4111.00",
+        "canonicalLedger": "CL-LEAN-20261221-A520-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7f67edd250f3d4bf",
+        "onetCode": "17-2171.00",
+        "canonicalLedger": "CL-LEAN-20261222-A604-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7e21958fb457ab27",
+        "onetCode": "19-3094.00",
+        "canonicalLedger": "CL-LEAN-20261221-A524-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-75a790474530d62a",
+        "onetCode": "45-2092.00",
+        "canonicalLedger": "CL-LEAN-20261221-A525-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-440293adade87a8d",
+        "onetCode": "51-8013.04",
+        "canonicalLedger": "CL-LEAN-20261221-A527-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5f08194e4eb19a3c",
+        "onetCode": "51-9051.00",
+        "canonicalLedger": "CL-LEAN-20261221-A527-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-779764e6a5eed08c",
+        "onetCode": "51-9051.00",
+        "canonicalLedger": "CL-LEAN-20261221-A527-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-7f1e77c9978270b5",
+        "onetCode": "51-2031.00",
+        "canonicalLedger": "CL-LEAN-20261221-A529-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5224be6f5ff96308",
+        "onetCode": "19-2012.00",
+        "canonicalLedger": "CL-LEAN-20261222-A618-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-46c8e037a65f6804",
+        "onetCode": "51-6063.00",
+        "canonicalLedger": "CL-LEAN-20261221-A560-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-78b718f931a3ed98",
+        "onetCode": "45-2041.00",
+        "canonicalLedger": "CL-LEAN-20261222-A623-r1.json"
+      },
+      {
+        "globalId": "PW-DISC-5d38e5e8ff6119fa",
+        "onetCode": "51-9141.00",
+        "canonicalLedger": "CL-LEAN-20261222-A564-r1.json"
+      }
+    ]
+  },
+  "batchNotes": [
+    "Global-label alias coverage only (v1_globalAliasCovered): it counts apart from breadth, lean, depth and v1_aliasCovered; no dossier is admitted or certified.",
+    "Covered: the 261 ALIAS labels of the pinned queue scope/CL-GLOBAL-TITLES-D69-r5.json (261 alias / 211 needs-dossier / 1 needs-review), each to its anchor O*NET code and certifying ledger as given in the map.",
+    "Map: authored as GALIAS-MAP-r5.json (sha256 e29a4647... AUTHORED_PENDING_REVIEW); committed as scope/CL-GLOBAL-ALIASES-D69-r5.json with only the status line changed to REVIEWED, matching the sha256 pinned by REVIEW-GALIAS-r5.json (0d0b0f6a...).",
+    "Reviews: r1-r4 in reviews/LEAN (r4 PASS); r5 is a delta review of the final bytes (exactly 2 labels dropped vs r4: Greenhouse grower, Transport planner). r5 backlog: map metadata (branchHead, queueNote, ownerConfirmation) predates LC-D70b; no fix needed for recording.",
+    "Author, reviewer and recorder are three different sessions."
+  ]
+}

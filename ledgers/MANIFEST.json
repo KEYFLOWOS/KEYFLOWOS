@@ -3503,6 +3503,11 @@
    "file": "CL-ADMIT-20261224-A638-r1.json",
    "sha256": "c531ee9e2d225dfce40ee23233f8d9e204568740e186cbd3f7ddfd836f125bec",
    "driveId": "1R2oQ7XtWf5j_EsPfSVbRgQYLRpQ-d8Od"
+  },
+  {
+   "file": "CL-GALIAS-20261224-A639-r1.json",
+   "sha256": "43f58e737874efd524bc915ad85e9f4508e0983641e86e20443b5f130802d493",
+   "driveId": "1SypYRFBp72rMvv650Vv80PLKN_Ctn6NL"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
