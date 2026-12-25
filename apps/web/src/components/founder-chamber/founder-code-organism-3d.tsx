@@ -2,25 +2,30 @@
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
-import { fibonacciSphereOffsets, PHI } from "@/lib/key-avatar/key-geometry-math";
+import { WebGLRecoveryHandler } from "@/components/ui/webgl-recovery-handler";
+import { PHI, fibonacciSphereOffsets } from "@/lib/key-avatar/key-geometry-math";
 import type {
   ChamberModuleCluster,
   CodeNodeHealth,
   FounderChamberGraph,
 } from "@/lib/founder-chamber/codebase-scanner";
+import type {
+  FullRepoGraphSummary,
+  GalaxyId,
+  SubgraphBlastRadiusResult,
+} from "@/lib/founder-chamber/full-repo-graph-engine";
 
 const HEALTH_COLORS: Record<CodeNodeHealth, string> = {
   healthy: "#14e6cc",
-  warning: "#f97316",
-  conflict: "#f43f5e",
+  warning: "#fbbf24",
+  conflict: "#fb7185",
 };
 
 function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof window === "undefined") return false;
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
 function OrganismScene({
@@ -28,15 +33,24 @@ function OrganismScene({
   visibleModules,
   selectedModuleId,
   onSelectModule,
+  fullGraph,
+  activeSubgraph,
+  onSelectFile,
 }: {
   graph: FounderChamberGraph;
   visibleModules: ChamberModuleCluster[];
   selectedModuleId: string | null;
   onSelectModule: (id: string) => void;
+  fullGraph?: FullRepoGraphSummary | null;
+  activeSubgraph?: SubgraphBlastRadiusResult | null;
+  onSelectFile?: (relPath: string) => void;
 }) {
   const rootRef = useRef<THREE.Group | null>(null);
   const fileInstRef = useRef<THREE.InstancedMesh | null>(null);
 
+  const isFullMode = Boolean(fullGraph && fullGraph.nodes.length > 0);
+
+  // Mode A: 15-Pillar Cluster positions
   const modulePositions = useMemo(() => {
     const coords = fibonacciSphereOffsets(Math.max(1, visibleModules.length), 4.4);
     const map = new Map<string, readonly [number, number, number]>();
@@ -46,23 +60,118 @@ function OrganismScene({
     return map;
   }, [visibleModules]);
 
-  // Flatten all visible file stars into 1 GPU InstancedMesh draw call!
-  const fileStarInstances = useMemo(() => {
-    const items: Array<{ pos: [number, number, number]; color: string; radius: number }> = [];
-    for (const mod of visibleModules) {
-      const center = modulePositions.get(mod.id) ?? [0, 0, 0];
-      const offsets = fibonacciSphereOffsets(Math.max(1, mod.files.length), 0.78);
-      mod.files.forEach((f, idx) => {
-        const off = offsets[idx] ?? [0, 0, 0];
-        items.push({
-          pos: [center[0] + off[0], center[1] + off[1], center[2] + off[2]],
-          color: HEALTH_COLORS[f.health],
-          radius: f.health === "conflict" ? 0.068 : f.health === "warning" ? 0.056 : 0.042,
+  // Mode B: 7 Domain Galaxy centers for 100% Full-Codebase 3,573+ star sphere
+  const galaxyCenters = useMemo(() => {
+    const gals = fullGraph?.galaxies ?? [];
+    const coords = fibonacciSphereOffsets(Math.max(1, gals.length), 4.8);
+    const map = new Map<GalaxyId, readonly [number, number, number]>();
+    gals.forEach((g, i) => {
+      map.set(g.id, coords[i] ?? [0, 0, 0]);
+    });
+    return map;
+  }, [fullGraph]);
+
+  // Subgraph highlight sets (O(1) lookup per star)
+  const focusSets = useMemo(() => {
+    if (!activeSubgraph) return null;
+    return {
+      origin: activeSubgraph.origin.id,
+      upstream: new Set(activeSubgraph.upstreamCallers.map((u) => u.id)),
+      downstream: new Set(activeSubgraph.downstreamDeps.map((d) => d.id)),
+      reflex: new Set(activeSubgraph.reflexPeers.map((r) => r.id)),
+      cycle: new Set(activeSubgraph.cyclePeers),
+    };
+  }, [activeSubgraph]);
+
+  // Compute deterministic 3D star coordinates + colors for 100% of files in 1 GPU InstancedMesh!
+  const { fileStarInstances, starPosById } = useMemo(() => {
+    const items: Array<{ id: string; pos: [number, number, number]; color: string; radius: number }> = [];
+    const posMap = new Map<string, [number, number, number]>();
+
+    if (isFullMode && fullGraph) {
+      // Group nodes by galaxy so each galaxy forms a cohesive Fibonacci shell
+      const byGal = new Map<GalaxyId, typeof fullGraph.nodes>();
+      for (const n of fullGraph.nodes) {
+        const list = byGal.get(n.g);
+        if (list) list.push(n);
+        else byGal.set(n.g, [n]);
+      }
+
+      for (const [gid, nodes] of byGal.entries()) {
+        const center = galaxyCenters.get(gid) ?? [0, 0, 0];
+        const offsets = fibonacciSphereOffsets(Math.max(1, nodes.length), 1.65);
+        for (let i = 0; i < nodes.length; i += 1) {
+          const n = nodes[i];
+          const off = offsets[i] ?? [0, 0, 0];
+          // Lakos level subtly expands radial shell from core outward
+          const shellBoost = 0.72 + Math.min(0.55, n.lv * 0.045);
+          const pos: [number, number, number] = [
+            center[0] + off[0] * shellBoost,
+            center[1] + off[1] * shellBoost,
+            center[2] + off[2] * shellBoost,
+          ];
+          posMap.set(n.id, pos);
+
+          let color = HEALTH_COLORS[n.h];
+          let radius = n.cy
+            ? 0.056
+            : n.ks
+              ? 0.052
+              : n.rf > 0
+                ? 0.044
+                : n.h === "warning"
+                  ? 0.036
+                  : 0.026;
+
+          if (focusSets) {
+            if (n.id === focusSets.origin) {
+              color = "#ff7a1a"; // Solar Ember (selected)
+              radius = 0.145;
+            } else if (focusSets.cycle.has(n.id)) {
+              color = "#fb7185"; // Pulsing Rose (Tarjan SCC cycle peer)
+              radius = 0.088;
+            } else if (focusSets.reflex.has(n.id)) {
+              color = "#a855f7"; // Ultraviolet (Reflex / EventBus peer)
+              radius = 0.085;
+            } else if (focusSets.upstream.has(n.id)) {
+              color = "#22d3ee"; // Electric Cyan (Upstream caller)
+              radius = 0.072;
+            } else if (focusSets.downstream.has(n.id)) {
+              color = "#fbbf24"; // Sovereign Gold (Downstream dependency)
+              radius = 0.068;
+            } else {
+              color = "#1e293b"; // Dim unrelated stars in focus mode
+              radius = 0.013;
+            }
+          }
+
+          items.push({ id: n.id, pos, color, radius });
+        }
+      }
+    } else {
+      for (const mod of visibleModules) {
+        const center = modulePositions.get(mod.id) ?? [0, 0, 0];
+        const offsets = fibonacciSphereOffsets(Math.max(1, mod.files.length), 0.78);
+        mod.files.forEach((f, idx) => {
+          const off = offsets[idx] ?? [0, 0, 0];
+          const pos: [number, number, number] = [
+            center[0] + off[0],
+            center[1] + off[1],
+            center[2] + off[2],
+          ];
+          posMap.set(f.relPath, pos);
+          items.push({
+            id: f.relPath,
+            pos,
+            color: HEALTH_COLORS[f.health],
+            radius: f.health === "conflict" ? 0.068 : f.health === "warning" ? 0.056 : 0.042,
+          });
         });
-      });
+      }
     }
-    return items;
-  }, [visibleModules, modulePositions]);
+
+    return { fileStarInstances: items, starPosById: posMap };
+  }, [isFullMode, fullGraph, galaxyCenters, focusSets, visibleModules, modulePositions]);
 
   useLayoutEffect(() => {
     const mesh = fileInstRef.current;
@@ -82,40 +191,88 @@ function OrganismScene({
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }, [fileStarInstances]);
 
-  // Real inter-module I/O dependency conduits in 1 LineSegments draw call!
+  // Vertex-colored 1-Draw-Call Dependency & Reflex Conduits
   const edgeGeometry = useMemo(() => {
     const pts: number[] = [];
-    for (const edge of graph.edges) {
-      const a = modulePositions.get(edge.fromModuleId);
-      const b = modulePositions.get(edge.toModuleId);
-      if (a && b) {
-        pts.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+    const cols: number[] = [];
+    const c = new THREE.Color();
+
+    const pushSeg = (
+      a: readonly [number, number, number],
+      b: readonly [number, number, number],
+      hex: string,
+    ) => {
+      pts.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+      c.set(hex);
+      cols.push(c.r, c.g, c.b, c.r, c.g, c.b);
+    };
+
+    if (isFullMode && activeSubgraph) {
+      // Exact subgraph dependency & reflex edges
+      for (const e of activeSubgraph.edges) {
+        const a = starPosById.get(e.from);
+        const b = starPosById.get(e.to);
+        if (!a || !b) continue;
+        const hex =
+          e.kind === "reflex-event"
+            ? "#a855f7"
+            : e.to === activeSubgraph.origin.id
+              ? "#22d3ee"
+              : "#fbbf24";
+        pushSeg(a, b, hex);
+      }
+    } else if (isFullMode && fullGraph) {
+      // Inter-galaxy aggregated dependency conduits + spokes to KEY nucleus
+      for (const ge of fullGraph.galaxyEdges.slice(0, 32)) {
+        const a = galaxyCenters.get(ge.from);
+        const b = galaxyCenters.get(ge.to);
+        if (a && b) {
+          pushSeg(a, b, ge.kind === "reflex-event" ? "#a855f7" : "#fbbf24");
+        }
+      }
+      for (const g of fullGraph.galaxies) {
+        const p = galaxyCenters.get(g.id);
+        if (p) pushSeg([0, 0, 0], p, g.color);
+      }
+    } else {
+      for (const edge of graph.edges) {
+        const a = modulePositions.get(edge.fromModuleId);
+        const b = modulePositions.get(edge.toModuleId);
+        if (a && b) pushSeg(a, b, "#fbbf24");
+      }
+      for (const mod of visibleModules) {
+        const p = modulePositions.get(mod.id);
+        if (p) pushSeg([0, 0, 0], p, "#14e6cc");
       }
     }
-    // Also connect every visible module back to the central KEY nucleus (0,0,0)
-    for (const mod of visibleModules) {
-      const p = modulePositions.get(mod.id);
-      if (p) pts.push(0, 0, 0, p[0], p[1], p[2]);
-    }
+
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    geom.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
     return geom;
-  }, [graph.edges, modulePositions, visibleModules]);
+  }, [isFullMode, activeSubgraph, fullGraph, galaxyCenters, starPosById, graph.edges, modulePositions, visibleModules]);
 
   // Organic living "heaving" breathing motion along golden ratio
   useFrame((clockState) => {
     if (!rootRef.current || prefersReducedMotion()) return;
     const t = clockState.clock.getElapsedTime();
-    rootRef.current.rotation.y = t * 0.055;
-    const heave = 1 + Math.sin(t * PHI * 0.65) * 0.018;
+    rootRef.current.rotation.y = t * (activeSubgraph ? 0.022 : 0.048);
+    const heave = 1 + Math.sin(t * PHI * 0.65) * 0.015;
     rootRef.current.scale.setScalar(heave);
   });
+
+  const handleStarClick = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    if (typeof e.instanceId === "number" && fileStarInstances[e.instanceId] && onSelectFile) {
+      onSelectFile(fileStarInstances[e.instanceId].id);
+    }
+  };
 
   return (
     <group>
       <ambientLight intensity={0.45} />
-      <pointLight position={[0, 0, 0]} intensity={2.6} color="#ff9b30" distance={14} />
-      <pointLight position={[5, 4, 5]} intensity={1.1} color="#14e6cc" />
+      <pointLight position={[0, 0, 0]} intensity={2.6} color="#ff9b30" distance={16} />
+      <pointLight position={[6, 5, 6]} intensity={1.1} color="#14e6cc" />
 
       <group ref={rootRef}>
         {/* Central KEY Sovereign Nucleus */}
@@ -142,53 +299,85 @@ function OrganismScene({
 
         {/* Outer Geodesic Sovereign Containment Grid */}
         <mesh>
-          <icosahedronGeometry args={[5.4, 2]} />
-          <meshBasicMaterial color="#14e6cc" wireframe transparent opacity={0.05} />
+          <icosahedronGeometry args={[6.8, 2]} />
+          <meshBasicMaterial color="#14e6cc" wireframe transparent opacity={0.045} />
         </mesh>
 
-        {/* 1-Draw-Call Dependency Conduits */}
+        {/* 1-Draw-Call Vertex-Colored Dependency & Reflex Conduits */}
         <lineSegments geometry={edgeGeometry}>
-          <lineBasicMaterial color="#fbbf24" transparent opacity={0.22} />
+          <lineBasicMaterial
+            vertexColors
+            transparent
+            opacity={activeSubgraph ? 0.72 : 0.24}
+          />
         </lineSegments>
 
-        {/* Interactive Module Cluster Orbs */}
-        {visibleModules.map((mod) => {
-          const pos = modulePositions.get(mod.id) ?? [0, 0, 0];
-          const isSelected = selectedModuleId === mod.id;
-          const col = HEALTH_COLORS[mod.health];
-          const r = 0.24 + Math.min(0.18, mod.fileCount * 0.006);
-          return (
-            <group key={mod.id} position={pos}>
-              <mesh
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelectModule(mod.id);
-                }}
-              >
-                <sphereGeometry args={[r * (isSelected ? 1.32 : 1.0), 18, 18]} />
-                <meshStandardMaterial
-                  color="#0a0c12"
-                  emissive={col}
-                  emissiveIntensity={isSelected ? 2.4 : 1.35}
-                  roughness={0.25}
-                  metalness={0.4}
-                  toneMapped={false}
-                />
-              </mesh>
-              <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[r * 1.65, isSelected ? 0.018 : 0.01, 8, 42]} />
-                <meshBasicMaterial color={col} transparent opacity={isSelected ? 0.95 : 0.52} />
-              </mesh>
-            </group>
-          );
-        })}
+        {/* Galaxy Core Beacons (Full Mode) or Module Cluster Orbs (Pillar Mode) */}
+        {isFullMode && fullGraph
+          ? fullGraph.galaxies.map((gal) => {
+              const pos = galaxyCenters.get(gal.id) ?? [0, 0, 0];
+              return (
+                <group key={gal.id} position={pos}>
+                  <mesh>
+                    <sphereGeometry args={[0.22, 16, 16]} />
+                    <meshStandardMaterial
+                      color="#0a0c12"
+                      emissive={gal.color}
+                      emissiveIntensity={activeSubgraph ? 0.55 : 1.5}
+                      roughness={0.25}
+                      metalness={0.4}
+                      toneMapped={false}
+                    />
+                  </mesh>
+                  <mesh rotation={[Math.PI / 2, 0, 0]}>
+                    <torusGeometry args={[0.38, 0.011, 8, 36]} />
+                    <meshBasicMaterial
+                      color={gal.color}
+                      transparent
+                      opacity={activeSubgraph ? 0.22 : 0.62}
+                    />
+                  </mesh>
+                </group>
+              );
+            })
+          : visibleModules.map((mod) => {
+              const pos = modulePositions.get(mod.id) ?? [0, 0, 0];
+              const isSelected = selectedModuleId === mod.id;
+              const col = HEALTH_COLORS[mod.health];
+              const r = 0.24 + Math.min(0.18, mod.fileCount * 0.006);
+              return (
+                <group key={mod.id} position={pos}>
+                  <mesh
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectModule(mod.id);
+                    }}
+                  >
+                    <sphereGeometry args={[r * (isSelected ? 1.32 : 1.0), 18, 18]} />
+                    <meshStandardMaterial
+                      color="#0a0c12"
+                      emissive={col}
+                      emissiveIntensity={isSelected ? 2.4 : 1.35}
+                      roughness={0.25}
+                      metalness={0.4}
+                      toneMapped={false}
+                    />
+                  </mesh>
+                  <mesh rotation={[Math.PI / 2, 0, 0]}>
+                    <torusGeometry args={[r * 1.65, isSelected ? 0.018 : 0.01, 8, 42]} />
+                    <meshBasicMaterial color={col} transparent opacity={isSelected ? 0.95 : 0.52} />
+                  </mesh>
+                </group>
+              );
+            })}
 
-        {/* 1-Draw-Call InstancedMesh of ALL Real Repository File Stars */}
+        {/* 1-Draw-Call InstancedMesh of 100% of Repository File Stars (Clickable!) */}
         {fileStarInstances.length > 0 && (
           <instancedMesh
             key={fileStarInstances.length}
             ref={fileInstRef}
             args={[undefined, undefined, fileStarInstances.length]}
+            onClick={handleStarClick}
           >
             <octahedronGeometry args={[1, 0]} />
             <meshBasicMaterial color="#ffffff" toneMapped={false} />
@@ -203,7 +392,7 @@ function OrganismScene({
         enableDamping
         dampingFactor={0.06}
         minDistance={3.2}
-        maxDistance={15}
+        maxDistance={18}
       />
     </group>
   );
@@ -214,17 +403,23 @@ export function FounderCodeOrganism3D({
   visibleModules,
   selectedModuleId,
   onSelectModule,
+  fullGraph,
+  activeSubgraph,
+  onSelectFile,
 }: {
   graph: FounderChamberGraph;
   visibleModules: ChamberModuleCluster[];
   selectedModuleId: string | null;
   onSelectModule: (id: string) => void;
+  fullGraph?: FullRepoGraphSummary | null;
+  activeSubgraph?: SubgraphBlastRadiusResult | null;
+  onSelectFile?: (relPath: string) => void;
 }) {
   const isCompactMobile = typeof window !== "undefined" && window.innerWidth < 768;
   return (
     <Canvas
       dpr={[1, isCompactMobile ? 1.25 : 1.6]}
-      camera={{ position: [0, 2.2, 10.2], fov: 46 }}
+      camera={{ position: [0, 2.4, 12.2], fov: 46 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
       <WebGLRecoveryHandler />
@@ -233,6 +428,9 @@ export function FounderCodeOrganism3D({
         visibleModules={visibleModules}
         selectedModuleId={selectedModuleId}
         onSelectModule={onSelectModule}
+        fullGraph={fullGraph}
+        activeSubgraph={activeSubgraph}
+        onSelectFile={onSelectFile}
       />
     </Canvas>
   );

@@ -21,6 +21,11 @@ import type {
   FileInspectionReport,
   FounderChamberGraph,
 } from "@/lib/founder-chamber/codebase-scanner";
+import type {
+  FullRepoGraphSummary,
+  FullWorkspaceSearchHit,
+  SubgraphBlastRadiusResult,
+} from "@/lib/founder-chamber/full-repo-graph-engine";
 import type { ChamberGitDiffReport } from "@/lib/founder-chamber/git-diff-inspector";
 import type { KeyMeshStatus } from "@/lib/key-mesh/key-mesh-orchestrator";
 
@@ -64,6 +69,64 @@ export function FounderChamberShell() {
   const [copiedProposal, setCopiedProposal] = useState(false);
   const [diffReport, setDiffReport] = useState<ChamberGitDiffReport | null>(null);
   const [loadingDiff, setLoadingDiff] = useState(false);
+
+  // ORG-03: 100% Full-Codebase Galaxy + Subgraph Blast-Radius & Reflex Focus Mode
+  const [fullGraph, setFullGraph] = useState<FullRepoGraphSummary | null>(null);
+  const [fullMode, setFullMode] = useState(false);
+  const [loadingFullGraph, setLoadingFullGraph] = useState(false);
+  const [activeSubgraph, setActiveSubgraph] = useState<SubgraphBlastRadiusResult | null>(null);
+  const [globalFilter, setGlobalFilter] = useState<
+    "all" | "cycles" | "monoliths" | "keystones" | "orphans" | "reflexes"
+  >("all");
+  const [globalHits, setGlobalHits] = useState<FullWorkspaceSearchHit[]>([]);
+
+  const loadFullWorkspaceGraph = async () => {
+    setLoadingFullGraph(true);
+    try {
+      const token = getStoredToken();
+      const headers: Record<string, string> = {};
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch("/api/founder-chamber/full-graph", { headers, cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as { fullGraph: FullRepoGraphSummary };
+        setFullGraph(data.fullGraph);
+        setFullMode(true);
+      }
+    } finally {
+      setLoadingFullGraph(false);
+    }
+  };
+
+  const loadSubgraphForFile = async (relPath: string) => {
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(
+      `/api/founder-chamber/subgraph?relPath=${encodeURIComponent(relPath)}&depth=2`,
+      { headers, cache: "no-store" },
+    );
+    if (res.ok) {
+      const data = (await res.json()) as { subgraph: SubgraphBlastRadiusResult };
+      setActiveSubgraph(data.subgraph);
+    }
+  };
+
+  const runGlobalSearch = async (
+    q: string,
+    flt: "all" | "cycles" | "monoliths" | "keystones" | "orphans" | "reflexes",
+  ) => {
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(
+      `/api/founder-chamber/subgraph?q=${encodeURIComponent(q)}&filter=${flt}&limit=60`,
+      { headers, cache: "no-store" },
+    );
+    if (res.ok) {
+      const data = (await res.json()) as { hits: FullWorkspaceSearchHit[] };
+      setGlobalHits(data.hits);
+    }
+  };
 
   const handleLoadDiff = async (relPath?: string) => {
     setLoadingDiff(true);
@@ -174,6 +237,9 @@ export function FounderChamberShell() {
       setSelectedFile(data.report);
       setStartLine(data.report.snippet.startLine);
       setEndLine(data.report.snippet.endLine);
+      if (fullMode) {
+        void loadSubgraphForFile(data.report.relPath);
+      }
     }
   };
 
@@ -311,6 +377,34 @@ export function FounderChamberShell() {
         </div>
 
         <div className="pointer-events-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={loadingFullGraph}
+            onClick={() => {
+              if (fullMode) {
+                setFullMode(false);
+                setActiveSubgraph(null);
+              } else if (fullGraph) {
+                setFullMode(true);
+              } else {
+                void loadFullWorkspaceGraph().then(() => runGlobalSearch(search, globalFilter));
+              }
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold backdrop-blur-xl transition-colors ${
+              fullMode
+                ? "border-[hsl(24_95%_55%/0.7)] bg-[hsl(24_95%_53%)] text-white"
+                : "border-[hsl(173_60%_45%/0.45)] bg-[hsl(20_14%_6%/0.9)] text-[hsl(173_75%_68%)] hover:text-white"
+            }`}
+          >
+            <Sparkles className="h-3 w-3" />
+            <span>
+              {loadingFullGraph
+                ? "Indexing 100%…"
+                : fullMode && fullGraph
+                  ? `100% Full Repo (${fullGraph.totals.files.toLocaleString()})`
+                  : "100% Full Codebase (3D)"}
+            </span>
+          </button>
           {mesh && (
             <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[hsl(173_60%_45%/0.3)] bg-[hsl(20_14%_6%/0.9)] px-3 py-1.5 text-[10px] font-mono text-[hsl(173_65%_64%)] backdrop-blur-xl">
               <Cpu className="h-3 w-3" />
@@ -338,10 +432,17 @@ export function FounderChamberShell() {
             graph={graph}
             visibleModules={visibleModules}
             selectedModuleId={activeModule?.id ?? null}
+            fullGraph={fullMode ? fullGraph : null}
+            activeSubgraph={fullMode ? activeSubgraph : null}
+            onSelectFile={(relPath) => {
+              void handleInspectFile(relPath, 1, 100);
+              void loadSubgraphForFile(relPath);
+            }}
             onSelectModule={(id) => {
               setSelectedModuleId(id);
               setSelectedFile(null);
               setProposal(null);
+              setActiveSubgraph(null);
             }}
           />
         </div>
@@ -378,16 +479,76 @@ export function FounderChamberShell() {
 
       {/* Right-Hand Omnidirectional Code, I/O, Conflict & Governed Proposal Inspector */}
       <aside className="relative z-20 w-full lg:w-[440px] lg:h-dvh lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[hsl(20_14%_5%/0.97)] p-4 pt-4 lg:pt-16 flex flex-col gap-3">
-        {/* Search across all modules & files */}
-        <div className="relative">
-          <Search className="h-3.5 w-3.5 text-[hsl(30_12%_55%)] absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search module, file, or I/O path…"
-            className="w-full rounded-xl border border-white/[0.1] bg-black/50 pl-8 pr-3 py-2 text-xs text-white placeholder:text-[hsl(30_10%_48%)]"
-          />
+        {/* Search across all modules & files (or 100% of workspace in Full Mode) */}
+        <div className="space-y-1.5">
+          <div className="relative">
+            <Search className="h-3.5 w-3.5 text-[hsl(30_12%_55%)] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => {
+                const v = e.target.value;
+                setSearch(v);
+                if (fullMode) void runGlobalSearch(v, globalFilter);
+              }}
+              placeholder={
+                fullMode
+                  ? "Search all 3,573+ files, exports, or reflex events (kf:*, @OnEvent)…"
+                  : "Search module, file, or I/O path…"
+              }
+              className="w-full rounded-xl border border-white/[0.1] bg-black/50 pl-8 pr-3 py-2 text-xs text-white placeholder:text-[hsl(30_10%_48%)]"
+            />
+          </div>
+          {fullMode && fullGraph && (
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap gap-1">
+                {(
+                  [
+                    { id: "all", label: `All (${fullGraph.totals.files})` },
+                    { id: "cycles", label: `SCC Cycles (${fullGraph.totals.filesInCycles})` },
+                    { id: "monoliths", label: `Monoliths (${fullGraph.totals.monoliths})` },
+                    { id: "keystones", label: "Keystones" },
+                    { id: "orphans", label: `Orphans (${fullGraph.totals.orphans})` },
+                    { id: "reflexes", label: `Reflexes (${fullGraph.totals.reflexEdges})` },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setGlobalFilter(tab.id);
+                      void runGlobalSearch(search, tab.id);
+                    }}
+                    className={`rounded-lg px-2 py-0.5 text-[10px] font-mono transition-colors ${
+                      globalFilter === tab.id
+                        ? "bg-[hsl(24_95%_53%)] text-white"
+                        : "border border-white/10 bg-white/[0.03] text-white/70 hover:text-white"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-4 gap-1 text-center font-mono text-[9px]">
+                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-1">
+                  <div className="text-white/50">Edges</div>
+                  <div className="text-teal-300 font-bold">{fullGraph.totals.totalEdges.toLocaleString()}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-1">
+                  <div className="text-white/50">SCCs</div>
+                  <div className="text-rose-300 font-bold">{fullGraph.totals.cyclesCount}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-1">
+                  <div className="text-white/50">Max Lv</div>
+                  <div className="text-amber-300 font-bold">L{fullGraph.totals.maxLakosLevel}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-white/[0.03] p-1">
+                  <div className="text-white/50">Scan</div>
+                  <div className="text-emerald-300 font-bold">{fullGraph.scanDurationMs}ms</div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* 5-Layer Constitutional & Memory Health Strip */}
@@ -477,6 +638,69 @@ export function FounderChamberShell() {
               <div className="text-xs font-mono font-semibold text-white break-all">
                 {selectedFile.relPath}
               </div>
+
+              {activeSubgraph && activeSubgraph.origin.id === selectedFile.relPath && (
+                <div className="rounded-xl border border-cyan-400/25 bg-cyan-950/25 p-2 space-y-1.5 text-[10px]">
+                  <div className="flex flex-wrap items-center justify-between gap-1 font-mono">
+                    <span className="text-cyan-200 font-semibold">
+                      Blast Radius: {activeSubgraph.blastRadiusTotal} · L{activeSubgraph.origin.lakosLevel} · In:{activeSubgraph.origin.fanIn} / Out:{activeSubgraph.origin.fanOut}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSubgraph(null)}
+                      className="text-white/60 hover:text-white"
+                    >
+                      Clear Focus
+                    </button>
+                  </div>
+                  {activeSubgraph.boundaryCrossings.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {activeSubgraph.boundaryCrossings.map((b) => (
+                        <span key={b} className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] text-rose-200">
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 gap-1.5 max-h-28 overflow-y-auto font-mono">
+                    <div>
+                      <div className="text-[9px] text-cyan-300 uppercase">Upstream Callers ({activeSubgraph.upstreamCallers.length})</div>
+                      {activeSubgraph.upstreamCallers.slice(0, 6).map((u) => (
+                        <button
+                          key={u.id}
+                          type="button"
+                          onClick={() => void handleInspectFile(u.id, 1, 100)}
+                          className="block w-full truncate text-left text-[9px] text-cyan-100/85 hover:text-white"
+                        >
+                          ↑ {u.id.split("/").pop()}
+                        </button>
+                      ))}
+                    </div>
+                    <div>
+                      <div className="text-[9px] text-amber-300 uppercase">Downstream Deps ({activeSubgraph.downstreamDeps.length})</div>
+                      {activeSubgraph.downstreamDeps.slice(0, 6).map((d) => (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => void handleInspectFile(d.id, 1, 100)}
+                          className="block w-full truncate text-left text-[9px] text-amber-100/85 hover:text-white"
+                        >
+                          ↓ {d.id.split("/").pop()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {activeSubgraph.reflexPeers.length > 0 && (
+                    <div className="text-[9px] font-mono text-purple-200">
+                      ⚡ Reflexes ({activeSubgraph.reflexPeers.length}):{" "}
+                      {activeSubgraph.reflexPeers
+                        .slice(0, 4)
+                        .map((r) => `${r.event} (${r.id.split("/").pop()})`)
+                        .join(", ")}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {selectedFile.ioSignals.length > 0 && (
                 <div className="flex flex-wrap gap-1">
@@ -665,6 +889,38 @@ export function FounderChamberShell() {
                 </div>
               </div>
             )}
+          </div>
+        ) : fullMode && globalHits.length > 0 ? (
+          <div className="space-y-2 flex-1">
+            <div className="text-xs font-semibold text-white">
+              100% Workspace Graph ({globalHits.length} shown · {globalFilter})
+            </div>
+            <div className="space-y-1.5 max-h-[50dvh] overflow-y-auto pr-0.5">
+              {globalHits.map((hit) => (
+                <button
+                  key={hit.id}
+                  type="button"
+                  onClick={() => {
+                    void handleInspectFile(hit.id, 1, 100);
+                    void loadSubgraphForFile(hit.id);
+                  }}
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-left hover:border-cyan-400/50 hover:bg-white/[0.05] transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white truncate">
+                      <FileCode2 className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                      <span className="truncate">{hit.name}</span>
+                    </span>
+                    <span className="shrink-0 rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-mono text-white/80">
+                      L{hit.lakosLevel} · In:{hit.fanIn} · {hit.lines}L
+                    </span>
+                  </div>
+                  <div className="text-[9px] font-mono text-white/50 truncate mt-0.5">
+                    {hit.id} {hit.inCycle ? "· 🔴 SCC Cycle" : ""}{hit.isKeystone ? " · ★ Keystone" : ""}
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         ) : (
           <div className="space-y-2 flex-1">
