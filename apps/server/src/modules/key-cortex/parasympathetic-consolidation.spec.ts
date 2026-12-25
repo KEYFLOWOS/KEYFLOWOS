@@ -28,9 +28,16 @@ import { KeyCortexCircadianService } from './key-cortex-circadian.service';
 // without the sweep ever running.
 beforeEach(() => {
   vi.stubEnv('ENABLE_SCHEDULERS_IN_TEST', '1');
+  vi.stubEnv('DISABLE_SCHEDULERS', '');
+  vi.stubEnv('KF_DISABLE_SCHEDULERS', '');
+  vi.stubEnv('KEY_DISABLED', '');
+  vi.stubEnv('KEY_SAFE_MODE', '');
+  vi.stubEnv('KEY_CRONS_DISABLED', '');
+  vi.stubEnv('KEYFLOW_PROCESS_ROLE', 'all');
 });
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
 });
 
 /** Restful for Trinidad (UTC-4): 06:00Z is 02:00 local. */
