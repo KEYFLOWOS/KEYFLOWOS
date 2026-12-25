@@ -127,6 +127,7 @@ import { CapabilitiesModule } from './modules/capabilities/capabilities.module';
 import { ForgeModule } from './modules/forge/forge.module';
 import { RiscModule } from './modules/risc/risc.module';
 import { DeterministicModule } from './core/deterministic/deterministic.module';
+import { SystemConvergenceModule } from './modules/system-convergence/system-convergence.module';
 
 @Module({
   imports: [
@@ -266,6 +267,9 @@ import { DeterministicModule } from './core/deterministic/deterministic.module';
 
     // KEYFLOWOS Forge — Self-Governing Software Builder (LC-D59)
     ForgeModule,
+
+    // Constitutional Continuous Convergence Engine — Read-only runtime epoch telemetry (CC-04)
+    SystemConvergenceModule,
 
     // AI Intelligence Layer — JARVIS-like conversational engine
     KeyCortexModule,
