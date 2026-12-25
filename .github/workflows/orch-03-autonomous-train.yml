@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
       checks: read
       pull-requests: write
     steps:
@@ -68,10 +68,14 @@ jobs:
 
       - name: Run ORCH-03 merge-train orchestrator
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.MERGE_TRAIN_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_MERGE_TRAIN_TOKEN: ${{ secrets.MERGE_TRAIN_TOKEN != '' && 'true' || 'false' }}
           APPLY_FLAG: ${{ inputs.apply == 'true' && '--apply' || '--dry-run' }}
           MAX_ENQUEUE: ${{ inputs.max_enqueue }}
         run: |
+          if [ "$APPLY_FLAG" = "--apply" ] && [ "$HAS_MERGE_TRAIN_TOKEN" != "true" ]; then
+            echo "::notice title=ORCH-03 Token Note::MERGE_TRAIN_TOKEN secret is not configured; falling back to GITHUB_TOKEN. If enqueuePullRequest fails with 'Resource not accessible by integration', add repository secret MERGE_TRAIN_TOKEN (fine-grained PAT with Contents: Read/Write + Pull requests: Read/Write)."
+          fi
           node scripts/orchestration/autonomous-merge-train.mjs \
             "$APPLY_FLAG" \
             --max-enqueue "$MAX_ENQUEUE" >> "$GITHUB_STEP_SUMMARY"
