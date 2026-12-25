@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { KeyActionChips } from "./key-action-chips";
 import { KeyGenomePreview } from "./key-genome-preview";
+import { KeyConvergenceHubDrawer } from "./key-convergence-hub-drawer";
 
 type ChatMode =
   | "general"
@@ -205,6 +206,7 @@ export function KeyFullChatShell() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <KeyConvergenceHubDrawer />
             <span className="text-xs text-muted-foreground px-2 py-1 rounded-full bg-muted">
               {mode === "general" ? "General" : MODES.find(m => m.id === mode)?.label}
             </span>

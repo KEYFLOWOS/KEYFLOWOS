@@ -181,3 +181,54 @@ export type KeyChatMode =
   | "support"
   | "marketing"
   | "operator";
+
+export type KeyLlmProviderId =
+  | "auto"
+  | "openai"
+  | "anthropic"
+  | "google"
+  | "xai"
+  | "kimi"
+  | "openrouter"
+  | "ollama";
+
+export interface KeyModelPreference {
+  provider: KeyLlmProviderId;
+  modelId?: string;
+  label: string;
+}
+
+export interface KeyHubToolOption {
+  id: string;
+  label: string;
+  category: "convergence" | "connector" | "mcp";
+  description: string;
+}
+
+export interface ConvergenceEpochClientView {
+  readOnly: true;
+  source: string;
+  epochSha256: string;
+  constitution: {
+    totalClauses: number;
+    manifestSha256: string;
+    paperGreenViolations: number;
+    unmappedOwnerRulings: number;
+    projectionDriftCount: number;
+  };
+  ratings: {
+    epochFreshnessIndexPct: number;
+    constitutionalAlignmentScorePct: number;
+    seamContentionIndex: number;
+    surfaceSyncLagEpochs: number;
+  };
+  streamFold: {
+    totalUniqueEvents: number;
+    convergedCount: number;
+    activeLeaseCount: number;
+    holdCount: number;
+    rejectedHardBanCount: number;
+    quarantinedTruthCount: number;
+  };
+  pendingOwnerRatification: unknown[];
+}
