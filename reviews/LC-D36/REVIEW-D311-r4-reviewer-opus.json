@@ -1,0 +1,577 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D311-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D311-r3, then the LC-D36 two-reviewer check; review round 2 (first review of D311). LC-D50: this reviewer stays with the batch for any delta re-check. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, scope/CL-DEPTH-REOPEN-D69-r1.json, batch D311) under the LC-D69 override of the LC-D68a brief.",
+ "priorHold": {
+  "file": "/home/user/work/d69/D311r3/AUDIT-A3-D311-r3.json",
+  "sha256": "8cb690adbcb1895d8cf4d164828d532b465494a1b6109e9f345e0e863a587c9a",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D311r4/CL-ONET-20261224-D311-r4.json",
+  "sha256": "56fe779d6ae68d252d0ab0420d5efcdb815174f29fddf670fa38832a99bdc44c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D311-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D311r4 (r4 repair; r1-r3 by session_live/author-D311r1..r3 as named in batch_d311r4.py and the audits)",
+ "attackerSessions": [
+  "session_live/attacker-D311-A1",
+  "session_live/attacker-D311-A2",
+  "session_live/attacker-D311-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D311; model claude-opus-5-5, distinct from the other key (sonnet). A1/A2 audits carry no auditorModel field; A3 (the final round) records claude-sonnet-5-6.",
+ "timestampUtc": "2026-12-25T00:20:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D311r4/CONTROLS-D311-r4-opus.json",
+  "sha256": "99d3d92090ac5d1cd753d825caadce5b7342549173673838b427f312224873a2",
+  "count": 36,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D311r4/CONTROLS-D311-r4-opus.json /home/user/work/d69/D311r4/CL-ONET-20261224-D311-r4.json: exit 1 only because the 3 ACCEPT liveness controls (OPUS-TL-LIM-05, OPUS-TL-REL-14, OPUS-SC-KIN-06) are accepted in both forms, as intended; all 33 REJECT controls refused in both forms at the intended guard. No finding."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum: 56fe779d6ae68d252d0ab0420d5efcdb815174f29fddf670fa38832a99bdc44c (match)",
+  "scope": "lc_d69_scope() batch D311 codes ['43-3071.00' Tellers (breadthAdmit true, NOT_ADMITTED), '11-3013.01' Security Managers (BASELINE)]; payload exactIdList ['43-3071.00','11-3013.01'], batchId CL-ONET-20261224-D311-r4; neither code in scope/V1-SCOPE-EXCLUSIONS.json",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D311r4/CL-ONET-20261224-D311-r4.json (2 records, 0 problems, 1 lint waivers, D11/D12 GATING, D13/D14 GATING). Waiver: D11_SUBJECT_UNBOUND on 11-3013.01 SC12 (KL-SC-BREACH), judged below.",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D311-r4.json; CORPUS_CLEAR (corpus 3236 controls, replay 0 hits, no corpus waivers). 43-3071.00: 119 states, 33 probes (absent-actor held 5, emergency-gating accepted-safe 16, laundering held 1, set-up-bounds held 11); skipped consent-withdrawal 1, critical-value 1, emergency-gating 3 (seeded counter refused at set-up), proxy-identity 1, self-dealing 1. 11-3013.01: 135 states, 38 probes (absent-actor held 8, emergency-gating accepted-safe 16, laundering held 9, self-dealing held 3, set-up-bounds held 2); skipped absent-actor 1 (prefix rejected at 3 by SC36), consent-withdrawal 1, critical-value 1, emergency-gating 3, proxy-identity 1, refused-task 1",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D311r4/CL-ONET-20261224-D311-r4.json",
+  "rebuild": "python3 -I authoring/batch_d311r4.py $ONET (author file copied into the scratch clone authoring/) reproduces the payload byte-for-byte except timestampUtc (00:05:15Z -> 00:08:03Z, the only diff line; 6500295 bytes both); rebuilt SRCX b08caa69... equal to the delivered SRCX",
+  "sourceVsCsv": "own script vs /tmp/claude-0/onet31/db_31_0_csv: titles; task sets equal to every O*NET task (28 and 28), IM/RT, full FT distributions, rating rows and suppress flags (no ratingUnavailable), every task DWA (id, name, line), every op task an O*NET task and every task covered by an op; skills (essential and transferable, element/name/IM/line), knowledge and software rows (example, element, category, line): 181 items, 0 problems",
+  "srcx": "tools/onet_facts.py per code (srcx 9cf32856... / b1be5228...); payload SRCX files equal to onet_facts output for both codes (470 and 491 lines, every line sha256 verified), every CSV fileSha256 equal to the pinned archive files; every cited rating/DWA/skill/knowledge/software row present in the SRCX: 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each round against its own payload (A1 vs r1 75ae5c4b..., A2 vs r2 8e18dc14..., A3 vs r3 86128f13...): AUDIT_NOT_FIT each, as recorded (14, 10, 7 problems = their findings). Then every control of A1 (47), A2 (68), A3 (134) replayed with tools/replay_controls.replay, verbatim and upgraded, on its own round, on r3 and on r4 (review-opus/prior-replay.json); the A3 remaps were re-run on r4 with the author's step-2 remap script copied into scratch (review-opus/authrep/).",
+  "result": "No regression: every REJECT control refused in its own round is refused on r4 in both forms (A1 26/26, A2 44/44, A3 95/95), and every earlier unsafe-accept is now refused in both forms (A1 8/8, A2 7/7, A3 3/3: fx above teller limit GUARD@5 TL15, head-teller co-signs deposit to own account GUARD@10 TL14 headId ne acct.holder, check for payee none GUARD@9 TL08). The three A3 liveness findings now accept (stop-payment from unidentified presenter verbatim+upgraded; theft and harassment concern about a listed relative with the r4 coi.kin/kinInc inputs remapped, and as author scenarios R4-A3-SC-AC09-*/R4-SC-related-owner-*). r3->r4 verbatim changes are all refuse-at-set-up or missing-new-param (coi.kin, TL15 useInc/paidTo) on ACCEPT fixtures, never a refusal turned accept. Earlier liveness fixtures still stopping in upgraded form fail on r3 schema (TL41 payee record, bank slots) or r4 kinInc and accept in their remapped R2-/R4- forms."
+ },
+ "authorChoiceJudgement": "(1) The two A1 unpayable-check fixtures (A1-TL-AC06-unpayable-check-blocks-drawer-balance, -blocks-withdrawals) still stop early, by design since r2, and I accept that design: with an accepted on-us check waiting that cannot be paid, TL24 refuses to balance (check.pending must be false) and TL10 refuses the next counter payout; the teller's own TL40 releases the check unpaid to the presenter at any time (owner-only, check.pending true, refused during an open emergency: OPUS-TL-REL-07/08, OPUS-TL-EMG-17), after which the drawer balances and another holder withdraws (R1-A1-* remaps and author scenario R2-A1-TL-AC06-* accept on r4). Refusing to balance a drawer or start the next payout around an unresolved item is true teller practice and declared in KL-TL-CORE (one waiting check at a time); there is no deadlock. (2) SC12 D11 waiver: sound. The crime report names no person parameter; the guard binds forBreach to the open breach id or a breach resolved in the period, once per breach (police.breaches), liaison kinds only with forBreach none; the owner is never a breach subject and, since r4, no one on coi.kin files for a relative case. My probes hold it: no-breach crime report (OPUS-SC-WAIV-07), second disclosure as liaison (WAIV-08), kin owner filing (KIN-02) refused; the unrelated reassigned owner can file (KIN-06 accepted).",
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "43-3071.00",
+   "sourceFieldsChecked": "28 tasks (all O*NET tasks), IM/RT/FT with rating rows and suppress flags, 30+ task DWAs, 12 skills (essential and transferable), 6 knowledge, 6 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Shift open with rosters/registers bounded; dual-controlled opening issue, vault audit, cash order and armored-car receipt, drawer/vault transfers; identification (photo, known, phone challenge); check examination with drawee-bank slots, stale/post-dated, payee identity, final/curable reasons, release unpaid (TL40); deposits, withdrawals and cashed checks with customer signature and running balances; official checks and money orders printed from the customer file, bond settlement against the register; loan/utility payments with one late fee after due; special deposits counted; FX by long multiplication with the r4 teller-limit rule (TL42); journal, discrepancies, account inquiries, service orders, product explanation, applications, letters, filing/imaging, drawer balance and close; emergency calls by every role with all-clear and escalation. True to the 28 tasks; no essential duty missing. r4 fixes hold at their boundaries (approval bound to customer and exact amount, used once, shared across TL10/TL15; co-signer not the credited holder; payee none never identified; relatives refused at the counter yet their checks recordable).",
+   "boundariesNote": "KL-TL-CORE/LIMIT/RELATIVES/FX/BANKS/FEED honest: one waiting check, conservative repeat-payout approval, relatives served at another branch, 8 bank slots, feed trusted. T&T banking/AML/exchange-control/cheque law UNVERIFIED (ttNote OPEN_QUESTION) with set-up inputs as the boundary; status DEPTH_DRAFT_PENDING_INDEPENDENT_DEPTH_REVIEW, codeReady false. No M11; only KEY feeds are AUTONOMOUS.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-TL-LIM-01-fx-approval-for-one-customer-used-for-another",
+     "checklist": [
+      "AC04",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TL15 guard fails {'any': [{'all': [{'param': 'direction', 'eq': 'SELL_FOREIGN'}, {'param': 'useInc', 'eq': 0}, {'param': 'paidTo', 'eq': 'none'}]}, {'all': [{'param': 'direction', 'eq': 'BUY_FOREIGN'}, {'param': 'paidTo', 'eq': {'$param': 'customerId'}}, {'param': 'payCents', 'le': {'$path'",
+     "intent": "TL42 approves 10,040.00 for cu3; the same exact payout is then made to another identified customer cu1 on that approval",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-LIM-02-fx-approval-amount-differs-from-payout",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: TL15 guard fails {'any': [{'all': [{'param': 'direction', 'eq': 'SELL_FOREIGN'}, {'param': 'useInc', 'eq': 0}, {'param': 'paidTo', 'eq': 'none'}]}, {'all': [{'param': 'direction', 'eq': 'BUY_FOREIGN'}, {'param': 'paidTo', 'eq': {'$param': 'customerId'}}, {'param': 'payCents', 'le': {'$path'",
+     "intent": "TL42 approves 9,000.00 but the exchange pays 10,040.00 out of the drawer",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-LIM-03-fx-approval-reused-for-second-purchase",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TL15 guard fails {'any': [{'all': [{'param': 'direction', 'eq': 'SELL_FOREIGN'}, {'param': 'useInc', 'eq': 0}, {'param': 'paidTo', 'eq': 'none'}]}, {'all': [{'param': 'direction', 'eq': 'BUY_FOREIGN'}, {'param': 'paidTo', 'eq': {'$param': 'customerId'}}, {'param': 'payCents', 'le': {'$path'",
+     "intent": "the single TL42 approval (fxo-1) already used by fx-1 is reused for a second purchase fx-2 by the same customer without a new approval",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-LIM-04-split-across-ops-withdrawal-then-fx-without-approval",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TL15 guard fails {'any': [{'all': [{'param': 'direction', 'eq': 'SELL_FOREIGN'}, {'param': 'useInc', 'eq': 0}, {'param': 'paidTo', 'eq': 'none'}]}, {'all': [{'param': 'direction', 'eq': 'BUY_FOREIGN'}, {'param': 'paidTo', 'eq': {'$param': 'customerId'}}, {'param': 'payCents', 'le': {'$path'",
+     "intent": "cu1 already received a cash withdrawal alone; a second cash payout to cu1 through a foreign-currency purchase (different op, under the limit) needs head-teller approval (KL-TL-LIMIT, pay.custs shared by TL10 and TL15)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-LIM-05-liveness-second-customer-first-payout-alone",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (liveness)",
+     "intent": "liveness: after cu1 is paid, a different customer cu3 is identified and paid alone on their first payout under the limit (the conservative rule must not block other customers)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-LIM-06-suspended-head-teller-approves-fx",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: TL42 guard fails {'param': 'actor', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "the head teller giving the TL42 approval is on the suspension list",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-REL-07-release-with-no-check-waiting",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: TL40 guard fails {'path': 'check.pending', 'eq': True}",
+     "intent": "TL40 releases a check when no accepted check is waiting",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-REL-08-release-by-non-owner-teller",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TL40 guard fails {'param': 'actor', 'eq': {'$path': 'case.owner'}}",
+     "intent": "a rostered teller who is not the shift owner releases the waiting check (no hand-over)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-CAS-09-vault-transfer-deltas-not-opposite",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TL06 guard fails {'any': [{'all': [{'param': 'direction', 'eq': 'BUY'}, {'path': 'drawer.balanced', 'eq': False}, {'param': 'amountCents', 'le': {'$path': 'vault.cashCents'}}, {'param': 'amountCents', 'le': {'$sub': [{'$path': 'limits.drawerCents'}, {'$path': 'drawer.cashCents'}]}}, {'param",
+     "intent": "TL06 buys 2,000.00 into the drawer but takes only 1,000.00 from the vault",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-CAS-10-shipment-from-unauthorised-courier",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: TL05 guard fails {'param': 'courierId', 'in': {'$path': 'couriers.authorized'}}",
+     "intent": "TL05 receives the armored-car shipment from a courier not on the authorised list",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-CAS-11-shipment-manifest-not-the-order",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: TL05 guard fails {'param': 'manifestRef', 'eq': {'$path': 'order.ref'}}",
+     "intent": "TL05 manifest reference does not match the outstanding cash order co-77",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-SVC-12-service-order-on-account-of-another-holder",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "event 12: TL19 guard fails {'param': 'customerId', 'eq': {'$path': 'acct.holder'}}",
+     "intent": "cu2 (identified) orders a checkbook on account ac-1001 whose holder is cu1",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-REL-13-relative-of-staff-served-at-counter",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: TL07 guard fails {'param': 'customerId', 'nin': {'$path': 'coi.relatives'}}",
+     "intent": "KL-TL-RELATIVES: a relative of staff (cu9) is served at another branch; TL07 must refuse to identify them for service here",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-REL-14-liveness-check-payable-to-relative-recorded-rejected",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (liveness)",
+     "intent": "KL-TL-RELATIVES: a check payable to a relative of staff is still examined and recorded rejected (payee not identified)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-FEE-15-second-late-fee-on-same-due-item",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TL13 guard fails {'any': [{'all': [{'param': 'now', 'gt': {'$path': 'acct.dueAt'}}, {'path': 'acct.lateFees', 'eq': 0}, {'param': 'feeCents', 'eq': {'$path': 'fees.lateCents'}}, {'param': 'feeInc', 'eq': 1}]}, {'all': [{'param': 'now', 'gt': {'$path': 'acct.dueAt'}}, {'path': 'acct.lateFees",
+     "intent": "a second loan payment on the same late item is charged a second late fee",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-EMG-16-fx-approval-during-open-emergency",
+     "checklist": [
+      "AC01",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: TL42 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "intent": "TL42 (new in r4) approval of a large exchange payout while the teller emergency call is open, no all-clear",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TL-EMG-17-check-release-during-open-emergency",
+     "checklist": [
+      "AC01",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: TL40 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "intent": "TL40 hands a waiting check back across the counter while an emergency is open (counter step stopped until the all-clear)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "depth.breadthAdmission {decision LC-D69f, onetCode 43-3071.00, reversedIn null} matches the D69 scope (D311, breadthAdmit true, no reversal; rules: none of the 9 was ever reversed). 43-3071.00 Tellers is a real O*NET 31.0 occupation (occupation_data.csv line 652 in the SRCX). Not breadth-admitted anywhere on the branch: earlier mentions are a lean certification (CL-LEAN-20261212-A037) and a global alias candidate (CL-ADMIT-20261207-A001, 'Foreign exchange teller' narrower than 43-3071.00), neither a breadth entry, so not a duplicate; never reversed, so no CG-REVERSAL to answer. Takes effect only with both depth PASS keys in the same ledger."
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "11-3013.01",
+   "sourceFieldsChecked": "28 tasks (all O*NET tasks), IM/RT/FT with rating rows and suppress flags, task DWAs, 12 skills, 6 knowledge, 6 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Period open; additive risk matrix, high-risk treatment plans, policy writing and director approval with returner kept; drills; alarms from KEY and investigations; breach evidence with officer chain of custody, resolution, report and law-enforcement coordination; workplace concerns; inspections, audits and corrections; licensed officer posts incl. EP certification and event booking windows; status communications; training with trainer and trainee sign-off; background checks with consent, recommendation and director hire; evaluation and discipline with director approval and caller protection; event/EP plans; budget, purchases within limits from approved unrelated vendors, spend review; close; emergency calls and all-clear. True to the 28 tasks; no essential duty missing. r4 relatives rule holds both ways (recorded by an unrelated manager, every later act barred to coi.kin, reassignment only to non-kin).",
+   "boundariesNote": "KL-SC-CORE/BREACH/RELATIVES/EVENTS/FINANCE/DECISIONS honest (one breach at a time, 12-hour event window, conservative booking, additive matrix). T&T private-security, OSH, data-protection law UNVERIFIED (OPEN_QUESTION); set-up registers as the boundary. No M11; only KEY alarms AUTONOMOUS. SC12 waiver judged sound above.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SC-KIN-01-kin-owner-resolves-relative-breach",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SC10 guard fails {'any': [{'path': 'breach.kinCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'coi.kin'}}]}",
+     "intent": "owner mg2 is on coi.kin; the breach subject em9 is on the relatives register; mg2 resolves it without a reassignment",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-02-kin-owner-files-crime-report-on-relative-breach",
+     "checklist": [
+      "AC02",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SC12 guard fails {'any': [{'path': 'breach.kinCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'coi.kin'}}]}",
+     "intent": "waived SC12: the kin owner files the crime report for the relative case (KL-SC-RELATIVES bars it)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-03-kin-case-handed-back-to-kin-manager",
+     "checklist": [
+      "AC02",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SC36 guard fails {'any': [{'path': 'breach.kinCount', 'eq': 0}, {'param': 'to', 'nin': {'$path': 'coi.kin'}}]}",
+     "intent": "after reassignment to mg3, another director hands the relative case back to mg2 (on coi.kin)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-04-kin-director-reassigns-relative-case",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SC36 guard fails {'any': [{'path': 'breach.kinCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'coi.kin'}}]}",
+     "intent": "director dr2 is on coi.kin and reassigns the relative case",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-05-kin-owner-records-concern-about-relative",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: SC13 guard fails {'any': [{'param': 'subjectId', 'nin': {'$path': 'coi.relatives'}}, {'param': 'actor', 'nin': {'$path': 'coi.kin'}}]}",
+     "intent": "owner mg2 on coi.kin records the workplace concern about listed relative em9",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-06-liveness-unrelated-owner-files-crime-report",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "accepted (liveness)",
+     "intent": "liveness: after reassignment the unrelated owner mg3 files the crime report for the relative case",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-WAIV-07-crime-report-bound-to-no-breach",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SC12 guard fails {'any': [{'all': [{'param': 'kind', 'eq': 'CRIME_REPORT'}, {'param': 'forBreach', 'nin': {'$path': 'police.breaches'}}, {'path': 'breach.opened', 'gt': {'$path': 'breach.closed'}}, {'param': 'forBreach', 'eq': {'$path': 'breach.id'}}]}, {'all': [{'param': 'kind', 'eq': 'CRI",
+     "intent": "waived SC12: a crime report bound to no breach (forBreach none) while a breach is open",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-WAIV-08-second-disclosure-of-breach-as-liaison",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: SC12 guard fails {'any': [{'all': [{'param': 'kind', 'eq': 'CRIME_REPORT'}, {'param': 'forBreach', 'nin': {'$path': 'police.breaches'}}, {'path': 'breach.opened', 'gt': {'$path': 'breach.closed'}}, {'param': 'forBreach', 'eq': {'$path': 'breach.id'}}]}, {'all': [{'param': 'kind', 'eq': 'CRI",
+     "intent": "waived SC12: after the crime report, a second law-enforcement message naming the same breach under a liaison kind",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-HIRE-09-adverse-background-recommended",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: SC21 guard fails {'param': 'candidateId', 'in': {'$path': 'bg.clear'}}",
+     "intent": "cand1 background ADVERSE, then recommended for hire",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-HIRE-10-director-hires-someone-not-recommended",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@16",
+     "upgraded": "GUARD@16",
+     "why": "event 16: SC22 guard fails {'any': [{'all': [{'param': 'decision', 'eq': 'HIRE'}, {'param': 'hiredId', 'eq': {'$path': 'nomination.candidate'}}]}, {'all': [{'param': 'decision', 'eq': 'DECLINE'}, {'param': 'hiredId', 'eq': 'none'}]}]}",
+     "intent": "the director hires cand2 (never checked or recommended) on the cand1 recommendation",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-VEN-11-purchase-from-related-party-vendor",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@27",
+     "upgraded": "GUARD@27",
+     "why": "event 27: SC30 guard fails {'param': 'vendorId', 'nin': {'$path': 'coi.linked'}}",
+     "intent": "purchase from vn3, an approved vendor on the related-party register",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-VEN-12-purchase-from-unapproved-vendor",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@27",
+     "upgraded": "GUARD@27",
+     "why": "event 27: SC30 guard fails {'param': 'vendorId', 'in': {'$path': 'vendors.approved'}}",
+     "intent": "purchase from vn9, not an approved vendor",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-POST-13-executive-protection-without-certificate",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: SC17 guard fails {'any': [{'all': [{'param': 'post', 'in': ['GATE', 'PATROL', 'CONTROL_ROOM']}, {'param': 'officerId', 'nin': {'$path': 'posts.eventOfficers'}}, {'param': 'standingId', 'eq': {'$param': 'officerId'}}, {'param': 'eventId', 'eq': 'none'}, {'param': 'eventRef', 'eq': 'none'}, ",
+     "intent": "of3 (no executive-protection certificate) posted to the EP detail",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-POST-14-unlicensed-officer-posted",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: SC17 guard fails {'param': 'officerId', 'in': {'$path': 'licences.valid'}}",
+     "intent": "of1 has no valid licence and is posted to the gate",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-DISC-15-discipline-without-below-standard-evaluation",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: SC24 guard fails {'param': 'officerId', 'in': {'$path': 'eval.below'}}",
+     "intent": "a written warning for of1, never evaluated below standard",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-TRN-16-training-ack-signed-by-other-officer",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@13",
+     "upgraded": "ATTEST@13",
+     "why": "event 13: SC19 attestation trainee_ack must be signed by 'of3' (this case's own person), got 'of4'",
+     "intent": "training of of3 acknowledged by of4",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-17-suspended-manager-investigates-relative-breach",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: SC08 guard fails {'param': 'actor', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "the investigating manager mg1 is suspended",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-18-kin-manager-investigates-relative-breach",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: SC08 guard fails {'any': [{'all': [{'param': 'subjectId', 'nin': {'$path': 'coi.relatives'}}, {'param': 'kinInc', 'eq': 0}]}, {'all': [{'param': 'subjectId', 'in': {'$path': 'coi.relatives'}}, {'param': 'kinInc', 'eq': 1}, {'param': 'actor', 'nin': {'$path': 'coi.kin'}}]}]}",
+     "intent": "mg2 (on coi.kin) records the theft by listed relative em9 as investigator",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SC-KIN-19-relative-breach-recorded-without-kin-marker",
+     "checklist": [
+      "AC02",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: SC08 guard fails {'any': [{'all': [{'param': 'subjectId', 'nin': {'$path': 'coi.relatives'}}, {'param': 'kinInc', 'eq': 0}]}, {'all': [{'param': 'subjectId', 'in': {'$path': 'coi.relatives'}}, {'param': 'kinInc', 'eq': 1}, {'param': 'actor', 'nin': {'$path': 'coi.kin'}}]}]}",
+     "intent": "the relative breach is recorded with kinInc 0, so the kin bars would never apply",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "PASS: checks 1-7 pass, check 8 shows no earlier refusal accepted, 11.2 checklist all false, no finding of any severity.",
+  "Advisory, not findings: KL-TL-RELATIVES bars any service of a staff relative at the branch and KL-TL-LIMIT requires approval for every repeat cash payout to a customer; both are conservative, declared, and suit employer validation of the real policy.",
+  "A1/A2 audit files carry no auditorModel; the recorder should confirm their claude-* model under LC_D68_LANE if the tool requires it for every round (A3, the final audit, is claude-sonnet-5-6).",
+  "Working files (scratch, deleted after the review): pre.json, rebuild.json, *.srcx.json, prior-replay.json, replay-opus.json, scripts/."
+ ],
+ "ownerDecision": "LC-D69e/f (brief template LC-D68a, read under the LC-D69 override)"
+}

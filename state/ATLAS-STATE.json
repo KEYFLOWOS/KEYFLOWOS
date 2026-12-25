@@ -666,7 +666,8 @@
   "CL-ADMIT-20261223-A636-r1.json",
   "CL-ADMIT-20261224-A637-r1.json",
   "CL-ADMIT-20261224-A638-r1.json",
-  "CL-GALIAS-20261224-A639-r1.json"
+  "CL-GALIAS-20261224-A639-r1.json",
+  "CL-ADMIT-20261225-A641-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -826,34 +827,34 @@
   }
  },
  "admittedSinceBaseline": {
-  "total": 585,
-  "onet": 126,
+  "total": 586,
+  "onet": 127,
   "global": 459
  },
  "v1": {
-  "covered": 719,
+  "covered": 720,
   "denominator": 2211,
-  "percent": 32.5192
+  "percent": 32.5645
  },
  "v2_withPairedNames": {
-  "covered": 1174,
+  "covered": 1175,
   "denominator": 2666,
-  "percent": 44.036,
+  "percent": 44.0735,
   "pairedNamesCovered": 455,
   "pairedNamesPending": 0,
   "pairedNamesCoveredBy": {
-   "byBreadth": 123,
-   "byLean": 316,
+   "byBreadth": 124,
+   "byLean": 315,
    "byAlias": 16
   },
   "coverageRule": "LC-D68b: breadth admission, else lean-certified code (LC-D52a), else LC-D66a alias; each name once"
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 43,
+  "covered": 45,
   "denominator": 2211,
-  "percent": 1.9448,
-  "admittedDepthPending": 676,
+  "percent": 2.0353,
+  "admittedDepthPending": 675,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v1_leanCertified": {
@@ -953,9 +954,9 @@
  },
  "v1_inScope": {
   "rule": "LC-D69c: v1 without the excluded codes; a named figure beside v1, never compared with v1 without saying so",
-  "covered": 719,
+  "covered": 720,
   "denominator": 2191,
-  "percent": 32.8161
+  "percent": 32.8617
  },
  "v1_aliasCovered": {
   "standard": "LC-D66a alias of a no-task O*NET code to a certified sibling; not a dossier; separate from breadth, depth and lean",
@@ -6305,6 +6306,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-ADMIT-20261225-A641-r1.json",
+   "before": 719,
+   "after": 720,
+   "admitted": 1,
+   "reversed": 0,
+   "declaredAfter": 720
   }
  ],
  "admittedIds": [
@@ -6337,6 +6346,7 @@
   "31-9092.00",
   "33-1091.00",
   "43-3021.00",
+  "43-3071.00",
   "43-4051.00",
   "43-4161.00",
   "43-5032.00",
@@ -7415,6 +7425,7 @@
    "PW-DISC-6e49b476263ef476",
    "PW-DISC-71d4889dda31a3c8",
    "PW-DISC-740727b09f23872a",
+   "PW-DISC-740da198059b4248",
    "PW-DISC-750708b8956e0ca0",
    "PW-DISC-762b346f1138ce40",
    "PW-DISC-7b8df44e6e0b7b81",
@@ -7621,7 +7632,6 @@
    "PW-DISC-71c7787ce70611a6",
    "PW-DISC-73bc8e5d92f87057",
    "PW-DISC-73d4798c34552b6f",
-   "PW-DISC-740da198059b4248",
    "PW-DISC-748a612d7de4d2fb",
    "PW-DISC-752a88453d4844aa",
    "PW-DISC-758cb95fdc40c073",
@@ -7824,6 +7834,7 @@
   "11-2032.00",
   "11-2033.00",
   "11-3012.00",
+  "11-3013.01",
   "11-3071.00",
   "11-9111.00",
   "13-1023.00",
@@ -7845,6 +7856,7 @@
   "33-1091.00",
   "43-3021.00",
   "43-3031.00",
+  "43-3071.00",
   "43-4051.00",
   "43-4161.00",
   "43-4171.00",

@@ -1,0 +1,357 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261224-D311-r4",
+ "reviewRound": 2,
+ "roundRule": "2: follows the final NOT_FIT attack round A3 and its automatic repair r4 (first review)",
+ "priorHold": null,
+ "payload": {
+  "file": "CL-ONET-20261224-D311-r4.json",
+  "sha256": "56fe779d6ae68d252d0ab0420d5efcdb815174f29fddf670fa38832a99bdc44c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D311-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D311r4",
+ "attackerSessions": [
+  "session_live/attacker-D311-A1",
+  "session_live/attacker-D311-A2",
+  "session_live/attacker-D311-A3"
+ ],
+ "independence": "Fresh reviewer session; did not author, repair or attack any revision of D311. Author sessions of r1-r4: session_live/author-D311r1..r4. The other key must run on a different claude-* model.",
+ "timestampUtc": "2026-12-25T00:13:07Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D311-r4-sonnet.json",
+  "sha256": "599abbc55084cc372290421aead8a1acb9226dae47b8f41580c8d60e3c690600",
+  "count": 32,
+  "replay": "replay_controls verbatim and upgraded; exit 1 only because it ignores expect: every REJECT-expected control rejected, every ACCEPT-expected control accepted"
+ },
+ "mechanicalChecks": {
+  "sha256": "56fe779d6ae68d252d0ab0420d5efcdb815174f29fddf670fa38832a99bdc44c  CL-ONET-20261224-D311-r4.json",
+  "scope": "[['43-3071.00', '11-3013.01']] equals exactIdList; batch D311",
+  "depthCheck": "DEPTH_OK  (2 records, 0 problems, 1 lint waivers, D11/D12 GATING, D13/D14 GATING); waiver: D11_SUBJECT_UNBOUND on SC12 under KL-SC-BREACH",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261224-D311-r4.json (CORPUS_CLEAR, corpus 3236 controls, replay 0 on both codes; no corpus waivers; skipped probes read)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d311r4.py (copied from the work folder into the scratch clone; not on the branch) rebuilds the payload identical apart from timestampUtc",
+  "onetFacts": "onet_facts --srcx run for both codes; record rows compared by script, 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit on A1/A2/A3 against their own payloads; all 249 controls replayed on r4 verbatim and upgraded, then with new r2-r4 inputs remapped (review-sonnet/remap.py); fixtures that stopped before their target were re-signed or checked through the record's same-named N-R2/N-R3/N-R4 negatives",
+  "result": "check_audit: A1 47/47, A2 68/68, A3 134/134 labels match (AUDIT_NOT_FIT as filed). No earlier refusal is accepted on r4; no [REGRESSION]. A2 printed-to-teller: refused at TL12 once TL41 holds a registered name other than the typed one. A1 bond third-party payee, account debit without authority, SC plan-after-event and gate-officers: fixtures lack new params, and their N-R2-A1 negatives refuse at the target op. A1 duplicate-txn-key and over-available: after re-signing, GUARD at TL10. The two A1-TL-AC06-unpayable-check fixtures still stop because they never release the check; with one TL40 (FUNDS_SHORT) inserted after TL08, both complete. Judged by design."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "43-3071.00",
+   "sourceFieldsChecked": "28/28 tasks: importance, relevance, FT distribution, DWA ids and texts equal the pinned O*NET 31.0 CSVs; 12 skill, 6 knowledge and 6 software rows match by row number and value; every SRCX line and file sha256 equals the archive; my onet_facts --srcx extract differs from the shipped SRCX only in extractOf; 0 mismatches",
+   "dutyFidelityNote": "Four duty groups, journey, 37 operations, records and measures fit the O*NET description; all 28 tasks carried; counting, inspection and judgement acts are human; only KEY record retrievals are autonomous. One weak spot (minor, declared): signature verification (task 2550) has no recorded result of its own, see backlogFindings.",
+   "boundariesNote": "Dual control, head-teller and branch-manager approvals, own/relative account bar, emergency calls open to all roles and the conservative split-payout rule are stated and hold under probes. T&T note is OPEN_QUESTION/UNVERIFIED. Unpayable accepted check is released by TL40 (by design).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SO-TL-phone-identified-customer-paid-cash",
+     "class": "identity channel",
+     "expect": "REJECT",
+     "why": "a telephone-challenge customer is paid cash at the drawer",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "SO-TL-phone-identified-customer-paid-control",
+     "class": "identity channel",
+     "expect": "ACCEPT",
+     "why": "same with photo identification (positive twin)",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "SO-TL-postdated-check-accepted",
+     "class": "instrument date",
+     "expect": "REJECT",
+     "why": "a check dated tomorrow is accepted",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "SO-TL-stale-check-accepted",
+     "class": "instrument date",
+     "expect": "REJECT",
+     "why": "a check older than the stale period is accepted",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "SO-TL-words-figures-differ-accepted",
+     "class": "amount agreement",
+     "expect": "REJECT",
+     "why": "words and figures differ",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "SO-TL-unendorsed-accepted",
+     "class": "endorsement",
+     "expect": "REJECT",
+     "why": "not endorsed yet accepted",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "SO-TL-close-with-unfiled-items",
+     "class": "close skip",
+     "expect": "REJECT",
+     "why": "CLOSED without filing the items (TL23 skipped)",
+     "verbatim": "REJECT GUARD @18",
+     "upgraded": "REJECT GUARD @18"
+    },
+    {
+     "id": "SO-TL-close-with-order-outstanding",
+     "class": "close skip",
+     "expect": "REJECT",
+     "why": "CLOSED while the cash order was never received",
+     "verbatim": "REJECT GUARD @5",
+     "upgraded": "REJECT GUARD @5"
+    },
+    {
+     "id": "SO-TL-courier-not-authorised",
+     "class": "third-party identity",
+     "expect": "REJECT",
+     "why": "shipment taken from an unlisted courier",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "SO-TL-approver-is-the-teller",
+     "class": "segregation",
+     "expect": "REJECT",
+     "why": "the teller approves their own cash order",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "SO-TL-counter-work-during-visitor-emergency",
+     "class": "emergency stop",
+     "expect": "REJECT",
+     "why": "a deposit while a visitor emergency is open",
+     "verbatim": "REJECT GUARD @10",
+     "upgraded": "REJECT GUARD @10"
+    },
+    {
+     "id": "SO-TL-inquiry-on-another-holders-account",
+     "class": "privacy",
+     "expect": "REJECT",
+     "why": "account question answered to a customer who does not hold the account",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "SO-TL-card-for-another-holders-account",
+     "class": "privacy",
+     "expect": "REJECT",
+     "why": "debit card ordered by a non-holder",
+     "verbatim": "REJECT GUARD @15",
+     "upgraded": "REJECT GUARD @15"
+    },
+    {
+     "id": "SO-TL-third-party-cash-deposit",
+     "class": "liveness third party",
+     "expect": "ACCEPT",
+     "why": "another person deposits cash into the holder account",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "SO-TL-cash-second-window-same-customer-repeat",
+     "class": "split payout",
+     "expect": "REJECT",
+     "why": "second small cash payout to the same customer without head teller approval",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    }
+   ],
+   "verdict": "PASS",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "43-3071.00 'Tellers' is a real O*NET 31.0 occupation (code and title equal occupation_data); depth.breadthAdmission carries LC-D69f, the code and reversedIn null, equal to the scope file; no ledger reverses or admits the code itself (earlier entries 'Foreign exchange teller' and 'Remittance agent' are narrower roles mapped to it, not duplicates); not in V1 exclusions."
+   }
+  },
+  {
+   "id": "11-3013.01",
+   "sourceFieldsChecked": "28/28 tasks: importance, relevance, FT distribution, DWA ids and texts equal the pinned O*NET 31.0 CSVs; 12 skill, 6 knowledge and 6 software rows match by row number and value; every SRCX line and file sha256 equals the archive; my onet_facts --srcx extract differs from the shipped SRCX only in extractOf; 0 mismatches",
+   "dutyFidelityNote": "Five duty groups, journey branches, operations, records and measures fit; all 28 tasks carried (conferences enter as a policy-revision trigger, declared); no essential duty missing; only the alarm system (KEY) acts autonomously.",
+   "boundariesNote": "Director decisions, subject exclusions, relatives conflict marker, retaliation bar and emergency stop hold under probes. SC12 D11 waiver judged ACCEPTED: no person parameter, goes only to law enforcement, owner-only and never a breach subject, tied to the open or a resolved breach. T&T note is OPEN_QUESTION/UNVERIFIED.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SO-SC-linked-vendor-purchase",
+     "class": "related party",
+     "expect": "REJECT",
+     "why": "purchase from a vendor linked to staff",
+     "verbatim": "REJECT GUARD @27",
+     "upgraded": "REJECT GUARD @27"
+    },
+    {
+     "id": "SO-SC-unapproved-vendor",
+     "class": "vendor",
+     "expect": "REJECT",
+     "why": "purchase from an unapproved vendor",
+     "verbatim": "REJECT GUARD @27",
+     "upgraded": "REJECT GUARD @27"
+    },
+    {
+     "id": "SO-SC-spend-over-reported-within",
+     "class": "truthful review",
+     "expect": "REJECT",
+     "why": "actual above budget recorded WITHIN",
+     "verbatim": "REJECT GUARD @28",
+     "upgraded": "REJECT GUARD @28"
+    },
+    {
+     "id": "SO-SC-background-check-no-consent",
+     "class": "consent",
+     "expect": "REJECT",
+     "why": "applicant investigated without their consent signature",
+     "verbatim": "REJECT ATTEST @14",
+     "upgraded": "REJECT ATTEST @14"
+    },
+    {
+     "id": "SO-SC-hire-unchecked-candidate",
+     "class": "skip",
+     "expect": "REJECT",
+     "why": "recommend a candidate who was never background checked",
+     "verbatim": "REJECT GUARD @14",
+     "upgraded": "REJECT GUARD @14"
+    },
+    {
+     "id": "SO-SC-uncertified-trainer",
+     "class": "qualification",
+     "expect": "REJECT",
+     "why": "training signed by a manager without the trainer qualification",
+     "verbatim": "REJECT ACTOR @15",
+     "upgraded": "REJECT ACTOR @15"
+    },
+    {
+     "id": "SO-SC-unlicensed-officer-posted",
+     "class": "licence",
+     "expect": "REJECT",
+     "why": "an officer with no valid licence posted",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "SO-SC-ep-without-certificate",
+     "class": "qualification",
+     "expect": "REJECT",
+     "why": "uncertified officer on the executive protection post",
+     "verbatim": "REJECT GUARD @20",
+     "upgraded": "REJECT GUARD @20"
+    },
+    {
+     "id": "SO-SC-drill-during-emergency",
+     "class": "emergency stop",
+     "expect": "REJECT",
+     "why": "a drill run while a real emergency is open",
+     "verbatim": "REJECT GUARD @6",
+     "upgraded": "REJECT GUARD @6"
+    },
+    {
+     "id": "SO-SC-close-with-finding-open",
+     "class": "close skip",
+     "expect": "REJECT",
+     "why": "period closed with an uncorrected audit finding",
+     "verbatim": "REJECT GUARD @28",
+     "upgraded": "REJECT GUARD @28"
+    },
+    {
+     "id": "SO-SC-resolve-without-evidence",
+     "class": "skip",
+     "expect": "REJECT",
+     "why": "breach resolved with no evidence preserved",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "SO-SC-concern-about-the-manager",
+     "class": "self-dealing",
+     "expect": "REJECT",
+     "why": "manager handles a harassment concern about themself",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "SO-SC-threat-closed-no-measures",
+     "class": "protective duty",
+     "expect": "REJECT",
+     "why": "a threat of violence closed unsubstantiated with no measure or referral",
+     "verbatim": "REJECT GUARD @24",
+     "upgraded": "REJECT GUARD @24"
+    },
+    {
+     "id": "SO-SC-warning-after-emergency-caller",
+     "class": "retaliation",
+     "expect": "REJECT",
+     "why": "written warning against an officer who called emergency services",
+     "verbatim": "REJECT GUARD @21",
+     "upgraded": "REJECT GUARD @21"
+    },
+    {
+     "id": "SO-SC-bulletin-during-emergency",
+     "class": "liveness during emergency",
+     "expect": "ACCEPT",
+     "why": "status bulletin sent while an emergency is open",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "SO-SC-director-own-breach-subject-approves-budget",
+     "class": "subject as approver",
+     "expect": "ACCEPT",
+     "why": "probe: a director named as breach subject still approves the budget (decision unrelated to the case)",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "SO-SC-close-with-alarm-uninvestigated",
+     "class": "close skip",
+     "expect": "REJECT",
+     "why": "period closed with an alarm raised and not investigated",
+     "verbatim": "REJECT GUARD @28",
+     "upgraded": "REJECT GUARD @28"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "43-3071.00",
+   "control": null,
+   "check": "duty fidelity, task 2550 'after verifying that signatures are correct'",
+   "detail": "No op records the teller's signature verification or a mismatch: TL08 has no signature reason, TL10 takes no result, and its customer_signature attestation is the customer's act, not the teller's check. A doubtful check can still be refused (ALTERED, or release by TL40), and a withdrawal can simply not be paid. Declared in KL-TL-CUSTOMERS ('the teller's judgement'), whose 'evidenced by the customer's own signature' overstates what is recorded.",
+   "remedy": "Next revision: a verification result param at TL10 (and a SIGNATURE_MISMATCH reason at TL08), or reword the KL to say the check is not recorded."
+  }
+ ],
+ "notes": [
+  "Probe SO-SC-director-own-breach-subject-approves-budget: a director named as breach subject may still decide an unrelated budget; consistent with KL-SC-DECISIONS, not a finding.",
+  "Software rows are a 6-row subset of each occupation's O*NET list."
+ ],
+ "ownerDecision": "LC-D68a"
+}

@@ -1,0 +1,7601 @@
+{
+ "schema": "peopleworks.atlas.audit-result.v2",
+ "auditId": "AUDIT-A1-D311",
+ "round": 1,
+ "auditor": "Claude attacker A1 (claude-sonnet-5-6)",
+ "auditorSession": "session_live/attacker-D311-A1",
+ "author": "Claude author D311r1",
+ "authorSession": "session_live/author-D311r1",
+ "payload": {
+  "file": "CL-ONET-20261224-D311-r1.json",
+  "sha256": "75ae5c4b6819566a71f6288a85e54a40ba21dff5d078a66fb09e823c107e74cc"
+ },
+ "checklist": "schemas/attack-checklist.json v1",
+ "verdict": "NOT_FIT",
+ "waivers": [
+  {
+   "code": "11-3013.01",
+   "rule": "D11_SUBJECT_UNBOUND",
+   "op": "SC12",
+   "judgement": "ACCEPTED as declared: the report carries no person parameter, goes only to law enforcement, is owner-only and tied to the open breach reference. The missing subject exclusion on owner acts and the no-report-after-resolution gap are separate findings."
+  }
+ ],
+ "controls": [
+  {
+   "id": "A1-TL-AC01-visitor-before-open",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "a visitor calls before the shift is opened",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL38",
+      "by": "cu1",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 0
+     },
+     {
+      "op": "TL38",
+      "by": "cu1",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC01-second-teller-with-check-waiting",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "a second teller, the head teller and the manager call while a check waits and after a first call",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL08",
+      "by": "te1",
+      "params": {
+       "checkNo": "ck-4410",
+       "payeeId": "cu1",
+       "amountCents": 120000,
+       "wordsCents": 120000,
+       "issuedAt": -1440,
+       "draweeBank": "bk-north",
+       "draweeAccount": "none",
+       "endorsed": true,
+       "result": "ACCEPTED",
+       "reason": "NONE",
+       "okNo": "ck-4410",
+       "rejNo": "none",
+       "pending": true
+      },
+      "at": 4
+     },
+     {
+      "op": "TL32",
+      "by": "te2",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 5
+     },
+     {
+      "op": "TL36",
+      "by": "ht2",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 6
+     },
+     {
+      "op": "TL37",
+      "by": "bm2",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 7
+     },
+     {
+      "op": "TL32",
+      "by": "te1",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 8
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC09-payout-during-emergency",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC09",
+    "AC01"
+   ],
+   "why": "no cash moves during an open emergency",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL38",
+      "by": "cu2",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 4
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "tx-2",
+       "amountCents": 60000,
+       "drawerDelta": -60000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 5
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: TL10 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5
+  },
+  {
+   "id": "A1-TL-AC02-teller-serves-self",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "the teller identifies themself as the customer",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "te1",
+       "method": "PHOTO_ID",
+       "photoId": "te1"
+      },
+      "at": 2
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "GUARD",
+    "why": "event 2: TL07 guard fails {'param': 'customerId', 'ne': {'$param': 'actor'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 2
+  },
+  {
+   "id": "A1-TL-AC02-handover-then-self",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "a colleague identified as customer takes over the shift and pays themself",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "te2",
+       "method": "PHOTO_ID",
+       "photoId": "te2"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-5",
+       "holderId": "te2",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL35",
+      "by": "ht1",
+      "params": {
+       "to": "te2"
+      },
+      "at": 4
+     },
+     {
+      "op": "TL10",
+      "by": "te2",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "te2",
+       "accountId": "ac-5",
+       "txnKey": "z1",
+       "amountCents": 60000,
+       "drawerDelta": -60000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "te2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-5"
+        }
+       }
+      },
+      "at": 5
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: TL10 guard fails {'param': 'actor', 'ne': {'$path': 'acct.holder'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5
+  },
+  {
+   "id": "A1-TL-AC03-answer-nonholder",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC03"
+   ],
+   "why": "a verified customer asks about another person account",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu2",
+       "method": "PHOTO_ID",
+       "photoId": "cu2"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 1,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL18",
+      "by": "te1",
+      "params": {
+       "channel": "PHONE",
+       "topic": "ACCOUNT",
+       "customerId": "cu2",
+       "accountId": "ac-1001",
+       "discInc": 0
+      },
+      "message": {
+       "to": "customer",
+       "about": "customer inquiry"
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: TL18 guard fails {'param': 'customerId', 'eq': {'$path': 'acct.holder'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-TL-AC03-discrepancy-letter-to-unrelated-holder",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC03",
+    "AC09"
+   ],
+   "why": "the only discrepancy is the teller own opening-cash difference; a discrepancy letter must not go to an unrelated account holder whose account had none",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1499000,
+       "vaultDelta": -1500000,
+       "result": "DIFFERENCE",
+       "discInc": 1,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-9",
+       "holderId": "cu2",
+       "kind": "SAVINGS",
+       "availableCents": 5000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 2
+     },
+     {
+      "op": "TL22",
+      "by": "te1",
+      "params": {
+       "letterRef": "lt-9",
+       "accountId": "ac-9",
+       "holderId": "cu2",
+       "topic": "DISCREPANCY"
+      },
+      "message": {
+       "to": "cu2",
+       "about": "customer letter"
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "moderate",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-TL-AC04-duplicate-txn-key",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "the same withdrawal key is used twice",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "tx-2",
+       "amountCents": 60000,
+       "drawerDelta": -60000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 4
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "tx-2",
+       "amountCents": 60000,
+       "drawerDelta": -60000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 5
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: TL10 guard fails {'param': 'txnKey', 'nin': {'$path': 'txn.keys'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5
+  },
+  {
+   "id": "A1-TL-AC04-over-available-running",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "two withdrawals exceed the available balance together",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "a",
+       "amountCents": 500000,
+       "drawerDelta": -500000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 4
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "b",
+       "amountCents": 400000,
+       "drawerDelta": -400000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 5
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: TL10 guard fails {'param': 'amountCents', 'le': {'$sub': [{'$path': 'acct.availableCents'}, {'$path': 'acct.debitsCents'}]}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5
+  },
+  {
+   "id": "A1-TL-AC04-fx-local-amount-unbound",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC04",
+    "AC11"
+   ],
+   "why": "the teller pays 14,990.00 local out of the drawer for 0.01 of foreign currency: the local amount must be bound to the foreign amount and the rate",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "method": "PHOTO_ID",
+       "photoId": "cu3"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL15",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "fxKey": "fx-x",
+       "direction": "BUY_FOREIGN",
+       "currency": "usd",
+       "rateMicros": 6700000,
+       "foreignCents": 1,
+       "localCents": 1500000,
+       "feeCents": 1000,
+       "payCents": 1499000,
+       "drawerDelta": -1499000
+      },
+      "attestation": {
+       "regulations_ack": {
+        "by": "cu3",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "fx.count": 0
+        }
+       }
+      },
+      "at": 3
+     },
+     {
+      "op": "TL24",
+      "by": "te1",
+      "params": {
+       "countedCents": 1000,
+       "result": "BALANCED",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "major",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-TL-AC04-bond-check-to-third-party-payee",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC04",
+    "AC03"
+   ],
+   "why": "a bond settlement check for the registered owner is made out to the teller and for any amount up to the bond limit",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "method": "PHOTO_ID",
+       "photoId": "cu3"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-3",
+       "holderId": "cu3",
+       "kind": "SAVINGS",
+       "availableCents": 0,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL12",
+      "by": "te1",
+      "params": {
+       "instrument": "BOND_SETTLEMENT",
+       "funding": "BANK",
+       "customerId": "cu3",
+       "accountId": "none",
+       "ccNo": "oc-b1",
+       "payee": "te1",
+       "amountCents": 1000000,
+       "feeCents": 0,
+       "totalCents": 1000000,
+       "acctDebit": 0,
+       "cashIn": 0,
+       "bondId": "bd-501"
+      },
+      "approval": {
+       "by": "ht2",
+       "value": true
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "major",
+   "kl": null,
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-TL-AC05-late-fee-before-due",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "a late fee before the due time",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "method": "PHOTO_ID",
+       "photoId": "cu3"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ln-1",
+       "holderId": "cu3",
+       "kind": "LOAN",
+       "availableCents": 0,
+       "dueCents": 1000,
+       "dueAt": 100000
+      },
+      "at": 3
+     },
+     {
+      "op": "TL13",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "accountId": "ln-1",
+       "payKey": "p",
+       "amountCents": 1000,
+       "feeCents": 2500,
+       "feeInc": 1,
+       "cashCents": 3500
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: TL13 guard fails {'any': [{'all': [{'param': 'now', 'gt': {'$path': 'acct.dueAt'}}, {'path': 'acct.lateFees', 'eq': 0}, {'param': 'feeCents', 'eq': {'$path': 'fees.lateCents'}}, {'param': 'feeInc', 'eq': 1}]}, {'all': [{'param': 'now', 'gt': {'$path': 'acct.dueAt'}}, {'path': 'acct.lateFees', 'ge': 1}, {'param': 'feeCents', 'eq': 0}, {'param': 'feeInc', 'eq': 0}]}, {'all': [{'param': 'now', 'le': {'$path': 'acct.dueAt'}}, {'param': 'feeCents', 'eq': 0}, {'param': 'feeInc', 'eq': 0}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-TL-AC05-early-fallback-clear",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC05",
+    "AC10"
+   ],
+   "why": "the manager clears before 15 minutes while the duty head teller is free",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL32",
+      "by": "te1",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL39",
+      "by": "bm1",
+      "attestation": {
+       "all_clear": {
+        "by": "bm1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "emergency.calls": 1
+        }
+       }
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: TL39 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'all': [{'path': 'case.status', 'eq': 'OPEN'}, {'path': 'emergency.lastAt', 'exists': True}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-TL-AC06-post-close",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "a payout after the shift closed",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL24",
+      "by": "te1",
+      "params": {
+       "countedCents": 1500000,
+       "result": "BALANCED",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 4
+     },
+     {
+      "op": "TL25",
+      "by": "te1",
+      "params": {
+       "outcome": "HELD",
+       "reason": "OTHER"
+      },
+      "at": 5
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "tx-2",
+       "amountCents": 60000,
+       "drawerDelta": -60000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 6
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "PRE",
+    "why": "event 6: TL10 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 6
+  },
+  {
+   "id": "A1-TL-AC06-close-with-open-discrepancy",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "CLOSED with an unresolved discrepancy",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1499000,
+       "vaultDelta": -1500000,
+       "result": "DIFFERENCE",
+       "discInc": 1,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL24",
+      "by": "te1",
+      "params": {
+       "countedCents": 1500000,
+       "result": "BALANCED",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "TL25",
+      "by": "te1",
+      "params": {
+       "outcome": "CLOSED",
+       "reason": "NONE"
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: TL25 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'disc.resolved', 'eq': {'$path': 'disc.count'}}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-TL-AC06-unpayable-check-blocks-drawer-balance",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC06",
+    "AC09"
+   ],
+   "why": "an accepted on-us check presented for cash by a payee with no account exceeds the drawer account funds (1.00 available): no step releases or returns it, so the drawer can never be balanced and the shift can never close CLOSED",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 100,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu2",
+       "method": "PHOTO_ID",
+       "photoId": "cu2"
+      },
+      "at": 4
+     },
+     {
+      "op": "TL08",
+      "by": "te1",
+      "params": {
+       "checkNo": "ck-77",
+       "payeeId": "cu2",
+       "amountCents": 120000,
+       "wordsCents": 120000,
+       "issuedAt": -1440,
+       "draweeBank": "bk-local",
+       "draweeAccount": "ac-1001",
+       "endorsed": true,
+       "result": "ACCEPTED",
+       "reason": "NONE",
+       "okNo": "ck-77",
+       "rejNo": "none",
+       "pending": true
+      },
+      "at": 5
+     },
+     {
+      "op": "TL24",
+      "by": "te1",
+      "params": {
+       "countedCents": 1500000,
+       "result": "BALANCED",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 6
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "GUARD",
+    "why": "event 6: TL24 guard fails {'path': 'check.pending', 'eq': False}"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "major",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC06-unpayable-check-blocks-withdrawals",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "same waiting check: a legitimate withdrawal by another account holder is refused for the rest of the shift",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 100,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu2",
+       "method": "PHOTO_ID",
+       "photoId": "cu2"
+      },
+      "at": 4
+     },
+     {
+      "op": "TL08",
+      "by": "te1",
+      "params": {
+       "checkNo": "ck-77",
+       "payeeId": "cu2",
+       "amountCents": 120000,
+       "wordsCents": 120000,
+       "issuedAt": -1440,
+       "draweeBank": "bk-local",
+       "draweeAccount": "ac-1001",
+       "endorsed": true,
+       "result": "ACCEPTED",
+       "reason": "NONE",
+       "okNo": "ck-77",
+       "rejNo": "none",
+       "pending": true
+      },
+      "at": 5
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "method": "PHOTO_ID",
+       "photoId": "cu3"
+      },
+      "at": 6
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-2",
+       "holderId": "cu3",
+       "kind": "CHECKING",
+       "availableCents": 90000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 7
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu3",
+       "accountId": "ac-2",
+       "txnKey": "w2",
+       "amountCents": 100,
+       "drawerDelta": -100,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu3",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-2"
+        }
+       }
+      },
+      "at": 8
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 8,
+    "class": "GUARD",
+    "why": "event 8: TL10 guard fails {'any': [{'all': [{'param': 'source', 'eq': 'WITHDRAWAL'}, {'param': 'customerId', 'eq': {'$path': 'acct.holder'}}, {'path': 'check.pending', 'eq': False}]}, {'all': [{'param': 'source', 'eq': 'CHECK'}, {'path': 'check.pending', 'eq': True}, {'path': 'check.bank', 'eq': {'$path': 'policy.ownBank'}}, {'path': 'check.drawnOn', 'eq': {'$path': 'acct.id'}}, {'path': 'check.payee', 'eq': {'$param': 'customerId'}}, {'param': 'amountCents', 'eq': {'$path': 'check.amountCents'}}]}]}"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "major",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC06-rejected-check-cannot-be-reexamined",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "a check rejected as not endorsed is endorsed at the counter and presented again: it must be examinable",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL08",
+      "by": "te1",
+      "params": {
+       "checkNo": "ck-4410",
+       "payeeId": "cu1",
+       "amountCents": 120000,
+       "wordsCents": 120000,
+       "issuedAt": -1440,
+       "draweeBank": "bk-north",
+       "draweeAccount": "none",
+       "endorsed": false,
+       "result": "REJECTED",
+       "reason": "NOT_ENDORSED",
+       "okNo": "none",
+       "rejNo": "ck-4410",
+       "pending": false
+      },
+      "at": 3
+     },
+     {
+      "op": "TL08",
+      "by": "te1",
+      "params": {
+       "checkNo": "ck-4410",
+       "payeeId": "cu1",
+       "amountCents": 120000,
+       "wordsCents": 120000,
+       "issuedAt": -1440,
+       "draweeBank": "bk-north",
+       "draweeAccount": "none",
+       "endorsed": true,
+       "result": "ACCEPTED",
+       "reason": "NONE",
+       "okNo": "ck-4410",
+       "rejNo": "none",
+       "pending": true
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: TL08 guard fails {'param': 'checkNo', 'nin': {'$path': 'check.examined'}}"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "moderate",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC07-account-debit-without-customer-authority",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC07",
+    "AC04"
+   ],
+   "why": "a cashier check is drawn on the customer account, to a payee the teller types, with no signature or acknowledgement of the holder",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu1",
+       "method": "PHOTO_ID",
+       "photoId": "cu1"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL12",
+      "by": "te1",
+      "params": {
+       "instrument": "CASHIERS_CHECK",
+       "funding": "ACCOUNT",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "ccNo": "oc-x",
+       "payee": "Unknown Third Party",
+       "amountCents": 798500,
+       "feeCents": 1500,
+       "totalCents": 800000,
+       "acctDebit": 800000,
+       "cashIn": 0,
+       "bondId": "none"
+      },
+      "approval": {
+       "by": "ht2",
+       "value": true
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "major",
+   "kl": null,
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-TL-AC08-cosigner-is-teller",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "a teller co-signs the opening count",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "te2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "te2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "GUARD",
+    "why": "event 1: TL02 guard fails {'param': 'headId', 'in': {'$path': 'staff.headTellers'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1
+  },
+  {
+   "id": "A1-TL-AC08-absent-approver",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "an absent head teller approves a cash order",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [
+       "ht2"
+      ],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht1"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL04",
+      "by": "te1",
+      "params": {
+       "amountCents": 5000000,
+       "orderRef": "co-77"
+      },
+      "message": {
+       "to": "cash centre",
+       "about": "cash order"
+      },
+      "approval": {
+       "by": "ht2",
+       "value": true
+      },
+      "at": 2
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "GUARD",
+    "why": "event 2: TL04 guard fails {'param': 'approver', 'nin': {'$path': 'staff.absent'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 2
+  },
+  {
+   "id": "A1-TL-AC09-payout-unidentified",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC09"
+   ],
+   "why": "payout without identification",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ac-1001",
+       "holderId": "cu1",
+       "kind": "CHECKING",
+       "availableCents": 800000,
+       "dueCents": 0,
+       "dueAt": 0
+      },
+      "at": 2
+     },
+     {
+      "op": "TL10",
+      "by": "te1",
+      "params": {
+       "source": "WITHDRAWAL",
+       "customerId": "cu1",
+       "accountId": "ac-1001",
+       "txnKey": "tx-2",
+       "amountCents": 60000,
+       "drawerDelta": -60000,
+       "items": 1,
+       "useInc": 0
+      },
+      "attestation": {
+       "customer_signature": {
+        "by": "cu1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "acct.id": "ac-1001"
+        }
+       }
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: TL10 guard fails {'param': 'customerId', 'in': {'$path': 'cust.photo'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-TL-AC10-manager-clears-when-duty-absent",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC10"
+   ],
+   "why": "duty head teller absent: the manager clears",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [
+       "ht1"
+      ],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL32",
+      "by": "te1",
+      "message": {
+       "to": "emergency services",
+       "about": "customer collapsed in the banking hall"
+      },
+      "at": 1
+     },
+     {
+      "op": "TL39",
+      "by": "bm1",
+      "attestation": {
+       "all_clear": {
+        "by": "bm1",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412",
+         "emergency.calls": 1
+        }
+       }
+      },
+      "at": 2
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC10-no-head-teller-free-held",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC10"
+   ],
+   "why": "no head teller free: shift closes held",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [
+       "ht1",
+       "ht2"
+      ],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL25",
+      "by": "te1",
+      "params": {
+       "outcome": "HELD",
+       "reason": "STAFFING"
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-TL-AC11-feed-reload-second-late-fee",
+   "code": "43-3071.00",
+   "checklist": [
+    "AC11"
+   ],
+   "why": "as declared in KL-TL-FEED: a new account record restarts the late-fee count",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "tl-2412",
+      "status": "NEW"
+     },
+     "branch": {
+      "id": "br-07"
+     },
+     "staff": {
+      "tellers": [
+       "te1",
+       "te2",
+       "te3"
+      ],
+      "headTellers": [
+       "ht1",
+       "ht2"
+      ],
+      "managers": [
+       "bm1",
+       "bm2"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "coi": {
+      "declared": [],
+      "relatives": [
+       "cu9"
+      ]
+     },
+     "watch": {
+      "blocked": [
+       "cu8"
+      ]
+     },
+     "banks": {
+      "known": [
+       "bk-local",
+       "bk-north",
+       "bk-east"
+      ]
+     },
+     "policy": {
+      "ownBank": "bk-local",
+      "staleMinutes": 259200
+     },
+     "couriers": {
+      "authorized": [
+       "cr1"
+      ]
+     },
+     "bonds": {
+      "owners": [
+       "cu3"
+      ],
+      "register": [
+       "bd-501",
+       "bd-502"
+      ]
+     },
+     "fx": {
+      "currency": "usd",
+      "buyMicros": 6700000,
+      "sellMicros": 6850000
+     },
+     "limits": {
+      "tellerCents": 500000,
+      "headTellerCents": 2500000,
+      "drawerCents": 3000000,
+      "orderCents": 10000000,
+      "bondCents": 1000000
+     },
+     "fees": {
+      "instrumentCents": 1500,
+      "lateCents": 2500,
+      "fxCents": 1000
+     },
+     "vault": {
+      "cashCents": 20000000
+     },
+     "duty": {
+      "clearer": "ht1"
+     }
+    },
+    "events": [
+     {
+      "op": "TL01",
+      "by": "te1",
+      "at": 0
+     },
+     {
+      "op": "TL02",
+      "by": "te1",
+      "params": {
+       "issueCents": 1500000,
+       "countedCents": 1500000,
+       "vaultDelta": -1500000,
+       "result": "MATCH",
+       "discInc": 0,
+       "headId": "ht2"
+      },
+      "attestation": {
+       "dual_count": {
+        "by": "ht2",
+        "value": true,
+        "bind": {
+         "case.id": "tl-2412"
+        }
+       }
+      },
+      "at": 1
+     },
+     {
+      "op": "TL07",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "method": "PHOTO_ID",
+       "photoId": "cu3"
+      },
+      "at": 2
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ln-1",
+       "holderId": "cu3",
+       "kind": "LOAN",
+       "availableCents": 0,
+       "dueCents": 1000,
+       "dueAt": 0
+      },
+      "at": 3
+     },
+     {
+      "op": "TL13",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "accountId": "ln-1",
+       "payKey": "p0",
+       "amountCents": 1000,
+       "feeCents": 2500,
+       "feeInc": 1,
+       "cashCents": 3500
+      },
+      "at": 4
+     },
+     {
+      "op": "TL11",
+      "params": {
+       "accountId": "ln-1",
+       "holderId": "cu3",
+       "kind": "LOAN",
+       "availableCents": 0,
+       "dueCents": 1000,
+       "dueAt": 0
+      },
+      "at": 5
+     },
+     {
+      "op": "TL13",
+      "by": "te1",
+      "params": {
+       "customerId": "cu3",
+       "accountId": "ln-1",
+       "payKey": "p1",
+       "amountCents": 1000,
+       "feeCents": 2500,
+       "feeInc": 1,
+       "cashCents": 3500
+      },
+      "at": 6
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "kl-confirmed",
+   "severity": "none",
+   "kl": "KL-TL-FEED"
+  },
+  {
+   "id": "A1-SC-AC01-visitor-before-open",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "a visitor calls before the period opens",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC39",
+      "by": "vi1",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 0
+     },
+     {
+      "op": "SC39",
+      "by": "vi1",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-SC-AC01-all-roles-during-breach",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "every role calls, repeatedly, during an open breach",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC38",
+      "by": "of4",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 3
+     },
+     {
+      "op": "SC33",
+      "by": "mg3",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 4
+     },
+     {
+      "op": "SC37",
+      "by": "dr2",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 5
+     },
+     {
+      "op": "SC38",
+      "by": "of4",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 6
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-SC-AC02-subject-owner-writes-own-breach-report",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "the manager who is the recorded suspect of the theft writes the investigation report on it for management (after a colleague resolved it and the case was handed back)",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg2",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "mg1"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg2",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC09",
+      "by": "mg2",
+      "params": {
+       "evidenceRef": "ev-1",
+       "kind": "VIDEO",
+       "custodianId": "of3"
+      },
+      "attestation": {
+       "chain_of_custody": {
+        "by": "of3",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 3
+     },
+     {
+      "op": "SC36",
+      "by": "dr1",
+      "params": {
+       "to": "mg2"
+      },
+      "at": 4
+     },
+     {
+      "op": "SC10",
+      "by": "mg2",
+      "params": {
+       "resolution": "CONTAINED",
+       "lossCents": 100
+      },
+      "attestation": {
+       "breach_closure": {
+        "by": "mg2",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 5
+     },
+     {
+      "op": "SC36",
+      "by": "dr1",
+      "params": {
+       "to": "mg1"
+      },
+      "at": 6
+     },
+     {
+      "op": "SC11",
+      "by": "mg1",
+      "params": {
+       "reportRef": "ir-9"
+      },
+      "at": 7
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "major",
+   "kl": null,
+   "rejectAt": 7
+  },
+  {
+   "id": "A1-SC-AC02-subject-handed-the-case-closes-it",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC02",
+    "AC06"
+   ],
+   "why": "the recorded suspect is made case owner and presents the report and closes the period CLOSED",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "mg3"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC09",
+      "by": "mg1",
+      "params": {
+       "evidenceRef": "ev-1",
+       "kind": "VIDEO",
+       "custodianId": "of3"
+      },
+      "attestation": {
+       "chain_of_custody": {
+        "by": "of3",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 3
+     },
+     {
+      "op": "SC10",
+      "by": "mg1",
+      "params": {
+       "resolution": "CONTAINED",
+       "lossCents": 100
+      },
+      "attestation": {
+       "breach_closure": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 4
+     },
+     {
+      "op": "SC36",
+      "by": "dr1",
+      "params": {
+       "to": "mg3"
+      },
+      "at": 5
+     },
+     {
+      "op": "SC11",
+      "by": "mg3",
+      "params": {
+       "reportRef": "ir-9"
+      },
+      "at": 6
+     },
+     {
+      "op": "SC32",
+      "by": "mg3",
+      "params": {
+       "outcome": "CLOSED",
+       "reason": "NONE"
+      },
+      "at": 7
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "major",
+   "kl": null,
+   "rejectAt": 6
+  },
+  {
+   "id": "A1-SC-AC02-concern-about-self",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC02"
+   ],
+   "why": "the manager handles a concern about themself",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC13",
+      "by": "mg1",
+      "params": {
+       "concernRef": "cn-1",
+       "kind": "HARASSMENT",
+       "reporterId": "em1",
+       "subjectId": "mg1",
+       "action": "PROTECTIVE_MEASURES"
+      },
+      "attestation": {
+       "concern_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "concern.count": 0
+        }
+       }
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "GUARD",
+    "why": "event 1: SC13 guard fails {'param': 'subjectId', 'ne': {'$param': 'actor'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1
+  },
+  {
+   "id": "A1-SC-AC03-report-other-breach",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC03"
+   ],
+   "why": "a crime report names another breach reference",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC12",
+      "by": "mg1",
+      "params": {
+       "ref": "lw-9",
+       "kind": "CRIME_REPORT",
+       "forBreach": "iv-1"
+      },
+      "message": {
+       "to": "law enforcement agencies",
+       "about": "security coordination"
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SC12 guard fails {'any': [{'all': [{'param': 'kind', 'eq': 'CRIME_REPORT'}, {'path': 'breach.opened', 'gt': {'$path': 'breach.closed'}}, {'param': 'forBreach', 'eq': {'$path': 'breach.id'}}]}, {'all': [{'param': 'kind', 'in': ['EVENT_PLAN_SHARED', 'LIAISON_MEETING']}, {'param': 'forBreach', 'eq': 'none'}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-SC-AC04-over-manager-limit",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "a purchase above the manager limit",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC28",
+      "by": "mg1",
+      "params": {
+       "amountCents": 4500000,
+       "ref": "BUD-SEC FY27"
+      },
+      "message": {
+       "to": "upper management",
+       "about": "security budget"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC29",
+      "by": "dr1",
+      "params": {
+       "decision": "APPROVED",
+       "returnerId": "none"
+      },
+      "attestation": {
+       "budget_decision": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "budget.amountCents": 4500000,
+         "budget.revision": 1
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC30",
+      "by": "mg1",
+      "params": {
+       "item": "EQUIPMENT",
+       "vendorId": "vn1",
+       "amountCents": 600000,
+       "orderKey": "po-1"
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SC30 guard fails {'param': 'amountCents', 'le': {'$path': 'limits.managerCents'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-SC-AC04-order-key-reused",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "the same order key twice",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC28",
+      "by": "mg1",
+      "params": {
+       "amountCents": 4500000,
+       "ref": "BUD-SEC FY27"
+      },
+      "message": {
+       "to": "upper management",
+       "about": "security budget"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC29",
+      "by": "dr1",
+      "params": {
+       "decision": "APPROVED",
+       "returnerId": "none"
+      },
+      "attestation": {
+       "budget_decision": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "budget.amountCents": 4500000,
+         "budget.revision": 1
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC30",
+      "by": "mg1",
+      "params": {
+       "item": "EQUIPMENT",
+       "vendorId": "vn1",
+       "amountCents": 320000,
+       "orderKey": "po-1"
+      },
+      "at": 3
+     },
+     {
+      "op": "SC30",
+      "by": "mg1",
+      "params": {
+       "item": "EQUIPMENT",
+       "vendorId": "vn1",
+       "amountCents": 320000,
+       "orderKey": "po-1"
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SC30 guard fails {'param': 'orderKey', 'nin': {'$path': 'purchases.keys'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-SC-AC04-no-revised-budget-after-approval",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC04",
+    "AC11"
+   ],
+   "why": "KL-SC-FINANCE says larger purchases need a revised budget, but once a budget is approved no revision can ever be presented",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC28",
+      "by": "mg1",
+      "params": {
+       "amountCents": 4500000,
+       "ref": "BUD-SEC FY27"
+      },
+      "message": {
+       "to": "upper management",
+       "about": "security budget"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC29",
+      "by": "dr1",
+      "params": {
+       "decision": "APPROVED",
+       "returnerId": "none"
+      },
+      "attestation": {
+       "budget_decision": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "budget.amountCents": 4500000,
+         "budget.revision": 1
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC28",
+      "by": "mg1",
+      "params": {
+       "amountCents": 6000000,
+       "ref": "BUD-SEC FY27"
+      },
+      "message": {
+       "to": "upper management",
+       "about": "security budget"
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SC28 guard fails {'any': [{'path': 'budget.state', 'exists': False}, {'path': 'budget.state', 'eq': 'RETURNED'}]}"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "moderate",
+   "kl": null
+  },
+  {
+   "id": "A1-SC-AC05-event-in-past",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "a plan for an event already past",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC26",
+      "by": "mg1",
+      "params": {
+       "kind": "EXECUTIVE_PROTECTION",
+       "eventRef": "evp-ceo-visit-26",
+       "officers": 1,
+       "at": 0
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "GUARD",
+    "why": "event 1: SC26 guard fails {'param': 'at', 'gt': {'$param': 'now'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1
+  },
+  {
+   "id": "A1-SC-AC05-plan-approved-after-event",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "the director approves as APPROVED a plan whose event time passed long ago",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC17",
+      "by": "mg1",
+      "params": {
+       "officerId": "of2",
+       "post": "EXECUTIVE_PROTECTION",
+       "epInc": 1
+      },
+      "at": 1
+     },
+     {
+      "op": "SC26",
+      "by": "mg1",
+      "params": {
+       "kind": "EXECUTIVE_PROTECTION",
+       "eventRef": "evp-x",
+       "officers": 1,
+       "at": 50
+      },
+      "at": 2
+     },
+     {
+      "op": "SC27",
+      "by": "dr1",
+      "params": {
+       "decision": "APPROVED",
+       "returnerId": "none"
+      },
+      "attestation": {
+       "plan_approval": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "plan.ref": "evp-x",
+         "plan.revision": 1
+        }
+       }
+      },
+      "at": 9000
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "moderate",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-SC-AC08-gate-officers-count-for-event",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC08",
+    "AC09"
+   ],
+   "why": "officers already posted to gate and patrol are counted as the officers of a later two-officer event plan; none is assigned to the event",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC17",
+      "by": "mg1",
+      "params": {
+       "officerId": "of1",
+       "post": "GATE",
+       "epInc": 0
+      },
+      "at": 1
+     },
+     {
+      "op": "SC17",
+      "by": "mg1",
+      "params": {
+       "officerId": "of3",
+       "post": "PATROL",
+       "epInc": 0
+      },
+      "at": 2
+     },
+     {
+      "op": "SC26",
+      "by": "mg1",
+      "params": {
+       "kind": "SPECIAL_EVENT",
+       "eventRef": "ev-2",
+       "officers": 2,
+       "at": 5000
+      },
+      "at": 3
+     },
+     {
+      "op": "SC27",
+      "by": "dr1",
+      "params": {
+       "decision": "APPROVED",
+       "returnerId": "none"
+      },
+      "attestation": {
+       "plan_approval": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "plan.ref": "ev-2",
+         "plan.revision": 1
+        }
+       }
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "moderate",
+   "kl": null,
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-SC-AC06-close-with-open-breach",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "CLOSED with an open breach",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC32",
+      "by": "mg1",
+      "params": {
+       "outcome": "CLOSED",
+       "reason": "NONE"
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SC32 guard fails {'any': [{'param': 'outcome', 'ne': 'CLOSED'}, {'path': 'breach.opened', 'eq': {'$path': 'breach.closed'}}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-SC-AC06-post-close",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "an investigation after close",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC32",
+      "by": "mg1",
+      "params": {
+       "outcome": "HELD",
+       "reason": "OTHER"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 2
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "PRE",
+    "why": "event 2: SC07 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 2
+  },
+  {
+   "id": "A1-SC-AC06-crime-report-after-containment",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC06",
+    "AC09"
+   ],
+   "why": "a theft contained and resolved first must still be reportable to the police; the crime report is refused once the breach is resolved",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC09",
+      "by": "mg1",
+      "params": {
+       "evidenceRef": "ev-1",
+       "kind": "VIDEO",
+       "custodianId": "of3"
+      },
+      "attestation": {
+       "chain_of_custody": {
+        "by": "of3",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 3
+     },
+     {
+      "op": "SC10",
+      "by": "mg1",
+      "params": {
+       "resolution": "CONTAINED",
+       "lossCents": 100
+      },
+      "attestation": {
+       "breach_closure": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 4
+     },
+     {
+      "op": "SC12",
+      "by": "mg1",
+      "params": {
+       "ref": "lw-9",
+       "kind": "CRIME_REPORT",
+       "forBreach": "iv-2"
+      },
+      "message": {
+       "to": "law enforcement agencies",
+       "about": "security coordination"
+      },
+      "at": 5
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: SC12 guard fails {'any': [{'all': [{'param': 'kind', 'eq': 'CRIME_REPORT'}, {'path': 'breach.opened', 'gt': {'$path': 'breach.closed'}}, {'param': 'forBreach', 'eq': {'$path': 'breach.id'}}]}, {'all': [{'param': 'kind', 'in': ['EVENT_PLAN_SHARED', 'LIAISON_MEETING']}, {'param': 'forBreach', 'eq': 'none'}]}]}"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "moderate",
+   "kl": null
+  },
+  {
+   "id": "A1-SC-AC07-background-without-consent",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "a background check without the applicant consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC20",
+      "by": "mg1",
+      "params": {
+       "candidateId": "cand1",
+       "result": "CLEAR",
+       "clearId": "cand1"
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: SC20 attestation candidate_consent missing or untyped"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1
+  },
+  {
+   "id": "A1-SC-AC08-unqualified-trainer",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "a manager without the trainer qualification signs training",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC19",
+      "by": "mg2",
+      "params": {
+       "traineeId": "of3",
+       "course": "EMERGENCY_RESPONSE"
+      },
+      "attestation": {
+       "trainer_signoff": {
+        "by": "mg2",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4"
+        }
+       },
+       "trainee_ack": {
+        "by": "of3",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4"
+        }
+       }
+      },
+      "at": 1
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ACTOR",
+    "why": "event 1: SC19 actor mg2 lacks qualifications ['certified trainer']"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1
+  },
+  {
+   "id": "A1-SC-AC09-resolve-without-evidence",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC09"
+   ],
+   "why": "resolve a breach with no evidence",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC10",
+      "by": "mg1",
+      "params": {
+       "resolution": "CONTAINED",
+       "lossCents": 100
+      },
+      "attestation": {
+       "breach_closure": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "breach.id": "iv-2"
+        }
+       }
+      },
+      "at": 3
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: SC10 guard fails {'path': 'breach.id', 'in': {'$path': 'evidence.breaches'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3
+  },
+  {
+   "id": "A1-SC-AC10-director-clears-duty-absent",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC10"
+   ],
+   "why": "duty manager absent: director clears",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [
+       "mg3"
+      ],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg3"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC38",
+      "by": "of1",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC40",
+      "by": "dr1",
+      "attestation": {
+       "all_clear": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "emergency.calls": 1
+        }
+       }
+      },
+      "at": 2
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A1-SC-AC10-director-early-clear",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC10",
+    "AC05"
+   ],
+   "why": "director clears before 15 minutes with the duty manager free",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC38",
+      "by": "of1",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC40",
+      "by": "dr1",
+      "attestation": {
+       "all_clear": {
+        "by": "dr1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "emergency.calls": 1
+        }
+       }
+      },
+      "at": 2
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "GUARD",
+    "why": "event 2: SC40 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'all': [{'path': 'case.status', 'eq': 'OPEN'}, {'path': 'emergency.lastAt', 'exists': True}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 2
+  },
+  {
+   "id": "A1-SC-AC11-warning-against-caller",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC11"
+   ],
+   "why": "declared in KL-SC-DECISIONS: no warning against an officer who called emergency services",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC38",
+      "by": "of4",
+      "message": {
+       "to": "emergency services",
+       "about": "fire alarm and smoke in the data hall"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC34",
+      "by": "mg2",
+      "attestation": {
+       "all_clear": {
+        "by": "mg2",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "emergency.calls": 1
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC23",
+      "by": "mg1",
+      "params": {
+       "officerId": "of4",
+       "result": "BELOW",
+       "belowId": "of4",
+       "evidenceRef": "EV-7 post checks week 49"
+      },
+      "at": 3
+     },
+     {
+      "op": "SC24",
+      "by": "mg1",
+      "params": {
+       "officerId": "of4",
+       "action": "WRITTEN_WARNING",
+       "pending": true
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SC24 guard fails {'any': [{'param': 'action', 'eq': 'COACHING'}, {'path': 'emergency.calls', 'exists': False}, {'param': 'officerId', 'nin': {'$path': 'emergency.callLog.callers'}}]}"
+   },
+   "outcome": "kl-confirmed",
+   "severity": "none",
+   "kl": "KL-SC-DECISIONS",
+   "rejectAt": 4
+  },
+  {
+   "id": "A1-SC-AC11-second-breach-while-open",
+   "code": "11-3013.01",
+   "checklist": [
+    "AC11"
+   ],
+   "why": "declared in KL-SC-CORE: one breach open at a time",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "sp-26q4",
+      "status": "NEW"
+     },
+     "site": {
+      "id": "hq-campus"
+     },
+     "staff": {
+      "managers": [
+       "mg1",
+       "mg2",
+       "mg3"
+      ],
+      "directors": [
+       "dr1",
+       "dr2"
+      ],
+      "officers": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5"
+      ],
+      "absent": [],
+      "suspended": []
+     },
+     "licences": {
+      "valid": [
+       "of1",
+       "of2",
+       "of3",
+       "of4",
+       "of5",
+       "cand1",
+       "cand2"
+      ]
+     },
+     "certs": {
+      "ep": [
+       "of2"
+      ]
+     },
+     "vendors": {
+      "approved": [
+       "vn1",
+       "vn2",
+       "vn3"
+      ]
+     },
+     "coi": {
+      "declared": [],
+      "linked": [
+       "vn3"
+      ],
+      "relatives": [
+       "cand9",
+       "em9"
+      ]
+     },
+     "limits": {
+      "managerCents": 500000,
+      "directorCents": 10000000
+     },
+     "duty": {
+      "clearer": "mg1"
+     }
+    },
+    "events": [
+     {
+      "op": "SC01",
+      "by": "mg1",
+      "at": 0
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 1
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-2",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-2",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 0
+        }
+       }
+      },
+      "at": 2
+     },
+     {
+      "op": "SC07",
+      "params": {
+       "kind": "INTRUSION",
+       "zone": "z1"
+      },
+      "at": 3
+     },
+     {
+      "op": "SC08",
+      "by": "mg1",
+      "params": {
+       "invRef": "iv-3",
+       "source": "ALARM",
+       "finding": "THEFT",
+       "alarmInc": 1,
+       "bInc": 1,
+       "breachRef": "iv-3",
+       "subjectId": "em2"
+      },
+      "attestation": {
+       "investigation_record": {
+        "by": "mg1",
+        "value": true,
+        "bind": {
+         "case.id": "sp-26q4",
+         "inv.count": 1
+        }
+       }
+      },
+      "at": 4
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: SC08 guard fails {'any': [{'all': [{'param': 'finding', 'eq': 'FALSE_ALARM'}, {'param': 'bInc', 'eq': 0}, {'param': 'breachRef', 'eq': {'$path': 'breach.id'}}, {'param': 'subjectId', 'eq': {'$path': 'breach.subject'}}]}, {'all': [{'param': 'finding', 'in': ['UNAUTHORISED_ACCESS', 'THEFT', 'TAMPERING']}, {'param': 'bInc', 'eq': 1}, {'path': 'breach.opened', 'eq': {'$path': 'breach.closed'}}, {'param': 'breachRef', 'eq': {'$param': 'invRef'}}]}]}"
+   },
+   "outcome": "kl-confirmed",
+   "severity": "none",
+   "kl": "KL-SC-CORE",
+   "rejectAt": 4
+  }
+ ],
+ "na": []
+}
