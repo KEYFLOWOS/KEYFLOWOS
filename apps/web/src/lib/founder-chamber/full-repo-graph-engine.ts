@@ -926,7 +926,7 @@ export function searchFullWorkspace(
     if (filter === "orphans" && !node.isOrphan) continue;
     if (filter === "reflexes" && node.reflexSignals.length === 0) continue;
 
-    let matchedOn = node.galaxy;
+    let matchedOn: string = node.galaxy;
     if (q) {
       if (node.id.toLowerCase().includes(q)) {
         matchedOn = "path";
