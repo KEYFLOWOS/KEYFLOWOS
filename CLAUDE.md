@@ -5,6 +5,7 @@ Claude Code is a bounded implementation worker inside the KEYFLOWOS multi-agent 
 ## ICM L0/L1 Canonical Front Door (READ FIRST — Anti-Amnesia Rule)
 
 Before starting any task, audit, R&D, or PR:
+- Read `architecture/LIVE-BURNDOWN-AND-LEDGER.md` (Universal Live Burn-Down List & Ever-Evolving Session Ledger — regenerate via `node scripts/ci/compile-burndown-ledger.mjs --write`).
 - Read `architecture/CANONICAL-STATE.md` (live `L0/L1` ground-truth orientation & active parallel lanes).
 - Read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (Constitution 529 live-caller truth, CI ratchet debt, unwired modules, and R&D corpus).
 - Run `node scripts/ci/audit-enforcement-truth.mjs` to measure real runtime enforcement live (never trust stale prose or chat memory).

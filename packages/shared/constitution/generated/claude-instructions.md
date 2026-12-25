@@ -53,3 +53,12 @@ Always select the lowest valid mechanism before invoking `MECH:M11` (language_mo
 ## 5. Prohibited Synonyms (LIB-01907 §6)
 
 Never introduce: `BeliefVersion`, `FactRevision`, `TruthRevision`, `GenomeRevisionRecord`, `KnowledgeApproval`, `LearningConfidenceGate`.
+
+## 6. Universal Live Burn-Down List & Ever-Evolving Session Ledger
+
+Every session opened on **any** platform (Claude Code or mobile) MUST synchronize with the single live burn-down ledger before planning or editing:
+- **Canonical Markdown:** `architecture/LIVE-BURNDOWN-AND-LEDGER.md`
+- **Canonical JSON:** `architecture/LIVE-BURNDOWN-AND-LEDGER.json`
+- **Raw GitHub URL (Web/Mobile chats):** `https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/main/architecture/LIVE-BURNDOWN-AND-LEDGER.md`
+- **Google Drive Mirror:** `KEYFLOWOS Agent Coordination/` (`KEYFLOWOS_LIVE_BURNDOWN_AND_LEDGER.md`)
+- **Live Recompile / Drift Check:** `node scripts/ci/compile-burndown-ledger.mjs --write` / `--check`

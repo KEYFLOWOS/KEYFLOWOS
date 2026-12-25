@@ -3,10 +3,11 @@
 ## ICM L0/L1 Canonical Front Door (READ FIRST — Anti-Amnesia Rule)
 
 Before starting any task, audit, R&D, or PR in **any** chat or agent session:
-1. Read `architecture/CANONICAL-STATE.md` (single `L0/L1` ground-truth orientation & active parallel lanes).
-2. Read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (master ledger of Constitution 529 live-caller truth, CI ratchet debt, unwired modules, R&D corpus, and Critical Scorecard).
-3. Run `node scripts/ci/audit-enforcement-truth.mjs` whenever measuring live code enforcement (never trust stale prose or chat memory).
-4. **Do NOT create new standalone roadmap/audit markdown files in `docs/`** — update `architecture/ENFORCEMENT-AND-RD-LEDGER.json` and `architecture/CANONICAL-STATE.md`.
+1. Read `architecture/LIVE-BURNDOWN-AND-LEDGER.md` (Universal Live Burn-Down List & Ever-Evolving Session Ledger — 3 mission pillars, live ground-truth counts, ranked P0/P1/P2 burn-down debt, and top next actions; regenerate via `node scripts/ci/compile-burndown-ledger.mjs --write`).
+2. Read `architecture/CANONICAL-STATE.md` (single `L0/L1` ground-truth orientation & active parallel lanes).
+3. Read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (master ledger of Constitution 529 live-caller truth, CI ratchet debt, unwired modules, R&D corpus, and Critical Scorecard).
+4. Run `node scripts/ci/audit-enforcement-truth.mjs` whenever measuring live code enforcement (never trust stale prose or chat memory).
+5. **Do NOT create new standalone roadmap/audit markdown files in `docs/`** — update `architecture/ENFORCEMENT-AND-RD-LEDGER.json`, `architecture/CANONICAL-STATE.md`, and recompile `architecture/LIVE-BURNDOWN-AND-LEDGER.md`.
 
 ## Launch Procedure (One Command)
 

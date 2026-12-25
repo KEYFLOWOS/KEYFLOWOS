@@ -14,6 +14,14 @@
     "DEFINITION_OR_PROCESS_DIRECTIVE": 107,
     "DEFERRED_POST_V1": 17
   },
+  "liveBurndownLedger": {
+    "markdownPath": "architecture/LIVE-BURNDOWN-AND-LEDGER.md",
+    "jsonPath": "architecture/LIVE-BURNDOWN-AND-LEDGER.json",
+    "rawGithubUrl": "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/main/architecture/LIVE-BURNDOWN-AND-LEDGER.md",
+    "driveFolder": "KEYFLOWOS Agent Coordination",
+    "compileCommand": "node scripts/ci/compile-burndown-ledger.mjs --write",
+    "checkCommand": "node scripts/ci/compile-burndown-ledger.mjs --check"
+  },
   "executablePolicies": [
     {
       "id": "LC-NO-FALSE-GREEN",

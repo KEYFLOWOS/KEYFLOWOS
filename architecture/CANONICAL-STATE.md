@@ -20,6 +20,7 @@
 
 | Domain | Authoritative Repo File | Live Verification Command |
 |---|---|---|
+| **Universal Live Burn-Down & Ever-Evolving Ledger** | `architecture/LIVE-BURNDOWN-AND-LEDGER.md` (`architecture/LIVE-BURNDOWN-AND-LEDGER.json`) | `node scripts/ci/compile-burndown-ledger.mjs --check` |
 | **Unified Enforcement & R&D Ledger** | `architecture/ENFORCEMENT-AND-RD-LEDGER.json` | `node scripts/ci/audit-enforcement-truth.mjs` |
 | **Living Constitution (`529` Clauses)** | `packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json` | `node --test scripts/ci/constitution-371-enforcement.spec.mjs` |
 | **Computational R&D Atlas (`E01–E10`, `50` Divisions)** | `architecture/rd-atlas/README.md` | `node --test scripts/ci/rd-atlas-integrity.spec.mjs` |
