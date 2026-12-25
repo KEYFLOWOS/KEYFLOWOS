@@ -95,7 +95,14 @@ test('UH-08 SovereignRailsController routes bind @GuardedBusinessId and writer a
     controllerSrc.includes("@Controller('key-connector/sovereign-rails')"),
     'Missing @Controller(key-connector/sovereign-rails)',
   );
-  assert.ok(controllerSrc.includes('@UseGuards(AuthGuard, BusinessGuard)'), 'Missing AuthGuard + BusinessGuard');
+  assert.ok(
+    controllerSrc.includes('@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)'),
+    'Missing AuthGuard + BusinessGuard + ModuleScopeGuard',
+  );
+  assert.ok(
+    controllerSrc.includes("@RequireModuleScope('settings', 'admin')"),
+    'Missing @RequireModuleScope(settings, admin) on validate-config',
+  );
   assert.ok(controllerSrc.includes('@Get()'), 'Missing GET /key-connector/sovereign-rails');
   assert.ok(
     controllerSrc.includes("@Post(':adapterKey/validate-config')"),
