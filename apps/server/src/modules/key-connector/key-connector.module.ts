@@ -6,7 +6,7 @@ import { KeyConnectorService } from './key-connector.service';
 import { KeyConnectorController } from './key-connector.controller';
 import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
-import { SyncEngineService } from './sync/sync-engine.service';
+import { SyncEngineService, SYNC_ENGINE_OPTIONS } from './sync/sync-engine.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
 
 /**
@@ -42,6 +42,7 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     KeyConnectorService,
     ProviderRegistryService,
     HealthCheckService,
+    { provide: SYNC_ENGINE_OPTIONS, useValue: {} },
     SyncEngineService,
     AiGatewayService,
   ],
