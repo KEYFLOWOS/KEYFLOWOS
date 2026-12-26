@@ -132,8 +132,8 @@ export default function AdminCognitionCentrePage() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Live Cognition Centre</h1>
           <p className="text-sm text-muted-foreground">
-            Evidence-backed self-model, bitemporal history, 529-clause constitutional-to-runtime
-            matrix, and epistemic uncertainty ledger.
+            Evidence-backed self-model, bitemporal history, 563-clause constitutional-to-runtime
+            matrix, 6-mechanism enforcement dashboard, and epistemic uncertainty ledger.
           </p>
         </div>
 
@@ -287,34 +287,174 @@ export default function AdminCognitionCentrePage() {
         </div>
 
         {state.constitution ? (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
-            {TIERS.map((tier) => {
-              const counts = state.constitution!.countsByTier[tier];
-              return (
-                <div
-                  key={tier}
-                  className="rounded-xl border border-border/60 bg-card/60 p-3 space-y-1.5 text-xs"
-                >
-                  <div className="font-semibold text-foreground">{tier}</div>
-                  <div className="flex justify-between text-emerald-300">
-                    <span>VERIFIED</span>
-                    <span>{counts.VERIFIED}</span>
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+              {TIERS.map((tier) => {
+                const counts = state.constitution!.countsByTier[tier];
+                return (
+                  <div
+                    key={tier}
+                    className="rounded-xl border border-border/60 bg-card/60 p-3 space-y-1.5 text-xs"
+                  >
+                    <div className="font-semibold text-foreground">{tier}</div>
+                    <div className="flex justify-between text-emerald-300">
+                      <span>VERIFIED</span>
+                      <span>{counts.VERIFIED}</span>
+                    </div>
+                    <div className="flex justify-between text-amber-300">
+                      <span>STALE / DRIFTED</span>
+                      <span>{counts.STALE + counts.DRIFTED}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-300">
+                      <span>UNVERIFIED</span>
+                      <span>{counts.UNVERIFIED}</span>
+                    </div>
+                    <div className="flex justify-between text-muted-foreground">
+                      <span>N/A</span>
+                      <span>{counts.NOT_APPLICABLE}</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between text-amber-300">
-                    <span>STALE / DRIFTED</span>
-                    <span>{counts.STALE + counts.DRIFTED}</span>
-                  </div>
-                  <div className="flex justify-between text-slate-300">
-                    <span>UNVERIFIED</span>
-                    <span>{counts.UNVERIFIED}</span>
-                  </div>
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>N/A</span>
-                    <span>{counts.NOT_APPLICABLE}</span>
+                );
+              })}
+            </div>
+
+            {state.constitution.mechanismCoverage && (
+              <div className="rounded-xl border border-border/60 bg-card/40 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+                    Constitutional Enforcement Dashboard (6 Mechanisms)
+                  </h3>
+                  <span className="text-[11px] text-muted-foreground">
+                    Enforceable: {state.constitution.mechanismCoverage.enforceableTotal} · Human
+                    Judgment / Directives:{" "}
+                    {state.constitution.mechanismCoverage.humanJudgmentOrDirectiveCount} · Deferred
+                    / Superseded:{" "}
+                    {state.constitution.mechanismCoverage.deferredOrSupersededCount}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {[
+                    {
+                      label: "Formal specification",
+                      pct: state.constitution.mechanismCoverage.mechanisms.formalSpecificationPct,
+                    },
+                    {
+                      label: "Code implementation",
+                      pct: state.constitution.mechanismCoverage.mechanisms.codeImplementationPct,
+                    },
+                    {
+                      label: "CI verification",
+                      pct: state.constitution.mechanismCoverage.mechanisms.ciVerificationPct,
+                    },
+                    {
+                      label: "Runtime enforcement",
+                      pct: state.constitution.mechanismCoverage.mechanisms.runtimeEnforcementPct,
+                    },
+                    {
+                      label: "Agent compliance",
+                      pct: state.constitution.mechanismCoverage.mechanisms.agentCompliancePct,
+                    },
+                    {
+                      label: "Independent evidence",
+                      pct: state.constitution.mechanismCoverage.mechanisms.independentEvidencePct,
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-lg border border-border/50 bg-background/60 p-2.5 space-y-1.5 text-xs"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">{item.label}</span>
+                        <span
+                          className={
+                            item.pct >= 90
+                              ? "font-semibold text-emerald-300"
+                              : item.pct >= 60
+                                ? "font-semibold text-amber-300"
+                                : "font-semibold text-red-300"
+                          }
+                        >
+                          {item.pct.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div
+                          className={
+                            item.pct >= 90
+                              ? "h-full bg-emerald-400"
+                              : item.pct >= 60
+                                ? "h-full bg-amber-400"
+                                : "h-full bg-red-400"
+                          }
+                          style={{ width: `${Math.min(100, Math.max(0, item.pct))}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span>
+                      P5 Live Probe: {state.constitution.mechanismCoverage.proofDepthBreakdown.P5_LIVE_PROBE}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      P4 Integration: {state.constitution.mechanismCoverage.proofDepthBreakdown.P4_INTEGRATION_DB}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      P3 Behavioral: {state.constitution.mechanismCoverage.proofDepthBreakdown.P3_BEHAVIORAL_UNIT}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      P2 AST: {state.constitution.mechanismCoverage.proofDepthBreakdown.P2_STRUCTURAL_AST}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      P1 Presence: {state.constitution.mechanismCoverage.proofDepthBreakdown.P1_PRESENCE}
+                    </span>
                   </div>
                 </div>
-              );
-            })}
+
+                <p className="text-[11px] text-muted-foreground/90">
+                  {state.constitution.mechanismCoverage.antiFalseGreenNote}
+                </p>
+              </div>
+            )}
+
+            {state.constitution.runtimeProbeReceipts &&
+              state.constitution.runtimeProbeReceipts.length > 0 && (
+                <div className="rounded-xl border border-border/60 bg-card/40 p-3 space-y-2">
+                  <div className="text-xs font-semibold text-foreground">
+                    Live Cryptographic Runtime Probes (HMAC-SHA256)
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                    {state.constitution.runtimeProbeReceipts.map((probe) => (
+                      <div
+                        key={probe.probeId}
+                        className="flex items-start justify-between gap-2 rounded-lg border border-border/50 bg-background/60 px-3 py-2 text-xs"
+                      >
+                        <div className="space-y-0.5">
+                          <div className="font-medium text-foreground">{probe.probeId}</div>
+                          <div className="text-[11px] text-muted-foreground">{probe.detail}</div>
+                        </div>
+                        <span
+                          className={
+                            probe.status === "PASS" && probe.signatureVerified
+                              ? "shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"
+                              : "shrink-0 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-300"
+                          }
+                        >
+                          {probe.status}
+                          {probe.signatureVerified ? " · HMAC" : " · UNVERIFIED"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">

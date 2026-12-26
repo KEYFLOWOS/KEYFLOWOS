@@ -1,0 +1,48 @@
+name: Agent Compliance Gate
+
+on:
+  pull_request:
+    branches: [main, master, develop]
+  merge_group: {}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22.23.4'
+  PNPM_VERSION: '9.15.0'
+
+jobs:
+  agent-compliance:
+    name: Agent Compliance & Formal Proofs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Run pure-Node adversarial agent compliance & compiler evals
+        run: node --test scripts/ci/agent-compliance-eval.spec.mjs scripts/ci/agent-bridge-v05.spec.mjs scripts/ci/constitutional-compiler.spec.mjs
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @keyflow/db exec prisma generate
+
+      - name: Build workspace governance packages
+        run: pnpm --filter @keyflow/shared --filter @keyflow/db build
+
+      - name: Run 8-vector adversarial compliance, 10,500-trial formal proofs, MCP gateway & runtime probe suites
+        run: pnpm --filter server exec vitest run src/core/verification/constitutional-agent-compliance.spec.ts src/modules/mcp-governance/mcp-governance.spec.ts src/modules/key-cortex/self-model/constitutional-runtime-probe.spec.ts

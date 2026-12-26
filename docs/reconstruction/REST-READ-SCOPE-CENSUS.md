@@ -919,7 +919,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyCortexController.streamChat` | SSE | `/api/v1/cortex/chat/stream` | open | follow-up: `ai:read` (KEY cortex chat SSE stream; per-session ownership enforced via `check:ownSessionId`) |
 | `KeyCortexController.streamEvents` | SSE | `/api/v1/cortex/stream` | open | follow-up: `ai:read` (KEY cortex SSE event stream; authenticated caller scoped via `check:requestActorId`) |
 
-### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (7)
+### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (8)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -930,6 +930,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyGenesisCognitionController.getHistory` | GET | `/api/cognition/self-model/history` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
 | `KeyGenesisCognitionController.getLivingMemory` | GET | `/api/cognition/living-memory` | exempt-admin | guard:AdminGuard (platform super-admin living memory-to-code enforcement read, not a business member route) |
 | `KeyGenesisCognitionController.getLivingMemoryObligations` | GET | `/api/cognition/living-memory/obligations` | exempt-admin | guard:AdminGuard (platform super-admin living memory open obligations read, not a business member route) |
+| `KeyGenesisCognitionController.getRuntimeProbes` | GET | `/api/cognition/runtime-probes` | exempt-admin | guard:AdminGuard (platform super-admin live signed constitutional runtime probes read, not a business member route) |
+
+### `modules/mcp-governance/mcp-governance.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `McpGovernanceController.getTools` | GET | `/api/mcp-governance/tools` | exempt-admin | guard:AdminGuard (platform super-admin inbound governed MCP tools read, not a business member route) |
 
 ### `modules/keyflow-command/keyflow-command.controller.ts` (2)
 
