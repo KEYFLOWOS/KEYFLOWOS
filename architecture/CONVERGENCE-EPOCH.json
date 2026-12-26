@@ -4,7 +4,7 @@
   "generator": "scripts/ci/converge-living-truth.mjs",
   "constitution": {
     "totalClauses": 563,
-    "manifestSha256": "f82245245dc09bcda3aae912d15f726cddcfbaaf306fd0d20e34920e2dccb872",
+    "manifestSha256": "344a288ce1d9b2304d65c38379a9202543ebff1f1b1f9e9ea6d85d7aa1ecae87",
     "registrySha256": "4af7cdb2ecfc7fbd1395f7c59bf57072b7fc7fe9a63adfd652411c302c6236e0",
     "policyPackSha256": "be22541ac4bc611b497b62b02f2c488e2dc1512216cd3b340dd5bbc1e7b50850",
     "ontologySha256": "f613bd051ee27f81da1b8a7a524928179dc7aefb4d656a5385047d9f57288282",
@@ -53,5 +53,5 @@
     "seamContentionIndex": 0,
     "surfaceSyncLagEpochs": 0
   },
-  "epochSha256": "d87e459c25b3f6697ddada6c0cc69856289c179e619aafa17fe9de7a305f0793"
+  "epochSha256": "dc9b1d17c3397bfc6eec1216b74452beee3c62fc7075a02d4c60c0b5e8b53eb7"
 }
