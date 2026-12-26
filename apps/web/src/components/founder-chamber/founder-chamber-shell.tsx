@@ -26,6 +26,11 @@ import type {
   FullWorkspaceSearchHit,
   SubgraphBlastRadiusResult,
 } from "@/lib/founder-chamber/full-repo-graph-engine";
+import type {
+  GovernedHealProofResult,
+  OrganismPulseEvent,
+  TemporalTimelineReport,
+} from "@/lib/founder-chamber/evolution-engine";
 import type { ChamberGitDiffReport } from "@/lib/founder-chamber/git-diff-inspector";
 import type { KeyMeshStatus } from "@/lib/key-mesh/key-mesh-orchestrator";
 
@@ -79,6 +84,87 @@ export function FounderChamberShell() {
     "all" | "cycles" | "monoliths" | "keystones" | "orphans" | "reflexes"
   >("all");
   const [globalHits, setGlobalHits] = useState<FullWorkspaceSearchHit[]>([]);
+
+  // EVO-03: Continuous Live Evolution SSE + 4D Temporal Churn Heatmap + Governed Self-Heal Proof
+  const [sseConnected, setSseConnected] = useState(false);
+  const [livePulses, setLivePulses] = useState<OrganismPulseEvent[]>([]);
+  const [liveRipplePaths, setLiveRipplePaths] = useState<string[]>([]);
+  const [timeline, setTimeline] = useState<TemporalTimelineReport | null>(null);
+  const [showChurnHeatmap, setShowChurnHeatmap] = useState(false);
+  const [healProof, setHealProof] = useState<GovernedHealProofResult | null>(null);
+  const [runningHeal, setRunningHeal] = useState(false);
+
+  const loadTemporalTimeline = async () => {
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch("/api/founder-chamber/timeline?days=30", { headers, cache: "no-store" });
+    if (res.ok) {
+      const data = (await res.json()) as { report: TemporalTimelineReport };
+      setTimeline(data.report);
+    }
+  };
+
+  const handleRunHealProof = async (
+    check: GovernedHealProofResult["check"],
+    relPath?: string,
+  ) => {
+    setRunningHeal(true);
+    try {
+      const token = getStoredToken();
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch("/api/founder-chamber/heal", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ check, relPath }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { result: GovernedHealProofResult };
+        setHealProof(data.result);
+      }
+    } finally {
+      setRunningHeal(false);
+    }
+  };
+
+  // Subscribe to live Evolution SSE stream whenever Chamber is unlocked
+  useEffect(() => {
+    if (!unlocked) return;
+    const es = new EventSource("/api/founder-chamber/stream");
+    es.addEventListener("hello", (ev) => {
+      setSseConnected(true);
+      try {
+        const data = JSON.parse((ev as MessageEvent).data) as {
+          recentPulses?: OrganismPulseEvent[];
+        };
+        if (Array.isArray(data.recentPulses)) {
+          setLivePulses(data.recentPulses.slice(-6).reverse());
+        }
+      } catch {
+        // Ignore parse error
+      }
+    });
+    es.addEventListener("pulse", (ev) => {
+      try {
+        const pulse = JSON.parse((ev as MessageEvent).data) as OrganismPulseEvent;
+        setLivePulses((prev) => [pulse, ...prev].slice(0, 8));
+        const ripples = [...pulse.changedPaths, ...pulse.ripplePaths];
+        if (ripples.length > 0) {
+          setLiveRipplePaths(ripples);
+        }
+      } catch {
+        // Ignore parse error
+      }
+    });
+    es.onerror = () => {
+      setSseConnected(false);
+    };
+    return () => {
+      es.close();
+      setSseConnected(false);
+    };
+  }, [unlocked]);
 
   const loadFullWorkspaceGraph = async () => {
     setLoadingFullGraph(true);
@@ -377,6 +463,16 @@ export function FounderChamberShell() {
         </div>
 
         <div className="pointer-events-auto flex items-center gap-1.5">
+          <span
+            className={`hidden sm:inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-mono backdrop-blur-xl ${
+              sseConnected
+                ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-300"
+                : "border-white/10 bg-black/60 text-white/50"
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${sseConnected ? "bg-emerald-400 animate-pulse" : "bg-white/30"}`} />
+            <span>{sseConnected ? "Live Evolution SSE" : "Connecting…"}</span>
+          </span>
           <button
             type="button"
             disabled={loadingFullGraph}
@@ -434,6 +530,8 @@ export function FounderChamberShell() {
             selectedModuleId={activeModule?.id ?? null}
             fullGraph={fullMode ? fullGraph : null}
             activeSubgraph={fullMode ? activeSubgraph : null}
+            churnByPath={fullMode && showChurnHeatmap ? timeline?.churnByPath ?? null : null}
+            liveRipplePaths={liveRipplePaths}
             onSelectFile={(relPath) => {
               void handleInspectFile(relPath, 1, 100);
               void loadSubgraphForFile(relPath);
@@ -565,6 +663,99 @@ export function FounderChamberShell() {
             <div className="text-[10px] text-[hsl(30_12%_56%)]">Memory</div>
             <div className="text-xs font-bold text-emerald-300">{graph.memory.graphSizeKB} KB</div>
           </div>
+        </div>
+
+        {/* EVO-03: 4D Temporal Churn Heatmap + Governed Self-Heal Proof Controls */}
+        <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-2 space-y-1.5">
+          <div className="flex flex-wrap gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                const next = !showChurnHeatmap;
+                setShowChurnHeatmap(next);
+                if (next && !timeline) void loadTemporalTimeline();
+                if (next && !fullMode) void loadFullWorkspaceGraph();
+              }}
+              className={`rounded-lg px-2 py-1 text-[10px] font-mono transition-colors ${
+                showChurnHeatmap
+                  ? "bg-rose-500/80 text-white"
+                  : "border border-white/10 bg-white/[0.04] text-white/80 hover:text-white"
+              }`}
+            >
+              {showChurnHeatmap ? "🔥 4D Churn ON" : "4D Churn Heatmap"}
+            </button>
+            <button
+              type="button"
+              disabled={runningHeal}
+              onClick={() => void handleRunHealProof("enforcement-truth")}
+              className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-2 py-1 text-[10px] font-mono text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50"
+            >
+              {runningHeal ? "Proving…" : "Heal: Constitution"}
+            </button>
+            <button
+              type="button"
+              disabled={runningHeal}
+              onClick={() => void handleRunHealProof("sidecar-watchdog")}
+              className="rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2 py-1 text-[10px] font-mono text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-50"
+            >
+              Watchdog
+            </button>
+          </div>
+
+          {livePulses.length > 0 && (
+            <div className="text-[9px] font-mono text-amber-200/90 truncate">
+              ⚡ Live: {livePulses[0].message}
+            </div>
+          )}
+
+          {healProof && (
+            <div
+              className={`rounded-lg border p-2 text-[10px] space-y-1 ${
+                healProof.ok
+                  ? "border-emerald-400/30 bg-emerald-950/30 text-emerald-100"
+                  : "border-rose-400/30 bg-rose-950/30 text-rose-100"
+              }`}
+            >
+              <div className="flex items-center justify-between font-mono text-[9px]">
+                <span>{healProof.check} ({healProof.durationMs}ms)</span>
+                <button
+                  type="button"
+                  onClick={() => setHealProof(null)}
+                  className="text-white/60 hover:text-white"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="font-medium">{healProof.summary}</div>
+              {healProof.remediationSteps.slice(0, 3).map((s, i) => (
+                <div key={i} className="text-[9px] opacity-85">• {s}</div>
+              ))}
+            </div>
+          )}
+
+          {showChurnHeatmap && timeline && timeline.hotspots.length > 0 && (
+            <div className="space-y-0.5 max-h-24 overflow-y-auto font-mono text-[9px]">
+              <div className="text-rose-300 uppercase">
+                Top 30d 4D Hotspots (Churn × Complexity) · {timeline.snapshots.length} snapshots
+              </div>
+              {timeline.hotspots.slice(0, 6).map((h) => (
+                <button
+                  key={h.relPath}
+                  type="button"
+                  onClick={() => {
+                    void handleInspectFile(h.relPath, 1, 100);
+                    void loadSubgraphForFile(h.relPath);
+                  }}
+                  className="flex w-full items-center justify-between gap-2 text-left text-white/80 hover:text-white"
+                >
+                  <span className="truncate">{h.relPath.split("/").pop()}</span>
+                  <span className="shrink-0 text-rose-300">
+                    {h.hotspotScore}pts · {h.commits30d}c · {h.lines}L
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Live External Connectors & I/O Strip */}

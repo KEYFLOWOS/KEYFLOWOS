@@ -35,6 +35,8 @@ function OrganismScene({
   fullGraph,
   activeSubgraph,
   onSelectFile,
+  churnByPath,
+  liveRipplePaths,
 }: {
   graph: FounderChamberGraph;
   visibleModules: ChamberModuleCluster[];
@@ -43,6 +45,8 @@ function OrganismScene({
   fullGraph?: FullRepoGraphSummary | null;
   activeSubgraph?: SubgraphBlastRadiusResult | null;
   onSelectFile?: (relPath: string) => void;
+  churnByPath?: Record<string, number> | null;
+  liveRipplePaths?: readonly string[];
 }) {
   const rootRef = useRef<THREE.Group | null>(null);
   const fileInstRef = useRef<THREE.InstancedMesh | null>(null);
@@ -81,6 +85,12 @@ function OrganismScene({
       cycle: new Set(activeSubgraph.cyclePeers),
     };
   }, [activeSubgraph]);
+
+  // Live evolution ripple set (recently mutated files + blast ripple)
+  const rippleSet = useMemo(
+    () => (liveRipplePaths && liveRipplePaths.length > 0 ? new Set(liveRipplePaths) : null),
+    [liveRipplePaths],
+  );
 
   // Compute deterministic 3D star coordinates + colors for 100% of files in 1 GPU InstancedMesh!
   const { fileStarInstances, starPosById } = useMemo(() => {
@@ -121,6 +131,29 @@ function OrganismScene({
                 : n.h === "warning"
                   ? 0.036
                   : 0.026;
+
+          // 4D Temporal Churn Heatmap overlay (Tornhill Churn × Complexity)
+          if (churnByPath && !focusSets) {
+            const score = churnByPath[n.id] ?? 0;
+            if (score >= 60) {
+              color = "#ff2e63"; // Hot crimson hotspot
+              radius = 0.085;
+            } else if (score >= 30) {
+              color = "#ff9f1c"; // Warm amber churn
+              radius = 0.062;
+            } else if (score > 0) {
+              color = "#38bdf8"; // Mild recent activity
+              radius = 0.04;
+            } else {
+              color = "#1e293b"; // Cold/stable file
+              radius = 0.018;
+            }
+          }
+
+          if (rippleSet?.has(n.id)) {
+            color = "#fef08a"; // Live Evolution Ripple Aura (mutated right now!)
+            radius = Math.max(radius, 0.11);
+          }
 
           if (focusSets) {
             if (n.id === focusSets.origin) {
@@ -170,7 +203,7 @@ function OrganismScene({
     }
 
     return { fileStarInstances: items, starPosById: posMap };
-  }, [isFullMode, fullGraph, galaxyCenters, focusSets, visibleModules, modulePositions]);
+  }, [isFullMode, fullGraph, galaxyCenters, focusSets, churnByPath, rippleSet, visibleModules, modulePositions]);
 
   useLayoutEffect(() => {
     const mesh = fileInstRef.current;
@@ -405,6 +438,8 @@ export function FounderCodeOrganism3D({
   fullGraph,
   activeSubgraph,
   onSelectFile,
+  churnByPath,
+  liveRipplePaths,
 }: {
   graph: FounderChamberGraph;
   visibleModules: ChamberModuleCluster[];
@@ -413,6 +448,8 @@ export function FounderCodeOrganism3D({
   fullGraph?: FullRepoGraphSummary | null;
   activeSubgraph?: SubgraphBlastRadiusResult | null;
   onSelectFile?: (relPath: string) => void;
+  churnByPath?: Record<string, number> | null;
+  liveRipplePaths?: readonly string[];
 }) {
   const isCompactMobile = typeof window !== "undefined" && window.innerWidth < 768;
   return (
@@ -429,6 +466,8 @@ export function FounderCodeOrganism3D({
         fullGraph={fullGraph}
         activeSubgraph={activeSubgraph}
         onSelectFile={onSelectFile}
+        churnByPath={churnByPath}
+        liveRipplePaths={liveRipplePaths}
       />
     </Canvas>
   );

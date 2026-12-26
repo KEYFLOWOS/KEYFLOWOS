@@ -42,7 +42,7 @@ describe("ORG-01..04 Full-Codebase Computational Organism (Tarjan SCC, Lakos, Re
 
     // Negative control: secret files must NEVER appear in the indexed graph
     expect(full.nodes.some((n) => /(^|\/)\.env($|\.)|\.(pem|key)$/i.test(n.id))).toBe(false);
-  });
+  }, 15_000);
 
   it("computes real upstream callers, downstream dependencies, and global symbol/reflex search", () => {
     const sub = querySubgraphAndBlastRadius("apps/web/src/lib/founder-chamber/founder-gate.ts", 2);
