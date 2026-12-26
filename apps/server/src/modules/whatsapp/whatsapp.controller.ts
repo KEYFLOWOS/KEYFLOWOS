@@ -14,6 +14,11 @@ import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingre
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { DraftWhatsAppReplyDto, SendWhatsAppDrawerMessageDto, SendWhatsAppMessageDto } from './dto/whatsapp-send.dto';
 import { Public } from '../../core/auth/public.decorator';
+import {
+  parseMetaCoexistenceWebhook,
+  type WhatsAppMediaAttachmentRef,
+  type WhatsAppNormalizedMessageType,
+} from '@keyflow/shared';
 
 /**
  * ModuleScopeGuard for the WhatsApp send and inbox routes, plus the config
@@ -86,6 +91,8 @@ interface ParsedInbound {
   senderName?: string;
   externalId?: string;
   provider: 'twilio' | 'meta';
+  messageType?: WhatsAppNormalizedMessageType;
+  media?: WhatsAppMediaAttachmentRef | null;
   receivedAt?: Date;
 }
 
@@ -281,12 +288,67 @@ export class WhatsAppController {
     // string fields, not the envelope this route routes by; Twilio posts to
     // /whatsapp/webhook/:businessId.
     this.assertMetaSignature(req);
-    const parsed = this.parseMetaPayload(body);
+    const metaEvents = parseMetaCoexistenceWebhook(body);
+    const echoEvents = metaEvents.filter((e) => e.kind === 'smb_phone_echo');
+    const inboundEvents = metaEvents.filter((e) => e.kind === 'customer_inbound');
+
+    const phoneNumberId = metaEvents[0]?.phoneNumberId ?? this.metaPhoneNumberId(body);
+
+    if (echoEvents.length > 0) {
+      if (!phoneNumberId) {
+        return { success: true, routed: false, reason: 'no phone_number_id in payload' };
+      }
+      const business = await this.prisma.client.business.findFirst({
+        where: { metaData: { path: ['whatsapp', 'phoneNumberId'], equals: String(phoneNumberId) } },
+        select: { id: true },
+      });
+      if (!business) {
+        return { success: true, routed: false, reason: 'phone number not connected' };
+      }
+      const headers = (req?.headers ?? {}) as Record<string, unknown>;
+      let echoedCount = 0;
+      let deduplicatedCount = 0;
+      for (const echo of echoEvents) {
+        const res = await this.service.receiveCoexistenceEcho(business.id, echo);
+        if (res.captured) echoedCount += 1;
+        if (res.deduplicated) deduplicatedCount += 1;
+      }
+      const response = {
+        success: true,
+        routed: true,
+        kind: 'smb_phone_echo' as const,
+        echoedCount,
+        deduplicatedCount,
+      };
+      await this.webhookLogger.log({
+        businessId: business.id,
+        connectorType: 'whatsapp',
+        payload: body,
+        headers,
+        statusCode: 200,
+        responseBody: JSON.stringify(response),
+      });
+      return response;
+    }
+
+    const firstInbound = inboundEvents[0];
+    const parsed = firstInbound
+      ? {
+          from: firstInbound.customerPhone,
+          body: firstInbound.body,
+          senderName: firstInbound.senderName,
+          externalId: firstInbound.externalId,
+          provider: 'meta' as const,
+          messageType: firstInbound.messageType,
+          media: firstInbound.media,
+          receivedAt: firstInbound.receivedAt,
+        }
+      : this.parseMetaPayload(body);
+
     if (!parsed?.from) {
       return { success: false, error: 'Unrecognized WhatsApp webhook payload' };
     }
 
-    const phoneNumberId = this.metaPhoneNumberId(body);
     if (!phoneNumberId) {
       return { success: true, routed: false, reason: 'no phone_number_id in payload' };
     }
@@ -306,6 +368,8 @@ export class WhatsAppController {
       externalId: parsed.externalId,
       senderName: parsed.senderName,
       provider: parsed.provider,
+      messageType: parsed.messageType,
+      media: parsed.media,
       rawPayload: body as unknown as Record<string, unknown>,
       receivedAt: parsed.receivedAt,
     });
@@ -363,6 +427,39 @@ export class WhatsAppController {
       return { error: 'Invalid verify token' };
     }
 
+    // UH-06: Handle Meta WhatsApp Business App Coexistence `smb_message_echoes` on tenant webhook
+    if (typeof body.From !== 'string') {
+      const metaEvents = parseMetaCoexistenceWebhook(body);
+      const echoEvents = metaEvents.filter((e) => e.kind === 'smb_phone_echo');
+      if (echoEvents.length > 0) {
+        this.assertMetaSignature(req);
+        await this.assertMetaNumberIsBusiness(businessId, body);
+        const headers = (req?.headers ?? {}) as Record<string, unknown>;
+        let echoedCount = 0;
+        let deduplicatedCount = 0;
+        for (const echo of echoEvents) {
+          const res = await this.service.receiveCoexistenceEcho(businessId, echo);
+          if (res.captured) echoedCount += 1;
+          if (res.deduplicated) deduplicatedCount += 1;
+        }
+        const response = {
+          success: true,
+          kind: 'smb_phone_echo' as const,
+          echoedCount,
+          deduplicatedCount,
+        };
+        await this.webhookLogger.log({
+          businessId,
+          connectorType: 'whatsapp',
+          payload: body,
+          headers,
+          statusCode: 200,
+          responseBody: JSON.stringify(response),
+        });
+        return response;
+      }
+    }
+
     const parsed = this.parseInboundPayload(body);
     if (!parsed) {
       return { success: false, error: 'Unrecognized WhatsApp webhook payload' };
@@ -396,6 +493,8 @@ export class WhatsAppController {
         externalId: parsed.externalId,
         senderName: parsed.senderName,
         provider: parsed.provider,
+        messageType: parsed.messageType,
+        media: parsed.media,
         rawPayload: body as unknown as Record<string, unknown>,
         receivedAt: parsed.receivedAt,
       });
@@ -541,6 +640,21 @@ export class WhatsAppController {
 
   /** The Meta Cloud API shape only: the sender is the message's, never a top-level `From`. */
   private parseMetaPayload(body: WhatsAppWebhookBody): ParsedInbound | null {
+    const coexistenceEvents = parseMetaCoexistenceWebhook(body);
+    const firstInbound = coexistenceEvents.find((e) => e.kind === 'customer_inbound');
+    if (firstInbound) {
+      return {
+        from: firstInbound.customerPhone,
+        body: firstInbound.body,
+        senderName: firstInbound.senderName,
+        externalId: firstInbound.externalId,
+        provider: 'meta',
+        messageType: firstInbound.messageType,
+        media: firstInbound.media,
+        receivedAt: firstInbound.receivedAt,
+      };
+    }
+
     if (Array.isArray(body.entry) && body.entry.length > 0) {
       const change = body.entry[0]?.changes?.[0];
       const value = change?.value;
