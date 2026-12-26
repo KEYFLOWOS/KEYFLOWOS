@@ -26,6 +26,9 @@ export interface AiFabricStatusResponse {
   totalNodes: number;
   overflowPolicy: string | null;
   directOllamaConfigured: boolean;
+  installedModels?: string[];
+  defaultOllamaModel?: string | null;
+  preferLocalOllama?: boolean;
   snapshot: {
     overflowPolicy: string;
     dailyCloudBudgetUsd: number;
