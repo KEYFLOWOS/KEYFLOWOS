@@ -38,6 +38,12 @@ export class DataInboxController {
     return this.service.getItem(businessId, itemId);
   }
 
+  @Get('email-drop-addresses')
+  @RequireModuleScope('operations')
+  getEmailDropAddresses(@Param('businessId') businessId: string) {
+    return this.service.getEmailDropAddresses(businessId);
+  }
+
   @Post('items/:itemId/approve')
   @RequireModuleScope('operations', 'write')
   async approve(
