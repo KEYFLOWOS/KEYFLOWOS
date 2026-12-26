@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "KEYFLOW OS Sovereign Clipper",
+  "version": "1.0.0",
+  "description": "Minimal-permission activeTab web clipper that captures user-selected leads, receipts, and notes into your KEYFLOW OS Data Inbox.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Clip to KEYFLOW OS",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
