@@ -1,6 +1,8 @@
 import { Injectable, Logger, Inject, NotFoundException, BadRequestException, ForbiddenException, forwardRef } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { computeInputDigest, type EscalationEvidence } from '../../core/ai/model-authorization-policy';
 import { AiUsageService } from './ai-usage.service';
 import { BusinessGraphService } from './business-graph.service';
 import { AiOversightService } from './ai-oversight.service';
@@ -60,6 +62,88 @@ export interface PlanStep {
   expectedBenefit: string | null;
 }
 
+/**
+ * Wave D3 (Engine E08): Deterministic Kahn topological sorter & cycle breaker for AiPlan steps.
+ * Guarantees every persisted agentic workflow DAG is acyclic, self-dependency-free, and ordered
+ * strictly so prerequisites execute before dependents (0 LLM calls).
+ */
+export function topologicallyOrderPlanSteps(steps: PlanStep[]): {
+  ordered: PlanStep[];
+  cycleDetected: boolean;
+} {
+  if (steps.length <= 1) {
+    return {
+      ordered: steps.map((s) => ({ ...s, dependsOnOrders: [] })),
+      cycleDetected: false,
+    };
+  }
+
+  const byOrder = new Map<number, PlanStep>();
+  for (const s of steps) byOrder.set(s.order, s);
+
+  const inDegree = new Map<number, number>();
+  const dependents = new Map<number, number[]>();
+  const cleanDeps = new Map<number, number[]>();
+
+  for (const s of steps) {
+    const validDeps = Array.from(
+      new Set(s.dependsOnOrders.filter((d) => d !== s.order && byOrder.has(d))),
+    );
+    cleanDeps.set(s.order, validDeps);
+    inDegree.set(s.order, validDeps.length);
+    for (const d of validDeps) {
+      const list = dependents.get(d) ?? [];
+      list.push(s.order);
+      dependents.set(d, list);
+    }
+  }
+
+  const ready: number[] = steps
+    .map((s) => s.order)
+    .filter((ord) => (inDegree.get(ord) ?? 0) === 0)
+    .sort((a, b) => a - b);
+
+  const resultOrders: number[] = [];
+  while (ready.length > 0) {
+    const cur = ready.shift()!;
+    resultOrders.push(cur);
+    for (const nxt of dependents.get(cur) ?? []) {
+      const nextDeg = (inDegree.get(nxt) ?? 0) - 1;
+      inDegree.set(nxt, nextDeg);
+      if (nextDeg === 0) {
+        ready.push(nxt);
+        ready.sort((a, b) => a - b);
+      }
+    }
+  }
+
+  const cycleDetected = resultOrders.length < steps.length;
+  if (cycleDetected) {
+    const placed = new Set(resultOrders);
+    const remaining = steps
+      .map((s) => s.order)
+      .filter((ord) => !placed.has(ord))
+      .sort((a, b) => a - b);
+    for (const ord of remaining) {
+      // Break cyclic edges while keeping only dependencies already placed before this step.
+      const safeDeps = (cleanDeps.get(ord) ?? []).filter((d) => placed.has(d));
+      cleanDeps.set(ord, safeDeps);
+      resultOrders.push(ord);
+      placed.add(ord);
+    }
+  }
+
+  const ordered = resultOrders.map((ord) => {
+    const original = byOrder.get(ord)!;
+    return {
+      ...original,
+      dependsOnOrders: cleanDeps.get(ord) ?? [],
+    };
+  });
+
+  return { ordered, cycleDetected };
+}
+
 export interface AiPlanResultStep {
   id?: string;
   order: number;
@@ -105,18 +189,53 @@ export class PlannerService {
   ) {}
 
   async createPlan(businessId: string, intent: ParsedIntent, userId?: string, role?: string): Promise<AiPlanResult> {
-    const snapshot = await this.businessGraph.getSnapshot(businessId);
-    const contextString = this.businessGraph.buildContextString(snapshot);
+    const toolSight = await resolveKeyToolSight(this.prisma, businessId);
+    const deterministicAttemptAtMs = Date.now();
 
-    const memoryCtx = await this.memory.buildContextBlock(businessId);
-    const memorySection = this.memory.buildPromptSection(memoryCtx);
+    // Wave D3 (E02/E08 Deterministic-First Plan Fast-Path): when IntentParser already
+    // yielded 1..3 high-confidence (>= 0.85) offered FLOW_TOOLS with zero missing info,
+    // assemble the ordered execution plan deterministically at 0 LLM calls.
+    const verifiedCandidates = (intent.actionCandidates ?? [])
+      .map((ac) => ({ ac, toolName: registryToolName(ac.toolName, toolSight) }))
+      .filter((x): x is { ac: ParsedIntent['actionCandidates'][number]; toolName: string } =>
+        Boolean(x.toolName) && (x.ac.confidence ?? 0) >= 0.85,
+      );
 
-    const blueprintCtx = await this.blueprint.getBlueprintContext(businessId);
-    const blueprintSection = blueprintCtx
-      ? `\n\nBUSINESS BLUEPRINT (operating DNA, completeness ${blueprintCtx.completeness}%):\n${blueprintCtx.summary}`
-      : '';
+    let steps: PlanStep[];
+    if (
+      verifiedCandidates.length > 0 &&
+      verifiedCandidates.length === (intent.actionCandidates?.length ?? 0) &&
+      verifiedCandidates.length <= 3 &&
+      (intent.missingInfo?.length ?? 0) === 0
+    ) {
+      steps = verifiedCandidates.map(({ ac, toolName }, idx) => {
+        const tierFromGov = this.governance.getToolTier(toolName);
+        return {
+          order: idx + 1,
+          toolName,
+          module: intent.modules?.[0] ?? null,
+          action: safeAction(ac.description || toolName, toolName, toolSight, undefined, idx + 1),
+          description: ac.description || `Execute ${toolName}`,
+          riskTier: tierFromGov,
+          requiresApproval: tierFromGov >= 2,
+          dependsOnOrders: idx > 0 ? [idx] : [],
+          inputPayload: null,
+          expectedBenefit: `Deterministic step for: ${intent.objective.slice(0, 120)}`,
+        };
+      });
+    } else {
+      const snapshot = await this.businessGraph.getSnapshot(businessId);
+      const contextString = this.businessGraph.buildContextString(snapshot);
 
-    const systemPrompt = `You are KeyFlow AI's plan decomposition engine. Given a parsed intent and business context, produce an ordered list of concrete steps to accomplish the objective.
+      const memoryCtx = await this.memory.buildContextBlock(businessId);
+      const memorySection = this.memory.buildPromptSection(memoryCtx);
+
+      const blueprintCtx = await this.blueprint.getBlueprintContext(businessId);
+      const blueprintSection = blueprintCtx
+        ? `\n\nBUSINESS BLUEPRINT (operating DNA, completeness ${blueprintCtx.completeness}%):\n${blueprintCtx.summary}`
+        : '';
+
+      const systemPrompt = `You are KeyFlow AI's plan decomposition engine. Given a parsed intent and business context, produce an ordered list of concrete steps to accomplish the objective.
 
 BUSINESS CONTEXT:
 ${contextString}${memorySection}${blueprintSection}
@@ -140,58 +259,79 @@ RULES:
 
 Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_null", "module": "crm|commerce|bookings|marketing|content|projects|expenses|automations|null", "action": "verb phrase", "description": "detail", "riskTier": 1-4, "dependsOnOrders": [<order numbers of prerequisite steps, e.g. [1] means depends on step with order=1>], "inputPayload": {} or null, "expectedBenefit": "string" } ] }`;
 
-    let steps: PlanStep[];
-    const toolSight = await resolveKeyToolSight(this.prisma, businessId);
+      const messages = [
+        { role: 'system' as const, content: systemPrompt },
+        { role: 'user' as const, content: `Create an execution plan for: ${intent.objective}` },
+      ];
 
-    try {
-      const result = await this.aiUsage.callAi({
-        businessId,
-        feature: 'plan_decompose',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: `Create an execution plan for: ${intent.objective}` },
-        ],
-        maxTokens: 1200,
-        temperature: 0.3,
-        responseMode: 'structured_json',
-      });
+      const escalationEvidence: EscalationEvidence = {
+        reasonCode: 'tool_orchestration',
+        enginesEvaluated: ['E02', 'E08'],
+        rationale: `Multi-step plan decomposition for "${intent.objective.slice(0, 80)}" requires bounded LLM synthesis (${intent.actionCandidates.length} candidates, ${intent.missingInfo.length} missing fields).`,
+        inputDigest: computeInputDigest(messages),
+        deterministicAttempted: true,
+        deterministicAttempt: {
+          engine: 'E02',
+          outcome: 'insufficient',
+          executedAtMs: deterministicAttemptAtMs,
+          summary: `Deterministic candidate fast-path could not assemble full plan (${verifiedCandidates.length}/${intent.actionCandidates.length} verified high-confidence tools).`,
+        },
+      };
 
-      const parsed = JSON.parse(result.content);
-      const rawSteps = Array.isArray(parsed.steps) ? parsed.steps : Array.isArray(parsed) ? parsed : [];
+      try {
+        const result = await this.aiUsage.callAi({
+          businessId,
+          feature: 'plan_decompose',
+          messages,
+          maxTokens: 1200,
+          temperature: 0.3,
+          responseMode: 'structured_json',
+          escalationEvidence,
+        });
 
-      steps = rawSteps.map((s: RawAiStep, idx: number) => {
-        const toolName = registryToolName(s.toolName, toolSight, s.inputPayload);
-        const tierFromGov = toolName ? this.governance.getToolTier(toolName) : (s.riskTier || 1);
-        const depOrders = Array.isArray(s.dependsOnOrders) ? s.dependsOnOrders
-          : Array.isArray(s.dependsOn) ? s.dependsOn : [];
-        return {
-          order: s.order ?? idx + 1,
-          toolName,
-          module: s.module || null,
-          action: safeAction(s.action || `Step ${idx + 1}`, toolName, toolSight, s.inputPayload, idx + 1),
-          description: s.description || '',
-          riskTier: tierFromGov,
-          requiresApproval: tierFromGov >= 2,
-          dependsOnOrders: depOrders.map((v: string | number) => typeof v === 'number' ? v : parseInt(String(v), 10)).filter((n: number) => !isNaN(n)),
-          inputPayload: (s.inputPayload as Record<string, unknown> | null) || null,
-          expectedBenefit: s.expectedBenefit || null,
-        };
-      });
-    } catch (err: any) {
-      this.logger.warn(`Plan generation fallback: ${(err as Error).message}`);
-      steps = intent.actionCandidates.map((ac, idx) => ({
-        order: idx + 1,
-        toolName: registryToolName(ac.toolName, toolSight),
-        module: null,
-        action: safeAction(ac.description, registryToolName(ac.toolName, toolSight), toolSight, undefined, idx + 1),
-        description: ac.description,
-        riskTier: ac.riskTier,
-        requiresApproval: ac.riskTier >= 2,
-        dependsOnOrders: [] as number[],
-        inputPayload: null,
-        expectedBenefit: null,
-      }));
+        const parsed = JSON.parse(result.content);
+        const rawSteps = Array.isArray(parsed.steps) ? parsed.steps : Array.isArray(parsed) ? parsed : [];
+
+        steps = rawSteps.map((s: RawAiStep, idx: number) => {
+          const toolName = registryToolName(s.toolName, toolSight, s.inputPayload);
+          const tierFromGov = toolName ? this.governance.getToolTier(toolName) : (s.riskTier || 1);
+          const depOrders = Array.isArray(s.dependsOnOrders) ? s.dependsOnOrders
+            : Array.isArray(s.dependsOn) ? s.dependsOn : [];
+          return {
+            order: s.order ?? idx + 1,
+            toolName,
+            module: s.module || null,
+            action: safeAction(s.action || `Step ${idx + 1}`, toolName, toolSight, s.inputPayload, idx + 1),
+            description: s.description || '',
+            riskTier: tierFromGov,
+            requiresApproval: tierFromGov >= 2,
+            dependsOnOrders: depOrders.map((v: string | number) => typeof v === 'number' ? v : parseInt(String(v), 10)).filter((n: number) => !isNaN(n)),
+            inputPayload: (s.inputPayload as Record<string, unknown> | null) || null,
+            expectedBenefit: s.expectedBenefit || null,
+          };
+        });
+      } catch (err: any) {
+        this.logger.warn(`Plan generation fallback: ${(err as Error).message}`);
+        steps = intent.actionCandidates.map((ac, idx) => ({
+          order: idx + 1,
+          toolName: registryToolName(ac.toolName, toolSight),
+          module: null,
+          action: safeAction(ac.description, registryToolName(ac.toolName, toolSight), toolSight, undefined, idx + 1),
+          description: ac.description,
+          riskTier: ac.riskTier,
+          requiresApproval: ac.riskTier >= 2,
+          dependsOnOrders: [] as number[],
+          inputPayload: null,
+          expectedBenefit: null,
+        }));
+      }
     }
+
+    const dag = topologicallyOrderPlanSteps(steps);
+    if (dag.cycleDetected) {
+      this.logger.warn(`Detected and broke circular step dependency in plan for business ${businessId}`);
+    }
+    steps = dag.ordered;
 
     const maxRiskTier = steps.reduce((max, s) => Math.max(max, s.riskTier), 1);
 
@@ -395,5 +535,38 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
       where: { id: stepId },
       data: updateData,
     });
+  }
+
+  /**
+   * Wave D3 — Close the `plan.replan_required` feedback loop.
+   * Durably records the replan trigger in tenant-scoped `AiMemory` (`category: 'patterns'`,
+   * `source: 'feedback_loop'`, 14-day TTL) so subsequent plan generations remember why a
+   * workflow plan required replanning instead of dropping the event on the floor.
+   */
+  @OnEvent('plan.replan_required')
+  async handlePlanReplanRequired(payload: {
+    planId?: string;
+    businessId?: string;
+    reason?: string;
+  }): Promise<void> {
+    const businessId = payload?.businessId?.trim();
+    const planId = payload?.planId?.trim();
+    if (!businessId || !planId) return;
+
+    const reason = (payload.reason?.trim() || 'Execution feedback indicated need for replanning').slice(0, 260);
+    try {
+      await this.memory.upsert(businessId, {
+        category: 'patterns',
+        key: `replan:${planId}`.slice(0, 120),
+        value: `Plan ${planId} required replanning: ${reason}`,
+        confidence: 0.8,
+        source: 'feedback_loop',
+        expiresAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+      });
+    } catch (err) {
+      this.logger.warn(
+        `Failed to record replan signal for plan ${planId} (${businessId}): ${(err as Error).message}`,
+      );
+    }
   }
 }

@@ -131,7 +131,6 @@ const KNOWN_PUBLISH_ONLY: Readonly<Record<string, string>> = {
   'notification.send': 'unreviewed 2026-12-19',
   'pattern.detected': 'unreviewed 2026-12-19',
   'plan.executed': 'unreviewed 2026-12-19',
-  'plan.replan_required': 'unreviewed 2026-12-19',
   'plan.stalled': 'unreviewed 2026-12-19',
   'plan.step_proposed': 'unreviewed 2026-12-19',
   'role.action_executed': 'unreviewed 2026-12-19',

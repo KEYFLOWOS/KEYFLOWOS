@@ -1,5 +1,6 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { computeInputDigest, type EscalationEvidence } from '../../core/ai/model-authorization-policy';
 import { FLOW_TOOLS } from './flow-tool-registry';
 import { resolveKeyToolSight } from './key-tool-sight';
 import { BusinessGraphService } from './business-graph.service';
@@ -16,6 +17,50 @@ export type ParsedIntent = Omit<IntentParseContract, 'modules'> & {
   modules: string[];
   rawInput: string;
 };
+
+const DETERMINISTIC_INTENT_RULES: ReadonlyArray<{
+  readonly pattern: RegExp;
+  readonly toolName: string;
+  readonly module: string;
+  readonly description: string;
+}> = [
+  {
+    pattern: /^(?:show|get|give me|fetch)\s+(?:a\s+|my\s+|the\s+)?business\s+summary$/i,
+    toolName: 'fetch_business_summary',
+    module: 'command',
+    description: 'Fetch overall business operational summary',
+  },
+  {
+    pattern: /^(?:list|show|check)\s+(?:my\s+|all\s+)?due\s+obligations$/i,
+    toolName: 'command_list_due_obligations',
+    module: 'command',
+    description: 'List due obligations requiring attention',
+  },
+  {
+    pattern: /^(?:check|show|get)\s+(?:my\s+|the\s+)?schedule\s+health$/i,
+    toolName: 'fetch_schedule_health',
+    module: 'bookings',
+    description: 'Inspect schedule utilization and booking health',
+  },
+  {
+    pattern: /^(?:check|show|get)\s+(?:my\s+|the\s+)?revenue\s+risk$/i,
+    toolName: 'fetch_revenue_risk',
+    module: 'commerce',
+    description: 'Inspect overdue invoices and revenue risk exposure',
+  },
+  {
+    pattern: /^(?:list|show)\s+(?:all\s+|my\s+)?contacts$/i,
+    toolName: 'crm_list_contacts',
+    module: 'crm',
+    description: 'List CRM contacts',
+  },
+  {
+    pattern: /^(?:list|show)\s+(?:all\s+|my\s+)?invoices$/i,
+    toolName: 'commerce_list_invoices',
+    module: 'commerce',
+    description: 'List commerce invoices',
+  },
+];
 
 export const PARSE_INTENT_FUNCTION = {
   type: 'function' as const,
@@ -45,6 +90,33 @@ export class IntentParserService {
     const toolSight = await resolveKeyToolSight(this.prisma, businessId);
     const availableTools = FLOW_TOOLS.map((tool) => tool.name).filter((name) => toolSight.offered(name));
     const availableToolSet = new Set(availableTools);
+
+    // Wave D3 (LC-D40a / E01): Deterministic-first intent match for unambiguous, zero-argument
+    // read-only commands offered to this business (0 LLM tokens, < 1ms).
+    const deterministicAttemptAtMs = Date.now();
+    const normalizedInput = (userInput ?? '').trim().replace(/[?!.]+$/g, '').trim();
+    for (const rule of DETERMINISTIC_INTENT_RULES) {
+      if (rule.pattern.test(normalizedInput) && availableToolSet.has(rule.toolName)) {
+        return {
+          objective: userInput.trim(),
+          urgency: 'normal',
+          scope: [rule.module],
+          modules: [rule.module],
+          missingInfo: [],
+          actionCandidates: [
+            {
+              toolName: rule.toolName,
+              description: rule.description,
+              confidence: 0.96,
+              riskTier: 1,
+            },
+          ],
+          clarificationNeeded: false,
+          rawInput: userInput,
+        };
+      }
+    }
+
     const snapshot = await this.businessGraph.getSnapshot(businessId);
     const contextString = this.businessGraph.buildContextString(snapshot);
 
@@ -73,6 +145,20 @@ Parse the user's input and call parse_intent with the structured result. Be spec
         { role: 'user', content: userInput },
       ];
 
+      const escalationEvidence: EscalationEvidence = {
+        reasonCode: 'unstructured_natural_language',
+        enginesEvaluated: ['E01'],
+        rationale: `Deterministic E01 intent rules did not match parameterized natural-language request (${normalizedInput.length} chars); escalating to bounded structured intent parse.`,
+        inputDigest: computeInputDigest(messages),
+        deterministicAttempted: true,
+        deterministicAttempt: {
+          engine: 'E01',
+          outcome: 'unstructured_input',
+          executedAtMs: deterministicAttemptAtMs,
+          summary: `Checked ${DETERMINISTIC_INTENT_RULES.length} deterministic zero-arg rules against offered tools; natural-language parameterization required.`,
+        },
+      };
+
       const response = await this.aiUsage.trackAndComplete(
         businessId,
         undefined,
@@ -84,6 +170,7 @@ Parse the user's input and call parse_intent with the structured result. Be spec
           maxTokens: 800,
           temperature: 0.3,
           expectedContract: 'intent_parse',
+          escalationEvidence,
         },
       );
 
