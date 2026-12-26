@@ -89,7 +89,12 @@ export class IngestionOrchestrator {
 
     const connectorType = input.sourceConnectorType ?? input.sourceType;
     const connectorStatus = await this.getConnectorStatus(businessId, connectorType);
-    if (!connectorStatus || !connectorStatus.intakeEnabled) {
+    const effectiveConnectorStatus =
+      connectorStatus ??
+      (connectorType === 'mobile_share'
+        ? { intakeEnabled: true, autoApproveThreshold: null }
+        : null);
+    if (!effectiveConnectorStatus || !effectiveConnectorStatus.intakeEnabled) {
       return this.prisma.client.ingestionItem.update({
         where: { id: item.id },
         data: { status: 'rejected', errorMessage: 'Intake disabled for this connector' },
@@ -110,10 +115,10 @@ export class IngestionOrchestrator {
     }
 
     if (
-      connectorStatus.autoApproveThreshold != null &&
+      effectiveConnectorStatus.autoApproveThreshold != null &&
       current.status === 'reviewing' &&
       current.confidence != null &&
-      current.confidence >= connectorStatus.autoApproveThreshold
+      current.confidence >= effectiveConnectorStatus.autoApproveThreshold
     ) {
       try {
         current = await this.execute(item.id, 'system');

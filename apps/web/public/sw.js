@@ -222,6 +222,12 @@ self.addEventListener('fetch', (event) => {
   /* Skip cross-origin requests (e.g., API calls to localhost:3001) */
   if (url.origin !== self.location.origin) return;
 
+  /* UH-04: PWA Web Share Target POST multipart/form-data -> persist capture (zero headers) & 303 redirect */
+  if (request.method === 'POST' && url.pathname === '/app/share-intake' && typeof self.kfHandleShareTargetPost === 'function') {
+    event.respondWith(self.kfHandleShareTargetPost(request));
+    return;
+  }
+
   /* Mutating requests → queue when offline */
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
     const cloneForQueue = request.clone();
@@ -413,5 +419,14 @@ self.addEventListener('notificationclick', (event) => {
     }),
   );
 });
+
+/* Load UH-04 non-credential share-target capture handler (dedicated kf-share-intake DB) */
+try {
+  if (typeof importScripts === 'function') {
+    importScripts('/sw-share-intake.js');
+  }
+} catch (err) {
+  console.warn('[SW] failed to load sw-share-intake.js:', err);
+}
 
 } /* end production else block */

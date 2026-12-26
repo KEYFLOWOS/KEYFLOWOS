@@ -26,6 +26,7 @@ import { ConnectorCredentialDialog } from "./components/connector-credential-dia
 import { BankingSection } from "./components/banking-section";
 import { ConnectorHealthSection } from "./components/connector-health-section";
 import { CoreChannelsSection } from "./components/core-channels-section";
+import { MobileShareCard } from "./components/mobile-share-card";
 import { ManageDrawer } from "./components/manage-drawer";
 import { DriveIntakeQueue } from "./components/drive/drive-intake-queue";
 import { ContactSyncSettings } from "./components/contact-sync-settings";
@@ -788,6 +789,8 @@ export default function KeyConnectPage() {
         onManageEntry={(type) => setManageType(type)}
         connectorsVisible={connectorsVisible}
       />
+
+      <MobileShareCard businessId={businessId} />
 
       {connectorsVisible && (
         <>
