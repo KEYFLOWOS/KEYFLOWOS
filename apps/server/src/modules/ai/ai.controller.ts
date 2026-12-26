@@ -2340,7 +2340,7 @@ export class AiController {
   @Get('businesses/:businessId/ai/fabric/status')
   @CrmRateLimit(60, 60_000)
   async getFabricStatus(@Param('businessId') _businessId: string) {
-    return this.gateway.getFederatedFabricStatus();
+    return this.gateway.getFederatedFabricStatusLive();
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
