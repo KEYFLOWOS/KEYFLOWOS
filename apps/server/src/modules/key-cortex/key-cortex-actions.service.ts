@@ -19,6 +19,7 @@ import {
   Inject,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { capUntrusted, fenceUntrusted } from '../../core/ai/untrusted-content';
 import {
   filterOutSecretRows,
   getMemoryClassReadMode,
@@ -823,7 +824,15 @@ export class KeyCortexActionsService implements OnModuleInit {
         data: {
           query,
           count: sources.length,
-          results: sources.map((s: any) => ({ id: s.id, title: s.title, sourceType: s.sourceType })),
+          results: sources.map((s: any) => ({
+            id: s.id,
+            title: s.title,
+            sourceType: s.sourceType,
+            excerpt:
+              typeof s.content === 'string' && s.content.trim().length > 0
+                ? fenceUntrusted('attachment', capUntrusted(s.content.trim(), 1500))
+                : '',
+          })),
         },
       };
     } catch (err: any) {

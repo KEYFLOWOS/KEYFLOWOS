@@ -199,16 +199,17 @@ export class BehavioralTemporalSignalsDelegate {
     const cycles: Array<{ name: string; period: string; expectedValue: number; strength: number }> = [];
 
     try {
-      // Monthly cycle detection
+      // Monthly cycle detection (PostgreSQL EXTRACT over mapped `invoices` table)
       const monthlyRevenue = await this.prisma.client.$queryRaw`
-        SELECT 
-          MONTH(createdAt) as month,
-          YEAR(createdAt) as year,
-          AVG(total) as avgRevenue
-        FROM Invoice
-        WHERE businessId = ${businessId}
-        AND createdAt >= ${new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)}
-        GROUP BY YEAR(createdAt), MONTH(createdAt)
+        SELECT
+          EXTRACT(MONTH FROM created_at)::int as month,
+          EXTRACT(YEAR FROM created_at)::int as year,
+          AVG(total)::float as "avgRevenue"
+        FROM invoices
+        WHERE business_id = ${businessId}
+        AND deleted_at IS NULL
+        AND created_at >= ${new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)}
+        GROUP BY EXTRACT(YEAR FROM created_at), EXTRACT(MONTH FROM created_at)
         ORDER BY year, month
       `;
 
@@ -221,7 +222,7 @@ export class BehavioralTemporalSignalsDelegate {
 
         // Get expected value for current month
         const currentMonth = new Date().getMonth() + 1;
-        const sameMonthData = monthlyData.filter((m) => m.month === currentMonth);
+        const sameMonthData = monthlyData.filter((m) => Number(m.month) === currentMonth);
         const expectedValue = sameMonthData.length > 0
           ? sameMonthData.reduce((s, m) => s + Number(m.avgRevenue), 0) / sameMonthData.length
           : avg;
@@ -256,14 +257,15 @@ export class BehavioralTemporalSignalsDelegate {
   private async detectDayOfWeekAnomaly(businessId: string): Promise<WeakSignal | null> {
     try {
       const dowRevenue = await this.prisma.client.$queryRaw`
-        SELECT 
-          DAYOFWEEK(createdAt) as dow,
-          AVG(total) as avgRevenue,
-          COUNT(*) as count
-        FROM Invoice
-        WHERE businessId = ${businessId}
-        AND createdAt >= ${new Date(Date.now() - 90 * 24 * 60 * 60 * 1000)}
-        GROUP BY DAYOFWEEK(createdAt)
+        SELECT
+          (EXTRACT(DOW FROM created_at)::int + 1) as dow,
+          AVG(total)::float as "avgRevenue",
+          COUNT(*)::bigint as count
+        FROM invoices
+        WHERE business_id = ${businessId}
+        AND deleted_at IS NULL
+        AND created_at >= ${new Date(Date.now() - 90 * 24 * 60 * 60 * 1000)}
+        GROUP BY EXTRACT(DOW FROM created_at)
         ORDER BY dow
       `;
 

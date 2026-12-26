@@ -33,12 +33,12 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
     category: 'crm',
     steps: [
       { order: 1, toolName: 'crm_create_contact', module: 'crm', action: 'Create contact record', description: 'Add client to CRM', riskTier: 2, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Client record exists' },
-      { order: 2, toolName: 'draft_welcome_email', module: 'crm', action: 'Draft welcome email', description: 'Personalized welcome message', riskTier: 1, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Warm first impression' },
-      { order: 3, toolName: 'projects_create_project', module: 'projects', action: 'Create project', description: 'Set up project with standard tasks', riskTier: 2, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Project tracking begins' },
+      { order: 2, toolName: 'draft_followup_message', module: 'crm', action: 'Draft welcome email', description: 'Personalized welcome message', riskTier: 1, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Warm first impression' },
+      { order: 3, toolName: 'projects_create_task', module: 'projects', action: 'Create kickoff task', description: 'Set up project kickoff checklist', riskTier: 2, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Project tracking begins' },
       { order: 4, toolName: 'bookings_create_booking', module: 'bookings', action: 'Schedule kickoff meeting', description: 'Find available slot and book', riskTier: 2, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Meeting scheduled' },
-      { order: 5, toolName: 'draft_calendar_invite', module: 'crm', action: 'Send calendar invite', description: 'Invite client to kickoff', riskTier: 2, dependsOnOrders: [4], inputPayload: {}, expectedBenefit: 'Client confirmed' },
+      { order: 5, toolName: 'calendar_create_event', module: 'calendar', action: 'Create calendar invite', description: 'Invite client to kickoff', riskTier: 2, dependsOnOrders: [4], inputPayload: {}, expectedBenefit: 'Client confirmed' },
       { order: 6, toolName: 'commerce_create_invoice', module: 'commerce', action: 'Create deposit invoice', description: 'Initial deposit for project start', riskTier: 2, dependsOnOrders: [1, 3], inputPayload: {}, expectedBenefit: 'Cashflow secured' },
-      { order: 7, toolName: 'crm_update_contact_status', module: 'crm', action: 'Update CRM status', description: 'Mark as onboarded', riskTier: 1, dependsOnOrders: [1, 3, 6], inputPayload: { status: 'ONBOARDED' }, expectedBenefit: 'Pipeline updated' },
+      { order: 7, toolName: 'crm_update_contact', module: 'crm', action: 'Update CRM status', description: 'Mark as onboarded', riskTier: 1, dependsOnOrders: [1, 3, 6], inputPayload: { status: 'ONBOARDED' }, expectedBenefit: 'Pipeline updated' },
     ],
   },
   {
@@ -47,11 +47,11 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
     description: 'Generate invoices, bill overages, send reminders, compile reports',
     category: 'finance',
     steps: [
-      { order: 1, toolName: 'commerce_generate_draft_invoices', module: 'commerce', action: 'Generate draft invoices', description: 'Create invoices for completed work', riskTier: 2, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Revenue captured' },
-      { order: 2, toolName: 'retainers_bill_overages', module: 'commerce', action: 'Bill retainer overages', description: 'Review and bill any overage hours', riskTier: 2, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Retainer revenue captured' },
+      { order: 1, toolName: 'commerce_create_invoice', module: 'commerce', action: 'Generate draft invoices', description: 'Create invoices for completed work', riskTier: 2, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Revenue captured' },
+      { order: 2, toolName: 'retainers_log_period', module: 'commerce', action: 'Bill retainer overages', description: 'Review and log retainer period hours', riskTier: 2, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Retainer revenue captured' },
       { order: 3, toolName: 'draft_payment_reminder', module: 'commerce', action: 'Send invoice reminders', description: 'Remind clients of overdue invoices', riskTier: 2, dependsOnOrders: [], inputPayload: { daysOverdue: 15 }, expectedBenefit: 'Collections accelerated' },
-      { order: 4, toolName: 'fetch_expense_report', module: 'expenses', action: 'Compile expense report', description: 'Monthly expense summary', riskTier: 1, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Expenses tracked' },
-      { order: 5, toolName: 'fetch_revenue_summary', module: 'commerce', action: 'Generate P&L summary', description: 'Profit and loss overview', riskTier: 1, dependsOnOrders: [1, 4], inputPayload: {}, expectedBenefit: 'Financial visibility' },
+      { order: 4, toolName: 'finance_expense_breakdown', module: 'finance', action: 'Compile expense report', description: 'Monthly expense summary', riskTier: 1, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Expenses tracked' },
+      { order: 5, toolName: 'finance_revenue_breakdown', module: 'finance', action: 'Generate P&L summary', description: 'Profit and loss overview', riskTier: 1, dependsOnOrders: [1, 4], inputPayload: {}, expectedBenefit: 'Financial visibility' },
     ],
   },
   {
@@ -62,7 +62,7 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
     steps: [
       { order: 1, toolName: 'crm_search_contacts', module: 'crm', action: 'Identify cold leads', description: 'Find leads with no contact in 30+ days', riskTier: 1, dependsOnOrders: [], inputPayload: { filters: { lastContactDays: 30, status: 'LEAD' } }, expectedBenefit: 'Target list created' },
       { order: 2, toolName: 'draft_followup_message', module: 'crm', action: 'Draft re-engagement messages', description: 'Personalized messages for each lead', riskTier: 1, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Outreach prepared' },
-      { order: 3, toolName: 'crm_send_message', module: 'crm', action: 'Send approved messages', description: 'Deliver re-engagement emails', riskTier: 2, dependsOnOrders: [2], inputPayload: {}, expectedBenefit: 'Leads reactivated' },
+      { order: 3, toolName: 'send_message_with_approval', module: 'crm', action: 'Send approved messages', description: 'Deliver re-engagement messages with approval', riskTier: 2, dependsOnOrders: [2], inputPayload: {}, expectedBenefit: 'Leads reactivated' },
       { order: 4, toolName: 'create_task', module: 'crm', action: 'Schedule follow-up tasks', description: 'Create tasks for non-responders in 7 days', riskTier: 2, dependsOnOrders: [3], inputPayload: { dueDays: 7 }, expectedBenefit: 'No lead forgotten' },
     ],
   },
@@ -74,10 +74,10 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
     steps: [
       { order: 1, toolName: 'crm_search_contacts', module: 'crm', action: 'Find stale leads', description: 'Leads not contacted in 14+ days', riskTier: 1, dependsOnOrders: [], inputPayload: { filters: { lastContactDays: 14 } }, expectedBenefit: 'Stale leads identified' },
       { order: 2, toolName: 'draft_followup_message', module: 'crm', action: 'Draft follow-ups', description: 'Personalized messages', riskTier: 1, dependsOnOrders: [1], inputPayload: {}, expectedBenefit: 'Messages ready' },
-      { order: 3, toolName: 'fetch_overdue_invoices', module: 'commerce', action: 'Find overdue invoices', description: 'Invoices past due date', riskTier: 1, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Collection targets identified' },
+      { order: 3, toolName: 'finance_list_overdue_invoices', module: 'finance', action: 'Find overdue invoices', description: 'Invoices past due date', riskTier: 1, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Collection targets identified' },
       { order: 4, toolName: 'draft_payment_reminder', module: 'commerce', action: 'Draft payment reminders', description: 'Polite reminder messages', riskTier: 1, dependsOnOrders: [3], inputPayload: {}, expectedBenefit: 'Reminders ready' },
-      { order: 5, toolName: 'fetch_pending_bookings', module: 'bookings', action: 'Find pending bookings', description: 'Unconfirmed appointments', riskTier: 1, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Booking gaps found' },
-      { order: 6, toolName: 'draft_booking_confirmation', module: 'bookings', action: 'Draft confirmation requests', description: 'Ask clients to confirm', riskTier: 1, dependsOnOrders: [5], inputPayload: {}, expectedBenefit: 'Confirmations ready' },
+      { order: 5, toolName: 'bookings_list_bookings', module: 'bookings', action: 'Find pending bookings', description: 'Unconfirmed appointments', riskTier: 1, dependsOnOrders: [], inputPayload: {}, expectedBenefit: 'Booking gaps found' },
+      { order: 6, toolName: 'delegation_booking_prep', module: 'bookings', action: 'Prepare booking confirmation', description: 'Prepare confirmation checklist and follow-up', riskTier: 1, dependsOnOrders: [5], inputPayload: {}, expectedBenefit: 'Confirmations ready' },
     ],
   },
 ];
