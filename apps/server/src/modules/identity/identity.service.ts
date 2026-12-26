@@ -1398,6 +1398,22 @@ export class IdentityService {
       throw new ForbiddenException('You cannot remove a member whose authority exceeds your own');
     }
     await this.prisma.client.$transaction(async (tx) => {
+      // D-414 Ruling #5 (OQ-E3-02): revoke any active persistent worker device sessions
+      // immediately when a member is removed (FK CASCADE also drops rows on membership delete).
+      const workerSessionDelegate = (tx as unknown as {
+        workerDeviceSession?: { updateMany?: (args: Record<string, unknown>) => Promise<unknown> };
+      }).workerDeviceSession;
+      if (typeof workerSessionDelegate?.updateMany === 'function') {
+        await workerSessionDelegate.updateMany({
+          where: { businessId, membershipId, status: { not: 'REVOKED' } },
+          data: {
+            status: 'REVOKED',
+            revokedAt: new Date(),
+            revokedByUserId: requesterId,
+            revokeReason: 'membership_removed',
+          },
+        });
+      }
       await tx.membership.delete({ where: { id: membershipId } });
       // P361 (FG-PUSH-ROWS-ON-LOGOUT): revoke this business's push subscriptions for the removed member
       // while preserving any subscriptions they hold for other businesses.
