@@ -1,6 +1,8 @@
 import {
   ConflictException,
   Injectable,
+  Optional,
+  ServiceUnavailableException,
   type NestInterceptor,
   type ExecutionContext,
   type CallHandler,
@@ -70,7 +72,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
   private readonly logger = new Logger(IdempotencyInterceptor.name);
 
   constructor(
-    @Inject(REDIS_CLIENT) private readonly redis: Redis,
+    @Optional() @Inject(REDIS_CLIENT) private readonly redis?: Redis,
   ) {}
 
   async intercept(context: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
@@ -85,6 +87,13 @@ export class IdempotencyInterceptor implements NestInterceptor {
     if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
       return next.handle();
     }
+    if (!this.redis) {
+      throw new ServiceUnavailableException({
+        code: 'IDEMPOTENCY_STORE_UNAVAILABLE',
+        message: 'Idempotency store is unavailable; retry shortly without duplicating mutations.',
+      });
+    }
+    const redis = this.redis;
 
     const { tenantScope, actorScope } = extractScopeParts(req);
     const requestHash = canonicalPayloadHash(req.body);
@@ -92,7 +101,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
     const lockKey = `${key}:lock`;
 
     // 1. Check cache
-    const cached = await this.redis.get(key);
+    const cached = await redis.get(key);
     if (cached) {
       try {
         const parsed: CachedResponse = JSON.parse(cached);
@@ -114,11 +123,11 @@ export class IdempotencyInterceptor implements NestInterceptor {
     }
 
     // 2. Acquire atomic lock (NX = only if not exists)
-    const lockAcquired = await this.redis.set(lockKey, '1', 'EX', LOCK_TTL_SECONDS, 'NX');
+    const lockAcquired = await redis.set(lockKey, '1', 'EX', LOCK_TTL_SECONDS, 'NX');
     if (lockAcquired !== 'OK') {
-      const waited = await this.waitForLockRelease(key, lockKey);
+      const waited = await this.waitForLockRelease(redis, key, lockKey);
       if (waited) {
-        const cachedAfterWait = await this.redis.get(key);
+        const cachedAfterWait = await redis.get(key);
         if (cachedAfterWait) {
           try {
             const parsed: CachedResponse = JSON.parse(cachedAfterWait);
@@ -157,24 +166,24 @@ export class IdempotencyInterceptor implements NestInterceptor {
               requestHash,
               createdAt: new Date().toISOString(),
             };
-            await this.redis.set(key, JSON.stringify(payload), 'EX', IDEMPOTENCY_TTL_SECONDS);
-          } catch (err: any) {
-            this.logger.warn(`Non-fatal: idempotency cache write failure should not fail the request: ${err instanceof Error ? err.message : err}`);
+            await redis.set(key, JSON.stringify(payload), 'EX', IDEMPOTENCY_TTL_SECONDS);
+          } catch (err: unknown) {
+            this.logger.warn(`Non-fatal: idempotency cache write failure should not fail the request: ${err instanceof Error ? err.message : String(err)}`);
           } finally {
-            await this.redis.del(lockKey);
+            await redis.del(lockKey);
           }
         },
         error: async () => {
-          await this.redis.del(lockKey);
+          await redis.del(lockKey);
         },
       }),
     );
   }
 
-  private async waitForLockRelease(key: string, lockKey: string): Promise<boolean> {
+  private async waitForLockRelease(redis: Redis, _key: string, lockKey: string): Promise<boolean> {
     const start = Date.now();
     while (Date.now() - start < MAX_LOCK_WAIT_MS) {
-      const lock = await this.redis.get(lockKey);
+      const lock = await redis.get(lockKey);
       if (!lock) {
         return true;
       }
