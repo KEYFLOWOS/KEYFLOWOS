@@ -643,13 +643,47 @@ export class WhatsAppService implements OnModuleInit {
   /**
    * Whether WhatsApp is configured, and which number it sends from.
    *
-   * R0-SEC2: phoneNumberId (what the shared webhook routes inbound by) is
-   * answered only to a member who may write the config (`writer`,
-   * isConfigOwner), as GET .../config answers it; anyone else sees the
-   * sending number.
+   * R0-SEC2: phoneNumberId (what the shared webhook routes inbound by) and
+   * operational coexistence/lock metadata are answered only to a member who may
+   * write the config (`writer`, isConfigOwner), as GET .../config answers it;
+   * anyone else sees the masked `{ connected, destination }` shape.
    */
+  async getStatus(
+    businessId: string,
+    opts: { writer: true },
+  ): Promise<
+    | { connected: false; coexistence: WhatsAppCoexistenceStatus }
+    | {
+        connected: true;
+        destination: { id: string; platformId: string; displayName: string | null };
+        coexistence: WhatsAppCoexistenceStatus;
+      }
+  >;
+  async getStatus(
+    businessId: string,
+    opts?: { writer?: boolean },
+  ): Promise<
+    | { connected: false; coexistence?: WhatsAppCoexistenceStatus }
+    | {
+        connected: true;
+        destination: { id: string; platformId: string; displayName: string | null };
+        coexistence?: WhatsAppCoexistenceStatus;
+      }
+  >;
   async getStatus(businessId: string, opts: { writer?: boolean } = {}) {
     const config = await this.getConfig(businessId);
+    if (!opts.writer) {
+      if (!config) return { connected: false as const };
+      const platformId = config.fromNumber ?? '';
+      return {
+        connected: true as const,
+        destination: {
+          id: `${businessId}:whatsapp`,
+          platformId,
+          displayName: config.fromNumber ?? null,
+        },
+      };
+    }
     const lock = evaluateWhatsAppOutboundLock({
       provider: config?.provider ?? 'meta',
       envOutboundLocked: process.env.WHATSAPP_OUTBOUND_LOCKED,
@@ -664,7 +698,7 @@ export class WhatsAppService implements OnModuleInit {
       supportedMediaTypes: ['text', 'audio', 'image', 'document', 'contacts', 'interactive'],
     };
     if (!config) return { connected: false as const, coexistence };
-    const phoneNumberId = opts.writer ? config.phoneNumberId : undefined;
+    const phoneNumberId = config.phoneNumberId;
     const platformId = phoneNumberId ?? config.fromNumber ?? '';
     return {
       connected: true as const,

@@ -489,6 +489,17 @@ describe('UH-06 — WhatsApp Business Cloud API Coexistence, Voice-Note Cost Pol
       expect(status.coexistence.lockCode).toBe('WHATSAPP_OUTBOUND_LOCKED_ENV');
       expect(status.coexistence.smbEchoesSupported).toBe(true);
       expect(status.coexistence.voiceNotesSupported).toBe(true);
+
+      const masked = await service.getStatus('biz_tt_01', { writer: false });
+      expect(masked).toEqual({
+        connected: true,
+        destination: {
+          id: 'biz_tt_01:whatsapp',
+          platformId: '+18685550100',
+          displayName: '+18685550100',
+        },
+      });
+      expect('coexistence' in masked).toBe(false);
     });
   });
 });
