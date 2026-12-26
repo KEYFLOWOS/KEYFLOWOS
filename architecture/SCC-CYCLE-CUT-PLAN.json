@@ -1,0 +1,464 @@
+{
+  "schema": "keyflowos.scc-cycle-cut-plan.v1",
+  "version": "1.0.0",
+  "generator": "scripts/ci/anti-monolith-dag.mjs",
+  "liveGraphSnapshot": {
+    "moduleCount": 112,
+    "totalModuleEdges": 321,
+    "maxSccSize": 39,
+    "cyclicModuleCount": 39,
+    "bidirectionalPairCount": 22,
+    "forwardRefCount": 160,
+    "lakosCcd": 4494,
+    "circularityIndex": 0.5016
+  },
+  "mfasPlan": {
+    "totalCutsRequired": 49,
+    "resultingMaxSccSize": 0,
+    "resultingCyclicModules": 0,
+    "isAcyclicDag": true,
+    "cuts": [
+      {
+        "step": 1,
+        "from": "ai",
+        "to": "business-genesis",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 2,
+        "remainingCyclicModules": 37,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 2,
+        "from": "ai",
+        "to": "calendar",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 36,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 3,
+        "from": "ai",
+        "to": "content-ops",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 35,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 4,
+        "from": "ai",
+        "to": "approvals",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 34,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 5,
+        "from": "ai",
+        "to": "email-marketing",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 33,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 6,
+        "from": "ai",
+        "to": "keyflow-command",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 32,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 7,
+        "from": "ai",
+        "to": "onboarding-concierge",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 31,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 8,
+        "from": "ai",
+        "to": "payroll",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 30,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 9,
+        "from": "command",
+        "to": "realtime",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 29,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 10,
+        "from": "flow",
+        "to": "realtime",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 28,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 11,
+        "from": "key-cortex",
+        "to": "intelligence",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 27,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 12,
+        "from": "whatsapp",
+        "to": "key-inbox",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 26,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 13,
+        "from": "ai",
+        "to": "autopilot",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 26,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 14,
+        "from": "ai",
+        "to": "identity",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 26,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 15,
+        "from": "ai",
+        "to": "projects",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 26,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 16,
+        "from": "key-cortex",
+        "to": "projects",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 25,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 17,
+        "from": "key-inbox",
+        "to": "key-cortex",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 25,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 18,
+        "from": "key-inbox",
+        "to": "business-genome",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 24,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 19,
+        "from": "ingestion",
+        "to": "commerce",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 23,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 20,
+        "from": "contracts",
+        "to": "ai",
+        "fileEdgeWeight": 3,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 22,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 21,
+        "from": "capabilities",
+        "to": "ai",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 21,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 22,
+        "from": "temporal-flow",
+        "to": "key-autonomy",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 21,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 23,
+        "from": "finance",
+        "to": "commerce",
+        "fileEdgeWeight": 14,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 20,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 24,
+        "from": "reports",
+        "to": "commerce",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 19,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 25,
+        "from": "ai",
+        "to": "communications",
+        "fileEdgeWeight": 2,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 19,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 26,
+        "from": "ai",
+        "to": "expenses",
+        "fileEdgeWeight": 2,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 19,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 27,
+        "from": "crm",
+        "to": "autopilot",
+        "fileEdgeWeight": 2,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 19,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 28,
+        "from": "key-cortex",
+        "to": "autopilot",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 18,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 29,
+        "from": "payments",
+        "to": "site",
+        "fileEdgeWeight": 2,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 18,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 30,
+        "from": "structure",
+        "to": "ai",
+        "fileEdgeWeight": 3,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 18,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 31,
+        "from": "structure",
+        "to": "crm",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 17,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 32,
+        "from": "temporal-flow",
+        "to": "business-genome",
+        "fileEdgeWeight": 3,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 17,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 33,
+        "from": "temporal-flow",
+        "to": "ai",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 16,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 34,
+        "from": "blueprint",
+        "to": "business-genome",
+        "fileEdgeWeight": 9,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 15,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 35,
+        "from": "business-genome",
+        "to": "key-autonomy",
+        "fileEdgeWeight": 6,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 14,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 36,
+        "from": "key-autonomy",
+        "to": "key-cortex",
+        "fileEdgeWeight": 4,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 14,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 37,
+        "from": "ai",
+        "to": "key-cortex",
+        "fileEdgeWeight": 30,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 13,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 38,
+        "from": "ai",
+        "to": "flow",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 2,
+        "remainingCyclicModules": 11,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 39,
+        "from": "ai",
+        "to": "bookings",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 10,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 40,
+        "from": "marketplace",
+        "to": "expenses",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 9,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 41,
+        "from": "ai",
+        "to": "key-autonomy",
+        "fileEdgeWeight": 11,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 8,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 42,
+        "from": "payments",
+        "to": "identity",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 7,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 43,
+        "from": "payments",
+        "to": "commerce",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 6,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 44,
+        "from": "marketplace",
+        "to": "site",
+        "fileEdgeWeight": 5,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 5,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 45,
+        "from": "commerce",
+        "to": "public-events",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 4,
+        "recommendedPattern": "EVENT_INVERSION"
+      },
+      {
+        "step": 46,
+        "from": "ai",
+        "to": "marketplace",
+        "fileEdgeWeight": 1,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 3,
+        "recommendedPattern": "PORT_INVERSION"
+      },
+      {
+        "step": 47,
+        "from": "crm",
+        "to": "commerce",
+        "fileEdgeWeight": 6,
+        "modulesFreed": 0,
+        "remainingCyclicModules": 3,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 48,
+        "from": "crm",
+        "to": "ai",
+        "fileEdgeWeight": 7,
+        "modulesFreed": 1,
+        "remainingCyclicModules": 2,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      },
+      {
+        "step": 49,
+        "from": "ai",
+        "to": "commerce",
+        "fileEdgeWeight": 12,
+        "modulesFreed": 2,
+        "remainingCyclicModules": 0,
+        "recommendedPattern": "SHARED_LEAF_EXTRACTION"
+      }
+    ]
+  }
+}

@@ -79,12 +79,16 @@ export const EXEMPT = Object.freeze({
     'JOURNEY-STEP-CENSUS tool enforcing known_violations and rulings.rule3 in docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json (already measured by journeys.census_* in ledger-sizes.mjs).',
   'scripts/agent-memory/lib.mjs':
     'Guard G-ALIAS-5 (namedButNotCounted) enforcing g_alias_5_acknowledged in docs/reconstruction/handoff/V1-VERIFICATION.json (already measured by v1.g_alias_5_acknowledged in ledger-sizes.mjs).',
+  'scripts/agent-memory/tests/anti-monolith-and-dag.spec.mjs':
+    'SE-05 gate spec enforcing architecture/MONOLITH-LINE-BASELINES.json (measured by arch.monolith_line_baselines in ledger-sizes.mjs).',
   'scripts/agent-memory/tests/status-recorded-delivery.spec.mjs':
     'Gate spec verifying v1.g_alias_5_acknowledged is registered in ledger-sizes.mjs and that the guard rejects stale entries (not a debt ledger itself).',
   'scripts/agent-memory/tests/journey-step-census.spec.mjs':
     'Gate spec verifying journeys.census_* registered in ledger-sizes.mjs and enforced by gate-ledger-monotonic (not a debt ledger itself).',
   'scripts/ci/action-boundary-adoption.spec.mjs':
     'LC-D41 Wave 31 (EG-020) gate spec enforcing scripts/ci/action-boundary-baseline.json (already measured by constitution.unmigrated_mutating_flow_tools in ledger-sizes.mjs).',
+  'scripts/ci/anti-monolith-dag-lib.mjs':
+    'SE-05 library enforcing architecture/MONOLITH-LINE-BASELINES.json (measured by arch.monolith_line_baselines in ledger-sizes.mjs).',
   'scripts/ci/ci-misc-hardening.spec.mjs':
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/constitution-ratchets.spec.mjs':
