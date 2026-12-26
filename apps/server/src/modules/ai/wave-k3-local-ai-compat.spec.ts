@@ -105,8 +105,9 @@ describe('Wave K3 — Local-AI Compatibility & Fail-Closed Owner MCP Policy', ()
       const sanitized = sanitizeToolsForLocalEndpoint(inputTools);
       expect(sanitized[0].function.strict).toBeUndefined();
       expect((sanitized[0].function.parameters as Record<string, unknown>).strict).toBeUndefined();
-      const props = (sanitized[0].function.parameters as Record<string, Record<string, unknown>>)
-        .properties;
+      const props = (
+        sanitized[0].function.parameters as unknown as { properties: Record<string, unknown> }
+      ).properties;
       expect(props.firstName).toEqual({ type: 'string' });
       expect(props.email).toEqual({ type: 'string' });
       expect(props.tags).toEqual({ type: 'array', items: { type: 'string' } });
