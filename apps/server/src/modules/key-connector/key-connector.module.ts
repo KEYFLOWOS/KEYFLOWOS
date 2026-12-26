@@ -8,13 +8,15 @@ import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService } from './sync/sync-engine.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
+import { SovereignRailAdapterRegistry } from './sovereign-rails/sovereign-rail-adapter.registry';
+import { SovereignRailsController } from './sovereign-rails/sovereign-rails.controller';
 
 /**
  * ── Key Connector Module ───────────────────────────────────────────────
  * Universal connector module for KeyFlowOS.
  *
  * Unifies three integration subsystems:
- *   1. IntegrationHub  — 16 external providers (OAuth2 / API key)
+ *   1. IntegrationHub  — 16 external providers (OAuth2 / API key) + 8 Sovereign Rail adapters
  *   2. Connect         — Deep sync (Google / Outlook contacts, forms)
  *   3. KeyCortex       — 19 internal business modules (AI routing)
  *
@@ -25,6 +27,7 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
  *
  * Exports:
  *   • KeyConnectorService — Public API for other modules
+ *   • SovereignRailAdapterRegistry — 4 Sovereign Rail Canonical Ports & 8 adapters
  * ───────────────────────────────────────────────────────────────────────
  */
 
@@ -37,14 +40,15 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     // to call back into KeyConnector.
     // IntegrationHubModule,
   ],
-  controllers: [KeyConnectorController],
+  controllers: [KeyConnectorController, SovereignRailsController],
   providers: [
     KeyConnectorService,
     ProviderRegistryService,
     HealthCheckService,
     SyncEngineService,
     AiGatewayService,
+    SovereignRailAdapterRegistry,
   ],
-  exports: [KeyConnectorService],
+  exports: [KeyConnectorService, SovereignRailAdapterRegistry],
 })
 export class KeyConnectorModule {}

@@ -26,6 +26,7 @@ import { ConnectorCredentialDialog } from "./components/connector-credential-dia
 import { BankingSection } from "./components/banking-section";
 import { ConnectorHealthSection } from "./components/connector-health-section";
 import { CoreChannelsSection } from "./components/core-channels-section";
+import { SovereignRailsCard } from "./components/sovereign-rails-card";
 import { ManageDrawer } from "./components/manage-drawer";
 import { DriveIntakeQueue } from "./components/drive/drive-intake-queue";
 import { ContactSyncSettings } from "./components/contact-sync-settings";
@@ -814,6 +815,7 @@ export default function KeyConnectPage() {
                 return renderGroupSection(group, items);
               })}
 
+              <SovereignRailsCard businessId={businessId} />
               <BankingSection businessId={businessId} />
               <ConnectorHealthSection businessId={businessId} />
             </div>
