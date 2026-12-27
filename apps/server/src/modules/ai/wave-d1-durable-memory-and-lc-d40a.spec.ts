@@ -90,6 +90,7 @@ describe('Wave D1 — Durable Memory, Self-Learning Loops & LC-D40a Escalation P
           operationId: 'genome_extraction',
           entryPoint: 'aiUsage.trackAndComplete',
           businessId: 'biz_wave_d1',
+          inputPayload: 'sample unstructured conversation turn',
         }),
       ).toThrow(ForbiddenException);
     });
