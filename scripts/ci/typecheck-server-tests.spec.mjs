@@ -1,7 +1,7 @@
 /**
  * B-Wave 3 (BOTTLENECK-OS-01): Verifies split `.tsbuildinfo` caches
- * (`server`, `server-tests`, `web`) and incremental shard flags in
- * `scripts/typecheck-server-tests.mjs`.
+ * (`server`, `server-tests`, `web`) and incremental shard config layout in
+ * `apps/server/tsconfig.test.json` + `scripts/typecheck-server-tests.mjs`.
  *
  * Pure Node 22 built-ins only.
  */
@@ -11,29 +11,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  buildShardConfigPath,
   buildShardTsBuildInfoPath,
-  buildTscShardArgs,
 } from '../typecheck-server-tests.mjs';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 describe('B-Wave 3: Split .tsbuildinfo caches & incremental typecheck:tests', () => {
-  it('generates deterministic per-shard .tsbuildinfo paths and incremental tsc args', () => {
-    const p1 = buildShardTsBuildInfoPath(0, '/tmp/tsb');
-    const p2 = buildShardTsBuildInfoPath(3, '/tmp/tsb');
-    assert.ok(p1.endsWith(path.join('tsb', 'shard-1.tsbuildinfo')));
-    assert.ok(p2.endsWith(path.join('tsb', 'shard-4.tsbuildinfo')));
+  it('enables incremental mode in apps/server/tsconfig.test.json and deterministic shard paths', () => {
+    const tsconfig = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'apps', 'server', 'tsconfig.test.json'), 'utf8'),
+    );
+    assert.equal(tsconfig?.compilerOptions?.incremental, true);
 
-    const args = buildTscShardArgs('/tmp/tsconfig.shard-1.json', p1);
-    assert.deepEqual(args, [
-      '-p',
-      '/tmp/tsconfig.shard-1.json',
-      '--noEmit',
-      '--incremental',
-      '--tsBuildInfoFile',
-      p1,
-    ]);
+    const cfg1 = buildShardConfigPath(0, '/tmp/tsb');
+    const info1 = buildShardTsBuildInfoPath(0, '/tmp/tsb');
+    assert.ok(cfg1.endsWith(path.join('tsb', 'tsconfig.shard-1.json')));
+    assert.ok(info1.endsWith(path.join('tsb', 'tsconfig.shard-1.tsbuildinfo')));
   });
 
   it('ci-cd.yml defines three independent split .tsbuildinfo caches for server, server-tests, and web', () => {

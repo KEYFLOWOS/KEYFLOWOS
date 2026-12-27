@@ -26,12 +26,12 @@ const BASE_TSCONFIG = path.join(SERVER_DIR, 'tsconfig.test.json');
 const DEFAULT_BUILDINFO_DIR = path.join(SERVER_DIR, '.tsbuildinfo-tests');
 const TSC_BIN = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
 
-export function buildShardTsBuildInfoPath(shardIndex, buildInfoDir = DEFAULT_BUILDINFO_DIR) {
-  return path.join(buildInfoDir, `shard-${shardIndex + 1}.tsbuildinfo`);
+export function buildShardConfigPath(shardIndex, buildInfoDir = DEFAULT_BUILDINFO_DIR) {
+  return path.join(buildInfoDir, `tsconfig.shard-${shardIndex + 1}.json`);
 }
 
-export function buildTscShardArgs(shardConfigPath, tsBuildInfoFile) {
-  return ['-p', shardConfigPath, '--noEmit', '--incremental', '--tsBuildInfoFile', tsBuildInfoFile];
+export function buildShardTsBuildInfoPath(shardIndex, buildInfoDir = DEFAULT_BUILDINFO_DIR) {
+  return path.join(buildInfoDir, `tsconfig.shard-${shardIndex + 1}.tsbuildinfo`);
 }
 
 const DEFAULT_BATCH_SIZE = 320;
@@ -121,10 +121,10 @@ function parseIntFlag(name, fallback) {
   return val;
 }
 
-function runTscShard(shardConfigPath, tsBuildInfoFile, activeChildren) {
+function runTscShard(shardConfigPath, activeChildren) {
   return new Promise((resolve) => {
     const started = Date.now();
-    const child = spawn(TSC_BIN, buildTscShardArgs(shardConfigPath, tsBuildInfoFile), {
+    const child = spawn(TSC_BIN, ['-p', shardConfigPath, '--noEmit'], {
       cwd: SERVER_DIR,
       env: process.env,
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -188,17 +188,14 @@ async function main() {
     process.exit(1);
   }
 
-  const cacheRoot = path.join(SERVER_DIR, 'node_modules', '.cache');
-  fs.mkdirSync(cacheRoot, { recursive: true });
   fs.mkdirSync(DEFAULT_BUILDINFO_DIR, { recursive: true });
-  // Prune stale shard .tsbuildinfo files if shard count shrank
+  // Prune stale shard config/.tsbuildinfo files if shard count shrank
   for (const ent of fs.readdirSync(DEFAULT_BUILDINFO_DIR)) {
-    const m = ent.match(/^shard-(\d+)\.tsbuildinfo$/);
+    const m = ent.match(/^tsconfig\.shard-(\d+)\.(?:json|tsbuildinfo)$/);
     if (m && Number(m[1]) > shards.length) {
       fs.rmSync(path.join(DEFAULT_BUILDINFO_DIR, ent), { force: true });
     }
   }
-  const tmpDir = fs.mkdtempSync(path.join(cacheRoot, 'tsc-test-shards-'));
   const activeChildren = new Set();
 
   const cleanup = () => {
@@ -208,11 +205,6 @@ async function main() {
       } catch {
         // ignore
       }
-    }
-    try {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    } catch {
-      // ignore
     }
   };
   process.on('SIGINT', () => {
@@ -239,8 +231,7 @@ async function main() {
       while (cursor < indices.length) {
         const idx = indices[cursor++];
         const shard = shards[idx];
-        const shardConfigPath = path.join(tmpDir, `tsconfig.shard-${idx + 1}.json`);
-        const tsBuildInfoFile = buildShardTsBuildInfoPath(idx, DEFAULT_BUILDINFO_DIR);
+        const shardConfigPath = buildShardConfigPath(idx, DEFAULT_BUILDINFO_DIR);
         const shardConfig = {
           extends: BASE_TSCONFIG,
           include: [],
@@ -248,7 +239,7 @@ async function main() {
         };
         fs.writeFileSync(shardConfigPath, JSON.stringify(shardConfig, null, 2));
 
-        const res = await runTscShard(shardConfigPath, tsBuildInfoFile, activeChildren);
+        const res = await runTscShard(shardConfigPath, activeChildren);
         if (res.error) {
           console.error(`[shard ${idx + 1}/${shards.length}] spawn error: ${res.error.message}`);
           failedShards++;
