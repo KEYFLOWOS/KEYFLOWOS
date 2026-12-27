@@ -365,7 +365,6 @@ export class BrandSiteSetupService {
         description: input.description?.trim() || null,
         duration,
         price: input.price,
-        currency,
         bufferMins,
       },
       select: {
@@ -374,13 +373,13 @@ export class BrandSiteSetupService {
         description: true,
         duration: true,
         price: true,
-        currency: true,
         bufferMins: true,
       },
     });
 
     return {
       ...service,
+      currency,
       publicBookingPath: business.slug ? `/book/${business.slug}` : null,
     };
   }
