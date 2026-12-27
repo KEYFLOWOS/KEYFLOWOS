@@ -23,7 +23,7 @@ describe('B-Wave 3: Split .tsbuildinfo caches & incremental typecheck:tests', ()
     const tsconfig = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'apps', 'server', 'tsconfig.test.json'), 'utf8'),
     );
-    assert.equal(tsconfig?.compilerOptions?.incremental, true);
+    assert.equal(tsconfig?.compilerOptions?.noEmit, true);
 
     const cfg1 = buildShardConfigPath(0, '/tmp/tsb');
     const info1 = buildShardTsBuildInfoPath(0, '/tmp/tsb');
