@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Controller, Get, Put, Post, Patch, Param, Body, Query, Inject, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Delete, ForbiddenException, NotFoundException, Controller, Get, Put, Post, Patch, Param, Body, Query, Inject, Req, UseGuards } from '@nestjs/common';
 import type { Request } from 'express';
 import { readVisitorIdFromRequest } from '../../core/utils/visitor-cookie';
 import { SiteService } from './site.service';
@@ -32,6 +32,8 @@ import {
   type GenerateLogoInput,
   type SetupBrandKitInput,
 } from './brand-site-setup.service';
+import { CustomDomainService } from './custom-domain.service';
+import { ExternalWebsiteImporterService } from './external-website-importer.service';
 import { PaymentsService } from '../payments/payments.service';
 import {
   STOREFRONT_CHECKOUT_METHODS,
@@ -58,6 +60,8 @@ export class SiteController {
   constructor(
     @Inject(SiteService) private readonly siteService: SiteService,
     @Inject(BrandSiteSetupService) private readonly brandSiteSetup: BrandSiteSetupService,
+    @Inject(CustomDomainService) private readonly customDomains: CustomDomainService,
+    @Inject(ExternalWebsiteImporterService) private readonly websiteImporter: ExternalWebsiteImporterService,
     @Inject(StoreOrderService) private readonly storeOrderService: StoreOrderService,
     @Inject(PromoCodeService) private readonly promoCodeService: PromoCodeService,
     @Inject(IntakeService) private readonly intakeService: IntakeService,
@@ -106,6 +110,68 @@ export class SiteController {
     @Body() body: CreateBookableServiceInput,
   ) {
     return this.brandSiteSetup.createBookableService(businessId, body);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard)
+  @Get('businesses/:businessId/domains')
+  getCustomDomain(@Param('businessId') businessId: string) {
+    return this.customDomains.getDomainStatus(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/domains')
+  connectCustomDomain(
+    @Param('businessId') businessId: string,
+    @Body() body: { domain?: string },
+  ) {
+    return this.customDomains.connectDomain(businessId, body?.domain ?? '');
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/domains/verify')
+  verifyCustomDomain(@Param('businessId') businessId: string) {
+    return this.customDomains.verifyDomain(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Delete('businesses/:businessId/domains')
+  removeCustomDomain(@Param('businessId') businessId: string) {
+    return this.customDomains.removeDomain(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/website/import')
+  importExternalWebsite(
+    @Param('businessId') businessId: string,
+    @Body() body: { url?: string; persist?: boolean },
+  ) {
+    return this.websiteImporter.importWebsite(businessId, body?.url ?? '', { persist: body?.persist });
+  }
+
+  @UseGuards(PublicRateLimitGuard)
+  @PublicRateLimit(120, 60_000)
+  @Public('Custom-domain host-to-slug resolution for Next.js edge middleware (verified domains only)')
+  @Get('domains/resolve')
+  async resolveCustomDomain(@Query('host') host?: string) {
+    if (!host?.trim()) throw new BadRequestException('host query parameter is required');
+    const resolved = await this.customDomains.resolveVerifiedHost(host);
+    if (!resolved) throw new NotFoundException('Custom domain not verified');
+    return resolved;
+  }
+
+  @UseGuards(PublicRateLimitGuard)
+  @PublicRateLimit(120, 60_000)
+  @Public('Caddy on_demand TLS ask check — returns 200 strictly for verified tenant custom domains')
+  @Get('domains/tls-allow')
+  async allowCustomDomainTls(@Query('domain') domain?: string) {
+    if (!domain?.trim()) throw new BadRequestException('domain query parameter is required');
+    const resolved = await this.customDomains.resolveVerifiedHost(domain);
+    if (!resolved) throw new NotFoundException('Domain not authorized for TLS');
+    return { allowed: true, domain: resolved.domain };
   }
 
   // FU-SITE-ANALYTICS-REVENUE-SCOPE (D-100, D-234; security review M2): each

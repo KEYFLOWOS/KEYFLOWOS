@@ -210,10 +210,13 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
   storefront: {
     brand_generate_logo: 'write',
     brand_setup_kit: 'write',
+    domain_connect_and_verify: 'write',
     inventory_adjust_stock: 'write',
     inventory_transfer_stock: 'write',
     site_configure_and_publish: 'write',
     site_create_bookable_service: 'write',
+    website_generate_embeds: 'read',
+    website_import_existing: 'write',
   },
   // SWP-CENSUS-GENOME (P84): BlueprintController.update requires settings write; KeyflowCommandController.createNote requires ai write
   // SWP-CENSUS-V1-B (P90): OnboardingConciergeController.saveOnboardingStep requires settings write

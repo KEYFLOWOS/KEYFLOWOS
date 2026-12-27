@@ -346,7 +346,10 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   // 16 -> 17: GET storefront/public/:slug/gateways (G6PUB-R3-STORE-ORDER-DOORS). The storefront's
   // gateway ids, names and currencies only (the invoice pay page's public list, PaymentsService.
   // getAvailableGateways), for a store that is on (getPublicStorefront 404s otherwise); rate limited.
-  'modules/site/site.controller.ts': 17,
+  // 17 -> 19 (Wave 2 Custom Domains): GET site/domains/resolve (edge Host-to-slug lookup for
+  // verified custom domains only; 404 otherwise) and GET site/domains/tls-allow (Caddy on_demand
+  // TLS ask check, 200 strictly for verified tenant domains); both rate limited.
+  'modules/site/site.controller.ts': 19,
   'modules/social/social.controller.ts': 5,
   'modules/subscriptions/subscriptions.controller.ts': 2,
   'modules/templates/templates.controller.ts': 2,

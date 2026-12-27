@@ -104,6 +104,8 @@ export const GRAPH_ACTION_TOOL_MODULES: ReadonlyArray<readonly [string, Canonica
   ['store_', 'storefront'],
   ['brand_', 'storefront'],
   ['site_', 'storefront'],
+  ['domain_', 'storefront'],
+  ['website_', 'storefront'],
   ['lead_form_', 'crm'],
   ['inventory_', 'storefront'],
   ['suppliers_', 'storefront'],

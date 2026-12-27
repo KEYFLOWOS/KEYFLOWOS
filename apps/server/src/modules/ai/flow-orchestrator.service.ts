@@ -116,6 +116,8 @@ import { GovernanceService } from '../governance/governance.service';
 import { RetainerService } from '../retainers/retainer.service';
 import { PortalService } from '../portal/portal.service';
 import { BrandSiteSetupService } from '../site/brand-site-setup.service';
+import { CustomDomainService } from '../site/custom-domain.service';
+import { ExternalWebsiteImporterService } from '../site/external-website-importer.service';
 import { LeadFormsService } from '../lead-forms/lead-forms.service';
 
 /**
@@ -9277,6 +9279,73 @@ ${triage.standingContext}`;
             embedHtml: `<iframe src="${widgetPath}" width="100%" height="540" style="border:0;border-radius:12px" loading="lazy" title="${form.name.replace(/"/g, '&quot;')}"></iframe>`,
           };
         });
+      }
+
+      case 'domain_connect_and_verify': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const domainSvc = this.moduleRef.get(CustomDomainService, { strict: false });
+          if (!domainSvc) throw new Error('CustomDomainService unavailable');
+          const op = String(a.action ?? 'status').toLowerCase();
+          if (op === 'connect') {
+            if (typeof a.domain !== 'string' || !a.domain.trim()) {
+              throw new Error('domain is required when action is connect');
+            }
+            return domainSvc.connectDomain(businessId, a.domain);
+          }
+          if (op === 'verify') {
+            return domainSvc.verifyDomain(businessId);
+          }
+          if (op === 'remove') {
+            return domainSvc.removeDomain(businessId);
+          }
+          return (await domainSvc.getDomainStatus(businessId)) ?? { status: 'not_configured', domain: null };
+        });
+      }
+
+      case 'website_import_existing': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const importerSvc = this.moduleRef.get(ExternalWebsiteImporterService, { strict: false });
+          if (!importerSvc) throw new Error('ExternalWebsiteImporterService unavailable');
+          if (typeof a.url !== 'string' || !a.url.trim()) {
+            throw new Error('url is required');
+          }
+          const applyToBrand = a.applyToBrand !== false;
+          return importerSvc.importWebsite(businessId, a.url, { persist: applyToBrand });
+        });
+      }
+
+      case 'website_generate_embeds': {
+        const biz = await this.prisma.client.business.findFirst({
+          where: { id: businessId, deletedAt: null },
+          select: { id: true, slug: true, primaryColor: true, metaData: true },
+        });
+        if (!biz) throw new Error('Business not found');
+        const slug = biz.slug || biz.id;
+        const theme = args.theme === 'light' ? 'light' : 'dark';
+        const color = encodeURIComponent(biz.primaryColor || '#f97316');
+        const base = (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || '').replace(/\/$/, '');
+        const storefrontPath = `/book/${encodeURIComponent(slug)}`;
+        const bookingUrl = `${base}/widgets/booking/${encodeURIComponent(slug)}?theme=${theme}&primary=${color}`;
+        const cartUrl = `${base}/widgets/cart/${encodeURIComponent(slug)}?theme=${theme}&primary=${color}`;
+        const formId = typeof args.formId === 'string' && args.formId.trim() ? args.formId.trim() : null;
+        const formUrl = formId ? `${base}/widgets/form/${encodeURIComponent(formId)}?theme=${theme}&primary=${color}` : null;
+        const meta = (biz.metaData && typeof biz.metaData === 'object' ? biz.metaData : {}) as Record<string, unknown>;
+        const sf = (meta.storefront && typeof meta.storefront === 'object' ? meta.storefront : {}) as Record<string, unknown>;
+        const customDomain = typeof sf.customDomain === 'string' && sf.customDomainVerified === true ? sf.customDomain : null;
+
+        return {
+          storefrontPath,
+          storefrontUrl: `${base}${storefrontPath}`,
+          customDomain,
+          bookingWidgetUrl: bookingUrl,
+          cartWidgetUrl: cartUrl,
+          formWidgetUrl: formUrl,
+          bookingEmbedHtml: `<iframe src="${bookingUrl}" width="100%" height="600" style="border:0;border-radius:16px" loading="lazy" title="Book Online"></iframe>`,
+          cartEmbedHtml: `<iframe src="${cartUrl}" width="100%" height="700" style="border:0;border-radius:16px" loading="lazy" title="Shop Online"></iframe>`,
+          formEmbedHtml: formUrl
+            ? `<iframe src="${formUrl}" width="100%" height="540" style="border:0;border-radius:12px" loading="lazy" title="Contact Form"></iframe>`
+            : null,
+        };
       }
 
       default:

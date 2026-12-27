@@ -160,6 +160,9 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'site_configure_and_publish',
   'site_create_bookable_service',
   'lead_form_create_and_embed',
+  'domain_connect_and_verify',
+  'website_import_existing',
+  'website_generate_embeds',
   // Settings: the team, the business profile and its documents, onboarding.
   'people_assign_task',
   'people_list',

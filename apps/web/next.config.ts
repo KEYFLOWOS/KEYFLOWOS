@@ -293,16 +293,32 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const upstream = process.env.KEYFLOW_API_INTERNAL_URL?.trim() || "http://localhost:3001";
-    return [
-      {
-        source: "/site/presence/directory",
-        destination: `${upstream}/site/presence/directory`,
-      },
-      {
-        source: "/__api/:path*",
-        destination: `${upstream}/:path*`,
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          missing: [
+            {
+              type: "host",
+              value:
+                "(localhost|127\\.0\\.0\\.1|keyflowos\\.com|www\\.keyflowos\\.com|.*\\.keyflowos\\.com|.*\\.ts\\.net|.*\\.vercel\\.app|.*\\.replit\\.dev)(?::\\d+)?",
+            },
+          ],
+          destination: "/custom-domain",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/site/presence/directory",
+          destination: `${upstream}/site/presence/directory`,
+        },
+        {
+          source: "/__api/:path*",
+          destination: `${upstream}/:path*`,
+        },
+      ],
+      fallback: [],
+    };
   },
   async headers() {
     const configuredApiOrigin = (() => {

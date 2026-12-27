@@ -8,6 +8,7 @@ import { SectionCard } from "@/components/ui/section-card";
 import { AccordionGroup, AccordionSection } from "./accordion-section";
 import { LaunchAdvisor } from "./launch-advisor";
 import { StoreSettings } from "./store-settings";
+import { CustomDomainPanel } from "./custom-domain-panel";
 import { WidgetEmbedPanel } from "./widget-embed-panel";
 import { TrustConversionChecklist } from "./trust-conversion-checklist";
 import { PublishChangelog } from "./publish-changelog";
@@ -408,8 +409,19 @@ export function LaunchMode({
             />
           </AccordionSection>
           <AccordionSection
+            title="Custom Domain & SSL"
+            subtitle="Connect your own domain with live DNS verification and auto-HTTPS"
+            icon={Globe}
+            accentColor={pc}
+          >
+            <CustomDomainPanel
+              businessId={businessId}
+              domain={storefrontConfig?.customDomain || ""}
+            />
+          </AccordionSection>
+          <AccordionSection
             title="Embed Widgets"
-            subtitle="Add booking, cart & payment forms to any website"
+            subtitle="Add booking, product cart & website CTA links to any site"
             icon={Code}
             accentColor={pc}
           >

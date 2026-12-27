@@ -1,5 +1,10 @@
-# KEYFLOWOS production edge — automatic HTTPS via Caddy.
-# DNS needed: A records for keyflowos.com, api.keyflowos.com, livekit.keyflowos.com → VPS IP.
+# KEYFLOWOS production edge — automatic HTTPS via Caddy (including on-demand TLS for verified tenant custom domains).
+# DNS needed: A records for keyflowos.com, api.keyflowos.com, livekit.keyflowos.com, custom.keyflowos.com → VPS IP.
+{
+    on_demand_tls {
+        ask http://api:3001/site/domains/tls-allow
+    }
+}
 
 {$DOMAIN} {
     encode zstd gzip
@@ -28,4 +33,20 @@
 # directly to the VPS — open those ports in the firewall too.
 {$LIVEKIT_DOMAIN} {
     reverse_proxy livekit:7880
+}
+
+# Verified tenant custom domains (CNAME -> custom.keyflowos.com) with automatic Let's Encrypt on-demand TLS.
+# Caddy only issues a certificate if GET http://api:3001/site/domains/tls-allow?domain=<host> returns 200.
+https:// {
+    tls {
+        on_demand
+    }
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+    reverse_proxy web:5000
 }
