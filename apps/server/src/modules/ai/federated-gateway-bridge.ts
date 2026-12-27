@@ -326,6 +326,13 @@ export async function* streamViaFederatedAdapter(
   yield { type: 'done' };
 }
 
+function stripToolsFromRequest(request: GatewayRequest): GatewayRequest {
+  const { tools: _strippedTools, toolChoice: _strippedToolChoice, ...withoutTools } = request;
+  void _strippedTools;
+  void _strippedToolChoice;
+  return withoutTools;
+}
+
 export async function callOllamaWithToolsRetry<T>(
   request: GatewayRequest,
   run: (effectiveRequest: GatewayRequest) => Promise<T>,
@@ -334,7 +341,7 @@ export async function callOllamaWithToolsRetry<T>(
     return await run(request);
   } catch (err: unknown) {
     if (request.tools && request.tools.length > 0 && isOllamaToolsUnsupportedError(err)) {
-      return await run({ ...request, tools: undefined, toolChoice: undefined });
+      return await run(stripToolsFromRequest(request));
     }
     throw err;
   }
@@ -352,7 +359,7 @@ export async function* streamOllamaWithToolsRetry(
     }
   } catch (err: unknown) {
     if (!yieldedAny && request.tools && request.tools.length > 0 && isOllamaToolsUnsupportedError(err)) {
-      yield* run({ ...request, tools: undefined, toolChoice: undefined });
+      yield* run(stripToolsFromRequest(request));
       return;
     }
     throw err;
