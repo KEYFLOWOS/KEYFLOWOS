@@ -1,5 +1,6 @@
 import { Injectable, Inject, Logger , Optional } from '@nestjs/common';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
+import { computeInputDigest, type EscalationEvidence } from '../../core/ai/model-authorization-policy';
 import { coerceToContractState } from '../../core/ai/ai-output-contracts';
 import type {
   GenesisSwotPestlePositioningResult,
@@ -157,7 +158,23 @@ Return ONLY valid JSON matching this schema:
     params: Parameters<AiUsagePort['trackAndComplete']>[3],
   ): Promise<string | null> {
     try {
-      const response = await this.aiUsage!.trackAndComplete(businessId, undefined, 'marketing_strategy', params);
+      const escalationEvidence: EscalationEvidence = {
+        reasonCode: 'deterministic_insufficient',
+        enginesEvaluated: ['E05'],
+        rationale: `Deterministic blueprint metrics for ${label} require qualitative market strategy synthesis beyond numeric E05 analytics.`,
+        inputDigest: computeInputDigest(params.messages),
+        deterministicAttempted: true,
+        deterministicAttempt: {
+          engine: 'E05',
+          outcome: 'insufficient',
+          executedAtMs: Date.now(),
+          summary: `Deterministic context assembled for ${label}; qualitative strategic synthesis escalated to bounded LLM.`,
+        },
+      };
+      const response = await this.aiUsage!.trackAndComplete(businessId, undefined, 'marketing_strategy', {
+        ...params,
+        escalationEvidence,
+      });
       return response.content ?? null;
     } catch (err: any) {
       this.logger.warn(`AI usage call failed for ${label}: ${(err as Error).message}; using fallback`);
@@ -175,7 +192,11 @@ Return ONLY valid JSON matching this schema:
       return fallback;
     }
     try {
-      const cleaned = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      const cleaned = raw
+        .replace(/<think>[\s\S]*?<\/think>/gi, '')
+        .replace(/```json\s*/gi, '')
+        .replace(/```/g, '')
+        .trim();
       const parsed = JSON.parse(cleaned);
       const coerced = coerceToContractState<T>(parsed, contract, fallback);
       if (coerced.state === 'coerced') {

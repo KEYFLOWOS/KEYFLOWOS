@@ -877,6 +877,58 @@ export class KeyCortexGenomeBridgeService {
       confidence: opp.confidence,
     };
   }
+
+  /**
+   * Wave D4 — Scheduled outcome learning window sweep.
+   * Closes mature ACCEPTED/APPLIED recommendation outcomes whose observation window has
+   * elapsed so real pre-vs-post impact deltas calibrate GenomeOutcomeLearningService.
+   */
+  async sweepDueRecommendationOutcomes(
+    businessId: string,
+    windowDays = 7,
+    maxPerRun = 20,
+  ): Promise<{ ran: boolean; checked: number; closed: number; failed: number }> {
+    if (!this.outcomeService) {
+      return { ran: false, checked: 0, closed: 0, failed: 0 };
+    }
+    const maybeHelper = this.outcomeService as unknown as {
+      closeDueObservationWindows?: (
+        bizId: string,
+        days?: number,
+        limit?: number,
+      ) => Promise<{ checked: number; closed: number; failed: number }>;
+    };
+    if (typeof maybeHelper.closeDueObservationWindows === 'function') {
+      const res = await maybeHelper.closeDueObservationWindows(businessId, windowDays, maxPerRun);
+      return { ran: true, ...res };
+    }
+
+    const boundedDays = Math.max(1, Math.min(90, Math.trunc(windowDays)));
+    const cutoff = new Date(Date.now() - boundedDays * 24 * 60 * 60 * 1000);
+    const due = await this.prisma.client.genomeRecommendationOutcome.findMany({
+      where: {
+        businessId,
+        decision: { in: ['ACCEPTED', 'APPLIED'] },
+        observedAt: null,
+        decidedAt: { lte: cutoff },
+      },
+      orderBy: { decidedAt: 'asc' },
+      take: Math.max(1, Math.min(50, maxPerRun)),
+      select: { id: true },
+    });
+
+    let closed = 0;
+    let failed = 0;
+    for (const row of due) {
+      try {
+        await this.outcomeService.closeObservationWindow({ businessId, outcomeId: row.id });
+        closed += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+    return { ran: true, checked: due.length, closed, failed };
+  }
 }
 
 const isClaimObject = (value: unknown): value is Record<string, unknown> =>

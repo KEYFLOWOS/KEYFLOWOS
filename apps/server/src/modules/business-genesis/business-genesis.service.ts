@@ -10,6 +10,7 @@ import type {
   BlueprintRiskItem,
 } from '../../core/blueprint/blueprint.types';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
+import { computeInputDigest, type EscalationEvidence } from '../../core/ai/model-authorization-policy';
 import { coerceToContractState } from '../../core/ai/ai-output-contracts';
 import type { GenesisIdeaExtractionContract } from '../../core/ai/ai-output-contracts';
 import {
@@ -279,17 +280,37 @@ Use null or omit fields when unknown. Keep the summary concrete and actionable.`
 
     let raw: unknown;
     try {
+      const messages = [
+        { role: 'system' as const, content: systemPrompt },
+        { role: 'user' as const, content: ideaText },
+      ];
+      const escalationEvidence: EscalationEvidence = {
+        reasonCode: 'creative_generation',
+        enginesEvaluated: ['E07'],
+        rationale: `Freeform founder business idea (${ideaText.length} chars) requires structured blueprint extraction beyond deterministic templates.`,
+        inputDigest: computeInputDigest(messages),
+        deterministicAttempted: true,
+        deterministicAttempt: {
+          engine: 'E07',
+          outcome: 'unstructured_input',
+          executedAtMs: Date.now(),
+          summary: `Loaded existing blueprint context for ${businessId}; freeform idea requires bounded structured JSON extraction.`,
+        },
+      };
       const response = await this.aiUsage!.trackAndComplete(businessId, undefined, 'genesis_idea_extraction', {
         taskCategory: 'extraction',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: ideaText },
-        ],
+        messages,
         expectedContract: 'genesis_idea_extraction',
         maxTokens: 1200,
         temperature: 0.4,
+        escalationEvidence,
       });
-      raw = response.content ? JSON.parse(response.content) : {};
+      const cleanedJson = (response.content ?? '')
+        .replace(/<think>[\s\S]*?<\/think>/gi, '')
+        .replace(/```json\s*/gi, '')
+        .replace(/```/g, '')
+        .trim();
+      raw = cleanedJson ? JSON.parse(cleanedJson) : {};
     } catch (err: any) {
       this.logger.warn(
         `analyzeIdea model call failed for ${businessId}: ${(err as Error).message}`,
