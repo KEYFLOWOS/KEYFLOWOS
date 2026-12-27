@@ -8264,6 +8264,68 @@ export const FLOW_TOOLS: FlowTool[] = [
       },
     },
   },
+  {
+    name: 'growth_presence_audit',
+    description: 'Run a 100-point zero-AI deterministic readiness audit across Brand Kit, WCAG 2.2 contrast, Website publishing, Custom Domain DNS/SSL, Tracking Pixels, Social Connections, Lead Forms, Email Deliverability (SPF/DMARC/MX), and Schema.org JSON-LD.',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/store',
+    changedEntities: [],
+    followOnSuggestions: ['brand_generate_logo', 'site_configure_and_publish', 'domain_connect_and_verify', 'social_get_connect_links'],
+    parameters: {
+      type: 'object',
+      properties: {},
+      required: [],
+    },
+    outputSchema: {
+      type: 'object',
+      description: '100-point deterministic Brand, Website, Social, and Marketing readiness audit',
+      fields: {
+        score: { type: 'number', description: 'Composite score out of 100' },
+        grade: { type: 'string', description: 'Letter grade A-F' },
+        publicSiteUrl: { type: 'string', description: 'Active public website URL' },
+        nextBestActions: { type: 'array', description: 'Prioritized concrete fixes ranked by point impact' },
+      },
+    },
+  },
+  {
+    name: 'social_validate_and_utm',
+    description: 'Deterministically validate a social post against exact platform specs (character caps, X t.co 23-char URLs, hashtag ceilings, Instagram/TikTok media requirements) and optionally build a canonical UTM-tracked attribution URL (zero AI).',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/social',
+    changedEntities: [],
+    followOnSuggestions: ['social_create_post', 'social_publish_post'],
+    parameters: {
+      type: 'object',
+      properties: {
+        platforms: { type: 'array', items: { type: 'string' }, description: 'Target platforms: FACEBOOK, INSTAGRAM, LINKEDIN, TWITTER, TIKTOK' },
+        content: { type: 'string', description: 'Draft post copy to validate' },
+        mediaUrls: { type: 'array', items: { type: 'string' }, description: 'Optional media URLs attached to the post' },
+        utmBaseUrl: { type: 'string', description: 'Optional destination URL to attach canonical UTM parameters to' },
+        utmCampaign: { type: 'string', description: 'Optional UTM campaign name' },
+      },
+      required: ['platforms', 'content'],
+    },
+    outputSchema: {
+      type: 'object',
+      description: 'Platform spec validation results and optional UTM URLs',
+      fields: {
+        allValid: { type: 'boolean', description: 'Whether the post passes all targeted platform specs' },
+        results: { type: 'array', description: 'Per-platform weighted char count, hashtag count, and validation issues' },
+      },
+    },
+  },
 
 ];
 

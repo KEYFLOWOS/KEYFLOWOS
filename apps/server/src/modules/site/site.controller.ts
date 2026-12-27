@@ -906,6 +906,12 @@ export class SiteController {
     return this.caseStudyService.unpublish(businessId, caseStudyId, requestActor(req));
   }
 
+  @UseGuards(AuthGuard, BusinessGuard)
+  @Get('businesses/:businessId/growth-audit')
+  getGrowthPresenceAudit(@Param('businessId') businessId: string) {
+    return this.brandSiteSetup.runGrowthPresenceAudit(businessId);
+  }
+
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
   @Public('Public storefront published case studies listing')

@@ -1,6 +1,10 @@
-import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
+import * as dns from 'dns/promises';
 import type { Prisma } from '@keyflow/db';
 import {
+  buildOrganizationJsonLd,
+  computeGrowthPresenceAudit,
+  deriveAccessibleBrandTokens,
   normalizeHexColor,
   synthesizeBrandKit,
   validateTrackingPixels,
@@ -11,6 +15,11 @@ import {
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { SiteService } from './site.service';
+
+export interface EmailDnsResolverLike {
+  resolveTxt(hostname: string): Promise<string[][]>;
+  resolveMx(hostname: string): Promise<Array<{ exchange: string; priority: number }>>;
+}
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$/;
 const SAFE_HTTP_URL_RE = /^https?:\/\/[^\s<>"']+$/i;
@@ -120,10 +129,15 @@ function sanitizeOptionalWebUrl(value: string | null | undefined, field: string)
 
 @Injectable()
 export class BrandSiteSetupService {
+  private readonly emailDnsResolver: EmailDnsResolverLike;
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(SiteService) private readonly siteService: SiteService,
-  ) {}
+    @Optional() emailDnsResolver?: EmailDnsResolverLike,
+  ) {
+    this.emailDnsResolver = emailDnsResolver ?? dns;
+  }
 
   async generateLogo(businessId: string, input: GenerateLogoInput) {
     const business = await this.prisma.client.business.findFirst({
@@ -165,6 +179,7 @@ export class BrandSiteSetupService {
       primaryColor: kit.primaryColor,
       secondaryColor: kit.secondaryColor,
       accentColor: kit.accentColor,
+      accessibleTokens: deriveAccessibleBrandTokens(kit.primaryColor),
       fontPairing: kit.fontPairing,
       logoDataUri: kit.logoDataUri,
       faviconDataUri: kit.faviconDataUri,
@@ -381,6 +396,158 @@ export class BrandSiteSetupService {
       ...service,
       currency,
       publicBookingPath: business.slug ? `/book/${business.slug}` : null,
+    };
+  }
+
+  /**
+   * LC-D40a: Live DNS check for SPF, DMARC, and MX records on a custom domain (0 AI tokens).
+   */
+  async checkEmailDeliverabilityDns(rawDomain: string): Promise<{
+    domain: string;
+    hasSpf: boolean;
+    hasDmarc: boolean;
+    hasMx: boolean;
+    spfRecord: string | null;
+    dmarcRecord: string | null;
+  }> {
+    const domain = rawDomain
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/\/.*$/, '')
+      .replace(/\.+$/, '');
+
+    const [txtRoot, txtDmarc, mxRecords] = await Promise.all([
+      this.emailDnsResolver.resolveTxt(domain).catch(() => [] as string[][]),
+      this.emailDnsResolver.resolveTxt(`_dmarc.${domain}`).catch(() => [] as string[][]),
+      this.emailDnsResolver.resolveMx(domain).catch(() => [] as Array<{ exchange: string; priority: number }>),
+    ]);
+
+    const flatRoot = txtRoot.map((parts) => parts.join(''));
+    const flatDmarc = txtDmarc.map((parts) => parts.join(''));
+    const spfRecord = flatRoot.find((r) => /^v=spf1\b/i.test(r.trim())) ?? null;
+    const dmarcRecord = flatDmarc.find((r) => /^v=dmarc1\b/i.test(r.trim())) ?? null;
+
+    return {
+      domain,
+      hasSpf: Boolean(spfRecord),
+      hasDmarc: Boolean(dmarcRecord),
+      hasMx: mxRecords.length > 0,
+      spfRecord,
+      dmarcRecord,
+    };
+  }
+
+  /**
+   * LC-D40a: Full 100-point deterministic audit across Brand, WCAG contrast, Website,
+   * Custom Domain, Tracking Pixels, Social Connections, Lead Forms, and Email Deliverability (0 AI tokens).
+   */
+  async runGrowthPresenceAudit(businessId: string) {
+    const [business, serviceCount, productCount, connectedSocialCount, activeLeadFormCount] = await Promise.all([
+      this.prisma.client.business.findFirst({
+        where: { id: businessId, deletedAt: null },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          storeEnabled: true,
+          logoUrl: true,
+          primaryColor: true,
+          tagline: true,
+          description: true,
+          email: true,
+          phone: true,
+          website: true,
+          facebook: true,
+          instagram: true,
+          twitter: true,
+          linkedin: true,
+          tiktok: true,
+          youtube: true,
+          whatsapp: true,
+          gmailEmail: true,
+          gmailAccessToken: true,
+          metaData: true,
+        },
+      }),
+      this.prisma.client.service.count({ where: { businessId } }),
+      this.prisma.client.product.count({ where: { businessId, deletedAt: null, isActive: true } }),
+      this.prisma.client.socialConnection.count({ where: { businessId, status: 'CONNECTED' } }),
+      this.prisma.client.leadForm.count({ where: { businessId, deletedAt: null, isActive: true } }),
+    ]);
+
+    if (!business) throw new NotFoundException('Business not found');
+
+    const meta = (business.metaData && typeof business.metaData === 'object' ? business.metaData : {}) as Record<string, unknown>;
+    const sf = (meta.storefront && typeof meta.storefront === 'object' ? meta.storefront : {}) as Record<string, unknown>;
+    const brandKit = (sf.brandKit && typeof sf.brandKit === 'object' ? sf.brandKit : {}) as Record<string, unknown>;
+    const seo = (sf.seo && typeof sf.seo === 'object' ? sf.seo : {}) as Record<string, unknown>;
+    const tracking = (sf.tracking && typeof sf.tracking === 'object' ? sf.tracking : {}) as Record<string, unknown>;
+    const domainCfg = (sf.customDomainConfig && typeof sf.customDomainConfig === 'object' ? sf.customDomainConfig : {}) as Record<string, unknown>;
+
+    const customDomain = typeof sf.customDomain === 'string' && sf.customDomain.trim() ? sf.customDomain.trim() : null;
+    const customDomainVerified = domainCfg.status === 'verified' || sf.customDomainVerified === true;
+
+    const emailDns = customDomain ? await this.checkEmailDeliverabilityDns(customDomain) : null;
+
+    const profileSocialUrls = [
+      business.facebook,
+      business.instagram,
+      business.twitter,
+      business.linkedin,
+      business.tiktok,
+      business.youtube,
+      business.whatsapp,
+    ].filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
+
+    const hasTrackingPixel = Boolean(tracking.metaPixelId || tracking.ga4MeasurementId || tracking.tiktokPixelId);
+
+    const audit = computeGrowthPresenceAudit({
+      businessName: business.name,
+      slug: business.slug,
+      storeEnabled: business.storeEnabled,
+      logoUrl: business.logoUrl,
+      faviconUrl: typeof brandKit.faviconUrl === 'string' ? brandKit.faviconUrl : null,
+      primaryColor: business.primaryColor,
+      tagline: business.tagline,
+      description: business.description,
+      customDomain,
+      customDomainVerified,
+      metaTitle: typeof seo.metaTitle === 'string' ? seo.metaTitle : null,
+      metaDescription: typeof seo.metaDescription === 'string' ? seo.metaDescription : null,
+      hasTrackingPixel,
+      serviceOrProductCount: serviceCount + productCount,
+      connectedSocialOAuthCount: connectedSocialCount,
+      profileSocialLinksCount: profileSocialUrls.length,
+      activeLeadFormCount,
+      gmailConnected: Boolean(business.gmailEmail && business.gmailAccessToken),
+      emailDns,
+    });
+
+    const baseAppUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || 'https://keyflowos.com').replace(/\/$/, '');
+    const publicSiteUrl =
+      customDomain && customDomainVerified
+        ? `https://${customDomain}`
+        : business.slug
+          ? `${baseAppUrl}/book/${encodeURIComponent(business.slug)}`
+          : business.website || baseAppUrl;
+
+    return {
+      businessId: business.id,
+      businessName: business.name,
+      publicSiteUrl,
+      accessibleTokens: deriveAccessibleBrandTokens(business.primaryColor || '#F97316'),
+      emailDns,
+      organizationJsonLd: buildOrganizationJsonLd({
+        name: business.name,
+        url: publicSiteUrl,
+        logoUrl: business.logoUrl,
+        description: business.description || business.tagline,
+        email: business.email,
+        phone: business.phone,
+        sameAs: profileSocialUrls,
+      }),
+      ...audit,
     };
   }
 }

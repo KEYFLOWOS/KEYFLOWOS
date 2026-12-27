@@ -256,3 +256,80 @@ export function synthesizeBrandKit(input: SynthesizeBrandKitInput): SynthesizedB
     faviconDataUri: toSvgDataUri(faviconSvg),
   };
 }
+
+// ---------------------------------------------------------------------------
+// WCAG 2.2 Color Science & Accessible Brand Token Compiler (0 AI tokens)
+// ---------------------------------------------------------------------------
+
+export function parseHexColor(hex: string): { r: number; g: number; b: number } | null {
+  const cleaned = (hex || '').trim().replace(/^#/, '');
+  const expanded =
+    cleaned.length === 3
+      ? cleaned
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : cleaned;
+  if (!/^[0-9a-fA-F]{6}$/.test(expanded)) return null;
+  return {
+    r: parseInt(expanded.slice(0, 2), 16),
+    g: parseInt(expanded.slice(2, 4), 16),
+    b: parseInt(expanded.slice(4, 6), 16),
+  };
+}
+
+function srgbChannelToLinear(channel255: number): number {
+  const s = channel255 / 255;
+  return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+}
+
+/** W3C WCAG 2.2 relative luminance L in [0, 1]. */
+export function computeRelativeLuminance(hex: string): number | null {
+  const rgb = parseHexColor(hex);
+  if (!rgb) return null;
+  const r = srgbChannelToLinear(rgb.r);
+  const g = srgbChannelToLinear(rgb.g);
+  const b = srgbChannelToLinear(rgb.b);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** W3C WCAG 2.2 contrast ratio in [1, 21]. */
+export function computeContrastRatio(hexA: string, hexB: string): number | null {
+  const lA = computeRelativeLuminance(hexA);
+  const lB = computeRelativeLuminance(hexB);
+  if (lA === null || lB === null) return null;
+  const lighter = Math.max(lA, lB);
+  const darker = Math.min(lA, lB);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export interface AccessibleBrandTokens {
+  primaryColor: string;
+  onPrimaryText: '#FFFFFF' | '#0C0A09';
+  contrastOnPrimary: number;
+  contrastOnLightSurface: number;
+  contrastOnDarkSurface: number;
+  wcagRatingOnPrimary: 'AAA' | 'AA' | 'AA_LARGE' | 'FAIL';
+  recommendedSurfaceMode: 'dark' | 'light';
+}
+
+export function deriveAccessibleBrandTokens(primaryHex: string): AccessibleBrandTokens {
+  const normalized = parseHexColor(primaryHex) ? primaryHex.trim().toUpperCase() : '#F97316';
+  const onWhite = computeContrastRatio(normalized, '#FFFFFF') ?? 1;
+  const onDark = computeContrastRatio(normalized, '#0C0A09') ?? 1;
+  const useWhiteText = onWhite >= onDark;
+  const bestContrast = Number(Math.max(onWhite, onDark).toFixed(2));
+  const wcagRatingOnPrimary: AccessibleBrandTokens['wcagRatingOnPrimary'] =
+    bestContrast >= 7 ? 'AAA' : bestContrast >= 4.5 ? 'AA' : bestContrast >= 3 ? 'AA_LARGE' : 'FAIL';
+
+  return {
+    primaryColor: normalized,
+    onPrimaryText: useWhiteText ? '#FFFFFF' : '#0C0A09',
+    contrastOnPrimary: bestContrast,
+    contrastOnLightSurface: Number(onWhite.toFixed(2)),
+    contrastOnDarkSurface: Number(onDark.toFixed(2)),
+    wcagRatingOnPrimary,
+    recommendedSurfaceMode: onDark >= onWhite ? 'dark' : 'light',
+  };
+}
+

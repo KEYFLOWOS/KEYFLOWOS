@@ -194,6 +194,7 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     assets_delete: 'write', assets_get: 'read', assets_list: 'read', assets_list_folders: 'read',
     assets_tag: 'write', assets_untag: 'write', assets_update: 'write',
     social_audit_connections: 'read', social_get_connect_links: 'read', social_sync_handles: 'write',
+    social_validate_and_utm: 'read',
   },
   expenses: {
     expenses_create: 'write', expenses_list: 'read', finance_create_bill: 'write',
@@ -218,6 +219,7 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     site_create_bookable_service: 'write',
     website_generate_embeds: 'read',
     website_import_existing: 'write',
+    growth_presence_audit: 'read',
   },
   // SWP-CENSUS-GENOME (P84): BlueprintController.update requires settings write; KeyflowCommandController.createNote requires ai write
   // SWP-CENSUS-V1-B (P90): OnboardingConciergeController.saveOnboardingStep requires settings write

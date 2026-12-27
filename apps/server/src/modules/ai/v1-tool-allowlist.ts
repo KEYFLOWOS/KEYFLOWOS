@@ -163,10 +163,12 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'domain_connect_and_verify',
   'website_import_existing',
   'website_generate_embeds',
+  'growth_presence_audit',
   // Social media setup, OAuth linking, publishing & email marketing (Wave 3 V1 graduation).
   'social_audit_connections',
   'social_get_connect_links',
   'social_sync_handles',
+  'social_validate_and_utm',
   'social_create_post',
   'social_get_analytics',
   'social_list_posts',

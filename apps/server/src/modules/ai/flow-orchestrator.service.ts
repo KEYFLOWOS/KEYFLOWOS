@@ -120,6 +120,8 @@ import { CustomDomainService } from '../site/custom-domain.service';
 import { ExternalWebsiteImporterService } from '../site/external-website-importer.service';
 import { SocialTokenRefreshService } from '../social/social-token-refresh.service';
 import { LeadFormsService } from '../lead-forms/lead-forms.service';
+import { validateSocialPostBatch, buildUtmUrl } from '@keyflow/shared';
+import { matchDeterministicGrowthFastPath, formatDeterministicFastPathReply } from './deterministic-growth-fast-path';
 
 /**
  * The risk register's fixed vocabularies, mirroring
@@ -2825,6 +2827,56 @@ export class FlowOrchestratorService implements OnModuleInit {
       envelope,
       userId, toolSight,
     );
+
+    // LC-D40a: Zero-AI Pre-Inference Fast-Path for clear read-only Brand, Website & Social commands.
+    // Strictly gated by `selectedTools` AND `executeTool`'s memberScopeRefusal so RBAC, JobRole envelopes,
+    // and V1 allowlists remain 100% enforced.
+    const fastPathMatch = matchDeterministicGrowthFastPath(message);
+    if (fastPathMatch && selectedTools.some((t) => t.function.name === fastPathMatch.toolName)) {
+      try {
+        const fastCallId = `fastpath_${fastPathMatch.toolName}_${Date.now()}`;
+        const fastToolResult = await this.executeTool(
+          businessId,
+          fastPathMatch.toolName,
+          fastPathMatch.args,
+          fastCallId,
+          undefined,
+          chatToolAction({
+            surface: 'CHAT',
+            principalUserId: userId ?? null,
+            crew,
+            sourceId: fastCallId,
+            sessionId: effectiveSessionId,
+            toolSight,
+            ...(envelope && !userId ? { staffBridge: true } : {}),
+          }, fastPathMatch.toolName, server),
+        );
+        if (fastToolResult.success && fastToolResult.result && typeof fastToolResult.result === 'object') {
+          return {
+            reply: formatDeterministicFastPathReply(
+              fastPathMatch.toolName,
+              fastToolResult.result as Record<string, unknown>,
+            ),
+            toolCalls: [
+              {
+                id: fastCallId,
+                name: fastPathMatch.toolName,
+                arguments: fastPathMatch.args,
+                riskLevel: 'low',
+              },
+            ],
+            toolResults: [fastToolResult],
+            usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0, creditsUsed: 0 },
+          };
+        }
+      } catch (fpErr: unknown) {
+        this.logger.warn(
+          `Deterministic growth fast-path fallback for ${fastPathMatch.toolName}: ${
+            fpErr instanceof Error ? fpErr.message : String(fpErr)
+          }`,
+        );
+      }
+    }
 
     let systemPrompt: string;
     if (detectedRole && detectedRole !== 'general') {
@@ -9414,6 +9466,42 @@ ${triage.standingContext}`;
             },
           });
         });
+      }
+
+      case 'growth_presence_audit': {
+        const setupSvc = this.moduleRef.get(BrandSiteSetupService, { strict: false });
+        if (!setupSvc) throw new Error('BrandSiteSetupService unavailable');
+        return setupSvc.runGrowthPresenceAudit(businessId);
+      }
+
+      case 'social_validate_and_utm': {
+        const platforms = Array.isArray(args.platforms)
+          ? args.platforms.filter((p: unknown): p is string => typeof p === 'string' && p.trim().length > 0)
+          : ['INSTAGRAM', 'LINKEDIN', 'TWITTER'];
+        const content = typeof args.content === 'string' ? args.content : '';
+        const mediaUrls = Array.isArray(args.mediaUrls)
+          ? args.mediaUrls.filter((u: unknown): u is string => typeof u === 'string' && u.trim().length > 0)
+          : [];
+        const validation = validateSocialPostBatch(platforms, content, mediaUrls);
+        let utmLinks: Record<string, string> | undefined;
+        if (typeof args.utmBaseUrl === 'string' && args.utmBaseUrl.trim()) {
+          const campaign =
+            typeof args.utmCampaign === 'string' && args.utmCampaign.trim() ? args.utmCampaign.trim() : 'organic_social';
+          utmLinks = {};
+          for (const p of platforms) {
+            utmLinks[p.toUpperCase()] = buildUtmUrl({
+              baseUrl: args.utmBaseUrl.trim(),
+              source: p.toLowerCase(),
+              medium: 'social',
+              campaign,
+            });
+          }
+        }
+        return {
+          computedDeterministically: true,
+          ...validation,
+          ...(utmLinks ? { utmLinks } : {}),
+        };
       }
 
       default:

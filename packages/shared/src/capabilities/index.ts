@@ -8,3 +8,6 @@ export * from './adaptive-workspace';
 export * from './custom-order-validator';
 export * from './governance-screeners';
 export * from './brand-logo-synthesizer';
+export * from './social-spec-compiler';
+export * from './marketing-math-engine';
+export * from './site-seo-compiler';

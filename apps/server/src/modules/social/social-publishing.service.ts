@@ -1,5 +1,6 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
+import { validateSocialPostForPlatform } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SocialConnectionsService } from './social-connections.service';
 import { BasePublisher, PublishResult, RecentPost } from './publishers/base-publisher';
@@ -73,6 +74,21 @@ export class SocialPublishingService {
           platform: connection.platform,
           success: false,
           error: `No publisher available for platform: ${connection.platform}`,
+        });
+        continue;
+      }
+
+      // LC-D40a: Deterministic pre-publish platform spec guard (0 AI, fails fast before external HTTP).
+      const validation = validateSocialPostForPlatform(connection.platform, post.content, postMediaUrls);
+      if (!validation.valid) {
+        const errorSummary = validation.issues
+          .filter((i) => i.severity === 'error')
+          .map((i) => i.message)
+          .join(' ');
+        results.push({
+          platform: connection.platform,
+          success: false,
+          error: errorSummary || `Post violates ${connection.platform} platform specification`,
         });
         continue;
       }
