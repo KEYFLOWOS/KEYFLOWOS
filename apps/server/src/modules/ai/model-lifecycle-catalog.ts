@@ -50,6 +50,9 @@ function unverified(provider: AiProvider, modelId: string): ModelLifecycleEntry 
 
 export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.freeze([
   // OpenAI — chat, embeddings, audio
+  unverified('openai', 'gpt-4.1'),
+  unverified('openai', 'gpt-4.1-mini'),
+  unverified('openai', 'gpt-4.1-nano'),
   unverified('openai', 'gpt-4o'),
   unverified('openai', 'gpt-4o-mini'),
   unverified('openai', 'text-embedding-3-small'),
@@ -60,14 +63,19 @@ export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.fr
   unverified('openai', 'whisper-1'),
 
   // Anthropic
+  unverified('anthropic', 'claude-sonnet-4-6'),
+  unverified('anthropic', 'claude-haiku-4-5'),
   unverified('anthropic', 'claude-3-5-sonnet-20241022'),
   unverified('anthropic', 'claude-3-5-haiku-20241022'),
 
   // Google (Gemini)
+  unverified('google', 'gemini-2.5-flash'),
   unverified('google', 'gemini-2.0-flash'),
   unverified('google', 'gemini-2.5-pro'),
 
   // xAI (Grok)
+  unverified('xai', 'grok-3'),
+  unverified('xai', 'grok-3-mini'),
   unverified('xai', 'grok-2'),
   unverified('xai', 'grok-2-mini'),
 
