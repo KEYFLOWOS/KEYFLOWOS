@@ -1,0 +1,42 @@
+{
+  "schema": "keyflowos.mistake-and-drift-ledger.v1",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27T15:40:00-04:00",
+  "policy": {
+    "purpose": "Accumulate mistakes, DNA drift, CI flakes, and structural violations across layers, then resolve them in a single compacted Audit -> Fix -> Prove sweep PR instead of flooding the Merge Queue with micro-PRs.",
+    "sweepCadence": "daily-or-on-threshold",
+    "batchThreshold": 5,
+    "wipCapMaxOpenPrs": 6,
+    "humanApprovalRequiredForProdDeploy": true
+  },
+  "layers": [
+    "constitution-and-ci",
+    "server-core-and-ai",
+    "web-ui-and-3d",
+    "database-and-schema",
+    "connectors-and-mesh",
+    "voice-and-compute-sidecars"
+  ],
+  "entries": [
+    {
+      "id": "MDL-001",
+      "layer": "constitution-and-ci",
+      "kind": "merge-queue-bottleneck",
+      "severity": "high",
+      "status": "MITIGATING",
+      "detectedAt": "2026-12-27",
+      "summary": "ORCH-03 was manual-only and stale needs-conflict-resolution labels blocked 12 CLEAN PRs.",
+      "remediation": "Scheduled ORCH-03 (*/30 * * * *) + auto-label hygiene in ORCH-02 + batch Mistake & Drift Ledger sweeps."
+    },
+    {
+      "id": "MDL-002",
+      "layer": "server-core-and-ai",
+      "kind": "hub-file-contention",
+      "severity": "medium",
+      "status": "QUEUED_FOR_SWEEP",
+      "detectedAt": "2026-12-27",
+      "summary": "Parallel PRs collide on ai.module.ts, client.ts, and ENFORCEMENT-AND-RD-LEDGER.json.",
+      "remediation": "Merge PR #771 (DM-09A client.ts shatter) and split ai.module.ts into domain sub-modules in next sweep."
+    }
+  ]
+}
