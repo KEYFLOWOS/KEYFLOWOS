@@ -15,9 +15,9 @@ export interface CrmAiContactIntelHost {
   readonly prisma: PrismaService;
   readonly aiUsage: AiUsageService;
   readonly db: PrismaService['client'];
-  findContactNotes(args: Prisma.ContactNoteFindManyArgs): Promise<any[]>;
-  findContactEvents(args: Prisma.ContactEventFindManyArgs): Promise<any[]>;
-  createContactNote?(args: Prisma.ContactNoteCreateArgs): Promise<any>;
+  findContactNotes(args: Prisma.ContactNoteFindManyArgs): ReturnType<PrismaService['client']['contactNote']['findMany']>;
+  findContactEvents(args: Prisma.ContactEventFindManyArgs): ReturnType<PrismaService['client']['contactEvent']['findMany']>;
+  createContactNote?(args: Prisma.ContactNoteCreateArgs): Promise<unknown>;
   contactWhere(businessId: string, scope: ContactScope): Prisma.ContactWhereInput;
   sanitizeAiInput(input: string, maxLen?: number): string;
   parseJson(content: string): Record<string, unknown>;
@@ -145,7 +145,7 @@ ${fenceUntrusted('inbound_message', openTasksRaw) || 'None'}`;
         revenueImpact: parsed.revenueImpact ?? 'low',
         creditsUsed: result.usage?.creditsUsed ?? 1,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('Contact summary failed', error);
       throw error;
     }
@@ -262,13 +262,13 @@ ${fenceUntrusted('inbound_message', notes.slice(0, 8).map(n => `- ${n.body.subst
         recommendation: parsed.recommendation ?? '',
         creditsUsed: result.usage?.creditsUsed ?? 1,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('AI lead scoring failed', error);
       throw error;
     }
   }
 
-  async analyzeNote(businessId: string, contactId: string, noteBody: string, noteId?: string) {
+  async analyzeNote(businessId: string, contactId: string, noteBody: string, _noteId?: string) {
     const sanitizedNoteBody = this.host.sanitizeAiInput(noteBody, 5000);
     const contact = await this.host.db.contact.findFirst({
       where: contactWhereWithId(businessId, contactId),
@@ -343,7 +343,7 @@ Respond in valid JSON:
         summary: parsed.summary ?? '',
         creditsUsed: result.usage?.creditsUsed ?? 1,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('Note intelligence failed', error);
       throw error;
     }
@@ -430,7 +430,7 @@ Respond in valid JSON:
         summary: parsed.summary ?? '',
         creditsUsed: result.usage?.creditsUsed ?? 2,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('Churn detection failed', error);
       throw error;
     }
@@ -575,7 +575,7 @@ Respond in valid JSON:
         currentTags: contact.tags ?? [],
         creditsUsed: result.usage?.creditsUsed ?? 1,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('AI tag suggestion failed', error);
       throw error;
     }
@@ -645,7 +645,6 @@ Respond in valid JSON:
     const overdueInvoices = invoices.filter(i => i.status === 'OVERDUE');
     const openQuotes = quotes.filter(q => ['DRAFT', 'SENT'].includes(q.status));
     const openTasks = tasks.filter(t => t.status === 'OPEN');
-    const overdueTasks = openTasks.filter(t => t.dueDate && new Date(t.dueDate) < now);
 
     const fencedProfile = fenceUntrusted(
       'inbound_message',
@@ -736,7 +735,7 @@ Be specific and reference actual data. Keep icebreakers relevant and professiona
         talkingPoints: Array.isArray(parsed.talkingPoints) ? parsed.talkingPoints : [],
         creditsUsed: result.usage?.creditsUsed ?? 2,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('Prep brief generation failed', error);
       throw error;
     }

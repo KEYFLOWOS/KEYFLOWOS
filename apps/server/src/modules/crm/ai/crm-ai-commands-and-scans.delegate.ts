@@ -25,9 +25,9 @@ export interface CrmAiCommandsAndScansHost {
   readonly timeline: CrmTimelineService;
   readonly crm: CrmService;
   readonly db: PrismaService['client'];
-  findContactNotes(args: Prisma.ContactNoteFindManyArgs): Promise<any[]>;
-  findContactEvents(args: Prisma.ContactEventFindManyArgs): Promise<any[]>;
-  createContactNote?(args: Prisma.ContactNoteCreateArgs): Promise<any>;
+  findContactNotes(args: Prisma.ContactNoteFindManyArgs): ReturnType<PrismaService['client']['contactNote']['findMany']>;
+  findContactEvents(args: Prisma.ContactEventFindManyArgs): ReturnType<PrismaService['client']['contactEvent']['findMany']>;
+  createContactNote?(args: Prisma.ContactNoteCreateArgs): Promise<{ id: string }>;
   contactWhere(businessId: string, scope: ContactScope): Prisma.ContactWhereInput;
   sanitizeAiInput(input: string, maxLen?: number): string;
   parseJson(content: string): Record<string, unknown>;
@@ -163,7 +163,7 @@ export class CrmAiCommandsAndScansDelegate {
         totalResults: contacts.length,
         creditsUsed: result.usage?.creditsUsed ?? 1,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('NL search failed', error);
       throw error;
     }
@@ -428,9 +428,9 @@ export class CrmAiCommandsAndScansDelegate {
         default:
           return { success: false, message: `Action "${action}" must be handled on the frontend`, data: null };
       }
-    } catch (error: any) {
-      this.host.logger.error(`[CRM AI] executeAiCommand failed: ${error.message}`, error.stack);
-      return { success: false, message: error.message ?? 'Command execution failed', data: null };
+    } catch (error: unknown) {
+      this.host.logger.error(`[CRM AI] executeAiCommand failed: ${(error instanceof Error ? error.message : String(error))}`, error instanceof Error ? error.stack : undefined);
+      return { success: false, message: (error instanceof Error ? error.message : String(error)) ?? 'Command execution failed', data: null };
     }
   }
 
@@ -818,7 +818,7 @@ Respond in valid JSON:
         contactName: name,
         creditsUsed: result.usage?.creditsUsed ?? 2,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error('Follow-up draft generation failed', error);
       throw error;
     }

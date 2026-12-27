@@ -685,7 +685,6 @@ Items: ${(quote.items ?? []).map((i: any) => `${i.description} ($${Number(i.tota
 
     const totalContacts = contacts.length;
     const contactsWithQuotes = new Set(quotes.map(q => q.contactId).filter(Boolean)).size;
-    const contactsWithInvoices = new Set(invoices.map(i => i.contactId).filter(Boolean)).size;
     const paidInvoices = invoices.filter(i => i.status === 'PAID');
     const contactsWithPayments = new Set(paidInvoices.map(i => i.contactId).filter(Boolean)).size;
     const quotesConvertedToInvoice = quotes.filter(q => q.invoiceId).length;
