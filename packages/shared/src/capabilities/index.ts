@@ -7,3 +7,4 @@ export * from './archetype-packs';
 export * from './adaptive-workspace';
 export * from './custom-order-validator';
 export * from './governance-screeners';
+export * from './brand-logo-synthesizer';

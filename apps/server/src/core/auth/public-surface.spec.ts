@@ -331,7 +331,9 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   //                    (successes are once-an-hour routine and would bury the
   //                    ledger; a failure is what a replayed token looks like).
   'modules/identity/identity.controller.ts': 12,
-  'modules/lead-forms/lead-forms.controller.ts': 1,
+  // LeadFormsController: POST public/lead-forms/:formId/submit (rate-limited + honeypot)
+  // and GET public/lead-forms/:formId (rate-limited read of active form definition for /widgets/form/:formId embeds).
+  'modules/lead-forms/lead-forms.controller.ts': 2,
   'modules/livekit/livekit.controller.ts': 1,
   'modules/marketplace/marketplace-public.controller.ts': 1,
   'modules/payments/payments.controller.ts': 11,

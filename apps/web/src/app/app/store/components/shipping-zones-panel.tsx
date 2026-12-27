@@ -254,9 +254,9 @@ export function ShippingZonesPanel({ businessId }: { businessId: string }) {
               { label: "Zone Name", key: "name" as const, placeholder: "e.g., Caribbean Region", type: "text" },
               { label: "Countries (comma-separated)", key: "countries" as const, placeholder: "TT, JM, BB", type: "text" },
               { label: "Regions (comma-separated)", key: "regions" as const, placeholder: "e.g., Port of Spain, Kingston", type: "text" },
-              { label: "Base Fee (TTD)", key: "baseFee" as const, placeholder: "25.00", type: "number" },
-              { label: "Per Kg Rate (TTD)", key: "perKgRate" as const, placeholder: "5.00", type: "number" },
-              { label: "Free Shipping Above (TTD)", key: "freeAbove" as const, placeholder: "500", type: "number" },
+              { label: "Base Fee", key: "baseFee" as const, placeholder: "25.00", type: "number" },
+              { label: "Per Kg Rate", key: "perKgRate" as const, placeholder: "5.00", type: "number" },
+              { label: "Free Shipping Above", key: "freeAbove" as const, placeholder: "500", type: "number" },
               { label: "Estimated Delivery Days", key: "estimatedDays" as const, placeholder: "3", type: "number" },
               { label: "Carrier Name", key: "carrier" as const, placeholder: "e.g., TTPost, FedEx", type: "text" },
             ].map(({ label, key, placeholder, type }) => (

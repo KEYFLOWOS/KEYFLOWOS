@@ -25,6 +25,13 @@ import { QualificationService } from './qualification.service';
 import { StorefrontConversionService } from './storefront-conversion.service';
 import { CustomerReferralService } from './customer-referral.service';
 import { CaseStudyService } from './case-study.service';
+import {
+  BrandSiteSetupService,
+  type ConfigureWebsiteInput,
+  type CreateBookableServiceInput,
+  type GenerateLogoInput,
+  type SetupBrandKitInput,
+} from './brand-site-setup.service';
 import { PaymentsService } from '../payments/payments.service';
 import {
   STOREFRONT_CHECKOUT_METHODS,
@@ -50,6 +57,7 @@ function requestActor(req: Request): { id?: string; role?: string } | undefined 
 export class SiteController {
   constructor(
     @Inject(SiteService) private readonly siteService: SiteService,
+    @Inject(BrandSiteSetupService) private readonly brandSiteSetup: BrandSiteSetupService,
     @Inject(StoreOrderService) private readonly storeOrderService: StoreOrderService,
     @Inject(PromoCodeService) private readonly promoCodeService: PromoCodeService,
     @Inject(IntakeService) private readonly intakeService: IntakeService,
@@ -59,6 +67,46 @@ export class SiteController {
     @Inject(PaymentsService) private readonly paymentsService: PaymentsService,
     @Inject(StorefrontConversionService) private readonly conversionService: StorefrontConversionService,
   ) {}
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/brand/generate-logo')
+  generateBrandLogo(
+    @Param('businessId') businessId: string,
+    @Body() body: GenerateLogoInput,
+  ) {
+    return this.brandSiteSetup.generateLogo(businessId, body ?? {});
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Put('businesses/:businessId/brand-kit')
+  setupBrandKit(
+    @Param('businessId') businessId: string,
+    @Body() body: SetupBrandKitInput,
+  ) {
+    return this.brandSiteSetup.setupBrandKit(businessId, body ?? {});
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/website/setup')
+  configureAndPublishWebsite(
+    @Param('businessId') businessId: string,
+    @Body() body: ConfigureWebsiteInput,
+  ) {
+    return this.brandSiteSetup.configureAndPublishWebsite(businessId, body ?? {});
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/website/services')
+  createWebsiteBookableService(
+    @Param('businessId') businessId: string,
+    @Body() body: CreateBookableServiceInput,
+  ) {
+    return this.brandSiteSetup.createBookableService(businessId, body);
+  }
 
   // FU-SITE-ANALYTICS-REVENUE-SCOPE (D-100, D-234; security review M2): each
   // row's revenue and orders are withheld from a member without revenue read.

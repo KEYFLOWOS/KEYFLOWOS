@@ -1,6 +1,7 @@
 import { getApiBase } from "@/lib/api-base";
 import type { Metadata, ResolvingMetadata } from "next";
 import { PresenceTracker } from "../../_lib/PresenceTracker";
+import { StorefrontTrackingPixels } from "./components/storefront-tracking-pixels";
 
 const API_BASE = getApiBase();
 
@@ -56,14 +57,17 @@ export async function generateMetadata(
 
   const sfConfig = await fetchStorefrontConfig(slug);
   const seo = sfConfig?.seo as { metaTitle?: string; metaDescription?: string; ogImage?: string; socialImage?: string } | undefined;
+  const brandKit = sfConfig?.brandKit as { faviconUrl?: string } | undefined;
 
   const title = seo?.metaTitle || `${biz.name} | Book Online`;
   const description = seo?.metaDescription || biz.tagline || `Book an appointment with ${biz.name} online.`;
   const ogImage = seo?.ogImage || seo?.socialImage || biz.logoUrl;
+  const faviconUrl = brandKit?.faviconUrl || biz.logoUrl || undefined;
 
   return {
     title,
     description,
+    ...(faviconUrl ? { icons: { icon: faviconUrl } } : {}),
     openGraph: {
       title,
       description,
@@ -82,10 +86,20 @@ export async function generateMetadata(
 
 export default async function BookingLayout({ params, children }: Props) {
   const { slug } = await params;
-  const biz = await fetchBusiness(slug);
+  const [biz, sfConfig] = await Promise.all([fetchBusiness(slug), fetchStorefrontConfig(slug)]);
+  const tracking = (sfConfig?.tracking ?? {}) as {
+    metaPixelId?: string;
+    ga4MeasurementId?: string;
+    tiktokPixelId?: string;
+  };
   return (
     <>
       <PresenceTracker businessId={biz?.id ?? null} />
+      <StorefrontTrackingPixels
+        metaPixelId={tracking.metaPixelId}
+        ga4MeasurementId={tracking.ga4MeasurementId}
+        tiktokPixelId={tracking.tiktokPixelId}
+      />
       {children}
     </>
   );

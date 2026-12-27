@@ -115,6 +115,8 @@ import { SupplierService } from '../supplier/supplier.service';
 import { GovernanceService } from '../governance/governance.service';
 import { RetainerService } from '../retainers/retainer.service';
 import { PortalService } from '../portal/portal.service';
+import { BrandSiteSetupService } from '../site/brand-site-setup.service';
+import { LeadFormsService } from '../lead-forms/lead-forms.service';
 
 /**
  * The risk register's fixed vocabularies, mirroring
@@ -9131,6 +9133,149 @@ ${triage.standingContext}`;
           actorRole: String(args.actorRole ?? ''),
           ...(args.amount !== undefined ? { amount: Number(args.amount) } : {}),
           ...(args.discountPct !== undefined ? { discountPct: Number(args.discountPct) } : {}),
+        });
+      }
+
+      case 'brand_generate_logo': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const setupSvc = this.moduleRef.get(BrandSiteSetupService, { strict: false });
+          if (!setupSvc) throw new Error('BrandSiteSetupService unavailable');
+          return setupSvc.generateLogo(businessId, {
+            businessName: typeof a.businessName === 'string' ? a.businessName : undefined,
+            industry: typeof a.industry === 'string' ? a.industry : undefined,
+            tagline: typeof a.tagline === 'string' ? a.tagline : undefined,
+            style: a.style,
+            primaryColor: typeof a.primaryColor === 'string' ? a.primaryColor : undefined,
+            secondaryColor: typeof a.secondaryColor === 'string' ? a.secondaryColor : undefined,
+            accentColor: typeof a.accentColor === 'string' ? a.accentColor : undefined,
+            fontPairing: a.fontPairing,
+            persist: a.persist !== false,
+          });
+        });
+      }
+
+      case 'brand_setup_kit': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const setupSvc = this.moduleRef.get(BrandSiteSetupService, { strict: false });
+          if (!setupSvc) throw new Error('BrandSiteSetupService unavailable');
+          const hasSocial = ['facebook', 'instagram', 'twitter', 'linkedin', 'tiktok', 'youtube', 'whatsapp'].some(
+            (k) => a[k] !== undefined,
+          );
+          const hasTracking = ['metaPixelId', 'ga4MeasurementId', 'tiktokPixelId'].some((k) => a[k] !== undefined);
+          return setupSvc.setupBrandKit(businessId, {
+            logoUrl: a.logoUrl,
+            faviconUrl: a.faviconUrl,
+            tagline: a.tagline,
+            description: a.description,
+            primaryColor: a.primaryColor,
+            secondaryColor: a.secondaryColor,
+            accentColor: a.accentColor,
+            fontPairing: a.fontPairing,
+            website: a.website,
+            ...(hasSocial
+              ? {
+                  socialLinks: {
+                    facebook: a.facebook,
+                    instagram: a.instagram,
+                    twitter: a.twitter,
+                    linkedin: a.linkedin,
+                    tiktok: a.tiktok,
+                    youtube: a.youtube,
+                    whatsapp: a.whatsapp,
+                  },
+                }
+              : {}),
+            ...(hasTracking
+              ? {
+                  tracking: {
+                    metaPixelId: a.metaPixelId,
+                    ga4MeasurementId: a.ga4MeasurementId,
+                    tiktokPixelId: a.tiktokPixelId,
+                  },
+                }
+              : {}),
+          });
+        });
+      }
+
+      case 'site_configure_and_publish': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const setupSvc = this.moduleRef.get(BrandSiteSetupService, { strict: false });
+          if (!setupSvc) throw new Error('BrandSiteSetupService unavailable');
+          const hasSeo = a.metaTitle !== undefined || a.metaDescription !== undefined || a.ogImage !== undefined;
+          const hasTracking = a.metaPixelId !== undefined || a.ga4MeasurementId !== undefined || a.tiktokPixelId !== undefined;
+          return setupSvc.configureAndPublishWebsite(businessId, {
+            slug: typeof a.slug === 'string' ? a.slug : undefined,
+            publish: typeof a.publish === 'boolean' ? a.publish : true,
+            themeModel: typeof a.themeModel === 'string' ? a.themeModel : undefined,
+            heroTitle: typeof a.heroTitle === 'string' ? a.heroTitle : undefined,
+            heroSubtitle: typeof a.heroSubtitle === 'string' ? a.heroSubtitle : undefined,
+            ctaLabel: typeof a.ctaLabel === 'string' ? a.ctaLabel : undefined,
+            ...(hasSeo
+              ? {
+                  seo: {
+                    metaTitle: a.metaTitle,
+                    metaDescription: a.metaDescription,
+                    ogImage: a.ogImage,
+                  },
+                }
+              : {}),
+            ...(hasTracking
+              ? {
+                  tracking: {
+                    metaPixelId: a.metaPixelId,
+                    ga4MeasurementId: a.ga4MeasurementId,
+                    tiktokPixelId: a.tiktokPixelId,
+                  },
+                }
+              : {}),
+          });
+        });
+      }
+
+      case 'site_create_bookable_service': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const setupSvc = this.moduleRef.get(BrandSiteSetupService, { strict: false });
+          if (!setupSvc) throw new Error('BrandSiteSetupService unavailable');
+          return setupSvc.createBookableService(businessId, {
+            name: String(a.name ?? ''),
+            description: typeof a.description === 'string' ? a.description : undefined,
+            durationMins: a.durationMins !== undefined ? Number(a.durationMins) : undefined,
+            price: Number(a.price),
+            currency: typeof a.currency === 'string' ? a.currency : undefined,
+            bufferMins: a.bufferMins !== undefined ? Number(a.bufferMins) : undefined,
+          });
+        });
+      }
+
+      case 'lead_form_create_and_embed': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const leadFormsSvc = this.moduleRef.get(LeadFormsService, { strict: false });
+          if (!leadFormsSvc) throw new Error('LeadFormsService unavailable');
+          const fields: Array<{ name: string; label: string; type: string; required: boolean }> = [
+            { name: 'firstName', label: 'Full Name', type: 'text', required: true },
+            { name: 'email', label: 'Email', type: 'email', required: true },
+          ];
+          if (a.includePhone !== false) fields.push({ name: 'phone', label: 'Phone', type: 'tel', required: false });
+          if (a.includeCompany === true) fields.push({ name: 'company', label: 'Company', type: 'text', required: false });
+          if (a.includeMessage !== false) fields.push({ name: 'notes', label: 'How can we help?', type: 'textarea', required: false });
+
+          const form = await leadFormsSvc.createForm({
+            businessId,
+            name: String(a.name ?? 'Contact Us').trim() || 'Contact Us',
+            description: typeof a.description === 'string' ? a.description : undefined,
+            fields,
+            settings: {
+              submitLabel: typeof a.submitLabel === 'string' && a.submitLabel.trim() ? a.submitLabel.trim() : 'Submit',
+            },
+          });
+          const widgetPath = `/widgets/form/${form.id}`;
+          return {
+            id: form.id,
+            name: form.name,
+            widgetPath,
+            embedHtml: `<iframe src="${widgetPath}" width="100%" height="540" style="border:0;border-radius:12px" loading="lazy" title="${form.name.replace(/"/g, '&quot;')}"></iframe>`,
+          };
         });
       }
 

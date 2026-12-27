@@ -73,6 +73,14 @@ export class LeadFormsController {
     return this.leadForms.toggleActive(businessId, id);
   }
 
+  @UseGuards(PublicRateLimitGuard)
+  @PublicRateLimit(60, 60_000)
+  @Public('Public customer lead-form read endpoint for /widgets/form/:formId embeds')
+  @Get('public/lead-forms/:formId')
+  getPublicForm(@Param('formId') formId: string) {
+    return this.leadForms.getPublicForm(formId);
+  }
+
   @UseGuards(PublicRateLimitGuard, HoneypotGuard)
   @PublicRateLimit(5, 60_000)
   @Honeypot('_hp', 'website_url', 'company_url')

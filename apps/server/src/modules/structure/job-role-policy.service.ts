@@ -129,6 +129,7 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     deals_mark_won: 'write', deals_move_stage: 'write', deals_pipeline_velocity: 'read',
     deals_update: 'write',
     // FU-SECRET-READS-PORTAL-INTEGRATION (P145): PortalController.listAccess requires crm:read
+    lead_form_create_and_embed: 'write',
     portal_list_access: 'read',
     tag_contact: 'write',
   },
@@ -206,7 +207,14 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
   automations: {},
   // inventory_adjust_stock / inventory_transfer_stock: POST marketplace inventory/adjust and
   // inventory/transfer require storefront write (SWEEP-P0-SCOPES, browser sweep BUG-015)
-  storefront: { inventory_adjust_stock: 'write', inventory_transfer_stock: 'write' },
+  storefront: {
+    brand_generate_logo: 'write',
+    brand_setup_kit: 'write',
+    inventory_adjust_stock: 'write',
+    inventory_transfer_stock: 'write',
+    site_configure_and_publish: 'write',
+    site_create_bookable_service: 'write',
+  },
   // SWP-CENSUS-GENOME (P84): BlueprintController.update requires settings write; KeyflowCommandController.createNote requires ai write
   // SWP-CENSUS-V1-B (P90): OnboardingConciergeController.saveOnboardingStep requires settings write
   // SWP-CENSUS-KEY-B (P109, Ruling B2): KeyCortexGoalsController write routes require ai write

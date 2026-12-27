@@ -152,9 +152,14 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'reconcile_run_auto_match',
   'reconcile_sweep_statements',
   'reports_generate',
-  // Your page.
+  // Your page, brand kit, logo, website setup, and lead capture.
   'apply_storefront_recommendation',
   'draft_storefront_copy',
+  'brand_generate_logo',
+  'brand_setup_kit',
+  'site_configure_and_publish',
+  'site_create_bookable_service',
+  'lead_form_create_and_embed',
   // Settings: the team, the business profile and its documents, onboarding.
   'people_assign_task',
   'people_list',
