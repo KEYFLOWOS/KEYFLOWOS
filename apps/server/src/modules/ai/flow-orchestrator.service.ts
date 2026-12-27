@@ -118,6 +118,7 @@ import { PortalService } from '../portal/portal.service';
 import { BrandSiteSetupService } from '../site/brand-site-setup.service';
 import { CustomDomainService } from '../site/custom-domain.service';
 import { ExternalWebsiteImporterService } from '../site/external-website-importer.service';
+import { SocialTokenRefreshService } from '../social/social-token-refresh.service';
 import { LeadFormsService } from '../lead-forms/lead-forms.service';
 
 /**
@@ -5885,12 +5886,18 @@ ${triage.standingContext}`;
 
       case 'social_create_post': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
+        const mediaUrls = Array.isArray(args.mediaUrls)
+          ? args.mediaUrls.filter((u: unknown): u is string => typeof u === 'string' && u.trim().length > 0)
+          : [];
+        const channelIds = Array.isArray(args.channelIds)
+          ? args.channelIds.filter((c: unknown): c is string => typeof c === 'string' && c.trim().length > 0)
+          : [];
         const post = await this.getSocial().createDraft(
           businessId,
           args.content,
-          [],
+          mediaUrls,
           args.scheduledFor ? new Date(args.scheduledFor).toISOString() : undefined,
-          [],
+          channelIds,
         );
         return { post, id: post.id };
               });
@@ -9346,6 +9353,67 @@ ${triage.standingContext}`;
             ? `<iframe src="${formUrl}" width="100%" height="540" style="border:0;border-radius:12px" loading="lazy" title="Contact Form"></iframe>`
             : null,
         };
+      }
+
+      case 'social_audit_connections': {
+        const refreshSvc = this.moduleRef.get(SocialTokenRefreshService, { strict: false });
+        if (!refreshSvc) throw new Error('SocialTokenRefreshService unavailable');
+        const readiness = await refreshSvc.getConnectionReadiness(businessId);
+        const biz = await this.prisma.client.business.findFirst({
+          where: { id: businessId, deletedAt: null },
+          select: {
+            facebook: true,
+            instagram: true,
+            twitter: true,
+            linkedin: true,
+            tiktok: true,
+            youtube: true,
+            whatsapp: true,
+          },
+        });
+        return {
+          ...readiness,
+          profileHandles: biz ?? {},
+        };
+      }
+
+      case 'social_get_connect_links': {
+        const refreshSvc = this.moduleRef.get(SocialTokenRefreshService, { strict: false });
+        if (!refreshSvc) throw new Error('SocialTokenRefreshService unavailable');
+        const readiness = await refreshSvc.getConnectionReadiness(businessId);
+        const requested = typeof args.platform === 'string' ? args.platform.trim().toUpperCase() : 'ALL';
+        const filtered =
+          requested && requested !== 'ALL'
+            ? readiness.platforms.filter((p) => p.platform === requested)
+            : readiness.platforms;
+        return {
+          setupRoute: '/app/social',
+          links: filtered.map((p) => ({
+            platform: p.platform,
+            connected: p.connected,
+            oauthCredentialsConfigured: p.oauthCredentialsConfigured,
+            connectEndpoint: p.connectEndpoint,
+            setupPath: p.setupPath,
+          })),
+        };
+      }
+
+      case 'social_sync_handles': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (a: Record<string, any>) => {
+          const setupSvc = this.moduleRef.get(BrandSiteSetupService, { strict: false });
+          if (!setupSvc) throw new Error('BrandSiteSetupService unavailable');
+          return setupSvc.setupBrandKit(businessId, {
+            socialLinks: {
+              ...(typeof a.facebook === 'string' ? { facebook: a.facebook } : {}),
+              ...(typeof a.instagram === 'string' ? { instagram: a.instagram } : {}),
+              ...(typeof a.twitter === 'string' ? { twitter: a.twitter } : {}),
+              ...(typeof a.linkedin === 'string' ? { linkedin: a.linkedin } : {}),
+              ...(typeof a.tiktok === 'string' ? { tiktok: a.tiktok } : {}),
+              ...(typeof a.youtube === 'string' ? { youtube: a.youtube } : {}),
+              ...(typeof a.whatsapp === 'string' ? { whatsapp: a.whatsapp } : {}),
+            },
+          });
+        });
       }
 
       default:

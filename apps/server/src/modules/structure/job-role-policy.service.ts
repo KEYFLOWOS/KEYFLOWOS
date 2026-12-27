@@ -193,6 +193,7 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
   content: {
     assets_delete: 'write', assets_get: 'read', assets_list: 'read', assets_list_folders: 'read',
     assets_tag: 'write', assets_untag: 'write', assets_update: 'write',
+    social_audit_connections: 'read', social_get_connect_links: 'read', social_sync_handles: 'write',
   },
   expenses: {
     expenses_create: 'write', expenses_list: 'read', finance_create_bill: 'write',

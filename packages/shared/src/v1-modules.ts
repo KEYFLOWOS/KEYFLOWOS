@@ -735,10 +735,8 @@ export const V1_HIDDEN_MODULES = [
       { name: 'lists', table: 'contact_lists', businessColumn: 'business_id' },
       { name: 'campaign_plans', table: 'marketing_campaign_plans', businessColumn: 'business_id' },
     ],
-    keyTools: [
-      'marketing_create_campaign', 'marketing_list_campaigns', 'marketing_send_campaign', 'marketing_update_campaign',
-      'draft_campaign_bundle', 'queue_campaign', 'comms_send_broadcast',
-    ],
+    // Graduated KEY tools to active V1 (Wave 3 owner ruling: end-to-end marketing & social setup via KEY).
+    keyTools: [],
   },
   {
     key: 'content',
@@ -762,7 +760,8 @@ export const V1_HIDDEN_MODULES = [
       { name: 'posts', table: 'social_posts', businessColumn: 'business_id', softDeleteColumn: 'deleted_at' },
       { name: 'connections', table: 'social_connections', businessColumn: 'business_id' },
     ],
-    keyTools: ['social_create_post', 'social_get_analytics', 'social_list_posts', 'social_publish_post', 'social_update_post'],
+    // Graduated KEY tools to active V1 (Wave 3 owner ruling: end-to-end social linking & publishing via KEY).
+    keyTools: [],
   },
   {
     key: 'community',

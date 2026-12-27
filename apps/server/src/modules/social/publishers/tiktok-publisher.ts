@@ -19,60 +19,30 @@ export class TikTokPublisher extends BasePublisher {
       }
 
       if (!mediaUrls || mediaUrls.length === 0) {
-        return await this.publishTextPost(accessToken, content);
+        return {
+          platform: this.platform,
+          success: false,
+          error: 'TikTok requires a video (.mp4/.mov/.webm) or photo (.jpg/.jpeg/.png/.webp) media URL; text-only posts are not supported by TikTok.',
+        };
       }
 
-      const videoUrl = mediaUrls.find(u => /\.(mp4|mov|avi|webm)$/i.test(u));
-      const imageUrl = mediaUrls.find(u => /\.(jpg|jpeg|png|gif|webp)$/i.test(u));
+      const videoUrl = mediaUrls.find(u => /\.(mp4|mov|avi|webm)(?:$|[?#])/i.test(u));
+      const imageUrls = mediaUrls.filter(u => /\.(jpg|jpeg|png|gif|webp)(?:$|[?#])/i.test(u));
 
       if (videoUrl) {
         return await this.publishVideo(accessToken, content, videoUrl);
-      } else if (imageUrl) {
-        return await this.publishPhoto(accessToken, content, [imageUrl]);
+      } else if (imageUrls.length > 0) {
+        return await this.publishPhoto(accessToken, content, imageUrls);
       }
 
-      return await this.publishTextPost(accessToken, content);
-    } catch (err: unknown) {
-      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
-    }
-  }
-
-  private async publishTextPost(accessToken: string, content: string): Promise<PublishResult> {
-    const response = await fetch('https://open.tiktokapis.com/v2/post/publish/content/init/', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        post_info: {
-          title: content.slice(0, 150),
-          privacy_level: 'PUBLIC_TO_EVERYONE',
-          disable_comment: false,
-        },
-        source_info: {
-          source: 'PULL_FROM_URL',
-          video_url: '',
-        },
-      }),
-    });
-
-    const data = (await response.json()) as TikTokPublishResponse;
-
-    if (data.error?.code !== 'ok' && !response.ok) {
       return {
         platform: this.platform,
         success: false,
-        error: data.error?.message || `TikTok API error: ${response.status}`,
+        error: 'TikTok requires a supported video (.mp4/.mov/.webm) or photo (.jpg/.jpeg/.png/.webp) URL.',
       };
+    } catch (err: unknown) {
+      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
     }
-
-    return {
-      platform: this.platform,
-      success: true,
-      platformPostId: data.data?.publish_id,
-      publishedAt: new Date().toISOString(),
-    };
   }
 
   private async publishVideo(accessToken: string, content: string, videoUrl: string): Promise<PublishResult> {
@@ -99,11 +69,11 @@ export class TikTokPublisher extends BasePublisher {
 
     const data = (await response.json()) as TikTokPublishResponse;
 
-    if (data.error?.code !== 'ok' && !response.ok) {
+    if (!response.ok || (data.error?.code && data.error.code !== 'ok')) {
       return {
         platform: this.platform,
         success: false,
-        error: data.error?.message || `TikTok video publish error: ${response.status}`,
+        error: data.error?.message || `TikTok video publish error: ${data.error?.code || response.status}`,
       };
     }
 
@@ -137,11 +107,11 @@ export class TikTokPublisher extends BasePublisher {
 
     const data = (await response.json()) as TikTokPublishResponse;
 
-    if (data.error?.code !== 'ok' && !response.ok) {
+    if (!response.ok || (data.error?.code && data.error.code !== 'ok')) {
       return {
         platform: this.platform,
         success: false,
-        error: data.error?.message || `TikTok photo publish error: ${response.status}`,
+        error: data.error?.message || `TikTok photo publish error: ${data.error?.code || response.status}`,
       };
     }
 
