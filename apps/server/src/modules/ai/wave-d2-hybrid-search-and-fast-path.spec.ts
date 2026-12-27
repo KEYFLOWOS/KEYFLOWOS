@@ -21,7 +21,7 @@ const FULL_SNAPSHOT: PreInferenceSnapshotView = {
 };
 
 describe('Wave D2 — Live Hybrid Search Query Wiring, Turn N Recall & Pre-Inference Fast-Path', () => {
-  describe('1. buildPerceptionSection passes current user query to UnifiedMemoryRetrievalService (Engine E07)', () => {
+  describe('1. buildPerceptionSection preserves structured-store retrieval without duplicate semantic re-embedding', () => {
     function makePerceptionHarness(retrieveImpl: ReturnType<typeof vi.fn>) {
       const memory = { retrieveContextWithStatus: retrieveImpl };
       const prisma = {
@@ -44,7 +44,7 @@ describe('Wave D2 — Live Hybrid Search Query Wiring, Turn N Recall & Pre-Infer
       };
     }
 
-    it('forwards trimmed user query into retrieveContextWithStatus so Engine E07 BM25 + RRF activates', async () => {
+    it('omits query in buildPerceptionSection so structured stores are not filtered out or double-embedded, while respecting reflex skip', async () => {
       const retrieveContextWithStatus = vi.fn(async () => ({
         fragments: [],
         channels: [],
@@ -54,25 +54,10 @@ describe('Wave D2 — Live Hybrid Search Query Wiring, Turn N Recall & Pre-Infer
       const impl = (FlowOrchestratorService.prototype as any).buildPerceptionSection;
 
       await impl.call(harness, 'biz_d2', '  What is our VAT refund policy?  ', 'standard', 'user_owner');
-
       expect(retrieveContextWithStatus).toHaveBeenCalledTimes(1);
       const opts = (retrieveContextWithStatus.mock.calls[0] as any)[1];
-      expect(opts.query).toBe('What is our VAT refund policy?');
+      expect(opts.query).toBeUndefined();
       expect(opts.userId).toBe('user_owner');
-    });
-
-    it('omits query when input is whitespace-only while still respecting reflex skip', async () => {
-      const retrieveContextWithStatus = vi.fn(async () => ({
-        fragments: [],
-        channels: [],
-        degradedChannels: [],
-      }));
-      const harness = makePerceptionHarness(retrieveContextWithStatus);
-      const impl = (FlowOrchestratorService.prototype as any).buildPerceptionSection;
-
-      await impl.call(harness, 'biz_d2', '   ', 'standard', 'user_owner');
-      expect(retrieveContextWithStatus).toHaveBeenCalledTimes(1);
-      expect((retrieveContextWithStatus.mock.calls[0] as any)[1].query).toBeUndefined();
 
       // Reflex tier must still skip perception completely
       const reflexRes = await impl.call(harness, 'biz_d2', 'hi', 'reflex', 'user_owner');

@@ -1688,7 +1688,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         const { reader, sight } = await turnMemorySight({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
         const retrievalOpts = {
           ...(reader ? { userId: reader } : { sourceTypes: [...BUSINESS_WIDE_MEMORY_SOURCES] }),
-          ...(query?.trim() ? { query: query.trim() } : {}), limit: window + PROMPT_MEMORY_HEADROOM,
+          limit: window + PROMPT_MEMORY_HEADROOM,
           minRankScore: 0.5,
           documentExtractions: readsDocumentExtractions(sight, reader),
           readerContext: { reader, sight },
