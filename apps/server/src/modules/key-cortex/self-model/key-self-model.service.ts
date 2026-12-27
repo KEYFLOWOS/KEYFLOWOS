@@ -4,6 +4,7 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import {
@@ -32,6 +33,7 @@ import {
   KeySelfModelDiscoveryService,
   type DiscoveryOptions,
 } from './key-self-model-discovery.service';
+import { ConstitutionalRuntimeProbeService } from './constitutional-runtime-probe.service';
 
 type SnapshotWithChildren = Prisma.KeySelfModelSnapshotGetPayload<{
   include: { entities: true; edges: true; claims: true };
@@ -91,7 +93,8 @@ function toRecord(row: SnapshotWithChildren): SelfModelSnapshotRecord {
  * Enforces:
  *   - Immutable content-addressed snapshots (HISTORICAL | CURRENT | PROPOSED)
  *   - Atomic CURRENT -> HISTORICAL rollover with validTo closure (RD-022)
- *   - GEN-INV-02: Independent review receipt (reviewerId !== authorId, CI green, SHA match)
+ *   - EG-011: Strict PostgreSQL RLS (`withStrictTenantRls`) on TENANT-scoped queries/writes
+ *   - GEN-INV-02: Cryptographically verified independent review receipt (HMAC-SHA256)
  *   - GEN-INV-03: Zero unresolved CONFLICT claims before promotion
  */
 @Injectable()
@@ -100,7 +103,21 @@ export class KeySelfModelService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(KeySelfModelDiscoveryService)
     private readonly discovery: KeySelfModelDiscoveryService,
+    @Optional()
+    @Inject(ConstitutionalRuntimeProbeService)
+    private readonly runtimeProbes?: ConstitutionalRuntimeProbeService,
   ) {}
+
+  private runScopedTx<T>(
+    scope: SelfModelScope,
+    businessId: string | null,
+    fn: (tx: typeof this.prisma.client) => Promise<T>,
+  ): Promise<T> {
+    if (scope === 'TENANT' && businessId) {
+      return this.prisma.withStrictTenantRls(businessId, (tx) => fn(tx as typeof this.prisma.client));
+    }
+    return this.prisma.client.$transaction((tx) => fn(tx as unknown as typeof this.prisma.client));
+  }
 
   async discoverAndPersist(options: DiscoveryOptions): Promise<{
     snapshot: SelfModelSnapshotRecord;
@@ -111,7 +128,7 @@ export class KeySelfModelService {
     const scope = snapshotDraft.scope;
     const businessId = snapshotDraft.businessId;
 
-    const saved = await this.prisma.client.$transaction(async (tx) => {
+    const saved = await this.runScopedTx(scope, businessId, async (tx) => {
       const latest = await tx.keySelfModelSnapshot.findFirst({
         where: { scope, businessId },
         orderBy: { version: 'desc' },
@@ -324,14 +341,17 @@ export class KeySelfModelService {
   }
 
   /**
-   * Fail-closed promotion gate (GEN-INV-02 & GEN-INV-03):
+   * Fail-closed promotion gate (GEN-INV-02 & GEN-INV-03 & LC-NO-FALSE-GREEN):
    *   1. Rejects missing/self-reviewed/unconfirmed/mismatched IndependentReviewReceipt.
-   *   2. Rejects promotion if ANY unresolved CONFLICT epistemic claim exists.
-   *   3. Atomically archives prior CURRENT -> HISTORICAL and promotes PROPOSED -> CURRENT.
+   *   2. When `options.requireSignature` is true (always enforced on HTTP promote) or a
+   *      signature is supplied, enforces RFC 2104 HMAC-SHA256 verification and freshness.
+   *   3. Rejects promotion if ANY unresolved CONFLICT epistemic claim exists.
+   *   4. Atomically archives prior CURRENT -> HISTORICAL and promotes PROPOSED -> CURRENT.
    */
   async promoteVerifiedProposal(
     proposalId: string,
     receipt: IndependentReviewReceipt | null | undefined,
+    options?: { requireSignature?: boolean; signingKey?: string },
   ): Promise<SelfModelSnapshotRecord> {
     const row = await this.prisma.client.keySelfModelSnapshot.findUnique({
       where: { id: proposalId },
@@ -344,7 +364,13 @@ export class KeySelfModelService {
       throw new ConflictException(`Snapshot ${proposalId} is ${row.stateKind}, not PROPOSED`);
     }
 
-    const reviewCheck = verifyIndependentReviewReceipt(receipt, row.commitSha);
+    const requireSignature = Boolean(options?.requireSignature || receipt?.signature);
+    const signingKey = options?.signingKey ?? this.runtimeProbes?.getSigningKey();
+    const reviewCheck = verifyIndependentReviewReceipt(
+      receipt,
+      row.commitSha,
+      requireSignature ? { requireSignature: true, signingKey: signingKey ?? '' } : undefined,
+    );
     if (!reviewCheck.valid) {
       throw new ForbiddenException({
         code: 'INDEPENDENT_REVIEW_REQUIRED',
@@ -366,28 +392,32 @@ export class KeySelfModelService {
     }
 
     const now = new Date();
-    const promoted = await this.prisma.client.$transaction(async (tx) => {
-      const active = await tx.keySelfModelSnapshot.findFirst({
-        where: { scope: row.scope, businessId: row.businessId, stateKind: 'CURRENT' },
-        orderBy: { version: 'desc' },
-      });
-      if (active) {
-        await tx.keySelfModelSnapshot.update({
-          where: { id: active.id },
-          data: { stateKind: 'HISTORICAL', validTo: now },
+    const promoted = await this.runScopedTx(
+      row.scope as SelfModelScope,
+      row.businessId,
+      async (tx) => {
+        const active = await tx.keySelfModelSnapshot.findFirst({
+          where: { scope: row.scope, businessId: row.businessId, stateKind: 'CURRENT' },
+          orderBy: { version: 'desc' },
         });
-      }
-      return tx.keySelfModelSnapshot.update({
-        where: { id: row.id },
-        data: {
-          stateKind: 'CURRENT',
-          validFrom: now,
-          validTo: null,
-          verifiedReceipt: receipt as unknown as Prisma.InputJsonValue,
-        },
-        include: { entities: true, edges: true, claims: true },
-      });
-    });
+        if (active) {
+          await tx.keySelfModelSnapshot.update({
+            where: { id: active.id },
+            data: { stateKind: 'HISTORICAL', validTo: now },
+          });
+        }
+        return tx.keySelfModelSnapshot.update({
+          where: { id: row.id },
+          data: {
+            stateKind: 'CURRENT',
+            validFrom: now,
+            validTo: null,
+            verifiedReceipt: receipt as unknown as Prisma.InputJsonValue,
+          },
+          include: { entities: true, edges: true, claims: true },
+        });
+      },
+    );
 
     return toRecord(promoted);
   }
@@ -396,6 +426,16 @@ export class KeySelfModelService {
     scope: SelfModelScope = 'PLATFORM',
     businessId: string | null = null,
   ): Promise<SelfModelSnapshotRecord | null> {
+    if (scope === 'TENANT' && businessId) {
+      const row = await this.prisma.withStrictTenantRls(businessId, (tx) =>
+        (tx as unknown as typeof this.prisma.client).keySelfModelSnapshot.findFirst({
+          where: { scope, businessId, stateKind: 'CURRENT' },
+          orderBy: { version: 'desc' },
+          include: { entities: true, edges: true, claims: true },
+        }),
+      );
+      return row ? toRecord(row) : null;
+    }
     const row = await this.prisma.client.keySelfModelSnapshot.findFirst({
       where: { scope, businessId, stateKind: 'CURRENT' },
       orderBy: { version: 'desc' },
@@ -409,11 +449,18 @@ export class KeySelfModelService {
     businessId: string | null = null,
     limit = 20,
   ): Promise<Array<Omit<SelfModelSnapshotRecord, 'entities' | 'edges' | 'epistemicClaims'> & { summary: Record<string, unknown> }>> {
-    const rows = await this.prisma.client.keySelfModelSnapshot.findMany({
-      where: { scope, businessId },
-      orderBy: { version: 'desc' },
-      take: Math.min(Math.max(limit, 1), 100),
-    });
+    const queryRows = (client: typeof this.prisma.client) =>
+      client.keySelfModelSnapshot.findMany({
+        where: { scope, businessId },
+        orderBy: { version: 'desc' },
+        take: Math.min(Math.max(limit, 1), 100),
+      });
+    const rows =
+      scope === 'TENANT' && businessId
+        ? await this.prisma.withStrictTenantRls(businessId, (tx) =>
+            queryRows(tx as unknown as typeof this.prisma.client),
+          )
+        : await queryRows(this.prisma.client);
     return rows.map((row) => ({
       id: row.id,
       scope: row.scope as SelfModelScope,
@@ -444,12 +491,19 @@ export class KeySelfModelService {
   }): Promise<SelfModelSnapshotRecord[]> {
     const scope = params.scope ?? 'PLATFORM';
     const businessId = scope === 'TENANT' ? (params.businessId ?? null) : null;
-    const rows = await this.prisma.client.keySelfModelSnapshot.findMany({
-      where: { scope, businessId },
-      orderBy: { version: 'desc' },
-      take: 100,
-      include: { entities: true, edges: true, claims: true },
-    });
+    const queryRows = (client: typeof this.prisma.client) =>
+      client.keySelfModelSnapshot.findMany({
+        where: { scope, businessId },
+        orderBy: { version: 'desc' },
+        take: 100,
+        include: { entities: true, edges: true, claims: true },
+      });
+    const rows =
+      scope === 'TENANT' && businessId
+        ? await this.prisma.withStrictTenantRls(businessId, (tx) =>
+            queryRows(tx as unknown as typeof this.prisma.client),
+          )
+        : await queryRows(this.prisma.client);
     const records = rows.map(toRecord);
     return selectBitemporalSnapshots(records, {
       validAt: params.validAt,

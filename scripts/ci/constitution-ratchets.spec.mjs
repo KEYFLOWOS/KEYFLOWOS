@@ -203,6 +203,7 @@ test("EG-027 (Anti-Dead-Code Enforcement): RLS, LC-D40a, MeteredAiGatewayFacade 
   const callers = {
     withTenantRlsContext: [],
     withTenantRls: [],
+    withStrictTenantRls: [],
     assertMechanismSelection: [],
     meteredFacade: [],
     verifyDoubleEntryBalance: [],
@@ -220,6 +221,9 @@ test("EG-027 (Anti-Dead-Code Enforcement): RLS, LC-D40a, MeteredAiGatewayFacade 
     }
     if (!rel.endsWith("prisma.service.ts") && /\.withTenantRls\s*(?:<[^>]+>)?\s*\(/.test(code)) {
       callers.withTenantRls.push(rel);
+    }
+    if (!rel.endsWith("prisma.service.ts") && /\.withStrictTenantRls\s*(?:<[^>]+>)?\s*\(/.test(code)) {
+      callers.withStrictTenantRls.push(rel);
     }
     if (/\bassertMechanismSelection\s*\(/.test(code)) {
       callers.assertMechanismSelection.push(rel);
@@ -246,6 +250,7 @@ test("EG-027 (Anti-Dead-Code Enforcement): RLS, LC-D40a, MeteredAiGatewayFacade 
 
   assert.ok(callers.withTenantRlsContext.length >= 1, "EG-011: withTenantRlsContext must have >= 1 live production caller");
   assert.ok(callers.withTenantRls.length >= 1, "EG-011: PrismaService.withTenantRls must have >= 1 live production caller outside prisma.service.ts");
+  assert.ok(callers.withStrictTenantRls.length >= 1, "EG-011: PrismaService.withStrictTenantRls must have >= 1 live production caller outside prisma.service.ts");
   assert.ok(callers.assertMechanismSelection.length >= 1, "LC-D40a: assertMechanismSelection must have >= 1 live production caller");
   assert.ok(callers.meteredFacade.length >= 1, "EG-014: MeteredAiGatewayFacade must have >= 1 live production caller");
   assert.ok(callers.verifyDoubleEntryBalance.length >= 1, "EG-018: verifyDoubleEntryBalance must have >= 1 live production caller outside money-ledger.util.ts");

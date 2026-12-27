@@ -13,6 +13,10 @@
  *   - A receipt from an older commit SHA is marked STALE / DRIFTED, never VERIFIED.
  */
 
+import {
+  computeConstitutionalMechanismScores,
+  verifySignedRuntimeProbeReceipt,
+} from '../governance/evidence-validator';
 import type {
   ConstitutionClauseInput,
   ConstitutionalBindingSummary,
@@ -100,7 +104,7 @@ export function bindConstitutionalEvidence(
           `Deployed SHA ${ctx.deployedCommitSha} != active ${ctx.activeCommitSha}`;
       }
 
-      // Tier 4: Live runtime probe receipt matching exact activeCommitSha
+      // Tier 4: Live runtime probe receipt matching exact activeCommitSha (+ HMAC signature check when key present)
       const probe = ctx.runtimeProbes[clause.ruleId];
       if (!probe) {
         runtimeTier = 'UNVERIFIED';
@@ -109,11 +113,22 @@ export function bindConstitutionalEvidence(
         driftReason =
           driftReason ??
           `Runtime probe ${probe.probeId} SHA ${probe.commitSha} != active ${ctx.activeCommitSha}`;
-      } else if (probe.status === 'PASS') {
-        runtimeTier = 'VERIFIED';
-      } else {
+      } else if (probe.status !== 'PASS') {
         runtimeTier = 'DRIFTED';
         driftReason = `Runtime probe ${probe.probeId} FAILED on ${ctx.activeCommitSha}`;
+      } else if (ctx.signingKey) {
+        const sigCheck = verifySignedRuntimeProbeReceipt(probe, ctx.activeCommitSha, {
+          signingKey: ctx.signingKey,
+          nowIso: ctx.measuredAt,
+        });
+        if (sigCheck.valid) {
+          runtimeTier = 'VERIFIED';
+        } else {
+          runtimeTier = 'DRIFTED';
+          driftReason = `Runtime probe ${probe.probeId} signature invalid (${sigCheck.reasons.join(', ')})`;
+        }
+      } else {
+        runtimeTier = 'VERIFIED';
       }
     }
 
@@ -160,7 +175,7 @@ export function bindConstitutionalEvidence(
     });
   }
 
-  return {
+  const baseSummary: ConstitutionalBindingSummary = {
     totalClauses: clauses.length,
     activeCommitSha: ctx.activeCommitSha,
     deployedCommitSha: ctx.deployedCommitSha,
@@ -170,4 +185,11 @@ export function bindConstitutionalEvidence(
     unverifiedRuntimeRuleIds,
     bindings,
   };
+
+  baseSummary.mechanismCoverage = computeConstitutionalMechanismScores(baseSummary, clauses, {
+    compiledManifestVerified: ctx.compiledManifestVerified,
+    agentCompliancePct: ctx.agentCompliancePct,
+  });
+
+  return baseSummary;
 }

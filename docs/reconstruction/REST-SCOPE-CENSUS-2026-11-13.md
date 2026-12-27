@@ -1851,6 +1851,12 @@ Every other route is applied (above).
 | `KeyGenesisCognitionController.discover` | POST | `/api/cognition/self-model/discover` | exempt-guard | guard:AdminGuard (platform super-admin self-model discovery, D-291) |
 | `KeyGenesisCognitionController.promote` | POST | `/api/cognition/self-model/proposals/:proposalId/promote` | exempt-guard | guard:AdminGuard (platform super-admin fail-closed self-model proposal promotion, D-291 / GEN-INV-02) |
 
+### McpGovernanceController (`mcp-governance/mcp-governance.controller.ts`)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `McpGovernanceController.handleRpc` | POST | `/api/mcp-governance/rpc` | exempt-guard | guard:AdminGuard (platform super-admin inbound governed MCP JSON-RPC gateway, D-291) |
+
 ### KeyCortexController (`key-cortex/key-cortex.controller.ts`)
 
 | route | verb | path | disposition | reason |

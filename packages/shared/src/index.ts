@@ -17,3 +17,5 @@ export * from "./forge";
 export * from "./self-model";
 export * from "./living-memory";
 export * from "./harness";
+export * from "./governance";
+export * from "./agent-harness";

@@ -128,6 +128,7 @@ import { ForgeModule } from './modules/forge/forge.module';
 import { RiscModule } from './modules/risc/risc.module';
 import { DeterministicModule } from './core/deterministic/deterministic.module';
 import { SystemConvergenceModule } from './modules/system-convergence/system-convergence.module';
+import { McpGovernanceModule } from './modules/mcp-governance/mcp-governance.module';
 
 @Module({
   imports: [
@@ -270,6 +271,9 @@ import { SystemConvergenceModule } from './modules/system-convergence/system-con
 
     // Constitutional Continuous Convergence Engine — Read-only runtime epoch telemetry (CC-04)
     SystemConvergenceModule,
+
+    // Executable Living Constitution — Inbound Governed MCP Gateway (Wave E)
+    McpGovernanceModule,
 
     // AI Intelligence Layer — JARVIS-like conversational engine
     KeyCortexModule,
