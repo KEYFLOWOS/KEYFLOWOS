@@ -750,6 +750,7 @@ model Business {
   flowSignals           FlowSignal[]
   flowRoleSubscriptions FlowRoleSubscription[]
   productTierPrices     ProductTierPrice[]
+  keyUndoableActions    KeyUndoableAction[]
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -13319,4 +13320,24 @@ model WorkerDeviceSession {
   @@index([userId])
   @@index([membershipId])
   @@map("worker_device_sessions")
+}
+
+/// Durable, business-scoped undo records for KEY plan-queue actions (RR-MIGRATION-UNDO-TABLE, D-336).
+model KeyUndoableAction {
+  id              String    @id @default(cuid())
+  businessId      String    @map("business_id")
+  business        Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  actionType      String    @map("action_type")
+  entityType      String    @map("entity_type")
+  entityId        String    @map("entity_id")
+  originalPayload Json      @map("original_payload")
+  undoPayload     Json?     @map("undo_payload")
+  actorUserId     String?   @map("actor_user_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  expiresAt       DateTime  @map("expires_at")
+  undoneAt        DateTime? @map("undone_at")
+  undoneBy        String?   @map("undone_by")
+
+  @@index([businessId, expiresAt])
+  @@map("key_undoable_actions")
 }

@@ -1945,6 +1945,11 @@
       "prefix": "v72n_",
       "owner": "apps/server/test/cash-target.integration.test.ts",
       "packet": "V1-72 (RR-CASH-TARGET)"
+    },
+    {
+      "prefix": "v72i_",
+      "owner": "apps/server/test/rr-undo-table-migration.integration.test.ts",
+      "packet": "V1-72 (RR-MIGRATION-UNDO-TABLE)"
     }
   ],
   "pendingRenames": [],
