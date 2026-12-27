@@ -15,6 +15,7 @@
 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const SHARED_FOUNDATION_PREFIXES = [
@@ -186,7 +187,10 @@ export function computeConstructiveCacheKey({
 }
 
 function runCli() {
-  const baseRef = process.argv[2] || 'origin/main';
+  const args = process.argv.slice(2);
+  const writeGhaOutput = args.includes('--github-output');
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const baseRef = positional[0] || 'origin/main';
   const eventName = process.env.GITHUB_EVENT_NAME || 'pull_request';
   let files = [];
   try {
@@ -198,6 +202,19 @@ function runCli() {
     files = [];
   }
   const result = classifyChangedPaths(files, { eventName });
+  if (writeGhaOutput && process.env.GITHUB_OUTPUT) {
+    const lines = [
+      `run_all=${result.runAll}`,
+      `run_server=${result.runServer}`,
+      `run_web=${result.runWeb}`,
+      `run_e2e=${result.runE2e}`,
+      `run_python=${result.runPython}`,
+      `run_dast=${result.runDast}`,
+      `run_worker_proof=${result.runWorkerProof}`,
+      `reason=${result.reason}`,
+    ];
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join('\n')}\n`, 'utf8');
+  }
   process.stdout.write(JSON.stringify(result, null, 2) + '\n');
 }
 
