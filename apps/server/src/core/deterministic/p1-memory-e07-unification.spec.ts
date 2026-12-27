@@ -350,6 +350,12 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
       const nightTimestamp = new Date('2026-12-14T06:00:00Z'); // 02:00 AST
 
       vi.stubEnv('ENABLE_SCHEDULERS_IN_TEST', '1');
+      vi.stubEnv('DISABLE_SCHEDULERS', '');
+      vi.stubEnv('KF_DISABLE_SCHEDULERS', '');
+      vi.stubEnv('KEY_DISABLED', '');
+      vi.stubEnv('KEY_SAFE_MODE', '');
+      vi.stubEnv('KEY_CRONS_DISABLED', '');
+      vi.stubEnv('PROCESS_ROLE', '');
       try {
         // Instance 1 runs consolidation and writes durable checkpoint
         const svc1 = new MemoryConsolidationService(prisma as never, circadian as never);
