@@ -2,6 +2,7 @@ import { Injectable, Logger, Inject, NotFoundException, BadRequestException, For
 import { OnEvent } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { computeInputDigest, type EscalationEvidence } from '../../core/ai/model-authorization-policy';
 import { AiUsageService } from './ai-usage.service';
 import { BusinessGraphService } from './business-graph.service';
@@ -555,14 +556,16 @@ Respond with JSON only: { "steps": [ { "order": 1, "toolName": "tool_name_or_nul
 
     const reason = (payload.reason?.trim() || 'Execution feedback indicated need for replanning').slice(0, 260);
     try {
-      await this.memory.upsert(businessId, {
-        category: 'patterns',
-        key: `replan:${planId}`.slice(0, 120),
-        value: `Plan ${planId} required replanning: ${reason}`,
-        confidence: 0.8,
-        source: 'feedback_loop',
-        expiresAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
-      });
+      await runForTenant(businessId, () =>
+        this.memory.upsert(businessId, {
+          category: 'patterns',
+          key: `replan:${planId}`.slice(0, 120),
+          value: `Plan ${planId} required replanning: ${reason}`,
+          confidence: 0.8,
+          source: 'feedback_loop',
+          expiresAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
+        }),
+      );
     } catch (err) {
       this.logger.warn(
         `Failed to record replan signal for plan ${planId} (${businessId}): ${(err as Error).message}`,

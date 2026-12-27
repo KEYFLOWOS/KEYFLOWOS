@@ -94,7 +94,14 @@ export class IntentParserService {
     // Wave D3 (LC-D40a / E01): Deterministic-first intent match for unambiguous, zero-argument
     // read-only commands offered to this business (0 LLM tokens, < 1ms).
     const deterministicAttemptAtMs = Date.now();
-    const normalizedInput = (userInput ?? '').trim().replace(/[?!.]+$/g, '').trim();
+    let trimmedInput = (userInput ?? '').trim();
+    while (
+      trimmedInput.length > 0 &&
+      (trimmedInput.endsWith('?') || trimmedInput.endsWith('!') || trimmedInput.endsWith('.'))
+    ) {
+      trimmedInput = trimmedInput.slice(0, -1);
+    }
+    const normalizedInput = trimmedInput.trim();
     for (const rule of DETERMINISTIC_INTENT_RULES) {
       if (rule.pattern.test(normalizedInput) && availableToolSet.has(rule.toolName)) {
         return {
