@@ -81,3 +81,14 @@ jobs:
           else
             node scripts/orchestration/merge-queue-hygiene.mjs >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Auto-clear stale needs-conflict-resolution labels on CLEAN PRs
+        if: github.event_name == 'schedule' || inputs.apply == true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr list --state open --limit 50 --json number,mergeable,mergeStateStatus,labels \
+            --jq '.[] | select(.mergeable == "MERGEABLE" and .mergeStateStatus == "CLEAN" and ([.labels[].name] | index("needs-conflict-resolution") != null)) | .number' \
+          | while read -r pr; do
+              [ -n "$pr" ] && gh pr edit "$pr" --remove-label "needs-conflict-resolution" || true
+            done
