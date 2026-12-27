@@ -49,6 +49,18 @@ jobs:
         run: |
           python3 tests/test_lc_d69.py
           python3 tests/test_lc_d69_depth.py
+      - name: LC-D71 progress counter and DOSSIER-BOTTLENECK-OS gate, model BOTTLENECK-OS-01 (blocking)
+        run: |
+          python3 tests/test_lc_d71.py
+          python3 tools/atlas_progress.py --check
+          python3 tools/bottleneck_engine.py --check
+          # append-only bounds/countermeasures vs the base commit (PR base or the commit before the push); pinned baseline always
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          # an unreadable explicit base fails (BASE_REF_UNREADABLE); no base (new branch) = pinned baseline only
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE=""; fi
+          if [ -n "$BASE" ]; then git fetch -q --depth=1 origin "$BASE" || echo "base $BASE could not be fetched"; fi
+          LEDGER_BASE_REF="$BASE" python3 tools/bottleneck_engine.py --verify-ledger
+          { echo '### DOSSIER-BOTTLENECK-OS Goldratt constraint summary (LC-D71b)'; echo '```json'; python3 tools/bottleneck_engine.py --summary; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)
@@ -70,7 +82,7 @@ jobs:
           python3 tools/lc_content_sample.py --check
           python3 tests/test_lc_d54.py
           python3 tests/test_lc_d56.py
-          python3 -m unittest tests/test_mutation_check.py tests/test_atlas_controls.py tests/test_lc_living_loop_e2e.py tests/test_pr_merge_gate.py -v
+          PYTHONPATH=. python3 -m unittest tests/test_mutation_check.py tests/test_atlas_controls.py tests/test_lc_living_loop_e2e.py tests/test_pr_merge_gate.py -v
       - name: Living Constitution live-block currency status (auto-healed by lc-auto-sync)
         run: python3 tools/lc_sync.py --check || echo "::warning::LC live blocks awaiting lc-auto-sync.yml commit"
       - name: Agent switchboard config & tests (blocking)

@@ -1,0 +1,312 @@
+{
+ "schema": "peopleworks.atlas.bottleneck-countermeasures.v1",
+ "ownerDecision": "LC-D71b",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261225-D71-r1.json",
+ "rule": "Append-only, written by the coordinator or the owner (never by tools/bottleneck_engine.py, which only reads it). Each event sets a countermeasure (an id from config/bottleneck-rules.json) to PROPOSED, ADOPTED (with the commit and file evidence that adopted it) or RETIRED; the latest event per id wins. For an ADOPTED countermeasure the engine measures its effect: findings of its pattern per batch in measure.before vs measure.after, and reports it as MEASURED once an after batch is recorded. Adopting a countermeasure is a coordinator/owner action (LC-D40b); the engine only recommends (PROPOSED).",
+ "events": [
+  {
+   "countermeasureId": "CM-EMERGENCY-AUTHOR-BRIEF",
+   "pattern": "EMERGENCY_ROLE_GATING",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "emergency ungated per role (own op per present role, open in every status but CLOSED, repeatable, no roster/attestation/approval/qualification/timer)",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "17-24"
+    },
+    {
+     "file": "authoring/batch_d312r1.py",
+     "sha256": "58039fa1cb03e419ea305adbe513bdfc67218d39372a65ce3a3d18ad0e1af5cf",
+     "lines": "16-19"
+    },
+    {
+     "file": "authoring/batch_d313r1.py",
+     "sha256": "ab17ab885c9f10ca68644cd7aefe2114c8d763b0748650973c1a82490994b955",
+     "lines": "17-20"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-DEADLOCK-AUTHOR-BRIEF",
+   "pattern": "SOLE_PERSON_DEADLOCK",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "named alternate: mandatory duty clearer at set-up, fallback role and escalation window; hand-over only to a rostered, present, unsuspended, unconflicted person",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "30-32"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-LISTEQ-AUTHOR-BRIEF",
+   "pattern": "LIST_EQUALITY_GUARD",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "scalar membership checks only, never list equality",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "31"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-SETUP-AUTHOR-BRIEF",
+   "pattern": "SETUP_PRESTATE",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "set-up refuses pre-set workflow state (Core.workflow_absent) and type-checks what it reads",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "33"
+    },
+    {
+     "file": "authoring/batch_d313r1.py",
+     "sha256": "ab17ab885c9f10ca68644cd7aefe2114c8d763b0748650973c1a82490994b955",
+     "lines": "33"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-RETURN-AUTHOR-BRIEF",
+   "pattern": "REPEAT_DECISION",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "returns and declines tied to the document, not the approver",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "34-36"
+    },
+    {
+     "file": "authoring/batch_d313r1.py",
+     "sha256": "ab17ab885c9f10ca68644cd7aefe2114c8d763b0748650973c1a82490994b955",
+     "lines": "29"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-REPEAT-AUTHOR-BRIEF",
+   "pattern": "REPEAT_DECISION",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "repeat approvals refused: decided references canonical, a decided reference is never decided again",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "35-36"
+    },
+    {
+     "file": "authoring/batch_d312r1.py",
+     "sha256": "58039fa1cb03e419ea305adbe513bdfc67218d39372a65ce3a3d18ad0e1af5cf",
+     "lines": "30"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-TIME-AUTHOR-BRIEF",
+   "pattern": "TIMESTAMP_WINDOW",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "timestamps where windows matter (clock.at on every unstamped step; stale or post-dated checks refused on the guard)",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "37-38"
+    },
+    {
+     "file": "authoring/batch_d312r1.py",
+     "sha256": "58039fa1cb03e419ea305adbe513bdfc67218d39372a65ce3a3d18ad0e1af5cf",
+     "lines": "39"
+    },
+    {
+     "file": "authoring/batch_d313r1.py",
+     "sha256": "ab17ab885c9f10ca68644cd7aefe2114c8d763b0748650973c1a82490994b955",
+     "lines": "15-16"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  },
+  {
+   "countermeasureId": "CM-PARAM-AUTHOR-BRIEF",
+   "pattern": "PARAM_ONLY_NEGATIVES",
+   "status": "ADOPTED",
+   "date": "2026-12-24",
+   "adoptedIn": {
+    "commit": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "note": "first commit carrying the D311 author file whose header builds the lesson in from r1 (the D311-r4 record); D312 and D313 author files repeat it"
+   },
+   "what": "negatives reject on the guard, not on PARAM",
+   "evidence": [
+    {
+     "file": "authoring/batch_d311r1.py",
+     "sha256": "b1ce8ac80a1f9b6ac29d427bb1c8ad1e9a38889a4bbf506cdb2cf3901b078bf4",
+     "lines": "47"
+    },
+    {
+     "file": "authoring/batch_d313r1.py",
+     "sha256": "ab17ab885c9f10ca68644cd7aefe2114c8d763b0748650973c1a82490994b955",
+     "lines": "43"
+    }
+   ],
+   "measure": {
+    "before": [
+     "D307",
+     "D308",
+     "D309",
+     "D310"
+    ],
+    "after": [
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "metric": "findings of this pattern per batch (attack controls unsafe-accept/liveness-blocked + review holdReasons + review backlogFindings)"
+   },
+   "recordedBy": "Claude coordinator lane, LC-D71 live session 2026-12-24 (seed of the countermeasures already adopted in this session)"
+  }
+ ]
+}

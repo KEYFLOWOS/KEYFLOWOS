@@ -1,6 +1,7 @@
 {
  "schema": "peopleworks.atlas.patch-review.v1",
  "subject": "tests/test_lc_d68_depth.py hermetic sandbox (drop real LC-D68a scope-batch ledgers from the pre-D68 baseline)",
+ "result": "PASS",
  "patches": [
   {
    "rev": 1,

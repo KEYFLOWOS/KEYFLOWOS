@@ -1,0 +1,462 @@
+{
+ "schema": "peopleworks.atlas.bottleneck-rules.v1",
+ "ownerDecision": "LC-D71b",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261225-D71-r1.json",
+ "rule": "Deterministic keyword rules read by tools/bottleneck_engine.py. A finding (attack control with outcome unsafe-accept or liveness-blocked, a review holdReason, a review backlogFinding, a lean review hold) or a process note (review notes, holdFixes) matches a pattern when any of its regexes matches the finding text (case-insensitive, Python re.search). One finding may match several patterns; counts are per pattern and are not additive. A finding that matches none is counted under UNCLASSIFIED. Edit this table in a reviewed change; the engine never edits it, the tools or the gates.",
+ "textFields": {
+  "attackControl": [
+   "id",
+   "why"
+  ],
+  "reviewHold": [
+   "the hold text (string) or its text/detail/check fields"
+  ],
+  "reviewBacklog": [
+   "severity",
+   "check",
+   "detail"
+  ],
+  "reviewProcessNote": [
+   "notes[]",
+   "holdFixes[]"
+  ],
+  "leanHold": [
+   "holds[] text"
+  ]
+ },
+ "patterns": [
+  {
+   "id": "EMERGENCY_ROLE_GATING",
+   "label": "Emergency call or all-clear gated by role, roster, status or approval",
+   "regex": [
+    "emergenc",
+    "all[- ]clear",
+    "\\bpolice\\b",
+    "ambulance",
+    "duress",
+    "call(s|ing)? for help"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-EMERGENCY-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Every role whose people can be present gets its own ungated emergency op, open in every status but CLOSED, repeatable, with no roster, attestation, approval, qualification or timer; an open emergency stops every routine step and close until a bound all-clear.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-EMERGENCY-DEPTH-LINT",
+     "target": "tools/depth_check.py",
+     "action": "Add a lint warning: for every role in staff/actors there is an op whose message.to is emergency services with an empty guard apart from status != CLOSED. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "SEPARATION_OF_DUTIES",
+   "label": "Self-dealing or segregation: the actor approves, signs, validates or benefits from their own item",
+   "regex": [
+    "segregat",
+    "separation",
+    "self[- ]?(dealing|review|approv|clear|grant|sign)",
+    "\\bown (claim|account|report|case|champion|requisition|emergency|breach|payment|deposit|item)",
+    "suspect",
+    "independent(ly)? validat",
+    "actor[- ]is[- ]not",
+    "\\bco-?signs?\\b",
+    "is the (holder|beneficiary|claimant)"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-SOD-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add a self-dealing probe class that replays every approve/sign/validate/pay op with the actor, the beneficiary and the case subject substituted for the approver. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-SOD-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Every signature, co-signature and approval is by an active, present, unsuspended, unconflicted, rostered person who is not the actor, the beneficiary or the case subject (Core.approver).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "LIST_EQUALITY_GUARD",
+   "label": "Guard compares whole lists (roster equality, order-sensitive) instead of scalar membership",
+   "regex": [
+    "list equality",
+    "equality test",
+    "exact list",
+    "whole[- ]roster",
+    "(listed )?in (an)?other order",
+    "reverse[- ]order",
+    "split across (the )?(absence and suspension )?lists"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-LISTEQ-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Scalar membership checks only (x in / nin list); never compare two lists for equality in a guard.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-LISTEQ-DEPTH-LINT",
+     "target": "tools/depth_check.py",
+     "action": "Add a lint warning for any guard comparing two list-valued paths with eq/ne (staff.* = absent | suspended ...). Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "SETUP_PRESTATE",
+   "label": "Set-up accepts pre-set workflow state or unvalidated seeded values",
+   "regex": [
+    "seeded",
+    "set-?up (state|value|field)",
+    "pre-?set",
+    "pre-?state",
+    "carried[- ]in",
+    "carried history",
+    "workflow_absent",
+    "KL-SEEDED"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-SETUP-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Set-up refuses pre-set workflow state (Core.workflow_absent) and type-checks every list, limit, fee, rate and counter it reads.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-SETUP-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add a probe that seeds every workflow field the ops post (status, counters, flags) before the open op. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "UNBOUND_REFERENCE_OR_AMOUNT",
+   "label": "Reference, amount or limit not bound to the document (free text, look-alike ids, limits not applied)",
+   "regex": [
+    "unbound",
+    "not bound",
+    "no binding",
+    "must be bound",
+    "any (quantity|amount)",
+    "limit (is )?(bypass|not applied|split|raised)",
+    "over the (limit|cap|budget)",
+    "beyond (the )?approved",
+    "exceed",
+    "carries no [a-z ]*reference",
+    "free text",
+    "exact[- ]string",
+    "look-?alike",
+    "case (or spacing )?variant",
+    "redelivered"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-BIND-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add a money/reference binding probe class: replay each pay/order/approve op with amount = limit+1, split amounts, case/spacing variants of decided references and a stale redelivered result. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-BIND-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Every amount is integer cents bound to the approved document and its running total; every reference a decision reads is a canonical id carried by the result it certifies.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "SOLE_PERSON_DEADLOCK",
+   "label": "No route when the only qualified person is absent (missing fallback or named alternate)",
+   "regex": [
+    "deadlock",
+    "\\bsole\\b",
+    "the only [a-z ]*(manager|supervisor|physician|hygienist|engineer|clerk|lead|teller|director)",
+    "no (other|eligible) [a-z]+ (can|is|to)",
+    "no alternate",
+    "named alternate",
+    "alternate route",
+    "fallback",
+    "leaves mid",
+    "is injured",
+    "absent owner"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-DEADLOCK-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "A mandatory named duty clearer at set-up with a fallback role and an escalation window; hand-over only to a rostered, present, unsuspended, unconflicted person of the owner role.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-DEADLOCK-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add absent-actor and escalation-fallback probes that remove each sole role holder in turn and require an ACCEPT route to close and to clear. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "STALE_CONTROLS_FIXTURES",
+   "label": "Earlier controls or fixtures go stale after a repair (verbatim replays stop at a new mandatory field)",
+   "regex": [
+    "stale fixtures?",
+    "stale controls?",
+    "fixtures? (without|now stop|stop at)",
+    "verbatim replays?",
+    "upgraded (form|and duty)",
+    "duty[- ]fill",
+    "duty_upgrade"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-STALE-REPLAY-TOOL",
+     "target": "tools/replay_controls.py",
+     "action": "Add an --upgrade mode that fills new mandatory set-up fields from a per-batch fill rule, so every earlier control replays in verbatim, upgraded and filled forms in one call and reports each form.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ],
+   "process": true
+  },
+  {
+   "id": "TEST_HERMETICITY",
+   "label": "Tests not hermetic (write to the branch, depend on the network or the host tmp)",
+   "regex": [
+    "hermetic",
+    "TMPDIR",
+    "test sandbox",
+    "network access"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-HERMETIC-PREPUSH",
+     "target": "tools/prepush.sh",
+     "action": "Run the test steps with TMPDIR inside a throwaway work dir and fail if git status shows any change after the tests.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ],
+   "process": true
+  },
+  {
+   "id": "PARAM_ONLY_NEGATIVES",
+   "label": "Negative scenarios refused at PARAM (type) instead of by the guard the attack targets",
+   "regex": [
+    "\\bPARAM\\b",
+    "param-only",
+    "guard-not-PARAM"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-PARAM-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Negatives reject on the guard, not on PARAM, wherever the attack is a value the guard must refuse.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-PARAM-DEPTH-LINT",
+     "target": "tools/depth_check.py",
+     "action": "Count negative scenarios refused with class PARAM; warn when a record's negatives are refused only at PARAM (allow a declared case-variant probe list). Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "TIMESTAMP_WINDOW",
+   "label": "Time windows, deadlines or stamps not enforced (untimed events, post-dated or stale items)",
+   "regex": [
+    "timestamp",
+    "untimed",
+    "no event time",
+    "\\bclock\\b",
+    "\\bwindow\\b",
+    "\\d+ ?minutes?",
+    "after (the|its) event",
+    "post-?dated",
+    "deadline",
+    "overdue",
+    "same minute"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-TIME-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Every step the engine does not stamp carries its time (clock.at); checks carry their issue time; stale or post-dated items are refused on the guard.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-TIME-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add deadline-timer probes for untimed events, events after the window and post-dated items. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "REPEAT_DECISION",
+   "label": "A returned, declined or decided item can be resubmitted, relabelled or decided again (approval shopping)",
+   "regex": [
+    "re-?submit",
+    "relabel",
+    "shopp",
+    "renamed",
+    "decided again",
+    "approved again",
+    "counted again",
+    "issued again",
+    "never decided",
+    "once per (item|document)",
+    "duplicate",
+    "second (request|order|approval|recommendation|receipt|snapshot)"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-RETURN-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Returns and declines are tied to the document, not the approver: a returned item goes back to the returning approver for the rest of the period.",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-REPEAT-AUTHOR-BRIEF",
+     "target": "AUTHOR_BRIEF",
+     "action": "Decided references are canonical ids; a decided reference is never decided again (repeat approvals refused).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    },
+    {
+     "id": "CM-REPEAT-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add a laundering/approval-shopping probe class: resubmit every returned or declined item with the same, a case-variant and a relabelled reference to a second approver. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "KL_HONESTY",
+   "label": "Known-limitation or guard-note text that does not match the guards",
+   "regex": [
+    "knownLimitation",
+    "false KL",
+    "KL[- ](claim|text|wording|accuracy)",
+    "guardNote",
+    "guard note",
+    "\\bwording\\b",
+    "record text"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-KL-REVIEW-LINT",
+     "target": "tools/review_lint.py",
+     "action": "Cross-check every KL and guardNote sentence that names an op against that op's guard (op ids, counts, roles); report mismatches before review. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "CLOSURE_LIVENESS",
+   "label": "An honest path cannot be recorded or closed (closure and reopen liveness)",
+   "regex": [
+    "can ?never (close|be closed|be recorded)",
+    "never closes",
+    "cannot be recorded",
+    "must be (recordable|possible|closable|examinable)",
+    "no honest",
+    "unclosable",
+    "unrecordable",
+    "stranded",
+    "stays (EXAMINED|REGISTERED|refused)"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-LIVENESS-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Extend the liveness-closure probes: for every terminal status, every reachable branch (cancel, partial, damaged, below-threshold, withdrawn) must reach a close. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  },
+  {
+   "id": "SKIPPED_MANDATORY_STEP",
+   "label": "A mandatory step can be skipped or reordered and the case still closes (repair, test, approval, record)",
+   "regex": [
+    "\\bwithout (a |any |the )?(test|repair|check|approval|signature|receipt|record|rollback|monitoring|processing)",
+    "\\bskipp",
+    "never (done|repaired|tested|validated|monitored|billed|approved|cleaned)",
+    "with no (test|repair|check|approval|signature|receipt|record|order|decision|incident)",
+    "before any"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-SKIP-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "tier": "TIER_2_HUMAN_FENCE",
+     "action": "Add skip-reorder probes: for every close op, replay the shortest path that omits each mandatory step (test, repair, approval, record) and expect REJECT. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner)."
+    }
+   ]
+  },
+  {
+   "id": "DUTY_FIDELITY",
+   "label": "An O*NET task or duty is missing, mis-mapped or unreachable",
+   "regex": [
+    "duty fidelity",
+    "\\btask \\d{3,5}",
+    "O\\*NET task"
+   ],
+   "countermeasures": [
+    {
+     "id": "CM-DUTY-DEPTH-LINT",
+     "target": "tools/depth_check.py",
+     "action": "Report every O*NET task whose ops are reachable only after an exception path, and every task mapped to an op that writes nothing. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE"
+    }
+   ]
+  }
+ ],
+ "tiers": {
+  "TIER_0_AUTO_SAFE": "report-only output (explicit allowlist TIER0_ALLOWLIST in tools/bottleneck_engine.py: state/BOTTLENECKS.*, state/PROGRESS.*); changes no gate, count, rule or standard",
+  "TIER_1_VERIFY_GATED": "changes how dossiers are written through helper files outside the fence (e.g. authoring helper scripts, runbook notes; never a brief, the protocol, a gate or a count); the coordinator adopts it in a reviewed commit and records ADOPTED in config/bottleneck-countermeasures.json",
+  "TIER_2_HUMAN_FENCE": "touches anything in the derived fence (every gate and test prepush/CI run, their imports, PROTOCOL.md as a whole, every *BRIEF* file and brief, decisions/, scope/, schemas/, corpus/, ledgers/, this engine's own rules/ledger/countermeasures and tier table) or changes review keys, review counts, attack rounds, admission/certification rules, denominators or decisions, or skips or loosens a gate, whatever the file: owner only (LC-D40b); the engine never marks it executable"
+ },
+ "tier2Fence": {
+  "rule": "The TIER_2 human fence is derived in code (tools/bottleneck_engine.py fence_paths): every file tools/prepush.sh, a .github/workflows file or PROTOCOL.md names, every file decisions/ENFORCEMENT.json lists under enforcedBy, the local tools those import (transitively), and the fixed roots PROTOCOL.md, decisions/, scope/, schemas/, corpus/, ledgers/, .github/workflows/, tools/prepush.sh, config/bottleneck-*, config/DOSSIER-BOTTLENECK-LEDGER.json, REVIEWER_BRIEF, plus every file on the branch whose name contains BRIEF (fenced whole) and any countermeasure naming a brief (AUTHOR_BRIEF, LEAN_BRIEF, RECORDER_BRIEF, ...) or the protocol (PROTOCOL.md as a whole, 'PROTOCOL 20', 'the protocol'); countermeasures are also classified by WHAT they change: anything that alters review keys, review counts, attack rounds, admission/certification rules, denominators/universe or decisions, or skips or loosens a gate, is TIER_2 whatever its file (FENCE_ACTION_RX, matched in target and action, no escape clause); gate-changing action wording is fenced too (FENCE_ACTION_RX, no escape clause). This file may only ADD targets here; --verify-ledger fails with TIER_FENCE_VIOLATION when a fenced countermeasure is declared below TIER_2, FENCE_INCOMPLETE when the derivation misses a required gate, and TIER0_NOT_ALLOWLISTED when TIER_0 names anything but a report-only output (TIER0_ALLOWLIST).",
+  "extraTargets": []
+ },
+ "model": "BOTTLENECK-OS-01 (Antigravity, product main scripts/ci/bottleneck-os-engine.mjs and scripts/ci/otava-change-point.mjs, built while fixing the merge queue): this table is the atlas counterpart of its remediation catalogue",
+ "stageCountermeasures": {
+  "record": [
+   {
+    "id": "CM-RECORD-READY",
+    "target": "runbooks/RUNBOOK-Claude.md + recorder brief",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "action": "Start the recorder session when the first key passes, so the ledger is written within the hour of the second PASS; put any ruling that could reopen a passed batch to the coordinator before the keys are requested, not after."
+   }
+  ],
+  "attack": [
+   {
+    "id": "CM-ATTACK-SHIFT-LEFT",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "action": "Replay the top recurring patterns' attack controls of the last batches as report-only pre_attack probes before A1, so A1 starts from the classes already found (LC-D50d)."
+   }
+  ],
+  "review": [
+   {
+    "id": "CM-REVIEW-PRECHECK",
+    "target": "tools/review_lint.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "action": "Run the recurring review-hold classes as warnings before the keys are requested."
+   }
+  ],
+  "delta": [
+   {
+    "id": "CM-DELTA-REGRESSION-REPLAY",
+    "target": "tools/replay_controls.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "action": "Replay every earlier control on each repair before the delta re-check, so [REGRESSION] holds are caught by the author."
+   }
+  ]
+ }
+}

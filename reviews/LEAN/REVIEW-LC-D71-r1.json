@@ -1,0 +1,54 @@
+{
+ "verdict": "HOLD",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "7fed8a8e2249a5e2aba283e1d8aee7f41ad195600db1062c3d8c3d5e777368f6",
+ "findings": [
+  {
+   "severity": "major",
+   "file": "tools/bottleneck_engine.py (verify_ledger)",
+   "issue": "Bounds can be loosened with no decision file: the only reference is boundHistory inside the same ledger. Reproduced: ceiling 6->60 by editing or replacing boundHistory returns no errors; flipping direction max->min also returns none. A raised target (agents_lost_to_restarts) passes too. BOTTLENECKS_STALE is cleared by regenerating. (The product model only compares proposedCeilings when passed, so it does not protect here either.)",
+   "fix": "Pin initial bound and direction per metric in code (as atlas_state pins sha256), require boundHistory[0] and direction to match, check target changes likewise, or compare with the base-branch ledger in CI. Add tests for history rewrite and direction flip."
+  },
+  {
+   "severity": "major",
+   "file": "config/bottleneck-rules.json (tier2Fence)",
+   "issue": "Fence misses gates and its own controls. A TIER_0 countermeasure targeting tools/depth_check.py ('turn the warning into a rejection'), tools/lean_check.py, config/bottleneck-rules.json, config/DOSSIER-BOTTLENECK-LEDGER.json or 'PROTOCOL 20' is not fenced. An action merely mentioning TIER_2 escapes the action regexes. The fence itself lives in a file no TIER_2 rule protects.",
+   "fix": "Fence tools/depth_check.py, lean_check.py, lane_check.py, review_lint.py (beyond warnings), corpus/, config/bottleneck-*, the ledger, PROTOCOL; keep the fence list pinned in code; drop the '(?!.*TIER_2)' escape; let TIER_0 lint warnings be an explicit allowlist. Add tests."
+  },
+  {
+   "severity": "moderate",
+   "file": "tools/atlas_progress.py (bySource.global)",
+   "issue": "The numbers recompute: the pinned queue has 211 needsDossier labels, 204 counted via breadth v1, 0 lean, 7 uncovered. But 'queuedNeedsDossier 7' with '(each needs its own lean dossier)' does not show the 211 or the 204, and reads as if only 7 queued labels lack a lean dossier; all 211 lack one.",
+   "fix": "Rename to needsDossierUncovered and show queued 211 = 204 breadth-covered (no lean dossier) + 7 uncovered."
+  },
+  {
+   "severity": "moderate",
+   "file": "tools/bottleneck_engine.py (batch_view, stage load)",
+   "issue": "Constraint 'record' (3,836 min) is mostly two idle outliers (D310 1,688; D307 reopen 1,714). Record waits include negative values (D301 -10.6, D002 -62.4: review timestamps after the ledger) that are summed silently.",
+   "fix": "Flag or exclude negative gaps, report median and outliers beside the sum, and note that the constraint rests on two batches."
+  },
+  {
+   "severity": "minor",
+   "file": "config/bottleneck-countermeasures.json",
+   "issue": "'append-only' is stated but nothing enforces it; deleting or editing an event passes. 'after' batch lists are fixed, so later batches never add strikes.",
+   "fix": "Pin a prefix hash or compare with base in CI, or drop the claim; extend 'after' to later recorded batches."
+  },
+  {
+   "severity": "minor",
+   "file": "config/DOSSIER-BOTTLENECK-LEDGER.json",
+   "issue": "hours_first_review_to_ledger_p95 over 7 batches is the maximum; one batch idle over 48 h would turn prepush and atlas-check red for every lane, clearable only by loosening.",
+   "fix": "Make time-wait metrics report-only, or confirm the blocking behaviour with the owner."
+  }
+ ],
+ "checksRun": [
+  "patch sha256 matches; applies cleanly on origin atlas-coordination 2d048cf",
+  "tools/prepush.sh PREPUSH_OK (includes test_lc_d71, 25 tests); only INGESTION-STATE updatedUtc differed after the run",
+  "recomputed: any 1,465/2,211, dossier-backed 1,384, queue 211 = 204 breadth + 7; D69 14/14; determinism covered by test",
+  "spot check findingsPerBatch at D311: t=-3.5555 df=9.862, numerical p=0.005334 matches",
+  "mutants of loosening, tier fence, stale check, measured check: each fails a test",
+  "ledger tamper probes (history rewrite, direction flip, target raise, unrelated decision) and tier fence probes",
+  "decision file: recordedBy says live session, both owner quotes verbatim; ENFORCEMENT names code, no principleOnly",
+  "engine writes only state/ and ledger latestMeasured; ATLAS-STATE unchanged; no peer files in diff; product repo git status clean; /home/claude/keyflowos not written",
+  "orphan_check --check and test_atlas_controls fail identically on unpatched head (pre-existing): reviews/LEAN/REVIEW-LC-D68-test-hermetic-r3.json has result only inside patches[]. Fix: its author/coordinator adds a top-level result 'PASS' in a reviewed commit (or orphan_check learns patches[]). test_atlas_controls also needs PYTHONPATH=. to import tools."
+ ]
+}

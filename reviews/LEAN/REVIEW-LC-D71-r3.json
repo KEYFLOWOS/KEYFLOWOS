@@ -1,0 +1,31 @@
+{
+ "delta": {
+  "priorReview": "REVIEW-LC-D71-r2.json"
+ },
+ "verdict": "PASS",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "f9fc7ed5693456ec67c53832dc7f1a0012c1ce783e98386a6e70f7ed93b0803d",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "tools/bottleneck_engine.py (FENCE_ACTION_RX)",
+   "issue": "Backlog: 'only run A1 and A2' on a non-fenced target (e.g. 'authoring helper') is not classified TIER_2; the attack-round regexes need 'attack', a range, or a skip/drop verb.",
+   "fix": "Add 'only (run) A1/A2/A3' wording and a test."
+  },
+  {
+   "severity": "info",
+   "file": "tools/bottleneck_engine.py (report_only)",
+   "issue": "Backlog: report_only() ignores its argument and always returns True, so the BLOCKING enforcement label branch is dead.",
+   "fix": "Remove or simplify."
+  }
+ ],
+ "checksRun": [
+  "sha256 matches; fresh clone of keyflowos at 2d048cf; patch applies",
+  "tools/prepush.sh PREPUSH_OK; only INGESTION-STATE.json dirtied; test_lc_d71 51 tests OK",
+  "r2 major: simulated p50 6.31, p95 74.37 and a count breach give no verify_ledger error",
+  "fence probes (8 actions x 6 targets): all TIER_2 except 'only run A1 and A2' on 2 neutral targets; 'accept one reviewer key' TIER_2 everywhere; PROTOCOL and LEAN_BRIEF fenced; plain helper edit not fenced",
+  "all 13 metrics: loosening without decision and boundHistory rewrite still fail; CLI loosening exits 1; --check reports BOTTLENECKS_STALE",
+  "PROGRESS.json and BOTTLENECKS.json numeric figures identical r2 vs r4; headline 1,465/2,211, dossier-backed 1,384 match r1",
+  "atlas-check.yml and prepush.sh diff read"
+ ]
+}

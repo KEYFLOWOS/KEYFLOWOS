@@ -1,0 +1,3312 @@
+{
+ "schema": "peopleworks.atlas.bottlenecks.v1",
+ "generatedBy": "tools/bottleneck_engine.py (LC-D71b DOSSIER-BOTTLENECK-OS; deterministic, branch evidence only; recommends, never changes tools or gates)",
+ "model": "BOTTLENECK-OS-01 (Antigravity; product main scripts/ci/bottleneck-os-engine.mjs + scripts/ci/otava-change-point.mjs)",
+ "window": {
+  "rule": "LC-D36 depth batches recorded at or after the LC-D68a reopening (2026-12-22T21:10:00Z) plus D301+ batches with attacks or reviews but no ledger yet",
+  "batches": [
+   "D301",
+   "D302",
+   "D304",
+   "D303",
+   "D305",
+   "D002",
+   "D306",
+   "D308",
+   "D309",
+   "D310",
+   "D307",
+   "D311",
+   "D313",
+   "D312"
+  ],
+  "recorded": 14
+ },
+ "constraint": {
+  "stage": "attack",
+  "loadMinutes": 82.8,
+  "perBatchP75Minutes": 82.8,
+  "perBatchMedianMinutes": 82.8,
+  "trimmedTotalMinutes": 1131.6,
+  "rawTotalMinutesWithOutliers": 1131.6,
+  "reworkCycles": 41,
+  "measuredShare": 0.0,
+  "measuredOnly": {
+   "stage": "record",
+   "perBatchP75Minutes": 59.9,
+   "rule": "the same ranking on measured (timestamped, non-outlier) waits only, without priced cycles"
+  },
+  "recommendations": [
+   {
+    "id": "CM-ATTACK-SHIFT-LEFT",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "action": "Replay the top recurring patterns' attack controls of the last batches as report-only pre_attack probes before A1, so A1 starts from the classes already found (LC-D50d).",
+    "status": "PROPOSED",
+    "executable": false
+   }
+  ],
+  "runnerUp": "record",
+  "rule": "Goldratt TOC, robust: the binding stage is the one with the largest p75 per-batch load (load = non-outlier measured waits + unmeasured rework cycles x median non-outlier repair + re-review cycle; ties: median, trimmed total, cycles, name); negative waits are data errors and outliers are reported separately, never summed into the constraint"
+ },
+ "timing": {
+  "method": [
+   "negative waits are data errors: reported here, excluded from every figure",
+   "outliers: pooled positive measured waits above Tukey's far-out fence Q3 + 3 x IQR = 186.1 min (Q1 19.3, Q3 61.0, nearest rank, n=34); reported, excluded from loads",
+   "per-batch stage load = non-outlier measured waits + unmeasured rework cycles x median non-outlier repair + re-review cycle",
+   "binding stage = largest p75 per-batch load (ties: median, trimmed total, cycles, name); raw totals with outliers shown beside, never used to name it"
+  ],
+  "outlierFenceMinutes": 186.1,
+  "outliers": [
+   {
+    "batch": "D308",
+    "stage": "review",
+    "minutes": 368.0
+   },
+   {
+    "batch": "D310",
+    "stage": "record",
+    "minutes": 1687.8
+   },
+   {
+    "batch": "D307",
+    "stage": "record",
+    "minutes": 1714.0
+   }
+  ],
+  "timingErrors": [
+   {
+    "batch": "D301",
+    "stage": "record",
+    "minutes": -10.6,
+    "from": "2026-12-23T00:00:00Z",
+    "to": "2026-12-22T23:49:27Z",
+    "error": "NEGATIVE_WAIT: last key at r6 to the ledger ends before it starts (excluded from every sum, median and percentile)"
+   },
+   {
+    "batch": "D002",
+    "stage": "record",
+    "minutes": -62.4,
+    "from": "2026-12-23T04:20:00Z",
+    "to": "2026-12-23T03:17:35Z",
+    "error": "NEGATIVE_WAIT: last key at r20 to the ledger ends before it starts (excluded from every sum, median and percentile)"
+   }
+  ],
+  "ranking": [
+   {
+    "stage": "attack",
+    "perBatchP75Minutes": 82.8,
+    "perBatchMedianMinutes": 82.8,
+    "trimmedTotalMinutes": 1131.6,
+    "rawTotalMinutesWithOutliers": 1131.6
+   },
+   {
+    "stage": "record",
+    "perBatchP75Minutes": 59.9,
+    "perBatchMedianMinutes": 29.8,
+    "trimmedTotalMinutes": 507.4,
+    "rawTotalMinutesWithOutliers": 3909.2
+   },
+   {
+    "stage": "review",
+    "perBatchP75Minutes": 47.0,
+    "perBatchMedianMinutes": 26.3,
+    "trimmedTotalMinutes": 450.4,
+    "rawTotalMinutesWithOutliers": 818.4
+   },
+   {
+    "stage": "delta",
+    "perBatchP75Minutes": 27.1,
+    "perBatchMedianMinutes": 0.0,
+    "trimmedTotalMinutes": 217.2,
+    "rawTotalMinutesWithOutliers": 217.2
+   },
+   {
+    "stage": "repair",
+    "perBatchP75Minutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0
+   },
+   {
+    "stage": "push",
+    "perBatchP75Minutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0
+   },
+   {
+    "stage": "pre_attack",
+    "perBatchP75Minutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0
+   },
+   {
+    "stage": "author",
+    "perBatchP75Minutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0
+   }
+  ]
+ },
+ "littlesLaw": {
+  "rule": "Little (1961): L = lambda x W; interval = first two-key review to ledger (the claim and r1 authoring times are not on the branch)",
+  "batches": 14,
+  "spanHours": 50.78,
+  "throughputBatchesPerHour": 0.2757,
+  "throughputBatchesPerDay": 6.617,
+  "leadTimeHoursMean": 5.92,
+  "leadTimeHoursP50": 1.41,
+  "leadTimeHoursP95": 31.6,
+  "wipPredicted": 1.632,
+  "wipObserved": 1.632,
+  "note": "with every interval inside the span, predicted and observed WIP agree by construction; a gap shows batches open past the span"
+ },
+ "depth": {
+  "stages": [
+   "author",
+   "pre_attack",
+   "attack",
+   "repair",
+   "review",
+   "delta",
+   "record",
+   "push"
+  ],
+  "stageLoad": {
+   "author": {
+    "reworkCycles": 0,
+    "measuredGaps": 0,
+    "outlierGaps": 0,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "perBatchP75Minutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0,
+    "loadMinutes": 0.0,
+    "measuredOnlyPerBatchP75Minutes": 0,
+    "measuredShare": null,
+    "perBatch": {
+     "D301": 0.0,
+     "D302": 0.0,
+     "D304": 0.0,
+     "D303": 0.0,
+     "D305": 0.0,
+     "D002": 0.0,
+     "D306": 0.0,
+     "D308": 0.0,
+     "D309": 0.0,
+     "D310": 0.0,
+     "D307": 0.0,
+     "D311": 0.0,
+     "D313": 0.0,
+     "D312": 0.0
+    },
+    "evidence": "no branch timestamp for r1 authoring or the claim (see --git)"
+   },
+   "pre_attack": {
+    "reworkCycles": 0,
+    "measuredGaps": 0,
+    "outlierGaps": 0,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "perBatchP75Minutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0,
+    "loadMinutes": 0.0,
+    "measuredOnlyPerBatchP75Minutes": 0,
+    "measuredShare": null,
+    "perBatch": {
+     "D301": 0.0,
+     "D302": 0.0,
+     "D304": 0.0,
+     "D303": 0.0,
+     "D305": 0.0,
+     "D002": 0.0,
+     "D306": 0.0,
+     "D308": 0.0,
+     "D309": 0.0,
+     "D310": 0.0,
+     "D307": 0.0,
+     "D311": 0.0,
+     "D313": 0.0,
+     "D312": 0.0
+    },
+    "evidence": "a PRE_ATTACK_BLOCKED run leaves no branch file; reviews quote PRE_ATTACK_OK only"
+   },
+   "attack": {
+    "reworkCycles": 41,
+    "measuredGaps": 0,
+    "outlierGaps": 0,
+    "estimatedMinutes": 1131.6,
+    "perBatchMedianMinutes": 82.8,
+    "perBatchP75Minutes": 82.8,
+    "trimmedTotalMinutes": 1131.6,
+    "rawTotalMinutesWithOutliers": 1131.6,
+    "loadMinutes": 82.8,
+    "measuredOnlyPerBatchP75Minutes": 0,
+    "measuredShare": 0.0,
+    "perBatch": {
+     "D301": 82.8,
+     "D302": 82.8,
+     "D304": 82.8,
+     "D303": 82.8,
+     "D305": 82.8,
+     "D002": 82.8,
+     "D306": 82.8,
+     "D308": 82.8,
+     "D309": 82.8,
+     "D310": 82.8,
+     "D307": 82.8,
+     "D311": 82.8,
+     "D313": 82.8,
+     "D312": 55.2
+    },
+    "evidence": "NOT_FIT attack rounds followed by a repair revision (audits carry no timestamps: each priced at the median measured repair + re-review cycle)"
+   },
+   "repair": {
+    "reworkCycles": 0,
+    "measuredGaps": 0,
+    "outlierGaps": 0,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "perBatchP75Minutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0,
+    "loadMinutes": 0.0,
+    "measuredOnlyPerBatchP75Minutes": 0,
+    "measuredShare": null,
+    "perBatch": {
+     "D301": 0.0,
+     "D302": 0.0,
+     "D304": 0.0,
+     "D303": 0.0,
+     "D305": 0.0,
+     "D002": 0.0,
+     "D306": 0.0,
+     "D308": 0.0,
+     "D309": 0.0,
+     "D310": 0.0,
+     "D307": 0.0,
+     "D311": 0.0,
+     "D313": 0.0,
+     "D312": 0.0
+    },
+    "evidence": "revisions not explained by an attack, review or record cause"
+   },
+   "review": {
+    "reworkCycles": 12,
+    "measuredGaps": 12,
+    "outlierGaps": 1,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 26.3,
+    "perBatchP75Minutes": 47.0,
+    "trimmedTotalMinutes": 450.4,
+    "rawTotalMinutesWithOutliers": 818.4,
+    "loadMinutes": 47.0,
+    "measuredOnlyPerBatchP75Minutes": 47.0,
+    "measuredShare": 1.0,
+    "perBatch": {
+     "D301": 25.0,
+     "D302": 13.4,
+     "D304": 0.0,
+     "D303": 47.0,
+     "D305": 20.0,
+     "D002": 35.0,
+     "D306": 27.6,
+     "D308": 0.0,
+     "D309": 78.0,
+     "D310": 61.0,
+     "D307": 86.6,
+     "D311": 0.0,
+     "D313": 21.8,
+     "D312": 35.0
+    },
+    "evidence": "HOLD at the first two-key review revision; gap = latest key at that revision to latest key at the next"
+   },
+   "delta": {
+    "reworkCycles": 8,
+    "measuredGaps": 8,
+    "outlierGaps": 0,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "perBatchP75Minutes": 27.1,
+    "trimmedTotalMinutes": 217.2,
+    "rawTotalMinutesWithOutliers": 217.2,
+    "loadMinutes": 27.1,
+    "measuredOnlyPerBatchP75Minutes": 27.1,
+    "measuredShare": 1.0,
+    "perBatch": {
+     "D301": 15.0,
+     "D302": 5.5,
+     "D304": 0.0,
+     "D303": 0.0,
+     "D305": 0.0,
+     "D002": 35.0,
+     "D306": 27.1,
+     "D308": 0.0,
+     "D309": 0.0,
+     "D310": 49.0,
+     "D307": 85.6,
+     "D311": 0.0,
+     "D313": 0.0,
+     "D312": 0.0
+    },
+    "evidence": "HOLD at a later (delta) review revision; gap as for review"
+   },
+   "record": {
+    "reworkCycles": 2,
+    "measuredGaps": 14,
+    "outlierGaps": 2,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 29.8,
+    "perBatchP75Minutes": 59.9,
+    "trimmedTotalMinutes": 507.4,
+    "rawTotalMinutesWithOutliers": 3909.2,
+    "loadMinutes": 59.9,
+    "measuredOnlyPerBatchP75Minutes": 59.9,
+    "measuredShare": 1.0,
+    "perBatch": {
+     "D301": 0.0,
+     "D302": 53.5,
+     "D304": 83.4,
+     "D303": 73.9,
+     "D305": 59.9,
+     "D002": 40.0,
+     "D306": 4.6,
+     "D308": 6.1,
+     "D309": 9.7,
+     "D310": 0.0,
+     "D307": 8.3,
+     "D311": 19.6,
+     "D313": 52.2,
+     "D312": 96.2
+    },
+    "evidence": "revisions opened after both keys passed (recorder stop or ruling) plus the wait from the last key to the ledger"
+   },
+   "push": {
+    "reworkCycles": 0,
+    "measuredGaps": 0,
+    "outlierGaps": 0,
+    "estimatedMinutes": 0.0,
+    "perBatchMedianMinutes": 0.0,
+    "perBatchP75Minutes": 0.0,
+    "trimmedTotalMinutes": 0.0,
+    "rawTotalMinutesWithOutliers": 0.0,
+    "loadMinutes": 0.0,
+    "measuredOnlyPerBatchP75Minutes": 0,
+    "measuredShare": null,
+    "perBatch": {
+     "D301": 0.0,
+     "D302": 0.0,
+     "D304": 0.0,
+     "D303": 0.0,
+     "D305": 0.0,
+     "D002": 0.0,
+     "D306": 0.0,
+     "D308": 0.0,
+     "D309": 0.0,
+     "D310": 0.0,
+     "D307": 0.0,
+     "D311": 0.0,
+     "D313": 0.0,
+     "D312": 0.0
+    },
+    "evidence": "git only (see --git)"
+   }
+  },
+  "reworkCyclesTotal": 63,
+  "cycleMinutesMedian": 27.6,
+  "batches": [
+   {
+    "batch": "D301",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261222-A628-r1.json",
+    "ledgerTs": "2026-12-22T23:49:27Z",
+    "codes": [
+     "43-4051.00",
+     "43-5032.00"
+    ],
+    "startRev": 1,
+    "finalRev": 6,
+    "revisions": 5,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 6,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 4,
+    "deltaRevisions": 2,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 1,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 40,
+     "attack": 28,
+     "reviewHolds": 11,
+     "reviewBacklog": 1,
+     "bySeverity": {
+      "major": 9,
+      "moderate": 19,
+      "minor": 12
+     },
+     "byTag": {
+      "AC01": 2,
+      "AC02": 4,
+      "AC04": 3,
+      "AC06": 13,
+      "AC07": 5,
+      "AC09": 17,
+      "AC10": 5,
+      "AC11": 7,
+      "REGRESSION": 2
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-22T23:09:34Z",
+     "firstReviewToLedger": 39.9,
+     "recordWait": null,
+     "gaps": {
+      "review": [
+       25.0
+      ],
+      "delta": [
+       15.0
+      ],
+      "record": []
+     }
+    },
+    "timingErrors": [
+     {
+      "batch": "D301",
+      "stage": "record",
+      "minutes": -10.6,
+      "from": "2026-12-23T00:00:00Z",
+      "to": "2026-12-22T23:49:27Z",
+      "error": "NEGATIVE_WAIT: last key at r6 to the ledger ends before it starts (excluded from every sum, median and percentile)"
+     }
+    ],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D302",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A629-r1.json",
+    "ledgerTs": "2026-12-23T00:42:57Z",
+    "codes": [
+     "43-3021.00",
+     "43-3031.00"
+    ],
+    "startRev": 1,
+    "finalRev": 6,
+    "revisions": 5,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 6,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 3,
+    "deltaRevisions": 2,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 1,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 66,
+     "attack": 50,
+     "reviewHolds": 11,
+     "reviewBacklog": 5,
+     "bySeverity": {
+      "major": 25,
+      "moderate": 31,
+      "minor": 10
+     },
+     "byTag": {
+      "AC02": 16,
+      "AC03": 1,
+      "AC04": 16,
+      "AC05": 4,
+      "AC06": 20,
+      "AC07": 3,
+      "AC08": 2,
+      "AC09": 15,
+      "AC10": 22,
+      "AC11": 10
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-22T23:25:43Z",
+     "firstReviewToLedger": 77.2,
+     "recordWait": 53.5,
+     "gaps": {
+      "review": [
+       13.4
+      ],
+      "delta": [
+       5.5
+      ],
+      "record": [
+       53.5
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D304",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A630-r1.json",
+    "ledgerTs": "2026-12-23T01:28:26Z",
+    "codes": [
+     "31-1121.00",
+     "31-1122.00"
+    ],
+    "startRev": 1,
+    "finalRev": 4,
+    "revisions": 3,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 2,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 0,
+    "deltaRevisions": 0,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 0,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 59,
+     "attack": 57,
+     "reviewHolds": 0,
+     "reviewBacklog": 2,
+     "bySeverity": {
+      "critical": 2,
+      "major": 22,
+      "moderate": 29,
+      "minor": 6
+     },
+     "byTag": {
+      "AC01": 6,
+      "AC02": 6,
+      "AC03": 2,
+      "AC04": 9,
+      "AC05": 12,
+      "AC06": 24,
+      "AC07": 7,
+      "AC08": 4,
+      "AC09": 18,
+      "AC10": 27,
+      "AC11": 23
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-22T23:57:52Z",
+     "firstReviewToLedger": 90.6,
+     "recordWait": 83.4,
+     "gaps": {
+      "review": [],
+      "delta": [],
+      "record": [
+       83.4
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D303",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A631-r1.json",
+    "ledgerTs": "2026-12-23T02:05:52Z",
+    "codes": [
+     "13-2011.00",
+     "11-1021.00"
+    ],
+    "startRev": 1,
+    "finalRev": 5,
+    "revisions": 4,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 4,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 2,
+    "deltaRevisions": 1,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 35,
+     "attack": 28,
+     "reviewHolds": 2,
+     "reviewBacklog": 5,
+     "bySeverity": {
+      "major": 7,
+      "moderate": 22,
+      "minor": 6
+     },
+     "byTag": {
+      "AC01": 1,
+      "AC02": 19,
+      "AC04": 8,
+      "AC06": 5,
+      "AC07": 1,
+      "AC08": 8,
+      "AC09": 9,
+      "AC10": 7,
+      "AC11": 14,
+      "AC16": 1,
+      "AC24": 1,
+      "AC25": 1
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-22T23:57:15Z",
+     "firstReviewToLedger": 128.6,
+     "recordWait": 73.9,
+     "gaps": {
+      "review": [
+       47.0
+      ],
+      "delta": [],
+      "record": [
+       73.9
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D305",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A632-r1.json",
+    "ledgerTs": "2026-12-23T02:44:52Z",
+    "codes": [
+     "31-1131.00",
+     "13-1051.00"
+    ],
+    "startRev": 1,
+    "finalRev": 5,
+    "revisions": 4,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 4,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 1,
+    "deltaRevisions": 1,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 29,
+     "attack": 25,
+     "reviewHolds": 1,
+     "reviewBacklog": 3,
+     "bySeverity": {
+      "major": 5,
+      "moderate": 19,
+      "minor": 5
+     },
+     "byTag": {
+      "AC02": 3,
+      "AC03": 2,
+      "AC04": 6,
+      "AC06": 8,
+      "AC07": 3,
+      "AC08": 4,
+      "AC09": 17,
+      "AC10": 5,
+      "AC11": 7
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T01:20:04Z",
+     "firstReviewToLedger": 84.8,
+     "recordWait": 59.9,
+     "gaps": {
+      "review": [
+       20.0
+      ],
+      "delta": [],
+      "record": [
+       59.9
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D002",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A633-r1.json",
+    "ledgerTs": "2026-12-23T03:17:35Z",
+    "codes": [
+     "49-9021.00",
+     "49-9098.00"
+    ],
+    "startRev": 14,
+    "finalRev": 20,
+    "revisions": 6,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 8,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 4,
+    "deltaRevisions": 3,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 1,
+     "record": 1,
+     "push": 0
+    },
+    "findings": {
+     "total": 52,
+     "attack": 45,
+     "reviewHolds": 5,
+     "reviewBacklog": 2,
+     "bySeverity": {
+      "major": 17,
+      "moderate": 33,
+      "minor": 2
+     },
+     "byTag": {
+      "AC01": 4,
+      "AC02": 2,
+      "AC03": 3,
+      "AC04": 3,
+      "AC05": 2,
+      "AC06": 23,
+      "AC07": 9,
+      "AC08": 3,
+      "AC09": 22,
+      "AC10": 17,
+      "AC11": 8,
+      "REGRESSION": 1,
+      "SWEEP": 1
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T02:19:46Z",
+     "firstReviewToLedger": 57.8,
+     "recordWait": null,
+     "gaps": {
+      "review": [
+       35.0
+      ],
+      "delta": [
+       35.0
+      ],
+      "record": [
+       40.0
+      ]
+     }
+    },
+    "timingErrors": [
+     {
+      "batch": "D002",
+      "stage": "record",
+      "minutes": -62.4,
+      "from": "2026-12-23T04:20:00Z",
+      "to": "2026-12-23T03:17:35Z",
+      "error": "NEGATIVE_WAIT: last key at r20 to the ledger ends before it starts (excluded from every sum, median and percentile)"
+     }
+    ],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D306",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A634-r1.json",
+    "ledgerTs": "2026-12-23T04:07:27Z",
+    "codes": [
+     "13-1023.00",
+     "49-1011.00"
+    ],
+    "startRev": 1,
+    "finalRev": 6,
+    "revisions": 5,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 6,
+    "reviewRound": 4,
+    "ownerDecision": null,
+    "holdReviews": 3,
+    "deltaRevisions": 2,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 1,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 52,
+     "attack": 34,
+     "reviewHolds": 8,
+     "reviewBacklog": 10,
+     "bySeverity": {
+      "critical": 1,
+      "major": 7,
+      "moderate": 25,
+      "minor": 19
+     },
+     "byTag": {
+      "AC01": 2,
+      "AC02": 7,
+      "AC03": 2,
+      "AC04": 8,
+      "AC05": 1,
+      "AC06": 13,
+      "AC07": 3,
+      "AC08": 9,
+      "AC09": 13,
+      "AC10": 8,
+      "AC11": 22,
+      "CRITICAL": 1,
+      "SWEEP": 1
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T03:06:06Z",
+     "firstReviewToLedger": 61.4,
+     "recordWait": 4.6,
+     "gaps": {
+      "review": [
+       27.6
+      ],
+      "delta": [
+       27.1
+      ],
+      "record": [
+       4.6
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": [
+     "critical hold (owner, LC-D38c)"
+    ]
+   },
+   {
+    "batch": "D308",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A635-r1.json",
+    "ledgerTs": "2026-12-23T15:14:16Z",
+    "codes": [
+     "29-1215.00",
+     "29-1292.00"
+    ],
+    "startRev": 1,
+    "finalRev": 5,
+    "revisions": 4,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 4,
+    "reviewRound": 3,
+    "ownerDecision": null,
+    "holdReviews": 2,
+    "deltaRevisions": 1,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 32,
+     "attack": 19,
+     "reviewHolds": 5,
+     "reviewBacklog": 8,
+     "bySeverity": {
+      "critical": 4,
+      "major": 4,
+      "moderate": 14,
+      "minor": 10
+     },
+     "byTag": {
+      "AC01": 4,
+      "AC03": 1,
+      "AC05": 3,
+      "AC06": 6,
+      "AC07": 7,
+      "AC08": 4,
+      "AC09": 6,
+      "AC10": 4,
+      "AC11": 7
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T08:55:20Z",
+     "firstReviewToLedger": 378.9,
+     "recordWait": 6.1,
+     "gaps": {
+      "review": [
+       368.0
+      ],
+      "delta": [],
+      "record": [
+       6.1
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D309",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261223-A636-r1.json",
+    "ledgerTs": "2026-12-23T17:07:42Z",
+    "codes": [
+     "49-9071.00",
+     "43-6014.00"
+    ],
+    "startRev": 1,
+    "finalRev": 5,
+    "revisions": 4,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 4,
+    "reviewRound": 3,
+    "ownerDecision": null,
+    "holdReviews": 1,
+    "deltaRevisions": 1,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 52,
+     "attack": 43,
+     "reviewHolds": 3,
+     "reviewBacklog": 6,
+     "bySeverity": {
+      "major": 22,
+      "moderate": 22,
+      "minor": 8
+     },
+     "byTag": {
+      "AC01": 11,
+      "AC02": 6,
+      "AC03": 4,
+      "AC04": 8,
+      "AC06": 17,
+      "AC07": 8,
+      "AC08": 9,
+      "AC09": 13,
+      "AC10": 13,
+      "AC11": 10
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T15:25:30Z",
+     "firstReviewToLedger": 102.2,
+     "recordWait": 9.7,
+     "gaps": {
+      "review": [
+       78.0
+      ],
+      "delta": [],
+      "record": [
+       9.7
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D310",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261224-A637-r1.json",
+    "ledgerTs": "2026-12-24T21:27:51Z",
+    "codes": [
+     "11-3071.00",
+     "33-1091.00"
+    ],
+    "startRev": 1,
+    "finalRev": 6,
+    "revisions": 5,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 6,
+    "reviewRound": 4,
+    "ownerDecision": null,
+    "holdReviews": 3,
+    "deltaRevisions": 2,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 1,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 45,
+     "attack": 38,
+     "reviewHolds": 3,
+     "reviewBacklog": 4,
+     "bySeverity": {
+      "critical": 1,
+      "major": 7,
+      "moderate": 31,
+      "minor": 6
+     },
+     "byTag": {
+      "AC01": 4,
+      "AC02": 4,
+      "AC03": 1,
+      "AC04": 6,
+      "AC05": 2,
+      "AC06": 10,
+      "AC07": 7,
+      "AC08": 5,
+      "AC09": 21,
+      "AC10": 9,
+      "AC11": 10,
+      "REGRESSION": 1
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T15:20:52Z",
+     "firstReviewToLedger": 1807.0,
+     "recordWait": 1687.8,
+     "gaps": {
+      "review": [
+       61.0
+      ],
+      "delta": [
+       49.0
+      ],
+      "record": [
+       1687.8
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D307",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261224-A638-r1.json",
+    "ledgerTs": "2026-12-24T23:02:31Z",
+    "codes": [
+     "49-9062.00",
+     "29-1181.00"
+    ],
+    "startRev": 1,
+    "finalRev": 9,
+    "revisions": 8,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 14,
+    "reviewRound": 7,
+    "ownerDecision": "CL-OWNER-DECISION-20261224-D70-r1",
+    "holdReviews": 5,
+    "deltaRevisions": 5,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 3,
+     "record": 1,
+     "push": 0
+    },
+    "findings": {
+     "total": 95,
+     "attack": 69,
+     "reviewHolds": 9,
+     "reviewBacklog": 17,
+     "bySeverity": {
+      "critical": 7,
+      "major": 23,
+      "moderate": 45,
+      "minor": 20
+     },
+     "byTag": {
+      "AC01": 10,
+      "AC02": 4,
+      "AC03": 4,
+      "AC04": 5,
+      "AC05": 5,
+      "AC06": 26,
+      "AC07": 5,
+      "AC08": 9,
+      "AC09": 35,
+      "AC10": 21,
+      "AC11": 10,
+      "REGRESSION": 4
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-23T15:26:17Z",
+     "firstReviewToLedger": 1896.2,
+     "recordWait": 8.3,
+     "gaps": {
+      "review": [
+       86.6
+      ],
+      "delta": [
+       17.9,
+       19.3,
+       48.4
+      ],
+      "record": [
+       1714.0,
+       8.3
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": [
+     "review round 7 > 5 (LC-D50c): CL-OWNER-DECISION-20261224-D70-r1"
+    ]
+   },
+   {
+    "batch": "D311",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261225-A641-r1.json",
+    "ledgerTs": "2026-12-25T00:39:36Z",
+    "codes": [
+     "43-3071.00",
+     "11-3013.01"
+    ],
+    "startRev": 1,
+    "finalRev": 4,
+    "revisions": 3,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 2,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 0,
+    "deltaRevisions": 0,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 0,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 29,
+     "attack": 28,
+     "reviewHolds": 0,
+     "reviewBacklog": 1,
+     "bySeverity": {
+      "major": 10,
+      "moderate": 18,
+      "minor": 1
+     },
+     "byTag": {
+      "AC02": 9,
+      "AC03": 4,
+      "AC04": 8,
+      "AC05": 1,
+      "AC06": 8,
+      "AC07": 2,
+      "AC08": 4,
+      "AC09": 10,
+      "AC10": 2,
+      "AC11": 6
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-25T00:13:07Z",
+     "firstReviewToLedger": 26.5,
+     "recordWait": 19.6,
+     "gaps": {
+      "review": [],
+      "delta": [],
+      "record": [
+       19.6
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D313",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261225-A642-r1.json",
+    "ledgerTs": "2026-12-25T01:09:15Z",
+    "codes": [
+     "11-3021.00",
+     "43-9041.00"
+    ],
+    "startRev": 1,
+    "finalRev": 5,
+    "revisions": 4,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:NOT_FIT"
+    ],
+    "reviewFiles": 4,
+    "reviewRound": 3,
+    "ownerDecision": null,
+    "holdReviews": 2,
+    "deltaRevisions": 1,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 3,
+     "repair": 0,
+     "review": 1,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 31,
+     "attack": 27,
+     "reviewHolds": 3,
+     "reviewBacklog": 1,
+     "bySeverity": {
+      "major": 9,
+      "moderate": 18,
+      "minor": 4
+     },
+     "byTag": {
+      "AC02": 2,
+      "AC04": 14,
+      "AC06": 14,
+      "AC07": 2,
+      "AC08": 2,
+      "AC09": 13,
+      "AC10": 2,
+      "AC11": 8
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-24T23:51:35Z",
+     "firstReviewToLedger": 77.7,
+     "recordWait": 52.2,
+     "gaps": {
+      "review": [
+       21.8
+      ],
+      "delta": [],
+      "record": [
+       52.2
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   },
+   {
+    "batch": "D312",
+    "status": "RECORDED",
+    "ledger": "CL-ADMIT-20261225-A643-r1.json",
+    "ledgerTs": "2026-12-25T01:56:10Z",
+    "codes": [
+     "15-1252.00",
+     "15-2051.00"
+    ],
+    "startRev": 1,
+    "finalRev": 4,
+    "revisions": 3,
+    "attackRounds": 3,
+    "attackVerdicts": [
+     "A1:NOT_FIT",
+     "A2:NOT_FIT",
+     "A3:FIT"
+    ],
+    "reviewFiles": 4,
+    "reviewRound": 2,
+    "ownerDecision": null,
+    "holdReviews": 1,
+    "deltaRevisions": 1,
+    "cycles": {
+     "author": 0,
+     "pre_attack": 0,
+     "attack": 2,
+     "repair": 0,
+     "review": 1,
+     "delta": 0,
+     "record": 0,
+     "push": 0
+    },
+    "findings": {
+     "total": 18,
+     "attack": 15,
+     "reviewHolds": 2,
+     "reviewBacklog": 1,
+     "bySeverity": {
+      "major": 4,
+      "moderate": 10,
+      "minor": 4
+     },
+     "byTag": {
+      "AC02": 2,
+      "AC03": 2,
+      "AC04": 1,
+      "AC06": 9,
+      "AC07": 3,
+      "AC08": 1,
+      "AC09": 7,
+      "AC11": 4
+     }
+    },
+    "minutes": {
+     "firstReviewTs": "2026-12-24T23:33:48Z",
+     "firstReviewToLedger": 142.4,
+     "recordWait": 96.2,
+     "gaps": {
+      "review": [
+       35.0
+      ],
+      "delta": [],
+      "record": [
+       96.2
+      ]
+     }
+    },
+    "timingErrors": [],
+    "ownerDecisionNeeded": []
+   }
+  ],
+  "ownerDecisionsNeeded": [
+   {
+    "batch": "D306",
+    "why": "critical hold (owner, LC-D38c)"
+   },
+   {
+    "batch": "D307",
+    "why": "review round 7 > 5 (LC-D50c): CL-OWNER-DECISION-20261224-D70-r1"
+   }
+  ],
+  "recorderStops": [
+   {
+    "batch": "D002",
+    "cycles": 1
+   },
+   {
+    "batch": "D307",
+    "cycles": 1
+   }
+  ]
+ },
+ "changePoints": {
+  "findingsPerBatch": {
+   "method": "OTAVA_WELCH_EDIVISIVE_DETERMINISTIC",
+   "sampleCount": 14,
+   "params": {
+    "maxPValue": 0.05,
+    "weakPValue": 0.2,
+    "minMagnitude": 0.05,
+    "minSegmentSize": 2
+   },
+   "changePoints": [
+    {
+     "index": 11,
+     "leftStart": 0,
+     "rightEnd": 14,
+     "beforeMean": 50.6364,
+     "afterMean": 26.0,
+     "relativeChangePct": -48.65,
+     "direction": "IMPROVEMENT",
+     "tStat": -3.5555,
+     "df": 9.862,
+     "pValue": 0.00533434
+    }
+   ],
+   "batches": [
+    "D301",
+    "D302",
+    "D304",
+    "D303",
+    "D305",
+    "D002",
+    "D306",
+    "D308",
+    "D309",
+    "D310",
+    "D307",
+    "D311",
+    "D313",
+    "D312"
+   ],
+   "series": [
+    40,
+    66,
+    59,
+    35,
+    29,
+    52,
+    52,
+    32,
+    52,
+    45,
+    95,
+    29,
+    31,
+    18
+   ]
+  },
+  "revisionsPerBatch": {
+   "method": "OTAVA_WELCH_EDIVISIVE_DETERMINISTIC",
+   "sampleCount": 14,
+   "params": {
+    "maxPValue": 0.05,
+    "weakPValue": 0.2,
+    "minMagnitude": 0.05,
+    "minSegmentSize": 2
+   },
+   "changePoints": [
+    {
+     "index": 11,
+     "leftStart": 0,
+     "rightEnd": 14,
+     "beforeMean": 4.8182,
+     "afterMean": 3.3333,
+     "relativeChangePct": -30.82,
+     "direction": "IMPROVEMENT",
+     "tStat": -2.85,
+     "df": 8.427,
+     "pValue": 0.0203774
+    }
+   ],
+   "batches": [
+    "D301",
+    "D302",
+    "D304",
+    "D303",
+    "D305",
+    "D002",
+    "D306",
+    "D308",
+    "D309",
+    "D310",
+    "D307",
+    "D311",
+    "D313",
+    "D312"
+   ],
+   "series": [
+    5,
+    5,
+    3,
+    4,
+    4,
+    6,
+    5,
+    4,
+    4,
+    5,
+    8,
+    3,
+    4,
+    3
+   ]
+  },
+  "attackFindingsPerBatch": {
+   "method": "OTAVA_WELCH_EDIVISIVE_DETERMINISTIC",
+   "sampleCount": 14,
+   "params": {
+    "maxPValue": 0.05,
+    "weakPValue": 0.2,
+    "minMagnitude": 0.05,
+    "minSegmentSize": 2
+   },
+   "changePoints": [
+    {
+     "index": 11,
+     "leftStart": 0,
+     "rightEnd": 14,
+     "beforeMean": 39.6364,
+     "afterMean": 23.3333,
+     "relativeChangePct": -41.13,
+     "direction": "IMPROVEMENT",
+     "tStat": -2.6461,
+     "df": 7.418,
+     "pValue": 0.031446
+    }
+   ],
+   "batches": [
+    "D301",
+    "D302",
+    "D304",
+    "D303",
+    "D305",
+    "D002",
+    "D306",
+    "D308",
+    "D309",
+    "D310",
+    "D307",
+    "D311",
+    "D313",
+    "D312"
+   ],
+   "series": [
+    28,
+    50,
+    57,
+    28,
+    25,
+    45,
+    34,
+    19,
+    43,
+    38,
+    69,
+    28,
+    27,
+    15
+   ]
+  }
+ },
+ "velocityBounds": {
+  "ledger": "config/DOSSIER-BOTTLENECK-LEDGER.json",
+  "ok": true,
+  "errors": [],
+  "bounds": [
+   {
+    "metric": "agents_lost_to_restarts",
+    "unit": "agents_per_batch",
+    "direction": "max",
+    "bound": 2,
+    "target": 0,
+    "measured": null,
+    "ownerWave": "W4",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "attack_rounds_per_batch",
+    "unit": "rounds_p50",
+    "direction": "max",
+    "bound": 3,
+    "target": 2,
+    "measured": 3,
+    "ownerWave": "W2: pre-attack probes catch the attack classes before A1 (LC-D50d)",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "depth_batches_per_day",
+    "unit": "recorded_depth_batches_per_day",
+    "direction": "min",
+    "bound": 0,
+    "target": 2,
+    "measured": 2.0,
+    "ownerWave": "LC-D69b programme (complete); further depth needs a new owner ruling",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "findings_per_batch_critical",
+    "unit": "findings_mean",
+    "direction": "max",
+    "bound": 3,
+    "target": 0,
+    "measured": 1.71,
+    "ownerWave": "W1+W2",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "findings_per_batch_major",
+    "unit": "findings_mean",
+    "direction": "max",
+    "bound": 15,
+    "target": 4,
+    "measured": 11.29,
+    "ownerWave": "W1+W2",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "findings_per_batch_moderate",
+    "unit": "findings_mean",
+    "direction": "max",
+    "bound": 30,
+    "target": 10,
+    "measured": 22.57,
+    "ownerWave": "W1+W2",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "hours_first_review_to_ledger_p50",
+    "unit": "hours_p50",
+    "direction": "max",
+    "bound": 6,
+    "target": 1,
+    "measured": 2.37,
+    "ownerWave": "W3: recorder ready when both keys pass",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "hours_first_review_to_ledger_p95",
+    "unit": "hours_p95",
+    "direction": "max",
+    "bound": 48,
+    "target": 4,
+    "measured": 31.6,
+    "ownerWave": "W3",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "lean_dossiers_per_day",
+    "unit": "new_lean_certificates_per_day",
+    "direction": "min",
+    "bound": 0,
+    "target": 60,
+    "measured": 53.57,
+    "ownerWave": "LC-D65 continue until 100%",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "recorder_stops_per_batch",
+    "unit": "reopens_after_both_keys_mean",
+    "direction": "max",
+    "bound": 1,
+    "target": 0,
+    "measured": 0.14,
+    "ownerWave": "W3",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "review_rounds_per_batch_max",
+    "unit": "rounds_max_without_owner_decision",
+    "direction": "max",
+    "bound": 5,
+    "target": 3,
+    "measured": 4,
+    "ownerWave": "W1: D311 lessons in the author brief",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "revisions_per_batch_p50",
+    "unit": "revisions_p50",
+    "direction": "max",
+    "bound": 6,
+    "target": 3,
+    "measured": 4,
+    "ownerWave": "W1+W2",
+    "enforcement": "REPORT_ONLY"
+   },
+   {
+    "metric": "test_hermeticity_fixes_per_week",
+    "unit": "review_files_per_week",
+    "direction": "max",
+    "bound": 3,
+    "target": 0,
+    "measured": 2.15,
+    "ownerWave": "W4: hermetic prepush (TIER_2, owner)",
+    "enforcement": "REPORT_ONLY"
+   }
+  ],
+  "tighteningCandidates": [
+   {
+    "metric": "depth_batches_per_day",
+    "current": 0,
+    "suggested": 1.8,
+    "measured": 2.0,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "findings_per_batch_critical",
+    "current": 3,
+    "suggested": 1.881,
+    "measured": 1.71,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "findings_per_batch_major",
+    "current": 15,
+    "suggested": 12.419,
+    "measured": 11.29,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "findings_per_batch_moderate",
+    "current": 30,
+    "suggested": 24.827,
+    "measured": 22.57,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "hours_first_review_to_ledger_p50",
+    "current": 6,
+    "suggested": 2.607,
+    "measured": 2.37,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "hours_first_review_to_ledger_p95",
+    "current": 48,
+    "suggested": 34.76,
+    "measured": 31.6,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "lean_dossiers_per_day",
+    "current": 0,
+    "suggested": 48.213,
+    "measured": 53.57,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "recorder_stops_per_batch",
+    "current": 1,
+    "suggested": 0.154,
+    "measured": 0.14,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "review_rounds_per_batch_max",
+    "current": 5,
+    "suggested": 4.4,
+    "measured": 4,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "revisions_per_batch_p50",
+    "current": 6,
+    "suggested": 4.4,
+    "measured": 4,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   },
+   {
+    "metric": "test_hermeticity_fixes_per_week",
+    "current": 3,
+    "suggested": 2.365,
+    "measured": 2.15,
+    "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
+   }
+  ],
+  "breaches": [],
+  "enforcement": {
+   "reportOnly": [
+    "agents_lost_to_restarts",
+    "attack_rounds_per_batch",
+    "depth_batches_per_day",
+    "findings_per_batch_critical",
+    "findings_per_batch_major",
+    "findings_per_batch_moderate",
+    "hours_first_review_to_ledger_p50",
+    "hours_first_review_to_ledger_p95",
+    "lean_dossiers_per_day",
+    "recorder_stops_per_batch",
+    "review_rounds_per_batch_max",
+    "revisions_per_batch_p50",
+    "test_hermeticity_fixes_per_week"
+   ],
+   "rule": "LC-D71c (owner, live 2026-12-27: Flag only; it covers every measured metric ceiling or floor in this ledger, not only time): time and throughput limits (waits, per-day and per-week rates) and count ceilings (findings, revisions, attack and review rounds per batch, recorder stops, agents lost) are all FLAG-ONLY: a breach is listed here and in state/PROGRESS (status BREACH) and never fails --verify-ledger, prepush or CI. Real gates stay where they already are and are untouched (e.g. the LC-D50c review-round limit, enforced by tools/atlas_state.py). Structural ledger checks stay blocking: ledger integrity (pinned baseline, schema, required metrics), append-only history, any loosening or direction flip without a decision file, the fence derivation, latestMeasured and --check staleness"
+  },
+  "pinning": {
+   "baselineSha256": "c17c31bdc095aabc28af0c99ee977d662c4222deef80802535876bfe60c9e8de",
+   "countermeasureSeedSha256": "a3999c6ad12be3e43c2dc04b22cd25ad29477ce525701c6d81b0c874bed85621",
+   "rule": "boundHistory[0], direction and target of every metric must match LEDGER_BASELINE (sha256-pinned in tools/bottleneck_engine.py); a later step that loosens a bound, flips the direction or loosens the target needs a decision file in decisions/ naming the metric and the new value; --verify-ledger also checks that the base version's boundHistory and countermeasure events (git: $LEDGER_BASE_REF or --base, which must be readable (BASE_REF_UNREADABLE), else origin/atlas-coordination, else HEAD) are a prefix of the current ones (append-only)"
+  }
+ },
+ "tier2Fence": {
+  "derivedFrom": [
+   "tools/prepush.sh",
+   "PROTOCOL.md",
+   ".github/workflows/*.yml",
+   "decisions/ENFORCEMENT.json (enforcedBy)",
+   "their local imports (transitive)",
+   "fixed roots: PROTOCOL.md, decisions/, scope/, schemas/, corpus/, ledgers/, .github/workflows/, tools/prepush.sh, config/bottleneck-, config/DOSSIER-BOTTLENECK-LEDGER.json, REVIEWER_BRIEF"
+  ],
+  "tier0Allowlist": [
+   "state/BOTTLENECKS.md",
+   "state/BOTTLENECKS.json",
+   "state/PROGRESS.md",
+   "state/PROGRESS.json"
+  ],
+  "nameRegex": [
+   "(?<![A-Za-z])brief",
+   "\\bprotocol\\b"
+  ],
+  "actionRegex": [
+   "\\bPROTOCOL\\b",
+   "\\bdecisions?\\b",
+   "\\bENFORCEMENT\\b",
+   "\\bdenominators?\\b",
+   "\\bpin (it|the class|a hash|the sha)",
+   "\\bfail(s|ing)? (DEPTH_OK|LEAN_OK|CI|prepush|the gate|the check)",
+   "\\bblock(s|ing)? on\\b",
+   "\\bturn (the|a|this|that) (lint )?warning into\\b",
+   "\\b(into|as) a (hard )?(rejection|refusal|gate)\\b",
+   "\\btier table\\b",
+   "\\bvelocity bound",
+   "\\b(raise|lower|loosen|relax|widen)\\w* (the |a |its )?(ceiling|floor|bound|target)",
+   "\\bschema\\b",
+   "\\breview(?:er)?[- ]?keys?\\b",
+   "\\bkeys? (?:instead|rather)\\b",
+   "\\b(?:one|single|two|second|third|fewer|more|extra|another|no)\\s+(?:independent\\s+)?(?:reviewers?|review keys?|keys?)\\b",
+   "\\b(?:review|reviewer|attack|delta|repair|recorder)\\s+(?:rounds?|counts?|cycles? limit|quorum)\\b",
+   "\\bquorum\\b",
+   "\\bround (?:limit|cap)\\b",
+   "\\brounds? (?:above|beyond|over|past) \\d",
+   "\\btwo-key\\b",
+   "\\battack(?:er)?s?\\b[^.;]{0,40}\\b(?:rounds?|A[1-3]|fewer|skip\\w*|drop\\w*|waiv\\w*)\\b",
+   "\\bA[1-3]\\s*(?:\\.\\.|-|to|/)\\s*A[1-3]\\b",
+   "\\b(?:skip|drop|waive|omit|remove|merge)\\w*\\s+(?:the\\s+)?A[1-3]\\b",
+   "\\b(?:skip|drop|waive|bypass|omit|remove|disable|relax|shorten|merge|combine|suspend)\\w*\\s+(?:the\\s+|a\\s+|an\\s+|one\\s+|any\\s+)?(?:[\\w-]+\\s+)?(?:re-?checks?|reviews?|reviewers?|attacks?|keys?|gates?|checks?|lints?|rounds?|probes?|tests?|recording|recorder)\\b",
+   "\\badmi(?:t|ts|tted|tting|ssions?)\\b",
+   "\\bcertif(?:y|ies|ied|ying|ications?)\\b",
+   "\\b(?:accept(?:ance)?|pass)\\s+(?:criteria|rules?|threshold|bar)\\b",
+   "\\buniverse\\b",
+   "\\b(?:in|out of)[- ]scope\\b",
+   "\\b(?:shrink|expand|narrow|widen|change|exclude)\\w*\\s+(?:the\\s+)?(?:scope|v1|count|counting)\\b",
+   "(?<![\\d,])(?:2,?191|2,?211|1,?195|996)(?![\\d,])",
+   "\\bcounting rules?\\b",
+   "\\bexclusions?\\b",
+   "\\bruling\\b",
+   "\\bowner (?:approval|decision|ruling|answer)\\b"
+  ],
+  "rule": "TIER_2 by WHICH file (fenced path, gate stem, any *BRIEF* file or brief name, PROTOCOL as a whole) or by WHAT it changes (review keys/counts, attack rounds, admission/certification, denominators/universe, decisions, skipping or loosening a gate), matched in target and action",
+  "paths": [
+   ".github/workflows/",
+   ".github/workflows/atlas-check.yml",
+   ".github/workflows/lc-auto-sync.yml",
+   "PROTOCOL.md",
+   "REVIEWER_BRIEF",
+   "authoring/ATTACKER_BRIEF.md",
+   "authoring/LEAN_BRIEF.md",
+   "authoring/REVIEWER_BRIEF.md",
+   "authoring/kwm_build.py",
+   "config/DOSSIER-BOTTLENECK-LEDGER.json",
+   "config/bottleneck-",
+   "config/bottleneck-countermeasures.json",
+   "config/bottleneck-rules.json",
+   "corpus/",
+   "corpus/CONTROL-CORPUS.json",
+   "decisions/",
+   "decisions/ENFORCEMENT.json",
+   "decisions/OWNER-QUEUE-CLOSED.json",
+   "evals/blind/legal-gates-dev-v3.jsonl",
+   "evals/run_evals.py",
+   "ledgers/",
+   "ledgers/MANIFEST.json",
+   "library/LC-LIBRARY-v1.json",
+   "runbooks/RUNBOOK-Antigravity.md",
+   "runbooks/RUNBOOK-ChatGPT.md",
+   "runbooks/RUNBOOK-Claude.md",
+   "schemas/",
+   "schemas/attack-checklist.json",
+   "schemas/depth-freeze.schema.json",
+   "schemas/kwm-verbs.json",
+   "schemas/message.schema.json",
+   "scope/",
+   "scope/AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json",
+   "scope/CL-CORRECTION-D61-PRODUCT-IMAGE-r1.json",
+   "scope/CL-CORRECTION-D62-MORE-r1.json",
+   "scope/CL-DEPTH-REOPEN-D68-r1.json",
+   "scope/CL-DEPTH-REOPEN-D69-r1.json",
+   "scope/CL-GLOBAL-TITLES-D69-r5.json",
+   "scope/CL-LANE-ALLOCATION-20261214-r1.json",
+   "scope/CL-LANE-ALLOCATION-20261223-r3.json",
+   "scope/CL-PACKET-D62-IMAGE-UPLOAD-r1.json",
+   "scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json",
+   "scope/CL-RECHECK-D62-ENGINES-r1.json",
+   "scope/DEPTH-CLAIMS.json",
+   "scope/KEYFLOWOS-FORGE-ARCHITECTURE.json",
+   "scope/LC-D69-MANIFEST-PREFIX.json",
+   "scope/PILOT-ROLLOUT-AND-CAPABILITIES.json",
+   "scope/V1-SCOPE-EXCLUSIONS.json",
+   "tests/d69_prefix.py",
+   "tests/test_atlas_controls.py",
+   "tests/test_clause_extractor.py",
+   "tests/test_enforcement_audit.py",
+   "tests/test_lc_d54.py",
+   "tests/test_lc_d55.py",
+   "tests/test_lc_d56.py",
+   "tests/test_lc_d57.py",
+   "tests/test_lc_d58.py",
+   "tests/test_lc_d59.py",
+   "tests/test_lc_d60.py",
+   "tests/test_lc_d61.py",
+   "tests/test_lc_d62.py",
+   "tests/test_lc_d63.py",
+   "tests/test_lc_d65.py",
+   "tests/test_lc_d66.py",
+   "tests/test_lc_d66b.py",
+   "tests/test_lc_d68.py",
+   "tests/test_lc_d68_depth.py",
+   "tests/test_lc_d69.py",
+   "tests/test_lc_d69_depth.py",
+   "tests/test_lc_d71.py",
+   "tests/test_lc_living_loop_e2e.py",
+   "tests/test_lc_sync.py",
+   "tests/test_mutation_check.py",
+   "tests/test_ontology.py",
+   "tests/test_orchestration.py",
+   "tests/test_pr_merge_gate.py",
+   "tests/test_switchboard.py",
+   "tools/absorption.py",
+   "tools/allother_alias_check.py",
+   "tools/atlas_progress.py",
+   "tools/atlas_state.py",
+   "tools/audit_sampler.py",
+   "tools/batch_lock.py",
+   "tools/bottleneck_engine.py",
+   "tools/build_library.py",
+   "tools/check_audit.py",
+   "tools/check_message.py",
+   "tools/check_orchestration.py",
+   "tools/check_review.py",
+   "tools/clause_extractor.py",
+   "tools/control_corpus.py",
+   "tools/convertible_components.py",
+   "tools/depth_check.py",
+   "tools/dossier_change_point.py",
+   "tools/enforcement_audit.py",
+   "tools/fuzz_dossier.py",
+   "tools/gatecheck.py",
+   "tools/global_alias_check.py",
+   "tools/lane_check.py",
+   "tools/lc_content_sample.py",
+   "tools/lc_sync.py",
+   "tools/lean_check.py",
+   "tools/lean_queue.py",
+   "tools/mechanism_map.py",
+   "tools/mutation_check.py",
+   "tools/onet_facts.py",
+   "tools/onet_notask.py",
+   "tools/ontology.py",
+   "tools/orphan_check.py",
+   "tools/owner_queue.py",
+   "tools/pipeline_board.py",
+   "tools/pr_merge_gate.py",
+   "tools/pre_attack.py",
+   "tools/prepush.sh",
+   "tools/relay_status.py",
+   "tools/replay_controls.py",
+   "tools/review_lint.py",
+   "tools/scenario_run.py",
+   "tools/ship.py",
+   "tools/ship_config.json",
+   "tools/switchboard.py",
+   "tools/switchboard_adapters.py"
+  ]
+ },
+ "patterns": {
+  "rulesFile": "config/bottleneck-rules.json",
+  "note": "a finding can match several patterns: counts are per pattern and NOT additive",
+  "counts": {
+   "EMERGENCY_ROLE_GATING": {
+    "findings": 83,
+    "batchesHit": 11,
+    "batches": {
+     "D002": 2,
+     "D301": 4,
+     "D303": 1,
+     "D304": 15,
+     "D305": 1,
+     "D306": 7,
+     "D307": 33,
+     "D308": 2,
+     "D309": 5,
+     "D310": 12,
+     "D311": 1
+    },
+    "bySource": {
+     "attack": 57,
+     "reviewBacklog": 14,
+     "reviewHold": 12
+    },
+    "bySeverity": {
+     "critical": 11,
+     "major": 11,
+     "moderate": 41,
+     "minor": 20
+    },
+    "reworkCycleShare": 6.083
+   },
+   "SEPARATION_OF_DUTIES": {
+    "findings": 38,
+    "batchesHit": 8,
+    "batches": {
+     "D302": 7,
+     "D303": 10,
+     "D306": 1,
+     "D307": 9,
+     "D309": 1,
+     "D311": 6,
+     "D312": 2,
+     "D313": 2
+    },
+    "bySource": {
+     "attack": 20,
+     "reviewBacklog": 9,
+     "reviewHold": 9
+    },
+    "bySeverity": {
+     "major": 8,
+     "moderate": 19,
+     "minor": 11
+    },
+    "reworkCycleShare": 3.83
+   },
+   "LIST_EQUALITY_GUARD": {
+    "findings": 4,
+    "batchesHit": 1,
+    "batches": {
+     "D307": 4
+    },
+    "bySource": {
+     "reviewBacklog": 1,
+     "reviewHold": 3
+    },
+    "bySeverity": {
+     "moderate": 3,
+     "minor": 1
+    },
+    "reworkCycleShare": 0.633
+   },
+   "SETUP_PRESTATE": {
+    "findings": 10,
+    "batchesHit": 5,
+    "batches": {
+     "D002": 1,
+     "D302": 1,
+     "D307": 4,
+     "D309": 2,
+     "D313": 2
+    },
+    "bySource": {
+     "attack": 2,
+     "reviewBacklog": 4,
+     "reviewHold": 4
+    },
+    "bySeverity": {
+     "major": 1,
+     "moderate": 3,
+     "minor": 6
+    },
+    "reworkCycleShare": 0.999
+   },
+   "UNBOUND_REFERENCE_OR_AMOUNT": {
+    "findings": 29,
+    "batchesHit": 11,
+    "batches": {
+     "D002": 1,
+     "D301": 2,
+     "D302": 1,
+     "D303": 1,
+     "D305": 1,
+     "D306": 3,
+     "D309": 3,
+     "D310": 8,
+     "D311": 4,
+     "D312": 2,
+     "D313": 3
+    },
+    "bySource": {
+     "attack": 21,
+     "reviewBacklog": 3,
+     "reviewHold": 5
+    },
+    "bySeverity": {
+     "major": 8,
+     "moderate": 16,
+     "minor": 5
+    },
+    "reworkCycleShare": 2.458
+   },
+   "SOLE_PERSON_DEADLOCK": {
+    "findings": 45,
+    "batchesHit": 13,
+    "batches": {
+     "D002": 1,
+     "D301": 3,
+     "D302": 7,
+     "D303": 1,
+     "D304": 2,
+     "D306": 1,
+     "D307": 15,
+     "D308": 2,
+     "D309": 4,
+     "D310": 6,
+     "D311": 1,
+     "D312": 1,
+     "D313": 1
+    },
+    "bySource": {
+     "attack": 22,
+     "reviewBacklog": 11,
+     "reviewHold": 12
+    },
+    "bySeverity": {
+     "major": 7,
+     "moderate": 26,
+     "minor": 12
+    },
+    "reworkCycleShare": 2.817
+   },
+   "PARAM_ONLY_NEGATIVES": {
+    "findings": 4,
+    "batchesHit": 4,
+    "batches": {
+     "D301": 1,
+     "D302": 1,
+     "D304": 1,
+     "D307": 1
+    },
+    "bySource": {
+     "reviewBacklog": 1,
+     "reviewHold": 3
+    },
+    "bySeverity": {
+     "moderate": 1,
+     "minor": 3
+    },
+    "reworkCycleShare": 0.767
+   },
+   "TIMESTAMP_WINDOW": {
+    "findings": 28,
+    "batchesHit": 6,
+    "batches": {
+     "D302": 1,
+     "D304": 10,
+     "D305": 3,
+     "D308": 8,
+     "D309": 1,
+     "D310": 5
+    },
+    "bySource": {
+     "attack": 19,
+     "reviewBacklog": 5,
+     "reviewHold": 4
+    },
+    "bySeverity": {
+     "major": 3,
+     "moderate": 19,
+     "minor": 6
+    },
+    "reworkCycleShare": 2.234
+   },
+   "REPEAT_DECISION": {
+    "findings": 18,
+    "batchesHit": 6,
+    "batches": {
+     "D303": 2,
+     "D305": 1,
+     "D309": 1,
+     "D310": 12,
+     "D311": 1,
+     "D312": 1
+    },
+    "bySource": {
+     "attack": 15,
+     "reviewBacklog": 1,
+     "reviewHold": 2
+    },
+    "bySeverity": {
+     "critical": 1,
+     "major": 3,
+     "moderate": 12,
+     "minor": 2
+    },
+    "reworkCycleShare": 1.896
+   },
+   "KL_HONESTY": {
+    "findings": 32,
+    "batchesHit": 10,
+    "batches": {
+     "D301": 3,
+     "D302": 2,
+     "D305": 3,
+     "D306": 4,
+     "D307": 4,
+     "D308": 6,
+     "D309": 3,
+     "D310": 3,
+     "D312": 2,
+     "D313": 2
+    },
+    "bySource": {
+     "attack": 3,
+     "reviewBacklog": 12,
+     "reviewHold": 17
+    },
+    "bySeverity": {
+     "moderate": 6,
+     "minor": 26
+    },
+    "reworkCycleShare": 4.217
+   },
+   "CLOSURE_LIVENESS": {
+    "findings": 56,
+    "batchesHit": 14,
+    "batches": {
+     "D002": 7,
+     "D301": 4,
+     "D302": 1,
+     "D303": 1,
+     "D304": 4,
+     "D305": 1,
+     "D306": 4,
+     "D307": 8,
+     "D308": 3,
+     "D309": 3,
+     "D310": 4,
+     "D311": 6,
+     "D312": 1,
+     "D313": 9
+    },
+    "bySource": {
+     "attack": 47,
+     "reviewBacklog": 2,
+     "reviewHold": 7
+    },
+    "bySeverity": {
+     "major": 13,
+     "moderate": 36,
+     "minor": 7
+    },
+    "reworkCycleShare": 5.374
+   },
+   "SKIPPED_MANDATORY_STEP": {
+    "findings": 32,
+    "batchesHit": 10,
+    "batches": {
+     "D002": 3,
+     "D301": 4,
+     "D302": 1,
+     "D304": 4,
+     "D306": 4,
+     "D307": 6,
+     "D309": 1,
+     "D311": 1,
+     "D312": 4,
+     "D313": 4
+    },
+    "bySource": {
+     "attack": 23,
+     "reviewBacklog": 3,
+     "reviewHold": 6
+    },
+    "bySeverity": {
+     "major": 9,
+     "moderate": 15,
+     "minor": 8
+    },
+    "reworkCycleShare": 2.439
+   },
+   "DUTY_FIDELITY": {
+    "findings": 15,
+    "batchesHit": 8,
+    "batches": {
+     "D301": 2,
+     "D302": 1,
+     "D303": 2,
+     "D304": 1,
+     "D306": 5,
+     "D309": 2,
+     "D311": 1,
+     "D313": 1
+    },
+    "bySource": {
+     "attack": 1,
+     "reviewBacklog": 8,
+     "reviewHold": 6
+    },
+    "bySeverity": {
+     "moderate": 3,
+     "minor": 12
+    },
+    "reworkCycleShare": 0.89
+   },
+   "UNCLASSIFIED": {
+    "findings": 346,
+    "batchesHit": 14,
+    "batches": {
+     "D002": 38,
+     "D301": 23,
+     "D302": 52,
+     "D303": 17,
+     "D304": 30,
+     "D305": 20,
+     "D306": 29,
+     "D307": 47,
+     "D308": 16,
+     "D309": 33,
+     "D310": 14,
+     "D311": 10,
+     "D312": 5,
+     "D313": 12
+    },
+    "bySource": {
+     "attack": 311,
+     "reviewBacklog": 21,
+     "reviewHold": 14
+    },
+    "bySeverity": {
+     "critical": 4,
+     "major": 117,
+     "moderate": 189,
+     "minor": 36
+    },
+    "reworkCycleShare": 26.363
+   }
+  },
+  "processFriction": {
+   "STALE_CONTROLS_FIXTURES": {
+    "notes": 5,
+    "batches": {
+     "D307": 5
+    }
+   }
+  },
+  "top5": [
+   {
+    "pattern": "EMERGENCY_ROLE_GATING",
+    "label": "Emergency call or all-clear gated by role, roster, status or approval",
+    "findings": 83,
+    "batchesHit": 11,
+    "batches": [
+     "D002",
+     "D301",
+     "D303",
+     "D304",
+     "D305",
+     "D306",
+     "D307",
+     "D308",
+     "D309",
+     "D310",
+     "D311"
+    ],
+    "sprt": {
+     "hits": 11,
+     "trials": 14,
+     "rate": 0.7857,
+     "llr": 15.9405,
+     "sprtDecision": "RECURRING_CONFIRMED",
+     "params": {
+      "p0": 0.1,
+      "p1": 0.5,
+      "alpha": 0.05,
+      "beta": 0.1
+     }
+    },
+    "bySeverity": {
+     "critical": 11,
+     "major": 11,
+     "moderate": 41,
+     "minor": 20
+    },
+    "adoptedCountermeasures": [
+     "CM-EMERGENCY-AUTHOR-BRIEF"
+    ],
+    "recommendation": {
+     "id": "CM-EMERGENCY-DEPTH-LINT",
+     "target": "tools/depth_check.py",
+     "action": "Add a lint warning: for every role in staff/actors there is an op whose message.to is emergency services with an empty guard apart from status != CLOSED. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE",
+     "status": "PROPOSED",
+     "executable": false,
+     "adoption": "OWNER_ONLY (human fence)"
+    }
+   },
+   {
+    "pattern": "CLOSURE_LIVENESS",
+    "label": "An honest path cannot be recorded or closed (closure and reopen liveness)",
+    "findings": 56,
+    "batchesHit": 14,
+    "batches": [
+     "D002",
+     "D301",
+     "D302",
+     "D303",
+     "D304",
+     "D305",
+     "D306",
+     "D307",
+     "D308",
+     "D309",
+     "D310",
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "sprt": {
+     "hits": 14,
+     "trials": 14,
+     "rate": 1.0,
+     "llr": 22.5321,
+     "sprtDecision": "RECURRING_CONFIRMED",
+     "params": {
+      "p0": 0.1,
+      "p1": 0.5,
+      "alpha": 0.05,
+      "beta": 0.1
+     }
+    },
+    "bySeverity": {
+     "major": 13,
+     "moderate": 36,
+     "minor": 7
+    },
+    "adoptedCountermeasures": [],
+    "recommendation": {
+     "id": "CM-LIVENESS-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Extend the liveness-closure probes: for every terminal status, every reachable branch (cancel, partial, damaged, below-threshold, withdrawn) must reach a close. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE",
+     "status": "PROPOSED",
+     "executable": false,
+     "adoption": "OWNER_ONLY (human fence)"
+    }
+   },
+   {
+    "pattern": "SOLE_PERSON_DEADLOCK",
+    "label": "No route when the only qualified person is absent (missing fallback or named alternate)",
+    "findings": 45,
+    "batchesHit": 13,
+    "batches": [
+     "D002",
+     "D301",
+     "D302",
+     "D303",
+     "D304",
+     "D306",
+     "D307",
+     "D308",
+     "D309",
+     "D310",
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "sprt": {
+     "hits": 13,
+     "trials": 14,
+     "rate": 0.9286,
+     "llr": 20.3349,
+     "sprtDecision": "RECURRING_CONFIRMED",
+     "params": {
+      "p0": 0.1,
+      "p1": 0.5,
+      "alpha": 0.05,
+      "beta": 0.1
+     }
+    },
+    "bySeverity": {
+     "major": 7,
+     "moderate": 26,
+     "minor": 12
+    },
+    "adoptedCountermeasures": [
+     "CM-DEADLOCK-AUTHOR-BRIEF"
+    ],
+    "recommendation": {
+     "id": "CM-DEADLOCK-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add absent-actor and escalation-fallback probes that remove each sole role holder in turn and require an ACCEPT route to close and to clear. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE",
+     "status": "PROPOSED",
+     "executable": false,
+     "adoption": "OWNER_ONLY (human fence)"
+    }
+   },
+   {
+    "pattern": "SEPARATION_OF_DUTIES",
+    "label": "Self-dealing or segregation: the actor approves, signs, validates or benefits from their own item",
+    "findings": 38,
+    "batchesHit": 8,
+    "batches": [
+     "D302",
+     "D303",
+     "D306",
+     "D307",
+     "D309",
+     "D311",
+     "D312",
+     "D313"
+    ],
+    "sprt": {
+     "hits": 8,
+     "trials": 14,
+     "rate": 0.5714,
+     "llr": 9.3488,
+     "sprtDecision": "RECURRING_CONFIRMED",
+     "params": {
+      "p0": 0.1,
+      "p1": 0.5,
+      "alpha": 0.05,
+      "beta": 0.1
+     }
+    },
+    "bySeverity": {
+     "major": 8,
+     "moderate": 19,
+     "minor": 11
+    },
+    "adoptedCountermeasures": [],
+    "recommendation": {
+     "id": "CM-SOD-PRE-ATTACK",
+     "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+     "action": "Add a self-dealing probe class that replays every approve/sign/validate/pay op with the actor, the beneficiary and the case subject substituted for the approver. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE",
+     "status": "PROPOSED",
+     "executable": false,
+     "adoption": "OWNER_ONLY (human fence)"
+    }
+   },
+   {
+    "pattern": "KL_HONESTY",
+    "label": "Known-limitation or guard-note text that does not match the guards",
+    "findings": 32,
+    "batchesHit": 10,
+    "batches": [
+     "D301",
+     "D302",
+     "D305",
+     "D306",
+     "D307",
+     "D308",
+     "D309",
+     "D310",
+     "D312",
+     "D313"
+    ],
+    "sprt": {
+     "hits": 10,
+     "trials": 14,
+     "rate": 0.7143,
+     "llr": 13.7432,
+     "sprtDecision": "RECURRING_CONFIRMED",
+     "params": {
+      "p0": 0.1,
+      "p1": 0.5,
+      "alpha": 0.05,
+      "beta": 0.1
+     }
+    },
+    "bySeverity": {
+     "moderate": 6,
+     "minor": 26
+    },
+    "adoptedCountermeasures": [],
+    "recommendation": {
+     "id": "CM-KL-REVIEW-LINT",
+     "target": "tools/review_lint.py",
+     "action": "Cross-check every KL and guardNote sentence that names an op against that op's guard (op ids, counts, roles); report mismatches before review. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+     "tier": "TIER_2_HUMAN_FENCE",
+     "status": "PROPOSED",
+     "executable": false,
+     "adoption": "OWNER_ONLY (human fence)"
+    }
+   }
+  ]
+ },
+ "countermeasures": {
+  "file": "config/bottleneck-countermeasures.json",
+  "rule": "append-only by the coordinator/owner; latest event per id wins; ADOPTED with before and after batches is MEASURED (Welch test, observational, not proof of cause); 3 after-batches worse than the before mean trip the breaker (reported as reverted to PROPOSED; the file is not edited)",
+  "effects": [
+   {
+    "countermeasureId": "CM-DEADLOCK-AUTHOR-BRIEF",
+    "pattern": "SOLE_PERSON_DEADLOCK",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      15,
+      2,
+      4,
+      6
+     ],
+     "findingsPerBatch": 6.75
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      1,
+      1,
+      1
+     ],
+     "findingsPerBatch": 1.0
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 6.75,
+     "meanAfter": 1.0,
+     "relativeChange": -0.8519,
+     "tStat": -2.0044,
+     "df": 3.0,
+     "pValue": 0.13873
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-EMERGENCY-AUTHOR-BRIEF",
+    "pattern": "EMERGENCY_ROLE_GATING",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      33,
+      2,
+      5,
+      12
+     ],
+     "findingsPerBatch": 13.0
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      1,
+      0,
+      0
+     ],
+     "findingsPerBatch": 0.33
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 13.0,
+     "meanAfter": 0.3333,
+     "relativeChange": -0.9744,
+     "tStat": -1.8106,
+     "df": 3.014,
+     "pValue": 0.167482
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-LISTEQ-AUTHOR-BRIEF",
+    "pattern": "LIST_EQUALITY_GUARD",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "findingsPerBatch": 1.0
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "findingsPerBatch": 0.0
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 1.0,
+     "meanAfter": 0.0,
+     "relativeChange": -1.0,
+     "tStat": -1.0,
+     "df": 3.0,
+     "pValue": 0.391002
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-PARAM-AUTHOR-BRIEF",
+    "pattern": "PARAM_ONLY_NEGATIVES",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "findingsPerBatch": 0.25
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "findingsPerBatch": 0.0
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 0.25,
+     "meanAfter": 0.0,
+     "relativeChange": -1.0,
+     "tStat": -1.0,
+     "df": 3.0,
+     "pValue": 0.391002
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-REPEAT-AUTHOR-BRIEF",
+    "pattern": "REPEAT_DECISION",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      0,
+      0,
+      1,
+      12
+     ],
+     "findingsPerBatch": 3.25
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      1,
+      1,
+      0
+     ],
+     "findingsPerBatch": 0.67
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 3.25,
+     "meanAfter": 0.6667,
+     "relativeChange": -0.7949,
+     "tStat": -0.8772,
+     "df": 3.078,
+     "pValue": 0.443487
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-RETURN-AUTHOR-BRIEF",
+    "pattern": "REPEAT_DECISION",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      0,
+      0,
+      1,
+      12
+     ],
+     "findingsPerBatch": 3.25
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      1,
+      1,
+      0
+     ],
+     "findingsPerBatch": 0.67
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 3.25,
+     "meanAfter": 0.6667,
+     "relativeChange": -0.7949,
+     "tStat": -0.8772,
+     "df": 3.078,
+     "pValue": 0.443487
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-SETUP-AUTHOR-BRIEF",
+    "pattern": "SETUP_PRESTATE",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      4,
+      0,
+      2,
+      0
+     ],
+     "findingsPerBatch": 1.5
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      0,
+      0,
+      2
+     ],
+     "findingsPerBatch": 0.67
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 1.5,
+     "meanAfter": 0.6667,
+     "relativeChange": -0.5556,
+     "tStat": -0.7143,
+     "df": 4.89,
+     "pValue": 0.507685
+    },
+    "strikes": [
+     "D313"
+    ],
+    "maxStrikes": 3
+   },
+   {
+    "countermeasureId": "CM-TIME-AUTHOR-BRIEF",
+    "pattern": "TIMESTAMP_WINDOW",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "recordedStatus": "ADOPTED",
+    "status": "MEASURED",
+    "date": "2026-12-24",
+    "adoptedIn": "a4003e7dab72a504da47a75a4b64d4a281b4742c",
+    "before": {
+     "batches": [
+      "D307",
+      "D308",
+      "D309",
+      "D310"
+     ],
+     "values": [
+      0,
+      8,
+      1,
+      5
+     ],
+     "findingsPerBatch": 3.5
+    },
+    "after": {
+     "batches": [
+      "D311",
+      "D312",
+      "D313"
+     ],
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "findingsPerBatch": 0.0
+    },
+    "welch": {
+     "nBefore": 4,
+     "nAfter": 3,
+     "meanBefore": 3.5,
+     "meanAfter": 0.0,
+     "relativeChange": -1.0,
+     "tStat": -1.8935,
+     "df": 3.0,
+     "pValue": 0.154619
+    },
+    "strikes": [],
+    "maxStrikes": 3
+   }
+  ]
+ },
+ "nextImprovements": {
+  "rule": "one PROPOSED countermeasure per pattern (the first not adopted), ordered by expected minutes saved per batch = the pattern's share of rework cycles (each cycle split by its findings' patterns) / 14 recorded batches x median cycle minutes; TIER_2 items are never executable here",
+  "items": [
+   {
+    "pattern": "EMERGENCY_ROLE_GATING",
+    "countermeasure": "CM-EMERGENCY-DEPTH-LINT",
+    "target": "tools/depth_check.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Add a lint warning: for every role in staff/actors there is an op whose message.to is emergency services with an empty guard apart from status != CLOSED. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.434,
+    "expectedMinutesSavedPerBatch": 12.0
+   },
+   {
+    "pattern": "CLOSURE_LIVENESS",
+    "countermeasure": "CM-LIVENESS-PRE-ATTACK",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Extend the liveness-closure probes: for every terminal status, every reachable branch (cancel, partial, damaged, below-threshold, withdrawn) must reach a close. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.384,
+    "expectedMinutesSavedPerBatch": 10.6
+   },
+   {
+    "pattern": "KL_HONESTY",
+    "countermeasure": "CM-KL-REVIEW-LINT",
+    "target": "tools/review_lint.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Cross-check every KL and guardNote sentence that names an op against that op's guard (op ids, counts, roles); report mismatches before review. Warning only; turning it into a DEPTH_OK failure is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.301,
+    "expectedMinutesSavedPerBatch": 8.3
+   },
+   {
+    "pattern": "SEPARATION_OF_DUTIES",
+    "countermeasure": "CM-SOD-PRE-ATTACK",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Add a self-dealing probe class that replays every approve/sign/validate/pay op with the actor, the beneficiary and the case subject substituted for the approver. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.274,
+    "expectedMinutesSavedPerBatch": 7.6
+   },
+   {
+    "pattern": "SOLE_PERSON_DEADLOCK",
+    "countermeasure": "CM-DEADLOCK-PRE-ATTACK",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Add absent-actor and escalation-fallback probes that remove each sole role holder in turn and require an ACCEPT route to close and to clear. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.201,
+    "expectedMinutesSavedPerBatch": 5.6
+   },
+   {
+    "pattern": "UNBOUND_REFERENCE_OR_AMOUNT",
+    "countermeasure": "CM-BIND-PRE-ATTACK",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Add a money/reference binding probe class: replay each pay/order/approve op with amount = limit+1, split amounts, case/spacing variants of decided references and a stale redelivered result. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.176,
+    "expectedMinutesSavedPerBatch": 4.8
+   },
+   {
+    "pattern": "SKIPPED_MANDATORY_STEP",
+    "countermeasure": "CM-SKIP-PRE-ATTACK",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Add skip-reorder probes: for every close op, replay the shortest path that omits each mandatory step (test, repair, approval, record) and expect REJECT. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.174,
+    "expectedMinutesSavedPerBatch": 4.8
+   },
+   {
+    "pattern": "TIMESTAMP_WINDOW",
+    "countermeasure": "CM-TIME-PRE-ATTACK",
+    "target": "corpus/CONTROL-CORPUS.json + tools/control_corpus.py",
+    "tier": "TIER_2_HUMAN_FENCE",
+    "adoption": "OWNER_ONLY (human fence)",
+    "action": "Add deadline-timer probes for untimed events, events after the window and post-dated items. Report-only probe; pinning the class so pre_attack blocks is a gate change (TIER_2, owner).",
+    "status": "PROPOSED",
+    "reworkCyclesPerBatch": 0.16,
+    "expectedMinutesSavedPerBatch": 4.4
+   }
+  ]
+ },
+ "lean": {
+  "stages": [
+   "author",
+   "lean_check",
+   "review",
+   "record"
+  ],
+  "certificates": 1822,
+  "supersedingRevisions": 921,
+  "reviews": 2441,
+  "holdReviews": 337,
+  "passReviews": 2090,
+  "holdsPerCertificate": 0.185,
+  "certificatesPerDay": {
+   "2026-12-12": 306,
+   "2026-12-13": 45,
+   "2026-12-14": 26,
+   "2026-12-15": 82,
+   "2026-12-16": 305,
+   "2026-12-17": 532,
+   "2026-12-18": 158,
+   "2026-12-21": 239,
+   "2026-12-22": 129
+  },
+  "holdPatterns": {
+   "UNCLASSIFIED": 1299,
+   "KL_HONESTY": 126,
+   "SETUP_PRESTATE": 88,
+   "REPEAT_DECISION": 40,
+   "UNBOUND_REFERENCE_OR_AMOUNT": 33,
+   "TIMESTAMP_WINDOW": 30,
+   "DUTY_FIDELITY": 26,
+   "EMERGENCY_ROLE_GATING": 22,
+   "SKIPPED_MANDATORY_STEP": 17,
+   "SOLE_PERSON_DEADLOCK": 13,
+   "SEPARATION_OF_DUTIES": 12
+  },
+  "note": "lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate"
+ },
+ "alias": {
+  "stages": [
+   "map",
+   "review rounds",
+   "record"
+  ],
+  "maps": [
+   "AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json",
+   "CL-GLOBAL-ALIASES-D69-r5.json",
+   "CL-ONET-ALLOTHER-ALIASES-20261222-r4.json"
+  ],
+  "mapReviews": [
+   {
+    "file": "REVIEW-CL-ONET-ALLOTHER-ALIASES-20261222-r4-lean.json",
+    "result": "PASS"
+   },
+   {
+    "file": "REVIEW-GALIAS-r1.json",
+    "result": "HOLD"
+   },
+   {
+    "file": "REVIEW-GALIAS-r2.json",
+    "result": "HOLD"
+   },
+   {
+    "file": "REVIEW-GALIAS-r3.json",
+    "result": "HOLD"
+   },
+   {
+    "file": "REVIEW-GALIAS-r4.json",
+    "result": "PASS"
+   },
+   {
+    "file": "REVIEW-GALIAS-r5.json",
+    "result": "PASS"
+   },
+   {
+    "file": "REVIEW-LC-D69-test-hermetic-galias-r1.json",
+    "result": null
+   }
+  ],
+  "mapReviewHolds": 3,
+  "recordings": [
+   {
+    "ledger": "CL-ALIAS-20261222-A567-r1.json",
+    "ts": "2026-12-22T11:45:48Z",
+    "kind": "aliasCovered",
+    "map": "scope/CL-ONET-ALLOTHER-ALIASES-20261222-r4.json",
+    "entries": 74
+   },
+   {
+    "ledger": "CL-GALIAS-20261224-A639-r1.json",
+    "ts": "2026-12-24T23:50:00Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/CL-GLOBAL-ALIASES-D69-r5.json",
+    "entries": 261
+   }
+  ]
+ },
+ "limits": [
+  "Attack audits, payloads, claims and r1 authoring carry no timestamps on the branch: attack and repair time is priced, not measured; lead time starts at the first two-key review.",
+  "Kingman's G/G/c wait is not computed: the branch has no service-time evidence for the recorder or the reviewers.",
+  "agents_lost_to_restarts has no branch evidence (sessions are not logged on the branch); it stays UNMEASURED until a ledger field records it.",
+  "Git history (commit times, recorder refusals in commit messages, pushes) is not read into this file; --git prints it.",
+  "Pattern rules are keyword matches over reviewer and attacker text (config/bottleneck-rules.json); a reworded finding can move between patterns."
+ ]
+}

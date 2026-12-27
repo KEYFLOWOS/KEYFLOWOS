@@ -720,6 +720,81 @@
     "scope/CL-GLOBAL-TITLES-D69-r5.json"
    ],
    "note": "LC-D70a: tools/atlas_state.py refuses a review round above 5 unless the entry's ownerDecision names a file in decisions/ (LC_D38_OWNER_DECISION_MISSING); the D307 ledger cites this file. LC-D70b: the alias split is enforced by the sha256-pinned global-titles queue in tools/atlas_state.py and tools/lane_check.py (GALIAS_*), updated with the queue revision that records 261 alias / 211 needs-dossier / 1 needs-review."
+  },
+  "CL-OWNER-DECISION-20261225-D71-r1": {
+   "enforcedBy": [
+    "tools/atlas_progress.py",
+    "tools/bottleneck_engine.py",
+    "tools/dossier_change_point.py",
+    "config/bottleneck-rules.json",
+    "config/bottleneck-countermeasures.json",
+    "config/DOSSIER-BOTTLENECK-LEDGER.json",
+    "state/PROGRESS.json",
+    "state/BOTTLENECKS.json",
+    "tools/prepush.sh",
+    "tests/test_lc_d71.py"
+   ],
+   "note": "LC-D71a: tools/atlas_progress.py replays the ledgers through tools/atlas_state.py and derives state/PROGRESS.json/.md; --check fails on a stale file (PROGRESS_STALE) and on counter errors (PROGRESS_GLOBAL_SPLIT, PROGRESS_QUEUE_SPLIT, PROGRESS_TARGET_MISSING, PROGRESS_OUTSIDE_UNIVERSE, PROGRESS_HISTORY_FINAL). LC-D71b (model: Antigravity BOTTLENECK-OS-01): tools/bottleneck_engine.py derives state/BOTTLENECKS.json/.md (--check: BOTTLENECKS_STALE) and --verify-ledger enforces config/DOSSIER-BOTTLENECK-LEDGER.json (LEDGER_SCHEMA, LEDGER_METRIC_MISSING, INVALID_BOUND, TARGET_LOOSER_THAN_BOUND, BOUND_HISTORY, VELOCITY_BOUND_LOOSENING_FORBIDDEN, LATEST_MEASURED_STALE, UNMEASURED; LC-D71c: every measured ceiling or floor, time, throughput and count alike, is in REPORT_ONLY_METRICS, listed as BREACH rows in state/BOTTLENECKS and state/PROGRESS and never an error; real gates such as the LC-D50c review-round limit stay in tools/atlas_state.py) with bounds pinned to the sha256-pinned LEDGER_BASELINE in code (LEDGER_BASELINE_TAMPERED, BOUND_HISTORY_REWRITTEN, DIRECTION_FLIP_FORBIDDEN, TARGET_LOOSENING_FORBIDDEN, UNPINNED_METRIC; a loosening, flip or looser target needs a decision file naming the metric and the new value), append-only against the git base (BOUND_HISTORY_EDITED, LEDGER_METRIC_REMOVED, COUNTERMEASURES_HISTORY_EDITED; the countermeasure seed is sha256-pinned too), and the TIER_2 fence derived in code from prepush/CI/PROTOCOL/ENFORCEMENT and their imports plus decisions/, scope/, schemas/, corpus/, ledgers/ and the engine's own files (TIER_MISSING, TIER_FENCE_VIOLATION, FENCE_INCOMPLETE, TIER0_NOT_ALLOWLISTED; PROTOCOL as a whole, every *BRIEF* file and named brief, and wording that changes review keys/counts, attack rounds, admission/certification, denominators or decisions are TIER_2 whatever the file); an unreadable explicit base ref fails (BASE_REF_UNREADABLE); negative waits are reported as NEGATIVE_WAIT data errors and outliers never name the constraint; tools/dossier_change_point.py is the Welch/Otava/SPRT counterpart. Both run in tools/prepush.sh and in atlas-check (LC-D71 step). Tests: tests/test_lc_d71.py (hermetic, TMPDIR sandboxes, no network).",
+   "subItems": {
+    "LC-D71a": {
+     "enforcedBy": [
+      "tools/atlas_progress.py",
+      "state/PROGRESS.json",
+      "tests/test_lc_d71.py"
+     ],
+     "codes": [
+      "PROGRESS_STALE",
+      "PROGRESS_GLOBAL_SPLIT",
+      "PROGRESS_QUEUE_SPLIT",
+      "PROGRESS_TARGET_MISSING",
+      "PROGRESS_OUTSIDE_UNIVERSE",
+      "PROGRESS_HISTORY_FINAL"
+     ]
+    },
+    "LC-D71b": {
+     "enforcedBy": [
+      "tools/bottleneck_engine.py",
+      "tools/dossier_change_point.py",
+      "config/bottleneck-rules.json",
+      "config/bottleneck-countermeasures.json",
+      "config/DOSSIER-BOTTLENECK-LEDGER.json",
+      "state/BOTTLENECKS.json",
+      "tests/test_lc_d71.py"
+     ],
+     "codes": [
+      "BOTTLENECKS_STALE",
+      "VELOCITY_BOUND_LOOSENING_FORBIDDEN",
+      "LATEST_MEASURED_STALE",
+      "TIER_FENCE_VIOLATION",
+      "LEDGER_METRIC_MISSING",
+      "LEDGER_BASELINE_TAMPERED",
+      "BOUND_HISTORY_REWRITTEN",
+      "BOUND_HISTORY_EDITED",
+      "DIRECTION_FLIP_FORBIDDEN",
+      "TARGET_LOOSENING_FORBIDDEN",
+      "COUNTERMEASURES_HISTORY_EDITED",
+      "FENCE_INCOMPLETE",
+      "TIER0_NOT_ALLOWLISTED",
+      "NEGATIVE_WAIT",
+      "BASE_REF_UNREADABLE"
+     ]
+    },
+    "LC-D71c": {
+     "enforcedBy": [
+      "tools/bottleneck_engine.py",
+      "tools/atlas_progress.py",
+      "config/DOSSIER-BOTTLENECK-LEDGER.json",
+      "state/BOTTLENECKS.json",
+      "state/PROGRESS.json",
+      "tests/test_lc_d71.py"
+     ],
+     "codes": [
+      "BREACH (report-only row, never an error)",
+      "VELOCITY_BOUND_LOOSENING_FORBIDDEN",
+      "TIER_FENCE_VIOLATION"
+     ]
+    }
+   }
   }
  }
 }

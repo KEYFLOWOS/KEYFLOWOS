@@ -1,0 +1,52 @@
+{
+ "delta": {
+  "priorReview": "REVIEW-LC-D71-r1.json"
+ },
+ "verdict": "HOLD",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "6832de8d37798a0ea88870ed19e8b71747644f56299d8f450d14d47eae60bf4a",
+ "findings": [
+  {
+   "severity": "major",
+   "file": "config/DOSSIER-BOTTLENECK-LEDGER.json; tools/bottleneck_engine.py (verify_ledger, measure)",
+   "issue": "r1 minor, worse than stated: one recorded batch idle about 3 days (simulated on D312) gives CEILING_BREACHED on p50 (6.31 > 6) AND p95 (74.37 > 48). Lead time exists only once the batch is recorded, so the breach appears when the late batch is recorded; prepush and atlas-check then fail for every lane, past time cannot be repaired, and the way out is loosening by decision file.",
+   "fix": "Make hours_first_review_to_ledger_p50/p95 report-only (no CEILING_BREACHED), or get the owner's explicit choice of blocking; add a test with one idle batch."
+  },
+  {
+   "severity": "moderate",
+   "file": "tools/bottleneck_engine.py (fenced, FENCE_FIXED, FENCE_ACTION_RX)",
+   "issue": "r1 fence finding only partly fixed. Declared TIER_1, these pass tier_errors with action 'accept one reviewer key instead of two': targets 'PROTOCOL 20', 'the protocol', 'authoring/LEAN_BRIEF.md', 'LEAN_BRIEF'. \\bPROTOCOL\\b is matched only in the action; LEAN_BRIEF is not fenced. 'skip the delta re-check' and 'shrink the universe from 2,191' also pass. No current countermeasure is mis-tiered; the engine executes none.",
+   "fix": "Match PROTOCOL (case-insensitive) in target too; add authoring/*BRIEF* to the fence and FENCE_REQUIRED; add review-key/delta-check/universe wording; test these probes."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/test_lc_d71.py",
+   "issue": "Fence floor tests iterate FENCE_REQUIRED itself, so deleting an entry from it keeps all 40 tests green.",
+   "fix": "Pin a literal required list in the test."
+  },
+  {
+   "severity": "minor",
+   "file": ".github/workflows/atlas-check.yml; verify_against_base",
+   "issue": "If the fetch of $BASE fails, verification silently falls back to another ref (possibly HEAD, which compares the commit with itself).",
+   "fix": "Fail when an explicitly set LEDGER_BASE_REF cannot be read."
+  },
+  {
+   "severity": "info",
+   "file": "reviews/LEAN/REVIEW-LC-D68-test-hermetic-r3.json",
+   "issue": "Patch adds result PASS to an earlier reviewer's file (matches its rev 3; disclosed in DELTA.md). The brief says no peer files edited.",
+   "fix": "Coordinator confirms this is its own lane's review and that the edit is acceptable."
+  }
+ ],
+ "checksRun": [
+  "sha256 matches; applies on 2d048cf",
+  "prepush.sh PREPUSH_OK; only INGESTION-STATE.json timestamp dirtied; ATLAS-STATE.json unchanged; 40 tests OK",
+  "r1 ledger probes (edit history, append loosening with/without D71 decision, ceiling only, flip two ways, target None/looser): all refused. r1 finding 1 fixed; findings 3, 4 and append-only fixed",
+  "fence probes: depth_check, lean_check, rules, ledger fenced; PROTOCOL 20 and LEAN_BRIEF not",
+  "mutants: BOUND_HISTORY_REWRITTEN, countermeasure prefix, negative wait, corpus/ fence removal each fail a test; FENCE_REQUIRED entry removal does not",
+  "Welch at D311 recomputed numerically: t=-3.5555 df=9.862 p=0.005334",
+  "progress and bottleneck outputs deterministic over two runs; queue 211 = 204 + 7 clearly labelled",
+  "48h ceiling simulation",
+  "orphan_check --check OK with patch; rerun on unpatched head for pre-existence; fix is the one-line result PASS in the patch plus PYTHONPATH=. for test_atlas_controls",
+  "product repo and /home/claude/keyflowos status clean"
+ ]
+}
