@@ -2,6 +2,7 @@ import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Prisma, type AiMemory } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import {
   AI_MEMORY_COPY_SOURCE_TYPE,
@@ -910,21 +911,23 @@ export class AiMemoryService {
         : modulesFromIdentifiers(toolName);
 
     try {
-      await this.upsert(businessId, {
-        category: 'learned_corrections_pending',
-        key,
-        value: JSON.stringify({
-          toolName,
-          category: payload.correction?.category ?? 'general',
-          severity: payload.correction?.severity ?? 'medium',
-          learnedPattern: learnedPattern.slice(0, 500),
-          requiresReview: true,
+      await runForTenant(businessId, () =>
+        this.upsert(businessId, {
+          category: 'learned_corrections_pending',
+          key,
+          value: JSON.stringify({
+            toolName,
+            category: payload.correction?.category ?? 'general',
+            severity: payload.correction?.severity ?? 'medium',
+            learnedPattern: learnedPattern.slice(0, 500),
+            requiresReview: true,
+          }),
+          confidence: 0.7,
+          source: 'feedback_loop',
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+          moduleScope: scope,
         }),
-        confidence: 0.7,
-        source: 'feedback_loop',
-        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-        moduleScope: scope,
-      });
+      );
     } catch (err) {
       this.logger.warn(
         `Failed to persist quarantined feedback correction for ${businessId}: ${(err as Error).message}`,
@@ -958,15 +961,17 @@ export class AiMemoryService {
     const reasonSuffix = payload.reason?.trim() ? ` (${payload.reason.trim().slice(0, 180)})` : '';
 
     try {
-      await this.upsert(businessId, {
-        category: 'learned_corrections',
-        key,
-        value: `Human undid recent ${targetLabel} mutation${reasonSuffix}; confirm parameters and intent before repeating similar changes.`,
-        confidence: 0.85,
-        source: 'human_undo',
-        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-        moduleScope: scope,
-      });
+      await runForTenant(businessId, () =>
+        this.upsert(businessId, {
+          category: 'learned_corrections',
+          key,
+          value: `Human undid recent ${targetLabel} mutation${reasonSuffix}; confirm parameters and intent before repeating similar changes.`,
+          confidence: 0.85,
+          source: 'human_undo',
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+          moduleScope: scope,
+        }),
+      );
     } catch (err) {
       this.logger.warn(
         `Failed to record human undo lesson for ${businessId}: ${(err as Error).message}`,

@@ -828,6 +828,11 @@ export class KeyCortexActionsService implements OnModuleInit {
             id: s.id,
             title: s.title,
             sourceType: s.sourceType,
+          })),
+          excerpts: sources.map((s: any) => ({
+            id: s.id,
+            title: s.title,
+            sourceType: s.sourceType,
             excerpt:
               typeof s.content === 'string' && s.content.trim().length > 0
                 ? fenceUntrusted('attachment', capUntrusted(s.content.trim(), 1500))

@@ -400,10 +400,13 @@ describe('Wave D1 — Durable Memory, Self-Learning Loops & LC-D40a Escalation P
 
       const res = await (svc as any).handleSearchKnowledge({ query: 'consulting rate' }, 'biz_wave_d1');
       expect(res.success).toBe(true);
-      const source = res.data.results[0];
-      expect(source.title).toBe('Pricing Playbook');
-      expect(source.excerpt).toMatch(/<untrusted source="attachment" id="[0-9a-f]{16}">/);
-      expect(source.excerpt).toContain('Standard hourly consulting rate is 850 TTD.');
+      expect(res.data.results).toEqual([
+        { id: 'ks_2', title: 'Pricing Playbook', sourceType: 'text' },
+      ]);
+      const excerptEntry = res.data.excerpts[0];
+      expect(excerptEntry.title).toBe('Pricing Playbook');
+      expect(excerptEntry.excerpt).toMatch(/<untrusted source="attachment" id="[0-9a-f]{16}">/);
+      expect(excerptEntry.excerpt).toContain('Standard hourly consulting rate is 850 TTD.');
     });
   });
 
