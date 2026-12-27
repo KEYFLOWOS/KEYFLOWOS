@@ -184,9 +184,14 @@ const LITERAL_FALLBACK = /(\?\?|\|\|)\s*(["'`])/;
 const BUSINESS_VAR = String.raw`(?:businessId|bid|bId|biz|tenant)`;
 
 /** The modules that resolve a business for a caller that names none (the helper layer). */
-const HELPER_MODULES = ["lib/client.ts", "lib/api/approvals.ts", "lib/api/product-cost.ts"];
+const CLIENT_SUBMODULES = fs
+  .readdirSync(path.join(WEB_SRC, "lib", "client"))
+  .filter((f) => f.endsWith(".ts") && !/\.(test|spec)\.ts$/.test(f))
+  .sort()
+  .map((f) => `lib/client/${f}`);
+const HELPER_MODULES = ["lib/client.ts", ...CLIENT_SUBMODULES, "lib/api/approvals.ts", "lib/api/product-cost.ts"];
 const CLIENT_FILE = path.join(WEB_SRC, "lib", "client.ts");
-const CLIENT_CODE = CODE.get(CLIENT_FILE) ?? "";
+const CLIENT_LAYER_FILES = ["lib/client.ts", ...CLIENT_SUBMODULES];
 
 describe(`census: ${SITES.length} web call sites of a /businesses/:businessId route in ${SITE_FILES.length} files`, () => {
   it("the census reads the whole web source (sanity: the scanner sees the codebase)", () => {
@@ -236,18 +241,23 @@ describe(`census: ${SITES.length} web call sites of a /businesses/:businessId ro
   });
 
   it("lib/client.ts sends no business route except through its guard: the shared helpers are imported under other names, and no bare fetch or EventSource is aimed at a business route", () => {
-    const importFromApi = /import\s*\{([^}]*)\}\s*from\s*"\.\/api";/.exec(CLIENT_CODE)?.[1] ?? "";
-    const importedAsIs = importFromApi
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => /^(apiPost|apiPostSimple|apiPatch|apiPut|apiDelete|apiGet|fetchWithAuthRetry)$/.test(s));
-    expect(importedAsIs).toEqual([]);
-
+    const importedAsIs: string[] = [];
     const bareSinks: string[] = [];
-    for (const m of CLIENT_CODE.matchAll(/(?<![\w.])(fetch|new EventSource)\(/g)) {
-      const call = CLIENT_CODE.slice(m.index, CLIENT_CODE.indexOf("\n", CLIENT_CODE.indexOf("\n", m.index) + 1));
-      if (call.includes("/businesses/")) bareSinks.push(call.split("\n")[0].trim());
+    for (const clientMod of CLIENT_LAYER_FILES) {
+      const code = CODE.get(path.join(WEB_SRC, clientMod)) ?? "";
+      for (const m of code.matchAll(/import\s*\{([^}]*)\}\s*from\s*"\.{1,2}\/api";/g)) {
+        for (const s of m[1].split(",").map((part) => part.trim())) {
+          if (/^(apiPost|apiPostSimple|apiPatch|apiPut|apiDelete|apiGet|fetchWithAuthRetry)$/.test(s)) {
+            importedAsIs.push(`${clientMod}: ${s}`);
+          }
+        }
+      }
+      for (const m of code.matchAll(/(?<![\w.])(fetch|new EventSource)\(/g)) {
+        const call = code.slice(m.index, code.indexOf("\n", code.indexOf("\n", m.index) + 1));
+        if (call.includes("/businesses/")) bareSinks.push(`${clientMod}: ${call.split("\n")[0].trim()}`);
+      }
     }
+    expect(importedAsIs).toEqual([]);
     expect(bareSinks).toEqual([]);
   });
 });
@@ -430,6 +440,7 @@ function parametersOf(name: string, body: string): string[] {
 
 const HELPERS: Array<{ module: string; name: string; fn: AnyFn; answersApiResult: boolean; params: string[] }> = [
   ...helpersOf("lib/client.ts", CLIENT_SOURCE, client),
+  ...CLIENT_SUBMODULES.flatMap((mod) => helpersOf(mod, readText(path.join(WEB_SRC, mod)), client)),
   ...helpersOf("lib/api/approvals.ts", readText(path.join(WEB_SRC, "lib", "api", "approvals.ts")), approvals, RESOLVES_A_BUSINESS),
   ...helpersOf("lib/api/product-cost.ts", readText(path.join(WEB_SRC, "lib", "api", "product-cost.ts")), productCost, RESOLVES_A_BUSINESS),
 ].filter((h) => typeof h.fn === "function");
