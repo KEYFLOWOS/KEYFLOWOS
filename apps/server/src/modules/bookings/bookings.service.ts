@@ -28,6 +28,7 @@ import { TransactionalEmailService } from '../notifications/transactional-email.
 import { PublicEventsService } from '../public-events/public-events.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { BookingWaitlistService } from './booking-waitlist.service';
+import { DispatchSchemaService } from './dispatch-schema.service';
 import {
   assertBookingReschedulable,
   assertBookingStatusTransition,
@@ -363,7 +364,14 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     // only so suites that build BookingsService without it keep working;
     // BookingsModule provides it.
     @Optional() @Inject(BookingWaitlistService) private readonly waitlist?: BookingWaitlistService,
+    // H1-E3-DISPATCH-SCHEMA (D-414 #4-#6): normalized dispatch & branch location profile service.
+    // Optional only so unit suites constructing BookingsService without it keep working; BookingsModule provides it.
+    @Optional() @Inject(DispatchSchemaService) private readonly dispatchSchema?: DispatchSchemaService,
   ) {}
+
+  getDispatchSchema(): DispatchSchemaService | undefined {
+    return this.dispatchSchema;
+  }
 
   onModuleInit() {
     if (schedulersDisabled()) {

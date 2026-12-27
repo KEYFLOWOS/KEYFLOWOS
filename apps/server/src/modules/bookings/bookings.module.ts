@@ -16,6 +16,7 @@ import { BookingNoShowListener } from './booking-no-show.listener';
 import { BookingWaitlistService } from './booking-waitlist.service';
 import { BookingWaitlistListener } from './booking-waitlist.listener';
 import { BookingPaymentStatusListener } from './booking-payment-status.listener';
+import { DispatchSchemaService } from './dispatch-schema.service';
 
 @Module({
   imports: [CrmModule, PublicEventsModule, CommerceModule, SubscriptionsModule, NotificationsModule, TimelineModule],
@@ -31,7 +32,8 @@ import { BookingPaymentStatusListener } from './booking-payment-status.listener'
     BookingWaitlistListener,
     // V1-28 (M42): Booking.paymentStatus follows invoice.paid.
     BookingPaymentStatusListener,
+    DispatchSchemaService,
   ],
-  exports: [BookingsService, BookingsAiService, CalendarService, BookingOptimizerService, BookingWaitlistService],
+  exports: [BookingsService, BookingsAiService, CalendarService, BookingOptimizerService, BookingWaitlistService, DispatchSchemaService],
 })
 export class BookingsModule {}

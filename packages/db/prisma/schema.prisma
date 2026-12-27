@@ -130,6 +130,7 @@ model User {
   contactShares         ContactShare[]     @relation("UserContactShares")
   assignedTickets       SupportTicket[]
   pushSubscriptions     PushSubscription[]
+  workerDeviceSessions  WorkerDeviceSession[]
 
   @@map("users")
 }
@@ -368,6 +369,14 @@ model Business {
   deliveryNotes           DeliveryNote[]
   stockCounts             StockCount[]
   receipts                Receipt[]
+
+  // H1-E3-DISPATCH-SCHEMA (D-414 Rulings #4, #5, #6)
+  locationProfiles        LocationProfile[]
+  dispatchCampaigns       DispatchCampaign[]
+  dispatchJobs            DispatchJob[]
+  crewAssignments         CrewAssignment[]
+  jobProofPhotos          JobProofPhoto[]
+  workerDeviceSessions    WorkerDeviceSession[]
 
   // Finance OS (FIN5) — settings stored on the business row.
   // (accountingBasis declared above as part of FIN2; FIN5 settings UI flips it.)
@@ -2224,6 +2233,8 @@ model Membership {
   businessId     String          @map("business_id")
   business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
   orgAssignments OrgAssignment[]
+  staffMembers   StaffMember[]
+  workerDeviceSessions WorkerDeviceSession[]
 
   createdAt DateTime @default(now()) @map("created_at")
 
@@ -2300,8 +2311,11 @@ model OrgUnit {
   parent         OrgUnit?        @relation("OrgHierarchy", fields: [parentId], references: [id], onDelete: NoAction)
   children       OrgUnit[]       @relation("OrgHierarchy")
   assignments    OrgAssignment[]
-  bookings       Booking[]
-  supportTickets SupportTicket[]
+  bookings          Booking[]
+  supportTickets    SupportTicket[]
+  locationProfile   LocationProfile?
+  dispatchCampaigns DispatchCampaign[]
+  dispatchJobs      DispatchJob[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -3780,21 +3794,31 @@ model StaffMember {
   businessId String   @map("business_id")
   business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
+  // D-414 Rulings #5 & #6 (OQ-E3-02 / OQ-E3-03): optional 1:1 link to a same-business
+  // sign-in Membership (for technician "my jobs" & authenticated completion) plus a
+  // non-seat contractor/resource profile flag so unmatched external crew never consume seats.
+  membershipId String?     @map("membership_id")
+  membership   Membership? @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+  isContractor Boolean     @default(false) @map("is_contractor")
+
   // L4 Manager — capacity tracking
   maxHoursPerWeek Float?   @default(40) @map("max_hours_per_week")
   hourlyRate      Decimal? @db.Decimal(18, 4) @map("hourly_rate")
   skills          Skill[]
 
-  services       Service[]
-  bookings       Booking[]
+  services               Service[]
+  bookings               Booking[]
   bookingWaitlistEntries BookingWaitlistEntry[]
-  availabilities Availability[]
+  availabilities         Availability[]
+  crewAssignments        CrewAssignment[]
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at") // Soft delete
 
+  @@unique([businessId, membershipId])
   @@index([businessId])
+  @@index([membershipId])
   @@map("staff_members")
 }
 
@@ -3812,9 +3836,10 @@ model Service {
   businessId String   @map("business_id")
   business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
-  bookings Booking[]
+  bookings               Booking[]
   bookingWaitlistEntries BookingWaitlistEntry[]
-  staff    StaffMember[] // Staff who can perform this service
+  dispatchCampaigns      DispatchCampaign[]
+  staff                  StaffMember[] // Staff who can perform this service
 
   // Storefront → Revenue gating (S2). Determines whether a booking
   // immediately produces an invoice (BOOKING) or only on completion
@@ -3894,6 +3919,7 @@ model Booking {
   calendarEventId String?   @map("calendar_event_id")
   reminderSentAt  DateTime? @map("reminder_sent_at")
   offeredWaitlistEntries BookingWaitlistEntry[] @relation("WaitlistOfferedBooking")
+  dispatchJob            DispatchJob?
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -11519,8 +11545,9 @@ model MediaAsset {
   linkedEntityId   String?  @map("linked_entity_id")
   contactId        String?  @map("contact_id")
   metadata         Json     @default("{}")
-  createdAt        DateTime @default(now()) @map("created_at")
-  updatedAt        DateTime @updatedAt @map("updated_at")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+  jobProofPhotos   JobProofPhoto[]
 
   @@index([businessId, mediaType, createdAt])
   @@index([businessId, linkedEntityType, linkedEntityId])
@@ -13101,4 +13128,194 @@ model KeyEpistemicClaim {
   @@index([subjectKey, predicate])
   @@index([businessId])
   @@map("key_epistemic_claims")
+}
+
+// ---
+// H1-E3-DISPATCH-SCHEMA (D-414 Rulings #4, #5, #6 — OQ-E3-01, OQ-E3-02, OQ-E3-03)
+// Normalized field dispatch tables bound to OrgUnit (BRANCH), Booking, StaffMember,
+// MediaAsset, plus persistent device-bound WorkerDeviceSession with instant revocation.
+// ---
+
+/// 1:1 physical/operational/portal extension on OrgUnit (type = BRANCH).
+model LocationProfile {
+  id                  String   @id @default(cuid())
+  businessId          String   @map("business_id")
+  business            Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  orgUnitId           String   @unique @map("org_unit_id")
+  orgUnit             OrgUnit  @relation(fields: [orgUnitId], references: [id], onDelete: Cascade)
+
+  timezone            String   @default("UTC")
+  dailyJobCap         Int      @default(20) @map("daily_job_cap")
+  slotDurationMinutes Int      @default(60) @map("slot_duration_minutes")
+  isPublic            Boolean  @default(false) @map("is_public")
+  publicKey           String?  @unique @map("public_key")
+  openingHours        Json?    @map("opening_hours")
+  portalNotes         String?  @map("portal_notes")
+  active              Boolean  @default(true)
+  legacyId            String?  @map("legacy_id")
+
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@unique([businessId, legacyId])
+  @@index([businessId])
+  @@index([businessId, active])
+  @@index([orgUnitId])
+  @@map("location_profiles")
+}
+
+/// QR / public dispatch booking campaign with server-minted >=128-bit publicCode.
+model DispatchCampaign {
+  id            String    @id @default(cuid())
+  businessId    String    @map("business_id")
+  business      Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  orgUnitId     String?   @map("org_unit_id")
+  orgUnit       OrgUnit?  @relation(fields: [orgUnitId], references: [id], onDelete: SetNull)
+  serviceId     String?   @map("service_id")
+  service       Service?  @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  label         String
+  publicCode    String    @unique @map("public_code")
+  capOverride   Int?      @map("cap_override")
+  sourceChannel String?   @map("source_channel")
+  utmSource     String?   @map("utm_source")
+  utmCampaign   String?   @map("utm_campaign")
+  startsAt      DateTime? @map("starts_at")
+  endsAt        DateTime? @map("ends_at")
+  active        Boolean   @default(true)
+  legacyId      String?   @map("legacy_id")
+
+  jobs          DispatchJob[]
+
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@unique([businessId, legacyId])
+  @@index([businessId, active])
+  @@index([orgUnitId])
+  @@index([serviceId])
+  @@map("dispatch_campaigns")
+}
+
+/// 1:1 field-work side table on Booking (Booking owns time; DispatchJob owns field state & completion auth).
+model DispatchJob {
+  id                              String            @id @default(cuid())
+  businessId                      String            @map("business_id")
+  business                        Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  bookingId                       String            @unique @map("booking_id")
+  booking                         Booking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  orgUnitId                       String?           @map("org_unit_id")
+  orgUnit                         OrgUnit?          @relation(fields: [orgUnitId], references: [id], onDelete: SetNull)
+  campaignId                      String?           @map("campaign_id")
+  campaign                        DispatchCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  jobNumber                       String            @map("job_number")
+  fieldState                      String            @default("ASSIGNED") @map("field_state") // ASSIGNED | EN_ROUTE | ON_SITE | DONE | COULD_NOT_COMPLETE
+  requiresAuthenticatedCompletion Boolean           @default(true) @map("requires_authenticated_completion")
+  siteAddress                     String?           @map("site_address")
+  accessNotes                     String?           @map("access_notes")
+  completionNotes                 String?           @map("completion_notes")
+  incompleteReason                String?           @map("incomplete_reason")
+  completedByUserId               String?           @map("completed_by_user_id")
+  completedByMembershipId         String?           @map("completed_by_membership_id")
+  completionOverrideByUserId      String?           @map("completion_override_by_user_id")
+  completionOverrideReason        String?           @map("completion_override_reason")
+  completedAt                     DateTime?         @map("completed_at")
+  rescheduleCount                 Int               @default(0) @map("reschedule_count")
+  parentJobId                     String?           @map("parent_job_id")
+  parentJob                       DispatchJob?      @relation("DispatchJobRescheduleChain", fields: [parentJobId], references: [id], onDelete: SetNull)
+  rescheduledJobs                 DispatchJob[]     @relation("DispatchJobRescheduleChain")
+  legacyId                        String?           @map("legacy_id")
+
+  crewAssignments                 CrewAssignment[]
+  proofPhotos                     JobProofPhoto[]
+
+  createdAt                       DateTime          @default(now()) @map("created_at")
+  updatedAt                       DateTime          @updatedAt @map("updated_at")
+
+  @@unique([businessId, jobNumber])
+  @@unique([businessId, legacyId])
+  @@index([businessId, fieldState])
+  @@index([businessId, orgUnitId])
+  @@index([campaignId])
+  @@index([parentJobId])
+  @@map("dispatch_jobs")
+}
+
+/// Crew-to-job assignment using a business-configured free role label (D-388).
+model CrewAssignment {
+  id            String      @id @default(cuid())
+  businessId    String      @map("business_id")
+  business      Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  dispatchJobId String      @map("dispatch_job_id")
+  dispatchJob   DispatchJob @relation(fields: [dispatchJobId], references: [id], onDelete: Cascade)
+  staffMemberId String      @map("staff_member_id")
+  staffMember   StaffMember @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+
+  role          String      @default("worker")
+  isLead        Boolean     @default(false) @map("is_lead")
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  @@unique([dispatchJobId, staffMemberId])
+  @@index([businessId, staffMemberId])
+  @@index([dispatchJobId])
+  @@map("crew_assignments")
+}
+
+/// Job proof photo referencing a tenant-owned MediaAsset row (E3 §3.7).
+model JobProofPhoto {
+  id               String      @id @default(cuid())
+  businessId       String      @map("business_id")
+  business         Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  dispatchJobId    String      @map("dispatch_job_id")
+  dispatchJob      DispatchJob @relation(fields: [dispatchJobId], references: [id], onDelete: Cascade)
+  mediaAssetId     String      @map("media_asset_id")
+  mediaAsset       MediaAsset  @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  caption          String?
+  sha256Hex        String?     @map("sha256_hex")
+  metadataStripped Boolean     @default(false) @map("metadata_stripped")
+  capturedByUserId String?     @map("captured_by_user_id")
+  createdAt        DateTime    @default(now()) @map("created_at")
+
+  @@unique([dispatchJobId, mediaAssetId])
+  @@index([businessId, dispatchJobId])
+  @@index([mediaAssetId])
+  @@map("job_proof_photos")
+}
+
+/// Persistent device-bound rotating worker session (D-414 Ruling #5).
+/// Keeps signed-in workers auto-authenticated across shifts until manually revoked or removed.
+model WorkerDeviceSession {
+  id                String     @id @default(cuid())
+  businessId        String     @map("business_id")
+  business          Business   @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId            String     @map("user_id")
+  user              User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  membershipId      String     @map("membership_id")
+  membership        Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  deviceId          String     @map("device_id")
+  deviceLabel       String?    @map("device_label")
+  tokenHash         String     @unique @map("token_hash")
+  tokenFamilyId     String     @map("token_family_id")
+  previousTokenHash String?    @map("previous_token_hash")
+  rotationCount     Int        @default(0) @map("rotation_count")
+  status            String     @default("ACTIVE") // ACTIVE | SUSPENDED | REVOKED
+  revokedAt         DateTime?  @map("revoked_at")
+  revokedByUserId   String?    @map("revoked_by_user_id")
+  revokeReason      String?    @map("revoke_reason")
+  lastSeenAt        DateTime   @default(now()) @map("last_seen_at")
+  expiresAt         DateTime   @map("expires_at")
+
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  @@unique([businessId, membershipId, deviceId])
+  @@index([businessId, userId, status])
+  @@index([businessId, membershipId, status])
+  @@index([tokenFamilyId])
+  @@index([userId])
+  @@index([membershipId])
+  @@map("worker_device_sessions")
 }

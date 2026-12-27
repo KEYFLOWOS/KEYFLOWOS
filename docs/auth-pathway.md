@@ -241,8 +241,9 @@ item 3 is open.
           `T/identity-rekey-creator.integration.test.ts` (RK-04) stores these
           keys through the real writers, follows this step as written,
           statements included, against Postgres, and checks the runs again.
-        - It misses `user_identities.user_id`, `contact_shares.user_id` and
-          `push_subscriptions.user_id` (deleted with the old row by cascade),
+        - It misses `user_identities.user_id`, `contact_shares.user_id`,
+          `push_subscriptions.user_id` and `worker_device_sessions.user_id`
+          (deleted with the old row by cascade),
           `support_tickets.assigned_to_id` and `users.referred_by_user_id`
           (set to null), and user-id columns that have no foreign key. Find
           them in `packages/db/prisma/schema.prisma` before the run. Other

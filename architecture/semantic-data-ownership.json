@@ -3,7 +3,7 @@
   "ownerDecision": "LC-D40 / LC-D41 (EG-027)",
   "rule": "Every Prisma model in packages/db/prisma/schema.prisma MUST have an explicit canonical semantic owner matching an existing server module or core subsystem (0 unassigned).",
   "totals": {
-    "models": 448,
+    "models": 454,
     "unassigned": 0
   },
   "owners": {
@@ -157,6 +157,7 @@
     "Course": "education",
     "CourseEnrollment": "education",
     "CreditNote": "finance",
+    "CrewAssignment": "bookings",
     "CrmActivity": "key-cortex",
     "CrmSequence": "intelligence",
     "CrmSequenceEnrollment": "crm",
@@ -175,6 +176,8 @@
     "DeliveryEvent": "communications",
     "DeliveryNote": "continental-ops",
     "DirectMessage": "community",
+    "DispatchCampaign": "bookings",
+    "DispatchJob": "bookings",
     "Document": "documents",
     "DocumentCategory": "core/seed",
     "DocumentChangeLog": "documents",
@@ -263,6 +266,7 @@
     "InventoryStock": "marketplace",
     "Invoice": "commerce",
     "InvoiceItem": "commerce",
+    "JobProofPhoto": "bookings",
     "JobRole": "structure",
     "JourneyInstance": "ai",
     "JourneyTouchpoint": "marketing",
@@ -297,6 +301,7 @@
     "LeadForm": "lead-forms",
     "LeadFormSubmission": "core/connectors",
     "LedgerEntry": "finance",
+    "LocationProfile": "bookings",
     "MarginSnapshot": "commerce",
     "MarketStrategy": "business-genesis",
     "MarketingCampaignPlan": "marketing",
@@ -452,6 +457,7 @@
     "WhatsAppContact": "crm",
     "WhatsAppMessage": "whatsapp",
     "WonLostReason": "crm",
+    "WorkerDeviceSession": "identity",
     "Workflow": "key-cortex",
     "WorkflowRun": "flow",
     "WorkflowTemplate": "flow"

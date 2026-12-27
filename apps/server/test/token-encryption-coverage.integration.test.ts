@@ -112,6 +112,8 @@ const LOOKUP_FIELD: Record<string, string> = {
 const HANDLED_ELSEWHERE: Record<string, string> = {
   SupplierConnection: 'encryptCredentials/decryptCredentials in supplier/credentials.util',
   ConnectorAccount: 'column is refreshTokenEncrypted — already ciphertext by contract',
+  WorkerDeviceSession:
+    'tokenHash is a one-way SHA-256 digest hashed by WorkerDeviceSessionService (raw refresh token is never persisted), and tokenFamilyId is an opaque rotation-family correlation ID',
 };
 
 /**
@@ -136,6 +138,7 @@ const BUCKET_FIELDS: Record<string, string[]> = {
   ...Object.fromEntries(Object.entries(LOOKUP_FIELD).map(([model, field]) => [model, [field]])),
   SupplierConnection: ['credentials'],
   ConnectorAccount: ['refreshTokenEncrypted', 'tokenExpiresAt'],
+  WorkerDeviceSession: ['tokenHash', 'tokenFamilyId'],
   DriveSyncCursor: ['pageToken'],
   IntellectualPropertyProfile: ['tradeSecrets'],
 };

@@ -461,6 +461,10 @@ export const BUSINESS_ID_MODELS = new Set([
   // ── H1-E4-POLICY-SCHEMA / V1-E4-POLICY-STATES (D-383 A, D-414) ────────────
   // Immutable authority policy versions and append-only authority decision log.
   'AuthorityPolicyVersion', 'AuthorityDecision',
+
+  // ── H1-E3-DISPATCH-SCHEMA (D-414 Rulings #4, #5, #6), 2026-12-21 ──────────
+  'LocationProfile', 'DispatchCampaign', 'DispatchJob',
+  'CrewAssignment', 'JobProofPhoto', 'WorkerDeviceSession',
 ]);
 
 /**
