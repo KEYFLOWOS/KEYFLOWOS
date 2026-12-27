@@ -204,9 +204,10 @@ model Business {
   // Brand Settings
   primaryColor    String? @default("#F97316") @map("primary_color")
   secondaryColor  String? @default("#14B8A6") @map("secondary_color")
-  defaultTaxRate  Float?  @default(0) @map("default_tax_rate")
-  vatNumber       String? @map("vat_number")
-  invoiceTemplate String? @default("classic") @map("invoice_template")
+  defaultTaxRate         Float?  @default(0) @map("default_tax_rate")
+  vatNumber              String? @map("vat_number")
+  cashRunwayTargetMonths Float?  @map("cash_runway_target_months")
+  invoiceTemplate        String? @default("classic") @map("invoice_template")
   quoteTemplate   String? @default("classic") @map("quote_template")
 
   /// FIN2: cash- vs accrual-basis accounting. MVP defaults to CASH per

@@ -1935,6 +1935,11 @@
       "prefix": "v98r_",
       "owner": "apps/server/test/community-like-own-action.integration.test.ts",
       "packet": "V1-98 (FU-COMMUNITY-LIKE-OWN-ACTION, D-216)"
+    },
+    {
+      "prefix": "v72m_",
+      "owner": "apps/server/test/rr-cash-target-migration.integration.test.ts",
+      "packet": "V1-72 (RR-MIGRATION-CASH-TARGET)"
     }
   ],
   "pendingRenames": [],
