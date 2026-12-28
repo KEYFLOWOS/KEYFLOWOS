@@ -232,15 +232,24 @@ export default function StorePage() {
                 </p>
               </div>
             </div>
-            <StoreHeaderActions
-              storeEnabled={s.storeEnabled}
-              publicUrl={s.getPublicBookingUrl()}
-              onStoreStatusChange={s.handleStoreStatusChange}
-              saving={s.statusSaving}
-              busy={s.statusLocked}
-              onEditAppearance={() => handleTabChange("design")}
-              isDesignActive={activeTab === "design"}
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="soft"
+                onClick={() => router.push("/app/brand-setup")}
+                className="px-3 py-1.5 text-xs font-semibold border border-orange-500/35 text-orange-600 dark:text-orange-300 hover:bg-orange-500/10"
+              >
+                Brand &amp; Channels Setup
+              </Button>
+              <StoreHeaderActions
+                storeEnabled={s.storeEnabled}
+                publicUrl={s.getPublicBookingUrl()}
+                onStoreStatusChange={s.handleStoreStatusChange}
+                saving={s.statusSaving}
+                busy={s.statusLocked}
+                onEditAppearance={() => handleTabChange("design")}
+                isDesignActive={activeTab === "design"}
+              />
+            </div>
           </div>
         </Surface>
       </div>
