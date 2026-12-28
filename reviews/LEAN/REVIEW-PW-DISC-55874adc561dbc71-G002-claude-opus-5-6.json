@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G002",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-55874adc561dbc71-G002r1.json",
+  "sha256": "12692d4ab392bb4dab198650afc334fe0f0294b967a71644f6f8354dabae6d49"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; every task statement, type, importance and cited CSV line, and every tools row, compared with the pinned O*NET 31.0 CSVs (all equal); every product path:line cite printed from KEYFLOWOS 2dad0e9637c3 and read, with the v1 gate (packages/shared/src/v1-modules.ts); rows 20877 and 3790 compared with the certified LEAN-23-1011.00-L043c2 (downloaded from Drive, sha256 equal to the ledger): same statuses; the payment plan panel on an invoice (apps/web/src/app/app/commerce/components/payment-plan-panel.tsx) was read for LS-18941: it proposes plans for the business's own customer invoice, not a debtor's plan with creditors, so missing holds; licensing and approvers are marked UNVERIFIED or author judgement and no legal fact is stated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The anchor's task 3791, 'Act as agent, trustee, guardian, or executor for businesses or individuals.' (Supplemental, 23-1011.00), is the anchor task closest to this label, yet it is neither a duty nor named in coreDutiesSelectionNote, which explains only the courtroom tasks. It is an act no page does and would be missing, so no status changes.",
+   "fix": "On a later revision, add 3791 or say why it is left out."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3788's followUp begins 'Not drafted:' and row LS-12918's 'Not drafted beyond OQ-ALA-R9', while both point to FU-ATLAS-INSOLVENCY-CASE, which is drafted in followups-G002.json and lists both rows as its source.",
+   "fix": "Say 'Draft FU-ATLAS-INSOLVENCY-CASE' in both rows, keeping the OQ-ALA-R9 condition."
+  }
+ ],
+ "timestampUtc": "2026-12-28T04:42:48Z"
+}

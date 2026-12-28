@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G002",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a1dc033551e335b8-G002r1.json",
+  "sha256": "e55d044d4a7200d1610af548a08db1417797d2c5da85d0728cc111015232226e"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; every task statement, type, importance and cited CSV line, and every tools row, compared with the pinned O*NET 31.0 CSVs (all equal); every product path:line cite printed from KEYFLOWOS 2dad0e9637c3 and read, with the v1 gate (packages/shared/src/v1-modules.ts); row statuses compared with the certified LEAN-41-3021.00-L016 and LEAN-43-9041.00-L062c1 (downloaded from Drive, sha256 equal to the ledger): only 723 differs (certified covered, here partial), and the payload gives the reason, which holds because no page does the networking; licensing is UNVERIFIED and no legal fact is stated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The anchor tasks 722 (interview prospective clients on resources, needs and existing coverage) and 725 (contact underwriter and submit forms to obtain binder coverage) are Core and central to a general insurance agent, but they are not among the duties or named in coreDutiesSelectionNote. Journey steps 2 and 4 and the first approval (bind cover) rest on them. Neither would change a gap status: no page holds a risk, a coverage or a binder.",
+   "fix": "On a later revision, add 725 or say in coreDutiesSelectionNote why 722 and 725 are left out."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-POLICY-BOOK is cited as the L016 draft only. LEAN-43-9041.00-L062c1 row 23319 cites it as amended by L055 and by its own batch for the policy-processing side, which is the side rows LS-23319 and LS-23330 use.",
+   "fix": "Name the L055 and L062c1 amendments in those two follow-ups."
+  }
+ ],
+ "timestampUtc": "2026-12-28T04:42:48Z"
+}
