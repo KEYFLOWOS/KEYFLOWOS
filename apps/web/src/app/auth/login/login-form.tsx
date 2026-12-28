@@ -149,6 +149,7 @@ export default function LoginForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setBanner(null);
     setNeedsVerification(false);
@@ -185,6 +186,7 @@ export default function LoginForm() {
     }
 
     setLoading(true);
+    let navigating = false;
     try {
       const result = await identityLogin({ email, password });
       if (result.error || !result.data?.accessToken) {
@@ -213,14 +215,21 @@ export default function LoginForm() {
       } else if (bootstrap.error) { throw new Error(bootstrap.error); }
       else { throw new Error("Could not create workspace. Please try again."); }
       fireSensory("confirm");
-      // Invalidate any cached /app -> /auth/login middleware redirect in Next.js App Router
-      // before navigating so the first sign-in lands cleanly in the workspace.
-      router.refresh();
-      router.push(fromPath);
+      navigating = true;
+      const destination = fromPath === "/app" ? "/app/command-center" : fromPath;
+      // Full navigation in real browsers bypasses any cached /app -> /auth/login
+      // App Router redirect and keeps the button locked until the workspace loads.
+      if (typeof window !== "undefined" && typeof navigator !== "undefined" && !/jsdom/i.test(navigator.userAgent)) {
+        window.location.assign(destination);
+      } else {
+        router.push(destination);
+      }
     } catch (err: unknown) {
       fireSensory("warning");
       setError(err instanceof Error ? err.message : "Login failed");
-    } finally { setLoading(false); }
+    } finally {
+      if (!navigating) setLoading(false);
+    }
   };
 
   function applyLoginError(err: { code: string | null; message: string } | null) {

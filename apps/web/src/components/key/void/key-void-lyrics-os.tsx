@@ -1851,11 +1851,12 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
       }
 
       // Instant Zero-to-Live Brand / Website / Plug-In / SEO / Campaign Launch Studio trigger
-      if (
-        /\b(launch studio|launch my business|build my website|build a website|plug ?in my website|connect my website|create my logo|brand identity|set ?up my marketing|start seo|set ?up my brand)\b/i.test(
+      const wantsBusinessSetup =
+        /\b(launch studio|launch my business|launch a business|build my website|build a website|plug ?in my website|connect my website|create my logo|brand identity|set ?up my marketing|start seo|set ?up my brand|set ?up my business|start my business)\b/i.test(
           clean,
-        )
-      ) {
+        ) ||
+        (/\bset ?up\b/i.test(clean) && /\b(business|company|brand|store|website)\b/i.test(clean));
+      if (wantsBusinessSetup) {
         setLaunchStudioOpen(true);
         const reply =
           "Opening your Zero-to-Live Launch Studio right here — pick your business mode, brand mark, build or plug in your website, configure SEO & socials, and launch your first campaign in 60 seconds.";

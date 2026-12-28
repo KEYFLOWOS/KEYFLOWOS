@@ -303,18 +303,25 @@ export function KeyOmnipresentCoBuilder() {
   if (!unlocked) return null;
 
   return (
-    <div data-kf-cobuilder="true" className="fixed bottom-20 md:bottom-4 left-3 z-[var(--kf-z-popover)]">
+    <div
+      data-kf-cobuilder="true"
+      className={
+        open
+          ? "fixed bottom-20 md:bottom-4 right-3 z-[var(--kf-z-popover)]"
+          : "fixed top-[58px] right-2 md:top-auto md:bottom-4 md:right-4 z-[var(--kf-z-popover)]"
+      }
+    >
       {!open ? (
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open KEY Omnipresent Co-Builder"
-            className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-[#06080d]/95 px-3 py-1.5 text-[11px] font-semibold text-teal-200 shadow-[0_12px_34px_-8px_rgba(0,0,0,0.95)] hover:border-orange-400/55 hover:text-white transition-all"
+            className="inline-flex items-center gap-1 rounded-full border border-teal-400/40 bg-[#06080d]/92 px-2.5 py-1 md:px-3 md:py-1.5 text-[10px] md:text-[11px] font-semibold text-teal-200 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.95)] hover:border-orange-400/55 hover:text-white transition-all"
           >
-            <Eye className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
-            <span>KEY Co-Build</span>
-            <span className="rounded-full bg-white/[0.08] px-1.5 py-0.2 font-mono text-[9.5px] text-white/80 tabular-nums">
+            <Eye className="h-3 w-3 md:h-3.5 md:w-3.5 text-orange-400" aria-hidden="true" />
+            <span>Co-Build</span>
+            <span className="rounded-full bg-white/[0.08] px-1.5 py-0.2 font-mono text-[9px] text-white/80 tabular-nums">
               {progress.passed}/{progress.total}
             </span>
           </button>
