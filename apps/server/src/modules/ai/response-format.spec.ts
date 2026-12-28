@@ -177,7 +177,7 @@ describe('RR-RESPONSE-FORMAT-HONEST', () => {
     const anthPrep = prepareProviderResponseFormat('anthropic', msgs, { type: 'json_object' });
     expect(anthPrep.responseFormatParam).toBeUndefined();
     expect(anthPrep.outputStrategy).toBe('prompted');
-    expect(anthPrep.messages.some((m) => m.role === 'system' && /valid JSON/i.test(m.content ?? ''))).toBe(true);
+    expect(anthPrep.messages.some((m) => m.role === 'system' && typeof m.content === 'string' && /valid JSON/i.test(m.content))).toBe(true);
 
     // Langfuse span records key.output_strategy when provided
     const span = buildTraceExport({
