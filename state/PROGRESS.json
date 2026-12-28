@@ -8256,10 +8256,10 @@
    "ready": 463,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 183,
+   "remainingLabels": 181,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 371,
+   "openBatches": 372,
    "next": [
     "G006-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",

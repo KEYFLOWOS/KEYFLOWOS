@@ -20,7 +20,15 @@
    },
    {
     "path": "wip/G009/r1/HANDOFF.json",
-    "sha256AtHandoff": "8a283ea2cd9623da76cbb91cd2f34e335cb3e2ae73753b054b768f989939fd49"
+    "sha256AtHandoff": "32175ff1eee2096dee0b058f3c09dd716e95cac403526ae17ecb3b8f4490bfb8"
+   },
+   {
+    "path": "wip/G009/r1/LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1-receipt.json",
+    "sha256AtHandoff": "7afb14fa35a02e19ab9a8fddf169092e36b6bcb7b1dd77ba165e1e4992791b60"
+   },
+   {
+    "path": "wip/G009/r1/LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json",
+    "sha256AtHandoff": "3e7e614ec0b67b0d5bbfa5e097c0e47154c501fce86dfc625db70e51eba58058"
    },
    {
     "path": "wip/G009/r1/LEAN-PW-DISC-a6790d9b14ec5592-G009r1-receipt.json",
@@ -41,10 +49,10 @@
   ],
   "driveFiles": [],
   "driveFolder": "Claude/Claude-Gauss/",
-  "note": "DECISION_NEEDED: School psychologist, alias or own dossier; Assessment moderator finished",
-  "atUtc": "2026-12-28T15:56:24Z",
+  "note": "READY for review by another worker",
+  "atUtc": "2026-12-28T17:45:55Z",
   "by": "Claude-Gauss",
-  "token": 1
+  "token": 2
  },
  "history": [
   {

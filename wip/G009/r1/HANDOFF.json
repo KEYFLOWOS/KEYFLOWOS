@@ -7,7 +7,7 @@
  "worker": "Claude-Gauss",
  "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G009",
  "model": "claude-opus-5-6",
- "status": "IN_PROGRESS",
+ "status": "READY",
  "payloads": [
   {
    "id": "PW-DISC-a6790d9b14ec5592",
@@ -29,10 +29,13 @@
   },
   {
    "id": "PW-DISC-a4829ae04fe7b2c7",
-   "file": "DRAFT-LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json",
-   "sha256": "bdf31873feb0eae4477c6fc684df03dd2f37ddb3d1c6312f5ad404699735ec71",
-   "branchPath": "wip/G009/r1/DRAFT-LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json"
+   "file": "LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json",
+   "sha256": "3e7e614ec0b67b0d5bbfa5e097c0e47154c501fce86dfc625db70e51eba58058",
+   "branchPath": "wip/G009/r1/LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json",
+   "driveId": "1VT3_lczCvTHeKWUXmgtk8s8uNctifKoT",
+   "receiptSha256": "7afb14fa35a02e19ab9a8fddf169092e36b6bcb7b1dd77ba165e1e4992791b60",
+   "receiptFile": "wip/G009/r1/LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1-receipt.json"
   }
  ],
- "note": "DECISION_NEEDED (owner). Assessment moderator is finished: LEAN_OK, LANE_OK. School psychologist is a DRAFT and is not finished: lean_check says LC_D69A_NO_LABEL_DUTY, because the title is the anchor 19-3034.00 in the singular and no duty of its own was found with a source that could be opened. Either the owner lets it count as an alias (LC-D69g; needs a queue change), or a source is found for a duty of its own (candidate: evaluation reports supporting exam concessions in Trinidad and Tobago; storage.moe.gov.tt is blocked from here). Do not pad it to pass the check."
+ "note": "Both dossiers LEAN_OK and LANE_OK (author checks only). Product cites on KEYFLOWOS main af6bc72d. For the reviewer: School psychologist's one label duty (evaluation report behind an exam-concession request) is sourced from the Ministry of Education guidelines 2024-2025 (https://storage.moe.gov.tt/wpdevelopment/2025/02/Special-Concessions-Procedural-Guidelines-2024-2025.pdf, sha256 48489f49a05c2214fce3c57de2acd341850e427e8e8f5ea173b10dcf7a0f4909); the duty sentence is a summary and tying it to this title is author judgement; later editions and CXC rules were not checked. Assessment moderator: 17029 is missing here but partial in certified 25-3041.00, because a moderated candidate is not a customer; moderator practice is author judgement. followups-G009.json has one draft, FU-ATLAS-ASSESSMENT-MODERATION; please look for an earlier duplicate."
 }
