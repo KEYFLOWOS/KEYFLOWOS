@@ -104,6 +104,25 @@ export function compileConvergenceEpoch(rootDir = REPO_ROOT) {
   const ledger = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : {};
   const paperGreenViolations = Number(ledger?.constitution529?.paperGreenViolations ?? 0);
 
+  const dnaPath = path.join(rootDir, 'architecture', 'ORGANISM-DNA.json');
+  const culturePath = path.join(rootDir, 'architecture', 'MISTAKE-AND-DRIFT-LEDGER.json');
+  let organismDna = null;
+  if (fs.existsSync(dnaPath)) {
+    const dnaRaw = fs.readFileSync(dnaPath, 'utf8');
+    const dnaObj = JSON.parse(dnaRaw);
+    const cultureRaw = fs.existsSync(culturePath) ? fs.readFileSync(culturePath, 'utf8') : '';
+    const cultureObj = cultureRaw ? JSON.parse(cultureRaw) : {};
+    const lessons = Array.isArray(cultureObj.cultureLessons) ? cultureObj.cultureLessons : [];
+    organismDna = {
+      version: dnaObj.version ?? '1.0.0',
+      totalGenes: Array.isArray(dnaObj.genes) ? dnaObj.genes.length : 0,
+      dnaSha256: sha256(canonicalJson(dnaObj)),
+      cultureLedgerSha256: cultureRaw ? sha256(canonicalJson(cultureObj)) : '',
+      enforcedCultureGuards: lessons.filter((l) => l.status === 'ENFORCED').length,
+      totalCultureLessons: lessons.length,
+    };
+  }
+
   const epochCoreWithoutHash = {
     schema: CONVERGENCE_EPOCH_SCHEMA,
     version: '1.0.0',
@@ -118,6 +137,7 @@ export function compileConvergenceEpoch(rootDir = REPO_ROOT) {
       unmappedOwnerRulings,
       paperGreenViolations,
     },
+    ...(organismDna ? { organismDna } : {}),
     streamFold: {
       merkleRoot: folded.merkleRoot,
       totalUniqueEvents: folded.totalUniqueEvents,
@@ -133,10 +153,24 @@ export function compileConvergenceEpoch(rootDir = REPO_ROOT) {
     holds: folded.holds,
     rejectedAudit: folded.rejectedAudit,
     quarantinedTruth: folded.quarantinedTruth,
+    orchestration: {
+      mode: 'unbounded-n-stream',
+      perStreamSharding: true,
+      conflictGraphColoring: 'welsh-powell',
+      hubFileMagnetsCount: 6,
+      maxParallelPerWave: 6,
+      coordinatorPath: 'scripts/orchestration/n-stream-orchestrator.mjs',
+    },
     surfaces: {
       githubMain: {
         epochPath: 'architecture/CONVERGENCE-EPOCH.json',
         burndownPath: 'architecture/LIVE-BURNDOWN-AND-LEDGER.md',
+        ...(organismDna
+          ? {
+              organismDnaPath: 'architecture/ORGANISM-DNA.json',
+              cultureLedgerPath: 'architecture/MISTAKE-AND-DRIFT-LEDGER.json',
+            }
+          : {}),
       },
       googleDrive: {
         folderId: '1usRsNBsk8KY_Zbd-AH37UfZEfNjPgM-M',
@@ -198,19 +232,30 @@ export function checkConvergenceEpochDrift(rootDir = REPO_ROOT) {
   return { ok: true, reason: null, epoch };
 }
 
-export function ingestEventToShard(rawInput, rootDir = REPO_ROOT, shardName = 'default.ndjson') {
+export function shardFileNameForEvent(sourceStream, actorId = 'default') {
+  const clean = (s) =>
+    String(s || 'unknown')
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48) || 'unknown';
+  return `${clean(sourceStream)}--${clean(actorId)}.ndjson`;
+}
+
+export function ingestEventToShard(rawInput, rootDir = REPO_ROOT, shardName = null) {
   const epoch = compileConvergenceEpoch(rootDir);
   const event = buildStreamEvent({
     baseConstitutionSha256: epoch.constitution.manifestSha256,
     baseEpochSha256: epoch.epochSha256,
     ...rawInput,
   });
+  const resolvedShard = shardName || shardFileNameForEvent(event.sourceStream, event.actorId);
   const shardsDir = path.join(rootDir, 'architecture', 'convergence', 'shards');
   fs.mkdirSync(shardsDir, { recursive: true });
-  const shardPath = path.join(shardsDir, shardName);
+  const shardPath = path.join(shardsDir, resolvedShard);
   fs.appendFileSync(shardPath, `${canonicalJson(event)}\n`, 'utf8');
   const updated = writeConvergenceEpoch(rootDir);
-  return { event, epoch: updated };
+  return { event, shardName: resolvedShard, epoch: updated };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

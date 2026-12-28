@@ -39,6 +39,10 @@ function sha256(text) {
   return createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
+function readNormalizedUtf8(filePath) {
+  return fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
+}
+
 function renderMarkdownProjection({ platformTitle, platformId, registry, pack, sourceHashes }) {
   const mandatoryPolicies = (pack.executablePolicies ?? [])
     .map((p) => `- **\`${p.id}\`** (\`on_violation: ${p.onViolation}\`): ${p.description} Required: \`${p.requirements.join(', ')}\`.`)
@@ -110,9 +114,9 @@ function renderMarkdownProjection({ platformTitle, platformId, registry, pack, s
 
 export function compileConstitutionArtifacts(rootDir = ROOT) {
   const constDir = path.join(rootDir, 'packages', 'shared', 'constitution');
-  const regRaw = fs.readFileSync(path.join(constDir, 'CONSTITUTION-EVIDENCE-REGISTRY.json'), 'utf8');
-  const packRaw = fs.readFileSync(path.join(constDir, 'POLICY-PACK.json'), 'utf8');
-  const ontoRaw = fs.readFileSync(path.join(constDir, 'ONTOLOGY.json'), 'utf8');
+  const regRaw = readNormalizedUtf8(path.join(constDir, 'CONSTITUTION-EVIDENCE-REGISTRY.json'));
+  const packRaw = readNormalizedUtf8(path.join(constDir, 'POLICY-PACK.json'));
+  const ontoRaw = readNormalizedUtf8(path.join(constDir, 'ONTOLOGY.json'));
 
   const registry = JSON.parse(regRaw);
   const pack = JSON.parse(packRaw);
@@ -304,7 +308,7 @@ export function checkCompiledArtifacts(rootDir = ROOT) {
       drifts.push(`MISSING: packages/shared/constitution/generated/${name}`);
       continue;
     }
-    const actual = fs.readFileSync(target, 'utf8');
+    const actual = readNormalizedUtf8(target);
     if (actual !== expected) {
       drifts.push(`DRIFT: packages/shared/constitution/generated/${name}`);
     }

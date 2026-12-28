@@ -210,6 +210,9 @@ const REGISTRY: RegistryRow[] = [
   { store: "localStorage", key: "kf_oauth_code_verifier", file: "src/lib/oauth-pkce.ts", why: "PKCE code verifier for the code exchange; cleared after use." },
   { store: "cookie", key: "kf_oauth_code_verifier", file: "src/lib/oauth-pkce.ts", why: "Cookie fallback for the PKCE verifier (10 minutes), script-readable.", attrs: ["path=/", "max-age=600", "samesite=lax", "secure-on-https"] },
 
+  // Last sign-in method badge, app/auth/last-auth-method.ts. UI preference only ('google' | 'email' | 'magic_link'), not a secret.
+  { store: "localStorage", key: "kf_last_auth_method", file: "src/app/auth/last-auth-method.ts", why: "Remembers last sign-in method ('google' | 'email' | 'magic_link') for a convenience badge; not a credential." },
+
   // Public-site presence analytics, app/_lib/presence-sdk.ts. An analytics session id, not a sign-in credential.
   { store: "storage", key: "kf_sid", file: "src/app/_lib/presence-sdk.ts", why: "Presence analytics session id (30 minutes); grants nothing." },
   { store: "storage", key: "kf_sid_ts", file: "src/app/_lib/presence-sdk.ts", why: "Timestamp of the presence analytics session id." },

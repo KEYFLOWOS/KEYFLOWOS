@@ -8,6 +8,7 @@ Before starting any task, audit, R&D, or PR in **any** chat or agent session:
 3. Read `architecture/ENFORCEMENT-AND-RD-LEDGER.json` (master ledger of Constitution 529 live-caller truth, CI ratchet debt, unwired modules, R&D corpus, and Critical Scorecard).
 4. Run `node scripts/ci/audit-enforcement-truth.mjs` whenever measuring live code enforcement (never trust stale prose or chat memory).
 5. **Do NOT create new standalone roadmap/audit markdown files in `docs/`** — update `architecture/ENFORCEMENT-AND-RD-LEDGER.json`, `architecture/CANONICAL-STATE.md`, and recompile `architecture/LIVE-BURNDOWN-AND-LEDGER.md`.
+6. **Culture-As-Code Anti-Repeat Immune Rule (`ORGANISM-DNA.json` & `MISTAKE-AND-DRIFT-LEDGER.json`):** Every workspace module must be registered in `architecture/ORGANISM-DNA.json`, and whenever a real bug, merge conflict, build failure, or security catch is solved, record the lesson (`CULTURE-###`: incident, rootCause, solution, preventiveInvariant, guardFile) in `architecture/MISTAKE-AND-DRIFT-LEDGER.json` and enforce it via `node --test scripts/ci/organism-dna-gate.spec.mjs` so mistakes can never silently recur.
 
 ## Launch Procedure (One Command)
 
@@ -236,3 +237,11 @@ Every session of the server lane starts the same way, without waiting for the ow
 
 This section grants nothing beyond the rest of this file: no deploy, no production access, no merge.
 If `gh` cannot read or write #273, stop and tell the owner: that is a control-channel failure.
+
+## Cross-Environment Continuity & Checkpoint Push (Anti-Lost-Work Rule)
+
+Cloud/remote agent VMs have daily time allowances and ephemeral disks; local and cloud sessions cannot read each other's unpushed working trees. To guarantee zero wasted or duplicated work:
+
+1. **Sync before editing:** Before starting or resuming work on any PR or feature branch, run `node scripts/dev/checkpoint-push.mjs --check` (or `git fetch origin <branch>`) to verify you are at the latest remote head and check for any `origin/wip/<branch>` checkpoint branch. Never re-author work that is already pushed.
+2. **Push incremental milestones:** On any multi-file or multi-step task (especially on cloud VMs), push a checkpoint after every completed vertical slice or green test milestone (`node scripts/dev/checkpoint-push.mjs --push "<milestone>"`, or `--wip-branch` if mid-refactor). Never accumulate more than ~15 minutes or ~5 modified files of unpushed work on disk.
+3. **Always push before pausing:** Before ending a turn when environment time/quota is low or handing off between cloud and local sessions, push the current state to the feature branch (or `wip/<branch>`) so the next session resumes immediately with zero lost work.

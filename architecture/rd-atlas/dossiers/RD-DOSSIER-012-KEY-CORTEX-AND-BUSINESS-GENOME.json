@@ -1,0 +1,153 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-012-KEY-CORTEX-AND-BUSINESS-GENOME",
+  "title": "Unified KEY Cortex (Homeostasis, Endocrine, Self-Model, Candidate-Only Evolution) & Three-Pillar Business Genome / Genesis (GENE-03 & GENE-04)",
+  "createdUtc": "2026-12-27T21:05:00Z",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at 35c137779 verifies live runtime callers across KEY Cortex and Business Genome/Genesis: KeySelfModelDiscoveryService (2 callers) inspects structural/spatial/constitutional/causal/experiential facets, KeyCortexHomeostasisService (4 callers) monitors execution/body integrity and latency envelopes, KeyCortexEndocrineService (9 callers) computes bounded mathematical modulators (0.92/hr decay, 0.35 max push), BusinessGenesisService (4 callers) drives the 3-pillar onboarding intake, and GenomeEvolutionService governs versioned Business Genome mutations. RR-SELFTUNE-CANDIDATE-ONLY (self-promotion-census.spec.ts) strictly blocks autonomous self-tuning or ModelGatewayService weight/preference mutation.",
+    "checkedPaths": [
+      "apps/server/src/modules/key-cortex/self-model/key-self-model-discovery.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-homeostasis.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-endocrine.service.ts",
+      "apps/server/src/modules/key-cortex/self-promotion-census.spec.ts",
+      "apps/server/src/modules/business-genome/genome-evolution.service.ts",
+      "apps/server/src/modules/business-genesis/business-genesis.service.ts"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E05", "E07", "E09", "E10"],
+    "ontologyConceptsChecked": ["SelfModel", "LivingMemory", "BusinessGenome", "Homeostasis", "Governance"],
+    "existingSeamsEvaluated": [
+      "apps/server/src/modules/key-cortex/self-model/key-self-model-discovery.service.ts (single multi-facet self-model discovery engine)",
+      "apps/server/src/modules/key-cortex/key-cortex-homeostasis.service.ts (single E09 cybernetic feedback regulator)",
+      "apps/server/src/modules/business-genome/genome-evolution.service.ts (single versioned genome evolution service)",
+      "apps/server/src/modules/key-cortex/self-promotion-census.spec.ts (AST census enforcing BAN-004 / RR-SELFTUNE-CANDIDATE-ONLY)"
+    ],
+    "reuseDecision": "Anchor all cognition, regulatory modulation, self-model reflection, and Business Genome updates onto existing key-cortex, business-genome, and business-genesis services with zero unapproved dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "CTX-S1",
+      "citation": "Ashby, W. R. (1956), An Introduction to Cybernetics — Law of Requisite Variety & Ultrastable Homeostatic Feedback Loops",
+      "identifier": "isbn:978-0412056703",
+      "evidenceTier": 1,
+      "license": "Classic cybernetics foundation (applied in E09 homeostasis)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "CTX-S2",
+      "citation": "Kephart & Chess (2003), The Vision of Autonomic Computing, IEEE Computer 36(1):41-50 — Bounded MAPE-K Regulation",
+      "identifier": "doi:10.1109/MC.2003.1160055",
+      "evidenceTier": 1,
+      "license": "IEEE reference",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "CTX-S3",
+      "citation": "Park et al. (2023), Generative Agents: Interactive Simulacra of Human Behavior, UIST 2023 — Episodic Memory Decay & Reflection",
+      "identifier": "arxiv:2304.03442",
+      "evidenceTier": 2,
+      "license": "arXiv",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Stateless prompt stuffing with raw business profile text and unguarded agent self-modification of system prompts.",
+      "whyInsufficient": "Causes amnesia across sessions, unbounded runaway automation under degraded conditions, and catastrophic self-modification drift."
+    },
+    "h2Frontier": "Structured three-pillar Business Genome with versioned knowledge revisions, cybernetic homeostatic modulation (E09), epistemic TRUE/FALSE/UNKNOWN/CONFLICT self-models, and strict candidate-only evolution.",
+    "h3KeyflowSynthesis": "Combine KeySelfModelDiscoveryService, bounded exponential-decay endocrine/homeostasis regulation, three-pillar Business Genome/Genesis intake, and AST-verified RR-SELFTUNE-CANDIDATE-ONLY enforcement so KEY reasons over verifiable business state without ever self-promoting."
+  },
+  "layeredAssessment": {
+    "L0": "Verified live at 35c137779: key-cortex (205 files), business-genome (56 files), and business-genesis (25 files) have active production callers and dedicated unit/integration suites; circularity inside the 39-module SCC remains a tracked MFAS burn-down target.",
+    "L1": "Deterministic exponential decay (0.92/hr), bounded caution envelopes, Prisma-backed Business Genome revisions, and AST self-promotion guards.",
+    "L2": "Applies Ashby cybernetics, MAPE-K separation, and structured episodic memory reflection with explicit epistemic states.",
+    "L3": "Feeds verified Business Genome context into KEY Chat, Voice, Autonomy, and Temporal Flow while modulating caution when system health degrades.",
+    "L4": "Covered by GENE-03 and GENE-04 in ORGANISM-DNA.json plus Wave D1-D4 durable memory PRs (#1068-#1073) queued for merge.",
+    "L5": "Enforces BAN-004 candidate-only evolution, tenant-scoped Business Genome isolation, and honest UNKNOWN/degraded facet reporting.",
+    "L6": "Gives every tenant an auditable, continuously updated operational brain that stays bounded under load and never hallucinates self-certification."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Allowing KeyCortexEvolutionService to rewrite ModelGatewayService preferences or system prompts automatically in production",
+      "reason": "Violates BAN-004 and RR-SELFTUNE-CANDIDATE-ONLY; enforced fail-closed by self-promotion-census.spec.ts."
+    },
+    {
+      "option": "Allowing onboarding step saveStep('complete') to bypass the three-pillar Business Genome completeness gate",
+      "reason": "Produces hollow tenant profiles; only markOnboardingComplete may complete onboarding after satisfying the minimum genome pillars."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Unifies structured Business Genome memory with cybernetic self-regulation and strict non-self-modifying safety." },
+    "invariantPreserving": { "passed": true, "rationale": "Preserves BAN-004, LC-D40a, FORCE RLS tenant isolation, and D-388 industry-agnostic business modeling." },
+    "explainable": { "passed": true, "rationale": "Every homeostatic state, endocrine modulator, and genome recommendation carries explicit provenance and scores." },
+    "bounded": { "passed": true, "rationale": "Hard numerical caps on endocrine push (0.35), decay half-life, and minimum homeostasis sample thresholds." },
+    "recoverable": { "passed": true, "rationale": "Versioned Business Genome snapshots and candidate-only proposals support clean rollback." },
+    "measurable": { "passed": true, "rationale": "Falsifiable execution integrity (>=95%), body integrity (100%), and zero AST self-promotion violations." },
+    "composable": { "passed": true, "rationale": "Feeds KEY Chat, Autonomy, Command Center, and Genome Hub (/app/genome) from one canonical store." },
+    "reversible": { "passed": true, "rationale": "Modulators dampen caution without destructive mutations; genome revisions are versioned." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic homeostatic threshold computation, endocrine exponential decay, self-model facet discovery, and Business Genome schema/completeness validation (llmCalls = 0).",
+    "llmEscalationCondition": "Conversational onboarding extraction and strategic recommendations only when explicitly triggered through governed ModelGatewayService.",
+    "invariants": [
+      "KeyCortexEvolutionService can never invoke selfTune or mutate ModelGatewayService preferences (BAN-004 / RR-SELFTUNE-CANDIDATE-ONLY).",
+      "All Business Genome & Genesis queries enforce strict businessId tenant scoping.",
+      "Endocrine modulation remains bounded (max push <= 0.35, finite decay) and never triggers autonomous privilege escalation."
+    ],
+    "failureModes": [
+      "High forwardRef coupling in key-cortex (65) and business-genome (26) inside the 39-module SCC (tracked in LIVE-BURNDOWN-AND-LEDGER.md for MFAS cycle cuts).",
+      "Event bus overload under burst writes (tracked in W02.02 for bounded backpressure hardening)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-CTX-01",
+      "attackOrMutation": "Introduce direct selfTune() or ModelGatewayService.updatePreferences() mutation inside key-cortex evolution services",
+      "expectedFailure": "self-promotion-census.spec.ts and rd-full-organism-coverage.spec.mjs fail closed citing BAN-004"
+    },
+    {
+      "id": "NC-CTX-02",
+      "attackOrMutation": "Attempt cross-tenant Business Genesis or Genome access without matching businessId scope",
+      "expectedFailure": "Tenant isolation guard and business-genesis/genome specs reject fail-closed"
+    }
+  ],
+  "codePaths": [
+    "apps/server/src/modules/key-cortex/self-model/key-self-model-discovery.service.ts",
+    "apps/server/src/modules/key-cortex/key-cortex-homeostasis.service.ts",
+    "apps/server/src/modules/key-cortex/key-cortex-endocrine.service.ts",
+    "apps/server/src/modules/business-genome/genome-evolution.service.ts",
+    "apps/server/src/modules/business-genesis/business-genesis.service.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/organism-dna-gate.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs",
+    "scripts/agent-memory/tests/genesis-formal-invariants.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs",
+    "scripts/agent-memory/tests/genesis-formal-invariants.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "apps/server/src/modules/key-cortex/self-promotion-census.spec.ts",
+      "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+    ]
+  }
+}

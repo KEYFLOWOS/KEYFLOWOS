@@ -401,7 +401,6 @@ export const LIB_CLIENT_IMPORTERS_ALLOWLIST: readonly string[] = [
   "app/app/finance/tax/page.tsx",
   "app/app/helpdesk/page.tsx",
   "app/app/key-autonomy/components/reflex-panel.tsx",
-  "app/app/key/page.tsx",
   "app/app/key/voice-sessions/page.tsx",
   "app/app/key/voice-settings/page.tsx",
   "app/app/keyflow-command/components/jarvis-voice.tsx",

@@ -1,0 +1,143 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-015-COMMERCE-CRM-AND-BOOKINGS-ENGINE",
+  "title": "Deterministic Commerce Workflows, Idempotent Multi-Provider Payments, Tenant CRM & Conflict-Free Bookings (GENE-05)",
+  "createdUtc": "2026-12-27T21:20:00Z",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at 35c137779 confirms high live-caller density across Core Business OS modules: crm.service.ts (47 callers), commerce.service.ts (23 callers), bookings.service.ts (11 callers), payments.service.ts (9 callers), and marketplace.service.ts (8 callers), backed by native deterministic InvoiceWorkflowService state transitions (verified in MASTER-SPECIFICATION-v2.0.md as U02 equivalence), zero-float Prisma money fields, and tenant-scoped FORCE RLS. Open tracked burn-down items include splitting payments.service.ts (DM-08A PR #784), tightening checkout-by-id permissions (D-382 PR #1044), and burning down 41 billing.unpriced plan entries.",
+    "checkedPaths": [
+      "apps/server/src/modules/commerce/commerce.service.ts",
+      "apps/server/src/modules/payments/payments.service.ts",
+      "apps/server/src/modules/crm/crm.service.ts",
+      "apps/server/src/modules/bookings/bookings.service.ts",
+      "apps/server/src/modules/marketplace/marketplace.service.ts"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E02", "E03", "E04", "E07"],
+    "ontologyConceptsChecked": ["Commerce", "CRM", "Bookings", "Payments", "StateMachine", "Idempotency"],
+    "existingSeamsEvaluated": [
+      "apps/server/src/modules/commerce/commerce.service.ts (canonical invoice/quote/product workflow service)",
+      "apps/server/src/modules/payments/payments.service.ts (multi-provider payment orchestration & webhook reconciliation seam)",
+      "apps/server/src/modules/crm/crm.service.ts + bookings.service.ts (unified tenant contact, deal, and slot-booking engines)"
+    ],
+    "reuseDecision": "Route all revenue, checkout, contact lifecycle, and scheduling workflows through existing commerce, payments, crm, bookings, and marketplace modules with zero unapproved dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "COM-S1",
+      "citation": "IETF Draft / Stripe Engineering — Idempotency-Key HTTP Header & Exactly-Once Payment State Transitions under Retry Storms",
+      "identifier": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "evidenceTier": 1,
+      "license": "IETF Trust Legal Provisions",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "COM-S2",
+      "citation": "Harel, D. (1987), Statecharts: A Visual Formalism for Complex Systems, Science of Computer Programming 8(3):231-274 — Deterministic Finite Workflow Transitions",
+      "identifier": "doi:10.1016/0167-6423(87)90035-9",
+      "evidenceTier": 1,
+      "license": "Academic reference (applied in E01 state machine)",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Permit arbitrary status-string overwrites on invoices/bookings, process payment webhooks without idempotency keys, and allow double-booked calendar slots under concurrent requests.",
+      "whyInsufficient": "Causes duplicate customer charges, illegal invoice transitions (VOID -> PAID), ghost double-bookings, and silent revenue leakage."
+    },
+    "h2Frontier": "Formal finite-state invoice/quote/booking transitions (E01), idempotent payment execution/reconciliation (E02), optimistic/transactional slot conflict prevention, and strict tenant-scoped CRM pipelines.",
+    "h3KeyflowSynthesis": "Enforce deterministic workflow state machines across Commerce and Bookings, zero-float monetary schemas, tenant-isolated CRM records, and explicit RBAC permission checks (revenue:write) across all mutating endpoints."
+  },
+  "layeredAssessment": {
+    "L0": "Verified live at 35c137779: 98 combined production callers across commerce, payments, crm, bookings, and marketplace; zero float money columns; PR #784 (DM-08A) and PR #1044 (D-382) ready for human merge.",
+    "L1": "Deterministic NestJS workflow services + Prisma transactional queries + zero-float Decimal/Int currency fields.",
+    "L2": "Applies Harel statecharts (E01), IETF idempotency semantics (E02), and strict RBAC + FORCE RLS isolation.",
+    "L3": "Connects front-office CRM & Bookings directly to back-office Commerce invoicing, Payments settlement, and Finance double-entry ledger postings.",
+    "L4": "Mapped under GENE-05 in ORGANISM-DNA.json; DM-08A monolith split and D-382 checkout hardening queued in open PRs.",
+    "L5": "Enforces zero-float monetary storage, tenant isolation, deterministic state transition rejection, and idempotent payment webhook handling.",
+    "L6": "Powers end-to-end lead-to-booking-to-invoice-to-cash business operations without double charges or cross-tenant bleed."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Allowing direct status-field PATCH mutations on invoices or bookings that bypass workflow transition validation",
+      "reason": "Permits impossible financial states (e.g., marking a VOID invoice PAID) and breaks ledger reconciliation."
+    },
+    {
+      "option": "Hardcoding tenant-specific catalog items or brand names into core commerce/booking logic",
+      "reason": "Violates D-388 (global reusable industry-agnostic platform); enforced by tenant-hardcode-census.spec.mjs."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Unifies CRM, Bookings, Marketplace, Commerce, and multi-rail Payments on one deterministic state-machine backbone." },
+    "invariantPreserving": { "passed": true, "rationale": "Preserves 0 Float money, D-388 industry-agnostic design, FORCE RLS, and LC-D40a." },
+    "explainable": { "passed": true, "rationale": "Every workflow state transition and payment settlement emits typed timeline and domain events." },
+    "bounded": { "passed": true, "rationale": "Explicit finite-state transition tables prevent illegal transitions." },
+    "recoverable": { "passed": true, "rationale": "Idempotent retries and credit-note/refund flows recover cleanly from partial payment failures." },
+    "measurable": { "passed": true, "rationale": "98 live runtime callers verified, 0 float money columns, full unit + integration test coverage." },
+    "composable": { "passed": true, "rationale": "Exposes governed KEY Flow tools across CRM, Bookings, and Commerce without duplicating business rules." },
+    "reversible": { "passed": true, "rationale": "Additive workflow guards and modular provider delegates (DM-08A)." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic invoice/quote/booking state transitions, tax/discount math, payment webhook verification, and slot availability conflict checks (llmCalls = 0).",
+    "llmEscalationCondition": "Optional drafting of customer quote/follow-up copy ONLY; pricing, slot availability, and payment settlement never invoke LLMs.",
+    "invariants": [
+      "All Commerce, Payments, CRM, Bookings, and Marketplace models enforce businessId tenant isolation and zero Float monetary fields.",
+      "Every mutating KEY Flow tool targeting Commerce/CRM/Bookings passes through ActionBoundary risk-tier gating.",
+      "Zero hardcoded pilot/tenant names exist in core business services (D-388)."
+    ],
+    "failureModes": [
+      "payments.service.ts monolith size (>4,500L on main; solved in open PR #784 DM-08A).",
+      "Unpriced plan entitlements in plans.ts (41 tracked in LIVE-BURNDOWN-AND-LEDGER.md)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-COM-01",
+      "attackOrMutation": "Attempt an unmigrated mutating KEY commerce/CRM tool call bypassing ActionBoundary governance",
+      "expectedFailure": "scripts/ci/action-boundary-adoption.spec.mjs fails closed at 0 allowed unmigrated mutating tools"
+    },
+    {
+      "id": "NC-COM-02",
+      "attackOrMutation": "Introduce a hardcoded pilot/tenant business name into commerce, crm, or bookings services",
+      "expectedFailure": "scripts/ci/tenant-hardcode-census.spec.mjs fails CI under D-388"
+    }
+  ],
+  "codePaths": [
+    "apps/server/src/modules/commerce/commerce.service.ts",
+    "apps/server/src/modules/payments/payments.service.ts",
+    "apps/server/src/modules/crm/crm.service.ts",
+    "apps/server/src/modules/bookings/bookings.service.ts",
+    "apps/server/src/modules/marketplace/marketplace.service.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/action-boundary-adoption.spec.mjs",
+    "scripts/ci/float-money-columns.spec.mjs",
+    "scripts/ci/tenant-hardcode-census.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/action-boundary-adoption.spec.mjs",
+    "scripts/ci/tenant-hardcode-census.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/ci/action-boundary-adoption.spec.mjs",
+      "scripts/ci/tenant-hardcode-census.spec.mjs"
+    ]
+  }
+}

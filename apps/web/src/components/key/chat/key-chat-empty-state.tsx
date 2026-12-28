@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { Bot, Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useKeyChat } from "./key-chat-store";
 import { KeyChatModeTabs } from "./key-chat-mode-tabs";
 import { KeyActionGrid } from "./key-action-grid";
 import { KeyChatSuggestions } from "./key-chat-suggestions";
+import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
 import type { KeyChatMode } from "./types";
 
 function getGreeting() {
@@ -38,25 +39,24 @@ export function KeyChatEmptyState({ onModeChange, onSuggestion }: KeyChatEmptySt
       transition={{ duration: 0.35 }}
       className="flex w-full max-w-xl flex-col items-center gap-5 text-center px-4"
     >
-      {/* Orb */}
-      <div className="relative">
-        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/25 via-violet/15 to-secondary/10 blur-2xl animate-pulse" />
-        <motion.div
-          animate={{ scale: [1, 1.02, 1] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-secondary shadow-lg"
-        >
-          <Bot className="h-10 w-10 text-white" />
-        </motion.div>
-        <span className="absolute -bottom-1 -right-1 flex h-4 w-4">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-75" />
-          <span className="relative inline-flex h-4 w-4 rounded-full bg-mint border-2 border-background" />
-        </span>
+      {/* Suspended Borderless Option A × Sovereign Aurora 3D KEY */}
+      <div className="relative flex items-center justify-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-44 w-44 rounded-full bg-[radial-gradient(circle_at_38%_38%,rgba(249,115,22,0.26),transparent_60%),radial-gradient(circle_at_68%_56%,rgba(20,184,166,0.2),transparent_64%)] blur-2xl"
+        />
+        <KeyHologram3DLazy
+          size={164}
+          state="idle"
+          mood="amber"
+          preset="obsidian-void-keyhole"
+          enableZoom={false}
+        />
       </div>
 
       {/* Greeting */}
       <div className="space-y-1.5">
-        <h1 className="text-2xl sm:text-3xl font-display font-bold bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent">
+        <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-foreground">
           {greeting}, I&apos;m KEY.
         </h1>
         <p className="text-sm text-muted-foreground max-w-sm mx-auto">
@@ -83,7 +83,7 @@ export function KeyChatEmptyState({ onModeChange, onSuggestion }: KeyChatEmptySt
         onClick={() => onSuggestion("What can you do?")}
         className="group flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
       >
-        <Sparkles className="h-3 w-3" />
+        <Sparkles className="h-3 w-3 text-orange-400" />
         <span>Ask what KEY can do</span>
         <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
       </motion.button>

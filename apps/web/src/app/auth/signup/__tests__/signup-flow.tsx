@@ -1,11 +1,11 @@
 /**
- * P371 R1: a real sign-up, driven through the form, for the specs that need one to have happened (the pricing choice
- * is kept only once an account is created). The Next router's searchParams come from the caller's mock (`setQuery`);
- * fetch is stubbed for the two routes the form calls: the username check (available) and the signup itself, which
- * answers as the server does when the email must be verified ("verification_sent"), or refuses (`refuse`).
+ * P371 R1: a real sign-up, driven through the 1-step progressive form, for the specs that need one to have happened
+ * (the pricing choice is kept only once an account is created). The Next router's searchParams come from the caller's
+ * mock (`setQuery`); fetch is stubbed for `/identity/signup`, answering as the server does when the email must be
+ * verified ("verification_sent"), or refusing (`refuse`).
  */
-import { vi, expect } from "vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import AuthSignup from "../page";
 
 const settle = (ms = 30) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
@@ -25,11 +25,6 @@ export async function signUpThrough(query: string, email: string, setQuery: (q: 
   }));
   const view = render(<AuthSignup />);
   await settle();
-  await type("John", "Ada");
-  await type("Doe", "Lovelace");
-  await type("johndoe", "ada_lovelace");
-  await waitFor(() => expect(screen.getByRole("button", { name: /^continue$/i })).not.toBeDisabled(), { timeout: 10_000 });
-  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^continue$/i })); });
   await type("you@example.com", email);
   await type("Create a strong password", "AnalyticalEngine1843");
   return {

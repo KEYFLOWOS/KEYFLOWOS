@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import {
   X,
@@ -219,26 +220,18 @@ export function MobileDrawer({
         animate={{ x: 0 }}
         exit={{ x: "-100%" }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="absolute left-0 top-0 bottom-0 w-72 pt-safe pb-safe border-r border-border flex flex-col overflow-y-auto"
+        className="absolute left-0 top-0 bottom-0 w-72 pt-safe pb-safe border-r border-border/70 dark:border-white/[0.08] flex flex-col overflow-y-auto backdrop-blur-2xl"
         role="navigation"
         aria-label="Main navigation"
-        style={{ background: "hsl(var(--kf-sidebar-bg) / 0.97)" }}
+        style={{ background: "hsl(var(--kf-sidebar-bg) / 0.96)" }}
       >
-        {/* Header with KEY branding */}
-        <div className="flex items-center justify-between px-3 py-3 border-b border-border">
+        {/* Header with KEYFLOWOS Void × Aurora branding */}
+        <div className="flex items-center justify-between px-3 py-3 border-b border-border/70 dark:border-white/[0.07]">
           <div className="flex items-center gap-2.5">
-            <div
-              className="h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{
-                background: "linear-gradient(135deg, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)))",
-                boxShadow: "0 2px 8px hsl(var(--kf-accent1) / 0.3)",
-              }}
-            >
-              <Sparkles className="w-[18px] h-[18px] text-white" aria-hidden="true" />
-            </div>
+            <KeyHologramEntity size={30} state="idle" mood="amber" interactive={false} className="flex-shrink-0" />
             <div>
-              <h1 className="text-sm font-bold tracking-tight">KEYFLOWOS</h1>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider">Menu</p>
+              <h1 className="text-sm font-bold tracking-[0.12em]">KEYFLOWOS</h1>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-[0.18em]">Menu</p>
             </div>
           </div>
           <button
@@ -278,6 +271,24 @@ export function MobileDrawer({
         )}
 
         <div className="flex-1 py-2 px-2">
+          {/* Primary KEY Center Entry (gated on keyEnabled so KEY_DISABLED hides it cleanly) */}
+          {keyEnabled && (
+            <Link
+              href="/app/key/void"
+              onClick={closeDrawer}
+              className={cn(
+                "flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all relative active:scale-[0.98] mb-2 border",
+                pathname.startsWith("/app/key/void")
+                  ? "border-orange-400/50 bg-gradient-to-r from-orange-500/18 to-teal-500/14 text-foreground shadow-[0_0_24px_-10px_rgba(249,115,22,0.5)]"
+                  : "border-teal-400/30 bg-gradient-to-r from-teal-500/10 to-orange-500/8 text-foreground hover:border-orange-400/40",
+              )}
+            >
+              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-orange-400 to-teal-400 flex-shrink-0" aria-hidden="true" />
+              <span>Talk to KEY</span>
+              <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-teal-500 dark:text-teal-300">KEYFLOWOS</span>
+            </Link>
+          )}
+
           {/* Cockpit link. Straight to /app/command-center: /app/keyflow-command
               is a redirect stub to it, so the stub's path is never the one the
               user is on and the active state keys on the cockpit's own path.

@@ -183,6 +183,8 @@ export const LEDGERS = [
   { name: 'web.lib_client_importers', file: 'apps/web/src/__tests__/lib-client-importers.census.test.ts', constant: 'LIB_CLIENT_IMPORTERS_ALLOWLIST', kind: 'strings', direction: 'shrink' },
   // RR-MODEL-SELECTION-ONE-SEAM: shrink-only provider model-id literal allowlist outside canonical gateway seam.
   { name: 'ai.model_id_literal_allowlist', file: 'apps/server/src/modules/ai/model-id-census.spec.ts', constant: 'MODEL_ID_LITERAL_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  // DNA-GATE-03: shrink-only zero-test server module ceiling in architecture/ORGANISM-DNA.json.
+  { name: 'dna.zero_test_server_modules', file: 'architecture/ORGANISM-DNA.json', property: 'ratchetCeilings.maxZeroTestServerModules', kind: 'json-number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

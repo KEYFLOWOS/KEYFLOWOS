@@ -3,8 +3,8 @@
   "id": "RD-DOSSIER-007-FOUNDER-SELF-EVOLUTION-STUDIO",
   "title": "Founder Self-Evolution Studio: Governed Super-Admin Diagnostic & Candidate-Proposal Loop inside KEYFLOWOS",
   "createdUtc": "2026-12-22T22:58:30Z",
-  "anchorCommit": "69c624b4fce11d928e51cfb3a2d6d474c5afaf47",
-  "evidenceTier": "T2",
+  "anchorCommit": "c5a2a8aad",
+  "evidenceTier": "T5",
   "l0Reality": {
     "summary": "Live L0 audit at origin/main@69c624b4fc (also deployed live on https://keyflowos.com) confirms that KEYFLOWOS already possesses strong read-only introspection and governance primitives, but lacks an interactive Founder Self-Evolution Studio connecting real-world usage friction to governed evolution proposals: (1) Super-Admin Console (/admin) already implements passive dashboards at /admin/cognition, /admin/friction, /admin/ops, /admin/system, /admin/ai-usage, /admin/events, and /admin/feature-flags behind SuperAdminGuard; (2) KeySelfModelDiscoveryService already inspects 5 facets (STRUCTURAL, SPATIAL, CONSTITUTIONAL, CAUSAL, EXPERIENTIAL), though production Docker images currently omit packages/shared/constitution causing ENOENT on CONSTITUTIONAL/CAUSAL (fixed in pending ops PR); (3) KeyGenesisCognitionController and KeyGenesisSustainedLoopService already expose bounded cognition telemetry; (4) RR-SELFTUNE-CANDIDATE-ONLY (apps/server/src/modules/key-cortex/self-promotion-census.spec.ts) and BAN-004 strictly forbid unilateral self-tuning, self-promotion, or evaluator modification by KEY (KeyCortexEvolutionService cannot selfTune or mutate ModelGatewayService preferences). What is missing is a dedicated Super-Admin Founder Studio workspace where the founder can interactively converse with KEY over read-only diagnostic tools (self-model facets, friction logs, live diagnostics, constitutional coverage, user-reported UX gaps), co-diagnose limitations while operating a real business on mobile or desktop, and emit immutable, schema-validated Candidate Evolution Proposals (RD-DOSSIER skeleton + negative-control spec + PR-ready work packet) that enter human-gated RD-GATE-01 / CI / merge-queue review with zero autonomous code or policy mutation.",
     "checkedPaths": [
@@ -188,9 +188,19 @@
       "expectedFailure": "Deterministic proposal compiler and validate-rd-dossier.mjs reject fail-closed with schema/invariant violation"
     }
   ],
-  "codePaths": [],
-  "ciGatePaths": [],
-  "negativeControlTestPaths": [],
+  "codePaths": [
+    "apps/web/src/lib/founder-chamber/founder-gate.ts",
+    "apps/web/src/lib/founder-chamber/organism-dna-compiler.ts",
+    "apps/web/src/app/api/founder-chamber/propose/route.ts",
+    "apps/web/src/app/founder-chamber/page.tsx"
+  ],
+  "ciGatePaths": [
+    "scripts/agent-memory/tests/founder-self-evolution-studio.spec.mjs",
+    "scripts/ci/organism-dna-gate.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/agent-memory/tests/founder-self-evolution-studio.spec.mjs"
+  ],
   "evaluatorSeparation": {
     "selfModificationForbidden": true,
     "evaluatorPaths": [

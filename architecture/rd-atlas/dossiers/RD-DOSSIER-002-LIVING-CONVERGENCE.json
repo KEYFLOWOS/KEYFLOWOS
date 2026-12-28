@@ -3,8 +3,8 @@
   "id": "RD-DOSSIER-002-LIVING-CONVERGENCE",
   "title": "Phase 2 Living System Map, Closed-World SHACL Ontology Binding & Living Memory Unification",
   "createdUtc": "2026-12-19T21:05:00Z",
-  "anchorCommit": "662c09546",
-  "evidenceTier": "T2",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
   "l0Reality": {
     "summary": "Live audit surfaced 4 coupled discontinuities: (1) docs/system-map/KEYFLOWOS-system-map.xlsx is stale from PR #539 (Dec 13) and omits executive governance/hotspot sheets; (2) packages/shared/constitution/ONTOLOGY.json (314 nodes, 239 edges, 6 prohibited synonyms) has 0 runtime bindings and only 1 shallow key check; (3) architecture/LIVING-MEMORY-GRAPH.json reports 14 paperGreenViolations and 11 E2_CODED_UNWIRED items contradicting audit-enforcement-truth.mjs; (4) source-register.json (27/27) and research-taxonomy.json (50/50) remain frozen at RESEARCH_ONLY/RESEARCH_QUEUE.",
     "checkedPaths": [
@@ -160,9 +160,22 @@
       "expectedFailure": "Unified Living Memory compiler flags paperGreenViolation and CI gate fails closed"
     }
   ],
-  "codePaths": [],
-  "ciGatePaths": [],
-  "negativeControlTestPaths": [],
+  "codePaths": [
+    "scripts/agent-memory/compile-living-memory-graph.mjs",
+    "scripts/ci/compile-system-graph.mjs",
+    "scripts/ci/live-map.mjs",
+    "packages/shared/constitution/ONTOLOGY.json"
+  ],
+  "ciGatePaths": [
+    "scripts/agent-memory/tests/ontology-shacl-guard.spec.mjs",
+    "scripts/agent-memory/tests/living-memory-enforcement.spec.mjs",
+    "scripts/agent-memory/tests/rd-atlas-reconciliation.spec.mjs",
+    "scripts/ci/compile-system-graph.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/agent-memory/tests/ontology-shacl-guard.spec.mjs",
+    "scripts/agent-memory/tests/living-memory-enforcement.spec.mjs"
+  ],
   "evaluatorSeparation": {
     "selfModificationForbidden": true,
     "evaluatorPaths": [

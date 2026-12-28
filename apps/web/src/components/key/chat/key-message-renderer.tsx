@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, type CSSProperties } from "react";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { Check, Copy } from "lucide-react";
+import { ArrowRight, Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOptionalKeyChat } from "./key-chat-store";
 import { KeyMessageVoice } from "./use-key-voice-queue";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import type { KeyChatMessage, OnboardingStep } from "./types";
@@ -23,6 +25,7 @@ interface KeyMessageRendererProps {
 }
 
 export function KeyMessageRenderer({ message, isStreaming, onConfirm, onCardAdvance }: KeyMessageRendererProps) {
+  const keyChat = useOptionalKeyChat();
   const isUser = message.role === "user";
   const { copied, copy } = useCopyToClipboard();
 
@@ -78,6 +81,32 @@ export function KeyMessageRenderer({ message, isStreaming, onConfirm, onCardAdva
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
+                    a({ href, children }) {
+                      const target = href ?? "";
+                      const isInternal = target.startsWith("/");
+                      if (isInternal) {
+                        return (
+                          <Link
+                            href={target}
+                            onClick={() => keyChat?.setOpen(false)}
+                            className="inline-flex items-center gap-1 rounded-full border border-orange-400/35 bg-orange-500/12 px-2.5 py-0.5 text-xs font-medium text-orange-300 hover:bg-orange-500/20 transition-colors no-underline align-baseline mx-0.5"
+                          >
+                            <span>{children}</span>
+                            <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          </Link>
+                        );
+                      }
+                      return (
+                        <a
+                          href={target}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-teal-400 underline underline-offset-2 hover:text-teal-300"
+                        >
+                          {children}
+                        </a>
+                      );
+                    },
                     code({ className, children, ...props }) {
                       const match = /language-(\w+)/.exec(className || "");
                       const language = match ? match[1] : "text";

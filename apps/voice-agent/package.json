@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "dev": "tsx src/main.ts dev",
-    "start": "node dist/main.js"
+    "start": "node dist/main.js",
+    "test": "tsx --test src/voice-agent.spec.ts"
   },
   "dependencies": {
     "@keyflow/db": "workspace:*",

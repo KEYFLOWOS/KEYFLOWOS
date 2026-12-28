@@ -20,10 +20,24 @@ export class SupabaseAuthService {
   private readonly logger = new Logger(SupabaseAuthService.name);
   private client: SupabaseClient | null = null;
 
+  private getNormalizedUrl(): string | null {
+    const raw = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Preserve trimmed value if a non-URL test stub is supplied.
+    }
+    return raw.replace(/\/+$/, '');
+  }
+
   /** The pair the getUser() client is built from; null when either is missing. */
   private providerConfig(): { url: string; anonKey: string } | null {
-    const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anonKey = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const url = this.getNormalizedUrl();
+    const anonKey = (process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
     return url && anonKey ? { url, anonKey } : null;
   }
 
@@ -62,7 +76,7 @@ export class SupabaseAuthService {
    * development and an unset NODE_ENV refuse it.
    */
   private issuerAccepted(iss: unknown): boolean {
-    const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    const url = this.getNormalizedUrl();
     if (url) {
       return typeof iss === 'string' && iss === `${url.replace(/\/+$/, '')}/auth/v1`;
     }

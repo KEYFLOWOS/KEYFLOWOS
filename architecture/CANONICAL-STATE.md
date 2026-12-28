@@ -21,6 +21,10 @@
 | Domain | Authoritative Repo File | Live Verification Command |
 |---|---|---|
 | **Universal Live Burn-Down & Ever-Evolving Ledger** | `architecture/LIVE-BURNDOWN-AND-LEDGER.md` (`architecture/LIVE-BURNDOWN-AND-LEDGER.json`) | `node scripts/ci/compile-burndown-ledger.mjs --check` |
+| **Canonical Organism DNA (`16` Genes, `100%` Module Map)** | `architecture/ORGANISM-DNA.json` | `node --test scripts/ci/organism-dna-gate.spec.mjs` |
+| **Culture-As-Code Anti-Repeat Immune Ledger** | `architecture/MISTAKE-AND-DRIFT-LEDGER.json` | `node --test scripts/ci/organism-dna-gate.spec.mjs` |
+| **Constitutional Convergence Epoch (HLC Merkle-CRDT)** | `architecture/CONVERGENCE-EPOCH.json` | `node scripts/ci/converge-living-truth.mjs --check` |
+| **Unbounded N-Stream Conflict-Free Orchestrator (`ORCH-N-STREAM-01`)** | `scripts/orchestration/n-stream-orchestrator.mjs` | `node --test scripts/agent-memory/tests/n-stream-orchestration.spec.mjs` |
 | **Unified Enforcement & R&D Ledger** | `architecture/ENFORCEMENT-AND-RD-LEDGER.json` | `node scripts/ci/audit-enforcement-truth.mjs` |
 | **Living Constitution (`529` Clauses)** | `packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json` | `node --test scripts/ci/constitution-371-enforcement.spec.mjs` |
 | **Computational R&D Atlas (`E01–E10`, `50` Divisions)** | `architecture/rd-atlas/README.md` | `node --test scripts/ci/rd-atlas-integrity.spec.mjs` |

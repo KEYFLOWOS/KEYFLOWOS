@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Shield,
-  Sparkles,
   X,
   Lock,
   ChevronRight,
@@ -17,6 +16,7 @@ import {
   User,
   Layers,
 } from "lucide-react";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import { hubNav, isHubPage } from "@/lib/nav-config";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import type { HubNavItem, NavItem, NavSection, DrawerSurface } from "@/lib/nav-config";
@@ -311,28 +311,22 @@ export function DesktopSidebar({
       aria-label="Main navigation"
       className="hidden md:flex h-full"
     >
-      {/* ─── Primary Rail ─── */}
+      {/* ─── Primary Rail (Obsidian Void × Sovereign Aurora) ─── */}
       <div
-        className="w-16 flex flex-col items-center border-r border-border h-full py-3 gap-0.5 flex-shrink-0 relative overflow-y-auto"
-        style={{ background: "hsl(var(--kf-sidebar-bg))" }}
+        className="w-16 flex flex-col items-center border-r border-border/70 dark:border-white/[0.07] h-full py-3 gap-1 flex-shrink-0 relative overflow-y-auto backdrop-blur-2xl"
+        style={{ background: "hsl(var(--kf-sidebar-bg) / 0.94)" }}
       >
-        {/* KEY Home Button. Straight to the cockpit: the keyflow-command
-            route is only a redirect stub to it (kept for bookmarks). */}
+        {/* KEYFLOWOS Home Mark — straight to Today */}
         <Link
           href="/app/command-center"
-          className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center flex-shrink-0 mb-3 relative group"
-          style={{
-            background: "linear-gradient(135deg, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)))",
-            boxShadow: "0 4px 16px hsl(var(--kf-accent1) / 0.3)",
-          }}
-          title={`KEYFLOW — ${NAV_ROUTE_LABELS["/app/command-center"]}`}
+          className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center flex-shrink-0 mb-2.5 relative group hover:bg-white/[0.05] transition-colors"
+          title={`KEYFLOWOS — ${NAV_ROUTE_LABELS["/app/command-center"]}`}
         >
-          <Sparkles className="w-5 h-5 text-white drop-shadow-md" />
-          <div className="absolute inset-0 rounded-xl bg-white/0 group-hover:bg-white/10 transition-colors" />
+          <KeyHologramEntity size={34} state="idle" mood="amber" interactive={false} className="group-hover:scale-105 transition-transform" />
         </Link>
 
-        {/* Divider with flow accent */}
-        <div className="w-8 h-[1px] bg-gradient-to-r from-transparent via-border to-transparent mb-1" />
+        {/* Subtle aurora divider */}
+        <div className="w-8 h-[1px] bg-gradient-to-r from-transparent via-orange-500/30 to-teal-400/30 mb-1" />
 
         {/* The hubs (NAV-A1, D-150): plain labels under each icon. */}
         {visibleHubs.map((hub) => {
@@ -343,15 +337,17 @@ export function DesktopSidebar({
               key={hub.id}
               href={hub.href}
               className={cn(
-                "w-14 min-h-[48px] py-1 rounded-xl flex flex-col items-center justify-center transition-colors relative group focus-ring",
-                isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-muted/40",
+                "w-14 min-h-[48px] py-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
+                isActive
+                  ? "text-foreground dark:text-[#faf8f5] bg-primary/10 dark:bg-white/[0.06]"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40 dark:hover:bg-white/[0.04]",
               )}
               aria-label={hub.label}
               aria-current={isActive ? (isHubPage(hub, pathname) ? "page" : "true") : undefined}
               onClick={() => setDrawerSurface(null)}
             >
               <RailIndicator active={isActive} />
-              <Icon className="w-[18px] h-[18px] transition-transform group-hover:scale-110" aria-hidden="true" />
+              <Icon className={cn("w-[18px] h-[18px] transition-transform group-hover:scale-110", isActive && "text-primary")} aria-hidden="true" />
               <span className="mt-0.5 text-[11px] leading-tight font-medium text-center">{hub.label}</span>
             </Link>
           );
@@ -374,17 +370,17 @@ export function DesktopSidebar({
               type="button"
               onClick={() => setDrawerSurface((prev) => (prev === surface ? null : surface))}
               className={cn(
-                "w-14 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center transition-colors relative group focus-ring",
+                "w-14 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
                 open
-                  ? "text-foreground bg-gradient-to-br from-muted/60 to-muted/30 shadow-inner"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40",
+                  ? "text-foreground bg-primary/10 dark:bg-white/[0.07]"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40 dark:hover:bg-white/[0.04]",
               )}
               aria-label={label}
               aria-expanded={open}
             >
               <RailIndicator active={open} />
               <FlowConnector active={open} />
-              <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+              <Icon className={cn("w-[18px] h-[18px]", open && "text-primary")} aria-hidden="true" />
               <span className="mt-0.5 text-[11px] leading-tight font-medium">{label}</span>
             </button>
           );
@@ -397,7 +393,7 @@ export function DesktopSidebar({
           {isAdminUser && (
             <Link
               href="/admin"
-              className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors relative group"
+              className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-teal-400 hover:text-teal-300 bg-teal-500/10 border border-teal-400/20 hover:bg-teal-500/15 transition-colors relative group"
               title="Owner Console"
             >
               <Shield className="w-[18px] h-[18px] transition-transform group-hover:scale-110" />

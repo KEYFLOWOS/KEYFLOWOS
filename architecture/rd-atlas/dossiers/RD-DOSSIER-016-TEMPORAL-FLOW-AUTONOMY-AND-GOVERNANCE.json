@@ -1,0 +1,153 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-016-TEMPORAL-FLOW-AUTONOMY-AND-GOVERNANCE",
+  "title": "Temporal Flow Scheduling, Risk-Tiered ActionBoundary Autonomy, Multi-Step Approvals & Governance Auditability (GENE-06)",
+  "createdUtc": "2026-12-27T21:25:00Z",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at 35c137779 verifies live runtime wiring across Temporal Flow, Autonomy, Approvals, and Governance: temporal-flow.service.ts (17 callers), governance.service.ts (8 callers), autonomy-orchestrator.service.ts, authority-grant-rule.service.ts, and approval-request.service.ts, backed by zero unmigrated mutating flow tools (action-boundary-adoption.spec.mjs = 0), U05-R1 model authorization AST enforcement (u05-r1-model-auth-ast.spec.mjs), metered AI gateway enforcement (wave8-metered-ai-gateway.spec.mjs), and fail-closed cross-tenant governance tests hardened in Wave W03 (0c9c2c1af).",
+    "checkedPaths": [
+      "apps/server/src/modules/temporal-flow/temporal-flow.service.ts",
+      "apps/server/src/modules/key-autonomy/autonomy-orchestrator.service.ts",
+      "apps/server/src/modules/key-autonomy/authority-grant-rule.service.ts",
+      "apps/server/src/modules/approvals/approval-request.service.ts",
+      "apps/server/src/modules/governance/governance.service.ts"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E02", "E03", "E04", "E09", "E10"],
+    "ontologyConceptsChecked": ["Governance", "Autonomy", "Approval", "TemporalFlow", "PolicyEngine", "AuditEvidence"],
+    "existingSeamsEvaluated": [
+      "apps/server/src/modules/key-autonomy/autonomy-orchestrator.service.ts (single risk-tiered autonomy orchestrator)",
+      "apps/server/src/modules/approvals/approval-request.service.ts (single human-in-the-loop approval state machine)",
+      "scripts/ci/action-boundary-adoption.spec.mjs + u05-r1-model-auth-ast.spec.mjs + wave8-metered-ai-gateway.spec.mjs (gating CI enforcement)"
+    ],
+    "reuseDecision": "Route all autonomous actions, human approval gates, temporal schedules, and model authorization checks through existing key-autonomy, approvals, governance, and temporal-flow services with zero new dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "TMP-S1",
+      "citation": "Allen, J. F. (1983), Maintaining Knowledge about Temporal Intervals, Communications of the ACM 26(11):832-843 — Interval Algebra for Temporal Scheduling",
+      "identifier": "doi:10.1145/182.358434",
+      "evidenceTier": 1,
+      "license": "ACM classic foundation",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "TMP-S2",
+      "citation": "Cutler et al. (2024), Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization (OOPSLA 2024) — Forbid-Overrides-Permit Policy Evaluation",
+      "identifier": "doi:10.1145/3649835",
+      "evidenceTier": 1,
+      "license": "ACM Open / Apache-2.0",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "TMP-S3",
+      "citation": "OWASP Top 10 for LLM Applications (2025) — LLM06 Excessive Agency & Human-in-the-Loop Risk-Tier Gating",
+      "identifier": "https://genai.owasp.org/llm-top-10/",
+      "evidenceTier": 1,
+      "license": "CC-BY-SA-4.0",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Let AI agents call destructive, monetary, or external-communication tools directly from raw LLM tool-call output with no risk tiering, metering, or approval gate.",
+      "whyInsufficient": "Prompt injection or model hallucination can issue refunds, send mass broadcasts, or delete tenant records autonomously."
+    },
+    "h2Frontier": "Forbid-overrides-permit ActionBoundary policy lattice with tiered risk classification (READ / INTERNAL_WRITE / EXTERNAL_EFFECT / MONEY / DESTRUCTIVE), mandatory human approval workflows, metered model authorization (U05-R1), and temporal scheduling intervals.",
+    "h3KeyflowSynthesis": "Bind all 300+ KEY tools to explicit risk tiers in ActionBoundary, route high-risk and monetary effects through ApprovalRequestService & AuthorityGrantRuleService, enforce U05-R1 model authorization via AST CI gates, and coordinate recurring commitments via TemporalFlowService."
+  },
+  "layeredAssessment": {
+    "L0": "Verified live at 35c137779: 0 unmigrated mutating flow tools, 0 unguarded schedulers, U05-R1 model-auth AST gate passing, and cross-tenant governance isolation verified in Wave W03.",
+    "L1": "Deterministic risk-tier classifier, authority-grant rule evaluator, multi-step approval state machine, and pre-install CI AST gates.",
+    "L2": "Applies Allen interval algebra, Cedar forbid-overrides-permit authorization semantics, and OWASP LLM06 minimal-agency controls.",
+    "L3": "Mediates every autonomous action initiated by KEY Chat, Voice, Autopilot, and Temporal Flow before side effects reach external systems or money rails.",
+    "L4": "Protected across GENE-06 by action-boundary-adoption.spec.mjs, u05-r1-model-auth-ast.spec.mjs, and wave8-metered-ai-gateway.spec.mjs.",
+    "L5": "Fail-closed default-deny when authority grants are absent or expired, mandatory approval on Tier-3 destructive/money actions, and strict BAN-004 boundaries.",
+    "L6": "Makes autonomous business operations safe to trust at scale because every high-impact action is bounded, metered, auditable, and human-revocable."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Allowing direct OpenAI/Anthropic SDK calls inside feature modules bypassing ModelGatewayService and U05-R1 authorization",
+      "reason": "Bypasses metering, budget limits, PII/PHI checks, and local-first routing; statically blocked by u05-r1-model-auth-ast.spec.mjs and wave8-metered-ai-gateway.spec.mjs."
+    },
+    {
+      "option": "Running unguarded NestJS @Cron schedulers without tenant context or kill-switch flags",
+      "reason": "Causes cross-tenant leaks and runaway background execution; permanently locked at 0 unguarded schedulers."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Delivers tiered, revocable business autonomy with compile-time AST enforcement of model and tool boundaries." },
+    "invariantPreserving": { "passed": true, "rationale": "Preserves U05-R1, BAN-004, LC-D40a, 0 unmigrated mutating tools, and 0 unguarded schedulers." },
+    "explainable": { "passed": true, "rationale": "ActionAuditService and ApprovalRequestService log exact rule IDs, risk tiers, and human decisions." },
+    "bounded": { "passed": true, "rationale": "Explicit autonomy levels, authority grants, and approval thresholds cap blast radius." },
+    "recoverable": { "passed": true, "rationale": "Instant revocation of authority grants and pause flags halt autonomous loops immediately." },
+    "measurable": { "passed": true, "rationale": "0 unmigrated mutating tools, 0 unguarded schedulers, 100% AST-verified model authorization." },
+    "composable": { "passed": true, "rationale": "Single ActionBoundary & Approval framework governs all 112 server modules." },
+    "reversible": { "passed": true, "rationale": "Policy rules and autonomy tiers adjust cleanly without code redeploys." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic ActionBoundary risk classification, authority-grant evaluation, approval state transitions, and temporal interval scheduling (llmCalls = 0).",
+    "llmEscalationCondition": "LLMs may propose tool plans only; authorization, risk gating, approval checks, and scheduling never delegate to LLMs.",
+    "invariants": [
+      "Zero unmigrated mutating KEY Flow tools may bypass ActionBoundary (action-boundary-adoption.spec.mjs = 0).",
+      "Zero production modules may invoke raw LLM SDKs outside canonical ModelGatewayService authorization (u05-r1-model-auth-ast.spec.mjs).",
+      "Zero unguarded schedulers may execute without canonical guard rails (constitution.unguarded_schedulers = 0)."
+    ],
+    "failureModes": [
+      "Approval fatigue if low-risk READ tools require human confirmation (mitigated by strict READ/INTERNAL_WRITE/EXTERNAL_EFFECT/MONEY/DESTRUCTIVE tier separation).",
+      "Cross-tenant leakage in governance review lookups (mitigated by fail-closed businessId scope checks verified in W03)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-TMP-01",
+      "attackOrMutation": "Register a new mutating KEY Flow tool without ActionBoundary risk-tier wiring",
+      "expectedFailure": "scripts/ci/action-boundary-adoption.spec.mjs fails CI immediately"
+    },
+    {
+      "id": "NC-TMP-02",
+      "attackOrMutation": "Instantiate a raw OpenAI/Anthropic client directly in a server feature module bypassing ModelGatewayService",
+      "expectedFailure": "scripts/ci/u05-r1-model-auth-ast.spec.mjs and wave8-metered-ai-gateway.spec.mjs fail CI immediately"
+    }
+  ],
+  "codePaths": [
+    "apps/server/src/modules/temporal-flow/temporal-flow.service.ts",
+    "apps/server/src/modules/key-autonomy/autonomy-orchestrator.service.ts",
+    "apps/server/src/modules/key-autonomy/authority-grant-rule.service.ts",
+    "apps/server/src/modules/approvals/approval-request.service.ts",
+    "apps/server/src/modules/governance/governance.service.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/action-boundary-adoption.spec.mjs",
+    "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+    "scripts/ci/wave8-metered-ai-gateway.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/action-boundary-adoption.spec.mjs",
+    "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/ci/action-boundary-adoption.spec.mjs",
+      "scripts/ci/u05-r1-model-auth-ast.spec.mjs"
+    ]
+  }
+}

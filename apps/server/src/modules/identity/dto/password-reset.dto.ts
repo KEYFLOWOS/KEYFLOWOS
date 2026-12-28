@@ -17,6 +17,22 @@ export class ForgotPasswordDto {
   redirectTo?: string;
 }
 
+export class MagicLinkDto {
+  @IsEmail({}, { message: 'email must be a valid email address' })
+  @MaxLength(255)
+  email!: string;
+
+  /**
+   * Optional landing URL for the passwordless sign-in link. Always validated
+   * against allowedCorsOrigins() before dispatch so the endpoint can never be
+   * abused as an open redirect carrying a session fragment.
+   */
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  redirectTo?: string;
+}
+
 export class ResetPasswordDto {
   /**
    * The session Supabase places in the recovery link. Possession of it is what

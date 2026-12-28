@@ -20,6 +20,7 @@ import {
   type GatewayTraceMeta,
 } from './model-gateway-trace.helper';
 import { FederatedInferenceAdapter } from './federated-inference.adapter';
+import { LocalMeshProviderService } from './local-mesh-provider.service';
 import {
   buildFederatedFabricStatus, buildFederatedFabricStatusLive, callOllamaWithToolsRetry,
   dispatchViaFederatedAdapter, isFederatedAdapterConfigured, normalizeOllamaV1BaseUrl,
@@ -836,10 +837,8 @@ export class ModelGatewayService {
   private static readonly ENCRYPTION_ALGORITHM = 'aes-256-gcm';
   /** V1-24: whether this process has logged the KEY_DISABLED boot line. */
   private static keyDisabledAnnounced = false;
-
   /** RR-OPENSOURCE-PROVIDER-SPLIT: warn at most once per gateway instance when deprecated 'opensource' alias is resolved. */
   private opensourceAliasWarned = false;
-
   private admission?: LlmAdmissionController;
 
   constructor(
@@ -849,9 +848,11 @@ export class ModelGatewayService {
     @Optional() @Inject(MODEL_LIFECYCLE_CATALOG_TOKEN) lifecycleCatalog?: readonly ModelLifecycleEntry[],
     @Optional() @Inject(FederatedInferenceAdapter) private readonly federatedAdapter?: FederatedInferenceAdapter,
     @Optional() @Inject(REDIS_CLIENT) redis?: AdmissionRedisLike,
+    @Optional() @Inject(LocalMeshProviderService) private readonly localMeshProvider?: LocalMeshProviderService,
   ) {
     this.lifecycleCatalog = lifecycleCatalog ?? MODEL_LIFECYCLE_CATALOG;
     this.admission = new LlmAdmissionController(redis);
+    if (this.localMeshProvider) this.logger.debug('LocalMeshProviderService attached');
     // A MISSING KEY MUST NOT TAKE THE WHOLE SERVER DOWN.
     //
     // The OpenAI SDK throws from its own constructor when apiKey is undefined.

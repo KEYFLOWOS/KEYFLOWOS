@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeColorsProvider } from "@/lib/theme-context";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+import { UiPresentationBridge } from "@/components/ui-presentation-bridge";
 import { useSuppressTurbopackHmrFactoryError } from "@/components/dev-hmr-error-suppressor";
 import { ComposeProvider } from "@/components/email/compose-context";
 
@@ -22,6 +23,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ThemeProvider>
         <ThemeColorsProvider>
           <PWAInstallPrompt />
+          <UiPresentationBridge />
           <Toaster
             theme="system"
             position="top-right"

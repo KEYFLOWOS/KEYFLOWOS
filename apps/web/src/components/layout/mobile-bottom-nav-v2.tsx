@@ -182,8 +182,20 @@ export function MobileBottomNavV2({
         aria-label={displayLabel}
         aria-current={current}
         onClick={() => haptic(8)}
-        className={cn(SLOT, active ? "text-primary bg-primary/5" : "text-muted-foreground hover:bg-muted")}
+        className={cn(
+          SLOT,
+          "relative",
+          active
+            ? "text-primary bg-primary/10 dark:bg-white/[0.06]"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted dark:hover:bg-white/[0.04]",
+        )}
       >
+        {active && (
+          <span
+            aria-hidden="true"
+            className="absolute top-0.5 left-1/2 -translate-x-1/2 h-[2px] w-6 rounded-full bg-gradient-to-r from-orange-500 to-teal-400"
+          />
+        )}
         <Icon className="w-5 h-5" aria-hidden="true" />
         <span className="text-[11px] leading-tight mt-0.5 font-medium whitespace-nowrap">{displayLabel}</span>
       </Link>
@@ -204,7 +216,7 @@ export function MobileBottomNavV2({
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ type: "spring", stiffness: 300, damping: 30, delay: 0.2 }}
-          className="surface-glass flex items-center gap-1 px-2 py-1.5 rounded-full shadow-2xl border border-border/60"
+          className="surface-glass flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-border/70 dark:border-white/[0.11] dark:bg-[#06070b]/95 shadow-[0_18px_48px_-12px_rgba(0,0,0,0.92)]"
         >
           {hubLink(TODAY)}
           {first && hubLink(first)}
@@ -217,10 +229,10 @@ export function MobileBottomNavV2({
             aria-label="New"
             aria-haspopup="menu"
             aria-expanded={addMenuOpen}
-            className="relative flex items-center justify-center w-12 h-12 rounded-full text-white focus-ring shrink-0"
+            className="relative flex items-center justify-center w-12 h-12 rounded-full text-white focus-ring shrink-0 ring-2 ring-orange-400/25 hover:brightness-110 active:scale-95 transition-all"
             style={{
-              background: "linear-gradient(135deg, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)))",
-              boxShadow: "0 4px 16px hsl(var(--kf-accent1) / 0.35)",
+              background: "linear-gradient(135deg, #f97316 0%, #ea580c 52%, #14b8a6 100%)",
+              boxShadow: "0 0 28px -4px rgba(249, 115, 22, 0.65)",
             }}
           >
             <Plus className="w-6 h-6" aria-hidden="true" />

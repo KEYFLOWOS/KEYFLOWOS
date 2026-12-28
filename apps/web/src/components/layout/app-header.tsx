@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Sparkles } from "lucide-react";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import { NewEntityMenu } from "./new-entity-menu";
 import { BusinessSwitcher } from "./business-switcher";
 import { openKey } from "@/components/key/key-agent";
@@ -18,7 +18,6 @@ import type { CopilotModule } from "@/components/key/chat";
 import type { ModuleLevels } from "@/lib/nav-config";
 import {
   Menu,
-  Brain,
   Search,
   ChevronDown,
   Plus,
@@ -135,6 +134,7 @@ export function AppHeader({
 }: AppHeaderProps) {
   const [searchFocused, setSearchFocused] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   // KEY's door (journey K: "KEY opens only from the header button, on phones
   // too, or Cmd/Ctrl+J"). app/app/layout.tsx mounts KeyAgent, which answers
   // it, everywhere but onboarding, so the door is not shown there. Nor under
@@ -142,6 +142,21 @@ export function AppHeader({
   // (SWP-KEY-SHELL-SMOKE: a KEY-disabled business never sees the door flash).
   const { enabled: keyEnabled } = useKeyEnabled();
   const showKeyDoor = keyEnabled && !pathname?.startsWith("/app/onboarding");
+  const isOnVoid = pathname === "/app/key/void" || Boolean(pathname?.startsWith("/app/key/void/"));
+
+  useEffect(() => {
+    if (!showKeyDoor) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && (e.key === "v" || e.key === "V")) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        e.preventDefault();
+        router.push("/app/key/void");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [router, showKeyDoor]);
 
 
   return (
@@ -153,46 +168,36 @@ export function AppHeader({
       // click-catcher (the popover layer) and dialog backdrop (the modal
       // layer) are over it (LAY-CR-2, FU-OVERLAY-LAYER-TABLE). Inside the
       // header, menus and their backdrops stack locally (z-10, z-20).
-      className="min-h-12 pt-safe border-b border-border px-3 md:px-5 flex items-center justify-between flex-shrink-0 z-[var(--kf-z-header)] relative"
+      className="min-h-14 pt-safe border-b border-border/70 dark:border-white/[0.07] px-3 md:px-5 flex items-center justify-between flex-shrink-0 z-[var(--kf-z-header)] relative"
       style={{
         background: "hsl(var(--kf-header-bg))",
       }}
     >
-      {/* Subtle top glow line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[hsl(var(--kf-accent1)/0.15)] to-transparent" />
+      {/* Whisper-thin Solar-Amber to Sovereign-Teal aurora hairline */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-orange-500/35 to-teal-400/30" />
 
       {/* The left group may shrink below its content (min-w-0): the header sits
           in the shell's overflow-hidden root, so a left group as wide as its
           content (the whole wordmark, Ask KEY, the KEY bar's typing text)
           would push Search, New and Notifications off a phone's screen, where
           nobody can reach them (LAY-CR-1). The logo gives way first. */}
-      <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 flex-1 min-w-0 overflow-hidden">
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileDrawerOpen(true)}
-          className="md:hidden p-2 -ml-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+          className="md:hidden p-1.5 sm:p-2 -ml-1 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted dark:hover:bg-white/[0.06] transition-colors min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center shrink-0"
           aria-label="Open navigation menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        {/* Mobile logo: the mark alone on a phone (the wordmark from sm), and
-            nothing below 360px, where the header's controls take the width */}
-        <div className="md:hidden flex max-[359px]:hidden items-center gap-2 flex-1 min-w-0 overflow-hidden">
-          <div
-            className="h-6 w-6 rounded-md flex items-center justify-center flex-shrink-0"
-            style={{
-              background: "linear-gradient(135deg, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)))",
-            }}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-white" />
-          </div>
-          <span className="hidden sm:block text-sm font-bold tracking-tight truncate">KEYFLOWOS</span>
+        {/* Mobile logo: hidden on narrow phones when Ask KEY already shows the KEY emblem so header never overflows */}
+        <div className={cn("md:hidden items-center gap-2 min-w-0 overflow-hidden", showKeyDoor ? "hidden sm:flex" : "flex max-[359px]:hidden flex-1")}>
+          <KeyHologramEntity size={26} state="idle" mood="amber" interactive={false} className="flex-shrink-0" />
+          <span className="hidden sm:block text-sm font-bold tracking-[0.12em] truncate">KEYFLOWOS</span>
         </div>
 
-        {/* Ask KEY: KEY's one door in the shell (and Cmd/Ctrl+J). It opens
-            KEY's chat drawer, as Cmd/Ctrl+J does; on a phone it is a compact
-            "Ask KEY" button, on a desktop the wide bar with the ⌘J hint. */}
+        {/* KEY Dynamic Command Pill (Ask KEY — opens chat drawer, ⌘J) */}
         {showKeyDoor && (
           <motion.button
             type="button"
@@ -202,25 +207,36 @@ export function AppHeader({
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
             className={cn(
-              "flex shrink-0 md:shrink md:flex-1 min-w-0 md:max-w-xl min-h-[44px] md:min-h-0 items-center gap-1.5 md:gap-2.5 rounded-xl border px-2.5 md:px-3.5 py-2 text-sm transition-all cursor-pointer relative overflow-hidden",
+              "flex shrink min-w-0 md:flex-1 md:max-w-xl min-h-[40px] sm:min-h-[44px] md:min-h-0 items-center gap-1.5 sm:gap-2 md:gap-2.5 rounded-full border px-2.5 sm:px-3 md:px-4 py-1.5 text-sm transition-all cursor-pointer relative overflow-hidden",
               searchFocused
-                ? "border-[hsl(var(--kf-accent1)/0.4)] bg-muted/30 shadow-[0_0_20px_hsl(var(--kf-accent1)/0.08)]"
-                : "border-border/50 bg-muted/15 hover:border-[hsl(var(--kf-accent1)/0.25)] hover:bg-muted/25"
+                ? "border-orange-500/45 bg-muted/40 dark:bg-white/[0.07] shadow-[0_0_28px_-8px_rgba(249,115,22,0.35)]"
+                : "border-border/70 dark:border-white/[0.1] bg-muted/25 dark:bg-white/[0.04] hover:border-orange-400/35 hover:bg-muted/40 dark:hover:bg-white/[0.07]"
             )}
           >
-            {/* Subtle gradient border glow on focus */}
             {searchFocused && (
-              <div className="absolute inset-0 rounded-xl opacity-20 bg-gradient-to-r from-[hsl(var(--kf-accent1))] via-transparent to-[hsl(var(--kf-accent2))]" />
+              <div className="absolute inset-0 rounded-full opacity-20 bg-gradient-to-r from-orange-500 via-transparent to-teal-400" />
             )}
-            <Brain className="w-4 h-4 text-[hsl(var(--kf-accent2))] relative z-10 flex-shrink-0" />
-            <span className="md:hidden relative z-10 text-xs font-medium text-foreground whitespace-nowrap">Ask KEY</span>
-            <span className="hidden md:block text-muted-foreground relative z-10 truncate text-left flex-1">
+            <KeyHologramEntity size={20} state="idle" mood="amber" interactive={false} className="relative z-10 flex-shrink-0" />
+            <span className="md:hidden relative z-10 text-xs font-semibold text-foreground whitespace-nowrap truncate">Ask KEY</span>
+            <span className="hidden md:block text-muted-foreground relative z-10 truncate text-left flex-1 text-xs">
               <KEYSearchPlaceholder />
             </span>
-            <kbd className="hidden md:inline relative z-10 ml-auto px-1.5 py-0.5 rounded-md bg-muted border border-border/50 text-[10px] font-mono shrink-0 text-muted-foreground">
+            <kbd className="hidden md:inline relative z-10 ml-auto px-1.5 py-0.5 rounded-md bg-muted/70 dark:bg-white/[0.06] border border-border/60 dark:border-white/[0.09] text-[10px] font-mono shrink-0 text-muted-foreground">
               ⌘J
             </kbd>
           </motion.button>
+        )}
+
+        {/* 1-Tap Return to KEY Center (shown whenever away from KEY center; never overflows 360px phones) */}
+        {showKeyDoor && !isOnVoid && (
+          <Link
+            href="/app/key/void"
+            className="inline-flex items-center gap-1 rounded-full border border-teal-400/35 bg-teal-500/12 px-2 sm:px-3 py-1.5 min-h-[34px] text-[11px] sm:text-xs font-semibold text-teal-700 dark:text-teal-200 hover:border-orange-400/45 hover:bg-orange-500/12 transition-all shrink-0 whitespace-nowrap"
+            title="Talk to KEY (Alt+V)"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0" aria-hidden="true" />
+            <span>← KEY</span>
+          </Link>
         )}
 
         {/* Command Palette Button */}
@@ -228,11 +244,11 @@ export function AppHeader({
           onClick={() =>
             window.dispatchEvent(new CustomEvent("kf:open-key", { detail: { mode: "palette" } }))
           }
-          className="hidden md:flex items-center gap-1.5 rounded-xl border border-border/50 px-2.5 py-2 text-xs text-muted-foreground hover:border-[hsl(var(--kf-accent1)/0.2)] hover:text-foreground transition-all shrink-0"
+          className="hidden md:flex items-center gap-1.5 rounded-full border border-border/70 dark:border-white/[0.09] bg-muted/20 dark:bg-white/[0.03] px-3 py-1.5 text-xs text-muted-foreground hover:border-teal-400/35 hover:text-foreground transition-all shrink-0"
           title="Command palette (⌘K)"
         >
           <Search className="w-3.5 h-3.5" />
-          <kbd className="px-1 py-0.5 rounded-md bg-muted border border-border/50 text-[10px] font-mono">⌘K</kbd>
+          <kbd className="px-1 py-0.5 rounded bg-muted/70 dark:bg-white/[0.06] border border-border/50 dark:border-white/[0.08] text-[10px] font-mono">⌘K</kbd>
         </button>
       </div>
 

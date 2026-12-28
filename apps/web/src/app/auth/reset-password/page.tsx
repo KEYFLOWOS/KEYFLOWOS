@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import { Lock, Eye, EyeOff, AlertCircle, CheckCircle2, Loader2, ArrowRight, ShieldCheck } from "lucide-react";
 import { API_BASE } from "@/lib/api";
+import { parseRecoveryHash } from "./recovery-hash";
 
 type Status = "loading" | "ready" | "invalid" | "submitting" | "done";
 
@@ -13,32 +14,6 @@ function clientPasswordIssue(pw: string): string | null {
   if (!/[A-Za-z]/.test(pw)) return "Include at least one letter.";
   if (!/[0-9]/.test(pw)) return "Include at least one number.";
   return null;
-}
-
-/**
- * Pure helper extracted for testability + to keep the component body free
- * of imperative URL parsing. Returns a tuple describing what the recovery
- * link's URL fragment carried so the component can decide between
- * "ready", "invalid", and the error copy to display.
- */
-export function parseRecoveryHash(hash: string | undefined | null):
-  | { status: "ready"; token: string }
-  | { status: "invalid"; error: string } {
-  const raw = (hash ?? "").startsWith("#") ? (hash ?? "").slice(1) : (hash ?? "");
-  const params = new URLSearchParams(raw);
-  const errDesc = params.get("error_description");
-  if (errDesc) {
-    return { status: "invalid", error: decodeURIComponent(errDesc.replace(/\+/g, " ")) };
-  }
-  const token = params.get("access_token");
-  const type = params.get("type");
-  if (!token || type !== "recovery") {
-    return {
-      status: "invalid",
-      error: "This reset link is invalid or has expired. Request a new one from the sign-in page.",
-    };
-  }
-  return { status: "ready", token };
 }
 
 function ResetPasswordInner() {

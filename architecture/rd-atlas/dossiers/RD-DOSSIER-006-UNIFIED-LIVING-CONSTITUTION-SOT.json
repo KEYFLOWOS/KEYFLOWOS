@@ -3,8 +3,8 @@
   "id": "RD-DOSSIER-006-UNIFIED-LIVING-CONSTITUTION-SOT",
   "title": "Wave G: Unified Single Growing Source-of-Truth Living Constitution, Compiled Front-Door Sync & Iron-Clad R&D Trigger Wiring",
   "createdUtc": "2026-12-22T19:57:00Z",
-  "anchorCommit": "658da481b5db3600a8a90194437ddd1849744b82",
-  "evidenceTier": "T2",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
   "l0Reality": {
     "summary": "Live L0 codebase audit at origin/main@658da481b5 verified that Waves A-C are real and enforced (563 clauses in CONSTITUTION-EVIDENCE-REGISTRY.json, 348/348 ENFORCED_IN_CODE with 0 paper-green citations, SHA-256 compiler manifest, trusted-base Constitutional Governance Gate), and PR #960 (Waves D-F) adds HMAC-SHA256 runtime probes and McpGovernanceService. However, 5 concrete discontinuities prevent the Living Constitution from being THE single growing source of truth: (1) Dual in-repo ledgers — compile-constitution.mjs compiles only CONSTITUTION-EVIDENCE-REGISTRY.json, POLICY-PACK.json, and ONTOLOGY.json, ignoring answered D-xxx owner rulings in docs/reconstruction/WORK-LEDGER.json (171 owner_queue entries: 123 answered, 48 open prior to PR #998 D-414); (2) Unsynced compiled front doors — platform-projections.json declares that Codex reads 'AGENTS.md compiled constitutional block' and Claude Code reads 'CLAUDE.md compiled constitutional block', yet live grep confirms AGENTS.md (237L) and CLAUDE.md (105L) contain 0 references to compile-constitution.mjs, manifest.sha256.json, or RD-GATE-01/validate-rd-dossier.mjs (and CANONICAL-STATE.md omits RD-GATE-01); (3) External platform split-brain — ChatGPT Space and Claude Web operate on manually copied prose with no fail-closed manifestSha256 handshake verifying they loaded the current compiled constitution; (4) Executive ledger lag — architecture/ENFORCEMENT-AND-RD-LEDGER.json remains manually stamped at 2026-12-17 (commit 31c1ce2af) despite audit-enforcement-truth.mjs running live on every PR; (5) Disconnected dual R&D pipelines — RD-GATE-01 (architecture/rd-atlas/dossiers/*.json, 10 mechanical rules) and gap R&D (docs/reconstruction/rnd/*.md, D-398) are not cross-indexed or triggered from AGENTS.md/CLAUDE.md.",
     "checkedPaths": [
@@ -193,9 +193,22 @@
       "expectedFailure": "McpGovernanceService denies execution fail-closed with CONSTITUTION_DIGEST_STALE and returns the required canonical manifestSha256"
     }
   ],
-  "codePaths": [],
-  "ciGatePaths": [],
-  "negativeControlTestPaths": [],
+  "codePaths": [
+    "scripts/constitution/compile-constitution.mjs",
+    "scripts/constitution/owner-rulings-bridge.mjs",
+    "scripts/ci/constitution-evolution-gate.mjs",
+    "scripts/ci/rd-pr-enforcement-gate.mjs"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/constitutional-compiler.spec.mjs",
+    "scripts/agent-memory/tests/constitutional-owner-rulings-bridge.spec.mjs",
+    "scripts/agent-memory/tests/rd-unified-index.spec.mjs",
+    "scripts/ci/constitutional-governance-gate.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/constitutional-compiler.spec.mjs",
+    "scripts/agent-memory/tests/constitutional-owner-rulings-bridge.spec.mjs"
+  ],
   "evaluatorSeparation": {
     "selfModificationForbidden": true,
     "evaluatorPaths": [

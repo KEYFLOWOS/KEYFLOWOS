@@ -33,6 +33,7 @@ import { BlueprintOnboardingService } from './blueprint-onboarding.service';
 import { BlueprintOnboardingController } from './blueprint-onboarding.controller';
 import { WorkspaceRecommendationsService } from './workspace-recommendations.service';
 import { ModelGatewayService } from './model-gateway.service';
+import { LocalMeshProviderService } from './local-mesh-provider.service';
 import { FederatedInferenceAdapter } from './federated-inference.adapter';
 import { MODEL_LIFECYCLE_CATALOG, MODEL_LIFECYCLE_CATALOG_TOKEN } from './model-lifecycle-catalog';
 import { LLMCostService } from './llm-cost.service';
@@ -111,6 +112,7 @@ import { AiApprovalsService } from './ai-approvals.service';
   providers: [
     AiListener,
     ModelGatewayService,
+    LocalMeshProviderService,
     FederatedInferenceAdapter,
     LLMCostService,
     LangfuseService,
@@ -181,6 +183,7 @@ import { AiApprovalsService } from './ai-approvals.service';
   ],
   exports: [
     ModelGatewayService,
+    LocalMeshProviderService,
     FederatedInferenceAdapter,
     LLMCostService,
     AiAdvisorService,
@@ -238,6 +241,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     TaskRebalancerService,
     ChaserService,
     KeyAgentConfigService,
+    LocalMeshProviderService,
   ],
 })
 export class AiModule {}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { setStoredBusinessId } from "@/lib/workspace";
 import { notFound } from "next/navigation";
 import { ExpenseFormSideSheet } from "@/app/app/expenses/components/expense-form-sidesheet";
+import { TEST_BUSINESS_ID } from "./constants";
 
 /**
  * Test-only fixture for the receipt-upload flow inside `ExpenseFormSideSheet`, the expense form production mounts
@@ -16,7 +17,6 @@ import { ExpenseFormSideSheet } from "@/app/app/expenses/components/expense-form
  *
  * Only available outside production builds.
  */
-export const TEST_BUSINESS_ID = "biz_e2e_expense_fixture";
 
 export default function E2EExpenseReceiptUploadFixturePage() {
   if (process.env.NODE_ENV === "production") {

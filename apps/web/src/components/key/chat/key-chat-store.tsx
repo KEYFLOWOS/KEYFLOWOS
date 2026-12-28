@@ -296,6 +296,10 @@ export function KeyChatProvider({ children }: { children: ReactNode }) {
   );
 }
 
+export function useOptionalKeyChat() {
+  return useContext(KeyChatContext);
+}
+
 export function useKeyChat() {
   const ctx = useContext(KeyChatContext);
   if (!ctx) throw new Error("useKeyChat must be used within <KeyChatProvider>");

@@ -110,6 +110,101 @@ function readV1WorkLedgerSummary(rootDir) {
   }
 }
 
+function readOrganismDnaAndCultureSummary(rootDir) {
+  const dnaPath = path.join(rootDir, 'architecture', 'ORGANISM-DNA.json');
+  const culturePath = path.join(rootDir, 'architecture', 'MISTAKE-AND-DRIFT-LEDGER.json');
+  if (!fs.existsSync(dnaPath)) {
+    return {
+      available: false,
+      version: null,
+      totalGenes: 0,
+      missingRoots: 0,
+      serverModulesTotal: 0,
+      unmappedServerModules: 0,
+      zeroTestServerModules: 0,
+      maxZeroTestServerModules: 0,
+      cultureLessonsTotal: 0,
+      cultureEnforcedGuards: 0,
+    };
+  }
+
+  const dna = JSON.parse(fs.readFileSync(dnaPath, 'utf8'));
+  const genes = Array.isArray(dna.genes) ? dna.genes : [];
+  let missingRoots = 0;
+  const ownedPaths = [];
+  for (const g of genes) {
+    for (const p of g.ownedPaths ?? []) {
+      const norm = String(p).replace(/\\/g, '/').replace(/\/+$/, '');
+      ownedPaths.push(norm);
+      if (!fs.existsSync(path.join(rootDir, norm))) missingRoots += 1;
+    }
+  }
+
+  const modulesDir = path.join(rootDir, 'apps', 'server', 'src', 'modules');
+  let serverModulesTotal = 0;
+  let unmappedServerModules = 0;
+  let zeroTestServerModules = 0;
+
+  if (fs.existsSync(modulesDir)) {
+    const dirs = fs
+      .readdirSync(modulesDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name);
+    serverModulesTotal = dirs.length;
+
+    const hasTestFile = (dir) => {
+      const stack = [dir];
+      while (stack.length > 0) {
+        const cur = stack.pop();
+        for (const e of fs.readdirSync(cur, { withFileTypes: true })) {
+          const full = path.join(cur, e.name);
+          if (e.isDirectory()) {
+            if (!IGNORED_DIRS.has(e.name) || e.name === '__tests__' || e.name === 'tests') {
+              stack.push(full);
+            }
+          } else if (e.isFile() && /\.(spec|test)\.(ts|tsx|js|mjs)$/.test(e.name)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+
+    for (const modName of dirs) {
+      const rel = `apps/server/src/modules/${modName}`;
+      const mapped = ownedPaths.some((p) => rel === p || rel.startsWith(`${p}/`));
+      if (!mapped) unmappedServerModules += 1;
+      if (!hasTestFile(path.join(modulesDir, modName))) zeroTestServerModules += 1;
+    }
+  }
+
+  let cultureLessonsTotal = 0;
+  let cultureEnforcedGuards = 0;
+  if (fs.existsSync(culturePath)) {
+    try {
+      const culture = JSON.parse(fs.readFileSync(culturePath, 'utf8'));
+      const lessons = Array.isArray(culture.cultureLessons) ? culture.cultureLessons : [];
+      cultureLessonsTotal = lessons.length;
+      cultureEnforcedGuards = lessons.filter((l) => l.status === 'ENFORCED').length;
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  return {
+    available: true,
+    version: dna.version ?? '1.0.0',
+    totalGenes: genes.length,
+    missingRoots,
+    serverModulesTotal,
+    unmappedServerModules,
+    zeroTestServerModules,
+    maxZeroTestServerModules: dna.ratchetCeilings?.maxZeroTestServerModules ?? zeroTestServerModules,
+    cultureLessonsTotal,
+    cultureEnforcedGuards,
+  };
+}
+
 /**
  * Compiles the complete live burn-down & ever-evolving ledger payload from repo ground truth.
  */
@@ -123,6 +218,7 @@ export function compileBurndownLedger(rootDir = REPO_ROOT) {
   const truth = runEnforcementTruthAudit(rootDir);
   const monoliths = scanMonolithCounts(rootDir);
   const v1 = readV1WorkLedgerSummary(rootDir);
+  const organismDna = readOrganismDnaAndCultureSummary(rootDir);
 
   const c = truth.constitutionAudit;
 
@@ -140,6 +236,12 @@ export function compileBurndownLedger(rootDir = REPO_ROOT) {
     { name: 'Fabricated web screens', value: byName.get('web.known_fabricated') ?? 0 },
     { name: 'Unchecked tRPC routes', value: byName.get('trpc.unchecked') ?? 0 },
     { name: 'Route shadowing allowlist', value: byName.get('routes.shadowing_allow_listed') ?? 0 },
+    ...(organismDna.available
+      ? [
+          { name: 'Organism DNA missing declared roots', value: organismDna.missingRoots },
+          { name: 'Organism DNA unmapped NestJS server modules', value: organismDna.unmappedServerModules },
+        ]
+      : []),
   ];
 
   const burndownItems = [
@@ -269,6 +371,19 @@ export function compileBurndownLedger(rootDir = REPO_ROOT) {
       target: 0,
       note: 'Unused Prisma models in schema.prisma',
     },
+    ...(organismDna.available
+      ? [
+          {
+            priority: 'P1',
+            domain: 'Organism DNA & Testing',
+            metric: 'dna.zero_test_server_modules',
+            liveValue: organismDna.zeroTestServerModules,
+            ceiling: organismDna.maxZeroTestServerModules,
+            target: 0,
+            note: 'Zero-test NestJS server modules (shrink-only DNA ratchet)',
+          },
+        ]
+      : []),
     {
       priority: 'P2',
       domain: 'Typing & Lint',
@@ -345,6 +460,7 @@ export function compileBurndownLedger(rootDir = REPO_ROOT) {
       ccaEnginesProven: byName.get('cca.capabilities') ?? 0,
     },
     v1Programme: v1,
+    organismDnaSnapshot: organismDna,
     zeroDebtLocks,
     burndownItems,
     nextActions,
@@ -377,6 +493,11 @@ export function renderBurndownMarkdown(ledger) {
     ``,
     `- **Living Constitution:** \`${c.totalClauses}\` total clauses · \`${c.wiredRuntimeAppOrPkg}\` wired runtime · \`${c.ciOrScriptEnforced}\` CI-gated · **\`${c.paperGreenViolations}\` paper-green violations**`,
     `- **Tenant Isolation & Deterministic Core:** \`${c.tenantScopedModels}\` tenant-scoped Prisma models · \`${c.ccaEnginesProven}\` CCA deterministic engines proven`,
+    ...(ledger.organismDnaSnapshot?.available
+      ? [
+          `- **Organism DNA & Culture Immune:** \`v${ledger.organismDnaSnapshot.version}\` (\`${ledger.organismDnaSnapshot.totalGenes}\` canonical genes · \`${ledger.organismDnaSnapshot.serverModulesTotal - ledger.organismDnaSnapshot.unmappedServerModules}/${ledger.organismDnaSnapshot.serverModulesTotal}\` server modules mapped) · \`${ledger.organismDnaSnapshot.cultureEnforcedGuards}/${ledger.organismDnaSnapshot.cultureLessonsTotal}\` Culture-As-Code guards enforced`,
+        ]
+      : []),
     `- **Zero-Debt Safety Locks Holding at \`0\`:** ${ledger.zeroDebtLocks.filter((z) => z.value === 0).length} / ${ledger.zeroDebtLocks.length}`,
     ``,
     `## 3. Master Live Burn-Down List (Current vs Ceiling vs Target)`,

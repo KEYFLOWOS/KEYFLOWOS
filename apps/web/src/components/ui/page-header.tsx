@@ -41,14 +41,14 @@ export function PageHeader({
         {/* Left: icon + title + subtitle */}
         <div className="flex items-start gap-3 min-w-0 flex-1">
           <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
+            className="w-9 h-9 rounded-xl border border-border/60 dark:border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5"
             style={{ background: bgColor }}
           >
             <Icon className="w-[18px] h-[18px]" style={{ color }} />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-lg font-semibold tracking-tight text-foreground truncate">{title}</h1>
+              <h1 className="text-xl font-bold tracking-[-0.02em] text-foreground truncate">{title}</h1>
               {titleExtra}
             </div>
             {subtitle && (
@@ -63,7 +63,7 @@ export function PageHeader({
           {actionLabel && onAction && (
             <button
               onClick={onAction}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#f97316] to-[#ea580c] text-white hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(249,115,22,0.5)] active:scale-[0.98]"
               {...(actionDataAttr ? { "data-walkthrough": actionDataAttr } : {})}
             >
               <ActionIcon className="w-3.5 h-3.5" />

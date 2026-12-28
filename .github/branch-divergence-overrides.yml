@@ -49,3 +49,10 @@ overrides:
     reason: "Retired develop branch preserved as an archive for historical Waves A-G gap-closure work. Intentionally divergent; does not merge into main."
     owner: SaCH-PRO
     expires: 2026-12-31
+
+  - branch: feat/wave-e1-flagship-home-and-auth
+    max_commits: 25
+    max_files: 300
+    reason: "Flagship Obsidian Void x Sovereign Aurora UI overhaul, 3D KEY center, local streaming voice/agent OS, and magic-link auth hardening (PR #1074); compacted cleanly onto main."
+    owner: SaCH-PRO
+    expires: 2027-01-15

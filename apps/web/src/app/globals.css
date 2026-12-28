@@ -146,82 +146,93 @@
   }
 
   .dark {
-    --kf-accent1-foreground: 0 0% 100%;
-    --kf-accent2-foreground: 0 0% 100%;
+    /* Obsidian Void × Sovereign Aurora calibrated dark palette */
+    --kf-accent1: 24 95% 53%;
+    --kf-accent2: 173 80% 40%;
+    --kf-accent1-hex: #F97316;
+    --kf-accent2-hex: #14B8A6;
+    --kf-accent1-foreground: 24 10% 8%;
+    --kf-accent2-foreground: 24 10% 8%;
 
-    --kf-background: 240 6% 5%;
-    --kf-foreground: 0 0% 95%;
+    --kf-background: 0 0% 0%;
+    --kf-foreground: 36 33% 97%;
 
-    --kf-card: 240 5% 8%;
-    --kf-card-foreground: 0 0% 95%;
+    --kf-card: 225 20% 4%;
+    --kf-card-foreground: 36 33% 97%;
 
-    --kf-popover: 240 5% 9%;
-    --kf-popover-foreground: 0 0% 95%;
+    --kf-popover: 225 18% 5.5%;
+    --kf-popover-foreground: 36 33% 97%;
 
-    --kf-border: 240 4% 16%;
-    --kf-input: 240 4% 16%;
+    --kf-border: 220 12% 13%;
+    --kf-input: 220 12% 14%;
 
     --kf-primary: var(--kf-accent1);
-    --kf-primary-foreground: 0 0% 100%;
+    --kf-primary-foreground: 24 10% 8%;
 
     --kf-secondary: var(--kf-accent2);
-    --kf-secondary-foreground: 0 0% 100%;
+    --kf-secondary-foreground: 24 10% 8%;
 
-    --kf-muted: 240 4% 12%;
-    /* WCAG 2.1 AA: >= 6.4:1 on dark card & background, >= 5.5:1 on dark muted */
-    --kf-muted-foreground: 240 5% 66%;
+    --kf-muted: 225 14% 9%;
+    /* WCAG 2.1 AA: >= 6.8:1 on dark card & background, >= 5.7:1 on dark muted */
+    --kf-muted-foreground: 220 8% 64%;
 
     --kf-accent: var(--kf-accent2);
-    --kf-accent-foreground: 0 0% 100%;
+    --kf-accent-foreground: 24 10% 8%;
 
     --kf-destructive: 0 72% 45%;
     --kf-destructive-foreground: 0 0% 100%;
 
     --kf-ring: var(--kf-accent1);
 
-    --kf-sidebar-bg: 240 6% 6%;
-    --kf-header-bg: 240 6% 5.5%;
-    
-    --kf-glow: 24 100% 50% / 0.15;
-    --kf-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-    --kf-elevation-2: 0 2px 8px -2px rgb(0 0 0 / 0.4);
-    --kf-elevation-3: 0 8px 24px -4px rgb(0 0 0 / 0.5);
+    --kf-sidebar-bg: 225 22% 2.5%;
+    --kf-header-bg: 0 0% 0%;
 
-    --kf-key-glow: 24 100% 50% / 0.25;
-    --kf-depth-1: 0 4px 12px -2px rgb(0 0 0 / 0.4), 0 2px 4px -1px rgb(0 0 0 / 0.2);
-    --kf-depth-2: 0 12px 32px -4px rgb(0 0 0 / 0.5), 0 4px 8px -2px rgb(0 0 0 / 0.3);
-    --kf-depth-3: 0 24px 48px -8px rgb(0 0 0 / 0.6), 0 8px 16px -4px rgb(0 0 0 / 0.4);
+    --kf-glow: 24 95% 53% / 0.18;
+    --kf-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.45);
+    --kf-elevation-2: 0 4px 16px -4px rgb(0 0 0 / 0.65);
+    --kf-elevation-3: 0 12px 36px -8px rgb(0 0 0 / 0.8);
 
-    --kf-success: 142 71% 45%;
+    --kf-key-glow: 24 95% 53% / 0.32;
+    --kf-depth-1: 0 4px 14px -2px rgb(0 0 0 / 0.55), 0 2px 4px -1px rgb(0 0 0 / 0.3);
+    --kf-depth-2: 0 14px 36px -6px rgb(0 0 0 / 0.7), 0 4px 8px -2px rgb(0 0 0 / 0.4);
+    --kf-depth-3: 0 24px 56px -10px rgb(0 0 0 / 0.85), 0 8px 16px -4px rgb(0 0 0 / 0.5);
+
+    --kf-success: 158 64% 48%;
     --kf-success-foreground: 24 10% 8%;
-    --kf-warning: 38 92% 50%;
+    --kf-warning: 38 92% 52%;
     --kf-warning-foreground: 24 10% 8%;
-    --kf-error: 0 72% 45%;
+    --kf-error: 0 72% 48%;
     --kf-error-foreground: 0 0% 100%;
-    --kf-info: 217 91% 60%;
+    --kf-info: 199 89% 56%;
     --kf-info-foreground: 24 10% 8%;
     --kf-neutral: 215 16% 64%;
 
-    /* ─── NEW v2: dark mode tokens ─── */
+    /* ─── NEW v2: Obsidian Void × Aurora dark accents ─── */
     --kf-violet: 260 80% 72%;
     --kf-violet-foreground: 24 10% 8%;
-    --kf-gold: 45 85% 55%;
+    --kf-gold: 43 96% 56%;
     --kf-gold-foreground: 24 10% 8%;
     --kf-rose: 342 80% 62%;
     --kf-rose-foreground: 24 10% 8%;
-    --kf-mint: 158 60% 48%;
+    --kf-mint: 173 72% 48%;
     --kf-mint-foreground: 24 10% 8%;
     --kf-sky: 199 85% 58%;
     --kf-sky-foreground: 24 10% 8%;
 
-    --kf-surface: 240 6% 8%;
-    --kf-surface-foreground: 0 0% 95%;
-    --kf-surface-elevated: 240 5% 11%;
-    --kf-surface-muted: 240 4% 13%;
+    --kf-surface: 225 20% 4%;
+    --kf-surface-foreground: 36 33% 97%;
+    --kf-surface-elevated: 225 16% 6.5%;
+    --kf-surface-muted: 225 14% 8.5%;
   }
 
   * {
     border-color: hsl(var(--kf-border));
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -1071,6 +1082,54 @@ html {
   .kf-card-list-row:hover {
     border-color: hsl(var(--kf-accent1) / 0.15);
   }
+
+  /* ─── Void OS Unified Surface Inheritance (all /app/* screens take pattern from Void OS) ─── */
+  .dark .kf-card,
+  .dark .kf-card-glass,
+  .dark .kf-card-depth,
+  .dark .kf-card-metric,
+  .dark .kf-card-action {
+    background: rgba(8, 9, 13, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.09);
+    border-radius: 1rem;
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.92), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .dark .kf-card-metric,
+  .dark .kf-card-action {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark .kf-card-metric::before,
+  .dark .kf-card-action::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.42), rgba(45, 212, 191, 0.36), transparent);
+    pointer-events: none;
+  }
+
+  .dark .kf-card-hover:hover,
+  .dark .kf-card-action:hover,
+  .dark .kf-card-metric:hover {
+    border-color: rgba(249, 115, 22, 0.32);
+    box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.96), 0 0 24px -12px rgba(249, 115, 22, 0.3);
+  }
+
+  .dark .kf-card-list-row {
+    background: rgba(255, 255, 255, 0.025);
+    border-color: rgba(255, 255, 255, 0.07);
+    border-radius: 0.75rem;
+  }
+
+  .dark .kf-card-list-row:hover {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(45, 212, 191, 0.28);
+  }
 }
 
 /* ---------- Auth page CSS animations (replaces framer-motion for lighter dev builds) ---------- */
@@ -1469,6 +1528,47 @@ html {
   }
 }
 
+/* ─── 2026 Baseline CSS Scroll-Driven Animations (KEY Sacred OS) ─── */
+@keyframes kf-scroll-filament-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kf-scroll-unfurl-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kf-scroll-filament {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .kf-scroll-filament {
+    animation: kf-scroll-filament-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .kf-scroll-unfurl {
+    animation: kf-scroll-unfurl-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1484,8 +1584,12 @@ html {
   .surface-interactive,
   .btn-v2-primary,
   .btn-v2-glow,
-  .btn-v2-soft {
+  .btn-v2-soft,
+  .kf-scroll-filament,
+  .kf-scroll-unfurl {
     animation: none;
     transition: none;
+    transform: none;
+    opacity: 1;
   }
 }
