@@ -25,7 +25,7 @@ const CANONICAL_MODEL_SEAM_FILES = new Set([
 
 /** Matches provider model-id string literals in TypeScript source. */
 export const PROVIDER_MODEL_LITERAL_RE =
-  /['"`](?:gpt-4o(?:-[a-z0-9.-]+)?|gpt-4\.1(?:-[a-z0-9.-]+)?|gpt-5(?:-[a-z0-9.-]+)?|claude-3(?:-[a-z0-9.-]+)+|claude-(?:sonnet|haiku|opus)-4(?:-[a-z0-9.-]+)*|gemini-[12](?:\.[0-9]+)?-[a-z0-9.-]+|grok-[234](?:-[a-z0-9.-]+)*|moonshot-v1-[a-z0-9.-]+|llama-3(?:\.[0-9]+)?-[a-z0-9.-]+)['"`]/;
+  /['"`](?:gpt-4o(?:-[a-z0-9.-]+)?|gpt-4\.1(?:-[a-z0-9.-]+)?|gpt-5(?:-[a-z0-9.-]+)?|claude-3-[a-z0-9.-]+|claude-(?:sonnet|haiku|opus)-4(?:-[a-z0-9.-]+)?|gemini-[12](?:\.[0-9]+)?-[a-z0-9.-]+|grok-[234](?:-[a-z0-9.-]+)?|moonshot-v1-[a-z0-9.-]+|llama-3(?:\.[0-9]+)?-[a-z0-9.-]+)['"`]/;
 
 /**
  * Shrink-only allow-list of existing non-test files outside the canonical gateway seam that still
