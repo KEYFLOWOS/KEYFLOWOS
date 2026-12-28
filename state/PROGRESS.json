@@ -8251,10 +8251,10 @@
    "openBatches": 372,
    "next": [
     "G011-LEAN-RECORD",
+    "G006-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
     "G013-LEAN-REVIEW-R2-REDO2",
-    "G003-LEAN-REVIEW-R1",
-    "G004-LEAN-REVIEW-R1"
+    "G003-LEAN-REVIEW-R1"
    ]
   }
  },

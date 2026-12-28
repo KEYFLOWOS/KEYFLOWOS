@@ -185,10 +185,10 @@
    "openBatches": 372,
    "next": [
     "G011-LEAN-RECORD",
+    "G006-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
     "G013-LEAN-REVIEW-R2-REDO2",
-    "G003-LEAN-REVIEW-R1",
-    "G004-LEAN-REVIEW-R1"
+    "G003-LEAN-REVIEW-R1"
    ]
   }
  },
@@ -3431,9 +3431,9 @@
   ],
   "certificates": 1826,
   "supersedingRevisions": 921,
-  "reviews": 2460,
+  "reviews": 2462,
   "holdReviews": 343,
-  "passReviews": 2102,
+  "passReviews": 2104,
   "holdsPerCertificate": 0.188,
   "certificatesPerDay": {
    "2026-12-12": 306,
