@@ -42,7 +42,7 @@
     "models": [
      "claude-opus-5-6"
     ],
-    "driveFolder": "Claude-Gauss/"
+    "driveFolder": "Claude/Claude-Gauss/"
    },
    {
     "name": "Claude-w1",
@@ -151,15 +151,15 @@
    "ready": 466,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 207,
+   "remainingLabels": 205,
    "globalsNotOnBranch": 719,
    "wipCap": 10,
-   "openBatches": 2,
+   "openBatches": 3,
    "next": [
+    "G011-LEAN-REVIEW-R1",
     "G012-LEAN-REVIEW-R1",
     "G013-LEAN-REVIEW-R1",
     "G001-LEAN-AUTHOR",
-    "G011-LEAN-AUTHOR",
     "G002-LEAN-AUTHOR"
    ]
   }

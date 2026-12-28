@@ -7,6 +7,7 @@
  "wipCap": {
   "value": 10,
   "openBatches": [
+   "G011",
    "G012",
    "G013"
   ],
@@ -20,18 +21,50 @@
   "doneBatches": 14,
   "byStatusRole": {
    "READY": {
-    "REVIEW": 2,
-    "AUTHOR": 104,
+    "REVIEW": 3,
+    "AUTHOR": 103,
     "INGEST": 360
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 207,
+  "remainingLabels": 205,
   "globalsNotOnBranch": 719
  },
  "units": [
+  {
+   "id": "G011-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G011",
+   "ids": [
+    "PW-DISC-9a5ddf451d364207",
+    "PW-DISC-9364b087b54be753"
+   ],
+   "titles": [
+    "Patient access officer",
+    "Hospital pharmacy assistant"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G011-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    1,
+    "G011-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "G012-LEAN-REVIEW-R1",
    "class": "lean-global",
@@ -62,7 +95,7 @@
     2,
     "G012-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 1
+   "queuePosition": 2
   },
   {
    "id": "G013-LEAN-REVIEW-R1",
@@ -94,7 +127,7 @@
     3,
     "G013-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G001-LEAN-AUTHOR",
@@ -122,35 +155,6 @@
     1,
     0,
     "G001-LEAN-AUTHOR"
-   ],
-   "queuePosition": 3
-  },
-  {
-   "id": "G011-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G011",
-   "ids": [
-    "PW-DISC-9a5ddf451d364207",
-    "PW-DISC-9364b087b54be753"
-   ],
-   "titles": [
-    "Patient access officer",
-    "Hospital pharmacy assistant"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    1,
-    "G011-LEAN-AUTHOR"
    ],
    "queuePosition": 4
   },
