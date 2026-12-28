@@ -5,7 +5,7 @@
  "rule": "work_queue.py - LC-D72b: every remaining unit of dossier work, derived from the branch, for any number of workers.",
  "priorityRule": "finish before start (RECORD, DELTA/REVIEW, REPAIR, ATTACK, AUTHOR, INGEST), then owner order: depth scope order, LC-D69 global queue priorityRank (pilot sectors first, then reach/relevance), O*NET lean lane, ingest",
  "wipCap": {
-  "value": 6,
+  "value": 8,
   "openBatches": [],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
  },

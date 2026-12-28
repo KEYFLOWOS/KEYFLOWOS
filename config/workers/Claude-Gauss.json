@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.worker.v1",
+ "name": "Claude-Gauss",
+ "kind": "claude",
+ "legacy": false,
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "sessionPrefixes": [
+  "session_017o9EBfcDqyJSyU383iT3Ka"
+ ],
+ "driveFolder": "Claude-Gauss/",
+ "registeredUtc": "2026-12-28T03:24:20Z",
+ "heartbeatUtc": "2026-12-28T03:24:20Z",
+ "status": "active",
+ "lastWriter": "Claude-Gauss",
+ "registeredBySession": "session_017o9EBfcDqyJSyU383iT3Ka",
+ "note": ""
+}

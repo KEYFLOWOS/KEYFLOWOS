@@ -40,6 +40,19 @@
    "registeredUtc": "2026-12-27T22:34:00Z",
    "status": "active"
   },
+  "Claude-Gauss": {
+   "kind": "claude",
+   "legacy": false,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessionPrefixes": [
+    "session_017o9EBfcDqyJSyU383iT3Ka"
+   ],
+   "driveFolder": "Claude-Gauss/",
+   "registeredUtc": "2026-12-28T03:24:20Z",
+   "status": "active"
+  },
   "Claude-w2": {
    "kind": "claude",
    "legacy": false,
@@ -71,6 +84,7 @@
   "Antigravity": "a63eb7687c073d9fb3a1982ba1c5fcf72e3ac6974c7ac76c98b0344236142f78",
   "ChatGPT": "92bbe653f5b1930042a339461aca7450b6880e05a986e5dc776472de8f5cc1ed",
   "Claude": "f84a66d3643ac4d239fa727b6957a7a3e343e8a408ef71778571a7c23dee6ee8",
+  "Claude-Gauss": "2b23f9f4836637cdd7bb7344d30d6fae074c6cf2258d170b76c61b4889479404",
   "Claude-w2": "91dbe86c1a63805f9574e183159325f42f92bf68a1355873579a928cf856dedd",
   "Claude-w3": "d6029bec39386d3f8a2f5b2f1b674574bf2a7eb94b2860e683dc9fb94f6cb924"
  }
