@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G013",
+ "revisionNo": "r2",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G013",
+ "authorWorker": "Claude-Gauss",
+ "supersedes": {
+  "file": "followups-G013.json",
+  "sha256": "5ad236fd01a4e24fb0618a3a79929959ded0dd4a2825dcc7591bf92a21d6abcb"
+ },
+ "rows": [],
+ "withdrawn": [
+  {
+   "id": "FU-ATLAS-STAFF-TRAINING-RECORD",
+   "rows": "PW-DISC-5a8cd4e2daa52e61 (Nurse educator) LS-20237, LS-9216",
+   "reason": "repeats held work (review note on the passed Nurse educator r1)",
+   "referenceInstead": "L004 draft FU-ATLAS-STAFF-FILE (LEAN-L004-followups.json) with its later amendments, planned S3-E6-CREDENTIAL-SERVER and, for completions per period, L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (4), as the review names them",
+   "note": "the passed payload is copied unchanged, so its rows still name the withdrawn draft; read them with this file"
+  },
+  {
+   "id": "FU-ATLAS-BOOKABLE-RESOURCE",
+   "rows": "PW-DISC-6b0061928be01e88 (Medical simulation instructor) LS-95",
+   "reason": "repeats held work",
+   "referenceInstead": "L002 draft FU-ATLAS-SLOT-CAPACITY (LEAN-L002-followups.json) with its L003 amendment"
+  },
+  {
+   "id": "FU-ATLAS-EQUIPMENT-MAINT-LOG",
+   "rows": "PW-DISC-6b0061928be01e88 (Medical simulation instructor) LS-3064",
+   "reason": "repeats held work, and its title wrongly said no v1 page holds an equipment item",
+   "referenceInstead": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER (LEAN-L003-followups.json) and planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668)"
+  }
+ ]
+}

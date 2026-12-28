@@ -1,0 +1,386 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G013",
+ "revisionNo": "r2",
+ "revision": {
+  "supersedes": {
+   "file": "LEAN-PW-DISC-6b0061928be01e88-G013r1.json",
+   "sha256": "f163769e02d59db960c6d45121590c5dd97ed2c35b31f008425d0b545eb112a2",
+   "authorWorker": "Claude-w1",
+   "authorSession": "w1-s1/author-G013"
+  },
+  "answers": "reviews/LEAN/REVIEW-PW-DISC-6b0061928be01e88-G013-claude-opus-5-6.json (Claude-Gauss, session_017o9EBfcDqyJSyU383iT3Ka/review-G013), HOLD with one hold finding and three notes",
+  "holdFindings": [
+   {
+    "row": "LS-3064",
+    "fix": "finding checked on 2dad0e9637c3 and correct: rated partial, citing the Settings > Compliance equipment form and its owner-only route; what is not held (dated history of maintenance, repairs and updates; editing a saved item) is stated. The finding's second example, the Asset Registry, is mentioned but not relied on, because its controller is grouped under the hidden 'assets' module. productGapsNote (0 covered, 4 partial, 4 missing), the record 'Simulator maintenance log' and the followUp are updated"
+   }
+  ],
+  "notesAnswered": [
+   {
+    "row": "LS-3064 followUp",
+    "fix": "draft FU-ATLAS-EQUIPMENT-MAINT-LOG withdrawn (followups-G013r2.json); L003 FU-ATLAS-EQUIPMENT-REGISTER and planned MD-INV-EQUIPMENT-SERVER referenced"
+   },
+   {
+    "row": "LS-95 followUp",
+    "fix": "draft FU-ATLAS-BOOKABLE-RESOURCE withdrawn (followups-G013r2.json); L002 FU-ATLAS-SLOT-CAPACITY referenced"
+   },
+   {
+    "row": "tools",
+    "fix": "line numbers 19498, 19514 and 19529 of software_skills.csv added"
+   }
+  ],
+  "alsoChanged": [
+   "LS-95 product text (status unchanged, partial): says what the overlap check holds and that a booking names one contact; 'educator' corrected to 'instructor'",
+   "6110 product text (status unchanged, partial): a booking holds a one-to-one session, not a small group, because it names one contact",
+   "roleAccess: a Business owner row at operations write for the equipment list",
+   "productGapsNote: Assets library added to the deferred modules",
+   "authorSession, authorWorker, authorModel, revisionNo and the unit named in decision"
+  ],
+  "unchanged": "Duties, O*NET facts, sources, scope, journey, approvals, events, licensing, the T&T note and gap rows 6103, 6102, 6109, 6116 and LS-94."
+ },
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G013",
+ "authorWorker": "Claude-Gauss",
+ "authorModel": "claude-opus-5-6",
+ "decision": "LC-D52a (authoring/LEAN_BRIEF.md); LC-D69a/LC-D69g global labels (scope/CL-GLOBAL-TITLES-D69-r5.json); LC-D72 work queue unit G013-LEAN-REPAIR-R2",
+ "occupationId": "PW-DISC-6b0061928be01e88",
+ "title": "Medical simulation instructor",
+ "globalLabel": {
+  "id": "PW-DISC-6b0061928be01e88",
+  "title": "Medical simulation instructor",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:197 (sha256 d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa), method NEEDS_DOSSIER, aliasRefused LC-D69g R2_PATTERN_RULE"
+ },
+ "anchorOnetCodes": [
+  "25-1071.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 29.4,
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:197 (relevanceTier C, relevanceScore 29.4, sector 'Medicine, doctor and dental offices')"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (db_31_0_csv.zip sha256 55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd, verified by tools/fetch_onet31.sh); row numbers are 1-based file lines including the header",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1, read only; every path:line below is on that commit"
+ },
+ "scopeStatement": "The anchor 25-1071.00 Health Specialties Teachers, Postsecondary (occupation_data.csv:320) teaches health specialties; the label narrows the method to simulation and names no level or setting. Duties of its own are taken verbatim from O*NET: presenting by simulation and scheduling around rooms and equipment (13-1151.00 Training and Development Specialists) and keeping simulator maintenance records (49-9062.00 Medical Equipment Repairers, which lists the title 'Simulation Technician', job_titles.csv:33346).",
+ "coreDuties": [
+  {
+   "id": "6103",
+   "anchor": "25-1071.00",
+   "duty": "Prepare course materials, such as syllabi, homework assignments, and handouts.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:6335",
+    "task_ratings.csv:55278"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6102",
+   "anchor": "25-1071.00",
+   "duty": "Evaluate and grade students' class work, assignments, and papers.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:6337",
+    "task_ratings.csv:55296"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6109",
+   "anchor": "25-1071.00",
+   "duty": "Supervise laboratory sessions.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:6338",
+    "task_ratings.csv:55305"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6110",
+   "anchor": "25-1071.00",
+   "duty": "Maintain student attendance records, grades, and other required records.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:6340",
+    "task_ratings.csv:55323"
+   ],
+   "mechanism": "M01"
+  },
+  {
+   "id": "6116",
+   "anchor": "25-1071.00",
+   "duty": "Select and obtain materials and supplies, such as textbooks and laboratory equipment.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:6345",
+    "task_ratings.csv:55368"
+   ],
+   "mechanism": "M01"
+  },
+  {
+   "id": "LS-94",
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1151.00 Training and Development Specialists, Task ID 94 (task_statements.csv:1715, IM 4.65 task_ratings.csv:14814); the task names simulations as an instructional format",
+   "duty": "Present information with a variety of instructional techniques or formats, such as role playing, simulations, team exercises, group discussions, videos, or lectures.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:1715",
+    "task_ratings.csv:14814"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "LS-95",
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1151.00 Training and Development Specialists, Task ID 95 (task_statements.csv:1732, IM 3.26 task_ratings.csv:14967); a simulation centre schedules around simulator rooms and equipment (author judgement of fit)",
+   "duty": "Schedule classes based on availability of classrooms, equipment, or instructors.",
+   "taskType": "Core",
+   "importance": 3.26,
+   "rows": [
+    "task_statements.csv:1732",
+    "task_ratings.csv:14967"
+   ],
+   "mechanism": "M03"
+  },
+  {
+   "id": "LS-3064",
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-9062.00 Medical Equipment Repairers, Task ID 3064 (task_statements.csv:15555, IM 4.41 task_ratings.csv:136584); O*NET lists 'Simulation Technician (Simulation Tech)' as a title of 49-9062.00 (job_titles.csv:33346)",
+   "duty": "Keep records of maintenance, repair, and required updates of equipment.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:15555",
+    "task_ratings.csv:136584",
+    "job_titles.csv:33346"
+   ],
+   "mechanism": "M01"
+  }
+ ],
+ "coreDutiesSelectionNote": "Five anchored tasks of 25-1071.00 that fit simulation teaching (materials, grading, supervising lab sessions, records, obtaining equipment); three label-specific tasks copied verbatim from 13-1151.00 and 49-9062.00 with their rows. Mechanisms (M12 skilled act, M01 record keeping, M03 scheduling) are author judgement.",
+ "tools": [
+  {
+   "category": "Computer based training software",
+   "example": "Articulate Rapid E-Learning Studio",
+   "row": "software_skills.csv:19498 (25-1071.00, Element 2.E.8.b)"
+  },
+  {
+   "category": "Medical software",
+   "example": "InteractElsevier Netter's 3D Interactive Anatomy",
+   "row": "software_skills.csv:19514 (25-1071.00, Element 2.E.9.i)"
+  },
+  {
+   "category": "Multi-media educational software",
+   "example": "Turning Technologies TurningPoint",
+   "row": "software_skills.csv:19529 (25-1071.00, Element 2.E.8.e)"
+  }
+ ],
+ "records": [
+  {
+   "name": "Learner held as a contact",
+   "fields": [
+    "name, phone, email",
+    "cohort (Select custom field)",
+    "scenario grade or debrief sign-off (Number/Text/Select custom field)",
+    "dated notes"
+   ],
+   "basis": "tasks 6110, 6102; a learner can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) with dated contact notes of up to 10,000 characters at crm write (crm.controller.ts:1054-1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that record their author (ContactNote.authorId, packages/db/prisma/schema.prisma:3301), and business-defined custom fields of nine types incl. Text, Number, Date and Select (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3-13) defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, schema.prisma:2744)"
+  },
+  {
+   "name": "Simulation session",
+   "fields": [
+    "scenario title (neutral)",
+    "date, time, duration",
+    "instructor",
+    "status incl. COMPLETED / NO_SHOW",
+    "notes"
+   ],
+   "basis": "tasks 6109, LS-94, LS-95; a session offered to learners can be a Service with a duration and price (schema.prisma:3825-3830) created at storefront write or bookings admin (bookings.controller.ts:463-466), booked with a staff member and moved through six statuses incl. COMPLETED and NO_SHOW (enum BookingStatus, schema.prisma:43-50; status route at bookings write, bookings.controller.ts:139-140; booking notes at bookings write, bookings.controller.ts:170-172)"
+  },
+  {
+   "name": "Simulator maintenance log",
+   "fields": [
+    "equipment item (label, serial number, site)",
+    "next maintenance or update due",
+    "date (not held)",
+    "work done (not held)",
+    "cost (as an expense)"
+   ],
+   "basis": "task LS-3064; held in part: the equipment item (label, serial number, site, warranty expiry) and one next maintenance or calibration date can be saved on Settings > Compliance by the business owner (workspace-assets-and-state-panel.tsx:119-129; reusable-capabilities.controller.ts:423-437); the date and work done of each maintenance, repair or update are not held; the cost can be an expense (expenses.controller.ts:164-167)"
+  }
+ ],
+ "journey": [
+  {
+   "step": 1,
+   "duty": "6103",
+   "text": "Prepare the scenario and learner handouts."
+  },
+  {
+   "step": 2,
+   "duty": "LS-95",
+   "text": "Schedule the session against simulator room, manikin and instructor availability.",
+   "decision": {
+    "question": "Are the room, simulator and an instructor all free?",
+    "branches": [
+     "yes: confirm the session",
+     "no: move the session or swap equipment"
+    ]
+   }
+  },
+  {
+   "step": 3,
+   "duty": "LS-94",
+   "text": "Run the simulation and the debrief."
+  },
+  {
+   "step": 4,
+   "duty": "6109",
+   "text": "Supervise the laboratory session."
+  },
+  {
+   "step": 5,
+   "duty": "6102",
+   "text": "Evaluate learner performance.",
+   "decision": {
+    "question": "Did the learner meet the objectives?",
+    "branches": [
+     "yes: record sign-off",
+     "no: book a repeat session"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "duty": "6110",
+   "text": "Keep attendance and grades."
+  },
+  {
+   "step": 7,
+   "duty": "LS-3064",
+   "text": "Log simulator faults, repairs and software updates."
+  },
+  {
+   "step": 8,
+   "duty": "6116",
+   "text": "Order consumables and replacement parts."
+  }
+ ],
+ "journeyNote": "Order and decisions are author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a simulation instructor must hold a health-profession registration, and whether a simulation centre needs accreditation, was not checked against a primary instrument in this session; nothing is stated as fact."
+ },
+ "productGaps": [
+  {
+   "duty": "6103",
+   "status": "missing",
+   "product": "Preparing course materials is writing teaching text; the document generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237, feature 'document-generate') and D-381 puts healthcare businesses live with AI off (docs/reconstruction/BUILD-MAP-001.md:1386), so it does not count for a healthcare role. Same status as the certified anchor row 6103 in LEAN-25-1071.00-L364r2.",
+   "followUp": "Referenced: course materials per course are part of FU-ATLAS-STUDENT-RECORD."
+  },
+  {
+   "duty": "6102",
+   "status": "missing",
+   "product": "Evaluating and grading is assessing, missing under the rating rule; a grade can be typed into a custom field (rated on 6110).",
+   "followUp": "Referenced: results per learner are part of FU-ATLAS-STUDENT-RECORD."
+  },
+  {
+   "duty": "6109",
+   "status": "missing",
+   "product": "Supervising laboratory sessions is a directing act; a session can be held as a booking or calendar event but the supervision is not done by any page.",
+   "followUp": "None (human act)."
+  },
+  {
+   "duty": "6110",
+   "status": "partial",
+   "product": "Keeping attendance and grades is record keeping a reachable page does in part: a learner can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) with dated contact notes of up to 10,000 characters at crm write (crm.controller.ts:1054-1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that record their author (ContactNote.authorId, packages/db/prisma/schema.prisma:3301), and business-defined custom fields of nine types incl. Text, Number, Date and Select (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3-13) defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, schema.prisma:2744); a one-to-one session held as a booking (a booking names one contact, schema.prisma:3898) can be marked COMPLETED or NO_SHOW (schema.prisma:43-50; bookings.controller.ts:139-140). Not held: a class list and a per-session register for a group. No clinical datum goes into a KEYFLOW record: by owner ruling D-395 a healthcare business keeps contact details and relevant notes only (docs/reconstruction/BUILD-MAP-001.md:1400), KEYFLOWOS never becomes a second medical record (D-396, BUILD-MAP-001.md:1401), and service names that leave the business stay neutral until OQ-ALB-01 is ruled (docs/reconstruction/WORK-LEDGER.json:9545-9549).",
+   "followUp": "Referenced: class list and register are part of FU-ATLAS-STUDENT-RECORD."
+  },
+  {
+   "duty": "6116",
+   "status": "partial",
+   "product": "Selecting is a judgement (missing within the row); obtaining is a purchase a reachable page records in part: a purchase can be an expense created at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:164-167). Not held: a requisition or purchase order to a supplier (Procurement and purchase orders deferred, v1-modules.ts:661-664).",
+   "followUp": "Referenced: the deferred Procurement module, not a new draft."
+  },
+  {
+   "duty": "LS-94",
+   "status": "missing",
+   "product": "Presenting by simulation, role play or lecture is a teaching act; no page runs a scenario or debrief. Learn is deferred (v1-modules.ts:768-772) and does not count.",
+   "followUp": "None (human act)."
+  },
+  {
+   "duty": "LS-95",
+   "status": "partial",
+   "product": "Scheduling classes is keeping a schedule, done in part: the instructor can be a StaffMember created at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:540-542; maxHoursPerWeek, skills, schema.prisma:3790-3815) with weekly availability windows (day of week, start and end time, schema.prisma:3861-3872) set at bookings write (bookings.controller.ts:596-597); a session offered to learners can be a Service with a duration and price (schema.prisma:3825-3830) created at storefront write or bookings admin (bookings.controller.ts:463-466), booked with a staff member and moved through six statuses incl. COMPLETED and NO_SHOW (enum BookingStatus, schema.prisma:43-50; status route at bookings write, bookings.controller.ts:139-140; booking notes at bookings write, bookings.controller.ts:170-172), so instructor availability limits the times offered. The one overlap check holds the staff member when a booking names one and otherwise the service itself (apps/server/src/modules/bookings/bookings.service.ts:1386-1388), so an instructor and a room or simulator are not both checked on one booking. Not held: a room or simulator as a named resource checked beside the instructor (no such model; Service links staff only, schema.prisma:3825-3842), and a class with several learners in one booking (a booking names one contact, schema.prisma:3898); Events and tickets is deferred (v1-modules.ts:222-232).",
+   "followUp": "Referenced, no new draft: L002 draft FU-ATLAS-SLOT-CAPACITY (LEAN-L002-followups.json: seats per slot and named resources checked by the same slot check), with its L003 group-class amendment (LEAN-L003-followups.json)."
+  },
+  {
+   "duty": "LS-3064",
+   "status": "partial",
+   "product": "Keeping the maintenance record is itself the duty, and a reachable page keeps part of it: Settings > Compliance (in the Settings strip, apps/web/src/app/app/settings/layout.tsx:38; panel mounted at apps/web/src/app/app/settings/compliance/page.tsx:135) has the form 'Register Equipment / Device Serial Asset' (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:228-274) that saves per item an asset label, serial number, site, warranty expiry and one 'Next PM or calibration date' (same file:119-129) through PUT assets at operations write, business owner only (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423-437, owner check :103-111), so an instructor who is not the owner cannot save it. The page then lists the last four items by label and serial number (panel:276-285) and counts maintenance and warranty dates coming due (panel:212-217; apps/server/src/modules/capabilities/workspace-capability-store.service.ts:405-414). Not held: any dated history of maintenance, repairs or software and firmware updates per item (the saved asset has no such field, apps/server/src/modules/capabilities/dto/reusable-capabilities.dto.ts:249-262), nor a way on that page to change an item or its next date once saved (it only adds, panel:127-129). Not relied on: the Asset Registry under Business Genome has an Equipment type with an identifier and one expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38, 110-118), but no maintenance field, and its server controller is grouped under the hidden 'assets' module (apps/server/src/modules/business-assets/business-assets.controller.ts:19; v1-modules.ts:691-698). Fixed assets is deferred (v1-modules.ts:306-312). A repair cost can be an expense (expenses.controller.ts:164-167), which records money, not the maintenance done. Same status as the certified row 3064 in LEAN-49-9062.00-L087c2.",
+   "followUp": "Referenced, no new draft: L003 draft FU-ATLAS-EQUIPMENT-REGISTER (LEAN-L003-followups.json: the business's own equipment with a service log and the next service due) and planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, status todo), whose definition of done names a history per serial."
+  }
+ ],
+ "productGapsNote": "8 rows: 0 covered, 4 partial (6110, 6116, LS-95, LS-3064), 4 missing (6103, 6102, 6109, LS-94). Rating rule (as in the certified anchor dossiers LEAN-25-1072.00-L291 and LEAN-25-1071.00-L364r2): teaching, demonstrating, supervising, assessing, grading, planning curricula and keeping current are skilled or judging acts, missing unless keeping a record, schedule or purchase is itself the duty; a note or event that merely exists around the act does not make a row partial; written teaching text is partial only where a page drafts and keeps it without AI, and the document generator does not count for a healthcare role (the document generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237, feature 'document-generate') and D-381 puts healthcare businesses live with AI off (docs/reconstruction/BUILD-MAP-001.md:1386), so it does not count for a healthcare role). 'covered' means a reachable v1 page does the whole duty. v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES): Events and tickets (v1-modules.ts:222-232), Team performance (:535-549), Fixed assets (:306-312), Assets library (:691-698), Procurement and purchase orders (:661-664) and Community, Learn, Marketplace and Keystore (:768-772) are deferred and none makes a row covered or partial.",
+ "roleAccess": [
+  {
+   "role": "Simulation instructor (staff)",
+   "module": "bookings",
+   "access": "write",
+   "why": "sessions, own availability, completion status (bookings.controller.ts:139-140, 596-597)"
+  },
+  {
+   "role": "Simulation instructor (staff)",
+   "module": "crm",
+   "access": "write",
+   "why": "learners as contacts with notes and grades (crm.controller.ts:612-617, 1054-1056)"
+  },
+  {
+   "role": "Simulation instructor (staff)",
+   "module": "expenses",
+   "access": "write",
+   "why": "consumables and repair costs (expenses.controller.ts:164-167); author judgement"
+  },
+  {
+   "role": "Simulation instructor (staff)",
+   "module": "revenue",
+   "access": "none",
+   "why": "author judgement: course fees billed by the office"
+  },
+  {
+   "role": "Business owner",
+   "module": "operations",
+   "access": "write",
+   "why": "saves the equipment list and next maintenance dates, which the server accepts from the owner only (reusable-capabilities.controller.ts:423-437, 103-111); the instructor reports faults and dates to the owner (author judgement)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys: apps/server/src/core/authority/module-vocabulary.ts:46-61 (canonical modules) and :72 (levels none|read|write|admin; this schema's 'approve' is not used). Access levels are author judgement.",
+ "approvals": [
+  {
+   "decision": "Buy simulator consumables, parts or a replacement manikin",
+   "approverRole": "Simulation centre manager or owner (author judgement)",
+   "moneyLimit": null,
+   "product": "a purchase approval request is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134-135)"
+  }
+ ],
+ "approvalsNote": "The money limit is null: neither O*NET nor the product sets one; the business does.",
+ "ownedEvents": [],
+ "ownedEventsNote": "No event prefix is claimed: bookings, crm and expenses own the events of the records used.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No primary source cited in this session; none is stated."
+ },
+ "notes": {
+  "siblings": "Anchor 25-1071.00 is certified as LEAN-25-1071.00-L364r2.json (ledgers/CL-LEAN-20261218-A418-r1.json, payload sha256 0bd4d5398d3280b3716e94c04b963b3cf7683f84eadb91d4cc60f629a4389908); its rows 6103, 6102, 6109 (missing) and 6110, 6116 (partial) carry the same statuses as here, re-cited on the current main commit.",
+  "v1Gate": "v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES): Events and tickets (v1-modules.ts:222-232), Team performance (:535-549), Fixed assets (:306-312), Procurement and purchase orders (:661-664) and Community, Learn, Marketplace and Keystore (:768-772) are deferred and none makes a row covered or partial"
+ }
+}
