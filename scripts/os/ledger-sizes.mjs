@@ -175,6 +175,12 @@ export const LEDGERS = [
   // FU-STATUS-ALIAS-GUARDS (D-404): shrink-only historical wave/closed-row baselines in next.mjs.
   { name: 'v1.g_alias_1_legacy_waves', file: 'scripts/agent-memory/next.mjs', constant: 'LEGACY_UNRESOLVED_WAVE_PACKETS', kind: 'object-keys', direction: 'shrink' },
   { name: 'v1.g_alias_2_legacy_closed_rows', file: 'scripts/agent-memory/next.mjs', constant: 'LEGACY_UNCLOSED_CLOSED_ROWS', kind: 'object-keys', direction: 'shrink' },
+  // RR-KEY-CORTEX-SIZE-RATCHET (D-261/D-262): shrink-only key-cortex file count and >1,000-line ceilings.
+  { name: 'arch.key_cortex_non_spec_files', file: 'apps/server/src/core/config/key-cortex-size-ratchet.spec.ts', constant: 'KEY_CORTEX_NON_SPEC_FILE_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'arch.key_cortex_large_files', file: 'apps/server/src/core/config/key-cortex-size-ratchet.spec.ts', constant: 'KEY_CORTEX_LARGE_FILE_CEILINGS', kind: 'record-keys', direction: 'shrink' },
+  { name: 'arch.key_cortex_large_file_lines', file: 'apps/server/src/core/config/key-cortex-size-ratchet.spec.ts', constant: 'KEY_CORTEX_LARGE_FILE_CEILINGS', kind: 'record-sum', direction: 'shrink' },
+  // RR-WEB-CLIENT-RATCHET (D-261/D-262): shrink-only allow-list of web files importing monolithic lib/client.ts.
+  { name: 'web.lib_client_importers', file: 'apps/web/src/__tests__/lib-client-importers.census.test.ts', constant: 'LIB_CLIENT_IMPORTERS_ALLOWLIST', kind: 'strings', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
