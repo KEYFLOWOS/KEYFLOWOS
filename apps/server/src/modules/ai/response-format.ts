@@ -14,6 +14,8 @@
  *   unparseable output is never silently passed off as valid JSON.
  */
 
+import type OpenAI from 'openai';
+
 export type GatewayResponseFormat =
   | { type: 'text' }
   | { type: 'json_object' }
@@ -22,9 +24,15 @@ export type GatewayResponseFormat =
 export type GatewayOutputStrategy = 'native_schema' | 'native_json' | 'prompted' | 'none';
 export type GatewayContentParseState = 'valid' | 'invalid';
 
+export type ResponseFormatContentPart = {
+  type: string;
+  text?: string;
+  image_url?: { url: string; detail?: string };
+};
+
 export interface ResponseFormatMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
-  content: string | null;
+  content: string | ResponseFormatContentPart[] | null;
   tool_calls?: Array<{
     id: string;
     type: 'function';
@@ -54,7 +62,13 @@ const JSON_OBJECT_HINT =
   'Respond ONLY with a valid JSON object. Do not wrap the JSON in markdown code fences or include surrounding prose.';
 
 function messagesMentionJson<M extends ResponseFormatMessage>(messages: M[]): boolean {
-  return messages.some((m) => typeof m.content === 'string' && /\bjson\b/i.test(m.content));
+  return messages.some((m) => {
+    if (typeof m.content === 'string') return /\bjson\b/i.test(m.content);
+    if (Array.isArray(m.content)) {
+      return m.content.some((part) => typeof part.text === 'string' && /\bjson\b/i.test(part.text));
+    }
+    return false;
+  });
 }
 
 function appendSystemHint<M extends ResponseFormatMessage>(messages: M[], hint: string): M[] {
@@ -167,7 +181,60 @@ export function finalizeResponseFormatOutput(
   try {
     JSON.parse(content);
     return { content, outputStrategy, contentParse: 'valid' };
-  } catch {
+  } catch (parseErr: unknown) {
+    void parseErr;
     return { content, outputStrategy, contentParse: 'invalid' };
   }
+}
+
+export interface OpenAiCompatRequestOptions {
+  maxTokens?: number;
+  temperature?: number;
+  responseFormat?: GatewayResponseFormat;
+}
+
+export function buildOpenAiCompatParams<M extends ResponseFormatMessage>(
+  provider: string,
+  model: string,
+  messages: M[],
+  request: OpenAiCompatRequestOptions,
+): {
+  params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming;
+  outputStrategy: GatewayOutputStrategy;
+} {
+  const prepared = prepareProviderResponseFormat(provider, messages, request.responseFormat);
+  const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
+    model,
+    messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    max_tokens: request.maxTokens ?? 500,
+    temperature: request.temperature ?? 0.7,
+  };
+  if (prepared.responseFormatParam) {
+    params.response_format = prepared.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+  }
+  return { params, outputStrategy: prepared.outputStrategy };
+}
+
+export function buildOpenAiCompatStreamParams<M extends ResponseFormatMessage>(
+  provider: string,
+  model: string,
+  messages: M[],
+  request: OpenAiCompatRequestOptions,
+): {
+  params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming;
+  outputStrategy: GatewayOutputStrategy;
+} {
+  const prepared = prepareProviderResponseFormat(provider, messages, request.responseFormat);
+  const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
+    model,
+    messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    max_tokens: request.maxTokens ?? 500,
+    temperature: request.temperature ?? 0.7,
+    stream: true,
+    stream_options: { include_usage: true },
+  };
+  if (prepared.responseFormatParam) {
+    params.response_format = prepared.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+  }
+  return { params, outputStrategy: prepared.outputStrategy };
 }
