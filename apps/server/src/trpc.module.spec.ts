@@ -43,7 +43,7 @@
  * pins that wiring; test/trpc-mount-flag.integration.test.ts boots the built
  * server both ways and measures it over HTTP.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -100,27 +100,11 @@ const checksAccess = (p: Procedure) => /assertBusinessAccess|assertBusinessRole/
 const ACKNOWLEDGED_UNCHECKED: Record<string, string> = {};
 
 /**
- * Procedures that call `assertBusinessRole`, which reads `ctx.business` —
- * populated from `req.business`, which nothing in apps/server ever assigns. Each
- * of these throws Forbidden for every caller.
- *
- * Listed rather than fixed: making them work means deciding where a tRPC request
- * declares its business (a header? an input field?), and the router is not
- * reachable today, so the choice has no forcing function behind it. Shrink-only
- * — the point is that an eleventh cannot be added without a decision.
+ * Procedures that call `assertBusinessRole`, which reads `ctx.business`.
+ * Shrink-only — now at 0 because TrpcModule wires fail-closed Membership-backed
+ * `req.business` resolution from `x-business-id` before the tRPC handler.
  */
-const BROKEN_BY_MISSING_CTX_BUSINESS = [
-  'key-connector.ts:getProviders',
-  'key-connector.ts:getProviderDetail',
-  'key-connector.ts:connectProvider',
-  'key-connector.ts:disconnectProvider',
-  'key-connector.ts:getConnections',
-  'key-connector.ts:triggerSync',
-  'key-connector.ts:getSyncHistory',
-  'key-connector.ts:getConnectionHealth',
-  'key-connector.ts:getAuditLog',
-  'key-connector.ts:processAiCommand',
-];
+const BROKEN_BY_MISSING_CTX_BUSINESS: string[] = [];
 
 describe('the tRPC routers cannot be mounted into a tenant leak', () => {
   const procs = procedures();
@@ -229,6 +213,91 @@ describe('D-68: /trpc is mounted only when TRPC_ENABLED=1', () => {
       .filter((f) => /\bTrpcModule\b/.test(fs.readFileSync(f, 'utf8')))
       .map((f) => path.relative(SERVER_SRC, f));
     expect(elsewhere, 'these name TrpcModule directly instead of going through trpcModuleImports()').toEqual([]);
+  });
+});
+
+describe('tRPC ctx.business middleware — fail-closed Membership resolution (trpc.broken_ctx_business 10 -> 0)', () => {
+  it('clears any pre-existing req.business and skips DB queries for unauthenticated callers', async () => {
+    const { resolveTrpcBusinessContext } = await import('./trpc.module');
+    const findFirst = vi.fn();
+    const req = {
+      headers: { 'x-business-id': 'biz_123' },
+      business: { id: 'spoofed_biz', role: 'OWNER' },
+    };
+
+    await resolveTrpcBusinessContext(req, { business: { findFirst } });
+
+    expect(req.business).toBeUndefined();
+    expect(findFirst).not.toHaveBeenCalled();
+  });
+
+  it('rejects missing, array, or malformed x-business-id headers without touching DB', async () => {
+    const { resolveTrpcBusinessContext } = await import('./trpc.module');
+    const findFirst = vi.fn();
+
+    for (const badHeader of [undefined, '', '  ', 'biz/../../etc', 'biz;DROP TABLE', ['biz_1', 'biz_2'], 'a'.repeat(129)]) {
+      const req = {
+        user: { id: 'user_1' },
+        headers: { 'x-business-id': badHeader },
+        business: { id: 'stale', role: 'OWNER' },
+      };
+      await resolveTrpcBusinessContext(req, { business: { findFirst } });
+      expect(req.business).toBeUndefined();
+    }
+    expect(findFirst).not.toHaveBeenCalled();
+  });
+
+  it('leaves req.business undefined when the authenticated caller holds no Membership row', async () => {
+    const { resolveTrpcBusinessContext } = await import('./trpc.module');
+    const findFirst = vi.fn(async () => null);
+    const req: { user: { id: string }; headers: Record<string, string>; business?: { id: string; role: string } } = {
+      user: { id: 'outsider_1' },
+      headers: { 'x-business-id': 'biz_target', 'x-business-role': 'OWNER' },
+    };
+
+    await resolveTrpcBusinessContext(req, { business: { findFirst } });
+
+    expect(findFirst).toHaveBeenCalledWith({
+      where: { id: 'biz_target', members: { some: { userId: 'outsider_1' } } },
+      select: {
+        id: true,
+        members: { where: { userId: 'outsider_1' }, select: { role: true }, take: 1 },
+      },
+    });
+    expect(req.business).toBeUndefined();
+  });
+
+  it('populates req.business strictly from Membership.role and fails closed on DB error', async () => {
+    const { resolveTrpcBusinessContext, createTrpcBusinessMiddleware } = await import('./trpc.module');
+
+    const okDb = {
+      business: {
+        findFirst: vi.fn(async () => ({ id: 'biz_42', members: [{ role: 'ADMIN' }] })),
+      },
+    };
+    const reqOk: { user: { id: string }; headers: Record<string, string>; business?: { id: string; role: string } } = {
+      user: { id: 'user_admin' },
+      headers: { 'x-business-id': 'biz_42', 'x-business-role': 'OWNER' },
+    };
+    await resolveTrpcBusinessContext(reqOk, okDb);
+    expect(reqOk.business).toEqual({ id: 'biz_42', role: 'ADMIN' });
+
+    const errDb = {
+      business: {
+        findFirst: vi.fn(async () => {
+          throw new Error('db connection dropped');
+        }),
+      },
+    };
+    const reqErr: { user: { id: string }; headers: Record<string, string>; business?: { id: string; role: string } } = {
+      user: { id: 'user_admin' },
+      headers: { 'x-business-id': 'biz_42' },
+      business: { id: 'spoofed', role: 'OWNER' },
+    };
+    await new Promise<void>((resolve) => {
+      createTrpcBusinessMiddleware(errDb)(reqErr, {}, resolve);
+    });
+    expect(reqErr.business).toBeUndefined();
   });
 });
 
