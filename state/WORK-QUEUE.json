@@ -389,7 +389,8 @@
   "doneBatches": 18,
   "byStatusRole": {
    "READY": {
-    "REVIEW": 371,
+    "RECORD": 1,
+    "REVIEW": 370,
     "AUTHOR": 91
    },
    "OWNER_BLOCKED": {
@@ -400,6 +401,37 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G014-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G014",
+   "ids": [
+    "PW-DISC-9088251ae18e3fc5",
+    "PW-DISC-613c1ab10b04010d"
+   ],
+   "titles": [
+    "Telecommunications provisioning specialist",
+    "Legal aid officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G014-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    13,
+    "G014-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
@@ -430,7 +462,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 1
+   "queuePosition": 2
   },
   {
    "id": "G013-LEAN-REVIEW-R2-REDO2",
@@ -463,7 +495,7 @@
     3,
     "G013-LEAN-REVIEW-R2-REDO2"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G003-LEAN-REVIEW-R1",
@@ -495,7 +527,7 @@
     5,
     "G003-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G004-LEAN-REVIEW-R1",
@@ -527,7 +559,7 @@
     6,
     "G004-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "G005-LEAN-REVIEW-R1",
@@ -559,7 +591,7 @@
     7,
     "G005-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "G007-LEAN-REVIEW-R1",
@@ -591,7 +623,7 @@
     9,
     "G007-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G008-LEAN-REVIEW-R1",
@@ -623,7 +655,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G009-LEAN-REVIEW-R1",
@@ -655,7 +687,7 @@
     11,
     "G009-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -686,38 +718,6 @@
     1,
     12,
     "G010-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 9
-  },
-  {
-   "id": "G014-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G014",
-   "ids": [
-    "PW-DISC-9088251ae18e3fc5",
-    "PW-DISC-613c1ab10b04010d"
-   ],
-   "titles": [
-    "Telecommunications provisioning specialist",
-    "Legal aid officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G014-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    13,
-    "G014-LEAN-REVIEW-R1"
    ],
    "queuePosition": 10
   },

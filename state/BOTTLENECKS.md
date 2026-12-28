@@ -139,7 +139,7 @@ Process friction in review notes: STALE_CONTROLS_FIXTURES 5 notes (D307).
 
 ## Lean pipeline (author -> lean_check -> review -> record)
 
-1,830 lean certificates (921 superseding revisions); 2,462 reviews, 343 HOLD (0.187 holds per certificate). Top hold patterns: UNCLASSIFIED 1326, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
+1,830 lean certificates (921 superseding revisions); 2,464 reviews, 343 HOLD (0.187 holds per certificate). Top hold patterns: UNCLASSIFIED 1326, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
 
 ## Alias pipeline (map -> review rounds -> record)
 
@@ -155,20 +155,20 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T18:09:12Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T18:12:29Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 938 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 931 |
 | Claude-Gauss | claude | active | 0 | 4 | 0 | 4 | 8 |
 | Claude-w1 | claude | active | 2 | 2 | 0 | 0 | 4 |
 | Claude-w2 | claude | active | 1 | 0 | 0 | 2 | 3 |
 | Claude-w3 | claude | active | 1 | 2 | 0 | 2 | 5 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
-Leases: 4 open, 0 stale (expired, free to take over), 824 done, 1 released, 2 takeovers.
-Queue depth: 463 units (462 ready, 0 waiting, 1 owner-blocked); 181 global labels still to author; 0 global labels not on the branch; WIP cap 10 (371 open batches). Next: G001-LEAN-REVIEW-R2, G013-LEAN-REVIEW-R2-REDO2, G003-LEAN-REVIEW-R1, G004-LEAN-REVIEW-R1, G005-LEAN-REVIEW-R1.
+Leases: 3 open, 0 stale (expired, free to take over), 824 done, 2 released, 2 takeovers.
+Queue depth: 463 units (462 ready, 0 waiting, 1 owner-blocked); 181 global labels still to author; 0 global labels not on the branch; WIP cap 10 (371 open batches). Next: G014-LEAN-RECORD, G001-LEAN-REVIEW-R2, G013-LEAN-REVIEW-R2-REDO2, G003-LEAN-REVIEW-R1, G004-LEAN-REVIEW-R1.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.
