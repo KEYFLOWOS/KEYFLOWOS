@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G008",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a504cd5eb08b9fb3-G008r1.json",
+  "sha256": "345738eb62ac677e2e7ef14b970bd3fa2eae50e51cf8af064a32a04476e642ae"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off; lean_check LEAN_OK on pinned O*NET 31.0 and lane_check LANE_OK; a script matched each cited task row (statement, id, type, IM rating) and tool row; every path:line cite exists on main af6bc72db and the cited lines were listed and read. Spot checks: 47-2161.00 has 6 Core and 9 Supplemental tasks; Free plan limits; job photo service reached only by a getter; sign-off kept in page state plus a dated note; dispatch panel jobs in page state.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "scopeStatement says O*NET lists the title Plasterer under the anchor; job_titles.csv also files it under 51-9199.00. Not a wrong fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:37:43Z"
+}

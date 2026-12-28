@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G008",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a86e31a4ebc00a74-G008r1.json",
+  "sha256": "2067fc0e9db466347f1fecaf211f65cf30811f11303f7740c041f890eb09aa4b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off; lean_check LEAN_OK on pinned O*NET 31.0 and lane_check LANE_OK; a script matched each cited task row (statement, id, type, IM rating) and tool row; every path:line cite exists on main af6bc72db and the cited lines were listed and read. Spot checks: 27-3091.00 has 8 Core and 9 Supplemental tasks; no royalty, manuscript or termbase record on main beyond the cited comment; Asset Registry entry and content-write gate as cited.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Contract terms, royalty statements and instalments are named as not held on L-12865; no gap for a core duty was missed.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:37:43Z"
+}

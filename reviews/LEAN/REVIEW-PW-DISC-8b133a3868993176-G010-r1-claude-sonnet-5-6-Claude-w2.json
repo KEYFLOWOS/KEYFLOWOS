@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G010",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8b133a3868993176-G010r1.json",
+  "sha256": "964215a1ae5ee5b767f32b6e69e42eb10394b0c66913ac9edab171715cb1a42d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off; lean_check LEAN_OK on pinned O*NET 31.0 and lane_check LANE_OK; a script matched each cited task row (statement, id, type, IM rating) and tool row; every path:line cite exists on main af6bc72db and the cited lines were listed and read. Spot checks: the title Miner sits under the five codes named; booking notes route needs bookings write; no ventilation, methane or load-tally record on main.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Tool rows come from the anchor and sibling codes 47-5043.00 and 47-5044.00, as toolsNote says. L-23502 partial rests on free text in booking notes, which the row states; the notes route replaces the whole note text, so earlier tallies are kept only if re-typed.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:37:43Z"
+}

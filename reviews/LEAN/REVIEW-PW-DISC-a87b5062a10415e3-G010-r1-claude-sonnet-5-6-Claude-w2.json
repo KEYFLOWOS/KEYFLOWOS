@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G010",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a87b5062a10415e3-G010r1.json",
+  "sha256": "bebc9b5daec4a3ed7ac25ff3a0c9bad0b61ba81fea04517af9e3fd07525d9fd4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off; lean_check LEAN_OK on pinned O*NET 31.0 and lane_check LANE_OK; a script matched each cited task row (statement, id, type, IM rating) and tool row; every path:line cite exists on main af6bc72db and the cited lines were listed and read. Spot checks: the title Industrial Hygienist is filed under the three codes named; note body limit 10000; saving site assets needs operations write and the business owner.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Tool rows from 19-5012.00 are as toolsNote says. The no-named-worker-result data rule is stated as author caution and no health feature is proposed.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:37:43Z"
+}
