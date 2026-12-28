@@ -155,22 +155,21 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T15:58:05Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T16:48:17Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 1036 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 994 |
 | Claude-Gauss | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-w1 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-w2 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-w3 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
-Leases: 0 open, 4 stale (expired, free to take over), 816 done, 1 released, 0 takeovers.
+Leases: 0 open, 3 stale (expired, free to take over), 817 done, 1 released, 0 takeovers.
 - STALE G002-LEAN-AUTHOR (last holder Claude-w1, expired 2026-12-28T08:20:11Z)
-- STALE G011-LEAN-REVIEW-R1 (last holder Claude-w3, expired 2026-12-28T06:15:28Z)
 - STALE G012-LEAN-RECORD (last holder Claude-w2, expired 2026-12-28T06:45:25Z)
 - STALE SEQ-CL (last holder Claude-w2, expired 2026-12-28T06:45:17Z)
 Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 183 global labels still to author; 0 global labels not on the branch; WIP cap 10 (374 open batches). Next: G011-LEAN-RECORD, G012-LEAN-RECORD, G002-LEAN-RECORD, G001-LEAN-REVIEW-R2, G013-LEAN-REVIEW-R2-REDO2.
