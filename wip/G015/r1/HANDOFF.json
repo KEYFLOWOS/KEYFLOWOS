@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G015-LEAN-AUTHOR",
+ "batch": "G015",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G015",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-8297b366a057da26",
+   "file": "LEAN-PW-DISC-8297b366a057da26-G015r1.json",
+   "sha256": "5f8b227255a10da9207c7b8a941a7652c907340d0147f642cabfd86352815428",
+   "branchPath": "wip/G015/r1/LEAN-PW-DISC-8297b366a057da26-G015r1.json",
+   "driveId": "147XqmlUVTBGwkccuqIIkOVU-rD5J-gvK",
+   "receiptSha256": "e50f885e24859aa7e3c6e71a3b570982f8e6981643acb39014e55db2bb6da46c",
+   "receiptFile": "wip/G015/r1/LEAN-PW-DISC-8297b366a057da26-G015r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-68cce4d5832113ce",
+   "file": "LEAN-PW-DISC-68cce4d5832113ce-G015r1.json",
+   "sha256": "789005370b06023cac186f0a7f80692ff287c28b06cd8e491daa7dd918bc51aa",
+   "branchPath": "wip/G015/r1/LEAN-PW-DISC-68cce4d5832113ce-G015r1.json",
+   "driveId": "1fGnH0iKtI57qniZ3fdstOUUNDlav_fSx",
+   "receiptSha256": "557d62e75a24f2a82e41d7e61022c0cb2f3d09b1547e2054b154508edd931f3b",
+   "receiptFile": "wip/G015/r1/LEAN-PW-DISC-68cce4d5832113ce-G015r1-receipt.json"
+  }
+ ],
+ "note": "Both dossiers LEAN_OK and LANE_OK (author checks only). Product cites on KEYFLOWOS main af6bc72d. For the reviewer: label duties rest on tasks of other O*NET codes (public pages were blocked). L-9734 (explaining eligibility) is missing here but partial in certified 43-4061.00, because explaining is advising; L-9746 (help with forms) has no certified baseline. Whether the contact page's Email link still opens a compose window was not tested. Kill-floor tasks are left to the Slaughterhouse worker label. No new follow-up draft."
+}

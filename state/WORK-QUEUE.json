@@ -13,6 +13,7 @@
    "G011",
    "G012",
    "G013",
+   "G015",
    "IG003",
    "IG004",
    "IG006",
@@ -238,14 +239,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 4,
-    "AUTHOR": 405
+    "REVIEW": 5,
+    "AUTHOR": 404
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 651,
+  "remainingLabels": 649,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6727,6 +6728,38 @@
    "queuePosition": 219
   },
   {
+   "id": "G015-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G015",
+   "ids": [
+    "PW-DISC-8297b366a057da26",
+    "PW-DISC-68cce4d5832113ce"
+   ],
+   "titles": [
+    "Disability employment adviser",
+    "Meat processing worker"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G015-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    14,
+    "G015-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 220
+  },
+  {
    "id": "G003-LEAN-AUTHOR",
    "class": "lean-global",
    "kind": "lean",
@@ -6753,7 +6786,7 @@
     5,
     "G003-LEAN-AUTHOR"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G004-LEAN-AUTHOR",
@@ -6782,7 +6815,7 @@
     6,
     "G004-LEAN-AUTHOR"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G005-LEAN-AUTHOR",
@@ -6811,7 +6844,7 @@
     7,
     "G005-LEAN-AUTHOR"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G006-LEAN-AUTHOR",
@@ -6840,7 +6873,7 @@
     8,
     "G006-LEAN-AUTHOR"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G007-LEAN-AUTHOR",
@@ -6869,7 +6902,7 @@
     9,
     "G007-LEAN-AUTHOR"
    ],
-   "queuePosition": 224
+   "queuePosition": 225
   },
   {
    "id": "G009-LEAN-AUTHOR",
@@ -6898,7 +6931,7 @@
     11,
     "G009-LEAN-AUTHOR"
    ],
-   "queuePosition": 225
+   "queuePosition": 226
   },
   {
    "id": "G010-LEAN-AUTHOR",
@@ -6927,7 +6960,7 @@
     12,
     "G010-LEAN-AUTHOR"
    ],
-   "queuePosition": 226
+   "queuePosition": 227
   },
   {
    "id": "G014-LEAN-AUTHOR",
@@ -6955,35 +6988,6 @@
     1,
     13,
     "G014-LEAN-AUTHOR"
-   ],
-   "queuePosition": 227
-  },
-  {
-   "id": "G015-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G015",
-   "ids": [
-    "PW-DISC-8297b366a057da26",
-    "PW-DISC-68cce4d5832113ce"
-   ],
-   "titles": [
-    "Disability employment adviser",
-    "Meat processing worker"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    14,
-    "G015-LEAN-AUTHOR"
    ],
    "queuePosition": 228
   },

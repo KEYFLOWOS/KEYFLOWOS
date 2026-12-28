@@ -1,0 +1,456 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G015r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G015",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8297b366a057da26",
+ "title": "Disability employment adviser",
+ "globalLabel": {
+  "id": "PW-DISC-8297b366a057da26",
+  "title": "Disability employment adviser",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3228 (canonicalCandidate 21-1015.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "21-1015.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 59.7,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1369"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 21-1015.00 (L101c3), 43-4061.00 (L108c1) and 21-1012.00 (L179c2); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:278; the 17 tasks of 21-1015.00 are task_statements.csv:5548-5564",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, found by text pattern when this file was built and read"
+ },
+ "scopeStatement": "Rated for an adviser in Trinidad and Tobago who helps disabled people find and keep work, at a private or non-profit employment service: interviews the jobseeker, explains what help exists and how to apply, coaches job search, refers to openings, talks to employers and follows up. The queue refused the alias (LC-D69g) because the title is often a public employment-service adviser (benefits, job matching) and not a trained rehabilitation counsellor, so rehabilitation planning, clinical assessment and case budgets are left out. A state employment service as the customer is the open question L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE holds (cited, not ruled); whether such services exist or use KEYFLOW in Trinidad and Tobago was not checked. The adviser records work needs and adjustments, not diagnoses: Health detail: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) limits a healthcare business to contact details and relevant notes; whether it binds an employment service is not ruled and is applied here by author judgement, so no health record is proposed. A search of schema.prisma, apps/server/src, apps/web/src and packages/shared/src (tests left out) for the whole words jobseeker, job seeker, disability, disabilities, caseload, vocational, rehabilitat*, vacancy and curriculum vitae finds nothing; placement appears only as the position of something on a page or label, so there is no jobseeker case, vacancy or job placement record.",
+ "coreDuties": [
+  {
+   "id": "9201",
+   "duty": "Confer with clients to discuss their options and goals so that rehabilitation programs and plans for accessing needed services can be developed.",
+   "taskType": "Core",
+   "importance": 4.74,
+   "rows": [
+    "task_statements.csv:5549",
+    "task_ratings.csv:48204"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9202",
+   "duty": "Prepare and maintain records and case files, including documentation, such as clients' personal and eligibility information, services provided, narratives of client contacts, or relevant correspondence.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:5550",
+    "task_ratings.csv:48213"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9208",
+   "duty": "Locate barriers to client employment, such as inaccessible work sites, inflexible schedules, or transportation problems, and work with clients to develop strategies for overcoming these barriers.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:5551",
+    "task_ratings.csv:48222"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9200",
+   "duty": "Monitor and record clients' progress to ensure that goals and objectives are met.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:5553",
+    "task_ratings.csv:48240"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9207",
+   "duty": "Develop and maintain relationships with community referral sources, such as schools or community groups.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5554",
+    "task_ratings.csv:48249"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9206",
+   "duty": "Maintain close contact with clients during job training and placements to resolve problems and evaluate placement adequacy.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5555",
+    "task_ratings.csv:48258"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9212",
+   "duty": "Participate in job development and placement programs, contacting prospective employers, placing clients in jobs, and evaluating the success of placements.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:5557",
+    "task_ratings.csv:48276"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "9209",
+   "duty": "Arrange for on-site job coaching or assistive devices, such as specially equipped wheelchairs, to help clients adapt to work or school environments.",
+   "taskType": "Core",
+   "importance": 3.52,
+   "rows": [
+    "task_statements.csv:5561",
+    "task_ratings.csv:48312"
+   ],
+   "anchor": "21-1015.00"
+  },
+  {
+   "id": "L-9734",
+   "duty": "Interpret and explain information such as eligibility requirements, application details, payment methods, and applicants' legal rights.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:12735",
+    "task_ratings.csv:111438"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9734, statement copied exactly (task_statements.csv:12735; importance and type are that occupation's). Explaining what support a person can claim and how to apply is the public employment-service part of this title; the counsellor anchor does not state it."
+  },
+  {
+   "id": "L-9742",
+   "duty": "Refer applicants to job openings or to interviews with other staff, in accordance with administrative guidelines or office procedures.",
+   "taskType": "Supplemental",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:12740",
+    "task_ratings.csv:111483"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9742, statement copied exactly (task_statements.csv:12740; importance and type are that occupation's). Referring a jobseeker to a given opening is job matching; the anchor states developing jobs with employers and placing clients, not referral to openings."
+  },
+  {
+   "id": "L-9746",
+   "duty": "Provide applicants with assistance in completing application forms, such as those for job referrals or unemployment compensation claims.",
+   "taskType": "Supplemental",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:12742",
+    "task_ratings.csv:111501"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9746, statement copied exactly (task_statements.csv:12742; importance and type are that occupation's). Helping with job referral and claim forms is desk work of an employment service; the anchor does not state it."
+  },
+  {
+   "id": "L-5626",
+   "duty": "Instruct individuals in career development techniques, such as job search and application strategies, resume writing, and interview skills.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:5480",
+    "task_ratings.csv:47583"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1012.00 Educational, Guidance, and Career Counselors and Advisors, task 5626, statement copied exactly (task_statements.csv:5480; importance and type are that occupation's). Coaching job search, applications and interviews is the adviser's everyday session; the anchor states counselling on options and goals, not this instruction."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: eight of the 17 Core tasks, those an adviser does without being a rehabilitation counsellor. Left out: 9205 (rehabilitation plans), 9204 (analysing medical and diagnostic evidence for eligibility), 9203 (arranging evaluations), 9210 (conferring with physicians and therapists), 9211 (diagnostic procedures) and 9213 (rehabilitation plans with families) as trained counsellor work; 20234 (budgets and authorising payments), 21178 (supervising counsellors) and 9214 (setting up facilities and programmes) as the manager's. The certified 21-1015.00 dossier rates all nine. Label-specific: three 43-4061.00 tasks and one 21-1012.00 task copied exactly. Not added as a duty: advising employers on workplace adjustments, which a web search result attributes to this title but no page could be opened from this session, and no O*NET task read here states it; the nearest rated duty is 9208.",
+ "tools": [
+  {
+   "category": "Medical software",
+   "example": "Client information database software",
+   "row": "software_skills.csv:18359"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:18362"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:18377"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "SkillTRAN Job Browser Pro",
+   "row": "software_skills.csv:18378"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18375"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18367"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Client assessment software",
+   "row": "software_skills.csv:27278"
+  }
+ ],
+ "toolsNote": "6 of the 28 rows at software_skills.csv:18356-18383, plus Client assessment software from 43-4061.00 (software_skills.csv:27278). Left out: the medical record, test interpretation and budgeting rows, which go with the counsellor duties not kept.",
+ "records": [
+  {
+   "name": "Jobseeker case",
+   "fields": [
+    "name and contact details",
+    "referred by and date",
+    "work history, skills and job goal",
+    "barriers to work and adjustments needed (no diagnosis)",
+    "status (active, in work, closed) and closing reason",
+    "adviser"
+   ],
+   "basis": "tasks 9202, 9208; product: Contact (packages/db/prisma/schema.prisma:2527) with Status, Source and Tags, business-defined fields that keep one value each (packages/db/prisma/schema.prisma:2746) and notes; no case status list or closing reason"
+  },
+  {
+   "name": "Contact and progress note",
+   "fields": [
+    "date and how (in person, phone, email, work visit)",
+    "what was discussed",
+    "progress against the job goal",
+    "next step and due date"
+   ],
+   "basis": "tasks 9200, 9206, 9201; product: ContactNote (packages/db/prisma/schema.prisma:3299) and ContactTask (packages/db/prisma/schema.prisma:3316)"
+  },
+  {
+   "name": "Referral to an opening",
+   "fields": [
+    "jobseeker",
+    "employer and job",
+    "date sent and jobseeker's consent to share",
+    "interview date",
+    "outcome"
+   ],
+   "basis": "tasks 9742, 9212; product: an email and a task only; no vacancy or referral record"
+  },
+  {
+   "name": "Placement follow-up",
+   "fields": [
+    "employer and job",
+    "start date, hours",
+    "adjustments and job coaching agreed",
+    "check dates",
+    "still in work: yes or no"
+   ],
+   "basis": "tasks 9206, 9209, 9212; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Register the jobseeker and note who referred them",
+   "duty": "9202"
+  },
+  {
+   "step": "Interview: work history, job goal, barriers and adjustments needed",
+   "duty": "9201"
+  },
+  {
+   "step": "Explain the support available and help with the forms",
+   "duty": "L-9734",
+   "decision": {
+    "question": "Is the person ready to look for work now?",
+    "branches": [
+     "yes: coach job search and look for openings",
+     "needs training, a device or a job coach first: arrange it",
+     "needs a health or rehabilitation service: refer on"
+    ]
+   }
+  },
+  {
+   "step": "Coach applications and interviews",
+   "duty": "L-5626"
+  },
+  {
+   "step": "Refer to an opening and speak to the employer",
+   "duty": "L-9742",
+   "decision": {
+    "question": "Does the employer take the person on?",
+    "branches": [
+     "yes: agree adjustments and a start date",
+     "no: record why and try the next opening"
+    ]
+   }
+  },
+  {
+   "step": "Keep in touch after the start",
+   "duty": "9206",
+   "decision": {
+    "question": "Is the job working out?",
+    "branches": [
+     "yes: check again later, then close the case",
+     "no: sort out the problem with both sides, or look again"
+    ]
+   }
+  },
+  {
+   "step": "Record progress and the outcome",
+   "duty": "9200"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which public body runs employment services or disability support, what grants or benefits a jobseeker can claim, any law on disability, equal treatment or workplace adjustment, whether an employment agency needs a licence, and how disability information must be protected were not checked against a primary source, so nothing is stated. The product's checklist adds only a generic licensing item for a regulated business (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "9201",
+   "status": "missing",
+   "product": "discussing options and goals is a spoken act. Around it, not counted: the meeting is a booking (apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207) and what was said is a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG and, for the goals, L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation); referenced."
+  },
+  {
+   "duty": "9202",
+   "status": "partial",
+   "product": "the jobseeker is a contact at crm write (apps/web/src/lib/nav-config.ts:195; apps/server/src/modules/crm/crm.controller.ts:617); eligibility and work details can go in business-defined fields filled in on the contact form (apps/web/src/components/contacts/contact-form.tsx:859), which the owner defines (apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) and which keep one value each (packages/db/prisma/schema.prisma:2746); services given and conversations are a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6); a member can be limited to their own clients (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284). Not held: a case with a status list, opening and closing dates and a closing reason, and documents filed against the person",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation); L011 draft FU-ATLAS-RECORD-FILING; referenced. Health detail: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) limits a healthcare business to contact details and relevant notes; whether it binds an employment service is not ruled and is applied here by author judgement, so no health record is proposed."
+  },
+  {
+   "duty": "9208",
+   "status": "partial",
+   "product": "barriers and the agreed way round them are written as a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6), and each action as a contact task at crm write (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293), which carries a due date when raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237). Not held: barriers as items with the strategy, who acts and the result. Finding the barrier and working it out with the person is not done by the product",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation); referenced. Health detail: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) limits a healthcare business to contact details and relevant notes; whether it binds an employment service is not ruled and is applied here by author judgement, so no health record is proposed."
+  },
+  {
+   "duty": "9200",
+   "status": "partial",
+   "product": "progress is recorded as a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6); a review is a booking (apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207); completing a booking raises a rebook reminder at a fixed 42 days (apps/server/src/modules/bookings/bookings.service.ts:93). Not held: progress against each goal, a review interval per person, and a report for a period",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation); L036 draft FU-ATLAS-REBOOK-INTERVAL; referenced."
+  },
+  {
+   "duty": "9207",
+   "status": "partial",
+   "product": "schools, community groups and agencies are contacts (apps/server/src/modules/crm/crm.controller.ts:617) typed REFERRAL_SOURCE, PARTNER or COMMUNITY (packages/shared/src/contact-relationship.ts:11; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16; apps/web/src/components/contacts/contact-form.tsx:593), filtered by that type (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:514) and kept up with a contact task at crm write (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293), which carries a due date when raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); who referred a person is a typed name (apps/web/src/components/contacts/contact-form.tsx:635). Not held: a link between the person and the referrer (the relationship route, apps/server/src/modules/crm/crm.controller.ts:407, is called by no page, and Contact network is deferred, packages/shared/src/v1-modules.ts:161)",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation), referrals in and out; the link: H1-E8-RELATIONSHIP-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:2739, todo); referenced."
+  },
+  {
+   "duty": "9206",
+   "status": "partial",
+   "product": "visits and calls are booked (apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207) and written up as a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6); the next check is a contact task at crm write (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293), which carries a due date when raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); messages go as an email through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), with no attachment, from the compose window a booking opens (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a contact's second email address opens (apps/web/src/components/contacts/contact-detail-info.tsx:314). Not held: the placement joining person, employer and job, checks due at set times after the start, and problems with how each was settled. Judging whether the job suits is the adviser's",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation), placement with retention checks; referenced."
+  },
+  {
+   "duty": "9212",
+   "status": "partial",
+   "product": "employers are contacts (apps/server/src/modules/crm/crm.controller.ts:617), typed PARTNER (packages/shared/src/contact-relationship.ts:7) as there is no employer type, approached by an email through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), with no attachment, from the compose window a booking opens (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a contact's second email address opens (apps/web/src/components/contacts/contact-detail-info.tsx:314) and followed with a contact task at crm write (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293), which carries a due date when raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237). Not held: an employer's openings, a person matched to one, and the placement. The product's own job records are the business's: a generated Job Description (apps/server/src/modules/documents/document-taxonomy.ts:241) and the job roles of Structure, which is deferred (packages/shared/src/v1-modules.ts:472)",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation), job openings and placements; referenced."
+  },
+  {
+   "duty": "9209",
+   "status": "partial",
+   "product": "a job coach can be a staff entry (apps/server/src/modules/bookings/bookings.controller.ts:542; packages/db/prisma/schema.prisma:3792) booked for the person's sessions (apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207), so the coaching schedule is kept, and a device bought is an expense naming the client (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:794; apps/server/src/modules/expenses/expenses.controller.ts:168; packages/db/prisma/schema.prisma:5007). Not held: the coaching or device as an agreed service with provider and delivery date, and a device lent and returned",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation); a device lent: L007 draft FU-ATLAS-RENTAL-AGREEMENT; referenced."
+  },
+  {
+   "duty": "L-9734",
+   "status": "missing",
+   "product": "explaining what a person can claim and their rights is advising, and the rules belong to other bodies. Around it, not counted: an email through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), with no attachment, from the compose window a booking opens (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a contact's second email address opens (apps/web/src/components/contacts/contact-detail-info.tsx:314). No list of support schemes or their requirements exists",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation), eligibility; L005 draft FU-ATLAS-INTERACTION-LOG; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE for a state service; referenced. The advising: not drafted."
+  },
+  {
+   "duty": "L-9742",
+   "status": "partial",
+   "product": "the introduction to the employer is an email through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), with no attachment, from the compose window a booking opens (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a contact's second email address opens (apps/web/src/components/contacts/contact-detail-info.tsx:314) and its follow-up is a contact task at crm write (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293), which carries a due date when raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237). Not held: the opening, the person's consent to share details, the interview and the outcome. Choosing the match is the adviser's",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (eligibility decision, individual plan with goals and barriers, progress reviews, job openings and placements with retention checks, the funder's authorisation), referrals out with consent and outcome; referenced."
+  },
+  {
+   "duty": "L-9746",
+   "status": "missing",
+   "product": "the forms are other bodies' (employers, benefit offices) and are filled in outside KEYFLOW with the person. The document generator writes the business's own papers (apps/server/src/modules/documents/documents.controller.ts:72) at operations write and has no link to a contact",
+   "followUp": "Not drafted: helping a person with another body's form leaves no KEYFLOW record beyond a note (author judgement); a filed copy is L011 draft FU-ATLAS-RECORD-FILING, referenced."
+  },
+  {
+   "duty": "L-5626",
+   "status": "missing",
+   "product": "coaching job search, CV writing and interviews is teaching. Around it, not counted: the session is a booking (apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207). No CV or job application record was found (search in scopeStatement)",
+   "followUp": "Not drafted: teaching with no record of its own, as the certified 21-1012.00 row 5626."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Disability employment adviser",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 9202, 9200, 9208, 9207: contacts, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293), set to Only their book where several advisers work (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284); the Staff preset gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is a per-member change"
+  },
+  {
+   "role": "Disability employment adviser",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 9200, 9206, 9209: meetings and visits (apps/server/src/modules/bookings/bookings.controller.ts:207); the Staff preset default (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Disability employment adviser",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 9206, 9212, 9742: Gmail needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), which also opens invoices and refunds, more than the role needs; author judgement; an adviser who emails outside KEYFLOW can stay at none. Narrow presets are FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874)"
+  },
+  {
+   "role": "Disability employment adviser",
+   "module": "operations",
+   "access": "none",
+   "why": "no row relies on the document generator (apps/server/src/modules/documents/documents.controller.ts:72)"
+  },
+  {
+   "role": "Disability employment adviser",
+   "module": "ai",
+   "access": "none",
+   "why": "keeps disability and work-adjustment notes away from KEY while the note rule is open (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465); the Staff preset gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); author judgement"
+  },
+  {
+   "role": "Employment service manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "task 9209: devices and job coaching bought for a person (apps/server/src/modules/expenses/expenses.controller.ts:168)"
+  },
+  {
+   "role": "Employment service manager",
+   "module": "team",
+   "access": "write",
+   "why": "sets each adviser's access; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Buy a device or job coaching for a jobseeker",
+   "approverRole": "Employment service manager",
+   "moneyLimit": null,
+   "product": "an expense approval request can be filed at expenses write (apps/server/src/modules/approvals/approval-request.service.ts:25) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); recording the expense does not wait for it (apps/server/src/modules/expenses/expenses.controller.ts:168)"
+  },
+  {
+   "decision": "Share a jobseeker's details with an employer",
+   "approverRole": "The jobseeker",
+   "moneyLimit": null,
+   "product": "no consent-to-share record; it can be written in a note"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) and booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) come from the adviser's own meetings; ownership is author judgement. No event exists for a referral, placement or case closing.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether an employment adviser or an employment agency must be licensed or registered in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 8 partial (9202, 9208, 9200, 9207, 9206, 9212, 9209, L-9742); 4 missing (9201, L-9734, L-9746, L-5626). Rating rule (LC-D64): partial only where a page a user can reach keeps the duty's own record or schedule; advising, teaching and conferring are missing. The eight anchored rows agree with the certified 21-1015.00 (L101c3). L-9742 agrees with the like task 5639 and L-5626 with 5626 of the certified 21-1012.00 (L179c2). L-9734 differs from the certified 43-4061.00 (L108c1), partial there on Gmail and generated information sheets: missing here because explaining is advising, as the certified 21-1012.00 row 5616 rates informing. L-9742 and L-9746 are Supplemental there and that dossier rates Core tasks only, so L-9746 has no certified baseline. One product fact differs from L101c3: the contact page's main Email link goes to the inbox route (apps/web/src/components/contacts/contact-detail-header.tsx:89), a deferred module (packages/shared/src/v1-modules.ts:201), and whether the compose window opens from there was not run; the two openings cited here call the window directly in the code (read, not run). No new follow-up is drafted: every gap is held by a named draft or plan item. Draft names come from the certified dossiers; the drafts themselves were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:13Z",
+  "note": "one shared product survey for both G015 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

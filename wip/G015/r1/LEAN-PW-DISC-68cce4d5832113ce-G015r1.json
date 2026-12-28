@@ -1,0 +1,418 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G015r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G015",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-68cce4d5832113ce",
+ "title": "Meat processing worker",
+ "globalLabel": {
+  "id": "PW-DISC-68cce4d5832113ce",
+  "title": "Meat processing worker",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1972 (canonicalCandidate 51-3023.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "51-3023.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 35.0,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1233"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 51-3023.00 (L263), 51-3022.00 (L257), 51-3021.00 (L209c1), 51-3092.00 (L452r2) and 51-9111.00 (L504); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:842; the 14 tasks of 51-3023.00 are task_statements.csv:15994-16007, all Supplemental",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, found by text pattern when this file was built and read"
+ },
+ "scopeStatement": "Rated for a worker on the processing floor of a small private meat plant in Trinidad and Tobago that takes in carcasses, sides or birds already slaughtered and turns them into cuts, mince, sausage and cured meat, then weighs, packs and tags them for shops, restaurants and caterers. The queue refused the alias (LC-D69g) because meat processing spans cutting and trimming (51-3022.00), slaughtering and packing. This dossier takes the cutting, making and packing side; the kill floor is left to the separate queue label Slaughterhouse worker (research/RP-DOSSIER-PURPOSE/relevance.csv:1159). That split, and whether such plants use KEYFLOW, is author judgement. A search of schema.prisma, apps/server/src, apps/web/src and packages/shared/src (tests left out) for slaughter*, abattoir*, carcass*, meat, poultry, butcher*, batch number and RFID finds nothing; lot number finds only the label in the Suppliers page panel (deferred module).",
+ "coreDuties": [
+  {
+   "id": "13986",
+   "duty": "Remove bones, and cut meat into standard cuts in preparation for marketing.",
+   "taskType": "Supplemental",
+   "importance": 4.69,
+   "rows": [
+    "task_statements.csv:15994",
+    "task_ratings.csv:140535"
+   ],
+   "anchor": "51-3023.00"
+  },
+  {
+   "id": "13990",
+   "duty": "Tend assembly lines, performing a few of the many cuts needed to process a carcass.",
+   "taskType": "Supplemental",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:15996",
+    "task_ratings.csv:140553"
+   ],
+   "anchor": "51-3023.00"
+  },
+  {
+   "id": "13997",
+   "duty": "Saw, split, or scribe carcasses into smaller portions to facilitate handling.",
+   "taskType": "Supplemental",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:16003",
+    "task_ratings.csv:140616"
+   ],
+   "anchor": "51-3023.00"
+  },
+  {
+   "id": "13998",
+   "duty": "Grind meat into hamburger, and into trimmings used to prepare sausages, luncheon meats, and other meat products.",
+   "taskType": "Supplemental",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:16005",
+    "task_ratings.csv:140634"
+   ],
+   "anchor": "51-3023.00"
+  },
+  {
+   "id": "14000",
+   "duty": "Wrap dressed carcasses or meat cuts.",
+   "taskType": "Supplemental",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:16007",
+    "task_ratings.csv:140652"
+   ],
+   "anchor": "51-3023.00"
+  },
+  {
+   "id": "L-8804",
+   "duty": "Weigh meats and tag containers for weight and contents.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:15983",
+    "task_ratings.csv:140436"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-3022.00 Meat, Poultry, and Fish Cutters and Trimmers, task 8804, statement copied exactly (task_statements.csv:15983; importance and type are that occupation's). Weighing and tagging each container is part of packing in a processing room; the slaughterer and packer anchor states wrapping only."
+  },
+  {
+   "id": "L-8799",
+   "duty": "Inspect meat products for defects, bruises or blemishes and remove them along with any excess fat.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:15984",
+    "task_ratings.csv:140445"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-3022.00 Meat, Poultry, and Fish Cutters and Trimmers, task 8799, statement copied exactly (task_statements.csv:15984; importance and type are that occupation's). Checking cuts and trimming out defects is the cutter and trimmer side of this title; the anchor has no inspection task."
+  },
+  {
+   "id": "L-8803",
+   "duty": "Separate meats and byproducts into specified containers and seal containers.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:15986",
+    "task_ratings.csv:140463"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-3022.00 Meat, Poultry, and Fish Cutters and Trimmers, task 8803, statement copied exactly (task_statements.csv:15986; importance and type are that occupation's). Sorting meat from byproducts and sealing containers is processing-room work; the anchor sorts viscera on the kill floor, which is left out here."
+  },
+  {
+   "id": "L-8793",
+   "duty": "Cure, smoke, tenderize, and preserve meat.",
+   "taskType": "Supplemental",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:15980",
+    "task_ratings.csv:140409"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-3021.00 Butchers and Meat Cutters, task 8793, statement copied exactly (task_statements.csv:15980; importance and type are that occupation's). Curing, smoking and tenderising turn cuts into processed meat; the anchor stops at grinding."
+  },
+  {
+   "id": "L-4921",
+   "duty": "Clean and sterilize vats and factory processing areas.",
+   "taskType": "Core",
+   "importance": 4.73,
+   "rows": [
+    "task_statements.csv:16028",
+    "task_ratings.csv:140841"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-3092.00 Food Batchmakers, task 4921, statement copied exactly (task_statements.csv:16028; importance and type are that occupation's). Cleaning processing areas and vats such as curing tanks goes with every shift in a processing room; the anchor has no cleaning task."
+  },
+  {
+   "id": "L-3139",
+   "duty": "Count and record finished and rejected packaged items.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:17578",
+    "task_ratings.csv:154710"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9111.00 Packaging and Filling Machine Operators and Tenders, task 3139, statement copied exactly (task_statements.csv:17578; importance and type are that occupation's). Packing ends with a count of good and rejected packs; the anchor names no count or record."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: five of the 14 tasks (all Supplemental), those done after slaughter. Left out as kill-floor work: 13991, 13994, 13999 (bleeding, shackling, stunning), 13989, 13995, 13987, 13992, 13996 and 13993 (eviscerating, skinning, viscera, defeathering, heads, hides); the certified 51-3023.00 dossier rates all nine. Label-specific: six tasks of other O*NET codes copied exactly. The other 51-3022.00 tasks (8795, 8797, 8801, 8796, 8798, 8800) repeat the anchored cutting and grinding and are not counted twice.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "AgInfoLink Meat Inventory Tracking System MITS",
+   "row": "software_skills.csv:30173"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Traceability software",
+   "row": "software_skills.csv:30179"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Integrated Management Systems Food Connex Cloud",
+   "row": "software_skills.csv:30174"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:30175"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Meat inventory software",
+   "row": "software_skills.csv:30168"
+  }
+ ],
+ "toolsNote": "4 of the 8 rows of 51-3023.00 (software_skills.csv:30172-30179) and Meat inventory software from 51-3022.00 (software_skills.csv:30168). These are used by the plant; a floor worker mostly uses a scale, knives, saws, grinders and a tally sheet, which O*NET 31.0 does not list as software.",
+ "records": [
+  {
+   "name": "Packing tally",
+   "fields": [
+    "date and shift",
+    "product and pack size",
+    "packs finished",
+    "packs rejected and why",
+    "counted by"
+   ],
+   "basis": "task 3139; product: stock added per product and location (apps/server/src/modules/marketplace/marketplace.controller.ts:191) and adjustments with reason, note and member (packages/db/prisma/schema.prisma:5923; packages/db/prisma/schema.prisma:5925); no shift, run or finished-against-rejected count"
+  },
+  {
+   "name": "Container tag",
+   "fields": [
+    "product",
+    "net weight",
+    "date packed",
+    "use-by date",
+    "batch"
+   ],
+   "basis": "tasks 8804, 14000; no product record; which facts a tag must carry was not checked (UNVERIFIED)"
+  },
+  {
+   "name": "Breakdown or making batch",
+   "fields": [
+    "carcass, side or trimmings used and weight",
+    "cuts, mince or cured product made and weight",
+    "trim, bone and loss",
+    "ingredients used in mince, sausage or cure",
+    "start and finish of curing or smoking"
+   ],
+   "basis": "tasks 13986, 13997, 13998, 8793, 8803; no product record"
+  },
+  {
+   "name": "Cleaning and temperature check",
+   "fields": [
+    "area or machine",
+    "date and time",
+    "cleaned by",
+    "checked by",
+    "chiller temperature where read"
+   ],
+   "basis": "task 4921; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Bring carcasses or sides from the chiller and check them",
+   "duty": "L-8799",
+   "decision": {
+    "question": "Is the meat fit to use?",
+    "branches": [
+     "yes: cut it",
+     "a bruise or blemish: trim it out",
+     "no: set it aside and tell the supervisor"
+    ]
+   }
+  },
+  {
+   "step": "Split, bone and cut into standard cuts",
+   "duty": "13986"
+  },
+  {
+   "step": "Sort cuts, trimmings and byproducts into containers",
+   "duty": "L-8803",
+   "decision": {
+    "question": "What is each part for?",
+    "branches": [
+     "sold as a cut: pack it",
+     "trimmings: grind for mince or sausage",
+     "to be cured or smoked: start the cure",
+     "waste: discard"
+    ]
+   }
+  },
+  {
+   "step": "Grind trimmings, and cure or smoke what is ordered",
+   "duty": "13998"
+  },
+  {
+   "step": "Wrap, weigh and tag",
+   "duty": "L-8804"
+  },
+  {
+   "step": "Count finished and rejected packs and write the tally",
+   "duty": "L-3139"
+  },
+  {
+   "step": "Clean the room and machines",
+   "duty": "L-4921"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which meat inspection, food safety, labelling, weights or worker health rules apply to a meat plant or its workers, whether a food handler needs a badge or permit, and which body enforces any of it were not checked against a primary source, so nothing is stated. The product's checklist adds only a generic licensing item for a regulated business (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "13986",
+   "status": "missing",
+   "product": "boning and cutting is physical. Around it, not counted: finished cuts and packs can be products (apps/server/src/modules/commerce/commerce.controller.ts:364) held as stock in whole units (packages/db/prisma/schema.prisma:5900)",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). Cuts and yield: L046 draft FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (breakdown of a carcass into cuts with yield and waste); referenced."
+  },
+  {
+   "duty": "13990",
+   "status": "missing",
+   "product": "working a cutting line is physical, and no page holds a line, a shift output or who worked it",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). Output per run: L046 draft FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (breakdown of a carcass into cuts with yield and waste); referenced."
+  },
+  {
+   "duty": "13997",
+   "status": "missing",
+   "product": "sawing and splitting is physical. Sides can be their own products in stock (packages/db/prisma/schema.prisma:5900), with nothing tying them to the carcass",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). L046 draft FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (breakdown of a carcass into cuts with yield and waste); referenced."
+  },
+  {
+   "duty": "13998",
+   "status": "missing",
+   "product": "grinding is physical. Turning trimmings into mince has no conversion on a v1 path: one product is adjusted out and another in by hand (apps/server/src/modules/marketplace/marketplace.controller.ts:623)",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). Mince or sausage made from trimmings and ingredients: L046 draft FU-ATLAS-PRODUCTION-ORDER with its L089 prepared-batch amendment; referenced."
+  },
+  {
+   "duty": "14000",
+   "status": "missing",
+   "product": "wrapping is physical. Wrapping supplies bought are an expense (apps/web/src/lib/nav-config.ts:243; apps/server/src/modules/expenses/expenses.controller.ts:168), which is not this duty",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). Pack labels: L005 draft FU-ATLAS-PRICE-LABELS; referenced."
+  },
+  {
+   "duty": "L-8804",
+   "status": "missing",
+   "product": "weighing and tagging is done at the scale. No page takes a pack weight as a quantity, since stock is whole units (packages/db/prisma/schema.prisma:5900) and V1-DECIMALS-SERVER keeps stock lines whole (docs/reconstruction/WORK-LEDGER.json:1510), and none prints a weight tag",
+   "followUp": "The tag: L005 draft FU-ATLAS-PRICE-LABELS with its L137 weight-label and L209 random-weight amendments; stock by weight: L004 draft FU-ATLAS-RECIPE-STOCK, which V1-DECIMALS-SERVER keeps out of v1; batch and use-by dates on stock are planned: MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Referenced."
+  },
+  {
+   "duty": "L-8799",
+   "status": "missing",
+   "product": "inspecting and trimming is a judging and physical act. Meat found unfit that was held as stock can be taken out as Damaged/Expired (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:623), which is a stock record after the act",
+   "followUp": "Not drafted: the inspection (rating rule). A check kept with who did it: L003 draft FU-ATLAS-ROUTINE-CHECKLIST; trim and loss: L046 draft FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (breakdown of a carcass into cuts with yield and waste); referenced."
+  },
+  {
+   "duty": "L-8803",
+   "status": "missing",
+   "product": "sorting and sealing is physical. A byproduct that is sold can be its own product in stock (apps/server/src/modules/commerce/commerce.controller.ts:364; packages/db/prisma/schema.prisma:5900)",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). Byproducts and waste per breakdown: L046 draft FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (breakdown of a carcass into cuts with yield and waste); referenced."
+  },
+  {
+   "duty": "L-8793",
+   "status": "missing",
+   "product": "curing and smoking is physical. No page holds a cure batch, its ingredients or its start and finish; the cured product can be stock like any other (apps/server/src/modules/marketplace/marketplace.controller.ts:191)",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule). The batch: L046 draft FU-ATLAS-PRODUCTION-ORDER with its L089 prepared-batch amendment; batch and use-by dates on stock are planned: MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Referenced."
+  },
+  {
+   "duty": "L-4921",
+   "status": "missing",
+   "product": "cleaning is physical. A calendar event (apps/web/src/app/app/calendar/create-event-dialog.tsx:165) can sit around the round but holds no checklist or checker",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "L-3139",
+   "status": "partial",
+   "product": "counting is physical, but the record the task names is kept in part on the Inventory page (apps/web/src/lib/nav-config.ts:223): finished packs are added with Add Stock Record (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/server/src/modules/marketplace/marketplace.controller.ts:191) and rejected packs taken out as Damaged/Expired with a note (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:623), at storefront write, in whole packs; the Movements list keeps product, change, reason and note (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:349; apps/server/src/modules/marketplace/marketplace.controller.ts:613). Not held: packs finished against packs rejected per run or shift, a reject that never entered stock, and a batch. The Lots tool in Settings > Compliance (apps/web/src/lib/nav-config.ts:292) runs on sample lots written into the page (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:194) and is not counted. The Free plan allows 25 products and one location (apps/server/src/modules/subscriptions/plans.ts:348; apps/server/src/modules/subscriptions/plans.ts:364)",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER with its L209 amendment (breakdown of a carcass into cuts with yield and waste) and its L304 amendment (shift entry with quantity made and scrapped); batch and use-by dates on stock are planned: MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo); MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607, todo). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Meat processing worker",
+   "module": "storefront",
+   "access": "write",
+   "why": "task 3139 only, for the worker who enters the tally (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623); the Staff preset gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is a per-member change; write also opens warehouses and listings, more than the role needs. A worker who hands in a paper tally needs none; author judgement"
+  },
+  {
+   "role": "Meat processing worker",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page sits under Sales, which needs revenue (apps/web/src/lib/nav-config.ts:219; apps/web/src/lib/nav-config.ts:223); read also shows invoices; needed only by the worker who enters the tally"
+  },
+  {
+   "role": "Meat processing worker",
+   "module": "expenses",
+   "access": "none",
+   "why": "does not buy for the plant; below the Staff preset's read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); author judgement"
+  },
+  {
+   "role": "Processing supervisor",
+   "module": "storefront",
+   "access": "write",
+   "why": "checks the tally, writes off unfit meat (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Plant owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "products and prices (apps/server/src/modules/commerce/commerce.controller.ts:364) and invoices to shops and restaurants (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Plant owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "carcasses and packing supplies bought, as expenses or bills (apps/server/src/modules/expenses/expenses.controller.ts:168; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Write off unfit meat or rejected packs",
+   "approverRole": "Processing supervisor",
+   "moneyLimit": null,
+   "product": "any storefront writer adjusts stock with a reason and no approval (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "decision": "Release packed goods for sale",
+   "approverRole": "Processing supervisor",
+   "moneyLimit": null,
+   "product": "no release or hold step on stock"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. inventory.low (apps/server/src/modules/marketplace/fulfillment-po-inventory.delegate.ts:69) is about stock levels the owner acts on, and no event marks a batch made, packed or rejected.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on permits, badges or registration for meat plant workers or premises in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 1 partial (L-3139); 10 missing (13986, 13990, 13997, 13998, 14000, L-8804, L-8799, L-8803, L-8793, L-4921). Rating rule (LC-D64): cutting, grinding, curing, weighing, inspecting, wrapping and cleaning are physical or judging acts and are missing; the one partial row is the one task that names a record. The five anchored rows agree with the certified 51-3023.00 (L263), which has no partial row. L-8804, L-8799 and L-8803 agree with 51-3022.00 (L257), L-8793 with 51-3021.00 (L209c1), L-4921 with 51-3092.00 (L452r2) and L-3139 with 51-9111.00 (L504), though L504 rests that row on booking notes for a client's packing job and this one on the plant's own stock. No rating differs. Purchase orders are deferred with Procurement (packages/shared/src/v1-modules.ts:661) and not counted. No new follow-up is drafted: every gap is held by a named draft or plan item. Draft names come from the certified dossiers; the drafts themselves were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:13Z",
+  "note": "one shared product survey for both G015 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
