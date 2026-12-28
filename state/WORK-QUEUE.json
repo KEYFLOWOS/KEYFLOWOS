@@ -385,8 +385,8 @@
   "doneBatches": 20,
   "byStatusRole": {
    "READY": {
-    "RECORD": 4,
-    "REVIEW": 363,
+    "RECORD": 5,
+    "REVIEW": 362,
     "AUTHOR": 94
    }
   },
@@ -519,6 +519,37 @@
    "queuePosition": 4
   },
   {
+   "id": "IG006-INGEST-RECORD",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "RECORD",
+   "batch": "IG006",
+   "ids": [
+    "PW-DISC-02a51e9e856119e7",
+    "PW-DISC-02ab93bd21d271a2"
+   ],
+   "titles": [
+    "Ceiling installer",
+    "Seasonal harvest worker"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "IG006-INGEST-REVIEW-R1"
+   ],
+   "why": "reviewed ALIAS label(s): record them in a globalAliasCovered ledger (mapFile = the record; LC-D69g)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    4,
+    5,
+    "IG006-INGEST-RECORD"
+   ],
+   "queuePosition": 5
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -548,7 +579,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "G003-LEAN-REVIEW-R1",
@@ -580,7 +611,7 @@
     5,
     "G003-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G005-LEAN-REVIEW-R1",
@@ -612,7 +643,7 @@
     7,
     "G005-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G014-LEAN-REVIEW-R1",
@@ -644,7 +675,7 @@
     13,
     "G014-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G015-LEAN-REVIEW-R1",
@@ -676,7 +707,7 @@
     14,
     "G015-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "IG003-INGEST-REVIEW-R1-REDO2",
@@ -709,7 +740,7 @@
     2,
     "IG003-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "IG004-INGEST-REVIEW-R1-REDO2",
@@ -742,7 +773,7 @@
     3,
     "IG004-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG005-INGEST-REVIEW-R1-REDO2",
@@ -774,39 +805,6 @@
     4,
     4,
     "IG005-INGEST-REVIEW-R1-REDO2"
-   ],
-   "queuePosition": 12
-  },
-  {
-   "id": "IG006-INGEST-REVIEW-R1-REDO2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REVIEW",
-   "batch": "IG006",
-   "ids": [
-    "PW-DISC-02a51e9e856119e7",
-    "PW-DISC-02ab93bd21d271a2"
-   ],
-   "titles": [
-    "Ceiling installer",
-    "Seasonal harvest worker"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "IG006-INGEST"
-   ],
-   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) (re-issued: IG006-INGEST-REVIEW-R1 was released --done by Claude-Gauss at 2026-12-28T05:16:39Z but its result is not on the branch, or is void under LC-D74; resume from its hand-off)",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "reissueOf": "IG006-INGEST-REVIEW-R1",
-   "rank": [
-    1,
-    4,
-    5,
-    "IG006-INGEST-REVIEW-R1-REDO2"
    ],
    "queuePosition": 13
   },
