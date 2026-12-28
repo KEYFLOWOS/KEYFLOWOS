@@ -9,6 +9,7 @@ import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
 import { UiPresentationBridge } from "@/components/ui-presentation-bridge";
 import { useSuppressTurbopackHmrFactoryError } from "@/components/dev-hmr-error-suppressor";
 import { ComposeProvider } from "@/components/email/compose-context";
+import { KeyOmnipresentCoBuilder } from "@/components/founder-cobuild/key-omnipresent-cobuilder";
 
 export function Providers({ children }: { children: ReactNode }) {
   // Dev-only: suppress the recurring Turbopack jsx-dev-runtime HMR
@@ -43,6 +44,7 @@ export function Providers({ children }: { children: ReactNode }) {
           />
           <ComposeProvider>
             {children}
+            <KeyOmnipresentCoBuilder />
           </ComposeProvider>
         </ThemeColorsProvider>
       </ThemeProvider>
