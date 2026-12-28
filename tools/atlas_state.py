@@ -909,12 +909,43 @@ def ingest_entry(i, d):
     return ingest_entries().get(i)
 
 
-def global_queue():
-    """PW-DISC id -> queue entry from the pinned LC-D69a/g queue, or None if it is missing or altered."""
+# LC-D75a (owner, live 2026-12-28 14:27 America/Port_of_Spain, relayed in the coordinator session and given live to
+# Claude-Gauss): Plastic surgeon, a NEEDS_REVIEW label of the pinned LC-D69 queue, gets its own lean dossier like the
+# 11 LC-D73a titles and is never an alias. The queue file stays pinned byte for byte; global_queue() reads the label as
+# NEEDS_DOSSIER (owner_dossier_entry), so the work queue offers its lean batch and the alias path refuses it.
+D75_FILE = ("decisions", "CL-OWNER-DECISION-20261228-D75-r1.json")
+D75_OWNER_DOSSIER = frozenset((
+    "PW-DISC-9d2884d68a5db49c",  # Plastic surgeon (pinned LC-D69 queue, method NEEDS_REVIEW, anchor 29-1249.00)
+))
+LC_D75_FROM = "2026-12-28T18:27:00Z"   # the owner's live LC-D75 ruling (14:27 America/Port_of_Spain)
+
+
+def owner_dossier_entry(x):
+    """LC-D75a: the queue entry of an owner-ruled NEEDS_REVIEW label read as a needs-dossier label (a copy; the pinned
+    entry is untouched). Any other entry is returned as it is."""
+    if not isinstance(x, dict) or x.get("id") not in D75_OWNER_DOSSIER or x.get("method") != "NEEDS_REVIEW":
+        return x
+    return dict(x, method="NEEDS_DOSSIER", needsDossier=True, recordable=False, queueMethod="NEEDS_REVIEW",
+                ownerDecision="LC-D75a")
+
+
+def d75_errors(root=None):
+    """LC-D75a: the decision file must exist and name exactly D75_OWNER_DOSSIER (LC_D75_OWNER_DOSSIER)."""
+    _, d = load_json(P(*D75_FILE) if root is None else os.path.join(root, *D75_FILE))
+    ids = {x.get("id") for x in (d or {}).get("ownerDossierLabels") or [] if isinstance(x, dict)} if isinstance(d, dict) else set()
+    if not isinstance(d, dict) or d.get("alias") != "LC-D75" or ids != set(D75_OWNER_DOSSIER):
+        return [f"LC_D75_OWNER_DOSSIER {'/'.join(D75_FILE)}: missing, not LC-D75, or its ownerDossierLabels differ from D75_OWNER_DOSSIER (LC-D75a)"]
+    return []
+
+
+def global_queue(raw=False):
+    """PW-DISC id -> queue entry from the pinned LC-D69a/g queue, or None if it is missing or altered. LC-D75a: an
+    owner-ruled label (D75_OWNER_DOSSIER) reads as NEEDS_DOSSIER (owner_dossier_entry); raw=True gives the pinned
+    entries as they are in the file (the queue's own counts)."""
     q = _pinned_scope(LC_D69G_QUEUE, LC_D69G_QUEUE_SHA256)
     if not isinstance(q, dict) or not isinstance(q.get("labels"), list):
         return None
-    return {x.get("id"): x for x in q["labels"] if isinstance(x, dict)}
+    return {x.get("id"): (x if raw else owner_dossier_entry(x)) for x in q["labels"] if isinstance(x, dict)}
 
 
 def global_label(i):
@@ -1057,6 +1088,8 @@ def global_lean_errors(fname, d, x):
                 "LC-D72j ingest record (tools/ingest.py) for a ledger dated from LC-D72j"]
     if ql.get("needsDossier") is not True:
         return [f"LC_D69G_GLOBAL_IS_ALIAS {fname}: {i} has method {ql.get('method')}; only a needs-dossier label gets a dossier"]
+    if ql.get("ownerDecision") == "LC-D75a" and str(d.get("timestampUtc") or "") < LC_D75_FROM:
+        return [f"LC_D75_BEFORE_DECISION {fname}: {i} gets its own dossier only from LC-D75a ({LC_D75_FROM})"]
     if d.get("workerName") != "Claude":
         return [f"LC_D69A_LANE {fname}: {i} global dossiers are recorded in the Claude lane (workerName Claude)"]
     return []
@@ -1342,6 +1375,7 @@ def build():
     alias = {"codes": {}, "own": set()}
     galias = {"labels": {}, "own": set()}
     admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias, galias)
+    errors = errors + d75_errors()  # LC-D75a: the decision file names exactly the owner-ruled label
     aliased = alias_holding(alias, lean, depth)
     n_pairs, cov, cov_by = paired(admitted, lean, aliased)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
@@ -1351,7 +1385,7 @@ def build():
     baseline_ids = set(bids.get("canonical") or []) | set(bids.get("globalResolution") or [])
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
     galiased = galias_holding(galias, admitted, lean, depth, baseline_ids, excl)
-    q = global_queue() or {}
+    q = global_queue(raw=True) or {}  # the pinned queue's own counts; LC-D75a overrides are counted beside them
     state = {
         "schema": "peopleworks.atlas.state.v1",
         "generatedBy": "tools/atlas_state.py (deterministic replay; identical output for every worker)",
@@ -1386,7 +1420,9 @@ def build():
                                   "additive": "NOT_ADDITIVE: a label already breadth-admitted counts in v1 too; never add this figure to v1, v1_inScope or any other figure (the queue's countsInV1AtScoping marks 439 such alias labels)",
                                   "queueAliasLabels": sum(1 for x in q.values() if x.get("method") == "ALIAS"),
                                   "queueNeedsReviewLabels": sum(1 for x in q.values() if x.get("method") == "NEEDS_REVIEW"),
-                                  "queueNeedsDossierLabels": sum(1 for x in q.values() if x.get("needsDossier") is True)},
+                                  "queueNeedsDossierLabels": sum(1 for x in q.values() if x.get("needsDossier") is True),
+                                  "ownerDossierLabels": {"rule": "LC-D75a: NEEDS_REVIEW labels of the pinned queue the owner gave their own lean dossier; never an alias",
+                                                         "ids": sorted(i for i in D75_OWNER_DOSSIER if (q.get(i) or {}).get("method") == "NEEDS_REVIEW")}},
         "v1_globalIngest": ingest_summary(galiased, lean),
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},

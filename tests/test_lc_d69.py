@@ -329,7 +329,8 @@ class GlobalQueue(unittest.TestCase):
             p = os.path.join(t, "P.json")
             nr = queue_labels(method="NEEDS_REVIEW")[0]
             for occ, anc, want in ((nd["id"], nd["anchorOnetCodes"], None), (al["id"], al["anchorOnetCodes"], "LANE_GLOBAL_IS_ALIAS"),
-                                   (nr["id"], nr["anchorOnetCodes"], "LANE_GLOBAL_IS_ALIAS"),
+                                   # LC-D75a: the queue's one NEEDS_REVIEW label (Plastic surgeon) got its own dossier
+                                   (nr["id"], nr["anchorOnetCodes"], None if nr["id"] in atlas_state.D75_OWNER_DOSSIER else "LANE_GLOBAL_IS_ALIAS"),
                                    ("PW-DISC-ffffffffffffffff", ["43-4171.00"], "LANE_GLOBAL_NOT_QUEUED"),
                                    (nd["id"], ["43-4171.00"], "LANE_GLOBAL_ANCHOR")):
                 with open(p, "w") as f:
@@ -458,7 +459,9 @@ class GlobalAlias(unittest.TestCase):
 
     def test_needs_review_not_recordable(self):
         x = queue_labels(method="NEEDS_REVIEW")[0]
-        self.refused("GALIAS_NOT_RECORDABLE", [(x["id"], x["anchorOnetCodes"][0], "CL-ALIAS-20261222-A567-r1.json")])
+        # LC-D75a: the owner gave Plastic surgeon its own dossier, so it is refused as a needs-dossier label (never an alias)
+        key = "GALIAS_NEEDS_DOSSIER" if x["id"] in atlas_state.D75_OWNER_DOSSIER else "GALIAS_NOT_RECORDABLE"
+        self.refused(key, [(x["id"], x["anchorOnetCodes"][0], "CL-ALIAS-20261222-A567-r1.json")])
 
     def test_queue_altered_records_nothing(self):
         with open(self.box.p("scope", "CL-GLOBAL-TITLES-D69-r5.json"), "a") as f:

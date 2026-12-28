@@ -74,11 +74,19 @@ def check_alloc(a):
 GLOBAL_QUEUE = os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r5.json")
 
 
+def _atlas_state():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import atlas_state  # noqa: E402  (LC-D75a owner_dossier_entry, D75_OWNER_DOSSIER)
+    return atlas_state
+
+
 def global_queue_labels():
-    """id -> queue entry (LC-D69a/g)."""
+    """id -> queue entry (LC-D69a/g). LC-D75a: an owner-ruled NEEDS_REVIEW label reads as NEEDS_DOSSIER
+    (tools/atlas_state.py owner_dossier_entry), so its lean dossier is in lane and it stays no alias."""
     if not os.path.exists(GLOBAL_QUEUE):
         return {}
-    return {x.get("id"): x for x in json.load(open(GLOBAL_QUEUE)).get("labels") or []}
+    od = _atlas_state().owner_dossier_entry
+    return {x.get("id"): od(x) for x in json.load(open(GLOBAL_QUEUE)).get("labels") or []}
 
 
 def global_queue_ids():
@@ -339,7 +347,7 @@ def check_payload(a, path, certified=None):
 
 def main(argv):
     a = load()
-    probs = check_alloc(a) + check_global_queue()
+    probs = check_alloc(a) + check_global_queue() + _atlas_state().d75_errors(ROOT)  # LC-D75a decision file
     if argv and argv[0] != "--check":
         for f in argv:
             probs += [f"{os.path.basename(f)}: {x}" for x in check_payload(a, f)]

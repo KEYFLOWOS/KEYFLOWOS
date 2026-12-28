@@ -1,0 +1,27 @@
+{
+ "reviewId": "REVIEW-LC-D75-r3",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "0726cf63ef9c8385bb77b9fabf984bd960ea631574f271aee480f06fae04c5e8",
+ "base": "78d44f0b7cb5f004854a32619abfe53831e23c0c",
+ "reviewedOn": "origin/atlas-coordination 78d44f0, full patch applied",
+ "result": "PASS",
+ "delta": {
+  "priorReview": "REVIEW-LC-D75-r2",
+  "changed": "apart from derived constitution/INGESTION-STATE.json, only tests/test_lc_d75.py differs from the r2 patch",
+  "F1": "RESOLVED"
+ },
+ "verified": [
+  "patch sha256 matches; applies clean; origin not moved",
+  "full tools/prepush.sh PREPUSH_OK (645 s, 2 cores)",
+  "temp copies at G107 not authored, authored+wip, reviewed, recorded/certified, review HOLD, and certified followed by a later lean ledger: replay errors none, test_lc_d75 (LifecycleStates skipped), test_lc_d69, test_lc_d72 OK",
+  "full tests/test_lc_d75.py including LifecycleStates (25 tests) OK inside the authored copy and the certified-plus-later-ledger copy",
+  "certification simulation is a real MANIFEST-listed lean ledger replayed by tools/atlas_state.py; label asserted in leanCertifiedIds",
+  "remaining live reads in test_lc_d75 are stage-independent invariants (stages were built with the test's own build_stage helper)"
+ ],
+ "findings": [],
+ "backlog": [
+  "LifecycleStates makes tests/test_lc_d75.py slow (about 200 s on 2 cores), lengthening prepush and CI",
+  "carried from r1: no synthetic-queue test for GALIAS_NOT_RECORDABLE in tests/test_lc_d69.py",
+  "carried from r1: tools/prepush.sh fast path omits tests/test_lc_d75.py"
+ ]
+}

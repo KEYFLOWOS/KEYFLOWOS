@@ -1105,7 +1105,8 @@ class TestOwnerDossierD73(unittest.TestCase):
             if ent[i]["state"] != "REVIEWED":
                 self.assertFalse([u for u in units if i in u["ids"] and u["kind"] == "lean"], i)
                 self.assertTrue([u for u in units if i in u["ids"] and u["id"].startswith(ent[i]["batch"] + "-INGEST-REVIEW")], i)
-        self.assertTrue([u for u in units if u["id"] == "GALIAS-9D2884D68A5DB49C" and u["status"] == "OWNER_BLOCKED"])
+        # LC-D75a (owner, live 2026-12-28): Plastic surgeon is no longer owner-blocked; it goes lean (tests/test_lc_d75.py)
+        self.assertFalse([u for u in units if u["id"] == "GALIAS-9D2884D68A5DB49C"])
 
     def test_decision_file_must_match(self):
         old = I.OWNER_DOSSIER

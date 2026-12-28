@@ -53,7 +53,7 @@ fi
 python3 tools/sync_push.py run-parallel -j "$jobs" -- "tests/test_orchestration.py" "tests/test_lc_d68_depth.py" "tests/test_lc_d66.py" \
   "tests/test_lc_d69.py" "tests/test_lc_d69_depth.py" "tests/test_lc_d71.py" "tests/test_lc_d74.py" "tests/test_lc_d72.py" \
   "tests/test_lc_sync.py" "tests/test_ontology.py" "tests/test_lc_d58.py" "tests/test_lc_d60.py" "tests/test_lc_d61.py" "tests/test_lc_d62.py" \
-  "tests/test_lc_d66b.py" "tests/test_lc_d68.py" "tests/test_atlas_controls.py" "tests/test_switchboard.py"
+  "tests/test_lc_d66b.py" "tests/test_lc_d68.py" "tests/test_atlas_controls.py" "tests/test_switchboard.py" "tests/test_lc_d75.py"
 # The tree did not change while the checks ran: remember it for tools/sync_push.sh (tools/sync_push.py cache-save).
 if [ "$key" = "$(python3 tools/sync_push.py cache-key)" ]; then python3 tools/sync_push.py cache-save "$key"; fi
 echo PREPUSH_OK

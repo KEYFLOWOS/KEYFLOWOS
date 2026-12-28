@@ -1,0 +1,34 @@
+{
+ "reviewId": "REVIEW-LC-D75-r2",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "f20a33a63de15b888231122f80e2ac0c57d2deac2eeec121d5f6ceb2d2e8f14b",
+ "base": "78d44f0b7cb5f004854a32619abfe53831e23c0c",
+ "reviewedOn": "origin/atlas-coordination 78d44f0, full patch applied",
+ "result": "HOLD",
+ "delta": {
+  "priorReview": "REVIEW-LC-D75-r1",
+  "changed": "non-derived files other than tests/test_lc_d75.py are identical to the r1 patch",
+  "F1": "NOT_RESOLVED"
+ },
+ "verified": [
+  "patch sha256 matches; applies clean",
+  "full tools/prepush.sh PREPUSH_OK on 78d44f0+patch",
+  "in a replayed certification, the simulation asserts the label is certified with no replay errors"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "tag": "[REGRESSION]",
+   "severity": "MAJOR",
+   "file": "tests/test_lc_d75.py",
+   "what": "CertifiedReplay.simulate_certified runs os.makedirs(wip/G107/r1) without regard to branch state. Once the real G107 is authored, setUpClass raises FileExistsError, so prepush and CI go red from the G107 author hand-off onward. The inner run sets LC_D75_SIMULATED and skips CertifiedReplay, which hides this.",
+   "evidence": "Made a certified copy with simulate_certified, removed its three sim worker entries (a real certification uses other names), ran tests/test_lc_d75.py in it: 16 tests, 1 error, FileExistsError at line 305 on wip/G107/r1.",
+   "fix": "Make the simulation independent of real G107 progress: if the label is already in leanCertifiedIds, assert on the real replay and do not record it again; otherwise drop real G107 wip, reviews and leases in the temp copy (or use an unused rev) before simulating. Test by running this file, CertifiedReplay included, on a copy that already has G107 authored and one that has it certified."
+  }
+ ],
+ "backlog": [
+  "tests/test_lc_d75.py test_wip_cap_holds_back_every_other_author_unit still needs some other AUTHOR unit on the live branch to be skipped by the WIP cap; it will fail once none is left (by reading, not simulated)",
+  "carried from r1: no synthetic-queue test for GALIAS_NOT_RECORDABLE in tests/test_lc_d69.py",
+  "carried from r1: tools/prepush.sh fast path omits tests/test_lc_d75.py"
+ ]
+}

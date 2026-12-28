@@ -78,6 +78,8 @@ jobs:
           python3 tools/independence_audit.py --check
           python3 tools/review_history.py --check
           python3 tests/test_lc_d74.py
+      - name: LC-D75a Plastic surgeon gets its own lean dossier (blocking)
+        run: python3 tests/test_lc_d75.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)

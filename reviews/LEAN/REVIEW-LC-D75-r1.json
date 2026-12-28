@@ -1,0 +1,30 @@
+{
+ "reviewId": "REVIEW-LC-D75-r1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "882a6c8f2054ede0b100ca33353bcb44432e2bfbf331fe8e6709c1c830ace311",
+ "base": "4d10bbd",
+ "reviewedOn": "78d44f0 (code/tests/decisions applied; state, constitution, config/WORKERS.json excluded)",
+ "result": "HOLD",
+ "verified": [
+  "full tools/prepush.sh PREPUSH_OK; tests/test_lc_d75.py 13/13 OK on current branch state",
+  "decision quotes the owner verbatim, recordedBy says live session, ENFORCEMENT entry names the code",
+  "pinned D69 queue file untouched; label reads NEEDS_DOSSIER and stays refused as an alias",
+  "WIP-cap exemption reaches only the AUTHOR unit of the one D75_OWNER_DOSSIER label; reasonable reading of 'unblock it in the queue'",
+  "LC-D73/LC-D74 code unchanged"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "MAJOR",
+   "file": "tests/test_lc_d75.py",
+   "what": "Tests require live G107 units, so they fail once Plastic surgeon is lean-certified. prepush and CI run this file, so the G107 record could not pass prepush.",
+   "evidence": "Simulated certification (PW-DISC-9d2884d68a5db49c added to Q.collect()['lean']): test_offered_as_lean_not_owner_blocked fails at assertTrue(mine) (and would again at the WORK-QUEUE.json G107 assertion); test_lc_d74_independence_after_authoring errors at [u] = self.unit(data). test_fresh_worker_is_offered_the_author_unit also failed in the simulation, but on the real branch it would skip because a G107 hand-off would exist.",
+   "fix": "Make these tests independent of live state (remove the label from data['lean'], G107 hand-offs and reviews in the fixture), or assert that no G107 unit is offered once certified. Also tolerate G107-LEAN-OWNER (OWNER_BLOCKED) in the first test. Add a test with the label certified."
+  }
+ ],
+ "backlog": [
+  "tests/test_lc_d69.py: GALIAS_NOT_RECORDABLE (and the lane refusal of a NEEDS_REVIEW label) now have no test, since the only NEEDS_REVIEW label is ruled on; add a synthetic-queue case",
+  "tools/prepush.sh fast path omits tests/test_lc_d75.py although it reads live branch state",
+  "No end-to-end test replays a lean ledger certifying the label"
+ ]
+}

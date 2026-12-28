@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D75",
+ "decisionId": "CL-OWNER-DECISION-20261228-D75-r1",
+ "timestampUtc": "2026-12-28T18:27:00Z",
+ "timestampNote": "timestampUtc is when the owner gave the ruling live to the coordinator session: 2026-12-28 14:27 America/Port_of_Spain (18:27Z; tools/atlas_state.py LC_D75_FROM).",
+ "recordedBy": "Claude (the coordinator account), from a live session with the owner (not an unattended run): the owner relayed the ruling below live in that coordinator session and said it had also been given live to Claude-Gauss; the LC-D75 build agent of that live session wrote this file from the coordinator's verbatim record",
+ "channel": "live, in the coordinator Claude session (also given live to Claude-Gauss, per the owner)",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-28 14:27 America/Port_of_Spain (live)",
+   "timeUtc": "2026-12-28T18:27:00Z",
+   "question": "Plastic surgeon (PW-DISC-9d2884d68a5db49c) is a label of the pinned LC-D69 queue with method NEEDS_REVIEW (its anchor 29-1249.00 is itself only alias-covered); LC-D73 left it owner-blocked (GALIAS-9D2884D68A5DB49C). Alias or its own dossier?",
+   "verbatim": "Owner ruling, 2026-12-28, given live to Claude-Gauss: Plastic surgeon (PW-DISC-9d2884d68a5db49c) gets its own dossier, like the 11 titles in LC-D73. Please record it under the next free LC-D number and unblock it in the queue (GALIAS-9D2884D68A5DB49C)."
+  }
+ ],
+ "decisions": {
+  "LC-D75a": "The global label Plastic surgeon (PW-DISC-9d2884d68a5db49c; queue scope/CL-GLOBAL-TITLES-D69-r5.json, method NEEDS_REVIEW) gets its own lean dossier and is never recorded as an alias. The pinned queue file stays byte for byte (LC_D69G_QUEUE_SHA256); tools/atlas_state.py global_queue() reads this one label as NEEDS_DOSSIER (needsDossier true, recordable false, ownerDecision LC-D75a), so tools/work_queue.py offers it as its own lean batch (G107-LEAN-AUTHOR, a single label after the queue's existing G-batches, which keep their numbers and labels) instead of the OWNER_BLOCKED GALIAS-9D2884D68A5DB49C unit, tools/lane_check.py and tools/atlas_state.py accept its lean dossier (ledger dated from LC_D75_FROM, Claude lane) and refuse it as an alias (GALIAS_NEEDS_DOSSIER). Every lean rule applies as to any other NEEDS_DOSSIER label (LC-D69a, LC-D52a one independent review, LC-D74 independence by worker identity)."
+ },
+ "implementationNote": "Build choice, not part of the owner's words: to unblock the label as asked, its one G107-LEAN-AUTHOR unit is not held back by the WIP cap (tools/work_queue.py pick, eligibility ownerDecision LC-D75a); once authored, G107 is ordinary open work and counts toward the cap.",
+ "ownerDossierLabels": [
+  {
+   "queue": "scope/CL-GLOBAL-TITLES-D69-r5.json",
+   "id": "PW-DISC-9d2884d68a5db49c",
+   "title": "Plastic surgeon",
+   "queueMethod": "NEEDS_REVIEW",
+   "anchorOnetCodes": ["29-1249.00"],
+   "unblocks": "GALIAS-9D2884D68A5DB49C",
+   "batch": "G107"
+  }
+ ],
+ "notChanged": [
+  "LC-D73a and its 11 ingest labels (tools/ingest.py OWNER_DOSSIER)",
+  "LC-D74 independence by worker identity: author, reviewer and recorder of G107 are different workers",
+  "The pinned LC-D69 queue file and its sha256, every other NEEDS_REVIEW label (each is a new owner question), the denominators and every counting rule",
+  "The existing G001-G106 batches: numbers and labels unchanged"
+ ],
+ "workerName": "Claude"
+}

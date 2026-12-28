@@ -15,8 +15,11 @@ Unit types (one row per unit, ids are stable and upper case):
           further depth needs a new owner ruling (LC-D69b), so none is generated without one.
   lean    <Gnnn>-LEAN-AUTHOR, -REVIEW-R<n>, -REPAIR-R2, -RECORD for the needs-dossier labels of the pinned LC-D69
           global-titles queue (2 labels per batch, LC-D69a; G001-G010 as proposed in the queue, then pairs in
-          priorityRank order), and <LOnnn>-LEAN-* for any O*NET code still in Claude's lean lane (tools/lean_queue.py).
-  alias   GALIAS-<label> for a queue label marked NEEDS_REVIEW: OWNER_BLOCKED (an alias of an alias needs the owner).
+          priorityRank order; then the labels the owner gave their own dossier, LC-D75a: G107 Plastic surgeon, whose
+          AUTHOR unit the WIP cap does not hold back), and <LOnnn>-LEAN-* for any O*NET code still in Claude's lean
+          lane (tools/lean_queue.py).
+  alias   GALIAS-<label> for a queue label marked NEEDS_REVIEW: OWNER_BLOCKED (an alias of an alias needs the owner),
+          except a label the owner ruled on (LC-D75a, tools/atlas_state.py D75_OWNER_DOSSIER), which goes lean.
   ingest  IG<nnn>-INGEST: 2 of the global labels not on the branch yet, from the pinned, unclassified ingest queue
           scope/CL-GLOBAL-INGEST-D72-r1.json (LC-D72j; source: the B018 hand-off zip, ASSIGNMENTS.json lane GLOBAL_V1).
           The worker writes ONE classification record scope/ingest/IG<nnn>.json (tools/ingest.py; never globals.json or
@@ -137,7 +140,7 @@ def collect(root=None):
     return {"lean": sorted(set(st.get("leanCertifiedIds") or [])), "depth": sorted(set(st.get("depthCertifiedIds") or [])),
             "queue": [{"id": k, "title": v.get("title"), "method": v.get("method"), "needsDossier": bool(v.get("needsDossier")),
                        "priorityRank": v.get("priorityRank"), "proposedBatch": v.get("proposedBatch"), "sectors": v.get("sectors") or [],
-                       "anchors": v.get("anchorOnetCodes") or []} for k, v in q.items()],
+                       "anchors": v.get("anchorOnetCodes") or [], "ownerDecision": v.get("ownerDecision")} for k, v in q.items()],
             "scopes": scopes, "onetLane": onet_lane, "globalsOnBranch": len({i for i in on_branch if i}),
             "globalIdsOnBranch": sorted(i for i in on_branch if i), "ingestQueue": iq, "ingestProblems": iqp,
             "ingest": iview, "galias": sorted(set(st.get("globalAliasCoveredIds") or [])),
@@ -186,16 +189,24 @@ def evidence(root=None):
 # --------------------------------------------------------------------------------------------- batches
 
 def global_batches(queue):
-    """Stable batches of the needs-dossier labels: the queue's proposed G-batches, then pairs in priorityRank order."""
+    """Stable batches of the needs-dossier labels: the queue's proposed G-batches, then pairs in priorityRank order.
+    LC-D75a: labels the owner later gave their own dossier (ownerDecision) never enter those pairs, so G001-G106 keep
+    their numbers and labels; they follow as batches of their own (at most 2 per batch, priorityRank order): G107."""
     nd = sorted([x for x in queue if x["needsDossier"]], key=lambda x: (x["priorityRank"] or 10 ** 9, x["id"]))
-    groups, rest = {}, []
+    groups, rest, owner = {}, [], []
     for x in nd:
         m = re.search(r"GLOBAL-(G\d{3})", str(x.get("proposedBatch") or ""))
+        if x.get("ownerDecision"):
+            owner.append(x)
+            continue
         (groups.setdefault(m.group(1), []).append(x) if m else rest.append(x))
     n = max([int(g[1:]) for g in groups] or [0])
     for i in range(0, len(rest), 2):
         n += 1
         groups[f"G{n:03d}"] = rest[i:i + 2]
+    for i in range(0, len(owner), 2):
+        n += 1
+        groups[f"G{n:03d}"] = owner[i:i + 2]
     return sorted(([b, v] for b, v in groups.items()), key=lambda bv: min(x["priorityRank"] or 10 ** 9 for x in bv[1]))
 
 
@@ -442,6 +453,10 @@ def derive(data):
     gb = global_batches(data["queue"])
     for i, (b, labels) in enumerate(gb):
         us, done = lean_batch(b, labels, data, "lean-global", i)
+        od = sorted({x["ownerDecision"] for x in labels if x.get("ownerDecision")})
+        for u in us if od else ():  # LC-D75a: an owner-ruled NEEDS_REVIEW label, offered as its own lean batch
+            u["eligibility"]["ownerDecision"] = od[0]
+            u["why"] += f" ({'/'.join(od)}: the owner gave this queue label its own dossier; never an alias)"
         units += us
         done_batches += done
     lane = data["onetLane"]  # LO<nnn> = position of the pair in the FULL pinned lane: stable as codes get done
@@ -674,7 +689,8 @@ def pick(worker, session, model, data, n=1, at=None, rotate=True):
             if not holder_ineligible(u, lz, data):
                 skipped.append(f"{u['id']}: leased by {lz.get('worker')} until {lz.get('expiresUtc')}")
                 continue
-        if u["role"] == "AUTHOR" and len(opened) >= cap and u["batch"] not in opened:
+        # LC-D75a: the owner asked to unblock this one label, so its AUTHOR unit is not held back by the cap
+        if u["role"] == "AUTHOR" and len(opened) >= cap and u["batch"] not in opened and not u["eligibility"].get("ownerDecision"):
             skipped.append(f"{u['id']}: WIP cap {cap} reached ({len(opened)} open batches): finish open work first")
             continue
         ok, why = check_eligible(u, worker, session, model, data)
