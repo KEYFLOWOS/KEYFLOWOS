@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lease.v1",
+ "unit": "IG249-INGEST",
+ "state": "HELD",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG249",
+ "model": "claude-opus-5-6",
+ "role": "INGEST",
+ "token": 1,
+ "fencing": 1,
+ "sinceUtc": "2026-12-28T04:33:21Z",
+ "heartbeatUtc": "2026-12-28T04:33:21Z",
+ "expiresUtc": "2026-12-28T09:33:21Z",
+ "ttlMin": 300,
+ "handoff": {
+  "branchPaths": [],
+  "driveFiles": [],
+  "note": "",
+  "atUtc": null
+ },
+ "history": [],
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+}
