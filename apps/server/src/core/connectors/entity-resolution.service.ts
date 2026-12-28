@@ -1,5 +1,16 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { runForTenant } from '../tenant/tenant-context';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
+import {
+  buildEntityBlockingKeys,
+  evaluateEntityResolution,
+  normalizeCanonicalEmail,
+  normalizePhoneE164,
+  resolveDefaultDialCode,
+  type EntityPairScore,
+  type EntityRecord,
+  type EntityResolutionDecision,
+} from '@keyflow/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { contactPhoneRead, livePhoneKeyHolderIds } from '../../modules/crm/crm-duplicate.util';
 
@@ -11,6 +22,8 @@ export interface ExternalEntity {
   firstName?: string;
   lastName?: string;
   companyName?: string;
+  taxId?: string;
+  dateOfBirth?: string;
   metadata?: Record<string, unknown>;
 }
 
@@ -19,6 +32,9 @@ export interface ResolvedEntity {
   isNew: boolean;
   merged: boolean;
   matchedOn: string;
+  decision?: EntityResolutionDecision;
+  confidence?: number;
+  reviewCandidates?: readonly EntityPairScore[];
 }
 
 export interface ResolvedPayment {
@@ -167,56 +183,231 @@ export class EntityResolutionService {
     return null;
   }
 
+  /** In-flight promise serialization per canonical tenant identity key (prevents concurrent webhook race duplicates). */
+  private readonly inflightLocks = new Map<string, Promise<unknown>>();
+
+  private async withResolutionLock<T>(lockKey: string | null, fn: () => Promise<T>): Promise<T> {
+    if (!lockKey) return fn();
+    const prev = this.inflightLocks.get(lockKey) ?? Promise.resolve();
+    let release!: () => void;
+    const next = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const chained = prev.catch(() => undefined).then(() => next);
+    this.inflightLocks.set(lockKey, chained);
+    await prev.catch(() => undefined);
+    try {
+      return await fn();
+    } finally {
+      release();
+      if (this.inflightLocks.get(lockKey) === chained) {
+        this.inflightLocks.delete(lockKey);
+      }
+    }
+  }
+
+  private buildCanonicalLockKey(
+    businessId: string,
+    entity: ExternalEntity,
+    dialCode: string,
+    phone: ReadPhone | null,
+  ): string | null {
+    const canonEmail = normalizeCanonicalEmail(entity.email).canonical;
+    if (canonEmail) return `${businessId}:email:${canonEmail}`;
+    const e164 = phone?.e164 ?? normalizePhoneE164(entity.phone, dialCode).e164;
+    if (e164) return `${businessId}:phone:${e164}`;
+    if (entity.externalId) return `${businessId}:ext:${entity.source.toLowerCase()}:${entity.externalId}`;
+    return null;
+  }
+
   async resolveContact(businessId: string, entity: ExternalEntity): Promise<ResolvedEntity> {
     const normalizedEmail = entity.email?.toLowerCase().trim() || null;
     // FU-PHONE-COUNTRY-DUPLICATES (D-211): the phone as the CRM write stores it, and its key.
     const phone = await this.readPhone(businessId, entity.source, entity.phone);
+    const dialCode = resolveDefaultDialCode(phone?.country ?? null);
+    const lockKey = this.buildCanonicalLockKey(businessId, entity, dialCode, phone);
 
-    const matched = await this.matchExisting(businessId, entity, normalizedEmail, phone);
-    if (matched) return matched;
+    return this.withResolutionLock(lockKey, async () => {
+      const matched = await this.matchExisting(businessId, entity, normalizedEmail, phone);
+      if (matched) return matched;
 
-    if (!this.mergeRules.autoCreateContacts) {
-      return { contactId: '', isNew: false, merged: false, matchedOn: 'none' };
-    }
+      // UH-03 Stage 2-4: Bounded O(n) blocking + Fellegi-Sunter 3-tier probabilistic evaluation
+      const probabilistic = await this.matchProbabilistic(businessId, entity, dialCode);
+      if (probabilistic?.decision === 'AUTO_LINK' && probabilistic.matchedContactId) {
+        await this.enrichContact(probabilistic.matchedContactId, entity);
+        if (entity.externalId) {
+          await this.storeExternalMapping(businessId, probabilistic.matchedContactId, entity.source, entity.externalId);
+        }
+        return {
+          contactId: probabilistic.matchedContactId,
+          isNew: false,
+          merged: false,
+          matchedOn: 'fellegi_sunter',
+          decision: 'AUTO_LINK',
+          confidence: probabilistic.confidence,
+        };
+      }
 
-    let newContact;
-    try {
-      // The identity keys a contact write stores (emailNormalized, phoneNormalized), so the
-      // identity uniques and every later write see this contact (D-211; it kept neither before).
-      newContact = await this.prisma.client.contact.create({
-        data: {
+      if (probabilistic?.decision === 'HUMAN_REVIEW') {
+        this.events.emit('entity.resolution.review_required', {
           businessId,
-          email: normalizedEmail,
-          emailNormalized: normalizedEmail,
-          phone: phone?.phone ?? null,
-          phoneNormalized: phone?.phoneNormalized ?? null,
-          firstName: entity.firstName || null,
-          lastName: entity.lastName || null,
-          companyName: entity.companyName || null,
           source: entity.source,
-          status: 'LEAD',
-        },
+          entity,
+          reviewCandidates: probabilistic.reviewCandidates,
+          blockingKeys: probabilistic.blockingKeys,
+        });
+      }
+
+      if (!this.mergeRules.autoCreateContacts) {
+        return {
+          contactId: '',
+          isNew: false,
+          merged: false,
+          matchedOn: 'none',
+          decision: probabilistic?.decision ?? 'CREATE_NEW',
+          confidence: probabilistic?.confidence,
+          reviewCandidates: probabilistic?.reviewCandidates,
+        };
+      }
+
+      let newContact;
+      try {
+        // The identity keys a contact write stores (emailNormalized, phoneNormalized), so the
+        // identity uniques and every later write see this contact (D-211; it kept neither before).
+        newContact = await this.prisma.client.contact.create({
+          data: {
+            businessId,
+            email: normalizedEmail,
+            emailNormalized: normalizedEmail,
+            phone: phone?.phone ?? null,
+            phoneNormalized: phone?.phoneNormalized ?? null,
+            firstName: entity.firstName || null,
+            lastName: entity.lastName || null,
+            companyName: entity.companyName || null,
+            source: entity.source,
+            status: 'LEAD',
+          },
+        });
+      } catch (err: unknown) {
+        // Another writer created the holder of this email or number since the match: it is this contact.
+        if (!isUniqueViolation(err)) throw err;
+        const raced = await this.matchExisting(businessId, entity, normalizedEmail, phone);
+        if (raced) return raced;
+        throw err;
+      }
+
+      if (entity.externalId) {
+        await this.storeExternalMapping(businessId, newContact.id, entity.source, entity.externalId);
+      }
+
+      this.events.emit('contact.created', {
+        contact: newContact,
+        businessId,
       });
-    } catch (err: unknown) {
-      // Another writer created the holder of this email or number since the match: it is this contact.
-      if (!isUniqueViolation(err)) throw err;
-      const raced = await this.matchExisting(businessId, entity, normalizedEmail, phone);
-      if (raced) return raced;
-      throw err;
-    }
 
-    if (entity.externalId) {
-      await this.storeExternalMapping(businessId, newContact.id, entity.source, entity.externalId);
-    }
+      this.logger.log(`Created new contact ${newContact.id} from ${entity.source} for business ${businessId}`);
 
-    this.events.emit('contact.created', {
-      contact: newContact,
-      businessId,
+      return {
+        contactId: newContact.id,
+        isNew: true,
+        merged: false,
+        matchedOn: 'none',
+        decision: probabilistic?.decision ?? 'CREATE_NEW',
+        confidence: probabilistic?.confidence,
+        reviewCandidates: probabilistic?.reviewCandidates,
+      };
+    });
+  }
+
+  /**
+   * UH-03: Bounded blocking query + Fellegi-Sunter probabilistic scoring.
+   * Safe against partial test mocks where contact.findMany may not be provided.
+   */
+  private async matchProbabilistic(
+    businessId: string,
+    entity: ExternalEntity,
+    dialCode: string,
+  ): Promise<{
+    decision: EntityResolutionDecision;
+    matchedContactId: string | null;
+    confidence: number;
+    reviewCandidates: readonly EntityPairScore[];
+    blockingKeys: readonly string[];
+  } | null> {
+    if (typeof this.prisma.client?.contact?.findMany !== 'function') return null;
+
+    const incoming: EntityRecord = {
+      source: entity.source,
+      externalId: entity.externalId ?? null,
+      email: entity.email ?? null,
+      phone: entity.phone ?? null,
+      firstName: entity.firstName ?? null,
+      lastName: entity.lastName ?? null,
+      companyName: entity.companyName ?? null,
+      taxId: entity.taxId ?? null,
+      dateOfBirth: entity.dateOfBirth ?? null,
+    };
+    const blockingKeys = buildEntityBlockingKeys(incoming, dialCode);
+    if (blockingKeys.length === 0) return null;
+
+    const orClauses: Array<Record<string, unknown>> = [];
+    const emailNorm = normalizeCanonicalEmail(entity.email);
+    if (emailNorm.domain) {
+      orClauses.push({ email: { endsWith: `@${emailNorm.domain}`, mode: 'insensitive' } });
+    }
+    const phoneNorm = normalizePhoneE164(entity.phone, dialCode);
+    if (phoneNorm.last7) {
+      orClauses.push({ phone: { endsWith: phoneNorm.last7 } });
+      orClauses.push({ phoneNormalized: { endsWith: phoneNorm.last7 } });
+    }
+    if (entity.lastName?.trim()) {
+      orClauses.push({ lastName: { equals: entity.lastName.trim(), mode: 'insensitive' } });
+    }
+    if (entity.companyName?.trim()) {
+      orClauses.push({ companyName: { contains: entity.companyName.trim().split(/\s+/)[0], mode: 'insensitive' } });
+    }
+    if (orClauses.length === 0) return null;
+
+    const rows =
+      (await this.prisma.client.contact.findMany({
+        where: {
+          businessId,
+          deletedAt: null,
+          OR: orClauses,
+        },
+        select: {
+          id: true,
+          email: true,
+          phone: true,
+          firstName: true,
+          lastName: true,
+          companyName: true,
+        },
+        take: 50,
+      })) ?? [];
+
+    if (!Array.isArray(rows) || rows.length === 0) return null;
+
+    const candidates: EntityRecord[] = rows.map((r) => ({
+      id: r.id,
+      email: r.email,
+      phone: r.phone,
+      firstName: r.firstName,
+      lastName: r.lastName,
+      companyName: r.companyName,
+    }));
+
+    const evaluation = evaluateEntityResolution(incoming, candidates, {
+      defaultCountryCode: dialCode,
     });
 
-    this.logger.log(`Created new contact ${newContact.id} from ${entity.source} for business ${businessId}`);
-
-    return { contactId: newContact.id, isNew: true, merged: false, matchedOn: 'none' };
+    return {
+      decision: evaluation.decision,
+      matchedContactId: evaluation.decision === 'AUTO_LINK' ? evaluation.topMatch?.candidateId ?? null : null,
+      confidence: evaluation.topMatch?.posterior ?? 0,
+      reviewCandidates: evaluation.reviewCandidates,
+      blockingKeys: evaluation.blockingKeys,
+    };
   }
 
   /**
@@ -234,7 +425,7 @@ export class EntityResolutionService {
         const byExternalId = await this.findByExternalId(businessId, entity.source, entity.externalId);
         if (byExternalId) {
           await this.enrichContact(byExternalId.id, entity);
-          return { contactId: byExternalId.id, isNew: false, merged: false, matchedOn: 'external_id' };
+          return { contactId: byExternalId.id, isNew: false, merged: false, matchedOn: 'external_id', decision: 'AUTO_LINK', confidence: 1 };
         }
       }
 
@@ -245,7 +436,7 @@ export class EntityResolutionService {
           if (entity.externalId) {
             await this.storeExternalMapping(businessId, byEmail, entity.source, entity.externalId);
           }
-          return { contactId: byEmail, isNew: false, merged: false, matchedOn: 'email' };
+          return { contactId: byEmail, isNew: false, merged: false, matchedOn: 'email', decision: 'AUTO_LINK', confidence: 0.99 };
         }
       }
 
@@ -256,7 +447,7 @@ export class EntityResolutionService {
           if (entity.externalId) {
             await this.storeExternalMapping(businessId, byPhone, entity.source, entity.externalId);
           }
-          return { contactId: byPhone, isNew: false, merged: false, matchedOn: 'phone' };
+          return { contactId: byPhone, isNew: false, merged: false, matchedOn: 'phone', decision: 'AUTO_LINK', confidence: 0.99 };
         }
       }
     }
@@ -443,4 +634,23 @@ export class EntityResolutionService {
     }
   }
 
+  /**
+   * Consumer for UH-03 Fellegi-Sunter HUMAN_REVIEW candidates (RR-DEAD-EVENT-CENSUS).
+   * Logs structured tenant-scoped audit details without auto-merging ambiguous records.
+   */
+  @OnEvent('entity.resolution.review_required')
+  handleReviewRequired(payload: {
+    businessId: string;
+    source: string;
+    reviewCandidates?: readonly EntityPairScore[];
+    blockingKeys?: readonly string[];
+  }): void {
+    runForTenant(payload.businessId, () => {
+      const candidateCount = payload.reviewCandidates?.length ?? 0;
+      const topScore = payload.reviewCandidates?.[0]?.posterior ?? 0;
+      this.logger.warn(
+        `[UH-03] Entity resolution review required for business=${payload.businessId} source=${payload.source} candidates=${candidateCount} topPosterior=${topScore.toFixed(4)}`,
+      );
+    });
+  }
 }
