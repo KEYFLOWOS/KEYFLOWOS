@@ -163,11 +163,12 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
 | Claude | claude | active | 639 | 2076 | 134 | 2027 | 1435 |
 | Claude-Gauss | claude | active | 0 | 0 | 0 | 0 | 0 |
+| Claude-w1 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-w2 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-w3 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 1 open, 0 stale (expired, free to take over), 0 done, 0 released, 0 takeovers.
-Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 211 global labels still to author; 719 global labels not on the branch; WIP cap 8 (0 open batches). Next: G001-LEAN-AUTHOR, G011-LEAN-AUTHOR, G012-LEAN-AUTHOR, G013-LEAN-AUTHOR, G002-LEAN-AUTHOR.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 211 global labels still to author; 719 global labels not on the branch; WIP cap 10 (0 open batches). Next: G001-LEAN-AUTHOR, G011-LEAN-AUTHOR, G012-LEAN-AUTHOR, G013-LEAN-AUTHOR, G002-LEAN-AUTHOR.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

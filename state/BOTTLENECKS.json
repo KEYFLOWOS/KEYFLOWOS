@@ -45,6 +45,16 @@
     "driveFolder": "Claude-Gauss/"
    },
    {
+    "name": "Claude-w1",
+    "kind": "claude",
+    "status": "active",
+    "legacy": false,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "driveFolder": "Claude/w1/"
+   },
+   {
     "name": "Claude-w2",
     "kind": "claude",
     "status": "active",
@@ -122,7 +132,7 @@
    "ownerBlocked": 1,
    "remainingLabels": 211,
    "globalsNotOnBranch": 719,
-   "wipCap": 8,
+   "wipCap": 10,
    "openBatches": 0,
    "next": [
     "G001-LEAN-AUTHOR",
