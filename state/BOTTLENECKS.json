@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-28T17:47:57Z",
+  "asOf": "2026-12-28T17:48:18Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -97,28 +97,28 @@
      "recordsAuthored": 2076,
      "attacks": 134,
      "reviews": 2027,
-     "last7d": 966
+     "last7d": 952
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 2,
+     "recordsAuthored": 4,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 6
+     "last7d": 8
     },
     "Claude-w1": {
-     "ledgersRecorded": 1,
+     "ledgersRecorded": 2,
      "recordsAuthored": 2,
      "attacks": 0,
      "reviews": 0,
-     "last7d": 3
+     "last7d": 4
     },
     "Claude-w2": {
      "ledgersRecorded": 1,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 0,
-     "last7d": 1
+     "reviews": 2,
+     "last7d": 3
     },
     "Claude-w3": {
      "ledgersRecorded": 1,
@@ -182,20 +182,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 464,
-   "ready": 463,
+   "units": 463,
+   "ready": 462,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 181,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 372,
+   "openBatches": 371,
    "next": [
-    "G006-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
     "G013-LEAN-REVIEW-R2-REDO2",
     "G003-LEAN-REVIEW-R1",
-    "G004-LEAN-REVIEW-R1"
+    "G004-LEAN-REVIEW-R1",
+    "G005-LEAN-REVIEW-R1"
    ]
   }
  },
@@ -1967,7 +1967,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 15.29,
+    "measured": 14.71,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -2058,8 +2058,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 13.761,
-    "measured": 15.29,
+    "suggested": 13.239,
+    "measured": 14.71,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -3436,12 +3436,12 @@
    "review",
    "record"
   ],
-  "certificates": 1828,
+  "certificates": 1830,
   "supersedingRevisions": 921,
   "reviews": 2462,
   "holdReviews": 343,
   "passReviews": 2104,
-  "holdsPerCertificate": 0.188,
+  "holdsPerCertificate": 0.187,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -3452,7 +3452,7 @@
    "2026-12-18": 158,
    "2026-12-21": 239,
    "2026-12-22": 129,
-   "2026-12-28": 6
+   "2026-12-28": 8
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1326,
