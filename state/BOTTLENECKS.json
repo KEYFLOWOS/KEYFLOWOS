@@ -2667,20 +2667,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 467,
-   "ready": 466,
+   "units": 621,
+   "ready": 610,
    "waiting": 0,
-   "ownerBlocked": 1,
-   "remainingLabels": 201,
+   "ownerBlocked": 11,
+   "remainingLabels": 584,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 365,
+   "openBatches": 242,
    "next": [
     "G012-LEAN-RECORD",
-    "G001-LEAN-REVIEW-R2",
-    "G011-LEAN-REVIEW-R1",
-    "G002-LEAN-REVIEW-R1-REDO2",
-    "IG001-INGEST-REVIEW-R1"
+    "IG003-INGEST-RECORD",
+    "IG004-INGEST-RECORD",
+    "IG006-INGEST-RECORD",
+    "IG007-INGEST-RECORD"
    ]
   }
  },
