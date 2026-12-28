@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1/review-G011",
+ "reviewerModel": "claude-opus-5-5",
+ "reviewerWorker": "Claude-w3",
+ "unit": "G011-LEAN-REVIEW-R1",
+ "batch": "G011",
+ "revision": 1,
+ "payload": {
+  "file": "LEAN-PW-DISC-9364b087b54be753-G011r1.json",
+  "sha256": "f5a04241837e265e66f9d9e369b994352c8e830448d4ee86db96b6bbcc21465d",
+  "branchPath": "wip/G011/r1/LEAN-PW-DISC-9364b087b54be753-G011r1.json"
+ },
+ "result": "PASS",
+ "checks": "Checked: sha256 of the payload equals HANDOFF.json; tools/lean_check.py --onet (pinned O*NET 31.0, archive sha256 55033fc6...) LEAN_OK; tools/lane_check.py LANE_OK; every coreDuty statement, Task ID, task type and IM importance re-read by script from task_statements.csv and task_ratings.csv (all match, including the label-specific rows copied from other occupations); software rows, job_titles rows, relevance.csv and globals.json lines re-read; every product path:line printed and read on KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1; v1 gate entries cited (packages/shared/src/v1-modules.ts) match their keys; statuses compared with the certified sibling dossiers named in derivedFrom (downloaded from Drive).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 1955 cites apps/server/src/modules/commerce/commerce.controller.ts:386 for 'invoice lines take a product and its price'; on the pin that line is PATCH businesses/:businessId/products/:productId (a product update), not invoice lines. The fact itself holds: InvoiceItem has productId and unitPrice (packages/db/prisma/schema.prisma:3701, 3696). Status partial is unaffected.",
+   "fix": "Re-cite InvoiceItem.productId and unitPrice (schema.prisma:3696, 3701) in a later revision."
+  },
+  {
+   "severity": "note",
+   "text": "Row 1945 is rated missing while the certified 29-2052.00 dossier (LEAN-29-2052.00-L065c2.json) still rates it partial on a calendar event. The author names the difference and the rating rule supports missing (cleaning is physical; the event does no part of it). The certified sibling is the inconsistent one.",
+   "fix": "None here; the corpus pass (LC-D63c item (2)) could pick up 29-2052.00 row 1945."
+  },
+  {
+   "severity": "note",
+   "text": "No HOLD ground found: O*NET facts verified (21 tasks at task_statements.csv:9663-9683, 13 Core; label rows 2053 and 2049 of 31-9095.00 exact), statuses agree with the certified siblings except 1945 as noted, the dispensing and prescription rows are correctly missing under D-395 and D-396 (1), and licensing and ttNote state nothing as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T04:17:54Z"
+}

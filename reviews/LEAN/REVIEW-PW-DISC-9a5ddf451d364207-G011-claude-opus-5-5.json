@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1/review-G011",
+ "reviewerModel": "claude-opus-5-5",
+ "reviewerWorker": "Claude-w3",
+ "unit": "G011-LEAN-REVIEW-R1",
+ "batch": "G011",
+ "revision": 1,
+ "payload": {
+  "file": "LEAN-PW-DISC-9a5ddf451d364207-G011r1.json",
+  "sha256": "95c6458f5e8831ad03b25540b7c4890b6134be7d96a533d737a3601888acf534",
+  "branchPath": "wip/G011/r1/LEAN-PW-DISC-9a5ddf451d364207-G011r1.json"
+ },
+ "result": "PASS",
+ "checks": "Checked: sha256 of the payload equals HANDOFF.json; tools/lean_check.py --onet (pinned O*NET 31.0, archive sha256 55033fc6...) LEAN_OK; tools/lane_check.py LANE_OK; every coreDuty statement, Task ID, task type and IM importance re-read by script from task_statements.csv and task_ratings.csv (all match, including the label-specific rows copied from other occupations); software rows, job_titles rows, relevance.csv and globals.json lines re-read; every product path:line printed and read on KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1; v1 gate entries cited (packages/shared/src/v1-modules.ts) match their keys; statuses compared with the certified sibling dossiers named in derivedFrom (downloaded from Drive).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row L-2633 is rated partial partly on the split-payer calculator in Settings > Compliance (capability-engines-workbench.tsx:796, reached from nav-config.ts:292, so LC-D62a is met), but the dossier's own roleAccess gives the officer settings none, so the officer cannot open it; only a supervisor or owner can. The status stays right (invoicing the patient's share and working it out are reachable to the business), but the row should say who reaches the calculator.",
+   "fix": "In a later revision, add to row L-2633 that the calculator is reached by a member with settings read, not by the officer as scoped."
+  },
+  {
+   "severity": "note",
+   "text": "Record 'Patient registration' lists 'date of birth or age group'; Contact holds ageGroup (schema.prisma:2567) and no date-of-birth column, so a date of birth would be a business-defined date field. The basis already says the field list is author judgement.",
+   "fix": "Optional: say a date of birth is a custom date field, if held at all."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 745 and 751 are rated covered; I agree on the cited code (invoice, payment with method and recorder, receipt resend and link; bookings create, reschedule, status, availability). No HOLD ground found: no wrong O*NET fact, no wrong status, no missed gap for a core duty, no invented legal or licensing claim.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T04:17:54Z"
+}
