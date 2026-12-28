@@ -1859,7 +1859,17 @@
    "checked_on": "2026-12-20",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit 2f4729bb57): Merged PR #520 (wave/v1-sweep-rerun-s3) + P50 docs 7ecc9b2c31: docs/reconstruction/sweep-checkpoints/step-3.md."
+   "note": "Forensically verified on origin/main@05aa90530 (commit 2f4729bb57): Merged PR #520 (wave/v1-sweep-rerun-s3) + P50 docs 7ecc9b2c31: docs/reconstruction/sweep-checkpoints/step-3.md.",
+   "delivered_by": [
+    {
+     "pr": 520,
+     "merge": "2f4729bb57416acdd958e7c6c9c6c14b38ec299e",
+     "commits": [
+      "909b7ff719d78cfc186a5ed37d70262fab53d506",
+      "9d301871fbbb0b9fbf0ecd2f9c2598e620636234"
+     ]
+    }
+   ]
   },
   {
    "id": "RR-OAUTH-PKCE-GOOGLE-MICROSOFT",
@@ -1931,7 +1941,16 @@
    "checked_on": "2026-12-20",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit ee5eceecf4): scripts/proof-admission/release0-index.json cleaned (20 stale entries removed, 9 explained entries remaining) + exit-3 fail-closed proof:release0."
+   "note": "Forensically verified on origin/main@05aa90530 (commit ee5eceecf4): scripts/proof-admission/release0-index.json cleaned (20 stale entries removed, 9 explained entries remaining) + exit-3 fail-closed proof:release0.",
+   "delivered_by": [
+    {
+     "pr": 334,
+     "merge": "9831108e7812d68bade531d1714bec70a8222606",
+     "commits": [
+      "ee5eceecf4cf7b46cc1c030f52af2faf642decc6"
+     ]
+    }
+   ]
   },
   {
    "id": "FU-UNIT-MOCK-ISOLATION-2",
@@ -2247,6 +2266,105 @@
    "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
    "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #1079 (309d9abd21)."
+  },
+  {
+   "id": "FU-COMMUNITY-LIKE-OWN-ACTION",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1196 (merge 22ab30c311, commit 0ebda1adc6): Community toggleLike uses dedicated own-action scope with tenant/scope unit coverage and full CI green."
+  },
+  {
+   "id": "RR-MIGRATION-CASH-TARGET",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1199 (merge 2771b8f246, commit bef246a50c): isolated Prisma migration adding nullable Business.cashRunwayTargetMonths (Int?), Chaperone 10/10 & 39/39 CI green."
+  },
+  {
+   "id": "RR-KEY-CORTEX-SIZE-RATCHET",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1200 (merge e3a0258d43, commit 8ad7013759): shrink-only god-file size ratchet covering KeyCortexReasoningService and ModelGatewayService; 45/45 CI green."
+  },
+  {
+   "id": "RR-WEB-CLIENT-RATCHET",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1200 (merge e3a0258d43, commit 8ad7013759): shrink-only apps/web/src/lib/client.ts ratchet verified under CI; 45/45 CI green."
+  },
+  {
+   "id": "RR-CASH-TARGET",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1201 (merge 470f1000d4, commits f12e37f703 + 68f07f8cc5): owner-set cashRunwayTargetMonths on FinanceSettingsService, FinanceController, and web settings while preserving Release 0 D11W-01 8-key write contract; 39/39 CI green."
+  },
+  {
+   "id": "RR-RESPONSE-FORMAT-HONEST",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1202 (merge 93a74a5e22, commits ec1208f281..1efb102044): honest responseFormat handling across OpenAI-compat/Anthropic/Gemini providers with SDK-free response-format.ts and response-format.spec.ts; 39/39 CI green."
+  },
+  {
+   "id": "RR-MIGRATION-UNDO-TABLE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1204 (merge 8da9660400, commit b41c2dc777): Prisma migration creating key_undoable_actions table with tenant index and semantic-data-ownership registration; 44/44 CI green."
+  },
+  {
+   "id": "RR-UNDO-DURABLE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1204 (merge 8da9660400, commit 5fbdc0ed57): durable PostgreSQL-backed KEY undo records replacing volatile in-memory undo map with integration & unit coverage; 44/44 CI green."
+  },
+  {
+   "id": "RR-MODEL-SELECTION-ONE-SEAM",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1205 (merge e11d103769, commits ad61f80651..2c8ca0dee5): deleted dead ProviderSelectionService router, unified model selection on ModelGatewayService, and added model-id-census.spec.ts; 45/45 CI green including CodeQL."
+  },
+  {
+   "id": "RR-INTEGRITY-WATCH",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1206 (merge 1eb406bebc, commit 716e5caa91): read-only super-admin integrity watch diagnostics endpoint and unit/contract checks; 39/39 CI green."
+  },
+  {
+   "id": "RR-LLM-ADMISSION-CONTROL",
+   "verdict": "VERIFIED",
+   "checked_at_main": "1eb406bebc",
+   "checked_on": "2026-12-28",
+   "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
+   "missing": null,
+   "note": "Merged via PR #1206 (merge 1eb406bebc, commits db9ec5d78b..fa56b14175): per-business Redis/local concurrent LLM admission controller wired into ModelGatewayService chat and streamChat with llm-admission.spec.ts; 39/39 CI green."
   }
  ],
  "g_alias_5_acknowledged": []

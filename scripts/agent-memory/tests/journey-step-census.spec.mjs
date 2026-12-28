@@ -351,13 +351,18 @@ test('JSC-14: each row\'s state must be the one its stored results give', () => 
   assert.deepEqual(censusErrors({ census: base, sources: SRC, plan, routeMap: ROUTE_MAP }), [], 'unrecorded with no results is fine');
   const flipped = { ...base, rows: [{ ...base.rows[0], state_on_main: 'green', results: FAILED }, base.rows[1]] };
   assert.deepEqual(censusErrors({ census: flipped, sources: SRC, plan, routeMap: ROUTE_MAP }), ['B1 (b-catalog.spec.ts): state_on_main is "green" but its recorded results give "red"']);
-  // The committed census: flipping any red row to green is caught.
+  // The committed census: flipping a recorded row's state_on_main is caught
+  // (red->green while any red row exists; green->not-run once the census reaches 0 red rows).
   const real = readJson(CENSUS_PATH);
-  const i = real.rows.findIndex((r) => r.state_on_main === 'red');
-  const hand = { ...real, rows: real.rows.map((r, k) => (k === i ? { ...r, state_on_main: 'green' } : r)) };
+  const redIdx = real.rows.findIndex((r) => r.state_on_main === 'red');
+  const i = redIdx !== -1 ? redIdx : real.rows.findIndex((r) => r.state_on_main === 'green');
+  assert.notEqual(i, -1, 'committed census must have at least one red or green row');
+  const expectedState = real.rows[i].state_on_main;
+  const fakeState = expectedState === 'red' ? 'green' : 'not-run';
+  const hand = { ...real, rows: real.rows.map((r, k) => (k === i ? { ...r, state_on_main: fakeState } : r)) };
   const errs = censusErrors({ census: hand, sources: sources(), plan: readJson(PLAN_PATH), routeMap: readJson(ROUTE_MAP_PATH) });
   assert.equal(errs.length, 1);
-  assert.match(errs[0], /state_on_main is "green" but its recorded results give "red"/);
+  assert.match(errs[0], new RegExp(`state_on_main is "${fakeState}" but its recorded results give "${expectedState}"`));
 });
 
 // ---- Gate review F1: the known-violation lists and rule 3 rulings only shrink, and rulings are real.
