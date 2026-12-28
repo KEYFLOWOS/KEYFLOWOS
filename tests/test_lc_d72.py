@@ -1070,5 +1070,33 @@ class AtlasStateIngestPath(unittest.TestCase):
         self.assertIsNotNone(atlas_state.global_queue())     # the LC-D69 queue is untouched (LC_D69G_QUEUE_SHA256)
 
 
+
+class TestOwnerDossierD73(unittest.TestCase):
+    """LC-D73a: the owner gave the 11 alias-of-an-alias labels their own dossiers; no other NEEDS_REVIEW label moves."""
+    def test_only_the_named_labels_become_dossiers(self):
+        i = sorted(I.OWNER_DOSSIER)[0]
+        self.assertEqual(len(I.OWNER_DOSSIER), 11)
+        self.assertEqual(I.method({"id": i, "proposedMethod": "NEEDS_REVIEW"}), "NEEDS_DOSSIER")
+        self.assertEqual(I.method({"id": i, "proposedMethod": "ALIAS"}), "ALIAS")
+        self.assertEqual(I.method({"id": "PW-DISC-9d2884d68a5db49c", "proposedMethod": "NEEDS_REVIEW"}), "NEEDS_REVIEW")
+
+    def test_branch_queue_offers_dossiers_not_owner_questions(self):
+        ent = I.entries(ROOT)
+        units, _done, _problems = Q.derive(Q.collect())
+        for i in I.OWNER_DOSSIER:
+            self.assertTrue(ent[i]["needsDossier"])
+            self.assertFalse(ent[i]["recordable"])
+            self.assertFalse([u for u in units if i in u["ids"] and u["class"] == "alias"])
+        self.assertTrue([u for u in units if u["id"] == "GALIAS-9D2884D68A5DB49C" and u["status"] == "OWNER_BLOCKED"])
+
+    def test_decision_file_must_match(self):
+        old = I.OWNER_DOSSIER
+        try:
+            I.OWNER_DOSSIER = frozenset(sorted(old)[1:])
+            self.assertTrue([x for x in I.check(ROOT) if x.startswith("INGEST_OWNER_DOSSIER")])
+        finally:
+            I.OWNER_DOSSIER = old
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

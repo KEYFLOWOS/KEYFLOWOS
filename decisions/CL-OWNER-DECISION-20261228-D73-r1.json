@@ -1,0 +1,83 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D73",
+ "decisionId": "CL-OWNER-DECISION-20261228-D73-r1",
+ "timestampUtc": "2026-12-28T05:42:39Z",
+ "recordedBy": "Claude-Gauss, in a live session with the owner (not by an unattended run); the owner gave the answer below live in that session",
+ "channel": "live, in the Claude-Gauss session",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-28 01:42 America/Port_of_Spain (live)",
+   "timeUtc": "2026-12-28T05:42:39Z",
+   "question": "Each of these 11 titles matches an occupation that is itself only covered as an alias: otolaryngologist, nephrologist, neurosurgeon, vascular surgeon, school registrar, notary, tattoo artist, sailmaker, fishing net maker, wig maker and data centre technician. Should these 11 count as covered through that alias, or should each get its own dossier? (Claude recommended their own dossiers.)",
+   "verbatim": "give those 11 titles their own dossiers"
+  }
+ ],
+ "decisions": {
+  "LC-D73a": "Each of the 11 ingest labels in ownerDossierLabels gets its own lean dossier and is never recorded as an alias. Its reviewed classification record (method NEEDS_REVIEW, the owner question) stays as it is; tools/ingest.py reads the label as NEEDS_DOSSIER once the record is REVIEWED, so the queue offers it in the lean batch IL<nnn> of its pair instead of an owner-blocked GALIAS unit. Every lean rule applies as to any other NEEDS_DOSSIER label (LC-D69a, LC-D52a one independent review)."
+ },
+ "ownerDossierLabels": [
+  {
+   "ingestBatch": "IG014",
+   "id": "PW-DISC-06d3656b9071a72b",
+   "title": "Otolaryngologist"
+  },
+  {
+   "ingestBatch": "IG016",
+   "id": "PW-DISC-0779d000f87ad568",
+   "title": "School registrar"
+  },
+  {
+   "ingestBatch": "IG117",
+   "id": "PW-DISC-3654780a158f0b00",
+   "title": "Nephrologist"
+  },
+  {
+   "ingestBatch": "IG127",
+   "id": "PW-DISC-3bbbf202b2edbba8",
+   "title": "Tattoo artist"
+  },
+  {
+   "ingestBatch": "IG130",
+   "id": "PW-DISC-6e4c33e1a520c617",
+   "title": "Sailmaker"
+  },
+  {
+   "ingestBatch": "IG146",
+   "id": "PW-DISC-a0800997eb2fed3f",
+   "title": "Notary"
+  },
+  {
+   "ingestBatch": "IG152",
+   "id": "PW-DISC-a36ca8ab8e4fbd05",
+   "title": "Neurosurgeon"
+  },
+  {
+   "ingestBatch": "IG193",
+   "id": "PW-DISC-bb28c53c96f6ef73",
+   "title": "Fishing net maker"
+  },
+  {
+   "ingestBatch": "IG284",
+   "id": "PW-DISC-df885ca8c094d365",
+   "title": "Vascular surgeon"
+  },
+  {
+   "ingestBatch": "IG330",
+   "id": "PW-DISC-f5120805be528dbf",
+   "title": "Data centre technician"
+  },
+  {
+   "ingestBatch": "IG352",
+   "id": "PW-DISC-fd6e249d141d3697",
+   "title": "Wig maker"
+  }
+ ],
+ "notChanged": [
+  "Plastic surgeon (PW-DISC-9d2884d68a5db49c, pinned LC-D69 queue) was not among the 11: it stays NEEDS_REVIEW and owner-blocked",
+  "Any later NEEDS_REVIEW label is a new owner question",
+  "The 11 classification records, their reviews, the pinned queues, the denominators and every counting rule"
+ ],
+ "workerName": "Claude"
+}

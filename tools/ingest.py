@@ -21,7 +21,8 @@ Life of a pair (tools/work_queue.py derives the units; every step is pushed with
   IG<nnn>-INGEST-RECORD     only for reviewed ALIAS labels: a ledger globalAliasCovered block whose mapFile is the record
                             (tools/atlas_state.py apply_galias, ingest path); recorder = neither author nor reviewer
   NEEDS_DOSSIER labels      feed the lean queue as IL<nnn>-LEAN-* batches (the reviewed record is their queue entry)
-  NEEDS_REVIEW labels       owner question (an alias of an LC-D66a alias, or an anchor excluded for v1): OWNER_BLOCKED
+  NEEDS_REVIEW labels       owner question (an alias of an LC-D66a alias, or an anchor excluded for v1): OWNER_BLOCKED,
+                            except the labels of OWNER_DOSSIER, which the owner gave their own dossiers (LC-D73a)
 Counting (tools/atlas_state.py): nothing counts by classification or review. A label with a valid record is "on the
 branch" (its title is) for tools/atlas_progress.py; an ALIAS counts in v1_globalAliasCovered only once recorded from a
 PASS review (author, reviewer and recorder three sessions, ledger dated from LC-D72j); a NEEDS_DOSSIER label counts
@@ -46,6 +47,21 @@ DECISION = "LC-D72j"
 LC_D72J_FROM = "2026-12-27T23:41:00Z"   # the owner's live LC-D72j ruling (19:41 America/Port_of_Spain)
 RELATIONS = ("exact", "narrower", "broader", "related", "unstated")
 METHODS = ("ALIAS", "NEEDS_DOSSIER", "NEEDS_REVIEW")
+# LC-D73a (owner, live 2026-12-28): these reviewed NEEDS_REVIEW labels get their own lean dossier; the records stay as reviewed.
+D73_FILE = ("decisions", "CL-OWNER-DECISION-20261228-D73-r1.json")
+OWNER_DOSSIER = frozenset((
+    "PW-DISC-06d3656b9071a72b",  # Otolaryngologist (IG014)
+    "PW-DISC-0779d000f87ad568",  # School registrar (IG016)
+    "PW-DISC-3654780a158f0b00",  # Nephrologist (IG117)
+    "PW-DISC-3bbbf202b2edbba8",  # Tattoo artist (IG127)
+    "PW-DISC-6e4c33e1a520c617",  # Sailmaker (IG130)
+    "PW-DISC-a0800997eb2fed3f",  # Notary (IG146)
+    "PW-DISC-a36ca8ab8e4fbd05",  # Neurosurgeon (IG152)
+    "PW-DISC-bb28c53c96f6ef73",  # Fishing net maker (IG193)
+    "PW-DISC-df885ca8c094d365",  # Vascular surgeon (IG284)
+    "PW-DISC-f5120805be528dbf",  # Data centre technician (IG330)
+    "PW-DISC-fd6e249d141d3697",  # Wig maker (IG352)
+))
 MAX_REVISION = 2                        # one repair; a second HOLD goes to the owner
 BATCH_RX = re.compile(r"^IG\d{3}$")
 REV_RX = re.compile(r"^REVIEW-(IG\d{3})-r(\d+)-(claude-[a-z0-9.-]+)\.json$")
@@ -267,6 +283,12 @@ def state(batch, rec, revs):
     return "CLASSIFIED", [], req
 
 
+def method(x):
+    """The method that counts for a label: the record's proposedMethod, or NEEDS_DOSSIER where the owner answered (LC-D73a)."""
+    m = x["proposedMethod"]
+    return "NEEDS_DOSSIER" if m == "NEEDS_REVIEW" and x["id"] in OWNER_DOSSIER else m
+
+
 def view(root=None):
     """{batch: {...}} for every VALID record: state, reviews, and its labels as queue entries (method, anchor).
     Reads nothing else when there is no record (sandboxes that copy only part of the tree stay unaffected)."""
@@ -291,8 +313,8 @@ def view(root=None):
                   "allReviews": [{"file": r["file"], "session": r["doc"].get("reviewerSession"), "model": r["doc"].get("reviewerModel"),
                                   "result": r["doc"].get("result"), "rev": r["rev"]} for r in rv_ok],
                   "labels": [{"id": x["id"], "title": x["title"], "anchorOnetCodes": [x["onetCode"]], "onetTitle": x["onetTitle"],
-                              "semanticRelation": x["semanticRelation"], "method": x["proposedMethod"],
-                              "needsDossier": x["proposedMethod"] == "NEEDS_DOSSIER"} for x in rec["doc"]["labels"]]}
+                              "semanticRelation": x["semanticRelation"], "method": method(x),
+                              "needsDossier": method(x) == "NEEDS_DOSSIER"} for x in rec["doc"]["labels"]]}
     return out
 
 
@@ -320,6 +342,10 @@ def check(root=None):
         return errs
     onet, excl = onet_titles(root), exclusions(root)
     recs, revs = records(root), reviews(root)
+    d73 = _load(P(*D73_FILE, root=root))[1]
+    named = {x.get("id") for r in recs.values() if r["doc"] for x in r["doc"].get("labels") or [] if isinstance(x, dict)}
+    if named & OWNER_DOSSIER and (not isinstance(d73, dict) or {x.get("id") for x in d73.get("ownerDossierLabels") or [] if isinstance(x, dict)} != OWNER_DOSSIER):
+        errs.append(f"INGEST_OWNER_DOSSIER {'/'.join(D73_FILE)}: missing, or its ownerDossierLabels differ from OWNER_DOSSIER (LC-D73a)")
     if recs and not onet:
         errs.append("INGEST_ONET_MISSING: research/RP-DOSSIER-PURPOSE/relevance.csv is needed to judge the O*NET codes of the records")
     for b, rec in sorted(recs.items()):

@@ -229,22 +229,22 @@
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
  },
  "counts": {
-  "units": 633,
-  "ready": 621,
+  "units": 625,
+  "ready": 624,
   "waiting": 0,
-  "ownerBlocked": 12,
+  "ownerBlocked": 1,
   "doneBatches": 14,
   "byStatusRole": {
    "READY": {
     "RECORD": 214,
     "REVIEW": 4,
-    "AUTHOR": 403
+    "AUTHOR": 406
    },
    "OWNER_BLOCKED": {
-    "ALIAS": 12
+    "ALIAS": 1
    }
   },
-  "remainingLabels": 642,
+  "remainingLabels": 653,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -9904,10 +9904,12 @@
    "role": "AUTHOR",
    "batch": "IL014",
    "ids": [
-    "PW-DISC-06a4493d89206c5d"
+    "PW-DISC-06a4493d89206c5d",
+    "PW-DISC-06d3656b9071a72b"
    ],
    "titles": [
-    "Lactation consultant"
+    "Lactation consultant",
+    "Otolaryngologist"
    ],
    "revision": 1,
    "status": "READY",
@@ -9960,10 +9962,12 @@
    "role": "AUTHOR",
    "batch": "IL016",
    "ids": [
-    "PW-DISC-073f07e8a28874a3"
+    "PW-DISC-073f07e8a28874a3",
+    "PW-DISC-0779d000f87ad568"
    ],
    "titles": [
-    "Newspaper circulation officer"
+    "Newspaper circulation officer",
+    "School registrar"
    ],
    "revision": 1,
    "status": "READY",
@@ -12452,6 +12456,33 @@
    "queuePosition": 421
   },
   {
+   "id": "IL117-LEAN-AUTHOR",
+   "class": "lean-ingest",
+   "kind": "lean",
+   "role": "AUTHOR",
+   "batch": "IL117",
+   "ids": [
+    "PW-DISC-3654780a158f0b00"
+   ],
+   "titles": [
+    "Nephrologist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [],
+   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch) (reviewed NEEDS_DOSSIER labels of scope/ingest/IG117.json, LC-D72j)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    4,
+    3,
+    116,
+    "IL117-LEAN-AUTHOR"
+   ],
+   "queuePosition": 422
+  },
+  {
    "id": "IL119-LEAN-AUTHOR",
    "class": "lean-ingest",
    "kind": "lean",
@@ -12476,7 +12507,7 @@
     118,
     "IL119-LEAN-AUTHOR"
    ],
-   "queuePosition": 422
+   "queuePosition": 423
   },
   {
    "id": "IL120-LEAN-AUTHOR",
@@ -12503,7 +12534,7 @@
     119,
     "IL120-LEAN-AUTHOR"
    ],
-   "queuePosition": 423
+   "queuePosition": 424
   },
   {
    "id": "IL121-LEAN-AUTHOR",
@@ -12532,7 +12563,7 @@
     120,
     "IL121-LEAN-AUTHOR"
    ],
-   "queuePosition": 424
+   "queuePosition": 425
   },
   {
    "id": "IL124-LEAN-AUTHOR",
@@ -12561,7 +12592,7 @@
     123,
     "IL124-LEAN-AUTHOR"
    ],
-   "queuePosition": 425
+   "queuePosition": 426
   },
   {
    "id": "IL125-LEAN-AUTHOR",
@@ -12588,7 +12619,7 @@
     124,
     "IL125-LEAN-AUTHOR"
    ],
-   "queuePosition": 426
+   "queuePosition": 427
   },
   {
    "id": "IL126-LEAN-AUTHOR",
@@ -12615,7 +12646,34 @@
     125,
     "IL126-LEAN-AUTHOR"
    ],
-   "queuePosition": 427
+   "queuePosition": 428
+  },
+  {
+   "id": "IL127-LEAN-AUTHOR",
+   "class": "lean-ingest",
+   "kind": "lean",
+   "role": "AUTHOR",
+   "batch": "IL127",
+   "ids": [
+    "PW-DISC-3bbbf202b2edbba8"
+   ],
+   "titles": [
+    "Tattoo artist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [],
+   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch) (reviewed NEEDS_DOSSIER labels of scope/ingest/IG127.json, LC-D72j)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    4,
+    3,
+    126,
+    "IL127-LEAN-AUTHOR"
+   ],
+   "queuePosition": 429
   },
   {
    "id": "IL128-LEAN-AUTHOR",
@@ -12644,7 +12702,7 @@
     127,
     "IL128-LEAN-AUTHOR"
    ],
-   "queuePosition": 428
+   "queuePosition": 430
   },
   {
    "id": "IL129-LEAN-AUTHOR",
@@ -12673,7 +12731,7 @@
     128,
     "IL129-LEAN-AUTHOR"
    ],
-   "queuePosition": 429
+   "queuePosition": 431
   },
   {
    "id": "IL130-LEAN-AUTHOR",
@@ -12682,10 +12740,12 @@
    "role": "AUTHOR",
    "batch": "IL130",
    "ids": [
-    "PW-DISC-6d5b2521e1c4f705"
+    "PW-DISC-6d5b2521e1c4f705",
+    "PW-DISC-6e4c33e1a520c617"
    ],
    "titles": [
-    "Basket maker"
+    "Basket maker",
+    "Sailmaker"
    ],
    "revision": 1,
    "status": "READY",
@@ -12700,7 +12760,7 @@
     129,
     "IL130-LEAN-AUTHOR"
    ],
-   "queuePosition": 430
+   "queuePosition": 432
   },
   {
    "id": "IL131-LEAN-AUTHOR",
@@ -12729,7 +12789,7 @@
     130,
     "IL131-LEAN-AUTHOR"
    ],
-   "queuePosition": 431
+   "queuePosition": 433
   },
   {
    "id": "IL132-LEAN-AUTHOR",
@@ -12756,7 +12816,7 @@
     131,
     "IL132-LEAN-AUTHOR"
    ],
-   "queuePosition": 432
+   "queuePosition": 434
   },
   {
    "id": "IL133-LEAN-AUTHOR",
@@ -12783,7 +12843,7 @@
     132,
     "IL133-LEAN-AUTHOR"
    ],
-   "queuePosition": 433
+   "queuePosition": 435
   },
   {
    "id": "IL134-LEAN-AUTHOR",
@@ -12812,7 +12872,7 @@
     133,
     "IL134-LEAN-AUTHOR"
    ],
-   "queuePosition": 434
+   "queuePosition": 436
   },
   {
    "id": "IL135-LEAN-AUTHOR",
@@ -12841,7 +12901,7 @@
     134,
     "IL135-LEAN-AUTHOR"
    ],
-   "queuePosition": 435
+   "queuePosition": 437
   },
   {
    "id": "IL136-LEAN-AUTHOR",
@@ -12868,7 +12928,7 @@
     135,
     "IL136-LEAN-AUTHOR"
    ],
-   "queuePosition": 436
+   "queuePosition": 438
   },
   {
    "id": "IL137-LEAN-AUTHOR",
@@ -12895,7 +12955,7 @@
     136,
     "IL137-LEAN-AUTHOR"
    ],
-   "queuePosition": 437
+   "queuePosition": 439
   },
   {
    "id": "IL138-LEAN-AUTHOR",
@@ -12924,7 +12984,7 @@
     137,
     "IL138-LEAN-AUTHOR"
    ],
-   "queuePosition": 438
+   "queuePosition": 440
   },
   {
    "id": "IL139-LEAN-AUTHOR",
@@ -12953,7 +13013,7 @@
     138,
     "IL139-LEAN-AUTHOR"
    ],
-   "queuePosition": 439
+   "queuePosition": 441
   },
   {
    "id": "IL140-LEAN-AUTHOR",
@@ -12980,7 +13040,7 @@
     139,
     "IL140-LEAN-AUTHOR"
    ],
-   "queuePosition": 440
+   "queuePosition": 442
   },
   {
    "id": "IL141-LEAN-AUTHOR",
@@ -13007,7 +13067,7 @@
     140,
     "IL141-LEAN-AUTHOR"
    ],
-   "queuePosition": 441
+   "queuePosition": 443
   },
   {
    "id": "IL143-LEAN-AUTHOR",
@@ -13036,7 +13096,7 @@
     142,
     "IL143-LEAN-AUTHOR"
    ],
-   "queuePosition": 442
+   "queuePosition": 444
   },
   {
    "id": "IL144-LEAN-AUTHOR",
@@ -13065,7 +13125,7 @@
     143,
     "IL144-LEAN-AUTHOR"
    ],
-   "queuePosition": 443
+   "queuePosition": 445
   },
   {
    "id": "IL145-LEAN-AUTHOR",
@@ -13092,7 +13152,7 @@
     144,
     "IL145-LEAN-AUTHOR"
    ],
-   "queuePosition": 444
+   "queuePosition": 446
   },
   {
    "id": "IL146-LEAN-AUTHOR",
@@ -13101,10 +13161,12 @@
    "role": "AUTHOR",
    "batch": "IL146",
    "ids": [
-    "PW-DISC-a044e4e9156076d0"
+    "PW-DISC-a044e4e9156076d0",
+    "PW-DISC-a0800997eb2fed3f"
    ],
    "titles": [
-    "Card dispute analyst"
+    "Card dispute analyst",
+    "Notary"
    ],
    "revision": 1,
    "status": "READY",
@@ -13119,7 +13181,7 @@
     145,
     "IL146-LEAN-AUTHOR"
    ],
-   "queuePosition": 445
+   "queuePosition": 447
   },
   {
    "id": "IL147-LEAN-AUTHOR",
@@ -13146,7 +13208,7 @@
     146,
     "IL147-LEAN-AUTHOR"
    ],
-   "queuePosition": 446
+   "queuePosition": 448
   },
   {
    "id": "IL148-LEAN-AUTHOR",
@@ -13173,7 +13235,7 @@
     147,
     "IL148-LEAN-AUTHOR"
    ],
-   "queuePosition": 447
+   "queuePosition": 449
   },
   {
    "id": "IL149-LEAN-AUTHOR",
@@ -13200,7 +13262,7 @@
     148,
     "IL149-LEAN-AUTHOR"
    ],
-   "queuePosition": 448
+   "queuePosition": 450
   },
   {
    "id": "IL152-LEAN-AUTHOR",
@@ -13209,9 +13271,11 @@
    "role": "AUTHOR",
    "batch": "IL152",
    "ids": [
+    "PW-DISC-a36ca8ab8e4fbd05",
     "PW-DISC-a4704a1ff1687549"
    ],
    "titles": [
+    "Neurosurgeon",
     "Cruise hospitality worker"
    ],
    "revision": 1,
@@ -13227,7 +13291,7 @@
     151,
     "IL152-LEAN-AUTHOR"
    ],
-   "queuePosition": 449
+   "queuePosition": 451
   },
   {
    "id": "IL154-LEAN-AUTHOR",
@@ -13256,7 +13320,7 @@
     153,
     "IL154-LEAN-AUTHOR"
    ],
-   "queuePosition": 450
+   "queuePosition": 452
   },
   {
    "id": "IL155-LEAN-AUTHOR",
@@ -13283,7 +13347,7 @@
     154,
     "IL155-LEAN-AUTHOR"
    ],
-   "queuePosition": 451
+   "queuePosition": 453
   },
   {
    "id": "IL156-LEAN-AUTHOR",
@@ -13312,7 +13376,7 @@
     155,
     "IL156-LEAN-AUTHOR"
    ],
-   "queuePosition": 452
+   "queuePosition": 454
   },
   {
    "id": "IL161-LEAN-AUTHOR",
@@ -13341,7 +13405,7 @@
     160,
     "IL161-LEAN-AUTHOR"
    ],
-   "queuePosition": 453
+   "queuePosition": 455
   },
   {
    "id": "IL162-LEAN-AUTHOR",
@@ -13370,7 +13434,7 @@
     161,
     "IL162-LEAN-AUTHOR"
    ],
-   "queuePosition": 454
+   "queuePosition": 456
   },
   {
    "id": "IL163-LEAN-AUTHOR",
@@ -13397,7 +13461,7 @@
     162,
     "IL163-LEAN-AUTHOR"
    ],
-   "queuePosition": 455
+   "queuePosition": 457
   },
   {
    "id": "IL164-LEAN-AUTHOR",
@@ -13426,7 +13490,7 @@
     163,
     "IL164-LEAN-AUTHOR"
    ],
-   "queuePosition": 456
+   "queuePosition": 458
   },
   {
    "id": "IL165-LEAN-AUTHOR",
@@ -13453,7 +13517,7 @@
     164,
     "IL165-LEAN-AUTHOR"
    ],
-   "queuePosition": 457
+   "queuePosition": 459
   },
   {
    "id": "IL166-LEAN-AUTHOR",
@@ -13480,7 +13544,7 @@
     165,
     "IL166-LEAN-AUTHOR"
    ],
-   "queuePosition": 458
+   "queuePosition": 460
   },
   {
    "id": "IL167-LEAN-AUTHOR",
@@ -13509,7 +13573,7 @@
     166,
     "IL167-LEAN-AUTHOR"
    ],
-   "queuePosition": 459
+   "queuePosition": 461
   },
   {
    "id": "IL168-LEAN-AUTHOR",
@@ -13536,7 +13600,7 @@
     167,
     "IL168-LEAN-AUTHOR"
    ],
-   "queuePosition": 460
+   "queuePosition": 462
   },
   {
    "id": "IL169-LEAN-AUTHOR",
@@ -13563,7 +13627,7 @@
     168,
     "IL169-LEAN-AUTHOR"
    ],
-   "queuePosition": 461
+   "queuePosition": 463
   },
   {
    "id": "IL170-LEAN-AUTHOR",
@@ -13590,7 +13654,7 @@
     169,
     "IL170-LEAN-AUTHOR"
    ],
-   "queuePosition": 462
+   "queuePosition": 464
   },
   {
    "id": "IL171-LEAN-AUTHOR",
@@ -13617,7 +13681,7 @@
     170,
     "IL171-LEAN-AUTHOR"
    ],
-   "queuePosition": 463
+   "queuePosition": 465
   },
   {
    "id": "IL172-LEAN-AUTHOR",
@@ -13644,7 +13708,7 @@
     171,
     "IL172-LEAN-AUTHOR"
    ],
-   "queuePosition": 464
+   "queuePosition": 466
   },
   {
    "id": "IL173-LEAN-AUTHOR",
@@ -13673,7 +13737,7 @@
     172,
     "IL173-LEAN-AUTHOR"
    ],
-   "queuePosition": 465
+   "queuePosition": 467
   },
   {
    "id": "IL174-LEAN-AUTHOR",
@@ -13700,7 +13764,7 @@
     173,
     "IL174-LEAN-AUTHOR"
    ],
-   "queuePosition": 466
+   "queuePosition": 468
   },
   {
    "id": "IL175-LEAN-AUTHOR",
@@ -13727,7 +13791,7 @@
     174,
     "IL175-LEAN-AUTHOR"
    ],
-   "queuePosition": 467
+   "queuePosition": 469
   },
   {
    "id": "IL176-LEAN-AUTHOR",
@@ -13754,7 +13818,7 @@
     175,
     "IL176-LEAN-AUTHOR"
    ],
-   "queuePosition": 468
+   "queuePosition": 470
   },
   {
    "id": "IL177-LEAN-AUTHOR",
@@ -13781,7 +13845,7 @@
     176,
     "IL177-LEAN-AUTHOR"
    ],
-   "queuePosition": 469
+   "queuePosition": 471
   },
   {
    "id": "IL178-LEAN-AUTHOR",
@@ -13810,7 +13874,7 @@
     177,
     "IL178-LEAN-AUTHOR"
    ],
-   "queuePosition": 470
+   "queuePosition": 472
   },
   {
    "id": "IL179-LEAN-AUTHOR",
@@ -13837,7 +13901,7 @@
     178,
     "IL179-LEAN-AUTHOR"
    ],
-   "queuePosition": 471
+   "queuePosition": 473
   },
   {
    "id": "IL180-LEAN-AUTHOR",
@@ -13864,7 +13928,7 @@
     179,
     "IL180-LEAN-AUTHOR"
    ],
-   "queuePosition": 472
+   "queuePosition": 474
   },
   {
    "id": "IL182-LEAN-AUTHOR",
@@ -13893,7 +13957,7 @@
     181,
     "IL182-LEAN-AUTHOR"
    ],
-   "queuePosition": 473
+   "queuePosition": 475
   },
   {
    "id": "IL183-LEAN-AUTHOR",
@@ -13922,7 +13986,7 @@
     182,
     "IL183-LEAN-AUTHOR"
    ],
-   "queuePosition": 474
+   "queuePosition": 476
   },
   {
    "id": "IL185-LEAN-AUTHOR",
@@ -13949,7 +14013,7 @@
     184,
     "IL185-LEAN-AUTHOR"
    ],
-   "queuePosition": 475
+   "queuePosition": 477
   },
   {
    "id": "IL188-LEAN-AUTHOR",
@@ -13978,7 +14042,7 @@
     187,
     "IL188-LEAN-AUTHOR"
    ],
-   "queuePosition": 476
+   "queuePosition": 478
   },
   {
    "id": "IL189-LEAN-AUTHOR",
@@ -14007,7 +14071,7 @@
     188,
     "IL189-LEAN-AUTHOR"
    ],
-   "queuePosition": 477
+   "queuePosition": 479
   },
   {
    "id": "IL190-LEAN-AUTHOR",
@@ -14034,7 +14098,7 @@
     189,
     "IL190-LEAN-AUTHOR"
    ],
-   "queuePosition": 478
+   "queuePosition": 480
   },
   {
    "id": "IL191-LEAN-AUTHOR",
@@ -14063,7 +14127,7 @@
     190,
     "IL191-LEAN-AUTHOR"
    ],
-   "queuePosition": 479
+   "queuePosition": 481
   },
   {
    "id": "IL193-LEAN-AUTHOR",
@@ -14072,10 +14136,12 @@
    "role": "AUTHOR",
    "batch": "IL193",
    "ids": [
-    "PW-DISC-bb223f223e74d1e0"
+    "PW-DISC-bb223f223e74d1e0",
+    "PW-DISC-bb28c53c96f6ef73"
    ],
    "titles": [
-    "Turnaround planner"
+    "Turnaround planner",
+    "Fishing net maker"
    ],
    "revision": 1,
    "status": "READY",
@@ -14090,7 +14156,7 @@
     192,
     "IL193-LEAN-AUTHOR"
    ],
-   "queuePosition": 480
+   "queuePosition": 482
   },
   {
    "id": "IL194-LEAN-AUTHOR",
@@ -14119,7 +14185,7 @@
     193,
     "IL194-LEAN-AUTHOR"
    ],
-   "queuePosition": 481
+   "queuePosition": 483
   },
   {
    "id": "IL195-LEAN-AUTHOR",
@@ -14146,7 +14212,7 @@
     194,
     "IL195-LEAN-AUTHOR"
    ],
-   "queuePosition": 482
+   "queuePosition": 484
   },
   {
    "id": "IL196-LEAN-AUTHOR",
@@ -14175,7 +14241,7 @@
     195,
     "IL196-LEAN-AUTHOR"
    ],
-   "queuePosition": 483
+   "queuePosition": 485
   },
   {
    "id": "IL197-LEAN-AUTHOR",
@@ -14204,7 +14270,7 @@
     196,
     "IL197-LEAN-AUTHOR"
    ],
-   "queuePosition": 484
+   "queuePosition": 486
   },
   {
    "id": "IL198-LEAN-AUTHOR",
@@ -14233,7 +14299,7 @@
     197,
     "IL198-LEAN-AUTHOR"
    ],
-   "queuePosition": 485
+   "queuePosition": 487
   },
   {
    "id": "IL199-LEAN-AUTHOR",
@@ -14260,7 +14326,7 @@
     198,
     "IL199-LEAN-AUTHOR"
    ],
-   "queuePosition": 486
+   "queuePosition": 488
   },
   {
    "id": "IL200-LEAN-AUTHOR",
@@ -14287,7 +14353,7 @@
     199,
     "IL200-LEAN-AUTHOR"
    ],
-   "queuePosition": 487
+   "queuePosition": 489
   },
   {
    "id": "IL201-LEAN-AUTHOR",
@@ -14316,7 +14382,7 @@
     200,
     "IL201-LEAN-AUTHOR"
    ],
-   "queuePosition": 488
+   "queuePosition": 490
   },
   {
    "id": "IL202-LEAN-AUTHOR",
@@ -14345,7 +14411,7 @@
     201,
     "IL202-LEAN-AUTHOR"
    ],
-   "queuePosition": 489
+   "queuePosition": 491
   },
   {
    "id": "IL203-LEAN-AUTHOR",
@@ -14372,7 +14438,7 @@
     202,
     "IL203-LEAN-AUTHOR"
    ],
-   "queuePosition": 490
+   "queuePosition": 492
   },
   {
    "id": "IL204-LEAN-AUTHOR",
@@ -14399,7 +14465,7 @@
     203,
     "IL204-LEAN-AUTHOR"
    ],
-   "queuePosition": 491
+   "queuePosition": 493
   },
   {
    "id": "IL206-LEAN-AUTHOR",
@@ -14428,7 +14494,7 @@
     205,
     "IL206-LEAN-AUTHOR"
    ],
-   "queuePosition": 492
+   "queuePosition": 494
   },
   {
    "id": "IL207-LEAN-AUTHOR",
@@ -14457,7 +14523,7 @@
     206,
     "IL207-LEAN-AUTHOR"
    ],
-   "queuePosition": 493
+   "queuePosition": 495
   },
   {
    "id": "IL208-LEAN-AUTHOR",
@@ -14486,7 +14552,7 @@
     207,
     "IL208-LEAN-AUTHOR"
    ],
-   "queuePosition": 494
+   "queuePosition": 496
   },
   {
    "id": "IL209-LEAN-AUTHOR",
@@ -14515,7 +14581,7 @@
     208,
     "IL209-LEAN-AUTHOR"
    ],
-   "queuePosition": 495
+   "queuePosition": 497
   },
   {
    "id": "IL210-LEAN-AUTHOR",
@@ -14542,7 +14608,7 @@
     209,
     "IL210-LEAN-AUTHOR"
    ],
-   "queuePosition": 496
+   "queuePosition": 498
   },
   {
    "id": "IL211-LEAN-AUTHOR",
@@ -14571,7 +14637,7 @@
     210,
     "IL211-LEAN-AUTHOR"
    ],
-   "queuePosition": 497
+   "queuePosition": 499
   },
   {
    "id": "IL212-LEAN-AUTHOR",
@@ -14598,7 +14664,7 @@
     211,
     "IL212-LEAN-AUTHOR"
    ],
-   "queuePosition": 498
+   "queuePosition": 500
   },
   {
    "id": "IL213-LEAN-AUTHOR",
@@ -14625,7 +14691,7 @@
     212,
     "IL213-LEAN-AUTHOR"
    ],
-   "queuePosition": 499
+   "queuePosition": 501
   },
   {
    "id": "IL214-LEAN-AUTHOR",
@@ -14654,7 +14720,7 @@
     213,
     "IL214-LEAN-AUTHOR"
    ],
-   "queuePosition": 500
+   "queuePosition": 502
   },
   {
    "id": "IL215-LEAN-AUTHOR",
@@ -14681,7 +14747,7 @@
     214,
     "IL215-LEAN-AUTHOR"
    ],
-   "queuePosition": 501
+   "queuePosition": 503
   },
   {
    "id": "IL216-LEAN-AUTHOR",
@@ -14710,7 +14776,7 @@
     215,
     "IL216-LEAN-AUTHOR"
    ],
-   "queuePosition": 502
+   "queuePosition": 504
   },
   {
    "id": "IL217-LEAN-AUTHOR",
@@ -14739,7 +14805,7 @@
     216,
     "IL217-LEAN-AUTHOR"
    ],
-   "queuePosition": 503
+   "queuePosition": 505
   },
   {
    "id": "IL218-LEAN-AUTHOR",
@@ -14768,7 +14834,7 @@
     217,
     "IL218-LEAN-AUTHOR"
    ],
-   "queuePosition": 504
+   "queuePosition": 506
   },
   {
    "id": "IL219-LEAN-AUTHOR",
@@ -14797,7 +14863,7 @@
     218,
     "IL219-LEAN-AUTHOR"
    ],
-   "queuePosition": 505
+   "queuePosition": 507
   },
   {
    "id": "IL220-LEAN-AUTHOR",
@@ -14826,7 +14892,7 @@
     219,
     "IL220-LEAN-AUTHOR"
    ],
-   "queuePosition": 506
+   "queuePosition": 508
   },
   {
    "id": "IL221-LEAN-AUTHOR",
@@ -14853,7 +14919,7 @@
     220,
     "IL221-LEAN-AUTHOR"
    ],
-   "queuePosition": 507
+   "queuePosition": 509
   },
   {
    "id": "IL223-LEAN-AUTHOR",
@@ -14880,7 +14946,7 @@
     222,
     "IL223-LEAN-AUTHOR"
    ],
-   "queuePosition": 508
+   "queuePosition": 510
   },
   {
    "id": "IL224-LEAN-AUTHOR",
@@ -14907,7 +14973,7 @@
     223,
     "IL224-LEAN-AUTHOR"
    ],
-   "queuePosition": 509
+   "queuePosition": 511
   },
   {
    "id": "IL225-LEAN-AUTHOR",
@@ -14936,7 +15002,7 @@
     224,
     "IL225-LEAN-AUTHOR"
    ],
-   "queuePosition": 510
+   "queuePosition": 512
   },
   {
    "id": "IL226-LEAN-AUTHOR",
@@ -14965,7 +15031,7 @@
     225,
     "IL226-LEAN-AUTHOR"
    ],
-   "queuePosition": 511
+   "queuePosition": 513
   },
   {
    "id": "IL227-LEAN-AUTHOR",
@@ -14994,7 +15060,7 @@
     226,
     "IL227-LEAN-AUTHOR"
    ],
-   "queuePosition": 512
+   "queuePosition": 514
   },
   {
    "id": "IL229-LEAN-AUTHOR",
@@ -15023,7 +15089,7 @@
     228,
     "IL229-LEAN-AUTHOR"
    ],
-   "queuePosition": 513
+   "queuePosition": 515
   },
   {
    "id": "IL230-LEAN-AUTHOR",
@@ -15052,7 +15118,7 @@
     229,
     "IL230-LEAN-AUTHOR"
    ],
-   "queuePosition": 514
+   "queuePosition": 516
   },
   {
    "id": "IL232-LEAN-AUTHOR",
@@ -15079,7 +15145,7 @@
     231,
     "IL232-LEAN-AUTHOR"
    ],
-   "queuePosition": 515
+   "queuePosition": 517
   },
   {
    "id": "IL233-LEAN-AUTHOR",
@@ -15108,7 +15174,7 @@
     232,
     "IL233-LEAN-AUTHOR"
    ],
-   "queuePosition": 516
+   "queuePosition": 518
   },
   {
    "id": "IL236-LEAN-AUTHOR",
@@ -15137,7 +15203,7 @@
     235,
     "IL236-LEAN-AUTHOR"
    ],
-   "queuePosition": 517
+   "queuePosition": 519
   },
   {
    "id": "IL237-LEAN-AUTHOR",
@@ -15164,7 +15230,7 @@
     236,
     "IL237-LEAN-AUTHOR"
    ],
-   "queuePosition": 518
+   "queuePosition": 520
   },
   {
    "id": "IL238-LEAN-AUTHOR",
@@ -15191,7 +15257,7 @@
     237,
     "IL238-LEAN-AUTHOR"
    ],
-   "queuePosition": 519
+   "queuePosition": 521
   },
   {
    "id": "IL239-LEAN-AUTHOR",
@@ -15220,7 +15286,7 @@
     238,
     "IL239-LEAN-AUTHOR"
    ],
-   "queuePosition": 520
+   "queuePosition": 522
   },
   {
    "id": "IL240-LEAN-AUTHOR",
@@ -15247,7 +15313,7 @@
     239,
     "IL240-LEAN-AUTHOR"
    ],
-   "queuePosition": 521
+   "queuePosition": 523
   },
   {
    "id": "IL242-LEAN-AUTHOR",
@@ -15274,7 +15340,7 @@
     241,
     "IL242-LEAN-AUTHOR"
    ],
-   "queuePosition": 522
+   "queuePosition": 524
   },
   {
    "id": "IL243-LEAN-AUTHOR",
@@ -15303,7 +15369,7 @@
     242,
     "IL243-LEAN-AUTHOR"
    ],
-   "queuePosition": 523
+   "queuePosition": 525
   },
   {
    "id": "IL244-LEAN-AUTHOR",
@@ -15332,7 +15398,7 @@
     243,
     "IL244-LEAN-AUTHOR"
    ],
-   "queuePosition": 524
+   "queuePosition": 526
   },
   {
    "id": "IL245-LEAN-AUTHOR",
@@ -15359,7 +15425,7 @@
     244,
     "IL245-LEAN-AUTHOR"
    ],
-   "queuePosition": 525
+   "queuePosition": 527
   },
   {
    "id": "IL246-LEAN-AUTHOR",
@@ -15386,7 +15452,7 @@
     245,
     "IL246-LEAN-AUTHOR"
    ],
-   "queuePosition": 526
+   "queuePosition": 528
   },
   {
    "id": "IL247-LEAN-AUTHOR",
@@ -15413,7 +15479,7 @@
     246,
     "IL247-LEAN-AUTHOR"
    ],
-   "queuePosition": 527
+   "queuePosition": 529
   },
   {
    "id": "IL248-LEAN-AUTHOR",
@@ -15442,7 +15508,7 @@
     247,
     "IL248-LEAN-AUTHOR"
    ],
-   "queuePosition": 528
+   "queuePosition": 530
   },
   {
    "id": "IL249-LEAN-AUTHOR",
@@ -15469,7 +15535,7 @@
     248,
     "IL249-LEAN-AUTHOR"
    ],
-   "queuePosition": 529
+   "queuePosition": 531
   },
   {
    "id": "IL251-LEAN-AUTHOR",
@@ -15498,7 +15564,7 @@
     250,
     "IL251-LEAN-AUTHOR"
    ],
-   "queuePosition": 530
+   "queuePosition": 532
   },
   {
    "id": "IL252-LEAN-AUTHOR",
@@ -15527,7 +15593,7 @@
     251,
     "IL252-LEAN-AUTHOR"
    ],
-   "queuePosition": 531
+   "queuePosition": 533
   },
   {
    "id": "IL253-LEAN-AUTHOR",
@@ -15556,7 +15622,7 @@
     252,
     "IL253-LEAN-AUTHOR"
    ],
-   "queuePosition": 532
+   "queuePosition": 534
   },
   {
    "id": "IL254-LEAN-AUTHOR",
@@ -15585,7 +15651,7 @@
     253,
     "IL254-LEAN-AUTHOR"
    ],
-   "queuePosition": 533
+   "queuePosition": 535
   },
   {
    "id": "IL255-LEAN-AUTHOR",
@@ -15612,7 +15678,7 @@
     254,
     "IL255-LEAN-AUTHOR"
    ],
-   "queuePosition": 534
+   "queuePosition": 536
   },
   {
    "id": "IL257-LEAN-AUTHOR",
@@ -15641,7 +15707,7 @@
     256,
     "IL257-LEAN-AUTHOR"
    ],
-   "queuePosition": 535
+   "queuePosition": 537
   },
   {
    "id": "IL258-LEAN-AUTHOR",
@@ -15668,7 +15734,7 @@
     257,
     "IL258-LEAN-AUTHOR"
    ],
-   "queuePosition": 536
+   "queuePosition": 538
   },
   {
    "id": "IL259-LEAN-AUTHOR",
@@ -15695,7 +15761,7 @@
     258,
     "IL259-LEAN-AUTHOR"
    ],
-   "queuePosition": 537
+   "queuePosition": 539
   },
   {
    "id": "IL260-LEAN-AUTHOR",
@@ -15724,7 +15790,7 @@
     259,
     "IL260-LEAN-AUTHOR"
    ],
-   "queuePosition": 538
+   "queuePosition": 540
   },
   {
    "id": "IL261-LEAN-AUTHOR",
@@ -15753,7 +15819,7 @@
     260,
     "IL261-LEAN-AUTHOR"
    ],
-   "queuePosition": 539
+   "queuePosition": 541
   },
   {
    "id": "IL262-LEAN-AUTHOR",
@@ -15780,7 +15846,7 @@
     261,
     "IL262-LEAN-AUTHOR"
    ],
-   "queuePosition": 540
+   "queuePosition": 542
   },
   {
    "id": "IL263-LEAN-AUTHOR",
@@ -15807,7 +15873,7 @@
     262,
     "IL263-LEAN-AUTHOR"
    ],
-   "queuePosition": 541
+   "queuePosition": 543
   },
   {
    "id": "IL264-LEAN-AUTHOR",
@@ -15834,7 +15900,7 @@
     263,
     "IL264-LEAN-AUTHOR"
    ],
-   "queuePosition": 542
+   "queuePosition": 544
   },
   {
    "id": "IL265-LEAN-AUTHOR",
@@ -15861,7 +15927,7 @@
     264,
     "IL265-LEAN-AUTHOR"
    ],
-   "queuePosition": 543
+   "queuePosition": 545
   },
   {
    "id": "IL267-LEAN-AUTHOR",
@@ -15888,7 +15954,7 @@
     266,
     "IL267-LEAN-AUTHOR"
    ],
-   "queuePosition": 544
+   "queuePosition": 546
   },
   {
    "id": "IL268-LEAN-AUTHOR",
@@ -15917,7 +15983,7 @@
     267,
     "IL268-LEAN-AUTHOR"
    ],
-   "queuePosition": 545
+   "queuePosition": 547
   },
   {
    "id": "IL269-LEAN-AUTHOR",
@@ -15944,7 +16010,7 @@
     268,
     "IL269-LEAN-AUTHOR"
    ],
-   "queuePosition": 546
+   "queuePosition": 548
   },
   {
    "id": "IL270-LEAN-AUTHOR",
@@ -15973,7 +16039,7 @@
     269,
     "IL270-LEAN-AUTHOR"
    ],
-   "queuePosition": 547
+   "queuePosition": 549
   },
   {
    "id": "IL271-LEAN-AUTHOR",
@@ -16000,7 +16066,7 @@
     270,
     "IL271-LEAN-AUTHOR"
    ],
-   "queuePosition": 548
+   "queuePosition": 550
   },
   {
    "id": "IL272-LEAN-AUTHOR",
@@ -16027,7 +16093,7 @@
     271,
     "IL272-LEAN-AUTHOR"
    ],
-   "queuePosition": 549
+   "queuePosition": 551
   },
   {
    "id": "IL273-LEAN-AUTHOR",
@@ -16056,7 +16122,7 @@
     272,
     "IL273-LEAN-AUTHOR"
    ],
-   "queuePosition": 550
+   "queuePosition": 552
   },
   {
    "id": "IL274-LEAN-AUTHOR",
@@ -16085,7 +16151,7 @@
     273,
     "IL274-LEAN-AUTHOR"
    ],
-   "queuePosition": 551
+   "queuePosition": 553
   },
   {
    "id": "IL275-LEAN-AUTHOR",
@@ -16114,7 +16180,7 @@
     274,
     "IL275-LEAN-AUTHOR"
    ],
-   "queuePosition": 552
+   "queuePosition": 554
   },
   {
    "id": "IL276-LEAN-AUTHOR",
@@ -16143,7 +16209,7 @@
     275,
     "IL276-LEAN-AUTHOR"
    ],
-   "queuePosition": 553
+   "queuePosition": 555
   },
   {
    "id": "IL277-LEAN-AUTHOR",
@@ -16170,7 +16236,7 @@
     276,
     "IL277-LEAN-AUTHOR"
    ],
-   "queuePosition": 554
+   "queuePosition": 556
   },
   {
    "id": "IL278-LEAN-AUTHOR",
@@ -16199,7 +16265,7 @@
     277,
     "IL278-LEAN-AUTHOR"
    ],
-   "queuePosition": 555
+   "queuePosition": 557
   },
   {
    "id": "IL279-LEAN-AUTHOR",
@@ -16226,7 +16292,7 @@
     278,
     "IL279-LEAN-AUTHOR"
    ],
-   "queuePosition": 556
+   "queuePosition": 558
   },
   {
    "id": "IL280-LEAN-AUTHOR",
@@ -16253,7 +16319,7 @@
     279,
     "IL280-LEAN-AUTHOR"
    ],
-   "queuePosition": 557
+   "queuePosition": 559
   },
   {
    "id": "IL282-LEAN-AUTHOR",
@@ -16280,7 +16346,7 @@
     281,
     "IL282-LEAN-AUTHOR"
    ],
-   "queuePosition": 558
+   "queuePosition": 560
   },
   {
    "id": "IL283-LEAN-AUTHOR",
@@ -16309,7 +16375,7 @@
     282,
     "IL283-LEAN-AUTHOR"
    ],
-   "queuePosition": 559
+   "queuePosition": 561
   },
   {
    "id": "IL284-LEAN-AUTHOR",
@@ -16318,9 +16384,11 @@
    "role": "AUTHOR",
    "batch": "IL284",
    "ids": [
+    "PW-DISC-df885ca8c094d365",
     "PW-DISC-df89eca9a07dd1a7"
    ],
    "titles": [
+    "Vascular surgeon",
     "Ship chandler"
    ],
    "revision": 1,
@@ -16336,7 +16404,7 @@
     283,
     "IL284-LEAN-AUTHOR"
    ],
-   "queuePosition": 560
+   "queuePosition": 562
   },
   {
    "id": "IL286-LEAN-AUTHOR",
@@ -16365,7 +16433,7 @@
     285,
     "IL286-LEAN-AUTHOR"
    ],
-   "queuePosition": 561
+   "queuePosition": 563
   },
   {
    "id": "IL287-LEAN-AUTHOR",
@@ -16394,7 +16462,7 @@
     286,
     "IL287-LEAN-AUTHOR"
    ],
-   "queuePosition": 562
+   "queuePosition": 564
   },
   {
    "id": "IL288-LEAN-AUTHOR",
@@ -16423,7 +16491,7 @@
     287,
     "IL288-LEAN-AUTHOR"
    ],
-   "queuePosition": 563
+   "queuePosition": 565
   },
   {
    "id": "IL289-LEAN-AUTHOR",
@@ -16450,7 +16518,7 @@
     288,
     "IL289-LEAN-AUTHOR"
    ],
-   "queuePosition": 564
+   "queuePosition": 566
   },
   {
    "id": "IL290-LEAN-AUTHOR",
@@ -16477,7 +16545,7 @@
     289,
     "IL290-LEAN-AUTHOR"
    ],
-   "queuePosition": 565
+   "queuePosition": 567
   },
   {
    "id": "IL291-LEAN-AUTHOR",
@@ -16506,7 +16574,7 @@
     290,
     "IL291-LEAN-AUTHOR"
    ],
-   "queuePosition": 566
+   "queuePosition": 568
   },
   {
    "id": "IL292-LEAN-AUTHOR",
@@ -16533,7 +16601,7 @@
     291,
     "IL292-LEAN-AUTHOR"
    ],
-   "queuePosition": 567
+   "queuePosition": 569
   },
   {
    "id": "IL293-LEAN-AUTHOR",
@@ -16560,7 +16628,7 @@
     292,
     "IL293-LEAN-AUTHOR"
    ],
-   "queuePosition": 568
+   "queuePosition": 570
   },
   {
    "id": "IL294-LEAN-AUTHOR",
@@ -16587,7 +16655,7 @@
     293,
     "IL294-LEAN-AUTHOR"
    ],
-   "queuePosition": 569
+   "queuePosition": 571
   },
   {
    "id": "IL295-LEAN-AUTHOR",
@@ -16614,7 +16682,7 @@
     294,
     "IL295-LEAN-AUTHOR"
    ],
-   "queuePosition": 570
+   "queuePosition": 572
   },
   {
    "id": "IL296-LEAN-AUTHOR",
@@ -16643,7 +16711,7 @@
     295,
     "IL296-LEAN-AUTHOR"
    ],
-   "queuePosition": 571
+   "queuePosition": 573
   },
   {
    "id": "IL297-LEAN-AUTHOR",
@@ -16672,7 +16740,7 @@
     296,
     "IL297-LEAN-AUTHOR"
    ],
-   "queuePosition": 572
+   "queuePosition": 574
   },
   {
    "id": "IL298-LEAN-AUTHOR",
@@ -16701,7 +16769,7 @@
     297,
     "IL298-LEAN-AUTHOR"
    ],
-   "queuePosition": 573
+   "queuePosition": 575
   },
   {
    "id": "IL299-LEAN-AUTHOR",
@@ -16730,7 +16798,7 @@
     298,
     "IL299-LEAN-AUTHOR"
    ],
-   "queuePosition": 574
+   "queuePosition": 576
   },
   {
    "id": "IL300-LEAN-AUTHOR",
@@ -16757,7 +16825,7 @@
     299,
     "IL300-LEAN-AUTHOR"
    ],
-   "queuePosition": 575
+   "queuePosition": 577
   },
   {
    "id": "IL301-LEAN-AUTHOR",
@@ -16786,7 +16854,7 @@
     300,
     "IL301-LEAN-AUTHOR"
    ],
-   "queuePosition": 576
+   "queuePosition": 578
   },
   {
    "id": "IL302-LEAN-AUTHOR",
@@ -16815,7 +16883,7 @@
     301,
     "IL302-LEAN-AUTHOR"
    ],
-   "queuePosition": 577
+   "queuePosition": 579
   },
   {
    "id": "IL303-LEAN-AUTHOR",
@@ -16842,7 +16910,7 @@
     302,
     "IL303-LEAN-AUTHOR"
    ],
-   "queuePosition": 578
+   "queuePosition": 580
   },
   {
    "id": "IL304-LEAN-AUTHOR",
@@ -16871,7 +16939,7 @@
     303,
     "IL304-LEAN-AUTHOR"
    ],
-   "queuePosition": 579
+   "queuePosition": 581
   },
   {
    "id": "IL305-LEAN-AUTHOR",
@@ -16900,7 +16968,7 @@
     304,
     "IL305-LEAN-AUTHOR"
    ],
-   "queuePosition": 580
+   "queuePosition": 582
   },
   {
    "id": "IL306-LEAN-AUTHOR",
@@ -16927,7 +16995,7 @@
     305,
     "IL306-LEAN-AUTHOR"
    ],
-   "queuePosition": 581
+   "queuePosition": 583
   },
   {
    "id": "IL307-LEAN-AUTHOR",
@@ -16954,7 +17022,7 @@
     306,
     "IL307-LEAN-AUTHOR"
    ],
-   "queuePosition": 582
+   "queuePosition": 584
   },
   {
    "id": "IL308-LEAN-AUTHOR",
@@ -16981,7 +17049,7 @@
     307,
     "IL308-LEAN-AUTHOR"
    ],
-   "queuePosition": 583
+   "queuePosition": 585
   },
   {
    "id": "IL310-LEAN-AUTHOR",
@@ -17008,7 +17076,7 @@
     309,
     "IL310-LEAN-AUTHOR"
    ],
-   "queuePosition": 584
+   "queuePosition": 586
   },
   {
    "id": "IL311-LEAN-AUTHOR",
@@ -17035,7 +17103,7 @@
     310,
     "IL311-LEAN-AUTHOR"
    ],
-   "queuePosition": 585
+   "queuePosition": 587
   },
   {
    "id": "IL313-LEAN-AUTHOR",
@@ -17062,7 +17130,7 @@
     312,
     "IL313-LEAN-AUTHOR"
    ],
-   "queuePosition": 586
+   "queuePosition": 588
   },
   {
    "id": "IL316-LEAN-AUTHOR",
@@ -17089,7 +17157,7 @@
     315,
     "IL316-LEAN-AUTHOR"
    ],
-   "queuePosition": 587
+   "queuePosition": 589
   },
   {
    "id": "IL317-LEAN-AUTHOR",
@@ -17118,7 +17186,7 @@
     316,
     "IL317-LEAN-AUTHOR"
    ],
-   "queuePosition": 588
+   "queuePosition": 590
   },
   {
    "id": "IL318-LEAN-AUTHOR",
@@ -17145,7 +17213,7 @@
     317,
     "IL318-LEAN-AUTHOR"
    ],
-   "queuePosition": 589
+   "queuePosition": 591
   },
   {
    "id": "IL320-LEAN-AUTHOR",
@@ -17174,7 +17242,7 @@
     319,
     "IL320-LEAN-AUTHOR"
    ],
-   "queuePosition": 590
+   "queuePosition": 592
   },
   {
    "id": "IL321-LEAN-AUTHOR",
@@ -17201,7 +17269,7 @@
     320,
     "IL321-LEAN-AUTHOR"
    ],
-   "queuePosition": 591
+   "queuePosition": 593
   },
   {
    "id": "IL322-LEAN-AUTHOR",
@@ -17230,7 +17298,7 @@
     321,
     "IL322-LEAN-AUTHOR"
    ],
-   "queuePosition": 592
+   "queuePosition": 594
   },
   {
    "id": "IL324-LEAN-AUTHOR",
@@ -17259,7 +17327,7 @@
     323,
     "IL324-LEAN-AUTHOR"
    ],
-   "queuePosition": 593
+   "queuePosition": 595
   },
   {
    "id": "IL325-LEAN-AUTHOR",
@@ -17286,7 +17354,7 @@
     324,
     "IL325-LEAN-AUTHOR"
    ],
-   "queuePosition": 594
+   "queuePosition": 596
   },
   {
    "id": "IL326-LEAN-AUTHOR",
@@ -17315,7 +17383,7 @@
     325,
     "IL326-LEAN-AUTHOR"
    ],
-   "queuePosition": 595
+   "queuePosition": 597
   },
   {
    "id": "IL328-LEAN-AUTHOR",
@@ -17344,7 +17412,7 @@
     327,
     "IL328-LEAN-AUTHOR"
    ],
-   "queuePosition": 596
+   "queuePosition": 598
   },
   {
    "id": "IL329-LEAN-AUTHOR",
@@ -17373,7 +17441,34 @@
     328,
     "IL329-LEAN-AUTHOR"
    ],
-   "queuePosition": 597
+   "queuePosition": 599
+  },
+  {
+   "id": "IL330-LEAN-AUTHOR",
+   "class": "lean-ingest",
+   "kind": "lean",
+   "role": "AUTHOR",
+   "batch": "IL330",
+   "ids": [
+    "PW-DISC-f5120805be528dbf"
+   ],
+   "titles": [
+    "Data centre technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [],
+   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch) (reviewed NEEDS_DOSSIER labels of scope/ingest/IG330.json, LC-D72j)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    4,
+    3,
+    329,
+    "IL330-LEAN-AUTHOR"
+   ],
+   "queuePosition": 600
   },
   {
    "id": "IL331-LEAN-AUTHOR",
@@ -17402,7 +17497,7 @@
     330,
     "IL331-LEAN-AUTHOR"
    ],
-   "queuePosition": 598
+   "queuePosition": 601
   },
   {
    "id": "IL332-LEAN-AUTHOR",
@@ -17431,7 +17526,7 @@
     331,
     "IL332-LEAN-AUTHOR"
    ],
-   "queuePosition": 599
+   "queuePosition": 602
   },
   {
    "id": "IL333-LEAN-AUTHOR",
@@ -17458,7 +17553,7 @@
     332,
     "IL333-LEAN-AUTHOR"
    ],
-   "queuePosition": 600
+   "queuePosition": 603
   },
   {
    "id": "IL335-LEAN-AUTHOR",
@@ -17485,7 +17580,7 @@
     334,
     "IL335-LEAN-AUTHOR"
    ],
-   "queuePosition": 601
+   "queuePosition": 604
   },
   {
    "id": "IL337-LEAN-AUTHOR",
@@ -17514,7 +17609,7 @@
     336,
     "IL337-LEAN-AUTHOR"
    ],
-   "queuePosition": 602
+   "queuePosition": 605
   },
   {
    "id": "IL338-LEAN-AUTHOR",
@@ -17541,7 +17636,7 @@
     337,
     "IL338-LEAN-AUTHOR"
    ],
-   "queuePosition": 603
+   "queuePosition": 606
   },
   {
    "id": "IL340-LEAN-AUTHOR",
@@ -17570,7 +17665,7 @@
     339,
     "IL340-LEAN-AUTHOR"
    ],
-   "queuePosition": 604
+   "queuePosition": 607
   },
   {
    "id": "IL341-LEAN-AUTHOR",
@@ -17597,7 +17692,7 @@
     340,
     "IL341-LEAN-AUTHOR"
    ],
-   "queuePosition": 605
+   "queuePosition": 608
   },
   {
    "id": "IL342-LEAN-AUTHOR",
@@ -17624,7 +17719,7 @@
     341,
     "IL342-LEAN-AUTHOR"
    ],
-   "queuePosition": 606
+   "queuePosition": 609
   },
   {
    "id": "IL343-LEAN-AUTHOR",
@@ -17653,7 +17748,7 @@
     342,
     "IL343-LEAN-AUTHOR"
    ],
-   "queuePosition": 607
+   "queuePosition": 610
   },
   {
    "id": "IL344-LEAN-AUTHOR",
@@ -17680,7 +17775,7 @@
     343,
     "IL344-LEAN-AUTHOR"
    ],
-   "queuePosition": 608
+   "queuePosition": 611
   },
   {
    "id": "IL345-LEAN-AUTHOR",
@@ -17709,7 +17804,7 @@
     344,
     "IL345-LEAN-AUTHOR"
    ],
-   "queuePosition": 609
+   "queuePosition": 612
   },
   {
    "id": "IL346-LEAN-AUTHOR",
@@ -17738,7 +17833,7 @@
     345,
     "IL346-LEAN-AUTHOR"
    ],
-   "queuePosition": 610
+   "queuePosition": 613
   },
   {
    "id": "IL347-LEAN-AUTHOR",
@@ -17765,7 +17860,7 @@
     346,
     "IL347-LEAN-AUTHOR"
    ],
-   "queuePosition": 611
+   "queuePosition": 614
   },
   {
    "id": "IL349-LEAN-AUTHOR",
@@ -17792,7 +17887,7 @@
     348,
     "IL349-LEAN-AUTHOR"
    ],
-   "queuePosition": 612
+   "queuePosition": 615
   },
   {
    "id": "IL350-LEAN-AUTHOR",
@@ -17821,7 +17916,7 @@
     349,
     "IL350-LEAN-AUTHOR"
    ],
-   "queuePosition": 613
+   "queuePosition": 616
   },
   {
    "id": "IL351-LEAN-AUTHOR",
@@ -17850,7 +17945,7 @@
     350,
     "IL351-LEAN-AUTHOR"
    ],
-   "queuePosition": 614
+   "queuePosition": 617
   },
   {
    "id": "IL352-LEAN-AUTHOR",
@@ -17859,10 +17954,12 @@
    "role": "AUTHOR",
    "batch": "IL352",
    "ids": [
-    "PW-DISC-fce89f77d74a5e88"
+    "PW-DISC-fce89f77d74a5e88",
+    "PW-DISC-fd6e249d141d3697"
    ],
    "titles": [
-    "Seed quality inspector"
+    "Seed quality inspector",
+    "Wig maker"
    ],
    "revision": 1,
    "status": "READY",
@@ -17877,7 +17974,7 @@
     351,
     "IL352-LEAN-AUTHOR"
    ],
-   "queuePosition": 615
+   "queuePosition": 618
   },
   {
    "id": "IL354-LEAN-AUTHOR",
@@ -17906,7 +18003,7 @@
     353,
     "IL354-LEAN-AUTHOR"
    ],
-   "queuePosition": 616
+   "queuePosition": 619
   },
   {
    "id": "IL355-LEAN-AUTHOR",
@@ -17935,7 +18032,7 @@
     354,
     "IL355-LEAN-AUTHOR"
    ],
-   "queuePosition": 617
+   "queuePosition": 620
   },
   {
    "id": "IL356-LEAN-AUTHOR",
@@ -17964,7 +18061,7 @@
     355,
     "IL356-LEAN-AUTHOR"
    ],
-   "queuePosition": 618
+   "queuePosition": 621
   },
   {
    "id": "IL357-LEAN-AUTHOR",
@@ -17993,7 +18090,7 @@
     356,
     "IL357-LEAN-AUTHOR"
    ],
-   "queuePosition": 619
+   "queuePosition": 622
   },
   {
    "id": "IL358-LEAN-AUTHOR",
@@ -18022,7 +18119,7 @@
     357,
     "IL358-LEAN-AUTHOR"
    ],
-   "queuePosition": 620
+   "queuePosition": 623
   },
   {
    "id": "IL359-LEAN-AUTHOR",
@@ -18051,132 +18148,7 @@
     358,
     "IL359-LEAN-AUTHOR"
    ],
-   "queuePosition": 621
-  },
-  {
-   "id": "GALIAS-06D3656B9071A72B",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-06d3656b9071a72b",
-   "ids": [
-    "PW-DISC-06d3656b9071a72b"
-   ],
-   "titles": [
-    "Otolaryngologist"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG014.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-06D3656B9071A72B"
-   ],
-   "queuePosition": 622
-  },
-  {
-   "id": "GALIAS-0779D000F87AD568",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-0779d000f87ad568",
-   "ids": [
-    "PW-DISC-0779d000f87ad568"
-   ],
-   "titles": [
-    "School registrar"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG016.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-0779D000F87AD568"
-   ],
-   "queuePosition": 623
-  },
-  {
-   "id": "GALIAS-3654780A158F0B00",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-3654780a158f0b00",
-   "ids": [
-    "PW-DISC-3654780a158f0b00"
-   ],
-   "titles": [
-    "Nephrologist"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG117.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-3654780A158F0B00"
-   ],
    "queuePosition": 624
-  },
-  {
-   "id": "GALIAS-3BBBF202B2EDBBA8",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-3bbbf202b2edbba8",
-   "ids": [
-    "PW-DISC-3bbbf202b2edbba8"
-   ],
-   "titles": [
-    "Tattoo artist"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG127.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-3BBBF202B2EDBBA8"
-   ],
-   "queuePosition": 625
-  },
-  {
-   "id": "GALIAS-6E4C33E1A520C617",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-6e4c33e1a520c617",
-   "ids": [
-    "PW-DISC-6e4c33e1a520c617"
-   ],
-   "titles": [
-    "Sailmaker"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG130.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-6E4C33E1A520C617"
-   ],
-   "queuePosition": 626
   },
   {
    "id": "GALIAS-9D2884D68A5DB49C",
@@ -18201,157 +18173,7 @@
     0,
     "GALIAS-9D2884D68A5DB49C"
    ],
-   "queuePosition": 627
-  },
-  {
-   "id": "GALIAS-A0800997EB2FED3F",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-a0800997eb2fed3f",
-   "ids": [
-    "PW-DISC-a0800997eb2fed3f"
-   ],
-   "titles": [
-    "Notary"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG146.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-A0800997EB2FED3F"
-   ],
-   "queuePosition": 628
-  },
-  {
-   "id": "GALIAS-A36CA8AB8E4FBD05",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-a36ca8ab8e4fbd05",
-   "ids": [
-    "PW-DISC-a36ca8ab8e4fbd05"
-   ],
-   "titles": [
-    "Neurosurgeon"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG152.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-A36CA8AB8E4FBD05"
-   ],
-   "queuePosition": 629
-  },
-  {
-   "id": "GALIAS-BB28C53C96F6EF73",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-bb28c53c96f6ef73",
-   "ids": [
-    "PW-DISC-bb28c53c96f6ef73"
-   ],
-   "titles": [
-    "Fishing net maker"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG193.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-BB28C53C96F6EF73"
-   ],
-   "queuePosition": 630
-  },
-  {
-   "id": "GALIAS-DF885CA8C094D365",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-df885ca8c094d365",
-   "ids": [
-    "PW-DISC-df885ca8c094d365"
-   ],
-   "titles": [
-    "Vascular surgeon"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG284.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-DF885CA8C094D365"
-   ],
-   "queuePosition": 631
-  },
-  {
-   "id": "GALIAS-F5120805BE528DBF",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-f5120805be528dbf",
-   "ids": [
-    "PW-DISC-f5120805be528dbf"
-   ],
-   "titles": [
-    "Data centre technician"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG330.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-F5120805BE528DBF"
-   ],
-   "queuePosition": 632
-  },
-  {
-   "id": "GALIAS-FD6E249D141D3697",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-fd6e249d141d3697",
-   "ids": [
-    "PW-DISC-fd6e249d141d3697"
-   ],
-   "titles": [
-    "Wig maker"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW in scope/ingest/IG352.json: an owner question (alias of an LC-D66a alias, or an anchor excluded for v1)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-FD6E249D141D3697"
-   ],
-   "queuePosition": 633
+   "queuePosition": 625
   }
  ],
  "problems": []
