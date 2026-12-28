@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG264-INGEST",
+ "ingestBatch": "IG264",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG264",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d9e07e128e4d77bd",
+   "title": "Social worker",
+   "onetCode": "21-1021.00",
+   "onetTitle": "Child, Family, and School Social Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Social Worker' word for word under 21-1021.00 (job_titles.csv:10313), 21-1022.00 (job_titles.csv:10371), 21-1023.00 (job_titles.csv:10422), 21-1029.00 (job_titles.csv:10486), 21-1099.00 (job_titles.csv:10759). Tasks read: Task 235 'Interview clients individually, in families, or in groups, assessing their situations, capabilities, and problems to determine what services are required to meet their needs' (task_statements.csv:5566); Task 241 'Develop and review service plans in consultation with clients and perform follow-ups assessing the quantity and quality of services provided' (task_statements.csv:5568); Task 245 'Refer clients to community resources for services, such as job placement, debt counseling, legal aid, housing, medical treatment, or financial assistance, and provide concrete information, such as where to go and how to apply' (task_statements.csv:5573); Task 237 'Maintain case history records and prepare reports' (task_statements.csv:5565). The queue gives no draft code.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The codes are children and families, health care, mental health and residual. The dossier must cover what all share: assessing need and risk, planning help, protecting people under the law, and the protected title and licence in many countries."
+  },
+  {
+   "id": "PW-DISC-d9e69ad1395b1f5b",
+   "title": "Quality assurance automation engineer",
+   "onetCode": "15-1253.00",
+   "onetTitle": "Software Quality Assurance Analysts and Testers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Quality Assurance Automation Engineer (QA Automation Engineer)' (job_titles.csv:5023) under this code; the only other code is 17-2112.02 Validation Engineers ('Quality Assurance Automation Engineer (QA Automation Engineer)' (job_titles.csv:6527)). Tasks read: Task 14638 'Design test plans, scenarios, scripts, or procedures' (task_statements.csv:2487); Task 14640 'Develop testing programs that address areas such as database impacts, software scenarios, regression testing, negative testing, error or bug retests, or usability' (task_statements.csv:2486); Task 14652 'Install, maintain, or use software testing programs' (task_statements.csv:2490); Task 14642 'Identify, analyze, and document problems with program function, output, online screen, or content' (task_statements.csv:2484); Task 14641 'Document software defects, using a bug tracking system, and report defects to software developers' (task_statements.csv:2485); Task 14639 'Test system modifications to prepare for implementation' (task_statements.csv:2491). The queue gives no draft code. Exact: writing test scripts and running test software are stated."
+  }
+ ]
+}

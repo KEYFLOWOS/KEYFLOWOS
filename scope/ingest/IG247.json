@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG247-INGEST",
+ "ingestBatch": "IG247",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG247",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d1ffbe00c81d0fb0",
+   "title": "Disaster relief coordinator",
+   "onetCode": "11-9161.00",
+   "onetTitle": "Emergency Management Directors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Disaster Response Director' (job_titles.csv:1797) under this code only. Tasks read: Task 7257 'Coordinate disaster response or crisis management activities, such as ordering evacuations, opening public shelters, and implementing special needs plans and programs' (task_statements.csv:989); Task 7260 'Prepare emergency situation status reports that describe response and recovery efforts, needs, and preliminary damage assessments' (task_statements.csv:990); Task 7266 'Collaborate with other officials to prepare and analyze damage assessments following disasters or emergencies' (task_statements.csv:994); Task 7258 'Develop and maintain liaisons with municipalities, county departments, and similar entities to facilitate plan development, response effort coordination, and exchanges of personnel and equipment' (task_statements.csv:988). The queue gives no draft code. Narrower: help to the people hit.",
+   "aliasRefused": "The anchor mostly plans for a public authority, and none of the anchor's 23 task statements names food, tents or gifts. Finding who needs what, buying, moving and sharing out food, water and shelter, running volunteers and donations, fair lists and working beside other agencies are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-d20e73bd504b2abd",
+   "title": "Tower maintenance technician",
+   "onetCode": "49-2021.00",
+   "onetTitle": "Radio, Cellular, and Tower Equipment Installers and Repairers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Tower Technician (Tower Tech)' (job_titles.csv:31392) under this code, incumbent-reported, and 'Tower Climber Technician (Tower Climber Tech)' (job_titles.csv:31388). Tasks read: Task 19401 'Inspect completed work to ensure all hardware is tight, antennas are level, hangers are properly fastened, proper support is in place, or adequate weather proofing has been installed' (task_statements.csv:14817); Task 19410 'Test operation of tower transmission components, using sweep testing tools or software' (task_statements.csv:14819); Task 19408 'Replace existing antennas with new antennas as directed' (task_statements.csv:14822); Task 19402 'Install all necessary transmission equipment components, including antennas or antenna mounts, surge arrestors, transmission lines, connectors, or tower-mounted amplifiers (TMAs)' (task_statements.csv:14820); Task 19399 'Check antenna positioning to ensure specified azimuths or mechanical tilts and adjust as necessary' (task_statements.csv:14826); Task 19412 'Complete reports related to project status, progress, or other work details, using computer software' (task_statements.csv:14825). The queue gives no draft code. Exact: communication towers. The wind turbine worker is 49-9081.00 and says turbine."
+  }
+ ]
+}

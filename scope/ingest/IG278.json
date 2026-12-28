@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG278-INGEST",
+ "ingestBatch": "IG278",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG278",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ddb50b0023bf1da9",
+   "title": "Examination marker",
+   "onetCode": "25-9044.00",
+   "onetTitle": "Teaching Assistants, Postsecondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Exam Grader (Examination Grader)' under 25-9042.00 (job_titles.csv:13907). Tasks read: Task 10956 'Evaluate and grade examinations, assignments, or papers, and record grades' (task_statements.csv:7482); Task 10957 'Return assignments to students in accordance with established deadlines' (task_statements.csv:7486); Task 10960 'Prepare or proctor examinations' (task_statements.csv:7487). The queue gives no draft code. The same job as Exam marker (IG191), with the same anchor.",
+   "aliasRefused": "The same reason as Exam marker (IG191): marking is one of the anchor's tasks and the title is with a code whose tasks help children in class. Learning the scheme, marking trial papers until in line with other markers and referring odd papers are the label's own duties. One dossier can serve both labels."
+  },
+  {
+   "id": "PW-DISC-ddca93cb578c2a23",
+   "title": "Deeds clerk",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Deeds Recorder' (job_titles.csv:24173) under this code only and 'Deeds Register' (job_titles.csv:24174). Tasks read: Task 23295 'Plan or direct the maintenance, filing, safekeeping, or computerization of all municipal documents' (task_statements.csv:12672); Task 23285 'Respond to requests for information from the public, other municipalities, state officials, or state and federal legislative offices' (task_statements.csv:12680); Task 23288 'Answer inquiries from the general public regarding judicial procedures, court appearances, trial dates, adjournments, outstanding warrants, summonses, subpoenas, witness fees, or payment of fines' (task_statements.csv:12675); Task 23283 'Perform general office duties, such as taking or transcribing dictation, typing or proofreading correspondence, distributing or filing official forms, or scheduling appointments' (task_statements.csv:12676). The queue gives no draft code. Narrower: land records.",
+   "aliasRefused": "The titles fit, but none of the anchor's 29 task statements names deeds or land. Checking that a deed is signed, stamped and described rightly, giving it number and time, indexing by owner and plot, searches, certified copies and the fee are the label's own duties."
+  }
+ ]
+}

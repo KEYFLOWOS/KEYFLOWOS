@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG052-INGEST",
+ "ingestBatch": "IG052",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG052",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-19fe26d1ae13dce2",
+   "title": "Policy servicing officer",
+   "onetCode": "43-9041.00",
+   "onetTitle": "Insurance Claims and Policy Processing Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Policy Change Clerk' (job_titles.csv:26024) and 'Insurance Policy Issue Clerk' (job_titles.csv:26012) under this code only. Tasks read: Task 23338 'Modify, update, or process existing policies and claims to reflect any change in beneficiary, amount of coverage, or type of insurance' (task_statements.csv:13309); Task 23325 'Examine letters from policyholders or agents, original insurance applications, and other company documents to determine if changes are needed and effects of changes' (task_statements.csv:13298); Task 23324 'Compare information from application to criteria for policy reinstatement, and approve reinstatement when criteria are met' (task_statements.csv:13297); Task 23327 'Notify insurance agent and accounting department of policy cancellation' (task_statements.csv:13300); Task 23322 'Correspond with insured or agent to obtain information or to inform them of account status or changes' (task_statements.csv:13295). Changing, reinstating and cancelling policies and writing to policyholders are stated tasks, so the label has no duties of its own. Draft confirmed. Narrower: policies already in force, not claims.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-9041.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1a02ae0333e75e9b",
+   "title": "Statistical officer",
+   "onetCode": "15-2041.00",
+   "onetTitle": "Statisticians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no 'Statistical Officer'. The nearest are 'Statistical Analyst' (job_titles.csv:5619) under this code and 'Statistical Clerk' (job_titles.csv:26327) under 43-9111.00 Statistical Assistants. Tasks read: Task 8956 'Analyze and interpret statistical data to identify significant differences in relationships among sources of information' (task_statements.csv:2856); Task 8957 'Prepare data for processing by organizing information, checking for inaccuracies, and adjusting and weighting the raw data' (task_statements.csv:2860); Task 8953 'Report results of statistical analyses, including information in the form of graphs, charts, and tables' (task_statements.csv:2858); Task 8964 'Apply sampling techniques, or use complete enumeration bases to determine and define groups to be surveyed' (task_statements.csv:2871); and in 43-9111.00 Task 9790 'Compile statistics from source materials, such as production or sales records, quality-control or test records, time sheets, or survey sheets' (task_statements.csv:13394); Task 9792 'Check source data to verify completeness and accuracy' (task_statements.csv:13392); Task 9793 'Participate in the publication of data or information' (task_statements.csv:13393). Draft confirmed. Narrower: statistics in an office, not method research.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-2041.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The title names no level: officer may mean the analyst (15-2041.00) or the assistant who compiles and checks figures (43-9111.00). Publishing official figures on a fixed calendar and running returns from data suppliers are duties that the anchor's 19 task statements do not name."
+  }
+ ]
+}

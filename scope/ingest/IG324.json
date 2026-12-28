@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG324-INGEST",
+ "ingestBatch": "IG324",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG324",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f1e66d4e5b7251e6",
+   "title": "Wound care nurse",
+   "onetCode": "29-1141.00",
+   "onetTitle": "Registered Nurses",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title for a nurse; the nearest is 'Wound Care NP (Wound Care Nurse Practitioner)' (job_titles.csv:16685), a nurse practitioner. Tasks read: Task 1839 'Maintain accurate, detailed reports and records' (task_statements.csv:8720); Task 1840 'Monitor, record, and report symptoms or changes in patients' conditions' (task_statements.csv:8721); Task 1843 'Consult and coordinate with healthcare team members to assess, plan, implement, or evaluate patient care plans' (task_statements.csv:8723); Task 1842 'Modify patient treatment plans as indicated by patients' responses and conditions' (task_statements.csv:8727). The queue gives no draft code. Narrower: wounds that heal slowly.",
+   "aliasRefused": "None of the anchor's 27 task statements names wounds. Judging and measuring a wound, choosing dressings, taking away dead tissue, vacuum treatment, pressure sores and leg ulcers, care of a stoma and teaching other nurses are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-f256048b3772a85e",
+   "title": "Broadcast scheduler",
+   "onetCode": "27-2012.03",
+   "onetTitle": "Media Programming Directors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title: its schedulers plan people and goods, for example 'Scheduler' (job_titles.csv:24801). Tasks read: Task 7662 'Plan and schedule programming and event coverage, based on broadcast length, time availability, and other factors, such as community needs, ratings data, and viewer demographics' (task_statements.csv:7770); Task 7663 'Monitor and review programming to ensure that schedules are met, guidelines are adhered to, and performances are of adequate quality' (task_statements.csv:7764); Task 7665 'Check completed program logs for accuracy and conformance with Federal Communications Commission (FCC) rules and regulations and resolve program log inaccuracies' (task_statements.csv:7761); Task 7672 'Select, acquire, and maintain programs, music, films, and other needed materials and obtain legal clearances for their use as necessary' (task_statements.csv:7773). The queue gives no draft code. Related, not narrower: the anchor leads the station's programmes (Tasks 7668, 7664), while the scheduler does not. Building the schedule minute by minute, placing advertisements by contract, rights and age limits, filling gaps, late changes and the log for the regulator is this label's whole job."
+  }
+ ]
+}

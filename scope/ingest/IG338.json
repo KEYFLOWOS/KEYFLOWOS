@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG338-INGEST",
+ "ingestBatch": "IG338",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG338",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f8118a24f5386569",
+   "title": "Condominium association administrator",
+   "onetCode": "11-9141.00",
+   "onetTitle": "Property, Real Estate, and Community Association Managers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Condominium Association Manager' (job_titles.csv:1688) under this code only, and the code's own title is Property, Real Estate, and Community Association Managers. Tasks read: Task 7238 'Meet with boards of directors and committees to discuss and resolve legal and environmental issues or disputes between neighbors' (task_statements.csv:955); Task 7220 'Direct collection of monthly assessments, rental fees, and deposits and payment of insurance premiums, mortgage, taxes, and incurred operating expenses' (task_statements.csv:946); Task 7228 'Prepare detailed budgets and financial reports for properties' (task_statements.csv:948); Task 7223 'Plan, schedule, and coordinate general maintenance, major repairs, and remodeling or construction projects for commercial or residential properties' (task_statements.csv:947); Task 7234 'Prepare and administer contracts for provision of property services, such as cleaning, maintenance, and security services' (task_statements.csv:957); Task 7222 'Investigate complaints, disturbances, and violations and resolve problems, following management rules and regulations' (task_statements.csv:956). Task 7238 is meeting with boards; monthly charges, budget, repairs, contracts and complaints are stated. The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-f8170ac9cfd46307",
+   "title": "Pulp mill operator",
+   "onetCode": "51-9012.00",
+   "onetTitle": "Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Pulp Mill Operator' (job_titles.csv:42472) under this code and the residual 51-9199.00 (job_titles.csv:49184). Tasks read: Task 12357 'Monitor material flow or instruments, such as temperature or pressure gauges, indicators, or meters, to ensure optimal processing conditions' (task_statements.csv:17261); Task 12356 'Set up or adjust machine controls to regulate conditions such as material flow, temperature, or pressure' (task_statements.csv:17263); Task 12360 'Collect samples of materials or products for laboratory analysis' (task_statements.csv:17264); Task 12362 'Test samples to determine viscosity, acidity, specific gravity, or degree of concentration, using test equipment such as viscometers, pH meters, or hydrometers' (task_statements.csv:17266). The queue gives no draft code. Exact by title.",
+   "aliasRefused": "The title fits, but the code covers any machine that separates or filters, and none of the anchor's 20 task statements names pulp. Cooking wood chips with chemicals under pressure, washing, bleaching, winning back the chemicals, control room work and gas and burn dangers are the label's own duties."
+  }
+ ]
+}

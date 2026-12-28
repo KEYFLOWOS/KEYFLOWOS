@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG034-INGEST",
+ "ingestBatch": "IG034",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG034",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0eeab3d346bb192b",
+   "title": "Steel fixer",
+   "onetCode": "47-2171.00",
+   "onetTitle": "Reinforcing Iron and Rebar Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "Steel fixer is the British name for a rebar worker. O*NET lists 'Rebar Worker' (job_titles.csv:29575) and 'Rebar Tier' (job_titles.csv:29574) under this code only. Tasks read: Task 13567 'Position and secure steel bars, rods, cables, or mesh in concrete forms, using fasteners, rod-bending machines, blowtorches, or hand tools' (task_statements.csv:14153); Task 13569 'Determine quantities, sizes, shapes, and locations of reinforcing rods from blueprints, sketches, or oral instructions' (task_statements.csv:14154); Task 13568 'Space and fasten together rods in forms according to blueprints, using wire and pliers' (task_statements.csv:14155); Task 13571 'Cut rods to required lengths, using metal shears, hacksaws, bar cutters, or acetylene torches' (task_statements.csv:14157); Task 13573 'Bend steel rods with hand tools or rod-bending machines and weld them with arc-welding equipment' (task_statements.csv:14161). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2171.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-0f0c169dba069a1a",
+   "title": "Wholesale account manager",
+   "onetCode": "41-4012.00",
+   "onetTitle": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Key Account Manager (KAM)' (job_titles.csv:22938) under this code only. Bare 'Account Manager' is spread over six other codes (for example job_titles.csv:203, 265, 3800), but the word wholesale settles which one this is. Tasks read: Task 8117 'Consult with clients after sales or contract signings to resolve problems and to provide ongoing support' (task_statements.csv:12283); Task 8116 'Estimate or quote prices, credit or contract terms, warranties, and delivery dates' (task_statements.csv:12282); Task 20268 'Negotiate details of contracts and payments' (task_statements.csv:12293); Task 8115 'Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders' (task_statements.csv:12288); Task 8124 'Perform administrative duties, such as preparing sales budgets and reports, keeping sales records, and filing expense account reports' (task_statements.csv:12287). Looking after trade customers, quoting, negotiating and following up is the anchor's work, so the label has no duties of its own. Draft confirmed. Narrower: existing wholesale accounts.",
+   "candidate": {
+    "draftCanonicalCandidate": "41-4012.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

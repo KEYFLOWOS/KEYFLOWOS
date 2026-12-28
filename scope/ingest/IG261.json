@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG261-INGEST",
+ "ingestBatch": "IG261",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG261",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d7decd30f7c6f1b2",
+   "title": "English teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'English Teacher' word for word under 25-2031.00 (job_titles.csv:12951), 25-1123.00 (job_titles.csv:12374), 25-2022.00 (job_titles.csv:12856), 25-3011.00 (job_titles.csv:13376). Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907); Task 6647 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6908). The queue gives no draft code. 25-2031.00 is taken as the usual meaning.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). It must also say whether English is the pupils' first language or a foreign one."
+  },
+  {
+   "id": "PW-DISC-d7e343ef18e2483d",
+   "title": "Import purchasing coordinator",
+   "onetCode": "13-1023.00",
+   "onetTitle": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Purchasing Coordinator' under 11-3061.00 (job_titles.csv:752), 13-1023.00 (job_titles.csv:2358) and 43-3061.00 (job_titles.csv:23994), and 'Import Coordinator' under 43-5011.00 (job_titles.csv:24947). Tasks read: Task 1143 'Prepare purchase orders, solicit bid proposals, and review requisitions for goods and services' (task_statements.csv:1257); Task 1144 'Research and evaluate suppliers, based on price, quality, selection, service, support, availability, reliability, production and distribution capabilities, and the supplier's reputation and history' (task_statements.csv:1261); Task 1150 'Evaluate and monitor contract performance to ensure compliance with contractual obligations and to determine need for changes' (task_statements.csv:1262). The queue gives no draft code. Narrower: buying from abroad.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). Duty and freight are one task (1155); none of the anchor's 19 task statements names buying abroad. Agreeing who pays for transport and risk, payment through banks, customs papers and duty, following the ship and claims for damage are the label's own duties."
+  }
+ ]
+}

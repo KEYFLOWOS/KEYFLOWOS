@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG028-INGEST",
+ "ingestBatch": "IG028",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG028",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0d15148f3d642378",
+   "title": "Home care aide",
+   "onetCode": "31-1121.00",
+   "onetTitle": "Home Health Aides",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Home Care Aide' word for word under 31-1121.00 (job_titles.csv:18230) and 31-1122.00 Personal Care Aides (job_titles.csv:18269), incumbent-reported under both (sample_of_reported_titles.csv:4050; sample_of_reported_titles.csv:4058). Tasks read: Task 20577 'Bathe patients' (task_statements.csv:10038); Task 4241 'Provide patients with help moving in and out of beds, baths, wheelchairs, or automobiles and with dressing and grooming' (task_statements.csv:10040); Task 4240 'Maintain records of patient care, condition, progress, or problems to report and discuss observations with supervisor or case manager' (task_statements.csv:10039); Task 4247 'Check patients' pulse, temperature, and respiration' (task_statements.csv:10041); and in 31-1122.00 Task 2371 'Prepare and maintain records of client progress and services performed, reporting changes in client condition to manager or supervisor' (task_statements.csv:10051); Task 2370 'Administer bedside or personal care, such as ambulation or personal hygiene assistance' (task_statements.csv:10052); Task 2373 'Care for individuals or families during periods of incapacitation, family disruption, or convalescence, providing companionship, personal care, or help in adjusting to new lifestyles' (task_statements.csv:10056). Draft confirmed as the wider of the two.",
+   "candidate": {
+    "draftCanonicalCandidate": "31-1121.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous: the title is reported by incumbents of two codes. Checking pulse, temperature and respiration (Task 4247) is home health work, which a personal care aide does only under direction (Task 2369). The dossier must settle whether health tasks belong to the label."
+  },
+  {
+   "id": "PW-DISC-0d58cdce3039b4d5",
+   "title": "Vehicle licensing officer",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Motor Vehicle Licensing Clerk' (job_titles.csv:24190) under this code only, incumbent-reported (sample_of_reported_titles.csv:5246). Tasks read: Task 23267 'Evaluate information on applications to verify completeness and accuracy and to determine whether applicants are qualified to obtain desired licenses' (task_statements.csv:12684); Task 23270 'Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms' (task_statements.csv:12677); Task 23294 'Issue various permits and licenses, such as marriage, fishing, hunting, and dog licenses, and collect appropriate fees' (task_statements.csv:12686); Task 23277 'Code information on license applications for entry into computers' (task_statements.csv:12688); Task 23280 'Perform record checks on past or current licensees, as required by investigations' (task_statements.csv:12697); Task 23273 'Answer questions or provide advice to the public regarding licensing policies, procedures, or regulations' (task_statements.csv:12695). Checking applications, issuing licences, taking fees and keeping the record is the anchor's work, so the label has no duties of its own. Testing drivers is a different post (Driver License Examiner, 13-1041.00, job_titles.csv:2497). Draft confirmed. Narrower: vehicle licences.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4031.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

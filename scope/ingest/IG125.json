@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG125-INGEST",
+ "ingestBatch": "IG125",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG125",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-39680c7067f8b696",
+   "title": "Donor relations officer",
+   "onetCode": "13-1131.00",
+   "onetTitle": "Fundraisers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Donor Relations Officer' (job_titles.csv:3095) under this code; the only other is the residual 41-9099.00 (job_titles.csv:23309). Tasks read: Task 18917 'Identify and build relationships with potential donors' (task_statements.csv:1665); Task 18931 'Write and send letters of thanks to donors' (task_statements.csv:1667); Task 18907 'Create or update donor databases' (task_statements.csv:1669); Task 18912 'Develop strategies to encourage new or increased contributions' (task_statements.csv:1670); Task 18926 'Conduct research to identify the goals, net worth, charitable donation history, or other data related to potential donors, potential investors, or general donor markets' (task_statements.csv:1673). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1131.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-397b1edf5713825f",
+   "title": "Residential youth care worker",
+   "onetCode": "21-1093.00",
+   "onetTitle": "Social and Human Service Assistants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Residential Care Assistant' (job_titles.csv:10648) and 'Child and Youth Care Practitioner' (job_titles.csv:10618) under this code. Tasks read: Task 3758 'Oversee day-to-day group activities of residents in institution' (task_statements.csv:5661); Task 21179 'Assess clients' cognitive abilities and physical and emotional needs to determine appropriate interventions' (task_statements.csv:5653); Task 21180 'Develop and implement behavioral management and care plans for clients' (task_statements.csv:5654); Task 3754 'Keep records or prepare reports for owner or management concerning visits with clients' (task_statements.csv:5655). Draft confirmed. Narrower: young people in a home.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1093.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 19 task statements names children or young people, apart from advice on child care (Task 3756). Living the day with them, waking and night duty, calming a crisis, keeping them safe from harm and working with school and family are the label's own duties."
+  }
+ ]
+}

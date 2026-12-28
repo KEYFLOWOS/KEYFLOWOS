@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG176-INGEST",
+ "ingestBatch": "IG176",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG176",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b217c796eadb25c2",
+   "title": "Industrial insulation installer",
+   "onetCode": "47-2132.00",
+   "onetTitle": "Insulation Workers, Mechanical",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Insulation Installer' (job_titles.csv:29331) under this code and 47-2131.00, who insulate floors, ceilings and walls (job_titles.csv:29300), both incumbent-reported; the word industrial settles which one this is. Tasks read: Task 13558 'Apply, remove, and repair insulation on industrial equipment, pipes, ductwork, or other mechanical systems such as heat exchangers, tanks, and vessels, to help control noise and maintain temperatures' (task_statements.csv:14029); Task 13559 'Select appropriate insulation, such as fiberglass, Styrofoam, or cork, based on the heat retaining or excluding characteristics of the material' (task_statements.csv:14030); Task 13554 'Measure and cut insulation for covering surfaces, using tape measures, handsaws, knives, and scissors' (task_statements.csv:14028); Task 13555 'Fit insulation around obstructions, and shape insulating materials and protective coverings as required' (task_statements.csv:14031); Task 13557 'Install sheet metal around insulated pipes with screws to protect the insulation from weather conditions or physical damage' (task_statements.csv:14034). Task 13558 is insulating industrial equipment and pipes, so the label has no duties of its own. The queue gives no draft code. Narrower: industrial plant."
+  },
+  {
+   "id": "PW-DISC-b28e68cc80e39bac",
+   "title": "Corporate secretarial officer",
+   "onetCode": "43-6011.00",
+   "onetTitle": "Executive Secretaries and Executive Administrative Assistants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Corporation Secretary' (job_titles.csv:1922), under the residual 11-9199.00. Tasks read: Task 18575 'Prepare agendas and make arrangements, such as coordinating catering for luncheons, for committee, board, and other meetings' (task_statements.csv:13166); Task 2780 'Conduct research, compile data, and prepare papers for consideration and presentation by executives, committees, and boards of directors' (task_statements.csv:13167); Task 2782 'Attend meetings to record minutes' (task_statements.csv:13172); Task 2774 'File and retrieve corporate documents, records, and reports' (task_statements.csv:13169). The queue gives no draft code. The same anchor as Board secretary (IG115). Narrower: the company's legal records.",
+   "aliasRefused": "None of the anchor's 22 task statements names company law. Keeping the registers of directors and shares, filing annual returns, drafting resolutions, watching legal deadlines and advising directors on procedure are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG089-INGEST",
+ "ingestBatch": "IG089",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG089",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2a43fe723199dd82",
+   "title": "Water network leak detection technician",
+   "onetCode": "51-8031.00",
+   "onetTitle": "Water and Wastewater Treatment Plant and System Operators",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Leak Detection Engineer' (job_titles.csv:6397), a safety engineer. Tasks read: Task 927 'Inspect equipment or monitor operating conditions, meters, and gauges to determine load requirements and detect malfunctions' (task_statements.csv:17152); Task 929 'Record operational data, personnel attendance, or meter and gauge readings on specified forms' (task_statements.csv:17150); Task 930 'Maintain, repair, and lubricate equipment, using hand tools and power tools' (task_statements.csv:17155). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 8 task statements names leaks, pipes or pressure. The anchor runs a treatment plant, while this label walks the network with listening gear, reads night flows and marks the leak for repair.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-8031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2ab1f6f810a3c318",
+   "title": "Midwife",
+   "onetCode": "29-9099.01",
+   "onetTitle": "Midwives",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Midwives. 'Midwife' stands there and, joined to nurse, in 29-1161.00 ('Nurse Midwife' (job_titles.csv:16641)). Tasks read: Task 17466 'Monitor maternal condition during labor by checking vital signs, monitoring uterine contractions, or performing physical examinations' (task_statements.csv:10000); Task 17472 'Conduct ongoing prenatal health assessments, tracking changes in physical and emotional health' (task_statements.csv:10003); Task 17481 'Monitor fetal growth and well-being through heartbeat detection, body measurement, and palpation' (task_statements.csv:10004); Task 17486 'Provide necessary medical care for infants at birth, including emergency care such as resuscitation' (task_statements.csv:10002); Task 17484 'Perform post-partum health assessments of mothers and babies at regular intervals' (task_statements.csv:10013). Draft 29-1161.00 rejected: that code is the nurse who is also a midwife, and the label does not say nurse. Care before, during and after birth is stated here in full. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1161.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

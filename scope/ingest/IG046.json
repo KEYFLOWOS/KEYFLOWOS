@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG046-INGEST",
+ "ingestBatch": "IG046",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG046",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-162094c4d87101ff",
+   "title": "Mason",
+   "onetCode": "47-2021.00",
+   "onetTitle": "Brickmasons and Blockmasons",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Mason' word for word under 47-2021.00 (job_titles.csv:28349) and 47-2022.00 Stonemasons (job_titles.csv:28387), incumbent-reported under both (sample_of_reported_titles.csv:5750; sample_of_reported_titles.csv:5755). Tasks read: Task 4769 'Measure distance from reference points and mark guidelines to lay out work, using plumb bobs and levels' (task_statements.csv:13678); Task 4775 'Apply and smooth mortar or other mixture over work surface' (task_statements.csv:13680); Task 4772 'Break or cut bricks, tiles, or blocks to size, using trowel edge, hammer, or power saw' (task_statements.csv:13682); Task 4773 'Remove excess mortar with trowels and hand tools, and finish mortar joints with jointing tools, for a sealed, uniform appearance' (task_statements.csv:13684); and in 47-2022.00 Task 8771 'Set stone or marble in place, according to layout or pattern' (task_statements.csv:13694); Task 8767 'Shape, trim, face and cut marble or stone preparatory to setting, using power saws, cutting equipment, and hand tools' (task_statements.csv:13697). Draft confirmed as the brick and block half. Broader: the title covers stone as well.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2021.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-166d0f5dc6fbf133",
+   "title": "Swimming instructor",
+   "onetCode": "25-3021.00",
+   "onetTitle": "Self-Enrichment Teachers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Swimming Instructor' word for word under 25-3021.00 (job_titles.csv:13493) and 27-2022.00 Coaches and Scouts (job_titles.csv:14922), and 'Swim Instructor' under 39-9031.00 (job_titles.csv:21873). Tasks read: Task 8668 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:7198); Task 8667 'Observe students to determine qualifications, limitations, abilities, interests, and other individual characteristics' (task_statements.csv:7201); Task 8666 'Monitor students' performance to make suggestions for improvement and to ensure that they satisfy course standards, training requirements, and objectives' (task_statements.csv:7203); Task 8674 'Plan and conduct activities for a balanced program of instruction, demonstration, and work time that provides students with opportunities to observe, question, and investigate' (task_statements.csv:7212). Draft confirmed: teaching a skill outside formal schooling is this code's work.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-3021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Three codes that are not residual carry the title in one spelling or another, so it is ambiguous (LC-D69 pattern MULTI). Watching over learners in the water and rescuing them is the label's own duty, and none of the anchor's 30 task statements names safety in water."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG244-INGEST",
+ "ingestBatch": "IG244",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG244",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d077b2f494fa6cb2",
+   "title": "Content moderation specialist",
+   "onetCode": "43-4051.00",
+   "onetTitle": "Customer Service Representatives",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. No code reviews what users post. Tasks read: Task 2585 'Obtain and examine all relevant information to assess validity of complaints and to determine possible causes, such as extreme weather conditions that could increase utility bills' (task_statements.csv:12728); Task 2578 'Keep records of customer interactions or transactions, recording details of inquiries, complaints, or comments, as well as actions taken' (task_statements.csv:12718). The queue gives no draft code. Related, not narrower: the anchor helps customers with a service, and none of the anchor's 13 task statements names posts or harm. Judging posts, pictures and films against rules and law in seconds, removing or limiting them, passing on threats to life or children, hearing appeals and protecting one's own mind is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-d0e8f113d93953d1",
+   "title": "Hotel revenue manager",
+   "onetCode": "11-9081.00",
+   "onetTitle": "Lodging Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Revenue Manager' under 11-9081.00 (job_titles.csv:1492) and 11-1021.00 (job_titles.csv:157). Tasks read: Task 18599 'Monitor the revenue activity of the hotel or facility' (task_statements.csv:824); Task 1108 'Participate in financial activities, such as the setting of room rates, the establishment of budgets, and the allocation of funds to departments' (task_statements.csv:821); Task 1109 'Confer and cooperate with other managers to ensure coordination of hotel activities' (task_statements.csv:822). The queue gives no draft code. Task 18599 is monitoring the hotel's revenue. Narrower: room prices.",
+   "aliasRefused": "Revenue and room rates are two of the anchor's 24 tasks (18599, 1108), and none of the anchor's 24 task statements names forecasts or demand. Forecasting demand, changing prices daily, dividing rooms between booking sites and groups, overbooking and comparing with rival hotels are the label's own duties."
+  }
+ ]
+}

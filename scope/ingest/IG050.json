@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG050-INGEST",
+ "ingestBatch": "IG050",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG050",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1915092091ef610f",
+   "title": "Asphalt plant operator",
+   "onetCode": "51-9023.00",
+   "onetTitle": "Mixing and Blending Machine Setters, Operators, and Tenders",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Asphalt Plant Operator' word for word under 47-2071.00 (job_titles.csv:28944), 47-4091.00 (job_titles.csv:30271), 51-8013.00 (job_titles.csv:41912) and the residual 51-8099.00 (job_titles.csv:42282), and 'Asphalt Mixer' (job_titles.csv:42896) under this code. Tasks read: Task 12397 'Weigh or measure materials, ingredients, or products to ensure conformance to requirements' (task_statements.csv:17319); Task 20682 'Mix or blend ingredients by starting machines and mixing for specified times' (task_statements.csv:17322); Task 12402 'Observe production or monitor equipment to ensure safe and efficient operation' (task_statements.csv:17321); Task 12403 'Stop mixing or blending machines when specified product qualities are obtained and open valves and start pumps to transfer mixtures' (task_statements.csv:17323); Task 12411 'Compound or process ingredients or dyes, according to formulas' (task_statements.csv:17324). Draft confirmed on the tasks: weighing and mixing to a formula. The codes that carry the title lay paving or run power plants. Related, not narrower: drying and heating the stone and controlling the burner are in none of the anchor's 20 task statements.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-9023.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-198f48d21b2f6e96",
+   "title": "Insurance treasury analyst",
+   "onetCode": "13-2051.00",
+   "onetTitle": "Financial and Investment Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Treasury Analyst' under 13-2051.00 (job_titles.csv:3798) and 13-2061.00 Financial Examiners (job_titles.csv:3962). Tasks read: Task 21594 'Interpret data on price, yield, stability, future investment-risk trends, economic influences, and other factors affecting investment programs' (task_statements.csv:1987); Task 21590 'Employ financial models to develop solutions to financial problems or to assess the financial or capital impact of transactions' (task_statements.csv:1983); Task 21601 'Purchase investments for companies in accordance with company policy' (task_statements.csv:1994); Task 21593 'Inform investment decisions by analyzing financial information to forecast business, industry, or economic conditions' (task_statements.csv:1986). Draft confirmed. Narrower: the treasury of an insurer.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2051.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Watching daily cash, forecasting claim payments, moving money between accounts and keeping investments within the insurer's solvency limits are the label's own duties. None of the anchor's 26 task statements names cash or liquidity."
+  }
+ ]
+}

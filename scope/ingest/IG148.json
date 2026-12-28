@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG148-INGEST",
+ "ingestBatch": "IG148",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG148",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a12a5822b52359ad",
+   "title": "Costume wardrobe assistant",
+   "onetCode": "39-3092.00",
+   "onetTitle": "Costume Attendants",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Wardrobe Assistant' (job_titles.csv:21381) under this code only, incumbent-reported (sample_of_reported_titles.csv:4775). Tasks read: Task 20898 'Provide dressing assistance to cast members or assign cast dressers to assist specific cast members with costume changes' (task_statements.csv:11585); Task 9616 'Arrange costumes in order of use to facilitate quick-change procedures for performances' (task_statements.csv:11586); Task 9618 'Clean and press costumes before and after performances and perform any minor repairs' (task_statements.csv:11591); Task 9615 'Distribute costumes or related equipment and keep records of item status' (task_statements.csv:11589); Task 9626 'Monitor, maintain, or secure inventories of costumes, wigs, or makeup, providing keys or access to assigned directors, costume designers, or wardrobe mistresses/masters' (task_statements.csv:11593). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "39-3092.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a144438d8d35ef3d",
+   "title": "Digital trust and safety investigator",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Digital Investigator' (job_titles.csv:5425), who recovers evidence from devices. Tasks read: Task 21458 'Identify compliance issues that require follow-up or investigation' (task_statements.csv:1321); Task 21450 'Report law or regulation violations to appropriate boards or agencies' (task_statements.csv:1313); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21446 'Warn violators of infractions or penalties' (task_statements.csv:1309). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 16 task statements names online accounts or content. Tracing networks of abusive accounts, judging harm to users, taking action on the platform, keeping evidence and referring crime to the police is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

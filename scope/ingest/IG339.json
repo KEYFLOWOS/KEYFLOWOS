@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG339-INGEST",
+ "ingestBatch": "IG339",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG339",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f83c5df025a3f99d",
+   "title": "Office manager",
+   "onetCode": "43-1011.00",
+   "onetTitle": "First-Line Supervisors of Office and Administrative Support Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Office Manager' (job_titles.csv:23478) under this code, incumbent-reported; the only other code is 11-1021.00 General and Operations Managers (job_titles.csv:138). Tasks read: Task 9704 'Supervise the work of office, administrative, or customer service employees to ensure adherence to quality standards, deadlines, and proper procedures, correcting errors or problems' (task_statements.csv:12430); Task 9713 'Prepare and issue work schedules, deadlines, and duty assignments for office or administrative staff' (task_statements.csv:12435); Task 9711 'Recruit, interview, and select employees' (task_statements.csv:12436); Task 9712 'Interpret and communicate work procedures and company policies to staff' (task_statements.csv:12437); Task 9706 'Implement corporate or departmental policies, procedures, and service standards in conjunction with management' (task_statements.csv:12441); Task 9710 'Review records or reports pertaining to activities such as production, payroll, or shipping to verify details, monitor work activities, or evaluate performance' (task_statements.csv:12433). The queue gives no draft code. 43-1011.00 is taken because its own title is supervisors of office workers. Exact."
+  },
+  {
+   "id": "PW-DISC-f84ce425dbff5985",
+   "title": "Industrial equipment salesperson",
+   "onetCode": "41-4011.00",
+   "onetTitle": "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Industrial Machinery Sales Representative' (job_titles.csv:22801) under this code only. Tasks read: Task 20610 'Select or assist customers in selecting products based on customer needs, product specifications, and applicable regulations' (task_statements.csv:12243); Task 11239 'Emphasize product features, based on analyses of customers' needs and on technical knowledge of product capabilities and limitations' (task_statements.csv:12241); Task 11261 'Compute customer's installation or production costs and estimate savings from new services, products, or equipment' (task_statements.csv:12242); Task 11246 'Prepare sales presentations or proposals to explain product specifications or applications' (task_statements.csv:12244); Task 11240 'Negotiate prices or terms of sales or service agreements' (task_statements.csv:12234); Task 20609 'Contact new or existing customers to discuss how specific products or services can meet their needs' (task_statements.csv:12240). Finding the need, choosing the machine, showing the saving, quoting and negotiating are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: machines for industry."
+  }
+ ]
+}

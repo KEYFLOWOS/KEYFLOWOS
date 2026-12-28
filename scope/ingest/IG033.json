@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG033-INGEST",
+ "ingestBatch": "IG033",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG033",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0eb16ff8603e11cd",
+   "title": "Scaffolder",
+   "onetCode": "47-2031.00",
+   "onetTitle": "Carpenters",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Scaffold Builder' (job_titles.csv:28477) under this code, incumbent-reported (sample_of_reported_titles.csv:5771), 'Scaffolding Operator' (job_titles.csv:28883) under 47-2061.00 and 'Scaffold Erector' (job_titles.csv:29724) under 47-2221.00. Tasks read: Task 23440 'Erect scaffolding or ladders for assembling structures above ground level' (task_statements.csv:13718). Draft confirmed. Related, not narrower: that is the only one of the anchor's 29 tasks about scaffolding; designing to load, tying in, inspecting, tagging and dismantling scaffolds is the label's whole trade.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-0ec270d6f0161447",
+   "title": "Postal sorting machine operator",
+   "onetCode": "43-5053.00",
+   "onetTitle": "Postal Service Mail Sorters, Processors, and Processing Machine Operators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Letter Sorting Machine Operator (LSM Operator)' (job_titles.csv:25296) under this code only. Tasks read: Task 8219 'Operate various types of equipment, such as computer scanning equipment, addressographs, mimeographs, optical character readers, and bar-code sorters' (task_statements.csv:13099); Task 8221 'Clear jams in sorting equipment' (task_statements.csv:13098); Task 8213 'Direct items according to established routing schemes, using computer-controlled keyboards or voice-recognition equipment' (task_statements.csv:13101); Task 8222 'Check items to ensure that addresses are legible and correct, that sufficient postage has been paid or the appropriate documentation is attached, and that items are in a suitable condition for processing' (task_statements.csv:13102); Task 8214 'Bundle, label, and route sorted mail to designated areas, depending on destinations and according to established procedures and deadlines' (task_statements.csv:13103). Running the sorter, clearing jams and routing the mail are stated tasks, so the label has no duties of its own. Draft confirmed. Narrower: machine sorting.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-5053.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG071-INGEST",
+ "ingestBatch": "IG071",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG071",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2167404e108741fe",
+   "title": "Stormwater maintenance technician",
+   "onetCode": "47-4071.00",
+   "onetTitle": "Septic Tank Servicers and Sewer Pipe Cleaners",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Stormwater Technician' under this code (job_titles.csv:30261) and, with an abbreviation, under 47-2151.00 Pipelayers (job_titles.csv:29426). Tasks read: Task 11613 'Inspect manholes to locate sewer line stoppages' (task_statements.csv:14501); Task 11604 'Operate sewer cleaning equipment, including power rodders, high-velocity water jets, sewer flushers, bucket machines, wayne balls, and vac-alls' (task_statements.csv:14502); Task 11610 'Clean and repair septic tanks, sewer lines, or related structures such as manholes, culverts, and catch basins' (task_statements.csv:14504); Task 11603 'Prepare and keep records of actions taken, including maintenance and repair work' (task_statements.csv:14503). Draft confirmed. Narrower: stormwater systems.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-4071.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between cleaning sewers and laying pipes, and apart from Task 11610, which cleans catch basins and culverts, none of the anchor's 22 task statements names stormwater. Keeping ponds and channels clear and checking them before and after storms are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-216ca4018299db4d",
+   "title": "Auction house specialist",
+   "onetCode": "13-2022.00",
+   "onetTitle": "Appraisers of Personal and Business Property",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its auction titles are clerks and assistants (for example 'Auction Clerk' (job_titles.csv:22164)). Tasks read: Task 21548 'Write descriptions of the property being appraised' (task_statements.csv:1906); Task 21535 'Calculate the value of property based on comparisons to recent sales, estimated cost to reproduce, and anticipated property income streams' (task_statements.csv:1909); Task 21540 'Inspect personal or business property' (task_statements.csv:1912); Task 21541 'Locate and record data on sales of comparable property using specialized software, internet searches, or personal records' (task_statements.csv:1910); Task 21539 'Forecast the value of property' (task_statements.csv:1918). Draft confirmed: describing and valuing objects is this code's work. Narrower: valuing for auction.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2022.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 14 task statements names an auction. Winning consignments, writing the catalogue, setting estimates and reserves and advising bidders are the label's own duties."
+  }
+ ]
+}

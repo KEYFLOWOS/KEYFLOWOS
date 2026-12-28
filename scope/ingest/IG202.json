@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG202-INGEST",
+ "ingestBatch": "IG202",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG202",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bee55cdc87d88a8c",
+   "title": "Game developer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Game Developer' word for word under 15-1252.00 (job_titles.csv:4948), 15-1255.01 (job_titles.csv:5184), 27-1014.00 (job_titles.csv:14205). Tasks read: Task 21667 'Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design' (task_statements.csv:2474); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468); Task 21662 'Analyze user needs and software requirements to determine feasibility of design within time and cost constraints' (task_statements.csv:2467). The queue gives no draft code.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 17 task statements names games. Programming play, graphics, sound and physics, keeping the picture smooth on each console, tuning with testers and artists and passing the platform's checks are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-bee887d31acd3118",
+   "title": "E-commerce catalogue specialist",
+   "onetCode": "13-1199.06",
+   "onetTitle": "Online Merchants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'E-Commerce Specialist' (job_titles.csv:3510) under this code and the residual 15-1299.00 (job_titles.csv:5218). Tasks read: Task 15734 'Compose descriptions of merchandise for posting to online storefront, auction sites, or other shopping Web sites' (task_statements.csv:1827); Task 15729 'Compose images of products, using video or still cameras, lighting equipment, props, or photo or video editing software' (task_statements.csv:1828); Task 15707 'Determine and set product prices' (task_statements.csv:1825). The queue gives no draft code. Tasks 15734 and 15729 are product descriptions and pictures. Narrower: the product list.",
+   "aliasRefused": "None of the anchor's 34 task statements names the structure of a catalogue. Placing thousands of products in categories, filling sizes, colours and codes, merging duplicates, loading files from suppliers and checking claims, translations and rules of each channel are the label's own duties."
+  }
+ ]
+}

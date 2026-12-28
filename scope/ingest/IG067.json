@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG067-INGEST",
+ "ingestBatch": "IG067",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG067",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1f87257fe9e6a43d",
+   "title": "Insurance product specialist",
+   "onetCode": "13-2053.00",
+   "onetTitle": "Insurance Underwriters",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; 'Insurance Specialist' is under 41-3021.00 (job_titles.csv:22593), who sell, and 43-9041.00 (job_titles.csv:26015), who process. Tasks read: Task 21045 'Examine documents to determine degree of risk from factors such as applicant health, financial standing and value, and condition of property' (task_statements.csv:2019); Task 1263 'Evaluate possibility of losses due to catastrophe or excessive insurance' (task_statements.csv:2022); Task 1265 'Review company records to determine amount of insurance in force on single risk or group of closely related risks' (task_statements.csv:2023). Draft confirmed as the nearest code for judging what risk a policy takes on. Related, not narrower: none of the anchor's 7 task statements names designing a product, its wording, price or launch, which is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2053.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1fe8804c63071637",
+   "title": "Sports referee",
+   "onetCode": "27-2023.00",
+   "onetTitle": "Umpires, Referees, and Other Sports Officials",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Referee' (job_titles.csv:14965) under this code only, incumbent-reported (sample_of_reported_titles.csv:3124). Tasks read: Task 3909 'Officiate at sporting events, games, or competitions, to maintain standards of play and to ensure that game rules are observed' (task_statements.csv:7849); Task 3911 'Signal participants or other officials to make them aware of infractions or to otherwise regulate play or competition' (task_statements.csv:7852); Task 3915 'Resolve claims of rule infractions or complaints by participants and assess any necessary penalties, according to regulations' (task_statements.csv:7851); Task 3918 'Report to regulating organizations regarding sporting activities, complaints made, and actions taken or needed, such as fines or other disciplinary actions' (task_statements.csv:7855); Task 3912 'Inspect sporting equipment or examine participants to ensure compliance with event and safety regulations' (task_statements.csv:7854). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-2023.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

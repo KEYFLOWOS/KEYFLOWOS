@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG032-INGEST",
+ "ingestBatch": "IG032",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG032",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0e963e67812ece59",
+   "title": "Mushroom grower",
+   "onetCode": "11-9013.00",
+   "onetTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Grower' (job_titles.csv:1054) under this code, and 'Grower' (job_titles.csv:27047, incumbent-reported) and 'Mushroom Cultivator' (job_titles.csv:27083) under 45-2092.00. Tasks read: Task 21375 'Determine plant growing conditions, such as greenhouses, hydroponics, or natural settings, and set planting and care schedules' (task_statements.csv:593); Task 21370 'Collect and record growth, production, and environmental data' (task_statements.csv:588); Task 21394 'Direct crop production operations, such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting' (task_statements.csv:612); Task 21383 'Negotiate with buyers for the sale, storage, or shipment of crops or livestock' (task_statements.csv:601). Draft confirmed. Narrower: one crop.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9013.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between the person who runs the farm (11-9013.00) and the worker who tends the crop (45-2092.00). Preparing compost, spawning the beds and holding the growing room's climate are the label's own duties; no task of the anchor names compost, and its only spawning task (21372) is about fish."
+  },
+  {
+   "id": "PW-DISC-0e97c81d0f7e39ce",
+   "title": "Digital advertising operations specialist",
+   "onetCode": "13-1161.01",
+   "onetTitle": "Search Marketing Strategists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no specialist title; the nearest is 'Ad Operations Manager (Advertising Operations Manager)' (job_titles.csv:213), a manager. Tasks read: Task 20324 'Execute or manage banner, video, or other non-text link ad campaigns' (task_statements.csv:1777); Task 16191 'Conduct online marketing initiatives, such as paid ad placement, affiliate programs, sponsorship programs, email promotions, or viral marketing campaigns on social media Web sites' (task_statements.csv:1761); Task 20326 'Identify appropriate Key Performance Indicators (KPIs) and report key metrics from digital campaigns' (task_statements.csv:1755). Draft 11-2011.00 rejected: that code directs advertising policy and a campaign team, while this label is the specialist who runs the ads. Related, not narrower: loading, tagging, pacing and correcting ads in the ad server is not named in the anchor's 36 task statements.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-2011.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

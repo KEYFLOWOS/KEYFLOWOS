@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG344-INGEST",
+ "ingestBatch": "IG344",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG344",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fa0f790b5da95736",
+   "title": "Environmental monitoring officer",
+   "onetCode": "19-4042.00",
+   "onetTitle": "Environmental Science and Protection Technicians, Including Health",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Environmental Monitoring Technician (Environmental Monitoring Tech)' (job_titles.csv:9399) under this code only. Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183); Task 1566 'Weigh, analyze, or measure collected sample particles, such as lead, coal dust, or rock, to determine concentration of pollutants' (task_statements.csv:5187); Task 20869 'Investigate hazardous conditions or spills or outbreaks of disease or food poisoning, collecting samples for analysis' (task_statements.csv:5182); Task 1560 'Discuss test results and analyses with customers' (task_statements.csv:5185); Task 1553 'Calibrate microscopes or test instruments' (task_statements.csv:5188). Sampling air, soil and water, testing, recording, finding the source and reporting are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: regular monitoring."
+  },
+  {
+   "id": "PW-DISC-fa723dbf850ab701",
+   "title": "Probate administrator",
+   "onetCode": "23-2011.00",
+   "onetTitle": "Paralegals and Legal Assistants",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Probate Clerk' (job_titles.csv:24893), residual, and 'Probate Lawyer' (job_titles.csv:10995). Tasks read: Task 1642 'Appraise and inventory real and personal property for estate planning' (task_statements.csv:5846); Task 18491 'Prepare affidavits or other documents, such as legal correspondence, and organize and maintain documents in paper or electronic filing system' (task_statements.csv:5836); Task 18494 'File pleadings with court clerks' (task_statements.csv:5842). The queue gives no draft code. Related, not narrower: Task 1642 lists property for estates, but the anchor serves lawyers in every field, and none of the anchor's 12 task statements names heirs or debts. Finding the will and the heirs, applying to the court, gathering what is owned, paying debts and tax, sharing out what is left, the final account and dealing with grieving or quarrelling families is this label's whole job."
+  }
+ ]
+}

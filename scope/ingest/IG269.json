@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG269-INGEST",
+ "ingestBatch": "IG269",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG269",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-db0f53dcda55c126",
+   "title": "Computer science teacher",
+   "onetCode": "25-2032.00",
+   "onetTitle": "Career/Technical Education Teachers, Secondary School",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Computer Science Teacher' word for word under 25-2032.00 (job_titles.csv:13042), 25-1021.00 (job_titles.csv:11279), 25-2023.00 (job_titles.csv:12908), 25-3021.00 (job_titles.csv:13417). Tasks read: Task 6681 'Instruct students in the knowledge and skills required in a specific occupation or occupational field, using a systematic plan of lectures, discussions, audio-visual presentations, and laboratory, shop, and field studies' (task_statements.csv:6937); Task 6673 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:6933); Task 6676 'Instruct and monitor students in the use and care of equipment and materials to prevent injury and damage' (task_statements.csv:6938); Task 6675 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6936). The queue gives no draft code. 25-2032.00 is taken as the usual meaning, a secondary school.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). None of the anchor's 33 task statements names programming."
+  },
+  {
+   "id": "PW-DISC-db20d1a5865eb62c",
+   "title": "Psychiatrist",
+   "onetCode": "29-1223.00",
+   "onetTitle": "Psychiatrists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Psychiatrists, and O*NET lists 'Attending Psychiatrist' (job_titles.csv:16924), incumbent-reported. Tasks read: Task 1828 'Prescribe, direct, or administer psychotherapeutic treatments or medications to treat mental, emotional, or behavioral disorders' (task_statements.csv:9135); Task 1827 'Analyze and evaluate patient data or test findings to diagnose nature or extent of mental disorder' (task_statements.csv:9139); Task 1832 'Design individualized care plans, using a variety of treatments' (task_statements.csv:9141); Task 1831 'Counsel outpatients or other patients during office visits' (task_statements.csv:9138); Task 1833 'Examine or conduct laboratory or diagnostic tests on patients to provide information on general physical condition or mental disorder' (task_statements.csv:9140); Task 1830 'Gather and maintain patient information and records, including social or medical history obtained from patients, relatives, or other professionals' (task_statements.csv:9136). The queue gives no draft code. Exact."
+  }
+ ]
+}

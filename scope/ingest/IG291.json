@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG291-INGEST",
+ "ingestBatch": "IG291",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG291",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e1b5f11b3b54f2d3",
+   "title": "Ramp agent",
+   "onetCode": "53-7062.00",
+   "onetTitle": "Laborers and Freight, Stock, and Material Movers, Hand",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Ramp Agent' under 53-7062.00 (job_titles.csv:52330) and 53-2022.00 (job_titles.csv:50302). Tasks read: Task 10781 'Move freight, stock, or other materials to and from storage or production areas, loading docks, delivery vehicles, ships, or containers, by hand or using trucks, tractors, or other equipment' (task_statements.csv:18686); Task 10782 'Sort cargo before loading and unloading' (task_statements.csv:18688); Task 10778 'Attach identifying tags to containers or mark them with identifying information' (task_statements.csv:18689); Task 10788 'Install protective devices, such as bracing, padding, or strapping, to prevent shifting or damage to items being transported' (task_statements.csv:18687); Task 10780 'Record numbers of units handled or moved, using daily production sheets or work tickets' (task_statements.csv:18690). The queue gives no draft code. 53-7062.00 is taken because the agent moves the bags and cargo.",
+   "aliasRefused": "The title is split between those who load and those who run the airfield, and none of the anchor's 13 task statements names aircraft. Guiding the aircraft in, chocks and cones, loading by weight plan, belts and tugs near engines, pushing back and de-icing within a short turn-round are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e1d35e547376a84c",
+   "title": "Translation project manager",
+   "onetCode": "15-1299.09",
+   "onetTitle": "Information Technology Project Managers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; 'Project Manager' is under many codes. Tasks read: Task 16154 'Confer with project personnel to identify and resolve problems' (task_statements.csv:2792); Task 16157 'Monitor or track project milestones and deliverables' (task_statements.csv:2793); Task 16152 'Submit project deliverables, ensuring adherence to quality standards' (task_statements.csv:2794); Task 16156 'Schedule and facilitate meetings related to information technology projects' (task_statements.csv:2797). The queue gives no draft code. Related, not narrower: the anchor runs computer projects, and none of the anchor's 21 task statements names languages. Pricing by word and language, choosing and paying freelance translators, word lists and translation memory, checking by a second linguist, file formats and many deadlines across time zones is this label's whole job."
+  }
+ ]
+}

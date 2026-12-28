@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG143-INGEST",
+ "ingestBatch": "IG143",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG143",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-9e0a9740ba319a75",
+   "title": "Carbon accounting specialist",
+   "onetCode": "13-2011.00",
+   "onetTitle": "Accountants and Auditors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Sustainability Specialist' (job_titles.csv:3477) and 'Greenhouse Gas Climate Change Specialist' (job_titles.csv:8548). Tasks read: Task 21514 'Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards' (task_statements.csv:1876); Task 21508 'Inspect account books and accounting systems for efficiency, effectiveness, and use of accepted accounting procedures to record transactions' (task_statements.csv:1881); Task 21532 'Prepare, analyze, or verify annual reports, financial statements, and other records, using accepted accounting and statistical procedures to assess financial condition and facilitate financial planning' (task_statements.csv:1883). Draft confirmed as the nearest certified code. Related, not narrower: the anchor counts money, and none of the anchor's 30 task statements names emissions. Setting the boundary, collecting fuel, power and supplier data, turning them into tonnes with emission factors and reporting them for outside checking is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2011.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-9e1f31ae30ec5504",
+   "title": "Computational chemist",
+   "onetCode": "19-2031.00",
+   "onetTitle": "Chemists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Chemist' (job_titles.csv:8439) under this code, incumbent-reported, and no computational chemist. Tasks read: Task 1505 'Analyze organic or inorganic compounds to determine chemical or physical properties, composition, structure, relationships, or reactions, using chromatography, spectroscopy, or spectrophotometry techniques' (task_statements.csv:4583); Task 1507 'Compile and analyze test information to determine process or equipment operating efficiency or to diagnose malfunctions' (task_statements.csv:4589); Task 1508 'Confer with scientists or engineers to conduct analyses of research projects, interpret test results, or develop nonstandard tests' (task_statements.csv:4590); Task 1511 'Write technical papers or reports or prepare standards and specifications for processes, facilities, products, or tests' (task_statements.csv:4586). Draft confirmed. Narrower: chemistry by computer.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-2031.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 12 task statements names computing, and most of them are bench work. Modelling molecules, running simulations on large computers, writing code and ranking candidates for the laboratory are the label's own duties."
+  }
+ ]
+}

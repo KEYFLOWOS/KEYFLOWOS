@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG097-INGEST",
+ "ingestBatch": "IG097",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG097",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2d53eda9fa9f2375",
+   "title": "Government economist",
+   "onetCode": "19-3011.00",
+   "onetTitle": "Economists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Economist' (job_titles.csv:8698) under this code only, incumbent-reported (sample_of_reported_titles.csv:1874). Tasks read: Task 20052 'Study the socioeconomic impacts of new public policies, such as proposed legislation, taxes, services, and regulations' (task_statements.csv:4790); Task 7539 'Formulate recommendations, policies, or plans to solve economic problems or to interpret markets' (task_statements.csv:4794); Task 21106 'Explain economic impact of policies to the public' (task_statements.csv:4791); Task 7538 'Compile, analyze, and report data to explain economic phenomena and forecast market trends, applying mathematical models and statistical techniques' (task_statements.csv:4789); Task 7541 'Testify at regulatory or legislative hearings concerning the estimated effects of changes in legislation or public policy, and present recommendations based on cost-benefit analyses' (task_statements.csv:4799). Studying the effect of public policy, advising on it and testifying are stated, so the label has no duties of its own. Draft confirmed. Narrower: employed by government.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-3011.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2d6cfbde4e830b17",
+   "title": "Fire alarm technician",
+   "onetCode": "49-2098.00",
+   "onetTitle": "Security and Fire Alarm Systems Installers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Fire Alarm Technician (Fire Alarm Tech)' (job_titles.csv:31852) under this code, incumbent-reported (sample_of_reported_titles.csv:6353); the only other code is 33-2021.00 Fire Inspectors and Investigators (job_titles.csv:18952). Tasks read: Task 11761 'Install, maintain, or repair security systems, alarm devices, or related equipment, following blueprints of electrical layouts and building plans' (task_statements.csv:15004); Task 11760 'Mount and fasten control panels, door and window contacts, sensors, or video cameras, and attach electrical and telephone wiring to connect components' (task_statements.csv:15005); Task 11765 'Test and repair circuits and sensors, following wiring and system specifications' (task_statements.csv:15007); Task 20800 'Test backup batteries, keypad programming, sirens, or other security features to ensure proper functioning or to diagnose malfunctions' (task_statements.csv:15010); Task 11758 'Examine systems to locate problems, such as loose connections or broken insulation' (task_statements.csv:15009). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-2098.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

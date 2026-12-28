@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG053-INGEST",
+ "ingestBatch": "IG053",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG053",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1a34a62d42315a9b",
+   "title": "Wholesale sales representative",
+   "onetCode": "41-4012.00",
+   "onetTitle": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Sales Representative (Sales Rep)' (job_titles.csv:22978) under this code, incumbent-reported; the code's own title is Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products. The same bare title under other codes is retail, insurance or services; 41-4011.00 is the technical and scientific half, which this label does not name. Tasks read: Task 8115 'Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders' (task_statements.csv:12288); Task 8114 'Recommend products to customers, based on customers' needs and interests' (task_statements.csv:12281); Task 8116 'Estimate or quote prices, credit or contract terms, warranties, and delivery dates' (task_statements.csv:12282); Task 20267 'Prepare sales contracts and order forms' (task_statements.csv:12284); Task 8117 'Consult with clients after sales or contract signings to resolve problems and to provide ongoing support' (task_statements.csv:12283). Draft confirmed. Narrower: wholesale, not manufacturing.",
+   "candidate": {
+    "draftCanonicalCandidate": "41-4012.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1a83e7b73143b997",
+   "title": "Anaesthesia technician",
+   "onetCode": "29-1071.01",
+   "onetTitle": "Anesthesiologist Assistants",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Anesthesia Technician (Anesthesia Tech)' (job_titles.csv:16096) under this code only, incumbent-reported. Tasks read: Task 17304 'Pretest and calibrate anesthesia delivery systems and monitors' (task_statements.csv:8453); Task 17296 'Verify availability of operating room supplies, medications, and gases' (task_statements.csv:8457); Task 17305 'Assist anesthesiologists in monitoring of patients, including electrocardiogram (EKG), direct arterial pressure, central venous pressure, arterial blood gas, hematocrit, or routine measurement of temperature, respiration, blood pressure or heart rate' (task_statements.csv:8450); Task 17311 'Administer anesthetic, adjuvant, or accessory drugs under the direction of an anesthesiologist' (task_statements.csv:8452); Task 17301 'Provide airway management interventions including tracheal intubation, fiber optics, or ventilary support' (task_statements.csv:8449). Draft 29-2055.00 rejected: O*NET lists no anaesthesia title under Surgical Technologists, who assist the surgeon. Related, not narrower: the anchor is a clinician who gives drugs and manages the airway (Tasks 17311, 17301), while a technician prepares, checks, cleans and stocks the machines and equipment; only Tasks 17304 and 17296 are clearly that work (LC-D69 pattern ASSIST_TO_PRO).",
+   "candidate": {
+    "draftCanonicalCandidate": "29-2055.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG153-INGEST",
+ "ingestBatch": "IG153",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG153",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a4b168e5352a4095",
+   "title": "Claims fraud analyst",
+   "onetCode": "13-2099.04",
+   "onetTitle": "Fraud Examiners, Investigators and Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Fraud Analyst' (job_titles.csv:4224) under this code only, incumbent-reported (sample_of_reported_titles.csv:887). Tasks read: Task 16045 'Review reports of suspected fraud to determine need for further investigation' (task_statements.csv:2186); Task 16057 'Analyze financial data to detect irregularities in areas such as billing trends, financial relationships, and regulatory compliance procedures' (task_statements.csv:2185); Task 16051 'Gather financial documents related to investigations' (task_statements.csv:2184); Task 16047 'Recommend actions in fraud cases' (task_statements.csv:2187); Task 16046 'Prepare written reports of investigation findings' (task_statements.csv:2182). Reviewing suspected fraud, finding irregular patterns, gathering documents and recommending action are stated, so the label has no duties of its own. Draft confirmed. Narrower: insurance claims.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2099.04",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a4ec3de39167adf3",
+   "title": "School transport attendant",
+   "onetCode": "33-9094.00",
+   "onetTitle": "School Bus Monitors",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'School Bus Attendant' (job_titles.csv:19673) under this code only. Tasks read: Task 23083 'Buckle seatbelts or fasten wheelchair tie-down straps to secure passengers for transportation' (task_statements.csv:10863); Task 23085 'Direct students boarding and exiting the school bus' (task_statements.csv:10868); Task 23091 'Monitor the conduct of students to maintain discipline and safety' (task_statements.csv:10866); Task 23082 'Assist children with disabilities or children with psychological, emotional, or behavioral issues with boarding and exiting the school bus' (task_statements.csv:10865); Task 23087 'Escort young children across roads or highways' (task_statements.csv:10864). Draft 53-3051.00 rejected: that is the driver; the attendant has a code of its own. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-3051.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

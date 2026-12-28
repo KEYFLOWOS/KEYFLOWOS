@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG205-INGEST",
+ "ingestBatch": "IG205",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG205",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bf76683e55e22580",
+   "title": "Retail assistant",
+   "onetCode": "41-2031.00",
+   "onetTitle": "Retail Salespersons",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Retail Sales Clerk' (job_titles.csv:22478) and 'Retail Associate' (job_titles.csv:22475), and the code's own title is Retail Salespersons. Tasks read: Task 694 'Greet customers and ascertain what each customer wants or needs' (task_statements.csv:12118); Task 700 'Recommend, select, and help locate or obtain merchandise based on customer needs and desires' (task_statements.csv:12119); Task 697 'Compute sales prices, total purchases, and receive and process cash or credit payment' (task_statements.csv:12120); Task 703 'Ticket, arrange, and display merchandise to promote sales' (task_statements.csv:12126); Task 711 'Inventory stock and requisition new stock' (task_statements.csv:12127); Task 701 'Answer questions regarding the store and its merchandise' (task_statements.csv:12122). The queue gives no draft code. Exact: helping customers, stocking, tickets and payment are stated."
+  },
+  {
+   "id": "PW-DISC-bf7871d69f0e269b",
+   "title": "Rigger",
+   "onetCode": "49-9096.00",
+   "onetTitle": "Riggers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Rigger' (job_titles.csv:33704) under this code, incumbent-reported (sample_of_reported_titles.csv:6691), and it is the code's own title; the only other code is the residual 51-9199.00 (job_titles.csv:49268). Tasks read: Task 13893 'Test rigging to ensure safety and reliability' (task_statements.csv:15720); Task 13895 'Select gear, such as cables, pulleys, and winches, according to load weights and sizes, facilities, and work schedules' (task_statements.csv:15724); Task 13894 'Attach loads to rigging to provide support or prepare them for moving, using hand and power tools' (task_statements.csv:15726); Task 13892 'Signal or verbally direct workers engaged in hoisting and moving loads to ensure safety of workers and materials' (task_statements.csv:15721); Task 13896 'Control movement of heavy equipment through narrow openings or confined spaces, using chainfalls, gin poles, gallows frames, and other equipment' (task_statements.csv:15722). The queue gives no draft code. Exact."
+  }
+ ]
+}

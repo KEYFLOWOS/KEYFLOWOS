@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG312-INGEST",
+ "ingestBatch": "IG312",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG312",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ed69784801b9eec4",
+   "title": "Gas processing technician",
+   "onetCode": "51-8092.00",
+   "onetTitle": "Gas Plant Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Gas Processing Plant Operator' (job_titles.csv:42206) under this code only and 'Gas Plant Technician (Gas Plant Tech)' (job_titles.csv:42205). Tasks read: Task 14287 'Monitor equipment functioning, observe temperature, level, and flow gauges, and perform regular unit checks to ensure that all equipment is operating as it should' (task_statements.csv:17175); Task 14288 'Control operation of compressors, scrubbers, evaporators, and refrigeration equipment to liquefy, compress, or regasify natural gas' (task_statements.csv:17177); Task 14291 'Adjust temperature, pressure, vacuum, level, flow rate, or transfer of gas to maintain processes at required levels or to correct problems' (task_statements.csv:17181); Task 14294 'Determine causes of abnormal pressure variances, and make corrective recommendations, such as installation of pipes to relieve overloading' (task_statements.csv:17180); Task 14290 'Record, review, and compile operations records, test results, and gauge readings such as temperatures, pressures, concentrations, and flows' (task_statements.csv:17179). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-ed6dd5f03d05b4ab",
+   "title": "Social benefits eligibility officer",
+   "onetCode": "43-4061.00",
+   "onetTitle": "Eligibility Interviewers, Government Programs",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Eligibility Specialist' (job_titles.csv:24361) under this code, incumbent-reported. Tasks read: Task 9737 'Interview and investigate applicants for public assistance to gather information pertinent to their applications' (task_statements.csv:12733); Task 9736 'Compile, record, and evaluate personal and financial data to verify completeness and accuracy, and to determine eligibility status' (task_statements.csv:12732); Task 9738 'Check with employers or other references to verify answers and obtain further information' (task_statements.csv:12737); Task 9735 'Initiate procedures to grant, modify, deny, or terminate assistance, or refer applicants to other agencies for assistance' (task_statements.csv:12736); Task 9733 'Interview benefits recipients at specified intervals to certify their eligibility for continuing benefits' (task_statements.csv:12734); Task 9734 'Interpret and explain information such as eligibility requirements, application details, payment methods, and applicants' legal rights' (task_statements.csv:12735). The queue gives no draft code. Exact. The same code as Social benefits assessor (IG235)."
+  }
+ ]
+}

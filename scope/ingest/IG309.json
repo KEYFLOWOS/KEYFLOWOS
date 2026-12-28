@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG309-INGEST",
+ "ingestBatch": "IG309",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG309",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-eb6e8a1b113421c0",
+   "title": "Loan processor",
+   "onetCode": "43-4131.00",
+   "onetTitle": "Loan Interviewers and Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Loan Processor' (job_titles.csv:24625) under this code, incumbent-reported; the only other code is 43-4041.00 credit clerks (job_titles.csv:24273). Tasks read: Task 11291 'Verify and examine information and accuracy of loan application and closing documents' (task_statements.csv:12837); Task 11292 'Interview loan applicants to obtain personal and financial data and to assist in completing applications' (task_statements.csv:12834); Task 11305 'Submit loan applications with recommendation for underwriting approval' (task_statements.csv:12836); Task 11296 'Record applications for loan and credit, loan information, and disbursements of funds, using computers' (task_statements.csv:12838); Task 11297 'Prepare and type loan applications, closing documents, legal documents, letters, forms, government notices, and checks, using computers' (task_statements.csv:12841); Task 11295 'Contact customers by mail, telephone, or in person concerning acceptance or rejection of applications' (task_statements.csv:12840). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-eb70d73495902567",
+   "title": "Migrant farm worker",
+   "onetCode": "45-2092.00",
+   "onetTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Farm Worker' (job_titles.csv:26995) under this code only and 'General Farm Worker' (job_titles.csv:27027). Tasks read: Task 23374 'Harvest fruits and vegetables by hand' (task_statements.csv:13505); Task 23370 'Harvest plants, and transplant or pot and label them' (task_statements.csv:13503); Task 23371 'Operate tractors, tractor-drawn machinery, and self-propelled machinery to plow, harrow and fertilize soil, or to plant, cultivate, spray and harvest crops' (task_statements.csv:13509); Task 23399 'Plant, spray, weed, fertilize, water, and prune plants, shrubs, and trees, using gardening tools' (task_statements.csv:13526); Task 23392 'Participate in the inspection, grading, sorting, storage, and post-harvest treatment of crops' (task_statements.csv:13502). Planting, weeding, harvesting by hand and sorting are stated. Migrant says where the worker comes from and not what the worker does, so the label has no duties of its own. The queue gives no draft code. Narrower: people who move for the season."
+  }
+ ]
+}

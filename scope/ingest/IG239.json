@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG239-INGEST",
+ "ingestBatch": "IG239",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG239",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-cd345d428571553f",
+   "title": "Privacy compliance specialist",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Privacy Compliance Manager' (job_titles.csv:2102) under this code only (11-9199.02) and 'Compliance Specialist' (job_titles.csv:2491) under this code. Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21448 'Advise licensees or other individuals or groups concerning licensing, permit, or passport regulations' (task_statements.csv:1311); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312). The queue gives no draft code. Narrower: personal data.",
+   "aliasRefused": "The privacy title is a manager's, under another code, and none of the anchor's 16 task statements names personal data. Keeping the record of what data is held and why, judging risk before a new use, consent and requests from people to see or delete their data and reporting leaks in time are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-cd415ba4687ee4c8",
+   "title": "Technical drawing teacher",
+   "onetCode": "25-2032.00",
+   "onetTitle": "Career/Technical Education Teachers, Secondary School",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Mechanical Drawing Teacher' (job_titles.csv:11409) under 25-1032.00, university teachers of engineering, and 'Technical Education Teacher' (job_titles.csv:13085) under this code. Tasks read: Task 6681 'Instruct students in the knowledge and skills required in a specific occupation or occupational field, using a systematic plan of lectures, discussions, audio-visual presentations, and laboratory, shop, and field studies' (task_statements.csv:6937); Task 6673 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:6933); Task 6675 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6936); Task 6671 'Prepare materials and classroom for class activities' (task_statements.csv:6935). The queue gives no draft code. Narrower: technical drawing.",
+   "aliasRefused": "The level of education is not stated and the drawing title is under another code (LC-D69 pattern EDU_LEVEL). None of the anchor's 33 task statements names drawing. Teaching projection, scale, dimensions and drawing standards by hand and by computer and marking drawings are the label's own duties."
+  }
+ ]
+}

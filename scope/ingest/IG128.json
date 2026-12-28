@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG128-INGEST",
+ "ingestBatch": "IG128",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG128",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-3f809d79de783f30",
+   "title": "University lecturer",
+   "onetCode": "25-1011.00",
+   "onetTitle": "Business Teachers, Postsecondary",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Lecturer' under almost every subject code for postsecondary teachers, for example 25-1011.00 (job_titles.csv:11248), 25-1022.00 (job_titles.csv:11319) and 25-1032.00 (job_titles.csv:11404). Tasks read: Task 5667 'Initiate, facilitate, and moderate classroom discussions' (task_statements.csv:5867); Task 5663 'Evaluate and grade students' class work, assignments, and papers' (task_statements.csv:5866); Task 5665 'Prepare course materials, such as syllabi, homework assignments, and handouts' (task_statements.csv:5868); Task 5668 'Plan, evaluate, and revise curricula, course content, and course materials and methods of instruction' (task_statements.csv:5870); Task 5681 'Conduct research in a particular field of knowledge and publish findings in professional journals, books, or electronic media' (task_statements.csv:5872). Draft 25-1199.00 rejected: it is the residual code, with no task statements, for subjects that have no code of their own. Broader: the label covers every subject, and the tasks read are the ones that do not depend on the subject. The dossier must leave the subject open.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-1199.00",
+    "verdict": "REJECTED"
+   }
+  },
+  {
+   "id": "PW-DISC-48271388865ea681",
+   "title": "Surgeon",
+   "onetCode": "29-1242.00",
+   "onetTitle": "Orthopedic Surgeons, Except Pediatric",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Surgeon' word for word under 29-1242.00 (job_titles.csv:17205), 29-1022.00 (job_titles.csv:15983), 29-1229.03 (job_titles.csv:17120) and 29-1243.00 (job_titles.csv:17246). Tasks read: Task 22745 'Analyze patient's medical history, medication allergies, physical condition, and examination results to verify operation's necessity and to determine best procedure' (task_statements.csv:9296); Task 22747 'Diagnose bodily disorders and orthopedic conditions, and provide treatments, such as medicines and surgeries, in clinics, hospital wards, or operating rooms' (task_statements.csv:9298); Task 22749 'Direct and coordinate activities of nurses, assistants, specialists, residents, and other medical staff' (task_statements.csv:9300). Draft 29-1249.00 rejected: it is the residual code, with no task statements, and does not list the title. Broader: the label names no specialty, so it covers general surgery as well as bones, children, the urinary system and the jaw.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1249.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

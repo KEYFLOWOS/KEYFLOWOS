@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG353-INGEST",
+ "ingestBatch": "IG353",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG353",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fd95d8c920b6cc0e",
+   "title": "Life insurance adviser",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Life Insurance Agent' (job_titles.csv:22600) under this code only. Tasks read: Task 722 'Interview prospective clients to obtain data about their financial resources and needs, the physical condition of the person or property to be insured, and to discuss any existing coverage' (task_statements.csv:12169); Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162); Task 724 'Explain features, advantages, and disadvantages of various policies to promote sale of insurance plans' (task_statements.csv:12164); Task 718 'Call on policyholders to deliver and explain policy, to analyze insurance program and suggest additions or changes, or to change beneficiaries' (task_statements.csv:12167); Task 726 'Ensure that policy requirements are fulfilled, including any necessary medical examinations and the completion of appropriate forms' (task_statements.csv:12172); Task 727 'Confer with clients to obtain and provide information when claims are made on a policy' (task_statements.csv:12168). Learning the customer's money and needs, explaining and choosing a policy, medical checks and help with claims are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: life insurance."
+  },
+  {
+   "id": "PW-DISC-fd9a36bd37ad7885",
+   "title": "Procurement category manager",
+   "onetCode": "11-3061.00",
+   "onetTitle": "Purchasing Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Category Purchasing Manager' (job_titles.csv:736) under this code only and 'Procurement Manager' (job_titles.csv:749), both incumbent-reported. Tasks read: Task 1027 'Develop and implement purchasing and contract management instructions, policies, and procedures' (task_statements.csv:450); Task 1021 'Locate vendors of materials, equipment or supplies, and interview them to determine product availability and terms of sales' (task_statements.csv:451); Task 1025 'Review purchase order claims and contracts for conformance to company policy' (task_statements.csv:454); Task 1031 'Review, evaluate, and approve specifications for issuing and awarding bids' (task_statements.csv:455). Plans for buying, finding suppliers, contracts and specifications are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: one group of goods or services."
+  }
+ ]
+}

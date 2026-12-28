@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG233-INGEST",
+ "ingestBatch": "IG233",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG233",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ca96786fe67839de",
+   "title": "Analytics engineer",
+   "onetCode": "15-1243.01",
+   "onetTitle": "Data Warehousing Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Analytics Manager' (job_titles.csv:4787). Tasks read: Task 16124 'Map data between source systems, data warehouses, and data marts' (task_statements.csv:2414); Task 16126 'Develop and implement data extraction procedures from other systems, such as administration, billing, or claims' (task_statements.csv:2415); Task 16121 'Verify the structure, accuracy, or quality of warehouse data' (task_statements.csv:2413); Task 16127 'Develop or maintain standards, such as organization, structure, or nomenclature, for the design of data warehouse elements, such as data architectures, models, tools, and databases' (task_statements.csv:2417); Task 16128 'Design and implement warehouse database structures' (task_statements.csv:2416). The queue gives no draft code. Narrower: turning stored data into tables that analysts can use.",
+   "aliasRefused": "None of the anchor's 18 task statements names analysts or measures. Agreeing one meaning for each business figure, writing tested and documented data models under version control and serving dashboards and analysts are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-caea8a215280b8dd",
+   "title": "Quantum computing researcher",
+   "onetCode": "15-1221.00",
+   "onetTitle": "Computer and Information Research Scientists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Quantum Physicist' (job_titles.csv:8380) and 'Quantum Materials Research Engineer' (job_titles.csv:7022). Tasks read: Task 14623 'Analyze problems to develop solutions involving computer hardware and software' (task_statements.csv:2253); Task 14626 'Apply theoretical expertise and innovation to create or apply new technology, such as adapting principles for applying computers to new uses' (task_statements.csv:2254); Task 14633 'Design computers and the software that runs them' (task_statements.csv:2257); Task 14635 'Participate in multidisciplinary projects in areas such as virtual reality, human-computer interaction, or robotics' (task_statements.csv:2260). The queue gives no draft code. Narrower: quantum computers.",
+   "aliasRefused": "The nearest titles are in physics and engineering codes, and none of the anchor's 15 task statements names quantum work or experiments. Designing quantum algorithms and error correction, testing them on simulators and real machines, building and measuring devices at very low temperature and publishing are the label's own duties."
+  }
+ ]
+}

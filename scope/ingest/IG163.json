@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG163-INGEST",
+ "ingestBatch": "IG163",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG163",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ab321ab0cfa30b57",
+   "title": "Genetic counsellor",
+   "onetCode": "29-9092.00",
+   "onetTitle": "Genetic Counselors",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Genetic Counselors, and O*NET lists 'Certified Genetic Counselor (CGC)' (job_titles.csv:18147) under this code only, incumbent-reported. Tasks read: Task 17504 'Provide counseling to patient and family members by providing information, education, or reassurance' (task_statements.csv:9953); Task 17500 'Analyze genetic information to identify patients or families at risk for specific disorders or syndromes' (task_statements.csv:9954); Task 17506 'Discuss testing options and the associated risks, benefits and limitations with patients and families to assist them in making informed decisions' (task_statements.csv:9956); Task 17508 'Interview patients or review medical records to obtain comprehensive patient or family medical histories, and document findings' (task_statements.csv:9957); Task 17502 'Provide genetic counseling in specified areas of clinical genetics, such as obstetrics, pediatrics, oncology and neurology' (task_statements.csv:9955). The queue gives no draft code. Exact: the same title in British spelling."
+  },
+  {
+   "id": "PW-DISC-abc1f8e47f2d6b4a",
+   "title": "Examinations officer",
+   "onetCode": "43-9061.00",
+   "onetTitle": "Office Clerks, General",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Examination Proctor' (job_titles.csv:26132) under this code and 'Exam Proctor (Examination Proctor)' (job_titles.csv:13908), who watch over candidates. Tasks read: Task 832 'Maintain and update filing, inventory, mailing, and database systems, either manually or using a computer' (task_statements.csv:13343); Task 828 'Compile, copy, sort, and file records of office activities, business transactions, and other activities' (task_statements.csv:13344); Task 826 'Communicate with customers, employees, and other individuals to answer questions, disseminate or explain information, take orders, and address complaints' (task_statements.csv:13342); Task 834 'Review files, records, and other documents to obtain information to respond to requests' (task_statements.csv:13345). The queue gives no draft code. Related, not narrower: none of the anchor's 20 task statements names examinations. Entering candidates with the boards, drawing up the timetable, keeping papers secure, arranging rooms, invigilators and special help, and issuing results is this label's whole job."
+  }
+ ]
+}

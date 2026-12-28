@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG178-INGEST",
+ "ingestBatch": "IG178",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG178",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b3211e31db8c9fc0",
+   "title": "Flour miller",
+   "onetCode": "51-9021.00",
+   "onetTitle": "Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Gristmiller' (job_titles.csv:42619) under this code only and 'Miller' (job_titles.csv:42678), the second incumbent-reported. Tasks read: Task 12377 'Move controls to start, stop, or adjust machinery and equipment that crushes, grinds, polishes, or blends materials' (task_statements.csv:17284); Task 12383 'Set mill gauges to specified fineness of grind' (task_statements.csv:17301); Task 12376 'Observe operation of equipment to ensure continuity of flow, safety, and efficient operation, and to detect malfunctions' (task_statements.csv:17281); Task 12380 'Weigh or measure materials, ingredients, or products at specified intervals to ensure conformance to requirements' (task_statements.csv:17286). The queue gives no draft code. Narrower: grain into flour.",
+   "aliasRefused": "None of the anchor's 21 task statements names grain or flour. Cleaning and damping the wheat, setting each pair of rolls, sifting out bran, blending to a protein level and preventing dust explosions and insects are the label's own craft."
+  },
+  {
+   "id": "PW-DISC-b3dbbf905d9b14ec",
+   "title": "Enterprise integration engineer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Application Integration Engineer' (job_titles.csv:4914) under this code only, incumbent-reported. Tasks read: Task 21662 'Analyze user needs and software requirements to determine feasibility of design within time and cost constraints' (task_statements.csv:2467); Task 21667 'Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design' (task_statements.csv:2474); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21666 'Coordinate installation of software system' (task_statements.csv:2479). The queue gives no draft code. Narrower: joining systems together.",
+   "aliasRefused": "None of the anchor's 17 task statements names connecting systems. Agreeing the data each system sends, building and versioning the interfaces and message queues, handling failures and repeats and watching the traffic are the label's own duties."
+  }
+ ]
+}

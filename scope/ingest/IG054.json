@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG054-INGEST",
+ "ingestBatch": "IG054",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG054",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1a8af39810e76511",
+   "title": "Operations research analyst",
+   "onetCode": "15-2031.00",
+   "onetTitle": "Operations Research Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Operations Research Analyst (Ops Research Analyst)' (job_titles.csv:5570) under this code only, incumbent-reported (sample_of_reported_titles.csv:1137), and it is the code's own title. Tasks read: Task 7382 'Define data requirements, and gather and validate information, applying judgment and statistical tests' (task_statements.csv:2840); Task 7380 'Perform validation and testing of models to ensure adequacy, and reformulate models, as necessary' (task_statements.csv:2841); Task 7384 'Prepare management reports defining and evaluating problems and recommending solutions' (task_statements.csv:2842); Task 20952 'Present the results of mathematical modeling and data analysis to management or other end users' (task_statements.csv:2839); Task 7378 'Collaborate with others in the organization to ensure successful implementation of chosen problem solutions' (task_statements.csv:2843). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-2031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1b1ac888e1b969d1",
+   "title": "Digital payments integration engineer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no payments engineer title; the nearest is 'Application Integration Engineer' (job_titles.csv:4914) under this code. Tasks read: Task 21662 'Analyze user needs and software requirements to determine feasibility of design within time and cost constraints' (task_statements.csv:2467); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468); Task 21664 'Confer with systems analysts, engineers, programmers and others to design systems and to obtain information on project limitations and capabilities, performance requirements and interfaces' (task_statements.csv:2469). Draft confirmed. Narrower: software that connects payment services.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1252.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Connecting to banks, card schemes and mobile money, passing their certification tests, protecting card data and matching settlement files are the label's own duties. The anchor's 17 task statements describe software development in general."
+  }
+ ]
+}

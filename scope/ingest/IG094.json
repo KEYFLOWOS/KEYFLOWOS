@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG094-INGEST",
+ "ingestBatch": "IG094",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG094",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2c0826a6f9096b2f",
+   "title": "Chemist",
+   "onetCode": "19-2031.00",
+   "onetTitle": "Chemists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Chemist' (job_titles.csv:8439) under this code, incumbent-reported (sample_of_reported_titles.csv:1801), and it is the code's own title; the only other code is 19-1021.00 Biochemists and Biophysicists (job_titles.csv:7938). Tasks read: Task 1505 'Analyze organic or inorganic compounds to determine chemical or physical properties, composition, structure, relationships, or reactions, using chromatography, spectroscopy, or spectrophotometry techniques' (task_statements.csv:4583); Task 1506 'Develop, improve, or customize products, equipment, formulas, processes, or analytical methods' (task_statements.csv:4582); Task 1507 'Compile and analyze test information to determine process or equipment operating efficiency or to diagnose malfunctions' (task_statements.csv:4589); Task 18475 'Conduct quality control tests' (task_statements.csv:4585); Task 1513 'Prepare test solutions, compounds, or reagents for laboratory personnel to conduct tests' (task_statements.csv:4588). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-2031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2c7c38d43f353830",
+   "title": "Parcel locker service technician",
+   "onetCode": "49-2094.00",
+   "onetTitle": "Electrical and Electronics Repairers, Commercial and Industrial Equipment",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; 'Service Technician (Service Tech)' is under several codes, among them 49-2011.00 (job_titles.csv:31328), 49-2022.00 (job_titles.csv:31456) and 49-3023.00 (job_titles.csv:32111). Tasks read: Task 886 'Test faulty equipment to diagnose malfunctions, using test equipment or software, and applying knowledge of the functional operation of electronic units and systems' (task_statements.csv:14946); Task 887 'Repair or adjust equipment, machines, or defective components, replacing worn parts, such as gaskets or seals in watertight electrical equipment' (task_statements.csv:14955); Task 897 'Install repaired equipment in various settings, such as industrial or military establishments' (task_statements.csv:14950); Task 882 'Perform scheduled preventive maintenance tasks, such as checking, cleaning, or repairing equipment, to detect and prevent problems' (task_statements.csv:14953). Draft confirmed. Narrower: one kind of machine.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-2094.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The head title is spread over many codes (LC-D69 patterns HEAD_PHRASE and MULTI), and none of the anchor's 20 task statements names locks, doors or parcels. Freeing a parcel stuck in a locker, clearing jammed doors and checking the link to the network are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG058-INGEST",
+ "ingestBatch": "IG058",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG058",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1c4bd604d6fadec7",
+   "title": "Produce packer",
+   "onetCode": "53-7064.00",
+   "onetTitle": "Packers and Packagers, Hand",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Fruit Packer' (job_titles.csv:53053) and 'Vegetable Packer' (job_titles.csv:53151) under this code; 'Fruit Packer' is also under 45-2041.00 (job_titles.csv:26761) and 45-2092.00 (job_titles.csv:27021), and 'Vegetable Packer' under 45-2092.00 (job_titles.csv:27162). Tasks read: Task 3212 'Measure, weigh, and count products and materials' (task_statements.csv:18725); Task 3216 'Seal containers or materials, using glues, fasteners, nails, and hand tools' (task_statements.csv:18727); Task 3218 'Assemble, line, and pad cartons, crates, and containers, using hand tools' (task_statements.csv:18728); Task 3211 'Mark and label containers, container tags, or products, using marking tools' (task_statements.csv:18730); Task 21216 'Examine and inspect containers, materials, or products to ensure that product quality and packing specifications are met' (task_statements.csv:18724). Draft confirmed. Narrower: fresh produce.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-7064.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The title is under two other codes that are not residual (LC-D69 pattern MULTI). Grading produce by size and ripeness, keeping it cold and tracing the lot are the grader's or field worker's duties in those codes, not in the anchor's 12 task statements."
+  },
+  {
+   "id": "PW-DISC-1c5935be784e816f",
+   "title": "Plant operator",
+   "onetCode": "51-8091.00",
+   "onetTitle": "Chemical Plant and System Operators",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists the bare title 'Plant Operator' under seven codes: 51-8013.00 (job_titles.csv:41963), 51-8013.03 (job_titles.csv:42005), 51-8031.00 (job_titles.csv:42124), 51-8092.00 (job_titles.csv:42228), 51-8093.00 (job_titles.csv:42270), 51-9012.00 (job_titles.csv:42468) and 53-7071.00 (job_titles.csv:53319), and 'Chemical Plant Operator' (job_titles.csv:42171) under this one. Tasks read: Task 10495 'Control or operate chemical processes or systems of machines, using panelboards, control boards, or semi-automatic equipment' (task_statements.csv:17160); Task 10494 'Monitor recording instruments, flowmeters, panel lights, or other indicators and listen for warning signals to verify conformity of process conditions' (task_statements.csv:17156); Task 10493 'Move control settings to make necessary adjustments on equipment units affecting speeds of chemical reactions, quality, or yields' (task_statements.csv:17157); Task 10496 'Record operating data, such as process conditions, test results, or instrument readings' (task_statements.csv:17159); Task 10498 'Draw samples of products and conduct quality control tests to monitor processing and to ensure that standards are met' (task_statements.csv:17158). Draft confirmed as a process plant code. Broader: the title names no kind of plant.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-8091.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

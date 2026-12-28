@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG156-INGEST",
+ "ingestBatch": "IG156",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG156",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a6a9186a627c131e",
+   "title": "Vessel traffic service operator",
+   "onetCode": "53-5021.00",
+   "onetTitle": "Captains, Mates, and Pilots of Water Vessels",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest in kind is 'Air Traffic Control Operator' (job_titles.csv:50244), for aircraft. Tasks read: Task 23807 'Operate ship-to-shore radios to exchange information needed for ship operations' (task_statements.csv:18402); Task 23805 'Consult maps, charts, weather reports, or navigation equipment to determine and direct ship movements' (task_statements.csv:18400); Task 23812 'Report to appropriate authorities any violations of federal or state pilotage laws' (task_statements.csv:18407); Task 23818 'Advise ships' masters on harbor rules and customs procedures' (task_statements.csv:18414). Draft confirmed as the nearest certified code. Related, not narrower: the anchor commands a ship, and none of the anchor's 30 task statements names traffic service. Watching all ships in an area on radar from the shore, warning them of danger, giving them order and distance and calling help is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-5021.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a6d012682cdc00fc",
+   "title": "Environmental permitting officer",
+   "onetCode": "13-1041.01",
+   "onetTitle": "Environmental Compliance Inspectors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Permit Specialist' under 13-1041.01 (job_titles.csv:2574), 43-4031.00 (job_titles.csv:24196) and 47-4011.00 (job_titles.csv:30025); 'Environmental Permitting Specialist' (job_titles.csv:8512) is under 19-2041.00. Tasks read: Task 10848 'Review and evaluate applications for registration of products containing dangerous materials, or for pollution control discharge permits' (task_statements.csv:1347); Task 10830 'Examine permits, licenses, applications, and records to ensure compliance with licensing requirements' (task_statements.csv:1334); Task 10834 'Monitor follow-up actions in cases where violations were found, and review compliance monitoring reports' (task_statements.csv:1333). Draft 13-1041.00 rejected: this code is the environmental part of that one, and Task 10848 is reviewing applications for discharge permits. Narrower: the permit, not the inspection.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "The nearest titles are spread over several codes, and permits are two of the anchor's 26 tasks; the rest is inspection. Consulting the public and other bodies, setting limits and conditions, writing the decision and defending it on appeal are the label's own duties."
+  }
+ ]
+}

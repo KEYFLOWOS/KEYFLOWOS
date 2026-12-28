@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG227-INGEST",
+ "ingestBatch": "IG227",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG227",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c900e68840effc20",
+   "title": "Street performer",
+   "onetCode": "27-2042.00",
+   "onetTitle": "Musicians and Singers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Performer' under 27-2031.00 (job_titles.csv:15005), 27-2042.00 (job_titles.csv:15107) and 27-2099.00 (job_titles.csv:15187), and no street performer. Tasks read: Task 22574 'Perform before live audiences in concerts, recitals, educational presentations, and other social gatherings' (task_statements.csv:7927); Task 22603 'Practice performances, individually or in rehearsal with other musicians, to master individual pieces of music or to maintain and improve skills' (task_statements.csv:7928); Task 22583 'Play from memory or by following scores' (task_statements.csv:7932). The queue gives no draft code. Related, not narrower: a street performer may be a musician, juggler, dancer or living statue, and none of the anchor's 26 task statements names the street. Choosing the pitch, getting the permit, stopping and holding passers-by, collecting money and keeping crowd and self safe is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-c9c0fbb97cbfe9f7",
+   "title": "Carnival band administrator",
+   "onetCode": "13-1121.00",
+   "onetTitle": "Meeting, Convention, and Event Planners",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its 'Carnival Worker' (job_titles.csv:21249) works at a fair and its 'Band Manager' (job_titles.csv:2217) manages musicians. Tasks read: Task 1214 'Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security' (task_statements.csv:1646); Task 1217 'Maintain records of event aspects, including financial details' (task_statements.csv:1650); Task 1219 'Negotiate contracts with such service providers and suppliers as hotels, convention centers, and speakers' (task_statements.csv:1652). The queue gives no draft code. Related, not narrower: a carnival (mas) band is hundreds or thousands of costumed people, and none of the anchor's 21 task statements names costumes or a parade. Registering masqueraders, taking instalments, ordering and giving out costumes, entering the band for competition, trucks, food, security and accounts is this label's whole job."
+  }
+ ]
+}

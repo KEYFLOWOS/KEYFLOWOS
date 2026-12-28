@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG355-INGEST",
+ "ingestBatch": "IG355",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG355",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fe065200d877df7f",
+   "title": "Records manager",
+   "onetCode": "15-1299.03",
+   "onetTitle": "Document Management Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Records Manager' word for word under 15-1299.03 (job_titles.csv:5316), 15-1211.01 (job_titles.csv:4342), 25-4011.00 (job_titles.csv:13621). Tasks read: Task 16234 'Assist in determining document management policies to facilitate efficient, legal, and secure access to electronic content' (task_statements.csv:2661); Task 16239 'Identify and classify documents or other electronic content according to characteristics such as security level, function, and metadata' (task_statements.csv:2664); Task 16219 'Monitor regulatory activity to maintain compliance with records and document management laws' (task_statements.csv:2670); Task 16229 'Develop, document, or maintain standards, best practices, or system usage procedures' (task_statements.csv:2665). The queue gives no draft code. 15-1299.03 is taken because its own title is Document Management Specialists and the title is incumbent-reported there.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must cover paper as well as electronic records, how long each kind is kept, lawful destruction, legal holds, requests under freedom of information, storage, and training staff."
+  },
+  {
+   "id": "PW-DISC-fe4b7bec97ac84f6",
+   "title": "AI model risk specialist",
+   "onetCode": "13-2099.01",
+   "onetTitle": "Financial Quantitative Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Model Risk Manager' under 13-2099.01 (job_titles.csv:4191) and 13-2054.00 (job_titles.csv:3909), and 'Risk Model Auditor' (job_titles.csv:4210). Tasks read: Task 15996 'Devise or apply independent models or tools to help verify results of analytical systems' (task_statements.csv:2167); Task 15991 'Define or recommend model specifications or data collection methods' (task_statements.csv:2163); Task 15988 'Produce written summary reports of financial research results' (task_statements.csv:2164). The queue gives no draft code. Narrower: the risk of models that learn.",
+   "aliasRefused": "The title is under two codes, and none of the anchor's 21 task statements names artificial intelligence. A list of every model in use, testing it by someone who did not build it, unfair results, explaining a decision, drift after launch, bought-in models, limits on use and rules of the regulator are the label's own duties."
+  }
+ ]
+}

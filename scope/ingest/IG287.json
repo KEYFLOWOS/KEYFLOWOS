@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG287-INGEST",
+ "ingestBatch": "IG287",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG287",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e0bb49ceebe34c3c",
+   "title": "Social enterprise manager",
+   "onetCode": "11-1021.00",
+   "onetTitle": "General and Operations Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Social Services Manager' (job_titles.csv:1777), who runs a service, not a business. Tasks read: Task 933 'Direct and coordinate activities of businesses or departments concerned with the production, pricing, sales, or distribution of products' (task_statements.csv:52); Task 20699 'Review financial statements, sales or activity reports, or other performance data to measure productivity or goal achievement or to identify areas needing cost reduction or program improvement' (task_statements.csv:51); Task 20703 'Direct or coordinate financial or budget activities to fund operations, maximize investments, or increase efficiency' (task_statements.csv:55); Task 20704 'Establish or implement departmental policies, goals, objectives, or procedures in conjunction with board members, organization officials, or staff members' (task_statements.csv:58). The queue gives no draft code. Narrower: a business with a social aim.",
+   "aliasRefused": "None of the anchor's 17 task statements names a social aim. Keeping aim and income in balance, mixing sales with grants, employing people who are shut out of work, measuring the good done and answering to a board, members or the law on such companies are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e107fd8739704dac",
+   "title": "Pharmaceutical formulation scientist",
+   "onetCode": "19-2031.00",
+   "onetTitle": "Chemists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Formulation Scientist' under 19-2031.00 (job_titles.csv:8453) and 19-1021.00 (job_titles.csv:7944), and 'Pharmaceutical Scientist' under these and 17-2031.00 (job_titles.csv:5991). Tasks read: Task 1506 'Develop, improve, or customize products, equipment, formulas, processes, or analytical methods' (task_statements.csv:4582); Task 1505 'Analyze organic or inorganic compounds to determine chemical or physical properties, composition, structure, relationships, or reactions, using chromatography, spectroscopy, or spectrophotometry techniques' (task_statements.csv:4583); Task 18475 'Conduct quality control tests' (task_statements.csv:4585); Task 1511 'Write technical papers or reports or prepare standards and specifications for processes, facilities, products, or tests' (task_statements.csv:4586). The queue gives no draft code. Task 1506 names formulas. Narrower: medicines.",
+   "aliasRefused": "The titles are spread over three codes, and none of the anchor's 12 task statements names medicines. Turning an active substance into a tablet, cream or injection, how it dissolves in the body, tests of shelf life, moving from laboratory to factory and the file for the authority are the label's own duties."
+  }
+ ]
+}

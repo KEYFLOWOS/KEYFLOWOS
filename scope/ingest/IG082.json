@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG082-INGEST",
+ "ingestBatch": "IG082",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG082",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-272c898818977952",
+   "title": "Modern languages teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Modern Languages Professor' under 25-1124.00 (job_titles.csv:12431); 'Language Teacher' is under 25-2031.00 (job_titles.csv:12976), 25-1124.00 (job_titles.csv:12428) and 25-3021.00 (job_titles.csv:13461). Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6647 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6908). Draft confirmed. Narrower: one group of subjects.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-2031.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The title names no level: school, college or adult classes (LC-D69 patterns EDU_LEVEL and MULTI). The dossier must settle the level."
+  },
+  {
+   "id": "PW-DISC-27aca5c51ac8651a",
+   "title": "Aerospace engineer",
+   "onetCode": "17-2011.00",
+   "onetTitle": "Aerospace Engineers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Aerospace Engineers, and O*NET lists 'Aerospace Design Engineer' (job_titles.csv:5879) under this code only. Tasks read: Task 20724 'Formulate conceptual design of aeronautical or aerospace products or systems to meet customer requirements or conform to environmental regulations' (task_statements.csv:3071); Task 20726 'Develop design criteria for aeronautical or aerospace products or systems, including testing methods, production costs, quality standards, environmental standards, or completion dates' (task_statements.csv:3081); Task 1337 'Plan or conduct experimental, environmental, operational, or stress tests on models or prototypes of aircraft or aerospace systems or equipment' (task_statements.csv:3074); Task 1339 'Formulate mathematical models or other methods of computer analysis to develop, evaluate, or modify design, according to customer engineering requirements' (task_statements.csv:3076); Task 20727 'Diagnose performance problems by reviewing reports or documentation from customers or field engineers or by inspecting malfunctioning or damaged products' (task_statements.csv:3075). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-2011.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

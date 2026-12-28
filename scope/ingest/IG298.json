@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG298-INGEST",
+ "ingestBatch": "IG298",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG298",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e5906465b277efc7",
+   "title": "Affiliate marketing manager",
+   "onetCode": "11-2021.00",
+   "onetTitle": "Marketing Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Digital Marketing Manager' (job_titles.csv:240). Tasks read: Task 951 'Identify, develop, or evaluate marketing strategy, based on knowledge of establishment objectives, market characteristics, and cost and markup factors' (task_statements.csv:130); Task 952 'Evaluate the financial aspects of product development, such as budgets, expenditures, research and development appropriations, or return-on-investment and profit-loss projections' (task_statements.csv:132); Task 958 'Use sales forecasting or strategic planning to ensure the sale and profitability of products, lines, or services, analyzing business developments and monitoring market trends' (task_statements.csv:129). The queue gives no draft code. Narrower: selling through paid partners.",
+   "aliasRefused": "None of the anchor's 20 task statements names partners or commission. Finding and approving partners, setting commission, tracking which sale came from whom, paying them, catching false clicks and making partners say openly that they are paid are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e5aee149885a6eb9",
+   "title": "Mobile money agent",
+   "onetCode": "43-3071.00",
+   "onetTitle": "Tellers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the teller is the nearest code. Tasks read: Task 2551 'Receive checks and cash for deposit, verify amounts, and check accuracy of deposit slips' (task_statements.csv:12618); Task 2550 'Cash checks and pay out money after verifying that signatures are correct, that written and numerical amounts agree, and that accounts have sufficient funds' (task_statements.csv:12620); Task 2549 'Balance currency, coin, and checks in cash drawers at ends of shifts and calculate daily transactions, using computers, calculators, or adding machines' (task_statements.csv:12617); Task 2571 'Obtain and process information required for the provision of services, such as opening accounts, savings plans, and purchasing bonds' (task_statements.csv:12637). The queue gives no draft code. Related, not narrower: the anchor works inside a bank, and none of the anchor's 28 task statements names electronic money or commission. Changing cash for electronic money in a small shop, holding enough of both, checking the customer's identity, opening phone accounts, warning of fraud and living from commission is this label's whole job."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG257-INGEST",
+ "ingestBatch": "IG257",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG257",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d668727b9c34a72d",
+   "title": "Shutdown coordinator",
+   "onetCode": "43-5061.00",
+   "onetTitle": "Production, Planning, and Expediting Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's only near title is 'Turnaround Engineer' (job_titles.csv:51164), a ship's engineer. The same anchor as Turnaround planner (IG193). Tasks read: Task 11365 'Revise production schedules when required due to design changes, labor or material shortages, backlogs, or other interruptions, collaborating with management, marketing, sales, production, or engineering' (task_statements.csv:13113); Task 11366 'Confer with establishment personnel, vendors, or customers to coordinate production or shipping activities and to resolve complaints or eliminate delays' (task_statements.csv:13116); Task 11368 'Requisition and maintain inventories of materials or supplies necessary to meet production demands' (task_statements.csv:13117); Task 11364 'Confer with department supervisors or other personnel to assess progress and discuss needed changes' (task_statements.csv:13118). The queue gives no draft code. Related, not narrower: the anchor schedules daily production, and none of the anchor's 17 task statements names a shutdown. Running the daily meeting while the plant stands still, keeping contractors, permits and cranes from blocking each other, following progress by the hour and agreeing extra work and the restart is this label's whole job. It may be one dossier with Turnaround planner."
+  },
+  {
+   "id": "PW-DISC-d6940003635e5087",
+   "title": "Settlement officer",
+   "onetCode": "43-3021.00",
+   "onetTitle": "Billing and Posting Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Settlement Clerk' under 43-3021.00 (job_titles.csv:23792), 'Settlement Processor' under 23-2093.00 (job_titles.csv:11177) and 'Settlement Worker' under 21-1019.00 (job_titles.csv:10240). Tasks read: Task 23238 'Verify accuracy of billing data and revise any errors' (task_statements.csv:12506); Task 23246 'Keep records of invoices and support documents' (task_statements.csv:12508); Task 23244 'Contact customers to obtain or relay account information' (task_statements.csv:12512). The queue gives no draft code. Related, not narrower: the title has at least four meanings. Ambiguous: paying card or bank transactions, closing a house sale, agreeing an insurance claim or a debt, helping new immigrants, or a land official. A source must fix the meaning before a dossier is written."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG185-INGEST",
+ "ingestBatch": "IG185",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG185",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b6b3b40496c3cc94",
+   "title": "Building services engineer",
+   "onetCode": "17-2141.00",
+   "onetTitle": "Mechanical Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Building Engineer' under 17-2051.00 (job_titles.csv:6042), 17-2199.03 (job_titles.csv:6894) and 49-9071.00, the maintenance worker (job_titles.csv:33471). Tasks read: Task 19628 'Design integrated mechanical or alternative systems, such as mechanical cooling systems with natural ventilation systems, to improve energy efficiency' (task_statements.csv:3522); Task 19627 'Calculate energy losses for buildings, using equipment such as computers, combustion analyzers, or pressure gauges' (task_statements.csv:3523); Task 19632 'Select or install combined heat units, power units, cogeneration equipment, or trigeneration equipment that reduces energy use or pollution' (task_statements.csv:3528); Task 1411 'Read and interpret blueprints, technical drawings, schematics, or computer-generated reports' (task_statements.csv:3506). The queue gives no draft code. 17-2141.00 is taken for the tasks: cooling, ventilation and heat loss of buildings. Narrower: buildings.",
+   "aliasRefused": "The nearest title is spread over three codes and is not under this one, and buildings are in few of the anchor's 28 tasks. Bringing heating, air, water, drainage, lighting, power, lifts and fire systems into one design, sizing ducts and risers with the architect and testing the finished building are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-b6d20cbed95bcede",
+   "title": "Early childhood centre director",
+   "onetCode": "11-9031.00",
+   "onetTitle": "Education and Childcare Administrators, Preschool and Daycare",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Early Childhood Education Director' (job_titles.csv:1133) under this code only and 'Childcare Center Director' (job_titles.csv:1127). Tasks read: Task 5198 'Recruit, hire, train, and evaluate primary and supplemental staff and recommend personnel actions for programs and services' (task_statements.csv:643); Task 5199 'Direct and coordinate activities of teachers or administrators at daycare centers, schools, public agencies, or institutions' (task_statements.csv:647); Task 5193 'Confer with parents and staff to discuss educational activities and policies and students' behavioral or learning problems' (task_statements.csv:644); Task 5197 'Determine allocations of funds for staff, supplies, materials, and equipment and authorize purchases' (task_statements.csv:646); Task 5194 'Prepare and maintain attendance, activity, planning, accounting, or personnel reports and records for officials and agencies, or direct preparation and maintenance activities' (task_statements.csv:651). The queue gives no draft code. Exact."
+  }
+ ]
+}

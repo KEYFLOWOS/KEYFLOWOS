@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG219-INGEST",
+ "ingestBatch": "IG219",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG219",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c5c76fcc62469bf0",
+   "title": "Geospatial data engineer",
+   "onetCode": "15-1299.02",
+   "onetTitle": "Geographic Information Systems Technologists and Technicians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Geospatial Engineer' (job_titles.csv:5258) under this code only; 'Data Engineer' is under 15-1243.00 (job_titles.csv:4746) and three other codes. Tasks read: Task 21722 'Perform geospatial data building, modeling, or analysis, using advanced spatial analysis, data manipulation, or cartography software' (task_statements.csv:2640); Task 21731 'Create, analyze, report, convert, or transfer data, using specialized applications program software' (task_statements.csv:2638); Task 21721 'Review existing or incoming data for currency, accuracy, usefulness, quality, or completeness of documentation' (task_statements.csv:2632); Task 21733 'Design, program, or model Geographic Information Systems (GIS) applications or procedures' (task_statements.csv:2639). The queue gives no draft code. Narrower: the data supply behind the maps.",
+   "aliasRefused": "The label joins two titles O*NET keeps apart, and none of the anchor's 29 task statements names automated data supply. Building pipelines for satellite, sensor and map data, tiling and indexing it, choosing projections and storage and serving it to applications are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-c6193ab35e198429",
+   "title": "Clinical data monitor",
+   "onetCode": "15-2051.02",
+   "onetTitle": "Clinical Data Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Clinical Research Monitor' (job_titles.csv:1637) under 11-9121.01 and 'Clinical Data Coordinator' (job_titles.csv:5708) under this code and 11-9121.01. Tasks read: Task 16280 'Generate data queries, based on validation checks or errors and omissions identified during data entry, to resolve identified problems' (task_statements.csv:2935); Task 16284 'Process clinical data, including receipt, entry, verification, or filing of information' (task_statements.csv:2934); Task 16285 'Develop project-specific data management plans that address areas such as coding, reporting, or transfer of data, database locks, and work flow processes' (task_statements.csv:2936); Task 16279 'Monitor work productivity or quality to ensure compliance with standard operating procedures' (task_statements.csv:2937). The queue gives no draft code. Narrower: checking the data of a trial.",
+   "aliasRefused": "Ambiguous between the monitor who visits trial sites and the reviewer of the database, whose titles are under two codes. None of the anchor's 21 task statements names visiting a site. Comparing entries with the patient's own record, checking consent, spotting odd sites by statistics and reporting breaches are the label's own duties."
+  }
+ ]
+}

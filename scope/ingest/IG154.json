@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG154-INGEST",
+ "ingestBatch": "IG154",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG154",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a4ef871b9f31593b",
+   "title": "Ferry crew member",
+   "onetCode": "53-5011.00",
+   "onetTitle": "Sailors and Marine Oilers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Crew Member' only for restaurants, fishing and paving (for example 'Crew Member' (job_titles.csv:27514)). Tasks read: Task 14461 'Handle lines to moor vessels to wharfs, to tie up vessels to other vessels, or to rig towing lines' (task_statements.csv:18374); Task 20934 'Load or unload materials, vehicles, or passengers from vessels' (task_statements.csv:18392); Task 14458 'Lower and man lifeboats when emergencies occur' (task_statements.csv:18383); Task 14472 'Sweep, mop, and wash down decks to remove oil, dirt, and debris, using brooms, mops, brushes, and hoses' (task_statements.csv:18378); Task 14462 'Stand watch in ships' bows or bridge wings to look for obstructions in a ship's path or to locate navigational aids, such as buoys or lighthouses' (task_statements.csv:18375). Draft confirmed. Narrower: ferries.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-5011.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Apart from Task 20934, none of the anchor's 24 task statements names passengers. Counting and seating passengers, parking and lashing vehicles, checking tickets, giving safety messages and leading people out in an emergency are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-a576367e09d17e00",
+   "title": "IT procurement specialist",
+   "onetCode": "13-1023.00",
+   "onetTitle": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Procurement Specialist' under 13-1023.00 (job_titles.csv:2351), 13-1081.02 (job_titles.csv:2963) and 43-3061.00 (job_titles.csv:23985). Tasks read: Task 1143 'Prepare purchase orders, solicit bid proposals, and review requisitions for goods and services' (task_statements.csv:1257); Task 1144 'Research and evaluate suppliers, based on price, quality, selection, service, support, availability, reliability, production and distribution capabilities, and the supplier's reputation and history' (task_statements.csv:1261); Task 1147 'Negotiate, renegotiate, and administer contracts with suppliers, vendors, and other representatives' (task_statements.csv:1263); Task 1157 'Write and review product specifications, maintaining a working technical knowledge of the goods or services to be purchased' (task_statements.csv:1258); Task 1150 'Evaluate and monitor contract performance to ensure compliance with contractual obligations and to determine need for changes' (task_statements.csv:1262). Draft confirmed. Narrower: technology.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1023.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The head title is under two other codes that are not residual (LC-D69 patterns HEAD_PHRASE and MULTI), and none of the anchor's 19 task statements names software or licences. Counting licences, comparing cloud and subscription prices, checking a supplier's data security and managing renewals are the label's own duties."
+  }
+ ]
+}

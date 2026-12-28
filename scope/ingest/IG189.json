@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG189-INGEST",
+ "ingestBatch": "IG189",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG189",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b9071c11d5c5a030",
+   "title": "Site reliability engineer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Site Reliability Engineer' word for word under 15-1252.00 (job_titles.csv:4967), 15-1221.00 (job_titles.csv:4471), 17-2112.02 (job_titles.csv:6534). Tasks read: Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21667 'Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design' (task_statements.csv:2474); Task 21668 'Determine system performance standards' (task_statements.csv:2475); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468). The queue gives no draft code.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 17 task statements names incidents or availability. Setting reliability targets, watching live systems, being on call, leading the response to an outage and automating repeated work are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-b9b967ad36db03f4",
+   "title": "Informal waste picker",
+   "onetCode": "53-7081.00",
+   "onetTitle": "Refuse and Recyclable Material Collectors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's only near title is 'Waste Picker' (job_titles.csv:41189), a residual textile code. Tasks read: Task 7177 'Dismount garbage trucks to collect garbage and remount trucks to ride to the next collection point' (task_statements.csv:18813); Task 20313 'Dump refuse or recyclable materials at disposal sites' (task_statements.csv:18810); Task 7174 'Drive trucks, following established routes, through residential streets or alleys or through business or industrial areas' (task_statements.csv:18808). The queue gives no draft code. Related, not narrower: the anchor is the crew of a collection truck, and none of the anchor's 14 task statements names selling. Finding, sorting and carrying recyclables from streets and dumps, selling them by weight, working without an employer and staying safe among waste is this label's whole job."
+  }
+ ]
+}

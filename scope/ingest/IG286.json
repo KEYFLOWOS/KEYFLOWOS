@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG286-INGEST",
+ "ingestBatch": "IG286",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG286",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e085d5de7640e10d",
+   "title": "Polling station officer",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's near titles are 'Election Clerk' (job_titles.csv:24885) and 'Election Judge' (job_titles.csv:26393), residual codes with no tasks. Tasks read: Task 23288 'Answer inquiries from the general public regarding judicial procedures, court appearances, trial dates, adjournments, outstanding warrants, summonses, subpoenas, witness fees, or payment of fines' (task_statements.csv:12675); Task 23270 'Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms' (task_statements.csv:12677). The queue gives no draft code. Related, not narrower: the anchor is a clerk of a court or town, and none of the anchor's 29 task statements names voting. Setting up the room, checking voters against the list, giving out ballot papers, keeping the vote secret, helping disabled voters without influence, dealing with party observers, sealing and counting is this label's whole job, for a few days in a year."
+  },
+  {
+   "id": "PW-DISC-e08bb5eb2f30138e",
+   "title": "Inventory controller",
+   "onetCode": "43-5061.00",
+   "onetTitle": "Production, Planning, and Expediting Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Inventory Controller' word for word under 43-5061.00 (job_titles.csv:25360), 43-5111.00 (job_titles.csv:25590), 53-7065.00 (job_titles.csv:53187). Tasks read: Task 11368 'Requisition and maintain inventories of materials or supplies necessary to meet production demands' (task_statements.csv:13117); Task 11371 'Compile information, such as production rates and progress, materials inventories, materials used, or customer information, so that status reports can be completed' (task_statements.csv:13120); Task 11362 'Examine documents, materials, or products and monitor work processes to assess completeness, accuracy, and conformance to standards and specifications' (task_statements.csv:13121). The queue gives no draft code.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must cover counting stock in turn, explaining differences, order points, damaged and old stock and keeping the stock record right."
+  }
+ ]
+}

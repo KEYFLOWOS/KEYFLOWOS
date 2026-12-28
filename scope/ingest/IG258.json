@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG258-INGEST",
+ "ingestBatch": "IG258",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG258",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d71fb798d0b1dd45",
+   "title": "Nuclear power plant operator",
+   "onetCode": "51-8011.00",
+   "onetTitle": "Nuclear Power Reactor Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Nuclear Power Reactor Operator' (job_titles.csv:41866) under this code, incumbent-reported. Tasks read: Task 19911 'Operate nuclear power reactors in accordance with policies and procedures to protect workers from radiation and to ensure environmental safety' (task_statements.csv:17021); Task 8506 'Adjust controls to position rod and to regulate flux level, reactor period, coolant temperature, or rate of power flow, following standard procedures' (task_statements.csv:17022); Task 8508 'Monitor all systems for normal running conditions, performing activities such as checking gauges to assess output or the effects of generator loading on other equipment' (task_statements.csv:17025); Task 8507 'Respond to system or unit abnormalities, diagnosing the cause, and recommending or taking corrective action' (task_statements.csv:17024); Task 8511 'Monitor or operate boilers, turbines, wells, or auxiliary power plant equipment' (task_statements.csv:17026); Task 8513 'Record operating data, such as the results of surveillance tests' (task_statements.csv:17027). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-d73624560d397846",
+   "title": "Data quality analyst",
+   "onetCode": "15-1243.01",
+   "onetTitle": "Data Warehousing Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Data Quality Analyst' word for word under 15-1243.01 (job_titles.csv:4794), 15-2051.00 (job_titles.csv:5657), 19-4099.01 (job_titles.csv:9789). Tasks read: Task 16121 'Verify the structure, accuracy, or quality of warehouse data' (task_statements.csv:2413); Task 16127 'Develop or maintain standards, such as organization, structure, or nomenclature, for the design of data warehouse elements, such as data architectures, models, tools, and databases' (task_statements.csv:2417); Task 16118 'Provide or coordinate troubleshooting support for data warehouses' (task_statements.csv:2418). The queue gives no draft code. 15-1243.01 is taken because Task 16121 is checking the accuracy of data.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must cover rules for good data, measuring and reporting errors, finding their cause and getting the owner of the data to put them right."
+  }
+ ]
+}

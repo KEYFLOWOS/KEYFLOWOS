@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG304-INGEST",
+ "ingestBatch": "IG304",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG304",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e9bcbe8553d577e9",
+   "title": "Industrial arts teacher",
+   "onetCode": "25-2032.00",
+   "onetTitle": "Career/Technical Education Teachers, Secondary School",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Industrial Arts Teacher' word for word under 25-2032.00 (job_titles.csv:13067), 25-1069.00 (job_titles.csv:11958), 25-1194.00 (job_titles.csv:12651), 25-1199.00 (job_titles.csv:12738), 25-2023.00 (job_titles.csv:12914). Tasks read: Task 6681 'Instruct students in the knowledge and skills required in a specific occupation or occupational field, using a systematic plan of lectures, discussions, audio-visual presentations, and laboratory, shop, and field studies' (task_statements.csv:6937); Task 6676 'Instruct and monitor students in the use and care of equipment and materials to prevent injury and damage' (task_statements.csv:6938); Task 6673 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:6933); Task 6675 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6936). The queue gives no draft code. 25-2032.00 is taken as the usual meaning, a secondary school.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). Workshop safety, wood, metal and design projects and care of tools and machines are what the levels share."
+  },
+  {
+   "id": "PW-DISC-e9be6daf5b43f8aa",
+   "title": "Environmental technician",
+   "onetCode": "19-4042.00",
+   "onetTitle": "Environmental Science and Protection Technicians, Including Health",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Environmental Technician (Environmental Tech)' word for word under 19-4042.00 (job_titles.csv:9405), 17-3025.00 (job_titles.csv:7484), 19-4021.00 (job_titles.csv:9272). Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183); Task 1565 'Inspect workplaces to ensure the absence of health and safety hazards, such as high noise levels, radiation, or potential lighting hazards' (task_statements.csv:5186); Task 1566 'Weigh, analyze, or measure collected sample particles, such as lead, coal dust, or rock, to determine concentration of pollutants' (task_statements.csv:5187); Task 20869 'Investigate hazardous conditions or spills or outbreaks of disease or food poisoning, collecting samples for analysis' (task_statements.csv:5182). The queue gives no draft code. 19-4042.00 is taken because its own title is Environmental Science and Protection Technicians.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The other codes help engineers and biologists. The dossier must weigh sampling and testing against plant upkeep and field biology."
+  }
+ ]
+}

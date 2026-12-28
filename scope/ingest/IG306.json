@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG306-INGEST",
+ "ingestBatch": "IG306",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG306",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ea3e51089c40c82b",
+   "title": "Circular economy specialist",
+   "onetCode": "13-1199.05",
+   "onetTitle": "Sustainability Specialists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title: its circular titles are about saws, knitting and leaflets. The sustainability specialist is the nearest code. The queue gives no draft code. Related, not narrower: the anchor serves every green aim of an organisation, and none of the anchor's 14 task statements names keeping materials in use. Following materials through the business, designing for repair and reuse, taking products back, finding buyers for what was waste, counting the savings and new business models is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-ea4bba27b6146525",
+   "title": "Exhibition designer",
+   "onetCode": "27-1027.00",
+   "onetTitle": "Set and Exhibit Designers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Exhibit Designer' (job_titles.csv:14529) under this code only, and the code's own title is Set and Exhibit Designers. Tasks read: Task 9294 'Prepare preliminary renderings of proposed exhibits, including detailed construction, layout, and material specifications, and diagrams relating to aspects such as special effects or lighting' (task_statements.csv:7687); Task 9287 'Confer with clients and staff to gather information about exhibit space, proposed themes and content, timelines, budgets, materials, or promotion requirements' (task_statements.csv:7691); Task 9284 'Examine objects to be included in exhibits to plan where and how to display them' (task_statements.csv:7697); Task 9290 'Direct and coordinate construction, erection, or decoration activities to ensure that sets or exhibits meet design, budget, and schedule requirements' (task_statements.csv:7704); Task 9291 'Inspect installed exhibits for conformance to specifications and satisfactory operation of special-effects components' (task_statements.csv:7699); Task 9288 'Estimate set- or exhibit-related costs, including materials, construction, and rental of props or locations' (task_statements.csv:7700). The queue gives no draft code. Exact."
+  }
+ ]
+}

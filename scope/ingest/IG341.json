@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG341-INGEST",
+ "ingestBatch": "IG341",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG341",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f90f3f0591f10963",
+   "title": "Non-destructive testing technician",
+   "onetCode": "17-3029.01",
+   "onetTitle": "Non-Destructive Testing Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'NDT Technician (Non-Destructive Testing Technician)' (job_titles.csv:7733) under this code, incumbent-reported, and its own title is Non-Destructive Testing Specialists. Tasks read: Task 16626 'Interpret the results of all methods of non-destructive testing (NDT), such as acoustic emission, electromagnetic, leak, liquid penetrant, magnetic particle, neutron radiographic, radiographic, thermal or infrared, ultrasonic, vibration analysis, and visual testing' (task_statements.csv:4140); Task 16622 'Identify defects in solid materials, using ultrasonic testing techniques' (task_statements.csv:4142); Task 16618 'Make radiographic images to detect flaws in objects while leaving objects intact' (task_statements.csv:4143); Task 16623 'Select, calibrate, or operate equipment used in the non-destructive testing of products or materials' (task_statements.csv:4145); Task 16619 'Visually examine materials, structures, or components for signs of corrosion, metal fatigue, cracks, or other flaws, using tools and equipment such as endoscopes, closed-circuit television systems, and fiber optics' (task_statements.csv:4146); Task 16625 'Prepare reports on non-destructive testing results' (task_statements.csv:4144). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-f97b51fcb24072b3",
+   "title": "Shellfish farmer",
+   "onetCode": "11-9013.00",
+   "onetTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Shellfish Manager' (job_titles.csv:1083) under this code only and 'Shellfish Farming Supervisor' (job_titles.csv:26613). Tasks read: Task 21370 'Collect and record growth, production, and environmental data' (task_statements.csv:588); Task 21376 'Devise and participate in activities to improve fish hatching and growth rates, and to prevent disease in hatcheries' (task_statements.csv:594); Task 21374 'Determine how to allocate resources and to respond to unanticipated problems, such as insect infestation, drought, and fire' (task_statements.csv:592). The queue gives no draft code. Narrower: oysters, mussels, clams and shrimp.",
+   "aliasRefused": "None of the anchor's 30 task statements names shellfish. Young stock on beds, ropes or in ponds, thinning and turning, tides and storms, thieves and starfish, water tests that open or close the harvest, cleaning in pure water and the tag on every bag are the label's own duties."
+  }
+ ]
+}

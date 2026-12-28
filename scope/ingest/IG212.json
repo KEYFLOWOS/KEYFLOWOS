@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG212-INGEST",
+ "ingestBatch": "IG212",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG212",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c279eb254ae9d107",
+   "title": "Shopkeeper",
+   "onetCode": "41-1011.00",
+   "onetTitle": "First-Line Supervisors of Retail Sales Workers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's only near title is 'Pawn Shop Keeper' (job_titles.csv:22099) under this code only. Tasks read: Task 657 'Provide customer service by greeting and assisting customers and responding to customer inquiries and complaints' (task_statements.csv:12003); Task 662 'Keep records of purchases, sales, and requisitions' (task_statements.csv:12009); Task 671 'Examine merchandise to ensure that it is correctly priced and displayed and that it functions as advertised' (task_statements.csv:12005); Task 660 'Direct and supervise employees engaged in sales, inventory-taking, reconciling cash receipts, or in performing services for customers' (task_statements.csv:12004). The queue gives no draft code. Related, not narrower: the anchor supervises sales staff for an employer, while a shopkeeper owns the business and often has no staff. Choosing what to stock, buying it, setting prices, serving, giving credit, paying rent and tax and carrying the risk is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-c27fe57aa37bd422",
+   "title": "Septic service worker",
+   "onetCode": "47-4071.00",
+   "onetTitle": "Septic Tank Servicers and Sewer Pipe Cleaners",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Septic Tank Service Technician' (job_titles.csv:30251) under this code, incumbent-reported. Tasks read: Task 11610 'Clean and repair septic tanks, sewer lines, or related structures such as manholes, culverts, and catch basins' (task_statements.csv:14504); Task 11601 'Drive trucks to transport crews, materials, and equipment' (task_statements.csv:14500); Task 11609 'Locate problems, using specially designed equipment, and mark where digging must occur to reach damaged tanks or pipes' (task_statements.csv:14507); Task 11603 'Prepare and keep records of actions taken, including maintenance and repair work' (task_statements.csv:14503); Task 11612 'Service, adjust, and make minor repairs to equipment, machines, and attachments' (task_statements.csv:14506). The queue gives no draft code. Exact."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG081-INGEST",
+ "ingestBatch": "IG081",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG081",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-26bf3fd1a172e326",
+   "title": "Community moderator",
+   "onetCode": "43-4051.00",
+   "onetTitle": "Customer Service Representatives",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its community titles are managers and outreach workers (for example 'Community Manager' (job_titles.csv:319)). Tasks read: Task 2578 'Keep records of customer interactions or transactions, recording details of inquiries, complaints, or comments, as well as actions taken' (task_statements.csv:12718); Task 2582 'Refer unresolved customer grievances to designated departments for further investigation' (task_statements.csv:12723); Task 2585 'Obtain and examine all relevant information to assess validity of complaints and to determine possible causes, such as extreme weather conditions that could increase utility bills' (task_statements.csv:12728). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 13 task statements names online content. Reading posts against the rules, removing them, warning or banning members and hearing appeals is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4051.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-26f23ef9ddfcd444",
+   "title": "Sports umpire",
+   "onetCode": "27-2023.00",
+   "onetTitle": "Umpires, Referees, and Other Sports Officials",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Umpire' (job_titles.csv:14980) under this code only, and the word is in the code's own title. Tasks read: Task 3909 'Officiate at sporting events, games, or competitions, to maintain standards of play and to ensure that game rules are observed' (task_statements.csv:7849); Task 3911 'Signal participants or other officials to make them aware of infractions or to otherwise regulate play or competition' (task_statements.csv:7852); Task 3910 'Judge performances in sporting competitions to award points, impose scoring penalties, and determine results' (task_statements.csv:7857); Task 3915 'Resolve claims of rule infractions or complaints by participants and assess any necessary penalties, according to regulations' (task_statements.csv:7851); Task 3912 'Inspect sporting equipment or examine participants to ensure compliance with event and safety regulations' (task_statements.csv:7854). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-2023.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

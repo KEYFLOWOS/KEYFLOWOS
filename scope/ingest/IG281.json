@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG281-INGEST",
+ "ingestBatch": "IG281",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG281",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-dea6686e965f7b1e",
+   "title": "Customer service supervisor",
+   "onetCode": "43-1011.00",
+   "onetTitle": "First-Line Supervisors of Office and Administrative Support Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Customer Service Supervisor' (job_titles.csv:23432) under this code, incumbent-reported; the only other code is 41-1012.00, who lead sales staff outside shops (job_titles.csv:22132). Tasks read: Task 9704 'Supervise the work of office, administrative, or customer service employees to ensure adherence to quality standards, deadlines, and proper procedures, correcting errors or problems' (task_statements.csv:12430); Task 9703 'Resolve customer complaints or answer customers' questions regarding policies and procedures' (task_statements.csv:12431); Task 9705 'Provide employees with guidance in handling difficult or complex problems or in resolving escalated complaints or disputes' (task_statements.csv:12432); Task 9713 'Prepare and issue work schedules, deadlines, and duty assignments for office or administrative staff' (task_statements.csv:12435); Task 9709 'Evaluate employees' job performance and conformance to regulations and recommend appropriate personnel action' (task_statements.csv:12438). The queue gives no draft code. 43-1011.00 is taken because Task 9703 is customer complaints. Exact."
+  },
+  {
+   "id": "PW-DISC-deb015f5b5347051",
+   "title": "Grid dispatcher",
+   "onetCode": "51-8012.00",
+   "onetTitle": "Power Distributors and Dispatchers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Power Distributors and Dispatchers, and O*NET lists 'Dispatcher' (job_titles.csv:41880), incumbent-reported. Tasks read: Task 12304 'Distribute or regulate the flow of power between entities, such as generating stations, substations, distribution lines, or users, keeping track of the status of circuits or connections' (task_statements.csv:17044); Task 12301 'Control, monitor, or operate equipment that regulates or distributes electricity or steam, using data obtained from instruments or computers' (task_statements.csv:17042); Task 12300 'Prepare switching orders that will isolate work areas without causing power outages, referring to drawings of power systems' (task_statements.csv:17046); Task 12299 'Respond to emergencies, such as transformer or transmission line failures, and route current around affected areas' (task_statements.csv:17041); Task 12312 'Implement energy schedules, including real-time transmission reservations or schedules' (task_statements.csv:17048); Task 12305 'Monitor and record switchboard or control board readings to ensure that electrical or steam distribution equipment is operating properly' (task_statements.csv:17047). The queue gives no draft code. Exact: grid settles which of the many dispatchers it is."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG319-INGEST",
+ "ingestBatch": "IG319",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG319",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f00de00ebc8eb759",
+   "title": "Secondary mathematics teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'HS Math Teacher (High School Mathematics Teacher)' (job_titles.csv:12973) under this code only and 'Math Teacher (Mathematics Teacher)' (job_titles.csv:12981). Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907); Task 6643 'Prepare materials and classrooms for class activities' (task_statements.csv:6904); Task 6647 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6908); Task 6639 'Establish and enforce rules for behavior and procedures for maintaining order among students' (task_statements.csv:6903). The label states the level, so the tasks for secondary teachers cover it, so the label has no duties of its own. The queue gives no draft code. Narrower: mathematics."
+  },
+  {
+   "id": "PW-DISC-f07f467ba81b859f",
+   "title": "Utility vegetation management worker",
+   "onetCode": "37-3013.00",
+   "onetTitle": "Tree Trimmers and Pruners",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Line Clearance Trimmer' (job_titles.csv:20791) under this code only and 'Line Clearing Tree Trimmer' (job_titles.csv:20792). Tasks read: Task 13116 'Cut away dead and excess branches from trees, or clear branches around power lines, using climbing equipment or buckets of extended truck booms, or chainsaws, hooks, handsaws, shears, and clippers' (task_statements.csv:11364); Task 13113 'Operate boom trucks, loaders, stump chippers, brush chippers, tractors, power saws, trucks, sprayers, and other equipment and tools' (task_statements.csv:11363); Task 13114 'Climb trees, using climbing hooks and belts, or climb ladders to gain access to work areas' (task_statements.csv:11367); Task 13126 'Clear sites, streets, and grounds of woody and herbaceous materials, such as tree stumps and fallen trees and limbs' (task_statements.csv:11374); Task 13120 'Operate shredding and chipping equipment, and feed limbs and brush into the machines' (task_statements.csv:11362); Task 13121 'Load debris and refuse onto trucks and haul it away for disposal' (task_statements.csv:11370). Task 13116 names clearing branches around power lines; climbing, sprayers, clearing ground and hauling are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: trees near power lines."
+  }
+ ]
+}

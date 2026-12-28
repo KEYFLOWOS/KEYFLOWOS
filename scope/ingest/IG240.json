@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG240-INGEST",
+ "ingestBatch": "IG240",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG240",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-cde1c9386d2ad701",
+   "title": "Jeweller",
+   "onetCode": "51-9071.00",
+   "onetTitle": "Jewelers and Precious Stone and Metal Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Jewelers and Precious Stone and Metal Workers; jeweller is the British spelling. Tasks read: Task 23622 'Create jewelry from materials such as gold, silver, platinum, and precious or semiprecious stones' (task_statements.csv:17461); Task 23623 'Make repairs, such as enlarging or reducing ring sizes, soldering pieces of jewelry together, and replacing broken clasps and mountings' (task_statements.csv:17464); Task 23620 'Position stones and metal pieces, and set, mount, and secure items in place, using setting and hand tools' (task_statements.csv:17466); Task 23625 'Cut and file pieces of jewelry such as rings, brooches, bracelets, and lockets' (task_statements.csv:17462); Task 23624 'Clean and polish metal items and jewelry pieces, using jewelers' tools, polishing wheels, and chemical baths' (task_statements.csv:17459); Task 23635 'Grade stones based on their color, perfection, and quality of cut' (task_statements.csv:17467). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-cde7f776b996cfa2",
+   "title": "Homeless shelter worker",
+   "onetCode": "21-1093.00",
+   "onetTitle": "Social and Human Service Assistants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Shelter Advocate' (job_titles.csv:10650) under this code and the residual 21-1029.00 (job_titles.csv:10481). Tasks read: Task 3758 'Oversee day-to-day group activities of residents in institution' (task_statements.csv:5661); Task 3753 'Provide information or refer individuals to public or private agencies or community services for assistance' (task_statements.csv:5659); Task 3759 'Interview individuals or family members to compile information on social, educational, criminal, institutional, or drug history' (task_statements.csv:5658); Task 3756 'Advise clients regarding food stamps, child care, food, money management, sanitation, or housekeeping' (task_statements.csv:5660); Task 3754 'Keep records or prepare reports for owner or management concerning visits with clients' (task_statements.csv:5655). The queue gives no draft code. Narrower: a shelter for people without a home.",
+   "aliasRefused": "None of the anchor's 19 task statements names a shelter. Taking people in at night, giving out beds, meals and washing, calming conflict, acting on an overdose or illness, house rules and working towards a lasting home are the label's own duties."
+  }
+ ]
+}

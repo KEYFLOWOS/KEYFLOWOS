@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG284-INGEST",
+ "ingestBatch": "IG284",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG284",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-df885ca8c094d365",
+   "title": "Vascular surgeon",
+   "onetCode": "29-1249.00",
+   "onetTitle": "Surgeons, All Other",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Vascular Surgeon' under 29-1249.00 Surgeons, All Other (job_titles.csv:17268) and 29-1243.00 Pediatric Surgeons (job_titles.csv:17257). The queue gives no draft code. 29-1243.00 is refused because it is surgery on children only. O*NET publishes no task statements for 29-1249.00 (0 rows in task_statements.csv). Exact by title.",
+   "reviewNote": "Owner question: O*NET 29-1249.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69."
+  },
+  {
+   "id": "PW-DISC-df89eca9a07dd1a7",
+   "title": "Ship chandler",
+   "onetCode": "41-4012.00",
+   "onetTitle": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Ship Runner' (job_titles.csv:25520), a shipping clerk. Tasks read: Task 8115 'Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders' (task_statements.csv:12288); Task 8116 'Estimate or quote prices, credit or contract terms, warranties, and delivery dates' (task_statements.csv:12282); Task 20267 'Prepare sales contracts and order forms' (task_statements.csv:12284); Task 8119 'Provide customers with product samples and catalogs' (task_statements.csv:12285). The queue gives no draft code. Related, not narrower: the anchor sells goods to business for a maker, and none of the anchor's 18 task statements names ships. Taking orders from ships due in port, finding food, stores and spare parts at short notice, customs papers for goods that leave the country, delivering alongside before sailing and collecting payment from the owner is this label's whole job."
+  }
+ ]
+}

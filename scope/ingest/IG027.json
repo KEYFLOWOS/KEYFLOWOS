@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG027-INGEST",
+ "ingestBatch": "IG027",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG027",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0cf5dc895d54c754",
+   "title": "Intensivist",
+   "onetCode": "29-1229.02",
+   "onetTitle": "Hospitalists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Intensivist' word for word under 29-1229.02 Hospitalists (job_titles.csv:17098) and 29-1214.00 Emergency Medicine Physicians (job_titles.csv:16767). Tasks read: Task 17106 'Diagnose, treat, or provide continuous care to hospital inpatients' (task_statements.csv:9193); Task 17102 'Prescribe medications or treatment regimens to hospital inpatients' (task_statements.csv:9194); Task 17103 'Order or interpret the results of tests such as laboratory tests and radiographs (x-rays)' (task_statements.csv:9195); Task 17107 'Admit patients for hospital stays' (task_statements.csv:9196); Task 17100 'Direct the operations of short stay or specialty units' (task_statements.csv:9205); and in 29-1214.00 Task 22726 'Perform emergency resuscitations on patients' (task_statements.csv:9014); Task 22731 'Stabilize patients in critical condition' (task_statements.csv:9015); Task 22727 'Perform such medical procedures as emergent cricothyrotomy, endotracheal intubation, and emergency thoracotomy' (task_statements.csv:9016). Draft 29-1216.00 rejected: O*NET lists no such title under General Internal Medicine Physicians. Narrower: inpatients in intensive care.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1216.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous between the two codes. The label joins day-to-day inpatient care (29-1229.02) with the resuscitation and airway procedures that only 29-1214.00 states, and none of the 14 task statements of 29-1229.02 names critically ill patients or life support."
+  },
+  {
+   "id": "PW-DISC-0d007bf0734d4d2a",
+   "title": "Community health worker",
+   "onetCode": "21-1094.00",
+   "onetTitle": "Community Health Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Community Health Workers; O*NET also lists the title with an abbreviation under 21-1091.00 (job_titles.csv:10521). Tasks read: Task 19042 'Report incidences of child or elder abuse, neglect, or threats of harm to authorities, as required' (task_statements.csv:5672); Task 19032 'Monitor nutrition of children, elderly, or other high-risk groups' (task_statements.csv:5673); Task 19031 'Maintain updated client records with plans, notes, appropriate forms, or related information' (task_statements.csv:5674); Task 19026 'Contact clients in person, by phone, or in writing to ensure they have completed required or recommended actions' (task_statements.csv:5675); Task 19036 'Refer community members to needed health services' (task_statements.csv:5677). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1094.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

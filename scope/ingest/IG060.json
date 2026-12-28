@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG060-INGEST",
+ "ingestBatch": "IG060",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG060",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1d437f8d43ba1dbd",
+   "title": "Medical laboratory technologist",
+   "onetCode": "29-2011.00",
+   "onetTitle": "Medical and Clinical Laboratory Technologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Medical Lab Technologist (Medical Laboratory Technologist)' (job_titles.csv:17393) under this code only, incumbent-reported (sample_of_reported_titles.csv:3777). Tasks read: Task 1887 'Conduct chemical analysis of body fluids, including blood, urine, or spinal fluid, to determine presence of normal or abnormal components' (task_statements.csv:9401); Task 1886 'Analyze laboratory findings to check the accuracy of the results' (task_statements.csv:9400); Task 1890 'Analyze samples of biological material for chemical content or reaction' (task_statements.csv:9399); Task 15233 'Collect and study blood samples to determine the number of cells, their morphology, or their blood group, blood type, or compatibility for transfusion purposes, using microscopic techniques' (task_statements.csv:9403); Task 1892 'Set up, clean, and maintain laboratory equipment' (task_statements.csv:9404). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-2011.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1d68c447c75d257e",
+   "title": "Fisheries extension officer",
+   "onetCode": "25-9021.00",
+   "onetTitle": "Farm and Home Management Educators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its extension titles are for farming, soil and forestry (for example 'County Extension Agent' (job_titles.csv:9145)), and its fisheries titles are biologists. Tasks read: Task 10976 'Advise farmers and demonstrate techniques in areas such as feeding and health maintenance of livestock, growing and harvesting practices, and financial planning' (task_statements.csv:7378); Task 10974 'Collaborate with producers to diagnose and prevent management and production problems' (task_statements.csv:7380); Task 10984 'Conduct field demonstrations of new products, techniques, or services' (task_statements.csv:7384); Task 10979 'Collect and evaluate data to determine community program needs' (task_statements.csv:7382); Task 10986 'Act as an advocate for farmers or farmers' groups' (task_statements.csv:7383). Draft confirmed: advising producers in the field is this code's work. Narrower: people who fish or farm fish.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-9021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 15 task statements names fish or fishing. Advice on gear, fish ponds, handling the catch and safety at sea, and explaining closed seasons and catch rules, are the label's own duties."
+  }
+ ]
+}

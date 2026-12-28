@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG303-INGEST",
+ "ingestBatch": "IG303",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG303",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e7dce659ef73492f",
+   "title": "Electricity distribution planner",
+   "onetCode": "17-2071.00",
+   "onetTitle": "Electrical Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Distribution Engineer' (job_titles.csv:6197) under this code, 17-2141.00 (job_titles.csv:6638) and 17-2199.00 (job_titles.csv:6869). Tasks read: Task 1364 'Collect data relating to commercial or residential development, population, or power system interconnection to determine operating efficiency of electrical systems' (task_statements.csv:3247); Task 1365 'Conduct field surveys or study maps, graphs, diagrams, or other data to identify and correct power system problems' (task_statements.csv:3251); Task 1351 'Perform detailed calculations to compute and establish manufacturing, construction, or installation standards or specifications' (task_statements.csv:3234); Task 1347 'Confer with engineers, customers, or others to discuss existing or potential engineering projects or products' (task_statements.csv:3236). The queue gives no draft code. Task 1364 is collecting data on growth and power systems. Narrower: planning the local network.",
+   "aliasRefused": "The planner looks years ahead, while the anchor designs equipment and projects: none of the anchor's 22 task statements names forecasts. Forecasting load street by street, where solar roofs and car chargers will strain the lines, comparing new cable with other answers, cost and reliability and the plan for the regulator are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e8cbb6ef0433c1ee",
+   "title": "Industrial relations mediator",
+   "onetCode": "23-1022.00",
+   "onetTitle": "Arbitrators, Mediators, and Conciliators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Labor Mediator' (job_titles.csv:2885) under 13-1075.00, those who act for one side; the code of mediators is 23-1022.00, whose own title is Arbitrators, Mediators, and Conciliators. Tasks read: Task 12993 'Confer with disputants to clarify issues, identify underlying concerns, and develop an understanding of their respective needs and interests' (task_statements.csv:5800); Task 12994 'Use mediation techniques to facilitate communication between disputants, to further parties' understanding of different perspectives, and to guide parties toward mutual agreement' (task_statements.csv:5801); Task 13008 'Conduct initial meetings with disputants to outline the arbitration process, settle procedural matters, such as fees, or determine details, such as witness numbers or time requirements' (task_statements.csv:5802); Task 20238 'Apply relevant laws, regulations, policies, or precedents to reach conclusions' (task_statements.csv:5796); Task 13003 'Evaluate information from documents, such as claim applications, birth or death certificates, or physician or employer records' (task_statements.csv:5803). Meeting both sides, clarifying the issues, bringing them to talk and knowing the law are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: disputes between employer and workers."
+  }
+ ]
+}

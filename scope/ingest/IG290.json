@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG290-INGEST",
+ "ingestBatch": "IG290",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG290",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e19d8ccc40154cdf",
+   "title": "Academic quality assurance officer",
+   "onetCode": "11-9033.00",
+   "onetTitle": "Education Administrators, Postsecondary",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title: its quality assurance titles are about products, laws or software. Tasks read: Task 21041 'Design or use assessments to monitor student learning outcomes' (task_statements.csv:692); Task 21042 'Prepare reports on academic or institutional data' (task_statements.csv:701); Task 5240 'Establish operational policies and procedures and make any necessary modifications, based on analysis of operations, demographics, and other research information' (task_statements.csv:698). The queue gives no draft code. Related, not narrower: the anchor leads a college or department, and none of the anchor's 27 task statements names quality review. Rules for approving and reviewing courses, outside examiners, students' views, evidence for the accrediting body, visits and following up its findings is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-e1a4983f19bbff94",
+   "title": "HVAC technician",
+   "onetCode": "49-9021.00",
+   "onetTitle": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'HVAC Tech (Heating, Ventilation, and Air Conditioning Technician)' (job_titles.csv:32661) under this code, incumbent-reported. Tasks read: Task 23580 'Repair or service heating, ventilating, and air conditioning (HVAC) systems to improve efficiency, such as by changing filters, cleaning ducts, and refilling non-toxic refrigerants' (task_statements.csv:15376); Task 23553 'Repair or replace defective equipment, components, or wiring' (task_statements.csv:15370); Task 23552 'Test electrical circuits or components for continuity, using electrical test equipment' (task_statements.csv:15369); Task 23556 'Install, connect, or adjust thermostats, humidistats, or timers' (task_statements.csv:15374); Task 23561 'Lay out and connect electrical wiring between controls and equipment, according to wiring diagrams, using electrician's hand tools' (task_statements.csv:15371); Task 23554 'Discuss heating or cooling system malfunctions with users to isolate problems or to verify that repairs corrected malfunctions' (task_statements.csv:15368). The queue gives no draft code. Exact."
+  }
+ ]
+}

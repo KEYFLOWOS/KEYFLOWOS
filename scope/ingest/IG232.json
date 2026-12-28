@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG232-INGEST",
+ "ingestBatch": "IG232",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG232",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ca6961085f9555ea",
+   "title": "Farm school instructor",
+   "onetCode": "25-9021.00",
+   "onetTitle": "Farm and Home Management Educators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Farm Instructor' (job_titles.csv:11466) under 25-1041.00, university teachers of farm science, and 'Agriculture Teacher' (job_titles.csv:13019) among school teachers. Tasks read: Task 10976 'Advise farmers and demonstrate techniques in areas such as feeding and health maintenance of livestock, growing and harvesting practices, and financial planning' (task_statements.csv:7378); Task 10975 'Conduct classes or deliver lectures on subjects such as nutrition, home management, and farming techniques' (task_statements.csv:7379); Task 10984 'Conduct field demonstrations of new products, techniques, or services' (task_statements.csv:7384); Task 10978 'Prepare and distribute leaflets, pamphlets, and visual aids for educational and informational purposes' (task_statements.csv:7386). The queue gives no draft code. 25-9021.00 is taken because farmers and young people learn on the farm. Narrower: a teaching farm.",
+   "aliasRefused": "The level of education is not stated, and the titles are under several codes. None of the anchor's 15 task statements names pupils or a school farm. Running a season's course on a real plot, leading groups in the field, safety with tools and animals and keeping the teaching farm working are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-ca842b74690d38ba",
+   "title": "Heat treatment technician",
+   "onetCode": "51-4191.00",
+   "onetTitle": "Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Heat Treat Technician' (job_titles.csv:37748) under this code only. Tasks read: Task 12089 'Set up and operate or tend machines, such as furnaces, baths, flame-hardening machines, and electronic induction machines, that harden, anneal, and heat-treat metal' (task_statements.csv:16449); Task 12094 'Adjust controls to maintain temperatures and heating times, using thermal instruments and charts, dials and gauges of furnaces, and color of stock in furnaces to make setting determinations' (task_statements.csv:16447); Task 12095 'Determine flame temperatures, current frequencies, heating cycles, and induction heating coils needed, based on degree of hardness required and properties of stock to be treated' (task_statements.csv:16453); Task 12088 'Record times that parts are removed from furnaces to document that objects have attained specified temperatures for specified times' (task_statements.csv:16446); Task 12091 'Remove parts from furnaces after specified times, and air dry or cool parts in water, oil brine, or other baths' (task_statements.csv:16450); Task 12087 'Read production schedules and work orders to determine processing sequences, furnace temperatures, and heat cycle requirements for objects to be heat-treated' (task_statements.csv:16445). The queue gives no draft code. Exact."
+  }
+ ]
+}

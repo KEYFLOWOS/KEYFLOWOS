@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG039-INGEST",
+ "ingestBatch": "IG039",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG039",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-11ebbffcd181ffbe",
+   "title": "Human resources officer",
+   "onetCode": "13-1071.00",
+   "onetTitle": "Human Resources Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Personnel Officer' (job_titles.csv:2811) under this code, incumbent-reported (sample_of_reported_titles.csv:624), and 'HR Generalist (Human Resources Generalist)' (job_titles.csv:2785). 'Personnel Officer' is also under 43-4161.00 Human Resources Assistants (job_titles.csv:24747), a clerical code. Tasks read: Task 18861 'Interpret and explain human resources policies, procedures, laws, standards, or regulations' (task_statements.csv:1469); Task 18859 'Hire employees and process hiring-related paperwork' (task_statements.csv:1470); Task 18866 'Prepare or maintain employment records related to events, such as hiring, termination, leaves, transfers, or promotions, using human resources management system software' (task_statements.csv:1472); Task 18852 'Address employee relations issues, such as harassment allegations, work complaints, or other employee concerns' (task_statements.csv:1473); Task 18856 'Confer with management to develop or implement personnel policies or procedures' (task_statements.csv:1479). Draft confirmed. Exact: the generalist HR post.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1071.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-11f62e9edbac395c",
+   "title": "Sugarcane harvester",
+   "onetCode": "45-2092.00",
+   "onetTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Cane Cutter' (job_titles.csv:26949) under this code; the same words under 51-9031.00 (job_titles.csv:43224) name hand cutting in manufacturing. Tasks read: Task 23370 'Harvest plants, and transplant or pot and label them' (task_statements.csv:13503); Task 23371 'Operate tractors, tractor-drawn machinery, and self-propelled machinery to plow, harrow and fertilize soil, or to plant, cultivate, spray and harvest crops' (task_statements.csv:13509); Task 23392 'Participate in the inspection, grading, sorting, storage, and post-harvest treatment of crops' (task_statements.csv:13502); Task 23379 'Direct and monitor the work of casual and seasonal help during planting and harvesting' (task_statements.csv:13501). Harvesting by hand or with tractor-drawn and self-propelled machinery is stated, so the label has no duties of its own. A full-time machine driver is 45-2091.00 ('Cane Cutter Machine Operator' (job_titles.csv:26836)). Draft confirmed. Narrower: one crop.",
+   "candidate": {
+    "draftCanonicalCandidate": "45-2092.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

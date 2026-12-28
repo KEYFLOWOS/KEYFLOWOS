@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG062-INGEST",
+ "ingestBatch": "IG062",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG062",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1ddce3baa91f5aed",
+   "title": "Insurance data analyst",
+   "onetCode": "15-2051.00",
+   "onetTitle": "Data Scientists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Data Analyst' under this code (job_titles.csv:5646) and under others, including 13-2099.01 (job_titles.csv:4181), 15-1243.00 (job_titles.csv:4744), 15-2041.00 (job_titles.csv:5598) and 15-2051.01 (job_titles.csv:5689). Tasks read: Task 21823 'Analyze, manipulate, or process large sets of data using statistical software' (task_statements.csv:2900); Task 21828 'Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software' (task_statements.csv:2901); Task 21831 'Identify business problems or management objectives that can be addressed through data analysis' (task_statements.csv:2905); Task 21836 'Recommend data-driven solutions to key stakeholders' (task_statements.csv:2904). Draft confirmed. Narrower: data in insurance.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-2051.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The head title is under several codes that are not residual (LC-D69 pattern MULTI), and an analyst who reports is nearer to 15-2051.01 than to the data scientist. Loss ratios, claims and policy data, and returns to the regulator are the label's own content."
+  },
+  {
+   "id": "PW-DISC-1df07cfa90d513aa",
+   "title": "Sensory evaluation specialist",
+   "onetCode": "19-1012.00",
+   "onetTitle": "Food Scientists and Technologists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Sensory Scientist' (job_titles.csv:9240) under 19-4013.00 Food Science Technicians. Tasks read: Task 7489 'Study methods to improve aspects of foods, such as chemical composition, flavor, color, texture, nutritional value, and convenience' (task_statements.csv:4221); Task 7486 'Check raw ingredients for maturity or stability for processing, and finished products for safety, quality, and nutritional value' (task_statements.csv:4220); Task 7487 'Confer with process engineers, plant operators, flavor experts, and packaging and marketing specialists to resolve problems in product development' (task_statements.csv:4225). Draft confirmed: Task 7489 is the only one that studies flavour and texture. Related, not narrower: choosing and training taste panels, running blind tests and analysing the scores is this label's whole job, and none of the anchor's 13 task statements names it.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-1012.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG275-INGEST",
+ "ingestBatch": "IG275",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG275",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-dcc8d34ec4e0e6d2",
+   "title": "School head of department",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title for schools; the nearest is 'University Department Chair' (job_titles.csv:1243), under 11-9033.00. Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906). The queue gives no draft code. Related, not narrower: the anchor teaches classes, and none of the anchor's 32 task statements names leading teachers. Teaching part of the week, setting what a whole subject teaches, watching and helping colleagues, exam entries and results, the timetable, money for books and new teachers is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-dd1df687a2068237",
+   "title": "Carnival costume production supervisor",
+   "onetCode": "51-1011.00",
+   "onetTitle": "First-Line Supervisors of Production and Operating Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Production Supervisor' (job_titles.csv:34523), incumbent-reported, and 'Costume Shop Coordinator' (job_titles.csv:21369). Tasks read: Task 8454 'Plan and establish work schedules, assignments, and production sequences to meet production goals' (task_statements.csv:15790); Task 8455 'Inspect materials, products, or equipment to detect defects or malfunctions' (task_statements.csv:15788); Task 8450 'Enforce safety and sanitation regulations' (task_statements.csv:15786); Task 20155 'Keep records of employees' attendance and hours worked' (task_statements.csv:15787); Task 8459 'Interpret specifications, blueprints, job orders, and company policies and procedures for workers' (task_statements.csv:15792). The queue gives no draft code. Narrower: the workshop that makes carnival costumes. The workers are Mas camp worker (IG236).",
+   "aliasRefused": "None of the anchor's 20 task statements names costumes. Turning the designer's drawing into a first costume, working out wire, cloth, feathers and time for hundreds of copies, seasonal and voluntary workers, sizes, giving out before the parade and repairs on the road are the label's own duties."
+  }
+ ]
+}

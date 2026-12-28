@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG134-INGEST",
+ "ingestBatch": "IG134",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG134",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-7ff9964189998d17",
+   "title": "Community volunteer",
+   "onetCode": "21-1093.00",
+   "onetTitle": "Social and Human Service Assistants",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no title for a volunteer in the community; its titles are the people who manage volunteers (for example 'Volunteer Services Manager' (job_titles.csv:1786)). Tasks read: Task 3755 'Visit individuals in homes or attend group meetings to provide information on agency services, requirements, or procedures' (task_statements.csv:5656); Task 3753 'Provide information or refer individuals to public or private agencies or community services for assistance' (task_statements.csv:5659); Task 3761 'Transport and accompany clients to shopping areas or to appointments, using automobile' (task_statements.csv:5670); Task 3770 'Assist in locating housing for displaced individuals' (task_statements.csv:5662). Draft 21-1099.00 rejected: it is the residual code, with no task statements. Related, not narrower: the anchor is a paid assistant who assesses clients and plans their care (Tasks 21179, 21180), while the label is unpaid help of any kind, from visiting to food parcels to events, on the hours the person offers.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1099.00",
+    "verdict": "REJECTED"
+   }
+  },
+  {
+   "id": "PW-DISC-81951ea1dac9285d",
+   "title": "Leather tanner",
+   "onetCode": "51-6061.00",
+   "onetTitle": "Textile Bleaching and Dyeing Machine Operators and Tenders",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET spreads tanners over this code ('Bark Tanner' (job_titles.csv:39938)) and the residual 51-6099.00 ('Hide Tanner' (job_titles.csv:40909)). Tasks read: Task 14121 'Add dyes, water, detergents, or chemicals to tanks to dilute or strengthen solutions, according to established formulas and solution test results' (task_statements.csv:16765); Task 14126 'Monitor factors such as temperatures and dye flow rates to ensure that they are within specified ranges' (task_statements.csv:16764); Task 14130 'Test solutions used to process textile goods to detect variations from standards' (task_statements.csv:16777); Task 14128 'Examine and feel products to identify defects and variations from coloring and other processing standards' (task_statements.csv:16766). Draft 51-6099.00 rejected: it has no task statements, and this certified code also lists a tanner. Related, not narrower: the anchor bleaches and dyes cloth, and none of the anchor's 23 task statements names hides or leather. Soaking, removing hair and flesh, tanning, oiling and drying the hide and treating the waste water is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-6099.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

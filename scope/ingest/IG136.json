@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG136-INGEST",
+ "ingestBatch": "IG136",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG136",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-8c43631fa84f861c",
+   "title": "Endoscopy technician",
+   "onetCode": "31-9099.02",
+   "onetTitle": "Endoscopy Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Endoscopy Technicians, and O*NET lists 'Endoscopy Technician (Endoscopy Tech)' (job_titles.csv:18753) under this code only, incumbent-reported. Tasks read: Task 17519 'Clean, disinfect, or calibrate scopes or other endoscopic instruments according to manufacturer recommendations and facility standards' (task_statements.csv:10371); Task 17525 'Assist physicians or registered nurses in the conduct of endoscopic procedures' (task_statements.csv:10375); Task 17522 'Prepare suites or rooms according to endoscopic procedure requirements' (task_statements.csv:10377); Task 17527 'Collect specimens from patients, using standard medical procedures' (task_statements.csv:10372); Task 17521 'Perform safety checks to verify proper equipment functioning' (task_statements.csv:10373). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "31-9099.02",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-8c47b326fd79d2ca",
+   "title": "Identity and access management engineer",
+   "onetCode": "15-1212.00",
+   "onetTitle": "Information Security Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no engineer title; the nearest are 'Identity and Access Management Manager (IAM Manager)' (job_titles.csv:5376) and 'IAM Developer (Identity and Access Management Developer)' (job_titles.csv:3538). Tasks read: Task 5319 'Monitor use of data files and regulate access to safeguard information in computer files' (task_statements.csv:2250); Task 5317 'Modify computer security files to incorporate new software, correct errors, or change individual access status' (task_statements.csv:2246); Task 5315 'Confer with users to discuss issues such as computer data access needs, security violations, and programming changes' (task_statements.csv:2249). Draft confirmed. Narrower: who may use which system.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1212.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET spreads the subject over other codes, and none of the anchor's 11 task statements names identities. Building single sign-on and extra sign-in checks, giving and removing access as people join, move and leave, controlling powerful accounts and running access reviews are the label's own duties."
+  }
+ ]
+}

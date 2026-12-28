@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG135-INGEST",
+ "ingestBatch": "IG135",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG135",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-83f48f27389ae280",
+   "title": "Flight instructor",
+   "onetCode": "25-1194.00",
+   "onetTitle": "Career/Technical Education Teachers, Postsecondary",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Flight Instructor' (job_titles.csv:12641) under this code and 25-3021.00 Self-Enrichment Teachers (job_titles.csv:13442), both incumbent-reported. Tasks read: Task 6446 'Observe and evaluate students' work to determine progress, provide feedback, and make suggestions for improvement' (task_statements.csv:6706); Task 6447 'Present lectures and conduct discussions to increase students' knowledge and competence using visual aids, such as graphs, charts, videotapes, and slides' (task_statements.csv:6707); Task 6448 'Administer oral, written, or performance tests to measure progress and to evaluate training effectiveness' (task_statements.csv:6709); Task 6452 'Provide individualized instruction and tutorial or remedial instruction' (task_statements.csv:6710); Task 6449 'Prepare reports and maintain records, such as student grades, attendance rolls, and training activity details' (task_statements.csv:6711). Draft confirmed. Training for a licence is vocational teaching.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-1194.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 20 task statements names flying. Briefing, showing and correcting manoeuvres in the air while staying responsible for the aircraft, approving a first solo flight and signing the log book are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-8bff0998294231ad",
+   "title": "Customs and excise supervisor",
+   "onetCode": "33-3051.04",
+   "onetTitle": "Customs and Border Protection Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the code's own title is Customs and Border Protection Officers. Tasks read: Task 9454 'Inspect cargo, baggage, and personal articles entering or leaving U.S. for compliance with revenue laws and U.S. customs regulations' (task_statements.csv:10737); Task 9458 'Determine duty and taxes to be paid on goods' (task_statements.csv:10743); Task 9453 'Interpret and explain laws and regulations to travelers, prospective immigrants, shippers, and manufacturers' (task_statements.csv:10739); Task 9455 'Record and report job-related activities, findings, transactions, violations, discrepancies, and decisions' (task_statements.csv:10742); Task 9460 'Investigate applications for duty refunds and petition for remission or mitigation of penalties when warranted' (task_statements.csv:10745). Draft 33-3021.00 rejected: that code investigates crimes after the event and lists no customs supervisor. Related, not narrower: none of the anchor's 11 task statements names supervising. Assigning officers to posts, checking and approving their decisions, training them and controlling excise goods such as fuel, tobacco and alcohol are the label's own duties.",
+   "candidate": {
+    "draftCanonicalCandidate": "33-3021.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

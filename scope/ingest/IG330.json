@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG330-INGEST",
+ "ingestBatch": "IG330",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG330",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f4f49f1b45c6d1ad",
+   "title": "School guidance counsellor",
+   "onetCode": "21-1012.00",
+   "onetTitle": "Educational, Guidance, and Career Counselors and Advisors",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The label is the British spelling: O*NET lists 'School Guidance Counselor' (job_titles.csv:10080) under this code only and 'Guidance Counselor' (job_titles.csv:10062), the second incumbent-reported. Tasks read: Task 18627 'Counsel students regarding educational issues, such as course and program selection, class scheduling and registration, school adjustment, truancy, study habits, and career planning' (task_statements.csv:5470); Task 23990 'Counsel individuals or groups to help them understand and overcome personal, social, or behavioral problems affecting their educational or vocational situations' (task_statements.csv:5472); Task 5608 'Provide crisis intervention to students when difficult situations occur at schools' (task_statements.csv:5471); Task 5611 'Prepare students for later educational experiences by encouraging them to explore learning opportunities and to persevere with challenging tasks' (task_statements.csv:5474); Task 23991 'Refer students to outside counseling services' (task_statements.csv:5475); Task 5606 'Maintain accurate and complete student records as required by laws, district policies, and administrative regulations' (task_statements.csv:5469). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-f5120805be528dbf",
+   "title": "Data centre technician",
+   "onetCode": "15-1299.00",
+   "onetTitle": "Computer Occupations, All Other",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "The label is the British spelling: O*NET lists 'Data Center Technician' (job_titles.csv:5217) under this code only. O*NET publishes no task statements for 15-1299.00 (0 rows in task_statements.csv). The queue gives no draft code. Exact.",
+   "reviewNote": "Owner question: O*NET 15-1299.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69."
+  }
+ ]
+}

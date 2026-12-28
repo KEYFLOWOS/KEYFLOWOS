@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG246-INGEST",
+ "ingestBatch": "IG246",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG246",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d1b15c1d93b17c6f",
+   "title": "Building energy assessor",
+   "onetCode": "47-4011.01",
+   "onetTitle": "Energy Auditors",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Energy Auditor' (job_titles.csv:30056) under this code only and 'Energy Rater' (job_titles.csv:30067). Tasks read: Task 18073 'Inspect or evaluate building envelopes, mechanical systems, electrical systems, or process systems to determine the energy consumption of each system' (task_statements.csv:14379); Task 18078 'Collect and analyze field data related to energy usage' (task_statements.csv:14383); Task 18077 'Calculate potential for energy savings' (task_statements.csv:14378); Task 18082 'Identify and prioritize energy-saving measures' (task_statements.csv:14374); Task 18087 'Recommend energy-efficient technologies or alternate energy sources' (task_statements.csv:14382); Task 18074 'Prepare audit reports containing energy analysis results or recommendations for energy cost savings' (task_statements.csv:14375). The queue gives no draft code. Exact: energy assessor is the British word for an energy auditor or rater."
+  },
+  {
+   "id": "PW-DISC-d1d227e684f0e1f3",
+   "title": "Scientific data curator",
+   "onetCode": "25-4012.00",
+   "onetTitle": "Curators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Data Curator' (job_titles.csv:13634) under this code only. Tasks read: Task 18641 'Plan and organize the acquisition, storage, and exhibition of collections and related materials, including the selection of exhibition themes and designs, and develop or install exhibit materials' (task_statements.csv:7278); Task 1644 'Develop and maintain an institution's registration, cataloging, and basic record-keeping systems, using computer databases' (task_statements.csv:7279); Task 1645 'Provide information from the institution's holdings to other curators and to the public' (task_statements.csv:7281). The queue gives no draft code. Narrower: research data.",
+   "aliasRefused": "The title fits, but the code is museum curators: none of the anchor's 15 task statements names data sets. Checking and describing data so others can use it again, giving it a lasting identifier, choosing formats and access rules, privacy of people studied and advice to researchers are the label's own duties."
+  }
+ ]
+}

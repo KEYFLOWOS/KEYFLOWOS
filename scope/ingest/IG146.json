@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG146-INGEST",
+ "ingestBatch": "IG146",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG146",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a044e4e9156076d0",
+   "title": "Card dispute analyst",
+   "onetCode": "43-4021.00",
+   "onetTitle": "Correspondence Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Dispute Resolution Analyst' (job_titles.csv:24128) under this code only, incumbent-reported, and 'Chargeback Specialist' (job_titles.csv:24113). Tasks read: Task 11273 'Read incoming correspondence to ascertain nature of writers' concerns and to determine disposition of correspondence' (task_statements.csv:12656); Task 11277 'Gather records pertinent to specific problems, review them for completeness and accuracy, and attach records to correspondence as necessary' (task_statements.csv:12657); Task 11270 'Prepare documents and correspondence, such as damage claims, credit and billing inquiries, invoices, and service complaints' (task_statements.csv:12658); Task 11272 'Present clear and concise explanations of governing rules and regulations' (task_statements.csv:12664). Draft 13-2099.04 rejected: it investigates fraud, while most card disputes are about goods, refunds or errors, and O*NET lists its dispute titles here. Narrower: payment cards.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2099.04",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "None of the anchor's 17 task statements names cards or chargebacks. Choosing the reason under the card scheme's rules, meeting its deadlines, giving a temporary credit, weighing the shop's evidence and deciding who pays are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-a0800997eb2fed3f",
+   "title": "Notary",
+   "onetCode": "43-9199.00",
+   "onetTitle": "Office and Administrative Support Workers, All Other",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Notary Public' (job_titles.csv:26443) under this code only. O*NET publishes no task statements for 43-9199.00 (0 rows in task_statements.csv). Draft 43-4031.00 rejected: none of the anchor's 29 task statements names notarial acts, and O*NET does not list the title there. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4031.00",
+    "verdict": "REJECTED"
+   },
+   "reviewNote": "Owner question: O*NET 43-9199.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69. The label also has two meanings: in common-law countries a notary witnesses signatures, while in civil-law countries a notary is a lawyer who draws up deeds. Which one is meant changes the anchor."
+  }
+ ]
+}

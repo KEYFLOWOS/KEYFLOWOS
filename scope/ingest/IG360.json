@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG360-INGEST",
+ "ingestBatch": "IG360",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG360",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ffc71ff0955dcfcd",
+   "title": "Neurologist",
+   "onetCode": "29-1217.00",
+   "onetTitle": "Neurologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Neurologists, and O*NET lists 'Neurologist' (job_titles.csv:16836) there, incumbent-reported; the only other code is the residual 29-1229.00 (job_titles.csv:17028). Tasks read: Task 17132 'Examine patients to obtain information about functional status of areas, such as vision, physical strength, coordination, reflexes, sensations, language skills, cognitive abilities, and mental status' (task_statements.csv:9061); Task 17125 'Diagnose neurological conditions based on interpretation of examination findings, histories, or test results' (task_statements.csv:9064); Task 17131 'Identify and treat major neurological system diseases and disorders, such as central nervous system infection, cranio spinal trauma, dementia, and stroke' (task_statements.csv:9066); Task 17126 'Develop treatment plans based on diagnoses and on evaluation of factors, such as age and general health, or procedural risks and costs' (task_statements.csv:9067); Task 17117 'Prescribe or administer medications, such as anti-epileptic drugs, and monitor patients for behavioral and cognitive side effects' (task_statements.csv:9065); Task 17130 'Perform or interpret the outcomes of procedures or diagnostic tests, such as lumbar punctures, electroencephalography, electromyography, and nerve conduction velocity tests' (task_statements.csv:9062). The queue gives no draft code. Exact."
+  }
+ ]
+}

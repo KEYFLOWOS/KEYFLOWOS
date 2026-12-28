@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG167-INGEST",
+ "ingestBatch": "IG167",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG167",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ad07cbfef7058e9d",
+   "title": "Sales representative",
+   "onetCode": "41-4012.00",
+   "onetTitle": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Sales Representative' or 'Sales Representative (Sales Rep)' under nine codes of the sales group, for example 41-4012.00 (job_titles.csv:22978), 41-4011.00 (job_titles.csv:22837), 41-3091.00 (job_titles.csv:22764), 41-3021.00 (job_titles.csv:22610) and 41-2031.00 (job_titles.csv:22494). Tasks read: Task 8115 'Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders' (task_statements.csv:12288); Task 8114 'Recommend products to customers, based on customers' needs and interests' (task_statements.csv:12281); Task 8116 'Estimate or quote prices, credit or contract terms, warranties, and delivery dates' (task_statements.csv:12282); Task 20267 'Prepare sales contracts and order forms' (task_statements.csv:12284); Task 8117 'Consult with clients after sales or contract signings to resolve problems and to provide ongoing support' (task_statements.csv:12283). The queue gives no draft code. 41-4012.00 is taken because its own title is Sales Representatives and it is the least technical of them.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must keep to what all sales representatives do and leave out the licensed ones (insurance, securities)."
+  },
+  {
+   "id": "PW-DISC-ad6db6b8d6d9e58b",
+   "title": "Public expenditure auditor",
+   "onetCode": "13-2011.00",
+   "onetTitle": "Accountants and Auditors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Auditor' (job_titles.csv:3577) under this code, incumbent-reported. Tasks read: Task 21508 'Inspect account books and accounting systems for efficiency, effectiveness, and use of accepted accounting procedures to record transactions' (task_statements.csv:1881); Task 21507 'Collect and analyze data to detect deficient controls, duplicated effort, extravagance, fraud, or non-compliance with laws, regulations, and management policies' (task_statements.csv:1884); Task 21505 'Prepare detailed reports on audit findings' (task_statements.csv:1882); Task 21534 'Review data about material assets, net worth, liabilities, capital stock, surplus, income, or expenditures' (task_statements.csv:1885). The queue gives no draft code. Narrower: spending of public money.",
+   "aliasRefused": "None of the anchor's 30 task statements names public money. Testing whether money was spent as the legislature voted, judging value for money and results, following procurement and reporting to the public accounts body are the label's own duties."
+  }
+ ]
+}

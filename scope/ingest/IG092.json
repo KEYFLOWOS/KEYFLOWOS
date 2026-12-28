@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG092-INGEST",
+ "ingestBatch": "IG092",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG092",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2b4156a9dc79bcf2",
+   "title": "Recycling sorter",
+   "onetCode": "53-7062.04",
+   "onetTitle": "Recycling and Reclamation Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Recycling Sorter' (job_titles.csv:52505) under this code; the only other is 53-1042.01 Recycling Coordinators (job_titles.csv:50055), who supervise. Tasks read: Task 17872 'Sort materials, such as metals, glass, wood, paper or plastics, into appropriate containers for recycling' (task_statements.csv:18697); Task 17882 'Sort metals to separate high-grade metals, such as copper, brass, and aluminum, for recycling' (task_statements.csv:18700); Task 17874 'Deposit recoverable materials into chutes or place materials on conveyor belts' (task_statements.csv:18704); Task 17879 'Operate processing equipment, such as fiber-sorters and grinders, to sort, crush, or grind recyclable materials' (task_statements.csv:18708); Task 17877 'Operate balers to compress recyclable materials into bundles or bales' (task_statements.csv:18705). Draft 53-7062.00 rejected: it is the wider code, and sorting recyclables has its own code. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-7062.00",
+    "verdict": "REJECTED"
+   }
+  },
+  {
+   "id": "PW-DISC-2b860b74dd6da10b",
+   "title": "Automotive parts salesperson",
+   "onetCode": "41-2022.00",
+   "onetTitle": "Parts Salespersons",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Automotive Parts Salesperson (Auto Parts Salesperson)' (job_titles.csv:22365) under this code only. Tasks read: Task 2426 'Determine replacement parts required, according to inspections of old parts, customer requests, or customers' descriptions of malfunctions' (task_statements.csv:12106); Task 2425 'Read catalogs, microfiche viewers, or computer displays to determine replacement part stock numbers and prices' (task_statements.csv:12105); Task 20775 'Fill customer orders from stock, and place orders when requested items are out of stock' (task_statements.csv:12101); Task 2427 'Receive and fill telephone orders for parts' (task_statements.csv:12102); Task 2433 'Examine returned parts for defects, and exchange defective parts or refund money' (task_statements.csv:12107). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "41-2022.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

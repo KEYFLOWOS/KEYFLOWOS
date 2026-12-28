@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG193-INGEST",
+ "ingestBatch": "IG193",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG193",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bb223f223e74d1e0",
+   "title": "Turnaround planner",
+   "onetCode": "43-5061.00",
+   "onetTitle": "Production, Planning, and Expediting Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's only near title is 'Turnaround Engineer' (job_titles.csv:51164), a ship's engineer; 'Maintenance Planner' is a repair supervisor ('Maintenance Planner' (job_titles.csv:31192)). Tasks read: Task 11375 'Plan production commitments or timetables for business units, specific programs, or jobs, using sales forecasts' (task_statements.csv:13119); Task 11365 'Revise production schedules when required due to design changes, labor or material shortages, backlogs, or other interruptions, collaborating with management, marketing, sales, production, or engineering' (task_statements.csv:13113); Task 11368 'Requisition and maintain inventories of materials or supplies necessary to meet production demands' (task_statements.csv:13117); Task 11364 'Confer with department supervisors or other personnel to assess progress and discuss needed changes' (task_statements.csv:13118). The queue gives no draft code. Related, not narrower: the anchor schedules daily production, and none of the anchor's 17 task statements names a shutdown. Planning the full stop of a plant for inspection and repair, fixing the list of work, the longest chain of tasks, the contractors, permits and spares and the safe restart is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-bb28c53c96f6ef73",
+   "title": "Fishing net maker",
+   "onetCode": "51-6099.00",
+   "onetTitle": "Textile, Apparel, and Furnishings Workers, All Other",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Fish Net Maker' (job_titles.csv:40828) under this code only and 'Trawl Net Maker' (job_titles.csv:41176). The queue gives no draft code. O*NET publishes no task statements for 51-6099.00 (0 rows in task_statements.csv). Exact by title.",
+   "reviewNote": "Owner question: O*NET 51-6099.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69."
+  }
+ ]
+}

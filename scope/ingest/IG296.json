@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG296-INGEST",
+ "ingestBatch": "IG296",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG296",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e4d11c355fe349b4",
+   "title": "Land development surveyor",
+   "onetCode": "17-1022.00",
+   "onetTitle": "Surveyors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Land Surveyor' (job_titles.csv:5823) under this code, incumbent-reported, and 17-1022.01 (job_titles.csv:5861) and 17-3031.00 (job_titles.csv:7796). Tasks read: Task 3530 'Direct or conduct surveys to establish legal boundaries for properties, based on legal deeds and titles' (task_statements.csv:3031); Task 3528 'Prepare and maintain sketches, maps, reports, and legal descriptions of surveys to describe, certify, and assume liability for work performed' (task_statements.csv:3032); Task 3531 'Record the results of surveys, including the shape, contour, location, elevation, and dimensions of land or land features' (task_statements.csv:3036); Task 3532 'Calculate heights, depths, relative positions, property lines, and other characteristics of terrain' (task_statements.csv:3039); Task 3536 'Search legal records, survey records, and land titles to obtain information about property boundaries in areas to be surveyed' (task_statements.csv:3035). The queue gives no draft code. Narrower: land that is to be built on.",
+   "aliasRefused": "The head title is under three codes (pattern MULTI), and none of the anchor's 24 task statements names development. Dividing land into plots, setting out roads, drains and buildings, plans for permission, levels and earth volumes and the final plan for new titles are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e4d8efa3b006dc58",
+   "title": "Public procurement officer",
+   "onetCode": "13-1023.00",
+   "onetTitle": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Procurement Officer' (job_titles.csv:23983), incumbent-reported, under 43-3061.00, clerks; 'Procurement Agent' (job_titles.csv:2344) is under this code. Tasks read: Task 1146 'Monitor and follow applicable laws and regulations' (task_statements.csv:1254); Task 1143 'Prepare purchase orders, solicit bid proposals, and review requisitions for goods and services' (task_statements.csv:1257); Task 1145 'Analyze price proposals, financial reports, and other data and information to determine reasonable prices' (task_statements.csv:1259); Task 1147 'Negotiate, renegotiate, and administer contracts with suppliers, vendors, and other representatives' (task_statements.csv:1263); Task 1150 'Evaluate and monitor contract performance to ensure compliance with contractual obligations and to determine need for changes' (task_statements.csv:1262). The queue gives no draft code. Narrower: buying with public money.",
+   "aliasRefused": "The officer's title is a clerk's, under another code, and none of the anchor's 19 task statements names public rules. Choosing the legal procedure by value, publishing, equal treatment, a scoring panel, telling losers why, appeals, conflict of interest and the record for the auditor are the label's own duties."
+  }
+ ]
+}

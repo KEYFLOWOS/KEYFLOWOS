@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG210-INGEST",
+ "ingestBatch": "IG210",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG210",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c1da1197fa1a679c",
+   "title": "IT service management analyst",
+   "onetCode": "15-1211.00",
+   "onetTitle": "Computer Systems Analysts",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Service Desk Analyst' (job_titles.csv:4613) and 'Service Delivery Manager' (job_titles.csv:840). Tasks read: Task 20950 'Troubleshoot program and system malfunctions to restore normal functioning' (task_statements.csv:2203); Task 3464 'Provide staff and users with assistance solving computer-related problems, such as malfunctions and program problems' (task_statements.csv:2204); Task 3469 'Consult with management to ensure agreement on system principles' (task_statements.csv:2210). The queue gives no draft code. Related, not narrower: the anchor designs systems, and none of the anchor's 22 task statements names incidents or service levels. Running the rules for incidents, problems, changes and requests, the list of services and equipment, reports against agreed levels and improving the process is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-c20b5df1711c3148",
+   "title": "Tiler",
+   "onetCode": "47-2044.00",
+   "onetTitle": "Tile and Stone Setters",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Tile Setter' (job_titles.csv:28623) under this code, incumbent-reported, and the code's own title is Tile and Stone Setters; the only other code is 47-2042.00, soft floor coverings (job_titles.csv:28564). Tasks read: Task 2848 'Align and straighten tile using levels, squares, and straightedges' (task_statements.csv:13775); Task 2850 'Cut and shape tile to fit around obstacles and into odd spaces and corners, using hand and power cutting tools' (task_statements.csv:13777); Task 2849 'Determine and implement the best layout to achieve a desired pattern' (task_statements.csv:13778); Task 2852 'Apply mortar to tile back, position the tile, and press or tap with trowel handle to affix tile to base' (task_statements.csv:13783); Task 2851 'Finish and dress the joints and wipe excess grout from between tiles, using damp sponge' (task_statements.csv:13776). The queue gives no draft code. Exact: tiler is the British word for a tile setter."
+  }
+ ]
+}

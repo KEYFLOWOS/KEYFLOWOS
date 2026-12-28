@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG358-INGEST",
+ "ingestBatch": "IG358",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG358",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ff47da092932885b",
+   "title": "Cooperative development officer",
+   "onetCode": "25-9021.00",
+   "onetTitle": "Farm and Home Management Educators",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; 'Cooperative Extension Agent' (job_titles.csv:13787) belongs to the American farm service of that name. Tasks read: Task 10975 'Conduct classes or deliver lectures on subjects such as nutrition, home management, and farming techniques' (task_statements.csv:7379); Task 10979 'Collect and evaluate data to determine community program needs' (task_statements.csv:7382); Task 10986 'Act as an advocate for farmers or farmers' groups' (task_statements.csv:7383). The queue gives no draft code. Related, not narrower: the anchor advises single farmers, and none of the anchor's 15 task statements names cooperatives. Helping a group to form and register, rules and shares, training its committee, books and yearly audit, loans and markets, disputes and winding up under the law is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-ff8dc4dd6f33202a",
+   "title": "Portfolio manager",
+   "onetCode": "11-3031.03",
+   "onetTitle": "Investment Fund Managers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Portfolio Manager' word for word under 11-3031.03 (job_titles.csv:606), 13-2051.00 (job_titles.csv:3785), 13-2052.00 (job_titles.csv:3844), 13-2072.00 (job_titles.csv:4062), 13-2099.01 (job_titles.csv:4193). Tasks read: Task 15678 'Manage investment funds to maximize return on client investments' (task_statements.csv:314); Task 15679 'Select specific investments or investment mixes for purchase by an investment fund' (task_statements.csv:315); Task 15669 'Monitor financial or operational performance of individual investments to ensure portfolios meet risk goals' (task_statements.csv:316); Task 15676 'Select or direct the execution of trades' (task_statements.csv:317). The queue gives no draft code. 11-3031.03 is taken because its own title is Investment Fund Managers and the title is incumbent-reported there.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The label can also mean loans, or a set of projects or products. The dossier must fix the meaning as investments, and cover the client's mandate, the mix of assets, comparison with an index, trading cost and the licence."
+  }
+ ]
+}

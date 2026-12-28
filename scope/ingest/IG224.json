@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG224-INGEST",
+ "ingestBatch": "IG224",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG224",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c72098290920d802",
+   "title": "Roofer",
+   "onetCode": "47-2181.00",
+   "onetTitle": "Roofers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Roofers, and O*NET lists 'Commercial Roofer' (job_titles.csv:29587), incumbent-reported. Tasks read: Task 13585 'Cover roofs or exterior walls of structures with slate, asphalt, aluminum, wood, gravel, gypsum, or related materials, using brushes, knives, punches, hammers, or other tools' (task_statements.csv:14169); Task 13574 'Inspect problem roofs to determine the best repair procedures' (task_statements.csv:14162); Task 13579 'Install, repair, or replace single-ply roofing systems, using waterproof sheet materials such as modified plastics, elastomeric, or other asphaltic compositions' (task_statements.csv:14170); Task 13580 'Cut felt, shingles, or strips of flashing to fit angles formed by walls, vents, or intersecting roof surfaces' (task_statements.csv:14167); Task 13581 'Install vapor barriers or layers of insulation on flat roofs' (task_statements.csv:14168); Task 13590 'Waterproof or damp-proof walls, floors, roofs, foundations, or basements by painting or spraying surfaces with waterproof coatings or by attaching waterproofing membranes to surfaces' (task_statements.csv:14163). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-c7b1870e7b43ea4f",
+   "title": "Forklift operator",
+   "onetCode": "53-7051.00",
+   "onetTitle": "Industrial Truck and Tractor Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Forklift Operator' word for word under 53-7051.00 (job_titles.csv:51737), 47-2073.00 (job_titles.csv:29043), 47-5041.00 (job_titles.csv:30737). Tasks read: Task 3202 'Move levers or controls that operate lifting devices, such as forklifts, lift beams with swivel-hooks, hoists, or elevating platforms, to load, unload, transport, or stack material' (task_statements.csv:18655); Task 3201 'Move controls to drive gasoline- or electric-powered trucks, cars, or tractors and transport materials between loading, processing, and storage areas' (task_statements.csv:18656); Task 3203 'Position lifting devices under, over, or around loaded pallets, skids, or boxes and secure material or products for transport to designated areas' (task_statements.csv:18658); Task 15265 'Inspect product load for accuracy and safely move it around the warehouse or facility to ensure timely and complete delivery' (task_statements.csv:18659); Task 3205 'Perform routine maintenance on vehicles or auxiliary equipment, such as cleaning, lubricating, recharging batteries, fueling, or replacing liquefied-gas tank' (task_statements.csv:18661). The queue gives no draft code. 53-7051.00 is taken: 47-2073.00 is heavy building machines and 47-5041.00 mining machines.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The work is close to the anchor, whose nine tasks also cover other trucks; none of the anchor's 9 task statements names the licence, people on foot or a truck tipping over, which the dossier must add."
+  }
+ ]
+}

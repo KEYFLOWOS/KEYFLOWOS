@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG192-INGEST",
+ "ingestBatch": "IG192",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG192",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ba7c4aeb6ed9368b",
+   "title": "Sterile processing technician",
+   "onetCode": "31-9093.00",
+   "onetTitle": "Medical Equipment Preparers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Sterile Processing and Distribution Technician (SPD Tech)' (job_titles.csv:18579) under this code. Tasks read: Task 4292 'Clean instruments to prepare them for sterilization' (task_statements.csv:10266); Task 4295 'Disinfect and sterilize equipment, such as respirators, hospital beds, or oxygen or dialysis equipment, using sterilizers, aerators, or washers' (task_statements.csv:10267); Task 4293 'Operate and maintain steam autoclaves, keeping records of loads completed, items in loads, and maintenance procedures performed' (task_statements.csv:10265); Task 4294 'Record sterilizer test results' (task_statements.csv:10263); Task 4291 'Organize and assemble routine or specialty surgical instrument trays or other sterilized supplies, filling special requests as needed' (task_statements.csv:10264); Task 4299 'Check sterile supplies to ensure that they are not outdated' (task_statements.csv:10262). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-ba956ba2a32c54b5",
+   "title": "Compliance officer",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Compliance Officer' (job_titles.csv:2489) under this code, and it is the code's own title; the only other code is 47-4011.00, building inspectors (job_titles.csv:30002). Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21448 'Advise licensees or other individuals or groups concerning licensing, permit, or passport regulations' (task_statements.csv:1311); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21450 'Report law or regulation violations to appropriate boards or agencies' (task_statements.csv:1313); Task 21455 'Visit establishments to verify that valid licenses or permits are displayed and that licensing standards are being upheld' (task_statements.csv:1318). The queue gives no draft code. Exact: checking conduct against laws and rules, advising, reporting and warning are stated. The person who runs a company's programme is 11-9199.02 Compliance Managers."
+  }
+ ]
+}

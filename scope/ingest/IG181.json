@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG181-INGEST",
+ "ingestBatch": "IG181",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG181",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b4fd9bf995ea930e",
+   "title": "Radiologist",
+   "onetCode": "29-1224.00",
+   "onetTitle": "Radiologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Radiologist' (job_titles.csv:16967) under this code, incumbent-reported (sample_of_reported_titles.csv:3671), and it is the code's own title; the only other code is the residual 29-1229.00 (job_titles.csv:17054). Tasks read: Task 17254 'Perform or interpret the outcomes of diagnostic imaging procedures including magnetic resonance imaging (MRI), computer tomography (CT), positron emission tomography (PET), nuclear cardiology treadmill studies, mammography, or ultrasound' (task_statements.csv:9148); Task 17242 'Prepare comprehensive interpretive reports of findings' (task_statements.csv:9147); Task 17252 'Communicate examination results or diagnostic information to referring physicians, patients, or families' (task_statements.csv:9150); Task 17245 'Confer with medical professionals regarding image-based diagnoses' (task_statements.csv:9153); Task 17239 'Review or transmit images and information using picture archiving or communications systems' (task_statements.csv:9152). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-b5446b89c9d856b0",
+   "title": "School caretaker",
+   "onetCode": "37-2011.00",
+   "onetTitle": "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'School Custodian' (job_titles.csv:20529) under this code only, incumbent-reported, and 'School Janitor' (job_titles.csv:20530). Tasks read: Task 9540 'Clean building floors by sweeping, mopping, scrubbing, or vacuuming' (task_statements.csv:11278); Task 20590 'Monitor building security and safety by performing tasks such as locking doors after operating hours or checking electrical appliance use to ensure that hazards are not created' (task_statements.csv:11279); Task 9544 'Notify managers concerning the need for major repairs or additions to building operating systems' (task_statements.csv:11280); Task 9555 'Make adjustments or minor repairs to heating, cooling, ventilating, plumbing, or electrical systems' (task_statements.csv:11290); Task 9538 'Service, clean, or supply restrooms' (task_statements.csv:11276). The queue gives no draft code. Exact: caretaker is the British word for a school custodian. Cleaning, locking up, small repairs and reporting large ones are stated."
+  }
+ ]
+}

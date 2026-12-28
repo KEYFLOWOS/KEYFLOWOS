@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG282-INGEST",
+ "ingestBatch": "IG282",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG282",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-deed445a15dd9588",
+   "title": "Know-your-customer analyst",
+   "onetCode": "13-2061.00",
+   "onetTitle": "Financial Examiners",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'KYC Analyst (Know Your Customer Analyst)' (job_titles.csv:3955) under this code only. Tasks read: Task 7317 'Recommend actions to ensure compliance with laws and regulations, or to protect solvency of institutions' (task_statements.csv:2057); Task 7314 'Investigate activities of institutions to enforce laws and regulations and to ensure legality of transactions and operations or financial solvency' (task_statements.csv:2060); Task 7319 'Prepare reports, exhibits, and other supporting schedules that detail an institution's safety and soundness, compliance with laws and regulations, and recommended solutions to questionable financial conditions' (task_statements.csv:2058). The queue gives no draft code. Narrower: who the customer is.",
+   "aliasRefused": "The title fits, but the code is the examiners who inspect banks: none of the anchor's 17 task statements names customers or identity. Checking papers and owners of companies, searching sanctions and press, scoring the risk, asking again at set times and passing on suspicion are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-deff6b3b7571fcc5",
+   "title": "Water treatment laboratory analyst",
+   "onetCode": "19-4042.00",
+   "onetTitle": "Environmental Science and Protection Technicians, Including Health",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Water Analyst' (job_titles.csv:9451) under this code and 19-4031.00 (job_titles.csv:9377). Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 1566 'Weigh, analyze, or measure collected sample particles, such as lead, coal dust, or rock, to determine concentration of pollutants' (task_statements.csv:5187); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183); Task 1553 'Calibrate microscopes or test instruments' (task_statements.csv:5188); Task 1556 'Prepare samples or photomicrographs for testing and analysis' (task_statements.csv:5184). The queue gives no draft code. Narrower: drinking or waste water at a treatment plant.",
+   "aliasRefused": "The title is under two codes, and none of the anchor's 25 task statements names the treatment plant. Daily tests for chlorine, cloudiness and bacteria, telling the operator at once when a limit is passed, setting chemical doses by small trials and proving the laboratory's own accuracy are the label's own duties."
+  }
+ ]
+}

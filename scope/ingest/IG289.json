@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG289-INGEST",
+ "ingestBatch": "IG289",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG289",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e17d7f128a0efceb",
+   "title": "Personal banker",
+   "onetCode": "43-4141.00",
+   "onetTitle": "New Accounts Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Personal Banker' word for word under 43-4141.00 (job_titles.csv:24657), 13-2052.00 (job_titles.csv:3839), 41-3031.00 (job_titles.csv:22683), 43-3071.00 (job_titles.csv:24034). Tasks read: Task 4722 'Answer customers' questions and explain available services, such as deposit accounts, bonds, and securities' (task_statements.csv:12856); Task 4725 'Interview customers to obtain information needed for opening accounts or renting safe-deposit boxes' (task_statements.csv:12857); Task 4723 'Compile information about new accounts, enter account information into computers, and file related forms or other documents' (task_statements.csv:12853); Task 4724 'Refer customers to appropriate bank personnel to meet their financial needs' (task_statements.csv:12858). The queue gives no draft code. 43-4141.00 is taken because people in the job reported the title there and its tasks are opening accounts.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The other codes advise on investment, sell securities and work as tellers. The dossier must cover knowing the customer's needs, selling suitable products, loans, checks of identity and what needs a licence."
+  },
+  {
+   "id": "PW-DISC-e184f5f5da54cf5a",
+   "title": "Critical care nurse",
+   "onetCode": "29-1141.03",
+   "onetTitle": "Critical Care Nurses",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Critical Care Nurses, and O*NET lists 'Critical Care Nurse (CCN)' (job_titles.csv:16571) under this code only. Tasks read: Task 18334 'Monitor patients for changes in status and indications of conditions such as sepsis or shock and institute appropriate interventions' (task_statements.csv:8797); Task 18327 'Evaluate patients' vital signs or laboratory data to determine emergency intervention needs' (task_statements.csv:8796); Task 18330 'Administer medications intravenously, by injection, orally, through gastric tubes, or by other methods' (task_statements.csv:8798); Task 18344 'Prioritize nursing care for assigned critically ill patients, based on assessment data or identified needs' (task_statements.csv:8800); Task 18340 'Conduct pulmonary assessments to identify abnormal respiratory patterns or breathing sounds that indicate problems' (task_statements.csv:8802); Task 18333 'Monitor patients' fluid intake and output to detect emerging problems, such as fluid and electrolyte imbalances' (task_statements.csv:8799). The queue gives no draft code. Exact."
+  }
+ ]
+}

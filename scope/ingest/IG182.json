@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG182-INGEST",
+ "ingestBatch": "IG182",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG182",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b54cd284ac537734",
+   "title": "Building acoustics consultant",
+   "onetCode": "27-4014.00",
+   "onetTitle": "Sound Engineering Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Acoustical Consultant' (job_titles.csv:15747) under this code and 47-2081.00 Drywall and Ceiling Tile Installers (job_titles.csv:29100), and 'Acoustical Engineer' (job_titles.csv:15748) under this one. Tasks read: Task 7720 'Confer with producers, performers, and others to determine and achieve the desired sound for a production, such as a musical recording or a film' (task_statements.csv:8206); Task 18662 'Set up, test, and adjust recording equipment for recording sessions and live performances' (task_statements.csv:8210); Task 7729 'Separate instruments, vocals, and other sounds, and combine sounds during the mixing or postproduction stage' (task_statements.csv:8209). The queue gives no draft code.",
+   "aliasRefused": "The title is with sound recording technicians, whose tasks are about recording and mixing: none of the anchor's 14 task statements names buildings or noise. Measuring noise and echo, predicting sound through walls, designing rooms and barriers and proving that a building meets the noise rules are the label's own duties, nearer to 17-1011.00 and 17-2141.00."
+  },
+  {
+   "id": "PW-DISC-b5920a3cc11a272e",
+   "title": "Catastrophe modeller",
+   "onetCode": "15-2011.00",
+   "onetTitle": "Actuaries",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Catastrophe Adjuster' (job_titles.csv:2455), who settles claims after the event. Tasks read: Task 3508 'Construct probability tables for events such as fires, natural disasters, and unemployment, based on analysis of statistical data and other pertinent information' (task_statements.csv:2818); Task 3501 'Analyze statistical information to estimate mortality, accident, sickness, disability, and retirement rates' (task_statements.csv:2813); Task 24015 'Analyze data to determine premium rates required and cash reserves and liabilities necessary to ensure payment of future benefits' (task_statements.csv:2812); Task 3503 'Collaborate with programmers, underwriters, accounts, claims experts, and senior management to help companies develop plans for new lines of business or improvements to existing business' (task_statements.csv:2815). The queue gives no draft code. Task 3508 is probability tables for natural disasters. Related, not narrower: the anchor sets premiums and reserves for all insurance. Running storm, flood and earthquake models over a portfolio, cleaning the address data, testing the model against past events and advising on reinsurance is this label's whole job."
+  }
+ ]
+}

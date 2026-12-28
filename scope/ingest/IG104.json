@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG104-INGEST",
+ "ingestBatch": "IG104",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG104",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2facfa5c942ff3d5",
+   "title": "Distribution centre manager",
+   "onetCode": "11-3071.00",
+   "onetTitle": "Transportation, Storage, and Distribution Managers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Distribution Center Manager' (job_titles.csv:785) under this code only, incumbent-reported (sample_of_reported_titles.csv:191). Tasks read: Task 21340 'Supervise the activities of workers engaged in receiving, storing, testing, and shipping products or materials' (task_statements.csv:468); Task 21348 'Monitor operations to ensure that staff members comply with administrative policies and procedures, safety rules, union contracts, environmental policies, or government regulations' (task_statements.csv:476); Task 21350 'Monitor inventory levels of products or materials in warehouses' (task_statements.csv:478); Task 21341 'Plan, develop, or implement warehouse safety and security programs and activities' (task_statements.csv:469); Task 21352 'Prepare and manage departmental budgets' (task_statements.csv:480). Draft confirmed. Exact: the same title in American spelling.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-3071.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-304677d11f3187cb",
+   "title": "Machine learning engineer",
+   "onetCode": "15-2051.00",
+   "onetTitle": "Data Scientists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Machine Learning Engineer' word for word under 15-2051.00 (job_titles.csv:5662), 15-1221.00 (job_titles.csv:4457), 15-1299.08 (job_titles.csv:5461). Tasks read: Task 21837 'Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest' (task_statements.csv:2902); Task 21827 'Compare models using statistical performance metrics, such as loss functions or proportion of explained variance' (task_statements.csv:2906); Task 21824 'Apply feature selection algorithms to models predicting outcomes of interest, such as sales, attrition, and healthcare use' (task_statements.csv:2909); Task 21838 'Write new functions or applications in programming languages to conduct analyses' (task_statements.csv:2911). Draft confirmed. Building and testing models is stated here.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-2051.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 16 task statements names putting a model into live service. Serving, watching and retraining models in production are the label's own duties."
+  }
+ ]
+}

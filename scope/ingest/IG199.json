@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG199-INGEST",
+ "ingestBatch": "IG199",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG199",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-be39988ff403f5ca",
+   "title": "Glassmaker",
+   "onetCode": "51-9195.04",
+   "onetTitle": "Glass Blowers, Molders, Benders, and Finishers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Glassblower' (job_titles.csv:46696), incumbent-reported, but not glassmaker. Tasks read: Task 12632 'Heat glass to pliable stage, using gas flames or ovens and rotating glass to heat it uniformly' (task_statements.csv:17816); Task 12635 'Shape, bend, or join sections of glass, using paddles, pressing and flattening hand tools, or cork' (task_statements.csv:17817); Task 12633 'Blow tubing into specified shapes to prevent glass from collapsing, using compressed air or own breath, or blow and rotate gathers in molds or on boards to obtain final shapes' (task_statements.csv:17818); Task 12638 'Determine types and quantities of glass required to fabricate products' (task_statements.csv:17823); Task 12647 'Design and create glass objects, using blowpipes and artisans' hand tools and equipment' (task_statements.csv:17824). The queue gives no draft code.",
+   "aliasRefused": "Ambiguous between the craft worker and the crew of a glass factory ('Glass Forming Crew Member' (job_titles.csv:43721), another code). None of the anchor's 19 task statements names melting. Mixing and melting the raw batch, gathering molten glass, working in a team at the furnace, colouring and slow cooling are the label's own craft."
+  },
+  {
+   "id": "PW-DISC-be72a8941c44f618",
+   "title": "Obstetrician",
+   "onetCode": "29-1218.00",
+   "onetTitle": "Obstetricians and Gynecologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'OB (Obstetrician)' (job_titles.csv:16853) under this code, incumbent-reported, and it is in the code's own title. Tasks read: Task 7804 'Care for and treat women during prenatal, natal, and postnatal periods' (task_statements.csv:9085); Task 7808 'Perform cesarean sections or other surgical procedures as needed to preserve patients' health and deliver babies safely' (task_statements.csv:9087); Task 7807 'Monitor patients' conditions and progress and reevaluate treatments as necessary' (task_statements.csv:9091); Task 7810 'Analyze records, reports, test results, or examination information to diagnose medical condition of patient' (task_statements.csv:9086); Task 7809 'Prescribe or administer therapy, medication, and other specialized medical care to treat or prevent illness, disease, or injury' (task_statements.csv:9090). The queue gives no draft code. Exact."
+  }
+ ]
+}

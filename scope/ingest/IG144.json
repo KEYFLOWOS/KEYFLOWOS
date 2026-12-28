@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG144-INGEST",
+ "ingestBatch": "IG144",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG144",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-9e3049006a0d8462",
+   "title": "Film production coordinator",
+   "onetCode": "27-2012.00",
+   "onetTitle": "Producers and Directors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its 'Production Coordinator' titles are in industry (for example job_titles.csv:25427). Tasks read: Task 22529 'Perform administrative duties, such as preparing operational reports, distributing rehearsal call sheets and script copies, and arranging for rehearsal quarters' (task_statements.csv:7754); Task 22532 'Perform management activities, such as budgeting, scheduling, planning, and marketing' (task_statements.csv:7738); Task 22527 'Conduct meetings with staff to discuss production progress and to ensure production objectives are attained' (task_statements.csv:7742). Draft confirmed as the nearest certified code. Related, not narrower: the anchor decides how the film is made, with office work as one task (Task 22529), and none of the anchor's 30 task statements names travel, permits or insurance. Running the production office, booking crew, travel and equipment, sending out call sheets and tracking contracts, releases and insurance is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-2012.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-9f4cdbdf1e285d18",
+   "title": "Park ranger",
+   "onetCode": "19-1031.03",
+   "onetTitle": "Park Naturalists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Park Ranger' word for word under 19-1031.03 (job_titles.csv:8237), 33-9092.00 (job_titles.csv:19632), 33-9099.00 (job_titles.csv:19689). Tasks read: Task 3686 'Provide visitor services, such as explaining regulations, answering visitor requests, needs and complaints, and providing information about the park and surrounding areas' (task_statements.csv:4449); Task 3687 'Conduct field trips to point out scientific, historic, and natural features of parks, forests, historic sites, or other attractions' (task_statements.csv:4448); Task 3691 'Assist with operations of general facilities, such as visitor centers' (task_statements.csv:4452); Task 3688 'Prepare and present illustrated lectures and interpretive talks about park features' (task_statements.csv:4450). Draft 33-3031.00 rejected: O*NET does not list the title there.",
+   "candidate": {
+    "draftCanonicalCandidate": "33-3031.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous between the guide (19-1031.03) and the recreation guard (33-9092.00), and none of the anchor's 20 task statements names patrols or rescue. Patrolling, enforcing park rules, fighting fire, finding lost visitors and mending trails are the label's own duties."
+  }
+ ]
+}

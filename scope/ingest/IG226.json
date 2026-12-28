@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG226-INGEST",
+ "ingestBatch": "IG226",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG226",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c8249f6204b2f005",
+   "title": "Correspondent banking officer",
+   "onetCode": "13-2072.00",
+   "onetTitle": "Loan Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Corporate Banking Officer' (job_titles.csv:4012), incumbent-reported. Tasks read: Task 3409 'Analyze applicants' financial status, credit, and property evaluations to determine feasibility of granting loans' (task_statements.csv:2097); Task 3413 'Review loan agreements to ensure that they are complete and accurate according to policy' (task_statements.csv:2101); Task 3412 'Review and update credit and loan files' (task_statements.csv:2102). The queue gives no draft code. Related, not narrower: the anchor lends to customers, and none of the anchor's 30 task statements names other banks. Opening accounts for foreign banks, checking their owners and controls against money laundering and sanctions, payment routes, limits and the yearly review is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-c8a843b9b679c3c0",
+   "title": "Returns processing clerk",
+   "onetCode": "41-2021.00",
+   "onetTitle": "Counter and Rental Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Returns Clerk' under 41-2021.00 (job_titles.csv:22338) and 43-4051.00 (job_titles.csv:24328), and 'Return to Factory Clerk' (job_titles.csv:25516). The queue gives no draft code. 41-2021.00 is taken because it also has 'Returns Associate' and 'Returns Coordinator'. Narrower: goods sent back.",
+   "aliasRefused": "The titles are spread over counter, customer service and shipping codes. None of the anchor's 16 task statements names refunds or restocking. Matching parcel to order, judging the condition, refund or exchange, putting back, repairing or scrapping and recording why goods come back are the label's own duties."
+  }
+ ]
+}

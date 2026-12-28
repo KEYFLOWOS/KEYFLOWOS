@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG254-INGEST",
+ "ingestBatch": "IG254",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG254",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d4f2b2bc46bff194",
+   "title": "Rig clerk",
+   "onetCode": "43-9061.00",
+   "onetTitle": "Office Clerks, General",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Field Clerk' (job_titles.csv:26134) under this code and 43-3031.00 (job_titles.csv:23875). Tasks read: Task 828 'Compile, copy, sort, and file records of office activities, business transactions, and other activities' (task_statements.csv:13344); Task 831 'Compute, record, and proofread data and other information, such as records or reports' (task_statements.csv:13347); Task 832 'Maintain and update filing, inventory, mailing, and database systems, either manually or using a computer' (task_statements.csv:13343); Task 837 'Complete work schedules, manage calendars, and arrange appointments' (task_statements.csv:13348). The queue gives no draft code. Narrower: an oil or gas drilling rig.",
+   "aliasRefused": "The nearest title is under two codes, and none of the anchor's 20 task statements names a rig. The daily drilling report, time sheets of crew and contractors, people on board and transport lists, stock and orders for spare parts and safety papers are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-d530f4ccdbbb30ad",
+   "title": "Accessibility engineer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its accessibility titles repair lifts, for example 'Accessibility Lift Technician (Accessibility Lift Tech)' (job_titles.csv:30079); near ones are 'Usability Engineer' (job_titles.csv:4999) and 'Usability Engineer' (job_titles.csv:6512). Tasks read: Task 21667 'Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design' (task_statements.csv:2474); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470). The queue gives no draft code. Related, not narrower: the label may mean software or buildings, and none of the anchor's 17 task statements names disabled people. Building software that works with screen readers and keyboards, testing with disabled people, repairing faults and setting rules for other teams is this label's whole job."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG170-INGEST",
+ "ingestBatch": "IG170",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG170",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ade8101f5f8fa2e9",
+   "title": "Industrial pipefitter",
+   "onetCode": "47-2152.00",
+   "onetTitle": "Plumbers, Pipefitters, and Steamfitters",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Pipefitter' (job_titles.csv:29482) under this code only, incumbent-reported (sample_of_reported_titles.csv:5943). Tasks read: Task 23466 'Assemble pipe sections, tubing, or fittings, using couplings, clamps, screws, bolts, cement, plastic solvent, caulking, or soldering, brazing, or welding equipment' (task_statements.csv:14089); Task 23459 'Cut, thread, or hammer pipes to specifications, using tools such as saws, cutting torches, pipe threaders, or pipe benders' (task_statements.csv:14091); Task 23462 'Plan pipe system layout, installation, or repair, according to specifications' (task_statements.csv:14093); Task 23475 'Review blueprints, building codes, or specifications to determine work details or procedures' (task_statements.csv:14094); Task 23469 'Shut off steam, water, or other gases or liquids from pipe sections, using valve keys or wrenches' (task_statements.csv:14087). Reading the drawing, laying out, cutting, joining and isolating pipes that carry steam, water, gas and other liquids are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: industrial plant, not homes."
+  },
+  {
+   "id": "PW-DISC-ae0957e97f611dce",
+   "title": "Cloud cost analyst",
+   "onetCode": "13-2031.00",
+   "onetTitle": "Budget Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Cost Analyst' under 13-2031.00 (job_titles.csv:3711) and 13-1051.00 Cost Estimators (job_titles.csv:2719), both incumbent-reported. Tasks read: Task 3394 'Analyze monthly department budgeting and accounting reports to maintain expenditure controls' (task_statements.csv:1948); Task 3398 'Provide advice and technical assistance with cost analysis, fiscal allocation, and budget preparation' (task_statements.csv:1949); Task 3401 'Review operating budgets to analyze trends affecting budget needs' (task_statements.csv:1950); Task 3396 'Consult with managers to ensure that budget adjustments are made in accordance with program changes' (task_statements.csv:1954). The queue gives no draft code. Chosen over 13-1051.00 because the money is a running cost, not a bid. Narrower: cloud services.",
+   "aliasRefused": "The head title is under two codes, and none of the anchor's 13 task statements names technology or usage. Reading usage bills, tagging costs to teams, finding idle or oversized services, planning committed-use discounts and working with engineers to cut waste are the label's own duties."
+  }
+ ]
+}

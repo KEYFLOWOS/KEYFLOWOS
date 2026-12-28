@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG165-INGEST",
+ "ingestBatch": "IG165",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG165",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ac54734b496e1342",
+   "title": "Medical claims reviewer",
+   "onetCode": "13-1031.00",
+   "onetTitle": "Claims Adjusters, Examiners, and Investigators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Medical Claims Examiner' (job_titles.csv:2425) under this code only; 'Reviewer' alone is under 43-9041.00 (job_titles.csv:26032) and 27-3041.00 (job_titles.csv:15455), and the clerk is 'Medical Claims Processor' (job_titles.csv:26018). Tasks read: Task 21417 'Examine claims forms and other records to determine insurance coverage' (task_statements.csv:1273); Task 21419 'Review police reports, medical treatment records, medical bills, or physical property damage to determine the extent of liability' (task_statements.csv:1278); Task 21433 'Contact or interview claimants, doctors, medical specialists, or employers to get additional information' (task_statements.csv:1290); Task 21437 'Conduct detailed bill reviews to implement sound litigation management and expense control' (task_statements.csv:1295); Task 21428 'Verify and analyze data used in settling claims to ensure that claims are valid and that settlements are made according to company practices and procedures' (task_statements.csv:1277). The queue gives no draft code. Exact: reviewing a claim is examining it."
+  },
+  {
+   "id": "PW-DISC-ac77cde5b6dcca59",
+   "title": "Demographer",
+   "onetCode": "19-3041.00",
+   "onetTitle": "Sociologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Demographer' word for word under 19-3041.00 (job_titles.csv:8926), 15-2041.00 (job_titles.csv:5609), 19-3099.00 (job_titles.csv:9077). Tasks read: Task 5465 'Analyze and interpret data to increase the understanding of human social behavior' (task_statements.csv:4944); Task 5464 'Prepare publications and reports containing research findings' (task_statements.csv:4945); Task 5468 'Develop, implement, and evaluate methods of data collection, such as questionnaires or interviews' (task_statements.csv:4946); Task 5467 'Collect data about the attitudes, values, and behaviors of people in groups, using observation, interviews, and review of documents' (task_statements.csv:4947). The queue gives no draft code. The first two codes have the title incumbent-reported.",
+   "aliasRefused": "The title is under two codes that are not residual, statisticians and sociologists, and none of the anchor's 15 task statements names population. Estimating and projecting population from censuses, births, deaths and migration is the label's own work."
+  }
+ ]
+}

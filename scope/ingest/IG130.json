@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG130-INGEST",
+ "ingestBatch": "IG130",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG130",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-6d5b2521e1c4f705",
+   "title": "Basket maker",
+   "onetCode": "51-7042.00",
+   "onetTitle": "Woodworking Machine Setters, Operators, and Tenders, Except Sawing",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Basket Maker' (job_titles.csv:41542) under this code and the residual 51-9199.00 (job_titles.csv:47339). Tasks read: Task 12279 'Set up, program, operate, or tend computerized or manual woodworking machines, such as drill presses, lathes, shapers, routers, sanders, planers, or wood-nailing machines' (task_statements.csv:16996); Task 12281 'Examine finished workpieces for smoothness, shape, angle, depth-of-cut, or conformity to specifications and verify dimensions, visually and using hands, rules, calipers, templates, or gauges' (task_statements.csv:16997); Task 12274 'Start machines, adjust controls, and make trial cuts to ensure that machinery is operating properly' (task_statements.csv:16998). Draft 51-9199.00 rejected: it has no task statements, and the title is also under this certified code.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-9199.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "The anchor tends woodworking machines, and none of the anchor's 25 task statements names weaving. Gathering and soaking willow, cane or reed, weaving the base and sides by hand and finishing the rim are the label's own craft."
+  },
+  {
+   "id": "PW-DISC-6e4c33e1a520c617",
+   "title": "Sailmaker",
+   "onetCode": "51-6099.00",
+   "onetTitle": "Textile, Apparel, and Furnishings Workers, All Other",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Sail Maker' (job_titles.csv:41058) under this code only. O*NET publishes no task statements for 51-6099.00 (0 rows in task_statements.csv). Draft confirmed. Exact: the same title in two words.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-6099.00",
+    "verdict": "CONFIRMED"
+   },
+   "reviewNote": "Owner question: O*NET 51-6099.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69."
+  }
+ ]
+}

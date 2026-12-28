@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG323-INGEST",
+ "ingestBatch": "IG323",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG323",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f145c6fd2adc7165",
+   "title": "Fraud operations analyst",
+   "onetCode": "13-2099.04",
+   "onetTitle": "Fraud Examiners, Investigators and Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Anti-Fraud Operations Analyst' (job_titles.csv:4217) under this code only and 'Fraud Analyst' (job_titles.csv:4224), both incumbent-reported. Tasks read: Task 16045 'Review reports of suspected fraud to determine need for further investigation' (task_statements.csv:2186); Task 16057 'Analyze financial data to detect irregularities in areas such as billing trends, financial relationships, and regulatory compliance procedures' (task_statements.csv:2185); Task 16047 'Recommend actions in fraud cases' (task_statements.csv:2187); Task 16054 'Create and maintain logs, records, or databases of information about fraudulent activity' (task_statements.csv:2181); Task 16050 'Design, implement, or maintain fraud detection tools or procedures' (task_statements.csv:2191); Task 16046 'Prepare written reports of investigation findings' (task_statements.csv:2182). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-f1e3476df43ca88e",
+   "title": "Pet groomer",
+   "onetCode": "39-2021.00",
+   "onetTitle": "Animal Caretakers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Pet Groomer' (job_titles.csv:21047) under this code, incumbent-reported; the only other code is 39-2011.00 Animal Trainers (job_titles.csv:20968). Tasks read: Task 5079 'Perform animal grooming duties, such as washing, brushing, clipping, and trimming coats, cutting nails, and cleaning ears' (task_statements.csv:11477); Task 5084 'Discuss with clients their pets' grooming needs' (task_statements.csv:11481); Task 5075 'Examine and observe animals to detect signs of illness, disease, or injury' (task_statements.csv:11469); Task 20132 'Do facility laundry and clean, organize, maintain, and disinfect animal quarters, such as pens and stables, and equipment, such as saddles and bridles' (task_statements.csv:11471). Tasks 5079 and 5084 are washing, clipping and trimming animals and agreeing it with their owners. The queue gives no draft code. Exact."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG191-INGEST",
+ "ingestBatch": "IG191",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG191",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ba0ea59617b8a19c",
+   "title": "Firmware developer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Embedded Systems Software Developer' (job_titles.csv:4942) under this code only; 'Firmware Engineer' is under 15-1299.07 (job_titles.csv:5444) and 15-1299.08 (job_titles.csv:5455). Tasks read: Task 21667 'Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design' (task_statements.csv:2474); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468); Task 21673 'Prepare reports or correspondence concerning project specifications, activities, or status' (task_statements.csv:2471). The queue gives no draft code. Task 21670 names adapting software to new hardware. Narrower: software inside a device.",
+   "aliasRefused": "The firmware title itself is under two other codes, and none of the anchor's 17 task statements names devices or memory. Reading circuit diagrams, writing drivers, working within little memory and power, testing on the real board with instruments and updating devices safely in the field are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-ba12e2cd624d227a",
+   "title": "Exam marker",
+   "onetCode": "25-9044.00",
+   "onetTitle": "Teaching Assistants, Postsecondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Exam Grader (Examination Grader)' under 25-9042.00, school teaching assistants (job_titles.csv:13907). Tasks read: Task 10956 'Evaluate and grade examinations, assignments, or papers, and record grades' (task_statements.csv:7482); Task 10957 'Return assignments to students in accordance with established deadlines' (task_statements.csv:7486); Task 10960 'Prepare or proctor examinations' (task_statements.csv:7487). The queue gives no draft code. 25-9044.00 is taken because Task 10956 is grading examinations. Narrower: marking only.",
+   "aliasRefused": "The title is with another code whose tasks help children in class, and marking is one of the anchor's tasks: none of the anchor's 20 task statements names a marking scheme. Learning the scheme, marking trial papers until in line with other markers, marking large numbers without knowing whose they are and referring odd papers are the label's own duties."
+  }
+ ]
+}

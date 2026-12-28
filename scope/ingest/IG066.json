@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG066-INGEST",
+ "ingestBatch": "IG066",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG066",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1f755f3d3562b016",
+   "title": "Housekeeping supervisor",
+   "onetCode": "37-1011.00",
+   "onetTitle": "First-Line Supervisors of Housekeeping and Janitorial Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Housekeeping Supervisor' (job_titles.csv:20377) under this code, incumbent-reported (sample_of_reported_titles.csv:4599); the only other code with the title is 39-1022.00, supervisors of personal service workers (job_titles.csv:20926). Tasks read: Task 9513 'Inspect work performed to ensure that it meets specifications and established standards' (task_statements.csv:11225); Task 9514 'Plan and prepare employee work schedules' (task_statements.csv:11227); Task 9520 'Select the most suitable cleaning materials for different types of linens, furniture, flooring, and surfaces' (task_statements.csv:11223); Task 9534 'Advise managers, desk clerks, or admitting personnel of rooms ready for occupancy' (task_statements.csv:11224); Task 9524 'Inventory stock to ensure that supplies and equipment are available in adequate amounts' (task_statements.csv:11230). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "37-1011.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1f868c2a2be580b8",
+   "title": "Occupational therapist",
+   "onetCode": "29-1122.00",
+   "onetTitle": "Occupational Therapists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Occupational Therapist (OT)' (job_titles.csv:16135) under this code only, incumbent-reported (sample_of_reported_titles.csv:3400), and it is the code's own title. Tasks read: Task 349 'Test and evaluate patients' physical and mental abilities and analyze medical data to determine realistic rehabilitation goals for patients' (task_statements.csv:8476); Task 351 'Plan, organize, and conduct occupational therapy programs in hospital, institutional, or community settings to help rehabilitate persons with disabilities because of illness, injury or psychological or developmental problems' (task_statements.csv:8478); Task 350 'Select activities that will help individuals learn work and life-management skills within limits of their mental or physical capabilities' (task_statements.csv:8480); Task 348 'Evaluate patients' progress and prepare reports that detail progress' (task_statements.csv:8481); Task 347 'Complete and maintain necessary records' (task_statements.csv:8477). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1122.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

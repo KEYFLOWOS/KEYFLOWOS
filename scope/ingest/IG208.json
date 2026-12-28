@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG208-INGEST",
+ "ingestBatch": "IG208",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG208",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c0769554eb09119e",
+   "title": "General insurance adviser",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Insurance Advisor' under 13-2052.00 Personal Financial Advisors (job_titles.csv:3829), but general insurance (home, motor, travel, business) is this code's work. Tasks read: Task 722 'Interview prospective clients to obtain data about their financial resources and needs, the physical condition of the person or property to be insured, and to discuss any existing coverage' (task_statements.csv:12169); Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162); Task 724 'Explain features, advantages, and disadvantages of various policies to promote sale of insurance plans' (task_statements.csv:12164); Task 721 'Sell various types of insurance policies to businesses and individuals on behalf of insurance companies, including automobile, fire, life, property, medical and dental insurance, or specialized policies, such as marine, farm/crop, and medical malpractice' (task_statements.csv:12163); Task 725 'Contact underwriter and submit forms to obtain binder coverage' (task_statements.csv:12170). The queue gives no draft code. Narrower: insurance other than life.",
+   "aliasRefused": "The adviser's title is under another code, and in many countries advice on general insurance is a regulated activity of its own. Judging need before selling, comparing the exclusions of several insurers, giving the reasons in writing and stating fees and ties are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-c130485f1a9defa7",
+   "title": "Claims recovery specialist",
+   "onetCode": "13-1031.00",
+   "onetTitle": "Claims Adjusters, Examiners, and Investigators",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Claims Specialist' (job_titles.csv:2390), incumbent-reported. Tasks read: Task 21418 'Analyze information gathered by investigation and report findings and recommendations' (task_statements.csv:1274); Task 21428 'Verify and analyze data used in settling claims to ensure that claims are valid and that settlements are made according to company practices and procedures' (task_statements.csv:1277); Task 21419 'Review police reports, medical treatment records, medical bills, or physical property damage to determine the extent of liability' (task_statements.csv:1278). The queue gives no draft code. Related, not narrower: the anchor pays claims, and none of the anchor's 29 task statements names getting money back. Finding who was at fault, claiming from them or their insurer, agreeing shares, selling salvage and following the debt to payment is this label's whole job."
+  }
+ ]
+}

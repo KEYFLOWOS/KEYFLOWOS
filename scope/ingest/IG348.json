@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG348-INGEST",
+ "ingestBatch": "IG348",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG348",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fbc17583718806c0",
+   "title": "Mine safety inspector",
+   "onetCode": "19-5011.00",
+   "onetTitle": "Occupational Health and Safety Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Mine Safety and Health Inspector' (job_titles.csv:9901) under this code only; 'Coal Mine Inspector' (job_titles.csv:6744) is with the engineers who run mines. Tasks read: Task 11067 'Inspect or evaluate workplace environments, equipment, or practices to ensure compliance with safety standards and government regulations' (task_statements.csv:5402); Task 11062 'Order suspension of activities that pose threats to workers' health or safety' (task_statements.csv:5400); Task 11065 'Investigate the adequacy of ventilation, exhaust equipment, lighting, or other conditions that could affect employee health, comfort, or performance' (task_statements.csv:5405); Task 11071 'Collect samples of dust, gases, vapors, or other potentially toxic materials for analysis' (task_statements.csv:5403); Task 11064 'Investigate accidents to identify causes or to determine how such accidents might be prevented in the future' (task_statements.csv:5401); Task 11076 'Inspect specified areas to ensure the presence of fire prevention equipment, safety equipment, or first-aid supplies' (task_statements.csv:5409). Inspecting against the rules, stopping dangerous work, air, dust, gas and accidents are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: mines."
+  },
+  {
+   "id": "PW-DISC-fbde072d63d41bee",
+   "title": "Beauty salon receptionist",
+   "onetCode": "43-4171.00",
+   "onetTitle": "Receptionists and Information Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Salon Receptionist' (job_titles.csv:24799) under this code only. Tasks read: Task 747 'Greet persons entering establishment, determine nature and purpose of visit, and direct or escort them to specific destinations' (task_statements.csv:12906); Task 751 'Schedule appointments and maintain and update appointment calendars' (task_statements.csv:12908); Task 745 'Receive payment and record receipts for services' (task_statements.csv:12907); Task 748 'Hear and resolve complaints from customers or the public' (task_statements.csv:12910); Task 753 'Provide information about establishment, such as location of departments or offices, employees within the organization, or services provided' (task_statements.csv:12912); Task 744 'Operate telephone switchboard to answer, screen, or forward calls, providing information, taking messages, or scheduling appointments' (task_statements.csv:12905). Greeting, bookings, payment, complaints and answers are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: a beauty salon."
+  }
+ ]
+}

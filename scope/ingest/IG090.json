@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG090-INGEST",
+ "ingestBatch": "IG090",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG090",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2ae7ca9fda22f84a",
+   "title": "Executive search consultant",
+   "onetCode": "13-1071.00",
+   "onetTitle": "Human Resources Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Executive Recruiter' (job_titles.csv:2776) and 'Headhunter' (job_titles.csv:2777) under this code only. Tasks read: Task 18865 'Perform searches for qualified job candidates, using sources such as computer databases, networking, Internet recruiting resources, media advertisements, job fairs, recruiting firms, or employee referrals' (task_statements.csv:1483); Task 18868 'Review employment applications and job orders to match applicants with job requirements' (task_statements.csv:1474); Task 18862 'Interview job applicants to obtain information on work history, training, education, or job skills' (task_statements.csv:1482); Task 18871 'Select qualified job applicants or refer them to managers, making hiring recommendations when appropriate' (task_statements.csv:1476); Task 18860 'Inform job applicants of details such as duties and responsibilities, compensation, benefits, schedules, working conditions, or promotion opportunities' (task_statements.csv:1475). Searching for candidates, interviewing them and recommending the best are stated, so the label has no duties of its own. Draft confirmed. Narrower: senior posts.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1071.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2b0dd530c0ee82e0",
+   "title": "Insolvency practitioner",
+   "onetCode": "13-2011.00",
+   "onetTitle": "Accountants and Auditors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. Tasks read: Task 21514 'Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards' (task_statements.csv:1876); Task 21534 'Review data about material assets, net worth, liabilities, capital stock, surplus, income, or expenditures' (task_statements.csv:1885); Task 21532 'Prepare, analyze, or verify annual reports, financial statements, and other records, using accepted accounting and statistical procedures to assess financial condition and facilitate financial planning' (task_statements.csv:1883). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 30 task statements names insolvency or creditors. Taking control of a failed company, selling its assets, agreeing claims and paying creditors in the legal order is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2011.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

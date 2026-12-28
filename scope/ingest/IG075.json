@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG075-INGEST",
+ "ingestBatch": "IG075",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG075",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2322482b408c26c6",
+   "title": "Lighting technician",
+   "onetCode": "27-4015.00",
+   "onetTitle": "Lighting Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Lighting Technician (Lighting Tech)' (job_titles.csv:15805) under this code only, and it is the code's own title. Tasks read: Task 22685 'Set up and focus light fixtures to meet requirements of television, theater, concerts, or other productions' (task_statements.csv:8232); Task 22681 'Operate manual or automated systems to control lighting throughout productions' (task_statements.csv:8228); Task 22677 'Install electrical cables or wire fixtures' (task_statements.csv:8224); Task 22684 'Program lighting consoles or load automated lighting control systems onto consoles' (task_statements.csv:8231); Task 22687 'Test lighting equipment function and desired lighting effects' (task_statements.csv:8234). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-4015.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-234634ccb3f595be",
+   "title": "Intellectual property examiner",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its intellectual property titles are legal (for example 'Intellectual Property Lawyer' (job_titles.csv:10978)). Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21457 'Prepare correspondence to inform concerned parties of licensing decisions or appeals processes' (task_statements.csv:1320); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21451 'Confer with or interview officials, technical or professional specialists, or applicants to obtain information or to clarify facts relevant to licensing decisions' (task_statements.csv:1314). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 16 task statements names patents or trade marks. Searching earlier rights and deciding whether an application meets the law is technical and legal work of its own.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

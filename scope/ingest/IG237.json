@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG237-INGEST",
+ "ingestBatch": "IG237",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG237",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ccab1b752d9438bd",
+   "title": "Publishing rights manager",
+   "onetCode": "13-1011.00",
+   "onetTitle": "Agents and Business Managers of Artists, Performers, and Athletes",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; 'Publisher' titles are under the residual 11-9199.00, for example 'Music Publisher' (job_titles.csv:1985). Tasks read: Task 12869 'Negotiate with managers, promoters, union officials, and other persons regarding clients' contractual rights and obligations' (task_statements.csv:1219); Task 12867 'Develop contacts with individuals and organizations, and apply effective strategies and techniques to ensure their clients' success' (task_statements.csv:1221); Task 12865 'Collect fees, commissions, or other payments, according to contract terms' (task_statements.csv:1215). The queue gives no draft code. Related, not narrower: the anchor acts for a person's career, and none of the anchor's 14 task statements names copyright or licences. Knowing which rights a publisher holds, selling translation, film, audio and reprint rights by country, contracts, fairs, royalties and giving permissions is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-cccfc53bb73ae440",
+   "title": "Property insurance underwriter",
+   "onetCode": "13-2053.00",
+   "onetTitle": "Insurance Underwriters",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Property Underwriter' (job_titles.csv:3881) under this code only. Tasks read: Task 21045 'Examine documents to determine degree of risk from factors such as applicant health, financial standing and value, and condition of property' (task_statements.csv:2019); Task 1261 'Decline excessive risks' (task_statements.csv:2020); Task 1263 'Evaluate possibility of losses due to catastrophe or excessive insurance' (task_statements.csv:2022); Task 1265 'Review company records to determine amount of insurance in force on single risk or group of closely related risks' (task_statements.csv:2023); Task 1264 'Decrease value of policy when risk is substandard and specify applicable endorsements or apply rating to ensure safe, profitable distribution of risks, using reference materials' (task_statements.csv:2024). Judging the risk, refusing it, changing terms and counting what is already insured are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: property."
+  }
+ ]
+}

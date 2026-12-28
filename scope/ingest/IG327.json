@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG327-INGEST",
+ "ingestBatch": "IG327",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG327",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f36875b221dbda23",
+   "title": "Management consultant",
+   "onetCode": "13-1111.00",
+   "onetTitle": "Management Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Management Consultant' (job_titles.csv:3021) under this code, incumbent-reported; the only other code is 19-3032.00 Industrial-Organizational Psychologists (job_titles.csv:8780). Tasks read: Task 7276 'Gather and organize information on problems or procedures' (task_statements.csv:1633); Task 7277 'Analyze data gathered and develop solutions or alternative methods of proceeding' (task_statements.csv:1635); Task 7282 'Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes' (task_statements.csv:1636); Task 7281 'Interview personnel and conduct on-site observation to ascertain unit functions, work performed, and methods, equipment, and personnel used' (task_statements.csv:1638); Task 7285 'Plan study of work problems and procedures, such as organizational change, communications, information flow, integrated production methods, inventory control, or cost analysis' (task_statements.csv:1637); Task 7278 'Confer with personnel concerned to ensure successful functioning of newly implemented systems or procedures' (task_statements.csv:1634). The queue gives no draft code. 13-1111.00 is taken because its own title is Management Analysts. Exact."
+  },
+  {
+   "id": "PW-DISC-f38e3e0c35e3c980",
+   "title": "Insurance sales representative",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Insurance Sales Representative (Insurance Sales Rep)' (job_titles.csv:22588) under this code only, and the code's own title is Insurance Sales Agents. Tasks read: Task 721 'Sell various types of insurance policies to businesses and individuals on behalf of insurance companies, including automobile, fire, life, property, medical and dental insurance, or specialized policies, such as marine, farm/crop, and medical malpractice' (task_statements.csv:12163); Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162); Task 724 'Explain features, advantages, and disadvantages of various policies to promote sale of insurance plans' (task_statements.csv:12164); Task 723 'Seek out new clients and develop clientele by networking to find new customers and generate lists of prospective clients' (task_statements.csv:12166); Task 722 'Interview prospective clients to obtain data about their financial resources and needs, the physical condition of the person or property to be insured, and to discuss any existing coverage' (task_statements.csv:12169); Task 728 'Perform administrative tasks, such as maintaining records and handling policy renewals' (task_statements.csv:12165). The queue gives no draft code. Exact."
+  }
+ ]
+}

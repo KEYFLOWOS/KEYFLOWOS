@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG043-INGEST",
+ "ingestBatch": "IG043",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG043",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-147d9fd15cd3f6a2",
+   "title": "AI governance analyst",
+   "onetCode": "13-1111.00",
+   "onetTitle": "Management Analysts",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Data Governance Analyst' (job_titles.csv:4747), a database design code. Tasks read: Task 7276 'Gather and organize information on problems or procedures' (task_statements.csv:1633); Task 7282 'Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes' (task_statements.csv:1636); Task 7283 'Prepare manuals and train workers in use of new forms, reports, procedures or equipment, according to organizational policy' (task_statements.csv:1639); Task 7284 'Design, evaluate, recommend, and approve changes of forms and reports' (task_statements.csv:1642). Draft confirmed as the nearest certified code. Related, not narrower: keeping a register of AI systems, rating their risk, checking them for bias and against law and policy is the label's whole job, and none of the anchor's 11 task statements names it.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1111.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-14897e80d9614800",
+   "title": "Broker placement specialist",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Insurance Broker' (job_titles.csv:22584) under this code. Tasks read: Task 725 'Contact underwriter and submit forms to obtain binder coverage' (task_statements.csv:12170); Task 729 'Select company that offers type of coverage requested by client to underwrite policy' (task_statements.csv:12171); Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162); Task 719 'Calculate premiums and establish payment method' (task_statements.csv:12174). Draft confirmed. Narrower: placing risks with insurers, not selling to clients.",
+   "candidate": {
+    "draftCanonicalCandidate": "41-3021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Only Tasks 725 and 729 are placement. Presenting a risk to several underwriters, negotiating terms and shares, and closing the order with each are the label's own duties, while most of the anchor's 19 tasks are about finding and serving clients (Tasks 723, 718, 731)."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG325-INGEST",
+ "ingestBatch": "IG325",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG325",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f26f4ed16dd8abed",
+   "title": "Biomedical engineer",
+   "onetCode": "17-2031.00",
+   "onetTitle": "Bioengineers and Biomedical Engineers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Biomedical Engineer' (job_titles.csv:5967) under this code, incumbent-reported; the only other code is the residual 17-2199.00 (job_titles.csv:6862). Tasks read: Task 21847 'Design or develop medical diagnostic or clinical instrumentation, equipment, or procedures, using the principles of engineering and biobehavioral sciences' (task_statements.csv:3101); Task 8968 'Evaluate the safety, efficiency, and effectiveness of biomedical equipment' (task_statements.csv:3099); Task 8975 'Conduct research, along with life scientists, chemists, and medical scientists, on the engineering aspects of the biological systems of humans and animals' (task_statements.csv:3102); Task 8979 'Adapt or design computer hardware or software for medical science uses' (task_statements.csv:3103); Task 18604 'Write documents describing protocols, policies, standards for use, maintenance, and repair of medical equipment' (task_statements.csv:3110). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-f289be79fe16caee",
+   "title": "Consumer protection officer",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Director of Consumer Affairs' (job_titles.csv:1928) and 'Consumer Advocate' (job_titles.csv:15367). Tasks read: Task 21450 'Report law or regulation violations to appropriate boards or agencies' (task_statements.csv:1313); Task 21446 'Warn violators of infractions or penalties' (task_statements.csv:1309); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21451 'Confer with or interview officials, technical or professional specialists, or applicants to obtain information or to clarify facts relevant to licensing decisions' (task_statements.csv:1314). The queue gives no draft code. Related, not narrower: the anchor checks licences, and none of the anchor's 16 task statements names consumers. Taking complaints, settling them with the trader, test buying, checking prices, weights and labels, false advertising, unsafe goods, taking traders to court and teaching the public is this label's whole job."
+  }
+ ]
+}

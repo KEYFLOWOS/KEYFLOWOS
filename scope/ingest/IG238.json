@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG238-INGEST",
+ "ingestBatch": "IG238",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG238",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-cd072a4d5f5ba15c",
+   "title": "Biology teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Biology Teacher' under 25-2031.00 secondary school (job_titles.csv:12941) and 25-1042.00 higher education (job_titles.csv:11517). Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6643 'Prepare materials and classrooms for class activities' (task_statements.csv:6904); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907). The queue gives no draft code. 25-2031.00 is taken as the usual meaning.",
+   "aliasRefused": "The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). None of the anchor's 32 task statements names biology or a laboratory. Safe practical work, live material, field trips and teaching evolution, health and genetics with care are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-cd29703eb97d7831",
+   "title": "Chemical laboratory technician",
+   "onetCode": "19-4031.00",
+   "onetTitle": "Chemical Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Chemical Laboratory Technician (Chemical Lab Technician)' (job_titles.csv:9298) under this code; the similar title 'Chemical Lab Tech (Chemical Laboratory Technician)' (job_titles.csv:9389) is with environmental technicians. Tasks read: Task 1537 'Conduct chemical or physical laboratory tests to assist scientists in making qualitative or quantitative analyses of solids, liquids, or gaseous materials' (task_statements.csv:5165); Task 1536 'Set up and conduct chemical experiments, tests, and analyses, using techniques such as chromatography, spectroscopy, physical or chemical separation techniques, or microscopy' (task_statements.csv:5168); Task 1540 'Prepare chemical solutions for products or processes, following standardized formulas, or create experimental formulas' (task_statements.csv:5169); Task 1538 'Compile and interpret results of tests and analyses' (task_statements.csv:5170); Task 1541 'Maintain, clean, or sterilize laboratory instruments or equipment' (task_statements.csv:5166). The queue gives no draft code. Exact."
+  }
+ ]
+}

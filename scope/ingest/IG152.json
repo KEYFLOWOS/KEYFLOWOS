@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG152-INGEST",
+ "ingestBatch": "IG152",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG152",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a36ca8ab8e4fbd05",
+   "title": "Neurosurgeon",
+   "onetCode": "29-1249.00",
+   "onetTitle": "Surgeons, All Other",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Neurosurgeon' (job_titles.csv:17263) under this residual code and 29-1243.00 Pediatric Surgeons (job_titles.csv:17231), who operate on children only. O*NET publishes no task statements for 29-1249.00 (0 rows in task_statements.csv). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1249.00",
+    "verdict": "CONFIRMED"
+   },
+   "reviewNote": "Owner question: O*NET 29-1249.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69. The precedent, Plastic surgeon, is under the same code."
+  },
+  {
+   "id": "PW-DISC-a4704a1ff1687549",
+   "title": "Cruise hospitality worker",
+   "onetCode": "35-3031.00",
+   "onetTitle": "Waiters and Waitresses",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its cruise titles are travel staff (for example 'Cruise Director' (job_titles.csv:21733)). Tasks read: Task 2278 'Take orders from patrons for food or beverages' (task_statements.csv:11131); Task 2280 'Serve food or beverages to patrons, and prepare or serve specialty dishes at tables as required' (task_statements.csv:11135); Task 2288 'Prepare tables for meals, including setting up items such as linens, silverware, and glassware' (task_statements.csv:11138); Task 2285 'Clean tables or counters after patrons have finished dining' (task_statements.csv:11134). Draft confirmed for the dining room. Broader: the title also covers cabins, bars and guest service, and none of the anchor's 25 task statements names a ship. Serving the same guests for a whole voyage, meeting ship hygiene rules and taking a post in an emergency are the label's own duties.",
+   "candidate": {
+    "draftCanonicalCandidate": "35-3031.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

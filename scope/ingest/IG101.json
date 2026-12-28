@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG101-INGEST",
+ "ingestBatch": "IG101",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG101",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2e9926caf5a34b36",
+   "title": "Pharmacist",
+   "onetCode": "29-1051.00",
+   "onetTitle": "Pharmacists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Pharmacists, and O*NET lists 'Community Pharmacist' (job_titles.csv:16054) and 'Hospital Pharmacist' (job_titles.csv:16057) under this code only, both incumbent-reported. Tasks read: Task 1808 'Review prescriptions to assure accuracy, to ascertain the needed ingredients, and to evaluate their suitability' (task_statements.csv:8416); Task 1816 'Compound and dispense medications as prescribed by doctors and dentists, by calculating, weighing, measuring, and mixing ingredients, or oversee these activities' (task_statements.csv:8424); Task 1809 'Provide information and advice regarding drug interactions, side effects, dosage, and proper medication storage' (task_statements.csv:8419); Task 1812 'Maintain records, such as pharmacy files, patient profiles, charge system files, inventories, control records for radioactive nuclei, or registries of poisons, narcotics, or controlled drugs' (task_statements.csv:8422); Task 1815 'Collaborate with other health care professionals to plan, monitor, review, or evaluate the quality or effectiveness of drugs or drug regimens, providing advice on drug applications or characteristics' (task_statements.csv:8417). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1051.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2eb7c458046966f6",
+   "title": "Cold storage technician",
+   "onetCode": "49-9021.00",
+   "onetTitle": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Cold Storage Worker' (job_titles.csv:35752) and 'Cold Storage Supervisor' (job_titles.csv:776). Tasks read: Task 23581 'Test pipes, lines, components, and connections for leaks' (task_statements.csv:15377); Task 23553 'Repair or replace defective equipment, components, or wiring' (task_statements.csv:15370); Task 23568 'Recommend, develop, or perform preventive or general maintenance procedures, such as cleaning, power-washing, or vacuuming equipment, oiling parts, or changing filters' (task_statements.csv:15379); Task 23564 'Perform mechanical overhauls and refrigerant reclaiming' (task_statements.csv:15383). Draft confirmed as the nearest code for the refrigeration plant. Related, not narrower: the title does not say whether the person repairs the plant or looks after the stored goods, and none of the anchor's 30 task statements names stored goods. Holding each room at its set temperature, logging it and acting on an alarm before stock spoils are the label's own duties.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-9021.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

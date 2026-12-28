@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG074-INGEST",
+ "ingestBatch": "IG074",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG074",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-22c009485a6d8f13",
+   "title": "Data analyst",
+   "onetCode": "15-2051.00",
+   "onetTitle": "Data Scientists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Data Analyst' word for word under this code (job_titles.csv:5646) and seven others, among them 15-2051.01 (job_titles.csv:5689), 15-2041.00 (job_titles.csv:5598) and 15-1243.00 (job_titles.csv:4744). Tasks read: Task 21823 'Analyze, manipulate, or process large sets of data using statistical software' (task_statements.csv:2900); Task 21828 'Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software' (task_statements.csv:2901); Task 21832 'Identify relationships and trends or any factors that could affect the results of research' (task_statements.csv:2910); Task 21826 'Clean and manipulate raw data using statistical software' (task_statements.csv:2907). Draft confirmed as the general data code.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-2051.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under more than two other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). A data analyst's reports and dashboards are nearer to 15-2051.01, and building predictive models (Task 21837) is the data scientist's part."
+  },
+  {
+   "id": "PW-DISC-2319b18660ecb930",
+   "title": "International student adviser",
+   "onetCode": "21-1012.00",
+   "onetTitle": "Educational, Guidance, and Career Counselors and Advisors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'International Student Counselor' (job_titles.csv:10065) under this code only. Tasks read: Task 5606 'Maintain accurate and complete student records as required by laws, district policies, and administrative regulations' (task_statements.csv:5469); Task 5608 'Provide crisis intervention to students when difficult situations occur at schools' (task_statements.csv:5471); Task 5616 'Provide students with information on topics such as college degree programs and admission requirements, financial aid opportunities, trade and technical schools, and apprenticeship programs' (task_statements.csv:5478); Task 5625 'Assess needs for assistance, such as rehabilitation, financial aid, or additional vocational training, and refer clients to the appropriate services' (task_statements.csv:5481). Draft confirmed. Narrower: students from abroad.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1012.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 35 task statements names visas, immigration rules or international students. Advising on student visas, reporting enrolment to the immigration authority and helping students arrive and settle are the label's own duties."
+  }
+ ]
+}

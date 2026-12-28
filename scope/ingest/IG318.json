@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG318-INGEST",
+ "ingestBatch": "IG318",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG318",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-eeef78737167033a",
+   "title": "Anaesthesiologist",
+   "onetCode": "29-1211.00",
+   "onetTitle": "Anesthesiologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The label is the British spelling: O*NET lists 'Anesthesiologist MD (Anesthesiologist Medical Doctor)' (job_titles.csv:16700) and the code's own title is Anesthesiologists. Tasks read: Task 7757 'Examine patient, obtain medical history, and use diagnostic tests to determine risk during surgical, obstetrical, and other medical procedures' (task_statements.csv:8949); Task 7753 'Administer anesthetic or sedation during medical procedures, using local, intravenous, spinal, or caudal methods' (task_statements.csv:8950); Task 7754 'Monitor patient before, during, and after anesthesia and counteract adverse reactions or complications' (task_statements.csv:8952); Task 7756 'Record type and amount of anesthesia and patient condition throughout procedure' (task_statements.csv:8951); Task 7759 'Decide when patients have recovered or stabilized enough to be sent to another room or ward or to be sent home following outpatient surgery' (task_statements.csv:8953); Task 7760 'Coordinate administration of anesthetics with surgeons during operation' (task_statements.csv:8954). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-eef0d9ee65812331",
+   "title": "Athletic equipment technician",
+   "onetCode": "29-9091.00",
+   "onetTitle": "Athletic Trainers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title: its equipment technicians work with medical, farm or video equipment, for example 'Equipment Technician (Equipment Tech)' (job_titles.csv:18575). Tasks read: Task 4236 'Confer with coaches to select protective equipment' (task_statements.csv:9943); Task 4227 'Advise athletes on the proper use of equipment' (task_statements.csv:9942); Task 4230 'Travel with athletic teams to be available at sporting events' (task_statements.csv:9939). The queue gives no draft code. Related, not narrower: the anchor treats athletes, and none of the anchor's 23 task statements names uniforms or stores. Fitting helmets and shoes, checking gear for safety, repairs, washing kit, packing for away games, setting out the field and keeping stock is this label's whole job."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG139-INGEST",
+ "ingestBatch": "IG139",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG139",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-90952bc60bd3c25b",
+   "title": "Literacy specialist",
+   "onetCode": "25-3011.00",
+   "onetTitle": "Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Literacy Specialist' (job_titles.csv:13387) under this code and 25-9031.00 Instructional Coordinators (job_titles.csv:13884). Tasks read: Task 6859 'Train and assist tutors and community literacy volunteers' (task_statements.csv:7193); Task 6827 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:7167); Task 6824 'Adapt teaching methods and instructional materials to meet students' varying needs, abilities, and interests' (task_statements.csv:7164); Task 6825 'Observe and evaluate students' work to determine progress and make suggestions for improvement' (task_statements.csv:7161). Draft 25-3041.00 rejected: O*NET lists there only 'Literacy Tutor' (job_titles.csv:13563).",
+   "candidate": {
+    "draftCanonicalCandidate": "25-3041.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous between a teacher of adults (25-3011.00) and a specialist who guides other teachers (25-9031.00), and the title names neither. Testing readers, planning help for those who fall behind and coaching class teachers are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-9d4328ee98977441",
+   "title": "Forensic pathologist",
+   "onetCode": "29-1222.00",
+   "onetTitle": "Physicians, Pathologists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Forensic Pathologist' (job_titles.csv:16900) under this code and 13-1041.06 Coroners (job_titles.csv:2633), both incumbent-reported. Tasks read: Task 17184 'Perform autopsies to determine causes of deaths' (task_statements.csv:9129); Task 17178 'Review cases by analyzing autopsies, laboratory findings, or case investigation reports' (task_statements.csv:9124); Task 17177 'Testify in depositions or trials as an expert witness' (task_statements.csv:9134); Task 17190 'Write pathology reports summarizing analyses, results, and conclusions' (task_statements.csv:9118). Draft confirmed. Narrower: deaths that the law must explain.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1222.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The title is in two codes and the work is in both: autopsy and evidence in court here, the visit to the scene, the manner of death and the death certificate in the other (Tasks 8916, 8912, 8915 of 13-1041.06). The dossier must join them and leave out the hospital pathologist's work on living patients."
+  }
+ ]
+}

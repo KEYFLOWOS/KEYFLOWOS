@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG267-INGEST",
+ "ingestBatch": "IG267",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG267",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-da6495b52efd2315",
+   "title": "Premium collections officer",
+   "onetCode": "43-3011.00",
+   "onetTitle": "Bill and Account Collectors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Collections Officer' (job_titles.csv:23668) under this code only; 'Premium Representative' (job_titles.csv:26028) is with the insurance clerks. Tasks read: Task 2473 'Locate and monitor overdue accounts, using computers and a variety of automated systems' (task_statements.csv:12493); Task 2475 'Locate and notify customers of delinquent accounts by mail, telephone, or personal visits to solicit payment' (task_statements.csv:12492); Task 2477 'Advise customers of necessary actions and strategies for debt repayment' (task_statements.csv:12495); Task 2481 'Arrange for debt repayment or establish repayment schedules, based on customers' financial situations' (task_statements.csv:12494); Task 2472 'Receive payments and post amounts paid to customer accounts' (task_statements.csv:12499). The queue gives no draft code. Narrower: insurance premiums.",
+   "aliasRefused": "None of the anchor's 15 task statements names premiums; Task 18560 is about claims. Money that comes through brokers, days of grace, warning before cover ends, cancelling and putting back a policy and matching what each broker owes are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-da868e8395873e6a",
+   "title": "Commercial diver",
+   "onetCode": "49-9092.00",
+   "onetTitle": "Commercial Divers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Commercial Divers, and O*NET lists 'Area Commercial Diver' (job_titles.csv:33625). Tasks read: Task 13857 'Descend into water with the aid of diver helpers, using scuba gear or diving suits' (task_statements.csv:15671); Task 13855 'Take appropriate safety precautions, such as monitoring dive lengths and depths and registering with authorities before diving expeditions begin' (task_statements.csv:15669); Task 13856 'Check and maintain diving equipment, such as helmets, masks, air tanks, harnesses, or gauges' (task_statements.csv:15668); Task 13859 'Inspect and test docks, ships, buoyage systems, plant intakes or outflows, or underwater pipelines, cables, or sewers, using closed circuit television, still photography, and testing equipment' (task_statements.csv:15672); Task 13860 'Repair ships, bridge foundations, or other structures below the water line, using caulk, bolts, and hand tools' (task_statements.csv:15676); Task 13861 'Cut and weld steel, using underwater welding equipment, jigs, and supports' (task_statements.csv:15677). The queue gives no draft code. Exact."
+  }
+ ]
+}

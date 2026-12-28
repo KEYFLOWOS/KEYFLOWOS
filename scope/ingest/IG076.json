@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG076-INGEST",
+ "ingestBatch": "IG076",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG076",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-24537cb0bbfd6da4",
+   "title": "Foreign language teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Foreign Language Teacher' word for word under 25-2031.00 (job_titles.csv:12955) and 25-3021.00 Self-Enrichment Teachers (job_titles.csv:13447). Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6647 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6908). Draft 25-1124.00 rejected: at that level O*NET says instructor or professor (job_titles.csv:12412).",
+   "candidate": {
+    "draftCanonicalCandidate": "25-1124.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "The title names no level: school, college or adult classes (LC-D69 pattern EDU_LEVEL). The dossier must settle the level."
+  },
+  {
+   "id": "PW-DISC-24c9ddc5f16c0387",
+   "title": "Organ transplant coordinator",
+   "onetCode": "29-1141.00",
+   "onetTitle": "Registered Nurses",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Transplant Coordinator' (job_titles.csv:18199) only under the residual 29-9099.00. Tasks read: Task 1843 'Consult and coordinate with healthcare team members to assess, plan, implement, or evaluate patient care plans' (task_statements.csv:8723); Task 1849 'Assess the needs of individuals, families, or communities, including assessment of individuals' home or work environments, to identify potential health or safety problems' (task_statements.csv:8730); Task 1839 'Maintain accurate, detailed reports and records' (task_statements.csv:8720); Task 1850 'Instruct individuals, families, or other groups on topics such as health education, disease prevention, or childbirth and develop health improvement programs' (task_statements.csv:8726). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 27 task statements names transplants or donors. Matching, consent, the waiting list and moving an organ against the clock are the label's own work.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1141.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

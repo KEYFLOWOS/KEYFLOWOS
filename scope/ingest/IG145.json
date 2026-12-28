@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG145-INGEST",
+ "ingestBatch": "IG145",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG145",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-9fab15bd2b3b5211",
+   "title": "Dog walker",
+   "onetCode": "39-2021.00",
+   "onetTitle": "Animal Caretakers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Dog Walker' (job_titles.csv:21025) under this code; the only other is the residual 39-9099.00 (job_titles.csv:22001). Tasks read: Task 5080 'Exercise animals to maintain their physical and mental health' (task_statements.csv:11472); Task 5075 'Examine and observe animals to detect signs of illness, disease, or injury' (task_statements.csv:11469); Task 5072 'Feed and water animals according to schedules and feeding instructions' (task_statements.csv:11467); Task 5074 'Answer telephones and schedule appointments' (task_statements.csv:11475); Task 5077 'Provide treatment to sick or injured animals, or contact veterinarians to secure treatment' (task_statements.csv:11468). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "39-2021.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a02f30feaae1e7c3",
+   "title": "Data engineer",
+   "onetCode": "15-1243.00",
+   "onetTitle": "Database Architects",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Data Engineer' word for word under 15-1243.00 (job_titles.csv:4746), 15-1242.00 (job_titles.csv:4702), 15-2041.00 (job_titles.csv:5602), 15-2051.00 (job_titles.csv:5653). Tasks read: Task 16109 'Design databases to support business applications, ensuring system scalability, security, performance, and reliability' (task_statements.csv:2390); Task 16108 'Develop data models for applications, metadata tables, views or related database structures' (task_statements.csv:2391); Task 16110 'Design database applications, such as interfaces, data transfer mechanisms, global temporary tables, data partitions, and function-based indexes to enable efficient access of the generic database structure' (task_statements.csv:2392); Task 21653 'Develop methods for integrating different products so they work properly together, such as customizing commercial databases to fit specific needs' (task_statements.csv:2393). Draft confirmed. It is the only one of the four where people in the job reported the title.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1243.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 25 task statements names data pipelines. Bringing data in from its sources, cleaning and joining it on a schedule, testing its quality and mending a broken run are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG277-INGEST",
+ "ingestBatch": "IG277",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG277",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-dd5564d9bcf7a527",
+   "title": "Market vendor",
+   "onetCode": "41-9091.00",
+   "onetTitle": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Vendor' (job_titles.csv:23289) under this code and 49-9091.00, who fill vending machines (job_titles.csv:33621), and 'Fruit Vendor' (job_titles.csv:23244). Tasks read: Task 13233 'Explain products or services and prices and demonstrate use of products' (task_statements.csv:12418); Task 13231 'Deliver merchandise and collect payment' (task_statements.csv:12420); Task 13242 'Stock carts or stands' (task_statements.csv:12429); Task 13240 'Order or purchase supplies' (task_statements.csv:12428); Task 13241 'Set up and display sample merchandise at parties or stands' (task_statements.csv:12427). The queue gives no draft code. Exact: a person who sells from a stall.",
+   "aliasRefused": "The code is for sellers who go to the customer, and none of the anchor's 12 task statements names a market place. The pitch and its rent, buying at dawn, keeping fresh goods from spoiling, bargaining, honest scales, the market's rules and keeping one's own accounts are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-ddb05dd96e7071d5",
+   "title": "Child protection caseworker",
+   "onetCode": "21-1021.00",
+   "onetTitle": "Child, Family, and School Social Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Child Protection Specialist' (job_titles.csv:10267) under this code only and 'Child Welfare Caseworker' (job_titles.csv:10271). Tasks read: Task 243 'Address legal issues, such as child abuse and discipline, assisting with hearings and providing testimony to inform custody arrangements' (task_statements.csv:5569); Task 235 'Interview clients individually, in families, or in groups, assessing their situations, capabilities, and problems to determine what services are required to meet their needs' (task_statements.csv:5566); Task 241 'Develop and review service plans in consultation with clients and perform follow-ups assessing the quantity and quality of services provided' (task_statements.csv:5568); Task 244 'Provide, find, or arrange for support services, such as child care, homemaker service, prenatal care, substance abuse treatment, job training, counseling, or parenting classes to prevent more serious problems from developing' (task_statements.csv:5575); Task 237 'Maintain case history records and prepare reports' (task_statements.csv:5565). Task 243 names child abuse, hearings and testimony; interviews, plans, services and records are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: children at risk."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG228-INGEST",
+ "ingestBatch": "IG228",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG228",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c9c54dfea74ce4e1",
+   "title": "Graduate teaching assistant",
+   "onetCode": "25-9044.00",
+   "onetTitle": "Teaching Assistants, Postsecondary",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Graduate Teaching Assistant (GTA)' (job_titles.csv:13984) under this code, incumbent-reported. Tasks read: Task 10955 'Lead discussion sections, tutorials, or laboratory sections' (task_statements.csv:7483); Task 10956 'Evaluate and grade examinations, assignments, or papers, and record grades' (task_statements.csv:7482); Task 10960 'Prepare or proctor examinations' (task_statements.csv:7487); Task 10958 'Schedule and maintain regular office hours to meet with students' (task_statements.csv:7490); Task 10962 'Meet with supervisors to discuss students' grades or to complete required grade-related paperwork' (task_statements.csv:7489). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-ca06c93090a0b756",
+   "title": "Automotive painter",
+   "onetCode": "51-9124.00",
+   "onetTitle": "Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Automotive Painter (Auto Painter)' (job_titles.csv:45698) under this code, incumbent-reported, and the code's definition includes painters of vehicles in body repair shops. Tasks read: Task 23664 'Spray prepared surfaces with specified amounts of primers and decorative or finish coatings' (task_statements.csv:17593); Task 12522 'Hold or position spray guns to direct spray onto articles' (task_statements.csv:17592); Task 23652 'Apply rust-resistant undercoats and caulk and seal seams' (task_statements.csv:17598); Task 23659 'Monitor painting operations to identify flaws, such as blisters or streaks, and correct their causes' (task_statements.csv:17594); Task 23655 'Disassemble, clean, and reassemble sprayers or power equipment, using solvents, wire brushes, and cloths' (task_statements.csv:17595). The queue gives no draft code. Exact."
+  }
+ ]
+}

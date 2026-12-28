@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG329-INGEST",
+ "ingestBatch": "IG329",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG329",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f485f6ce668e7cbf",
+   "title": "Port security officer",
+   "onetCode": "33-9032.00",
+   "onetTitle": "Security Guards",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Security Officer' under this code, incumbent-reported (sample_of_reported_titles.csv:4424), and also 33-3011.00 (job_titles.csv:19025), 33-3012.00 (job_titles.csv:19075), 33-9031.00 (job_titles.csv:19496) and 33-9093.00 (job_titles.csv:19658). Tasks read: Task 2131 'Patrol industrial or commercial premises to prevent and detect signs of intrusion and ensure security of doors, windows, and gates' (task_statements.csv:10797); Task 2133 'Monitor and authorize entrance and departure of employees, visitors, and other persons to guard against theft and maintain security of premises' (task_statements.csv:10801); Task 2139 'Operate detecting devices to screen individuals and prevent passage of prohibited articles into restricted areas' (task_statements.csv:10806); Task 2134 'Write reports of daily activities and irregularities, such as equipment or property damage, theft, presence of unauthorized persons, or unusual occurrences' (task_statements.csv:10802). The queue gives no draft code. Narrower: ports.",
+   "aliasRefused": "The label can mean the guard at the gate or the officer who answers for the whole port's security plan (LC-D69 pattern HEAD_PHRASE), and none of the anchor's 14 task statements names ports. Risk review, security levels agreed with ships, stowaways and smuggling, container seals, passes, drills and working with coastguard and police are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-f4cc788c79e5915e",
+   "title": "Apprenticeship instructor",
+   "onetCode": "25-1194.00",
+   "onetTitle": "Career/Technical Education Teachers, Postsecondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Apprenticeship and Training Representative' (job_titles.csv:3160), who runs the scheme. Tasks read: Task 6445 'Supervise and monitor students' use of tools and equipment' (task_statements.csv:6708); Task 6446 'Observe and evaluate students' work to determine progress, provide feedback, and make suggestions for improvement' (task_statements.csv:6706); Task 6452 'Provide individualized instruction and tutorial or remedial instruction' (task_statements.csv:6710); Task 6448 'Administer oral, written, or performance tests to measure progress and to evaluate training effectiveness' (task_statements.csv:6709). The queue gives no draft code. Narrower: teaching apprentices.",
+   "aliasRefused": "The anchor teaches in a college, and none of the anchor's 20 task statements names apprentices or employers; Task 6453 names classes on the job in general. Teaching at the workplace beside paid work, following the trade's set steps, signing the logbook, agreeing progress with employer and college and preparing for the trade test are the label's own duties."
+  }
+ ]
+}

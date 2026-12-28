@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG184-INGEST",
+ "ingestBatch": "IG184",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG184",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b67b8e2e8472a0a8",
+   "title": "Barber",
+   "onetCode": "39-5011.00",
+   "onetTitle": "Barbers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Barbers, and O*NET lists 'Barber Stylist' (job_titles.csv:21496) under this code only, incumbent-reported, and 'Licensed Barber' (job_titles.csv:21499). Tasks read: Task 8050 'Cut and trim hair according to clients' instructions or current hairstyles, using clippers, combs, hand-held blow driers, and scissors' (task_statements.csv:11714); Task 8063 'Apply lather and shave beards or neck and temple hair contours, using razors' (task_statements.csv:11718); Task 8056 'Shape and trim beards and moustaches, using scissors' (task_statements.csv:11720); Task 8052 'Question patrons regarding desired services and haircut styles' (task_statements.csv:11715); Task 8049 'Clean and sterilize scissors, combs, clippers, and other instruments' (task_statements.csv:11713). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-b6a72ad8d1441293",
+   "title": "Highway engineer",
+   "onetCode": "17-2051.01",
+   "onetTitle": "Transportation Engineers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Highway Engineer' (job_titles.csv:6114) under this code and its parent 17-2051.00 Civil Engineers (job_titles.csv:6072). Tasks read: Task 16323 'Design or prepare plans for new transportation systems or parts of systems, such as airports, commuter trains, highways, streets, bridges, drainage structures, or roadway lighting' (task_statements.csv:3159); Task 16311 'Plan alteration or modification of existing transportation structures to improve safety or function' (task_statements.csv:3162); Task 16314 'Investigate traffic problems and recommend methods to improve traffic flow or safety' (task_statements.csv:3166); Task 16320 'Check construction plans, design calculations, or cost estimations to ensure completeness, accuracy, or conformity to engineering standards or practices' (task_statements.csv:3160); Task 16318 'Estimate transportation project costs' (task_statements.csv:3167). The queue gives no draft code. 17-2051.01 is taken because Task 16323 names highways and streets. Exact."
+  }
+ ]
+}

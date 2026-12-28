@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG108-INGEST",
+ "ingestBatch": "IG108",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG108",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-31e7ebd6c76b2730",
+   "title": "Vineyard worker",
+   "onetCode": "45-2092.00",
+   "onetTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Vineyard Tender' (job_titles.csv:27166) under this code only. Tasks read: Task 23399 'Plant, spray, weed, fertilize, water, and prune plants, shrubs, and trees, using gardening tools' (task_statements.csv:13526); Task 23374 'Harvest fruits and vegetables by hand' (task_statements.csv:13505); Task 23371 'Operate tractors, tractor-drawn machinery, and self-propelled machinery to plow, harrow and fertilize soil, or to plant, cultivate, spray and harvest crops' (task_statements.csv:13509); Task 23380 'Identify plants, pests, and weeds to determine the selection and application of pesticides and fertilizers' (task_statements.csv:13508); Task 23372 'Set up and operate irrigation equipment' (task_statements.csv:13506). Planting, pruning, spraying, watering and picking by hand are all stated, so the label has no duties of its own. Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "45-2092.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-320d1dd38b534994",
+   "title": "Election officer",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Election Clerk' (job_titles.csv:24885), residual, and 'Election Judge' (job_titles.csv:11108). Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21451 'Confer with or interview officials, technical or professional specialists, or applicants to obtain information or to clarify facts relevant to licensing decisions' (task_statements.csv:1314); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 16 task statements names elections. Keeping the voters' roll, staffing polling stations, issuing and counting ballots and declaring the result is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

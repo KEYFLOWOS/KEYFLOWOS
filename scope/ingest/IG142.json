@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG142-INGEST",
+ "ingestBatch": "IG142",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG142",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-9db8ebd5e7398912",
+   "title": "Paediatric nurse",
+   "onetCode": "29-1141.00",
+   "onetTitle": "Registered Nurses",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Pediatric Nurse' (job_titles.csv:16474) under this code only. Tasks read: Task 20413 'Administer medications to patients and monitor patients for reactions or side effects' (task_statements.csv:8719); Task 1840 'Monitor, record, and report symptoms or changes in patients' conditions' (task_statements.csv:8721); Task 1849 'Assess the needs of individuals, families, or communities, including assessment of individuals' home or work environments, to identify potential health or safety problems' (task_statements.csv:8730); Task 1850 'Instruct individuals, families, or other groups on topics such as health education, disease prevention, or childbirth and develop health improvement programs' (task_statements.csv:8726); Task 1843 'Consult and coordinate with healthcare team members to assess, plan, implement, or evaluate patient care plans' (task_statements.csv:8723). Draft confirmed. Exact: the same title in American spelling.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1141.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-9de4c3ef2e412835",
+   "title": "Electrical substation operator",
+   "onetCode": "51-8012.00",
+   "onetTitle": "Power Distributors and Dispatchers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Substation Operator' (job_titles.csv:41900) under this code only. Tasks read: Task 12301 'Control, monitor, or operate equipment that regulates or distributes electricity or steam, using data obtained from instruments or computers' (task_statements.csv:17042); Task 12300 'Prepare switching orders that will isolate work areas without causing power outages, referring to drawings of power systems' (task_statements.csv:17046); Task 12307 'Manipulate controls to adjust or activate power distribution equipment or machines' (task_statements.csv:17045); Task 12305 'Monitor and record switchboard or control board readings to ensure that electrical or steam distribution equipment is operating properly' (task_statements.csv:17047); Task 12310 'Inspect equipment to ensure that specifications are met or to detect any defects' (task_statements.csv:17052). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-8012.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

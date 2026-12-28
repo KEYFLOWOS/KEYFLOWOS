@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG111-INGEST",
+ "ingestBatch": "IG111",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG111",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-3377ac827145b26c",
+   "title": "Legislative librarian",
+   "onetCode": "25-4022.00",
+   "onetTitle": "Librarians and Media Collections Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Librarian' (job_titles.csv:13706) under this code, incumbent-reported. Tasks read: Task 22412 'Analyze patrons' requests to determine needed information and assist in furnishing or locating that information' (task_statements.csv:7318); Task 22411 'Search standard reference materials, including online sources and the Internet, to answer patrons' reference questions' (task_statements.csv:7317); Task 22416 'Code, classify, and catalog books, publications, films, audio-visual aids, and other library materials, based on subject matter or standard library classification systems' (task_statements.csv:7321); Task 22409 'Review and evaluate materials, using book reviews, catalogs, faculty recommendations, and current holdings to select and order print, audio-visual, and electronic resources' (task_statements.csv:7323). Draft confirmed. Narrower: a parliament's library.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-4022.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 30 task statements names legislation or briefing. Writing neutral research briefs for members to a deadline and tracking bills and debates are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-33cf9b9f9b3d18e1",
+   "title": "Data scientist",
+   "onetCode": "15-2051.00",
+   "onetTitle": "Data Scientists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Data Scientists, and O*NET lists 'Data Analytics Scientist' (job_titles.csv:5648) under this code only. A data scientist for biofuels or security is a separate title elsewhere (for example 'Security Data Scientist' (job_titles.csv:5400)). Tasks read: Task 21823 'Analyze, manipulate, or process large sets of data using statistical software' (task_statements.csv:2900); Task 21837 'Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest' (task_statements.csv:2902); Task 21827 'Compare models using statistical performance metrics, such as loss functions or proportion of explained variance' (task_statements.csv:2906); Task 21824 'Apply feature selection algorithms to models predicting outcomes of interest, such as sales, attrition, and healthcare use' (task_statements.csv:2909); Task 21836 'Recommend data-driven solutions to key stakeholders' (task_statements.csv:2904). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-2051.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG217-INGEST",
+ "ingestBatch": "IG217",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG217",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c4a444d78746987e",
+   "title": "Reinsurance broker",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Reinsurance Clerk' (job_titles.csv:26031) and 'Reinsurance Claims Analyst' (job_titles.csv:2432). Tasks read: Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162); Task 725 'Contact underwriter and submit forms to obtain binder coverage' (task_statements.csv:12170); Task 729 'Select company that offers type of coverage requested by client to underwrite policy' (task_statements.csv:12171). The queue gives no draft code. Related, not narrower: the anchor sells cover to people and firms, and none of the anchor's 19 task statements names reinsurance. Building a programme for an insurer, modelling its losses, placing shares with several reinsurers, agreeing treaty wording and collecting claims is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-c4f59c84e0649e1a",
+   "title": "Embedded systems engineer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Embedded Engineer' (job_titles.csv:4940) and 'Embedded Systems Software Developer' (job_titles.csv:4942) under this code and 'Embedded Hardware Engineer' (job_titles.csv:6173) under 17-2061.00. Tasks read: Task 21667 'Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design' (task_statements.csv:2474); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21668 'Determine system performance standards' (task_statements.csv:2475). The queue gives no draft code. Narrower: the computer inside a product.",
+   "aliasRefused": "The label covers both sides, which O*NET splits over two codes, and none of the anchor's 17 task statements names circuits or devices. Dividing the work between chip and program, real-time limits, power use, bringing up the first board and safety standards are the label's own duties."
+  }
+ ]
+}

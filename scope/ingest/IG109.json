@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG109-INGEST",
+ "ingestBatch": "IG109",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG109",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-328217f8bb06c966",
+   "title": "Humanitarian logistics officer",
+   "onetCode": "13-1081.00",
+   "onetTitle": "Logisticians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Logistics Specialist' (job_titles.csv:2914) under this code and 'Logistics Supply Officer' (job_titles.csv:827) under 11-3071.00. Tasks read: Task 8934 'Direct availability and allocation of materials, supplies, and finished products' (task_statements.csv:1535); Task 8950 'Manage subcontractor activities, reviewing proposals, developing performance specifications, and serving as liaisons between subcontractors and organizations' (task_statements.csv:1532); Task 8937 'Review logistics performance with customers against targets, benchmarks, and service agreements' (task_statements.csv:1534); Task 8935 'Collaborate with other departments as necessary to meet customer requirements, to take advantage of sales opportunities or, in the case of shortages, to minimize negative impacts on a business' (task_statements.csv:1540). Draft confirmed. Narrower: relief work.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1081.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 22 task statements names relief or emergencies. Moving aid into a disaster area at short notice, clearing it through customs, running a field store and vehicle fleet and accounting to donors are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-32bb6c683453cf80",
+   "title": "Machinist",
+   "onetCode": "51-4041.00",
+   "onetTitle": "Machinists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Machinist' (job_titles.csv:36905) under this code, incumbent-reported (sample_of_reported_titles.csv:6960), and it is the code's own title; the only other code is 49-9043.00 Maintenance Workers, Machinery (job_titles.csv:33029). Tasks read: Task 3094 'Machine parts to specifications, using machine tools, such as lathes, milling machines, shapers, or grinders' (task_statements.csv:16216); Task 20292 'Calculate dimensions or tolerances, using instruments, such as micrometers or vernier calipers' (task_statements.csv:16215); Task 3095 'Measure, examine, or test completed units to check for defects and ensure conformance to specifications, using precision instruments, such as micrometers' (task_statements.csv:16217); Task 20293 'Set up, adjust, or operate basic or specialized machine tools used to perform precision machining operations' (task_statements.csv:16218); Task 20295 'Study sample parts, blueprints, drawings, or engineering information to determine methods or sequences of operations needed to fabricate products' (task_statements.csv:16220). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-4041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

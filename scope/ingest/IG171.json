@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG171-INGEST",
+ "ingestBatch": "IG171",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG171",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ae80483069aac057",
+   "title": "Wastewater operator",
+   "onetCode": "51-8031.00",
+   "onetTitle": "Water and Wastewater Treatment Plant and System Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Wastewater Operator (WW Operator)' (job_titles.csv:42141) under this code only, incumbent-reported. Tasks read: Task 926 'Operate and adjust controls on equipment to purify and clarify water, process or dispose of sewage, and generate power' (task_statements.csv:17149); Task 928 'Collect and test water and sewage samples, using test equipment and color analysis standards' (task_statements.csv:17148); Task 925 'Add chemicals, such as ammonia, chlorine, or lime, to disinfect and deodorize water and other liquids' (task_statements.csv:17151); Task 927 'Inspect equipment or monitor operating conditions, meters, and gauges to determine load requirements and detect malfunctions' (task_statements.csv:17152); Task 18585 'Clean and maintain tanks, filter beds, and other work areas, using hand tools and power tools' (task_statements.csv:17154). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-aea210715128d9d2",
+   "title": "Paid media buyer",
+   "onetCode": "13-1161.01",
+   "onetTitle": "Search Marketing Strategists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Paid Media Specialist' (job_titles.csv:3282) under this code only; 'Media Buyer' is under 13-1023.00 (job_titles.csv:2340) and 27-3031.00 (job_titles.csv:15384). Tasks read: Task 16191 'Conduct online marketing initiatives, such as paid ad placement, affiliate programs, sponsorship programs, email promotions, or viral marketing campaigns on social media Web sites' (task_statements.csv:1761); Task 20324 'Execute or manage banner, video, or other non-text link ad campaigns' (task_statements.csv:1777); Task 20331 'Purchase or negotiate placement of listings in local search engines, directories, or digital mapping technologies' (task_statements.csv:1769); Task 20326 'Identify appropriate Key Performance Indicators (KPIs) and report key metrics from digital campaigns' (task_statements.csv:1755). The queue gives no draft code. Narrower: buying the advertising.",
+   "aliasRefused": "The buyer's title is under two other codes that are not residual (LC-D69 pattern MULTI), and none of the anchor's 36 task statements names bids, audiences or spending. Dividing the budget between channels, setting bids and audiences, buying time and space off the web too and checking that paid adverts ran are the label's own duties."
+  }
+ ]
+}

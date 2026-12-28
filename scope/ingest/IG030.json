@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG030-INGEST",
+ "ingestBatch": "IG030",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG030",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0e797c57d7b54ebe",
+   "title": "Educational technology specialist",
+   "onetCode": "25-9031.00",
+   "onetTitle": "Instructional Coordinators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Instructional Technology Specialist' (job_titles.csv:13877) and 'Educational Technologist' (job_titles.csv:13858) under this code only. Tasks read: Task 22452 'Research and evaluate emerging instructional technologies or methods' (task_statements.csv:7421); Task 22453 'Teach instructors to use instructional technology or to integrate technology with teaching' (task_statements.csv:7422); Task 22439 'Assess effectiveness and efficiency of instruction according to ease of instructional technology use and student learning, knowledge transfer, and satisfaction' (task_statements.csv:7408); Task 22449 'Present and make recommendations regarding course design, technology, and instruction delivery options' (task_statements.csv:7418); Task 6866 'Recommend, order, or authorize purchase of instructional materials, supplies, equipment, and visual aids designed to meet student educational needs and district standards' (task_statements.csv:7399). Choosing teaching technology, training teachers to use it and judging its effect are stated tasks, so the label has no duties of its own. Draft confirmed. Narrower: technology within instructional coordination.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-9031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-0e79d60feaa578e3",
+   "title": "Timber grader",
+   "onetCode": "45-4023.00",
+   "onetTitle": "Log Graders and Scalers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Lumber Grader' (job_titles.csv:27804) and 'Log Grader' (job_titles.csv:27800) under this code, and 'Timber Inspector' (job_titles.csv:44903) under 51-9061.00. Tasks read: Task 9811 'Evaluate log characteristics and determine grades, using established criteria' (task_statements.csv:13618); Task 9814 'Measure felled logs or loads of pulpwood to calculate volume, weight, dimensions, and marketable value, using measuring devices and conversion tables' (task_statements.csv:13620); Task 9817 'Jab logs with metal ends of scale sticks, and inspect logs to ascertain characteristics or defects such as water damage, splits, knots, broken ends, rotten areas, twists, and curves' (task_statements.csv:13622); Task 9816 'Identify logs of substandard or special grade so that they can be returned to shippers, regraded, recut, or transferred for other processing' (task_statements.csv:13623). Draft confirmed. Narrower: grading, not hauling or bucking.",
+   "candidate": {
+    "draftCanonicalCandidate": "45-4023.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Timber means both logs and sawn boards. All the grading tasks of the anchor are about logs, trees and pulpwood; grading sawn boards for strength or appearance and marking them is named in none of its 12 task statements. The dossier must settle which."
+  }
+ ]
+}

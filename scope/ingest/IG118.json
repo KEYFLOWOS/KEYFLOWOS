@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG118-INGEST",
+ "ingestBatch": "IG118",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG118",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-370db4c3cdaa47c6",
+   "title": "Broadcast technician",
+   "onetCode": "27-4012.00",
+   "onetTitle": "Broadcast Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Broadcast Operations Technician (Broadcast Ops Tech)' (job_titles.csv:15698) under this code only, incumbent-reported, and the code's own title is Broadcast Technicians. Tasks read: Task 18655 'Set up, operate, and maintain broadcast station computers and networks' (task_statements.csv:8180); Task 4009 'Monitor strength, clarity, and reliability of incoming and outgoing signals, and adjust equipment as necessary to maintain quality broadcasts' (task_statements.csv:8182); Task 4008 'Control audio equipment to regulate volume and sound quality during radio and television broadcasts' (task_statements.csv:8183); Task 18656 'Install broadcast equipment, troubleshoot equipment problems, and perform maintenance or minor repairs, using hand tools' (task_statements.csv:8187); Task 4014 'Report equipment problems, ensure that repairs are made, and make emergency repairs to equipment when necessary and possible' (task_statements.csv:8179). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-4012.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-371f5ceb3dae0d2c",
+   "title": "Robotics technician",
+   "onetCode": "17-3024.01",
+   "onetTitle": "Robotics Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Robotics Technicians, and O*NET lists 'Robotics Technician (Robotics Tech)' (job_titles.csv:7465) under it; the title is also under two engineers' codes, 17-2199.05 (job_titles.csv:6934) and 17-2199.08 (job_titles.csv:7008), whose own titles are Mechatronics Engineers and Robotics Engineers, so a technician is this code. Tasks read: Task 21059 'Make repairs to robots or peripheral equipment, such as replacement of defective circuit boards, sensors, controllers, encoders, or servomotors' (task_statements.csv:3978); Task 16589 'Troubleshoot robotic systems, using knowledge of microprocessors, programmable controllers, electronics, circuit analysis, mechanics, sensor or feedback systems, hydraulics, or pneumatics' (task_statements.csv:3979); Task 16592 'Perform preventive or corrective maintenance on robotic systems or components' (task_statements.csv:3983); Task 16593 'Install, program, or repair programmable controllers, robot controllers, end-of-arm tools, or conveyors' (task_statements.csv:3980); Task 16591 'Test performance of robotic assemblies, using instruments such as oscilloscopes, electronic voltmeters, or bridges' (task_statements.csv:3987). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-3024.01",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

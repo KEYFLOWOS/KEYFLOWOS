@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG106-INGEST",
+ "ingestBatch": "IG106",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG106",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-30cc43d5aa8db4da",
+   "title": "Grant writer",
+   "onetCode": "13-1131.00",
+   "onetTitle": "Fundraisers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Grant Writer' (job_titles.csv:3105) under this code; the others are 27-3042.00 Technical Writers (job_titles.csv:15474) and the residual 13-1199.00 (job_titles.csv:3365). Tasks read: Task 18925 'Compile or develop materials to submit to granting or other funding organizations' (task_statements.csv:1672); Task 18926 'Conduct research to identify the goals, net worth, charitable donation history, or other data related to potential donors, potential investors, or general donor markets' (task_statements.csv:1673); Task 18912 'Develop strategies to encourage new or increased contributions' (task_statements.csv:1670). Researching funders and writing what they need is stated, so the label has no duties of its own. Draft confirmed. Narrower: grants, not gifts or events.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1131.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-316ff451a2e101ec",
+   "title": "Sports coach",
+   "onetCode": "27-2022.00",
+   "onetTitle": "Coaches and Scouts",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Coach' (job_titles.csv:14877) under this code, incumbent-reported (sample_of_reported_titles.csv:3110); 'Coach' under the teachers' codes (job_titles.csv:12947, job_titles.csv:12851) is a teacher's extra duty. Tasks read: Task 1742 'Plan, organize, and conduct practice sessions' (task_statements.csv:7822); Task 1747 'Adjust coaching techniques, based on the strengths and weaknesses of athletes' (task_statements.csv:7824); Task 1752 'Evaluate athletes' skills and review performance records to determine their fitness and potential in a particular area of athletics' (task_statements.csv:7831); Task 1745 'Plan strategies and choose team members for individual games or sports seasons' (task_statements.csv:7826); Task 1754 'Monitor athletes' use of equipment to ensure safe and proper use' (task_statements.csv:7832). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-2022.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG168-INGEST",
+ "ingestBatch": "IG168",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG168",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-adabaad0450c8e98",
+   "title": "Marine insurance underwriter",
+   "onetCode": "13-2053.00",
+   "onetTitle": "Insurance Underwriters",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Marine Underwriter' (job_titles.csv:3876) under this code only. Tasks read: Task 21045 'Examine documents to determine degree of risk from factors such as applicant health, financial standing and value, and condition of property' (task_statements.csv:2019); Task 1263 'Evaluate possibility of losses due to catastrophe or excessive insurance' (task_statements.csv:2022); Task 1261 'Decline excessive risks' (task_statements.csv:2020); Task 1265 'Review company records to determine amount of insurance in force on single risk or group of closely related risks' (task_statements.csv:2023); Task 1266 'Authorize reinsurance of policy when risk is high' (task_statements.csv:2025). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-adc0db26c3787c58",
+   "title": "Policy renewal adviser",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. Tasks read: Task 728 'Perform administrative tasks, such as maintaining records and handling policy renewals' (task_statements.csv:12165); Task 718 'Call on policyholders to deliver and explain policy, to analyze insurance program and suggest additions or changes, or to change beneficiaries' (task_statements.csv:12167); Task 724 'Explain features, advantages, and disadvantages of various policies to promote sale of insurance plans' (task_statements.csv:12164); Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162). The queue gives no draft code. Task 728 names handling policy renewals. Narrower: customers whose cover is ending. The sister label Insurance renewal specialist (IG095) is the clerk's side, 43-9041.00.",
+   "aliasRefused": "Renewals are part of one of the anchor's 19 tasks. Calling before the end date, explaining why the price changed, checking whether needs have changed, comparing other offers, keeping the customer and recording that the advice was suitable are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG158-INGEST",
+ "ingestBatch": "IG158",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG158",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a7e7855db4d516f1",
+   "title": "Dairy herd manager",
+   "onetCode": "11-9013.00",
+   "onetTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Dairy Farm Manager' (job_titles.csv:1033) under this code only; its one herd title is 'Bison Herd Manager' (job_titles.csv:26524). Tasks read: Task 21382 'Direct the breeding or raising of stock, such as cattle, poultry, or honeybees, using recognized breeding practices to ensure stock improvement' (task_statements.csv:600); Task 21397 'Monitor activities, such as irrigation, chemical application, harvesting, milking, breeding, and grading, to ensure adherence to safety regulations or standards' (task_statements.csv:615); Task 21370 'Collect and record growth, production, and environmental data' (task_statements.csv:588); Task 21379 'Inspect facilities and equipment for signs of disrepair, and perform necessary maintenance work' (task_statements.csv:597); Task 21384 'Coordinate the selection and maintenance of brood stock' (task_statements.csv:602). Breeding, watching over milking, keeping production records and choosing breeding stock are stated, so the label has no duties of its own. Draft confirmed. Narrower: dairy cattle.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9013.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a7ec50db8a8d4bc6",
+   "title": "Geologist",
+   "onetCode": "19-2042.00",
+   "onetTitle": "Geoscientists, Except Hydrologists and Geographers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Geologist' (job_titles.csv:8598) under this code, incumbent-reported (sample_of_reported_titles.csv:1851); the only other is 19-4043.00 Geological Technicians (job_titles.csv:9494). Tasks read: Task 3703 'Plan or conduct geological, geochemical, or geophysical field studies or surveys, sample collection, or drilling and testing programs used to collect data for research or application' (task_statements.csv:4709); Task 3702 'Analyze and interpret geological, geochemical, or geophysical information from sources, such as survey data, well logs, bore holes, or aerial photos' (task_statements.csv:4713); Task 3705 'Prepare geological maps, cross-sectional diagrams, charts, or reports concerning mineral extraction, land use, or resource management, using results of fieldwork or laboratory research' (task_statements.csv:4710); Task 3704 'Investigate the composition, structure, or history of the Earth's crust through the collection, examination, measurement, or classification of soils, minerals, rocks, or fossil remains' (task_statements.csv:4712); Task 3712 'Communicate geological findings by writing research papers, participating in conferences, or teaching geological science at universities' (task_statements.csv:4708). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-2042.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

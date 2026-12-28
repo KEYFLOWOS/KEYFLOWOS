@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG308-INGEST",
+ "ingestBatch": "IG308",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG308",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-eb547ff6f05f0f42",
+   "title": "Commercial property leasing manager",
+   "onetCode": "11-9141.00",
+   "onetTitle": "Property, Real Estate, and Community Association Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Leasing Manager' (job_titles.csv:1707) and 'Commercial Property Manager' (job_titles.csv:1685) under this code, both incumbent-reported. Tasks read: Task 7225 'Negotiate the sale, lease, or development of property and complete or review appropriate documents and forms' (task_statements.csv:966); Task 7219 'Meet with prospective tenants to show properties, explain terms of occupancy, and provide information about local areas' (task_statements.csv:958); Task 7231 'Market vacant space to prospective tenants through leasing agents, advertising, or other methods' (task_statements.csv:959); Task 7241 'Meet with clients to negotiate management and service contracts, determine priorities, and discuss the financial and operational status of properties' (task_statements.csv:951); Task 7236 'Act as liaisons between on-site managers or tenants and owners' (task_statements.csv:949). Finding tenants, showing, negotiating the lease and its papers are stated, and Task 7224 names commercial property, so the label has no duties of its own. The queue gives no draft code. Narrower: letting offices, shops and warehouses."
+  },
+  {
+   "id": "PW-DISC-eb5d057f882b9502",
+   "title": "Insurance claims manager",
+   "onetCode": "11-3031.00",
+   "onetTitle": "Financial Managers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Risk and Insurance Manager' (job_titles.csv:557), who buys insurance for a company. Tasks read: Task 21312 'Plan, direct, or coordinate the activities of workers in branches, offices, or departments of establishments, such as branch banks, brokerage firms, risk and insurance departments, or credit departments' (task_statements.csv:277); Task 21313 'Recruit staff members' (task_statements.csv:278); Task 21316 'Oversee training programs' (task_statements.csv:280). The queue gives no draft code. Related, not narrower: the anchor leads finance or a branch, and none of the anchor's 17 task statements names claims. Sharing out cases, limits of authority, checking decisions, reserves, fraud, lawyers and repairers, time to pay and complaints is this label's whole job."
+  }
+ ]
+}

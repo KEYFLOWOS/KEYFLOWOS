@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG220-INGEST",
+ "ingestBatch": "IG220",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG220",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c61debe348740a58",
+   "title": "Truck driver",
+   "onetCode": "53-3032.00",
+   "onetTitle": "Heavy and Tractor-Trailer Truck Drivers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Truck Driver' word for word under 53-3032.00 (job_titles.csv:50562), 43-5011.01 (job_titles.csv:25009), 53-3033.00 (job_titles.csv:50622), 53-7051.00 (job_titles.csv:51803), 53-7081.00 (job_titles.csv:53437). Tasks read: Task 10636 'Check vehicles to ensure that mechanical, safety, and emergency equipment is in good working order' (task_statements.csv:18167); Task 20692 'Inspect loads to ensure that cargo is secure' (task_statements.csv:18166); Task 10638 'Obtain receipts or signatures for delivered goods and collect payment for services when required' (task_statements.csv:18169); Task 10637 'Maintain logs of working hours or of vehicle service or repair status, following applicable state and federal regulations' (task_statements.csv:18170); Task 10643 'Read bills of lading to determine assignment details' (task_statements.csv:18171). The queue gives no draft code. 53-3032.00 is taken as the largest and heaviest vehicle.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must say which vehicles it covers: articulated lorries (53-3032.00), vans and light lorries (53-3033.00) or refuse trucks (53-7081.00), each with its own licence."
+  },
+  {
+   "id": "PW-DISC-c6753bdeb473326e",
+   "title": "Inventory analyst",
+   "onetCode": "13-1081.02",
+   "onetTitle": "Logistics Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Inventory Analyst' word for word under 13-1081.02 (job_titles.csv:2954), 13-1081.00 (job_titles.csv:2908), 43-5061.00 (job_titles.csv:25356), 43-5111.00 (job_titles.csv:25587). Tasks read: Task 15898 'Maintain databases of logistics information' (task_statements.csv:1582); Task 15903 'Interpret data on logistics elements, such as availability, maintainability, reliability, supply chain management, strategic sourcing or distribution, supplier management, or transportation' (task_statements.csv:1586); Task 15893 'Recommend improvements to existing or planned logistics processes' (task_statements.csv:1587); Task 15895 'Prepare reports on logistics performance measures' (task_statements.csv:1589). The queue gives no draft code.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must cover forecasting need, setting stock levels and order points, finding slow stock and explaining differences between count and record."
+  }
+ ]
+}

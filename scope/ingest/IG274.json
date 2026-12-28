@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG274-INGEST",
+ "ingestBatch": "IG274",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG274",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-dc32ddaf93602336",
+   "title": "Electrical distribution technician",
+   "onetCode": "49-9051.00",
+   "onetTitle": "Electrical Power-Line Installers and Repairers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Electrical Energy Distribution Technician (Electrical Energy Distribution Tech)' (job_titles.csv:41888) under 51-8012.00, who control the network from a desk, and 'Line Technician (Line Tech)' (job_titles.csv:33196) under this code. Tasks read: Task 8416 'Install, maintain, and repair electrical distribution and transmission systems, including conduits, cables, wires, and related equipment, such as transformers, circuit breakers, and switches' (task_statements.csv:15498); Task 8420 'Inspect and test power lines and auxiliary equipment to locate and identify problems, using reading and testing instruments' (task_statements.csv:15499); Task 8413 'Open switches or attach grounding devices to remove electrical hazards from disturbed or fallen lines or to facilitate repairs' (task_statements.csv:15496); Task 8421 'String wire conductors and cables between poles, towers, trenches, pylons, and buildings, setting lines in place and using winches to adjust tension' (task_statements.csv:15502). The queue gives no draft code. 49-9051.00 is taken because Task 8416 is the installing and repairing of distribution equipment. Narrower: the local network.",
+   "aliasRefused": "The titles are under two codes, one that controls the network and one that repairs its lines. The label joins both: switching safely, substations and transformers in the street, cable faults, voltage complaints, meters and storm duty, and the dossier must weigh them."
+  },
+  {
+   "id": "PW-DISC-dc5945e7f9b7f87b",
+   "title": "Psychologist",
+   "onetCode": "19-3033.00",
+   "onetTitle": "Clinical and Counseling Psychologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Psychologist' under 19-3033.00 (job_titles.csv:8842), incumbent-reported, and 19-3032.00, industrial psychologists (job_titles.csv:8794); school psychologists are 19-3034.00 and the rest 19-3039.00. Tasks read: Task 22168 'Identify psychological, emotional, or behavioral issues and diagnose disorders, using information obtained from interviews, tests, records, or reference materials' (task_statements.csv:4865); Task 22164 'Counsel individuals, groups, or families to help them understand problems, deal with crisis situations, define goals, and develop realistic action plans' (task_statements.csv:4867); Task 22167 'Develop therapeutic and treatment plans based on clients' interests, abilities, or needs' (task_statements.csv:4872); Task 22163 'Collect information about individuals or clients, using interviews, case histories, observational techniques, and other assessment methods' (task_statements.csv:4869). The queue gives no draft code. 19-3033.00 is taken as the usual meaning.",
+   "aliasRefused": "The label is wider than any one code: clinical, school, work, sport and research psychologists all use it. The dossier must cover what all share (assessment, tests, evidence, consent and secrecy) and say that the title is protected in many countries."
+  }
+ ]
+}

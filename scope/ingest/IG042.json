@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG042-INGEST",
+ "ingestBatch": "IG042",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG042",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-13b1837b1668e9f1",
+   "title": "Humanitarian protection officer",
+   "onetCode": "21-1093.00",
+   "onetTitle": "Social and Human Service Assistants",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its protection titles are for children, security and the environment (for example 'Child Protection Specialist' (job_titles.csv:10267)). Tasks read: Task 3753 'Provide information or refer individuals to public or private agencies or community services for assistance' (task_statements.csv:5659); Task 3759 'Interview individuals or family members to compile information on social, educational, criminal, institutional, or drug history' (task_statements.csv:5658); Task 3770 'Assist in locating housing for displaced individuals' (task_statements.csv:5662); Task 3754 'Keep records or prepare reports for owner or management concerning visits with clients' (task_statements.csv:5655). Draft confirmed as the nearest certified code for the casework part. Related, not narrower: monitoring abuse of civilians and refugees, recording incidents in confidence, and raising them with authorities is this label's core, and none of the anchor's 19 task statements names it.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1093.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-13fb4a67b44325e4",
+   "title": "Records clerk",
+   "onetCode": "43-4071.00",
+   "onetTitle": "File Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Records Clerk' word for word under 43-4071.00 (job_titles.csv:24469, incumbent-reported, sample_of_reported_titles.csv:5283), 43-9021.00 Data Entry Keyers (job_titles.csv:25884, incumbent-reported) and 25-4011.00 Archivists (job_titles.csv:13619). Tasks read: Task 2597 'Sort or classify information according to guidelines, such as content, purpose, user criteria, or chronological, alphabetical, or numerical order' (task_statements.csv:12752); Task 2593 'Add new material to file records or create new records as necessary' (task_statements.csv:12751); Task 20630 'Find, retrieve, and make copies of information from files in response to requests and deliver information to authorized users' (task_statements.csv:12750); Task 2605 'Eliminate outdated or unnecessary materials, destroying them or transferring them to inactive storage, according to file maintenance guidelines or legal requirements' (task_statements.csv:12754); Task 20629 'Keep records of materials filed or removed, using logbooks or computers and generate computerized reports' (task_statements.csv:12748). Draft confirmed: filing and finding records is this code's work.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4071.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must settle filing against data entry and archive work."
+  }
+ ]
+}

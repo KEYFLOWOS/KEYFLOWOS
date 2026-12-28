@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG313-INGEST",
+ "ingestBatch": "IG313",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG313",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ed74b5276be5a71c",
+   "title": "Museum collections technician",
+   "onetCode": "25-4013.00",
+   "onetTitle": "Museum Technicians and Conservators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Museum Technician (Museum Tech)' (job_titles.csv:13674) under this code, incumbent-reported. Tasks read: Task 21065 'Enter information about museum collections into computer databases' (task_statements.csv:7304); Task 3810 'Prepare artifacts for storage and shipping' (task_statements.csv:7306); Task 3806 'Install, arrange, assemble, and prepare artifacts for exhibition, ensuring the artifacts' safety, reporting their status and condition, and identifying and correcting any problems with the set up' (task_statements.csv:7296); Task 18643 'Direct and supervise curatorial, technical, and student staff in the handling, mounting, care, and storage of art objects' (task_statements.csv:7302); Task 3809 'Clean objects, such as paper, textiles, wood, metal, glass, rock, pottery, and furniture, using cleansers, solvents, soap solutions, and polishes' (task_statements.csv:7298); Task 3822 'Perform tests and examinations to establish storage and conservation requirements, policies, and procedures' (task_statements.csv:7300). Handling, cleaning, storing, recording and packing objects are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: the stored collection rather than exhibitions."
+  },
+  {
+   "id": "PW-DISC-ed928ac385e4e9d1",
+   "title": "Piping designer",
+   "onetCode": "17-3013.00",
+   "onetTitle": "Mechanical Drafters",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Piping Designer' under 17-2121.00 marine engineers (job_titles.csv:6590) and 47-2152.00 pipe fitters (job_titles.csv:29486), and 'Mechanical Piping Designer' (job_titles.csv:7207) under this code. Tasks read: Task 20964 'Produce three-dimensional models, using computer-aided design (CAD) software' (task_statements.csv:3881); Task 1447 'Develop detailed design drawings and specifications for mechanical equipment, dies, tools, and controls, using computer-assisted drafting (CAD) equipment' (task_statements.csv:3882); Task 1455 'Lay out and draw schematic, orthographic, or angle views to depict functional relationships of components, assemblies, systems, and machines' (task_statements.csv:3885); Task 24018 'Create bills of materials' (task_statements.csv:3886). The queue gives no draft code. 17-3013.00 is taken because its own title is Mechanical Drafters.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 16 task statements names pipes. Routing pipes through a plant without clashes, pipe classes, slopes, supports and stress limits, isometric drawings and lists of pipe and valves are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG293-INGEST",
+ "ingestBatch": "IG293",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG293",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e2cf726306dceff1",
+   "title": "Insurance product manager",
+   "onetCode": "11-2021.00",
+   "onetTitle": "Marketing Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Product Manager' (job_titles.csv:261) under this code, incumbent-reported, and 27-1021.00 (job_titles.csv:14316). Tasks read: Task 952 'Evaluate the financial aspects of product development, such as budgets, expenditures, research and development appropriations, or return-on-investment and profit-loss projections' (task_statements.csv:132); Task 950 'Develop pricing strategies, balancing firm objectives and customer satisfaction' (task_statements.csv:133); Task 951 'Identify, develop, or evaluate marketing strategy, based on knowledge of establishment objectives, market characteristics, and cost and markup factors' (task_statements.csv:130); Task 956 'Consult with product development personnel on product specifications, such as design, color, or packaging' (task_statements.csv:136). The queue gives no draft code. Narrower: insurance products.",
+   "aliasRefused": "None of the anchor's 20 task statements names insurance. Writing cover and exclusions with lawyers, price with actuaries, approval by the regulator, claims results, who the product is and is not meant for and closing old products are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e40379d896a5c3ce",
+   "title": "Travel itinerary designer",
+   "onetCode": "41-3041.00",
+   "onetTitle": "Travel Agents",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Leisure Travel Agent' (job_titles.csv:22726) and 'International Travel Consultant' (job_titles.csv:22725) under this code, but no itinerary title. Tasks read: Task 741 'Plan, describe, arrange, and sell itinerary tour packages and promotional travel incentives offered by various travel carriers' (task_statements.csv:12212); Task 738 'Converse with customer to determine destination, mode of transportation, travel dates, financial considerations, and accommodations required' (task_statements.csv:12213); Task 739 'Compute cost of travel and accommodations, using calculator, computer, carrier tariff books, and hotel rate books, or quote package tour's costs' (task_statements.csv:12214); Task 740 'Book transportation and hotel reservations, using computer or telephone' (task_statements.csv:12216); Task 742 'Provide customer with brochures and publications containing travel information, such as local customs, points of interest, or foreign country regulations' (task_statements.csv:12218). Task 741 is planning, describing, arranging and selling itineraries; the wishes, the cost and the bookings are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: the itinerary."
+  }
+ ]
+}

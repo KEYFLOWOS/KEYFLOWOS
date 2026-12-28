@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG065-INGEST",
+ "ingestBatch": "IG065",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG065",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1f32a2e770b19789",
+   "title": "Metal polisher",
+   "onetCode": "51-4033.00",
+   "onetTitle": "Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Metal Polisher' word for word under 51-4033.00 (job_titles.csv:36660) and 51-9071.00 Jewelers and Precious Stone and Metal Workers (job_titles.csv:45079). Tasks read: Task 10142 'Set up, operate, or tend grinding and related tools that remove excess material or burrs from surfaces, sharpen edges or corners, or buff, hone, or polish metal or plastic workpieces' (task_statements.csv:16174); Task 10140 'Inspect or measure finished workpieces to determine conformance to specifications, using measuring instruments, such as gauges or micrometers' (task_statements.csv:16165); Task 10144 'Set and adjust machine controls according to product specifications, using knowledge of machine operation' (task_statements.csv:16166); Task 10145 'Measure workpieces and lay out work, using precision measuring devices' (task_statements.csv:16164). Draft 51-9022.00 rejected: it lists only the bare 'Polisher' (job_titles.csv:42873), for hand work on any material.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-9022.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous: the exact title is under a machine code and a jewellery code, and the draft's hand code has the closer polishing task (Task 14329 'Grind, sand, clean, or polish objects or parts to correct defects or to prepare surfaces for further finishing, using hand tools and power tools' (task_statements.csv:17303)). The dossier must settle hand or machine work."
+  },
+  {
+   "id": "PW-DISC-1f46257ab0b393bd",
+   "title": "Database reliability engineer",
+   "onetCode": "15-1242.00",
+   "onetTitle": "Database Administrators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. The nearest are 'Database Engineer' (job_titles.csv:4716) under this code and 'Site Reliability Engineer' under 15-1221.00 (job_titles.csv:4471) and 15-1252.00 (job_titles.csv:4967). Tasks read: Task 21649 'Plan and install upgrades of database management system software to enhance database performance' (task_statements.csv:2371); Task 1311 'Select and enter codes to monitor database performance and to create production databases' (task_statements.csv:2381); Task 1300 'Test programs or databases, correct errors, and make necessary modifications' (task_statements.csv:2374); Task 1301 'Plan, coordinate, and implement security measures to safeguard information in computer files against accidental or unauthorized damage, modification or disclosure' (task_statements.csv:2370). Draft confirmed. Narrower: databases in live service.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1242.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The title joins database administration with reliability engineering, which O*NET places under other codes. Service targets, automated failover, tested restores and leading an incident are the label's own duties, and none of the anchor's 18 task statements names backup, recovery or availability."
+  }
+ ]
+}

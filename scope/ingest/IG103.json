@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG103-INGEST",
+ "ingestBatch": "IG103",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG103",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2f90f15850853be1",
+   "title": "Building superintendent",
+   "onetCode": "11-9141.00",
+   "onetTitle": "Property, Real Estate, and Community Association Managers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Building Superintendent' word for word under 11-9141.00 (job_titles.csv:1684), 37-1011.00 (job_titles.csv:20354), 47-1011.00 (job_titles.csv:28088). Tasks read: Task 7223 'Plan, schedule, and coordinate general maintenance, major repairs, and remodeling or construction projects for commercial or residential properties' (task_statements.csv:947); Task 7221 'Inspect grounds, facilities, and equipment routinely to determine necessity of repairs or maintenance' (task_statements.csv:953); Task 7240 'Clean common areas, change light bulbs, and make minor property repairs' (task_statements.csv:952); Task 7222 'Investigate complaints, disturbances, and violations and resolve problems, following management rules and regulations' (task_statements.csv:956); Task 7236 'Act as liaisons between on-site managers or tenants and owners' (task_statements.csv:949). Draft confirmed. Looking after a building and its tenants is this code's work.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9141.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must settle the caretaker of a block of flats against the head of cleaning staff (37-1011.00) and the site supervisor in construction (47-1011.00)."
+  },
+  {
+   "id": "PW-DISC-2f978249e2d4906f",
+   "title": "Investment compliance analyst",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Compliance Analyst' word for word under 13-1041.00 (job_titles.csv:2484), 13-1041.01 (job_titles.csv:2550), 13-1041.04 (job_titles.csv:2602), 13-2011.00 (job_titles.csv:3583), 13-2061.00 (job_titles.csv:3938), 47-4011.00 (job_titles.csv:29999). Tasks read: Task 21458 'Identify compliance issues that require follow-up or investigation' (task_statements.csv:1321); Task 21461 'Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated' (task_statements.csv:1324); Task 21459 'Keep informed regarding pending industry changes, trends, or best practices' (task_statements.csv:1322); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312). Draft confirmed. Narrower: investment firms.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The head title is under several codes, among them 13-2061.00 (LC-D69 pattern MULTI), and none of the anchor's 16 task statements names investments. Testing trades and portfolios against client limits and fund rules, and watching staff dealing, are the label's own duties."
+  }
+ ]
+}

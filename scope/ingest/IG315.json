@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG315-INGEST",
+ "ingestBatch": "IG315",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG315",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-eddee8edf9206fa9",
+   "title": "Ceramic artist",
+   "onetCode": "27-1012.00",
+   "onetTitle": "Craft Artists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Ceramic Artist' (job_titles.csv:14036) under this code, incumbent-reported; the only other code is the residual 27-1019.00 (job_titles.csv:14250). Tasks read: Task 9247 'Create functional or decorative objects by hand, using a variety of methods and materials' (task_statements.csv:7518); Task 9252 'Develop concepts or creative ideas for craft objects' (task_statements.csv:7519); Task 9250 'Select materials for use based on strength, color, texture, balance, weight, size, malleability and other characteristics' (task_statements.csv:7517); Task 9248 'Cut, shape, fit, join, mold, or otherwise process materials, using hand tools, power tools, or machinery' (task_statements.csv:7521); Task 9251 'Apply finishes to objects being crafted' (task_statements.csv:7520); Task 9257 'Sketch or draw objects to be crafted' (task_statements.csv:7524). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-ee01a47671596c34",
+   "title": "Government records archivist",
+   "onetCode": "25-4011.00",
+   "onetTitle": "Archivists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Archivist' (job_titles.csv:13607) under this code, incumbent-reported. Tasks read: Task 7631 'Organize archival records and develop classification systems to facilitate access to archival materials' (task_statements.csv:7265); Task 7633 'Provide reference services and assistance for users needing archival materials' (task_statements.csv:7266); Task 7637 'Establish and administer policy guidelines concerning public access and use of materials' (task_statements.csv:7269); Task 7632 'Authenticate and appraise historical documents and archival materials' (task_statements.csv:7274); Task 7636 'Preserve records, documents, and objects, copying records to film, videotape, audiotape, disk, or computer formats as necessary' (task_statements.csv:7271); Task 7638 'Locate new materials and direct their acquisition and display' (task_statements.csv:7273). Appraising, arranging, preserving and giving access are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: the records of the state."
+  }
+ ]
+}

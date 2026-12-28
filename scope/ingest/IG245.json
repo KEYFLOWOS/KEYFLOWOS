@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG245-INGEST",
+ "ingestBatch": "IG245",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG245",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d156dde120ef15db",
+   "title": "Banquet coordinator",
+   "onetCode": "13-1121.00",
+   "onetTitle": "Meeting, Convention, and Event Planners",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Event Coordinator' (job_titles.csv:3058) under this code; its banquet titles are food managers and supervisors, for example 'Banquet Manager' (job_titles.csv:1325), incumbent-reported. Tasks read: Task 1209 'Consult with customers to determine objectives and requirements for events, such as meetings, conferences, and conventions' (task_statements.csv:1644); Task 1214 'Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security' (task_statements.csv:1646); Task 1211 'Confer with staff at a chosen event site to coordinate details' (task_statements.csv:1648); Task 1212 'Review event bills for accuracy and approve payment' (task_statements.csv:1645). The queue gives no draft code. Narrower: meals for groups.",
+   "aliasRefused": "The banquet titles are under other codes, and none of the anchor's 21 task statements names a menu or seating. Agreeing the menu and guest count, writing the order sheet for kitchen and service, room and table plan, allergies and running the evening to time are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-d1623716f5e571a1",
+   "title": "Agricultural machinery mechanic",
+   "onetCode": "49-3041.00",
+   "onetTitle": "Farm Equipment Mechanics and Service Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Farm Machinery Mechanic' (job_titles.csv:32226) and 'Agricultural Equipment Mechanic (Ag Equipment Mechanic)' (job_titles.csv:32205) under this code. Tasks read: Task 13750 'Maintain, repair, and overhaul farm machinery and vehicles, such as tractors, harvesters, and irrigation systems' (task_statements.csv:15158); Task 13751 'Examine and listen to equipment, read inspection reports, and confer with customers to locate and diagnose malfunctions' (task_statements.csv:15159); Task 13752 'Dismantle defective machines for repair, using hand tools' (task_statements.csv:15161); Task 13754 'Repair or replace defective parts, using hand tools, milling and woodworking machines, lathes, welding equipment, grinders, or saws' (task_statements.csv:15163); Task 13756 'Tune or overhaul engines' (task_statements.csv:15165); Task 13748 'Record details of repairs made and parts used' (task_statements.csv:15160). The queue gives no draft code. Exact."
+  }
+ ]
+}

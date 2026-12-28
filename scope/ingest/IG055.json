@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG055-INGEST",
+ "ingestBatch": "IG055",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG055",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1b84fecd639ed243",
+   "title": "Medical billing specialist",
+   "onetCode": "43-3021.00",
+   "onetTitle": "Billing and Posting Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Medical Billing Specialist' word for word under 43-3021.00 (job_titles.csv:23753), 29-2072.00 Medical Records Specialists (job_titles.csv:17863) and 43-6013.00 Medical Secretaries (job_titles.csv:25761). Tasks read: Task 23238 'Verify accuracy of billing data and revise any errors' (task_statements.csv:12506); Task 23240 'Prepare itemized statements, bills, or invoices and record amounts due for items purchased or services rendered' (task_statements.csv:12507); Task 23246 'Keep records of invoices and support documents' (task_statements.csv:12508); Task 23255 'Consult sources, such as rate books, manuals, or insurance company representatives, to determine specific charges or information such as rules, regulations, or government tax and tariff information' (task_statements.csv:12517). Draft confirmed: preparing and checking bills is this code's work.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-3021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). Sending claims to health insurers and working refusals are the label's own duties; the anchor has only Task 23255 near them, and diagnosis coding (Task 22881) is in 29-2072.00."
+  },
+  {
+   "id": "PW-DISC-1bab4d459a302161",
+   "title": "Research instrument technician",
+   "onetCode": "17-3023.00",
+   "onetTitle": "Electrical and Electronic Engineering Technologists and Technicians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Research Instrumentation Technician (Research Instrumentation Tech)' (job_titles.csv:7369) under this code only. Tasks read: Task 21982 'Assemble, test, or maintain circuitry or electronic components, according to engineering instructions, technical manuals, or knowledge of electronics, using hand or power tools' (task_statements.csv:3924); Task 21975 'Modify, maintain, or repair electronics equipment or systems to ensure proper functioning' (task_statements.csv:3926); Task 21979 'Identify and resolve equipment malfunctions, working with manufacturers or field representatives as necessary to procure replacement parts' (task_statements.csv:3928); Task 21984 'Maintain system logs or manuals to document testing or operation of equipment' (task_statements.csv:3925). Draft 17-3028.00 rejected: it lists only the bare 'Instrument Technician' (job_titles.csv:7633), and its work is calibration. Narrower: instruments in research laboratories.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-3028.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Bare 'Instrument Technician' is spread over several codes (for example job_titles.csv:7356, 7453, 7633). Helping researchers to set up and run experiments on shared instruments is the label's own duty, and optical, vacuum and mechanical instruments go beyond the anchor's electronics."
+  }
+ ]
+}

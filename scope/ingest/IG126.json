@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG126-INGEST",
+ "ingestBatch": "IG126",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG126",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-3995def37eec9d84",
+   "title": "Landfill gas technician",
+   "onetCode": "19-4031.00",
+   "onetTitle": "Chemical Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Landfill Gas Technician (Landfill Gas Tech)' word for word under 19-4031.00 (job_titles.csv:9344), 51-8013.00 (job_titles.csv:41951), 51-8092.00 (job_titles.csv:42216). Tasks read: Task 11815 'Repair or maintain the operating condition of industrial production or processing machinery or equipment' (task_statements.csv:15427); Task 11818 'Observe and test the operation of machinery or equipment to diagnose malfunctions, using voltmeters or other testing devices' (task_statements.csv:15436); Task 11822 'Record repairs and maintenance performed' (task_statements.csv:15433). Draft 49-9041.00 rejected: O*NET does not list the title there.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-9041.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The three codes are a laboratory, a power plant and a gas plant, and none is the field work: reading and balancing the wells, checking the surface for leaks and looking after pipes, blowers and the flare. The dossier must settle the anchor."
+  },
+  {
+   "id": "PW-DISC-3998f8e3d43a1c10",
+   "title": "Personal lines broker",
+   "onetCode": "41-3021.00",
+   "onetTitle": "Insurance Sales Agents",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET has no such title; 'personal lines' is its phrase for household cover (for example 'Personal Lines Underwriter' (job_titles.csv:3878), who is a different person). Tasks read: Task 722 'Interview prospective clients to obtain data about their financial resources and needs, the physical condition of the person or property to be insured, and to discuss any existing coverage' (task_statements.csv:12169); Task 720 'Customize insurance programs to suit individual customers, often covering a variety of risks' (task_statements.csv:12162); Task 729 'Select company that offers type of coverage requested by client to underwrite policy' (task_statements.csv:12171); Task 724 'Explain features, advantages, and disadvantages of various policies to promote sale of insurance plans' (task_statements.csv:12164); Task 721 'Sell various types of insurance policies to businesses and individuals on behalf of insurance companies, including automobile, fire, life, property, medical and dental insurance, or specialized policies, such as marine, farm/crop, and medical malpractice' (task_statements.csv:12163). Finding out what a client needs, choosing the company that offers it, explaining it and selling it are the broker's whole job, and all are stated, so the label has no duties of its own. Draft confirmed. Narrower: cover for people, not businesses.",
+   "candidate": {
+    "draftCanonicalCandidate": "41-3021.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

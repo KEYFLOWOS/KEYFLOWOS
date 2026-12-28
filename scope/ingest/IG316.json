@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG316-INGEST",
+ "ingestBatch": "IG316",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG316",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ee8c95133912925a",
+   "title": "Well services technician",
+   "onetCode": "47-5013.00",
+   "onetTitle": "Service Unit Operators, Oil and Gas",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Well Services Operator' (job_titles.csv:30476) and 'Oil Well Service Operator' (job_titles.csv:30459), and the code's own title is Service Unit Operators, Oil and Gas. Tasks read: Task 7078 'Operate pumps that circulate water, oil, or other fluids through wells to remove sand or other materials obstructing the free flow of oil' (task_statements.csv:14595); Task 7076 'Install pressure-control devices onto wellheads' (task_statements.csv:14593); Task 7085 'Select fishing methods or tools for removing obstacles such as liners, broken casing, screens, or drill pipe' (task_statements.csv:14599); Task 20451 'Maintain and perform safety inspections on equipment and tools' (task_statements.csv:14589); Task 7083 'Prepare reports of services rendered, tools used, or time required, for billing purposes' (task_statements.csv:14592); Task 7075 'Drive truck-mounted units to well sites' (task_statements.csv:14596). Cleaning out wells, pressure control, recovering lost parts and reports are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: the technician of the crew."
+  },
+  {
+   "id": "PW-DISC-ee9d869e17deed3e",
+   "title": "Climate modeller",
+   "onetCode": "19-2021.00",
+   "onetTitle": "Atmospheric and Space Scientists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Climate Analyst' (job_titles.csv:8535), a policy analyst, and 'Climate Change Risk Assessor' (job_titles.csv:8395) under this code. Tasks read: Task 20208 'Develop or use mathematical or computer models for weather forecasting' (task_statements.csv:4555); Task 19755 'Analyze climate data sets, using techniques such as geophysical fluid dynamics, data assimilation, or numerical modeling' (task_statements.csv:4566); Task 20211 'Prepare scientific atmospheric or climate reports, articles, or texts' (task_statements.csv:4565); Task 20205 'Analyze historical climate information, such as precipitation or temperature records, to help predict future weather or climate trends' (task_statements.csv:4567). The queue gives no draft code. 19-2021.00 is taken because Task 20208 is developing computer models of weather. Narrower: climate over decades.",
+   "aliasRefused": "The anchor is mostly the weather forecaster, and none of the anchor's 27 task statements names scenarios or uncertainty. Joining air, ocean, ice and land in one model, running it for a century on a supercomputer, testing it against the past, giving the uncertainty and scaling results down to one country are the label's own duties."
+  }
+ ]
+}

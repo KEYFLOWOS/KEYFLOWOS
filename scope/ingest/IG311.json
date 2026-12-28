@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG311-INGEST",
+ "ingestBatch": "IG311",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG311",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ed07402fa1791ce1",
+   "title": "Home-based seamstress",
+   "onetCode": "51-6052.00",
+   "onetTitle": "Tailors, Dressmakers, and Custom Sewers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Seamstress' word for word under 51-6052.00 (job_titles.csv:39904), 51-6031.00 (job_titles.csv:39206), 51-6051.00 (job_titles.csv:39835). Tasks read: Task 12176 'Sew garments, using needles and thread or sewing machines' (task_statements.csv:16740); Task 12190 'Measure customers, using tape measures, and record measurements' (task_statements.csv:16742); Task 12175 'Fit and study garments on customers to determine required alterations' (task_statements.csv:16743); Task 12179 'Let out or take in seams in suits and other garments to improve fit' (task_statements.csv:16741); Task 12189 'Make garment style changes, such as tapering pant legs, narrowing lapels, and adding or removing padding' (task_statements.csv:16746). The queue gives no draft code. 51-6052.00 is taken because the seamstress at home sews for single customers.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The code covers sewing; the label adds a one-person business at home: finding customers, prices and deposits, buying cloth, work by the piece for a factory, and room and safety in the house."
+  },
+  {
+   "id": "PW-DISC-ed1115e1f31dc127",
+   "title": "Visual effects artist",
+   "onetCode": "27-1014.00",
+   "onetTitle": "Special Effects Artists and Animators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Visual Effects Artist (FX Artist)' under 27-1014.00 (job_titles.csv:14240) and 'VFX Artist (Visual Effects Artist)' under 27-1013.00, fine artists (job_titles.csv:14171). Tasks read: Task 6882 'Design complex graphics and animation, using independent judgment, creativity, and computer equipment' (task_statements.csv:7561); Task 6883 'Create two-dimensional and three-dimensional images depicting objects in motion or illustrating a process, using computer animation or modeling programs' (task_statements.csv:7564); Task 6884 'Make objects or characters appear lifelike by manipulating light, color, texture, shadow, and transparency, or manipulating static images to give the illusion of motion' (task_statements.csv:7565); Task 6893 'Participate in design and production of multimedia campaigns, handling budgeting and scheduling, and assisting with such responsibilities as production coordination, background design, and progress tracking' (task_statements.csv:7563); Task 6895 'Implement and maintain configuration control systems' (task_statements.csv:7567). The queue gives no draft code. 27-1014.00 is taken because its own title is Special Effects Artists and Animators. Exact."
+  }
+ ]
+}

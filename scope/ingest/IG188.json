@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG188-INGEST",
+ "ingestBatch": "IG188",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG188",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b7f4e108eb29d284",
+   "title": "Container repair technician",
+   "onetCode": "51-4121.00",
+   "onetTitle": "Welders, Cutters, Solderers, and Brazers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the repairer of rail wagons is 49-3043.00. Tasks read: Task 23582 'Weld components in flat, vertical, or overhead positions' (task_statements.csv:16388); Task 23584 'Examine workpieces for defects and measure workpieces with straightedges or templates to ensure conformance with specifications' (task_statements.csv:16387); Task 23594 'Prepare all material surfaces to be welded, ensuring that there is no loose or thick scale, slag, rust, moisture, grease, or other foreign matter' (task_statements.csv:16394); Task 23596 'Align and clamp workpieces together, using rules, squares, or hand tools, or position items in fixtures, jigs, or vises' (task_statements.csv:16395). The queue gives no draft code. Related, not narrower: the anchor welds any metal, and none of the anchor's 30 task statements names damage, floors or containers. Inspecting a shipping container against the trade's standard, pricing the repair, straightening or replacing panels, floor, doors and seals and proving it watertight and safe to lift is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-b7fbdcbc73e67860",
+   "title": "Community psychiatric nurse",
+   "onetCode": "29-1141.00",
+   "onetTitle": "Registered Nurses",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Psychiatric RN (Psychiatric Registered Nurse)' (job_titles.csv:16484), incumbent-reported, and 'Community Health Nurse' (job_titles.csv:16420) under this code; 29-1141.02 is the advanced practice nurse who also prescribes. Tasks read: Task 1841 'Record patients' medical information and vital signs' (task_statements.csv:8718); Task 20413 'Administer medications to patients and monitor patients for reactions or side effects' (task_statements.csv:8719); Task 1840 'Monitor, record, and report symptoms or changes in patients' conditions' (task_statements.csv:8721); Task 1843 'Consult and coordinate with healthcare team members to assess, plan, implement, or evaluate patient care plans' (task_statements.csv:8723); Task 1850 'Instruct individuals, families, or other groups on topics such as health education, disease prevention, or childbirth and develop health improvement programs' (task_statements.csv:8726). The queue gives no draft code. Narrower: mental health care in people's homes.",
+   "aliasRefused": "None of the anchor's 27 task statements names mental health; Task 1849 only looks at the home for health risks. Carrying a caseload, visiting at home, judging the risk of suicide or relapse, giving long-acting injections and working under mental health law are the label's own duties."
+  }
+ ]
+}

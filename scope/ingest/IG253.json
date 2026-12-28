@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG253-INGEST",
+ "ingestBatch": "IG253",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG253",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d4665145d9a051de",
+   "title": "Information architect",
+   "onetCode": "15-1243.00",
+   "onetTitle": "Database Architects",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Information Architect' word for word under 15-1243.00 (job_titles.csv:4779), 15-1252.00 (job_titles.csv:4952), 15-1299.08 (job_titles.csv:5456). Tasks read: Task 16108 'Develop data models for applications, metadata tables, views or related database structures' (task_statements.csv:2391); Task 16109 'Design databases to support business applications, ensuring system scalability, security, performance, and reliability' (task_statements.csv:2390); Task 21652 'Develop data model describing data elements and their use, following procedures and using pen, template or computer software' (task_statements.csv:2396); Task 16105 'Document and communicate database schemas, using accepted notations' (task_statements.csv:2395). The queue gives no draft code.",
+   "aliasRefused": "Ambiguous: the codes design data and systems, but the word also means the person who orders the content of a website so that people find it (15-1255.00). O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher)."
+  },
+  {
+   "id": "PW-DISC-d4cd49a0acdff160",
+   "title": "Fusion research engineer",
+   "onetCode": "17-2161.00",
+   "onetTitle": "Nuclear Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title: 'Research Engineer' is under many codes and nuclear engineers' tasks are about fission plants. Tasks read: Task 5384 'Design or develop nuclear equipment, such as reactor cores, radiation shielding, or associated instrumentation or control mechanisms' (task_statements.csv:3603); Task 20956 'Prepare technical reports of findings or recommendations, based on synthesized analyses of test results' (task_statements.csv:3611). The queue gives no draft code. 17-2161.00 is taken because its definition is the control and use of nuclear energy. Narrower: fusion.",
+   "aliasRefused": "None of the anchor's 20 task statements names plasma or magnets. Heating and holding plasma, magnets at very low temperature, materials under neutrons, breeding tritium, running experiments and reading their data are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG133-INGEST",
+ "ingestBatch": "IG133",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG133",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-7d9c061e3f5b768d",
+   "title": "Electoral registration officer",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its registration titles are about hospitals, hotels and schools (for example 'Registration Clerk' (job_titles.csv:24554)). Tasks read: Task 23270 'Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms' (task_statements.csv:12677); Task 23267 'Evaluate information on applications to verify completeness and accuracy and to determine whether applicants are qualified to obtain desired licenses' (task_statements.csv:12684); Task 23288 'Answer inquiries from the general public regarding judicial procedures, court appearances, trial dates, adjournments, outstanding warrants, summonses, subpoenas, witness fees, or payment of fines' (task_statements.csv:12675). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 29 task statements names voters or elections. Building and checking the voters' roll, visiting homes that did not answer, deciding objections and publishing the roll is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-7eecdbaf66f32272",
+   "title": "Landfill operator",
+   "onetCode": "47-2073.00",
+   "onetTitle": "Operating Engineers and Other Construction Equipment Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Sanitary Landfill Operator' (job_titles.csv:29086) under this code only. Tasks read: Task 9866 'Operate compactors, scrapers, or rollers to level, compact, or cover refuse at disposal grounds' (task_statements.csv:13927); Task 9859 'Operate tractors or bulldozers to perform such tasks as clearing land, mixing sludge, trimming backfills, or building roadways or parking lots' (task_statements.csv:13914); Task 9856 'Load and move dirt, rocks, equipment, or other materials, using trucks, crawler tractors, power cranes, shovels, graders, or related equipment' (task_statements.csv:13912); Task 9857 'Drive and maneuver equipment equipped with blades in successive passes over working areas to remove topsoil, vegetation, or rocks or to distribute and level earth or terrain' (task_statements.csv:13913); Task 9860 'Repair and maintain equipment, making emergency adjustments or assisting with major repairs as necessary' (task_statements.csv:13911). Task 9866 is levelling, compacting and covering refuse at the disposal ground. Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2073.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

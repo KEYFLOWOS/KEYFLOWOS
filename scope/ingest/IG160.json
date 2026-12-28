@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG160-INGEST",
+ "ingestBatch": "IG160",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG160",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a93cc4566301151a",
+   "title": "Hair colour specialist",
+   "onetCode": "39-5012.00",
+   "onetTitle": "Hairdressers, Hairstylists, and Cosmetologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Hair Colorist' (job_titles.csv:21514) under this code only. Tasks read: Task 639 'Bleach, dye, or tint hair, using applicator or brush' (task_statements.csv:11735); Task 637 'Analyze patrons' hair and other physical features to determine and recommend beauty treatment or suggest hair styles' (task_statements.csv:11739); Task 640 'Update and maintain customer information records, such as beauty services provided' (task_statements.csv:11738); Task 641 'Shampoo, rinse, condition, and dry hair and scalp or hairpieces with water, liquid soap, or other solutions' (task_statements.csv:11737); Task 638 'Schedule client appointments' (task_statements.csv:11734). Draft confirmed. Exact: the same work in American spelling.",
+   "candidate": {
+    "draftCanonicalCandidate": "39-5012.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a9d29591ac849d0b",
+   "title": "Rice farmer",
+   "onetCode": "11-9013.00",
+   "onetTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Farmer' under this code (job_titles.csv:1042), 45-2092.00 (job_titles.csv:26996) and 45-2093.00 (job_titles.csv:27239), the last two for workers; its rice title in the field is the worker, 'Rice Field Worker' (job_titles.csv:27129). Tasks read: Task 21394 'Direct crop production operations, such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting' (task_statements.csv:612); Task 21377 'Position and regulate plant irrigation systems, and program environmental and irrigation control computers' (task_statements.csv:595); Task 21385 'Analyze soil to determine types or quantities of fertilizer required for maximum crop production' (task_statements.csv:603); Task 21390 'Conduct inspections to determine crop maturity or condition or to detect disease or insect infestation' (task_statements.csv:608); Task 21383 'Negotiate with buyers for the sale, storage, or shipment of crops or livestock' (task_statements.csv:601). Tilling, planting, watering, feeding the soil, watching for pests, harvesting and selling are stated, so the label has no duties of its own. Draft confirmed. Narrower: rice.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9013.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

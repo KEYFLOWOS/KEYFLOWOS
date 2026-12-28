@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG138-INGEST",
+ "ingestBatch": "IG138",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG138",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-8d2bd6a40f92d072",
+   "title": "Software configuration manager",
+   "onetCode": "15-1211.00",
+   "onetTitle": "Computer Systems Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Configuration Manager' (job_titles.csv:4253) under this code only. Tasks read: Task 3473 'Train staff and users to work with computer systems and programs' (task_statements.csv:2213); Task 3469 'Consult with management to ensure agreement on system principles' (task_statements.csv:2210); Task 3472 'Determine computer software or hardware needed to set up or alter systems' (task_statements.csv:2215). Draft 15-1252.00 rejected: O*NET lists no configuration title there. Narrower: software.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1252.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "None of the anchor's 22 task statements names versions or releases. Keeping the record of every version, controlling who changes what, setting baselines, building releases and auditing them are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-8ee7a84ccc83df09",
+   "title": "Quality management auditor",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Management Systems Auditor' (job_titles.csv:3023) under 13-1111.00 and 'Quality Auditor' (job_titles.csv:44712) under 51-9061.00, who inspect products. Tasks read: Task 21461 'Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated' (task_statements.csv:1324); Task 21458 'Identify compliance issues that require follow-up or investigation' (task_statements.csv:1321); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21460 'Provide assistance to internal or external auditors in compliance reviews' (task_statements.csv:1323). Draft confirmed as the nearest certified code. Related, not narrower: Task 21461 checks that procedures are documented and carried out, but against law and firm policy. Planning an audit programme against a quality standard, sampling records, grading findings and following up corrective action are the label's own duties.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

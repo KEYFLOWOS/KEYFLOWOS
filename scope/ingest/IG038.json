@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG038-INGEST",
+ "ingestBatch": "IG038",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG038",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-115b08698852cc1a",
+   "title": "Insurance intermediary registration officer",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET has no such title; the nearest is 'License Examiner' (job_titles.csv:2511) under this code only, incumbent-reported. Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21452 'Issue licenses to individuals meeting standards' (task_statements.csv:1315); Task 21453 'Collect fees for licenses' (task_statements.csv:1316); Task 21448 'Advise licensees or other individuals or groups concerning licensing, permit, or passport regulations' (task_statements.csv:1311); Task 21457 'Prepare correspondence to inform concerned parties of licensing decisions or appeals processes' (task_statements.csv:1320); Task 21455 'Visit establishments to verify that valid licenses or permits are displayed and that licensing standards are being upheld' (task_statements.csv:1318). Judging applications, issuing the licence, taking the fee, writing the decision and checking the holder later are all stated tasks, so the label has no duties of its own. Draft confirmed. Narrower: agents and brokers in insurance.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-11b89550c861b393",
+   "title": "Data protection impact assessment specialist",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Privacy Officer' (job_titles.csv:2103), a manager. Tasks read: Task 21458 'Identify compliance issues that require follow-up or investigation' (task_statements.csv:1321); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21461 'Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated' (task_statements.csv:1324); Task 21459 'Keep informed regarding pending industry changes, trends, or best practices' (task_statements.csv:1322). Draft confirmed as the nearest certified specialist code. Related, not narrower: mapping how personal data is used, weighing the risk to people and agreeing safeguards before a project starts is the whole of this label, and none of the anchor's 16 task statements names data or privacy.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

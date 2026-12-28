@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG256-INGEST",
+ "ingestBatch": "IG256",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG256",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d5b7731d96a672a6",
+   "title": "Business intelligence developer",
+   "onetCode": "15-2051.01",
+   "onetTitle": "Business Intelligence Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Business Intelligence Specialist (BI Specialist)' (job_titles.csv:5683) under this code and 'Business Intelligence Engineer' here (job_titles.csv:5682) and in 13-1071.00 (job_titles.csv:2747). Tasks read: Task 16144 'Create business intelligence tools or systems, including design of related databases, spreadsheets, or outputs' (task_statements.csv:2922); Task 16150 'Generate standard or custom reports summarizing business, financial, or economic data for review by executives, managers, clients, and other stakeholders' (task_statements.csv:2916); Task 16139 'Maintain or update business intelligence tools, databases, dashboards, systems, or methods' (task_statements.csv:2917); Task 16142 'Document specifications for business intelligence or information technology reports, dashboards, or other outputs' (task_statements.csv:2921); Task 16145 'Conduct or coordinate tests to ensure that intelligence is consistent with defined needs' (task_statements.csv:2925); Task 16134 'Provide technical support for existing reports, dashboards, or other tools' (task_statements.csv:2919). The queue gives no draft code. Exact: creating, testing, documenting and supporting reports and tools are stated."
+  },
+  {
+   "id": "PW-DISC-d64844a56facc582",
+   "title": "Mechatronics engineer",
+   "onetCode": "17-2199.05",
+   "onetTitle": "Mechatronics Engineers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Mechatronics Engineer' (job_titles.csv:6929) under this code, and it is the code's own title; the only other code is 17-2199.08 Robotics Engineers (job_titles.csv:6996). Tasks read: Task 16474 'Design engineering systems for the automation of industrial tasks' (task_statements.csv:3669); Task 16482 'Design advanced precision equipment for accurate or controlled applications' (task_statements.csv:3668); Task 16471 'Research, select, or apply sensors, communication technologies, or control devices for motion control, position sensing, pressure sensing, or electronic communication' (task_statements.csv:3673); Task 16483 'Apply mechatronic or automated solutions to the transfer of materials, components, or finished goods' (task_statements.csv:3674); Task 16470 'Implement or test design solutions' (task_statements.csv:3670). The queue gives no draft code. Exact."
+  }
+ ]
+}

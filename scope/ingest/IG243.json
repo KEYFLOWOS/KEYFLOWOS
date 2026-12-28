@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG243-INGEST",
+ "ingestBatch": "IG243",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG243",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d0145e7996d6e33f",
+   "title": "Welding instructor",
+   "onetCode": "25-1194.00",
+   "onetTitle": "Career/Technical Education Teachers, Postsecondary",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Welding Instructor' under 25-1194.00 after school (job_titles.csv:12721) and 25-2032.00 secondary school (job_titles.csv:13095), both incumbent-reported. Tasks read: Task 6445 'Supervise and monitor students' use of tools and equipment' (task_statements.csv:6708); Task 6447 'Present lectures and conduct discussions to increase students' knowledge and competence using visual aids, such as graphs, charts, videotapes, and slides' (task_statements.csv:6707); Task 6448 'Administer oral, written, or performance tests to measure progress and to evaluate training effectiveness' (task_statements.csv:6709); Task 6446 'Observe and evaluate students' work to determine progress, provide feedback, and make suggestions for improvement' (task_statements.csv:6706); Task 6454 'Develop curricula and plan course content and methods of instruction' (task_statements.csv:6712). The queue gives no draft code. 25-1194.00 is taken because welders usually train after school.",
+   "aliasRefused": "The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). None of the anchor's 20 task statements names welding. Showing each process and position, safety with arc, gas and fumes, cutting and bending test pieces and preparing for a welder's certificate are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-d038ca250906653a",
+   "title": "Shoe maker",
+   "onetCode": "51-6041.00",
+   "onetTitle": "Shoe and Leather Workers and Repairers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Shoe Maker' under 51-6041.00 the craft worker (job_titles.csv:39355) and 51-6042.00 the machine operator (job_titles.csv:39663), both incumbent-reported. Tasks read: Task 14062 'Cut out parts, following patterns or outlines, using knives, shears, scissors, or machine presses' (task_statements.csv:16683); Task 14064 'Align and stitch or glue materials such as fabric, fleece, leather, or wood, to join parts' (task_statements.csv:16686); Task 14067 'Dress and otherwise finish boots or shoes, as by trimming the edges of new soles and heels to the shoe shape' (task_statements.csv:16690); Task 14069 'Attach insoles to shoe lasts, affix shoe uppers, and apply heels and outsoles' (task_statements.csv:16691); Task 14087 'Prepare inserts, heel pads, and lifts from casts of customers' feet' (task_statements.csv:16689). The queue gives no draft code. 51-6041.00 is taken as the usual meaning.",
+   "aliasRefused": "Ambiguous between the craft worker and the factory operator, both reported by people in the job. The dossier must say which it is; measuring the foot, making the last, choosing leather and fitting the customer belong to the craft."
+  }
+ ]
+}

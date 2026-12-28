@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG211-INGEST",
+ "ingestBatch": "IG211",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG211",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c219746ef2913d82",
+   "title": "Flight operations officer",
+   "onetCode": "53-2022.00",
+   "onetTitle": "Airfield Operations Specialists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Flight Dispatcher' under 53-2021.00 (job_titles.csv:50263) and 'Flight Operations Specialist' under this code (job_titles.csv:50296) and three residual ones. Tasks read: Task 10621 'Coordinate communications between air traffic control and maintenance personnel' (task_statements.csv:18097); Task 23941 'Initiate or conduct airport-wide coordination of snow removal on runways and taxiways' (task_statements.csv:18095); Task 10616 'Monitor the arrival, parking, refueling, loading, and departure of all aircraft' (task_statements.csv:18100). The queue gives no draft code. Related, not narrower: the anchor runs the airfield and only passes on flight plan and weather information (Tasks 10624, 10630); none of the anchor's 27 task statements names load, fuel or diversion. Choosing the route, weighing weather, fuel and load, sharing with the captain the decision to go, following the flight and helping when it must divert is this label's whole job, licensed in many countries."
+  },
+  {
+   "id": "PW-DISC-c24a81586d7eac40",
+   "title": "Crisis hotline worker",
+   "onetCode": "21-1023.00",
+   "onetTitle": "Mental Health and Substance Abuse Social Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Crisis Worker' (job_titles.csv:10397) under this code only and 'Crisis Intervention Specialist' (job_titles.csv:10396). Tasks read: Task 273 'Counsel clients in individual or group sessions to assist them in dealing with substance abuse, mental or physical illness, poverty, unemployment, or physical abuse' (task_statements.csv:5603); Task 18487 'Interview clients, review records, conduct assessments, or confer with other professionals to evaluate the mental or physical condition of clients or patients' (task_statements.csv:5606); Task 277 'Refer patient, client, or family to community resources for housing or treatment to assist in recovery from mental or physical illness, following through to ensure service efficacy' (task_statements.csv:5613). The queue gives no draft code. Narrower: help by telephone or message.",
+   "aliasRefused": "None of the anchor's 13 task statements names calls or suicide. Listening to a stranger, judging within minutes whether life is in danger, agreeing a safety plan, sending help, handling abusive calls and looking after oneself afterwards are the label's own duties; many who do it are trained volunteers, not social workers."
+  }
+ ]
+}

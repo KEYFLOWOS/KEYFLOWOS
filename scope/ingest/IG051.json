@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG051-INGEST",
+ "ingestBatch": "IG051",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG051",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-19db7131117e5a70",
+   "title": "Electricity distribution dispatcher",
+   "onetCode": "51-8012.00",
+   "onetTitle": "Power Distributors and Dispatchers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Power System Dispatcher' (job_titles.csv:41894) and 'Distribution Operator' (job_titles.csv:41883) under this code. Tasks read: Task 12302 'Coordinate with engineers, planners, field personnel, or other utility workers to provide information such as clearances, switching orders, or distribution process changes' (task_statements.csv:17040); Task 12299 'Respond to emergencies, such as transformer or transmission line failures, and route current around affected areas' (task_statements.csv:17041); Task 12301 'Control, monitor, or operate equipment that regulates or distributes electricity or steam, using data obtained from instruments or computers' (task_statements.csv:17042); Task 12304 'Distribute or regulate the flow of power between entities, such as generating stations, substations, distribution lines, or users, keeping track of the status of circuits or connections' (task_statements.csv:17044); Task 12300 'Prepare switching orders that will isolate work areas without causing power outages, referring to drawings of power systems' (task_statements.csv:17046). Controlling the network, switching and answering faults are the anchor's work, so the label has no duties of its own. Draft confirmed. Narrower: electricity distribution, not steam or transmission.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-8012.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-19ee26822fe967cb",
+   "title": "Operations director",
+   "onetCode": "11-1021.00",
+   "onetTitle": "General and Operations Managers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Operations Director' word for word under 11-1021.00 (job_titles.csv:141, incumbent-reported, sample_of_reported_titles.csv:27), 11-3071.00 Transportation, Storage, and Distribution Managers (job_titles.csv:833) and 27-2012.05 Media Technical Directors/Managers (job_titles.csv:14716). Tasks read: Task 20699 'Review financial statements, sales or activity reports, or other performance data to measure productivity or goal achievement or to identify areas needing cost reduction or program improvement' (task_statements.csv:51); Task 933 'Direct and coordinate activities of businesses or departments concerned with the production, pricing, sales, or distribution of products' (task_statements.csv:52); Task 20700 'Direct administrative activities directly related to making products or providing services' (task_statements.csv:53); Task 20703 'Direct or coordinate financial or budget activities to fund operations, maximize investments, or increase efficiency' (task_statements.csv:55); Task 20706 'Plan or direct activities, such as sales promotions, that require coordination with other department managers' (task_statements.csv:56). Draft confirmed: directing operations across departments is this code's work.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-1021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher), and 'Chief Operating Officer (COO)' (job_titles.csv:20) is under 11-1011.00. The dossier must settle the level and the kind of operations."
+  }
+ ]
+}

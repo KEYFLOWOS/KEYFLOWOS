@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG149-INGEST",
+ "ingestBatch": "IG149",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG149",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a17511e4dcac88d9",
+   "title": "Roster coordinator",
+   "onetCode": "43-5061.00",
+   "onetTitle": "Production, Planning, and Expediting Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Crew Scheduler' (job_titles.csv:25341) under this code and 'Personnel Scheduler' (job_titles.csv:23965) under 43-3051.00. Tasks read: Task 11377 'Compile and prepare documentation related to production sequences, transportation, personnel schedules, or purchase, maintenance, or repair orders' (task_statements.csv:13122); Task 11363 'Review documents, such as production schedules, work orders, or staffing tables, to determine personnel or materials requirements or material priorities' (task_statements.csv:13114); Task 11365 'Revise production schedules when required due to design changes, labor or material shortages, backlogs, or other interruptions, collaborating with management, marketing, sales, production, or engineering' (task_statements.csv:13113). Draft confirmed. Related, not narrower: the anchor plans goods and only touches staff through personnel schedules (Task 11377). Building the shift pattern, matching skills and working-time rules, filling gaps when someone is ill and handling swaps and leave is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-5061.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a1ae8088c1fc5934",
+   "title": "Audio mastering engineer",
+   "onetCode": "27-4014.00",
+   "onetTitle": "Sound Engineering Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Mastering Engineer' (job_titles.csv:15760) under this code only, incumbent-reported (sample_of_reported_titles.csv:3275). Tasks read: Task 7726 'Synchronize and equalize prerecorded dialogue, music, and sound effects with visual action of motion pictures or television productions, using control consoles' (task_statements.csv:8216); Task 7728 'Reproduce and duplicate sound recordings from original recording media, using sound editing and duplication equipment' (task_statements.csv:8217); Task 7725 'Mix and edit voices, music, and taped sound effects for live performances and for prerecorded events, using sound mixing boards' (task_statements.csv:8213); Task 7720 'Confer with producers, performers, and others to determine and achieve the desired sound for a production, such as a musical recording or a film' (task_statements.csv:8206); Task 18661 'Convert video and audio recordings into digital formats for editing or archiving' (task_statements.csv:8218). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-4014.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

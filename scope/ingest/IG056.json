@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG056-INGEST",
+ "ingestBatch": "IG056",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG056",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1bad865c9d2dc8cd",
+   "title": "Securities broker",
+   "onetCode": "41-3031.00",
+   "onetTitle": "Securities, Commodities, and Financial Services Sales Agents",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Stock Broker' (job_titles.csv:22707) and 'Broker' (job_titles.csv:22628) under this code; 'Broker' under customs and real estate codes is another trade. Tasks read: Task 23196 'Buy or sell stocks, bonds, commodity futures, foreign currencies, or other securities on behalf of investment dealers' (task_statements.csv:12185); Task 23192 'Make bids or offers to buy or sell securities' (task_statements.csv:12181); Task 23194 'Agree on buying or selling prices at optimal levels for clients' (task_statements.csv:12183); Task 23193 'Monitor markets or positions' (task_statements.csv:12182); Task 23197 'Complete sales order tickets and submit for processing of client-requested transactions' (task_statements.csv:12186). Draft confirmed. Exact: buying and selling securities for clients is the code's main work.",
+   "candidate": {
+    "draftCanonicalCandidate": "41-3031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1bcd0807df86fff9",
+   "title": "Electrical protection engineer",
+   "onetCode": "17-2071.00",
+   "onetTitle": "Electrical Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Protection Engineer' (job_titles.csv:6241) under this code. Tasks read: Task 1348 'Design, implement, maintain, or improve electrical instruments, equipment, facilities, components, products, or systems for commercial, industrial, or domestic purposes' (task_statements.csv:3231); Task 1351 'Perform detailed calculations to compute and establish manufacturing, construction, or installation standards or specifications' (task_statements.csv:3234); Task 1349 'Operate computer-assisted engineering or design software or equipment to perform engineering tasks' (task_statements.csv:3235). Draft confirmed. Narrower: protection of power networks and plant.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-2071.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Setting and testing protective relays, fault studies and working out why a circuit tripped are the label's own duties. None of the anchor's 22 task statements names protection, relays or faults."
+  }
+ ]
+}

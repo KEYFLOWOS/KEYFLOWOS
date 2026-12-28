@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG180-INGEST",
+ "ingestBatch": "IG180",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG180",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b4cbd6d0d2d2ee27",
+   "title": "Immunologist",
+   "onetCode": "29-1229.01",
+   "onetTitle": "Allergists and Immunologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Immunologist' (job_titles.csv:17081) under this code, incumbent-reported (sample_of_reported_titles.csv:3677), and it is in the code's own title; the other codes are residual: 29-1229.00 (job_titles.csv:17011), 29-1299.00 (job_titles.csv:17328). Tasks read: Task 17076 'Diagnose or treat allergic or immunologic conditions' (task_statements.csv:9177); Task 17068 'Order or perform diagnostic tests such as skin pricks and intradermal, patch, or delayed hypersensitivity tests' (task_statements.csv:9179); Task 17070 'Interpret diagnostic test results to make appropriate differential diagnoses' (task_statements.csv:9181); Task 17071 'Develop individualized treatment plans for patients, considering patient preferences, clinical data, or the risks and benefits of therapies' (task_statements.csv:9183); Task 17074 'Provide therapies, such as allergen immunotherapy or immunoglobin therapy, to treat immune conditions' (task_statements.csv:9184). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-b4ed9d3715c1bde8",
+   "title": "Shipwright",
+   "onetCode": "47-2031.00",
+   "onetTitle": "Carpenters",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Ship Carpenter' (job_titles.csv:28481) under this code only and 'Wood Boat Builder' (job_titles.csv:28510); 'Shipwright Helper' (job_titles.csv:29828) is a carpenter's helper. Tasks read: Task 23432 'Measure and mark cutting lines on materials, using a ruler, pencil, chalk, and marking gauge' (task_statements.csv:13708); Task 23433 'Shape or cut materials to specified measurements, using hand tools, machines, or power saws' (task_statements.csv:13710); Task 23446 'Remove damaged or defective parts or sections of structures and repair or replace, using hand tools' (task_statements.csv:13716); Task 23435 'Verify trueness of structure, using plumb bob and level' (task_statements.csv:13713). The queue gives no draft code. A shipwright is a ship's carpenter.",
+   "aliasRefused": "None of the anchor's 29 task statements names ships. Laying out and fairing a hull, bending frames and planks, caulking it watertight, repairing it on a slipway and working in metal and laminates as well as wood are the label's own craft."
+  }
+ ]
+}

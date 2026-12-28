@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG029-INGEST",
+ "ingestBatch": "IG029",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG029",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0dcde23e702ff6d2",
+   "title": "Exam invigilator",
+   "onetCode": "25-9044.00",
+   "onetTitle": "Teaching Assistants, Postsecondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Exam Proctor' (job_titles.csv:13977) under this code, 'Exam Proctor (Examination Proctor)' (job_titles.csv:13908) under 25-9042.00 and 'Examination Proctor' (job_titles.csv:26132) under 43-9061.00; proctor is the American word for invigilator. Tasks read: Task 10960 'Prepare or proctor examinations' (task_statements.csv:7487); and in 25-9042.00 Task 22462 'Distribute tests and homework assignments and collect them when they are completed' (task_statements.csv:7449). Draft confirmed. Narrower: one task of a teaching assistant.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-9044.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET puts the title under three codes that are not residual (LC-D69 pattern MULTI). The anchor is mostly teaching and grading; only Task 10960 is invigilation. Checking identity, seating, timing and reporting misconduct are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-0e726d663218d515",
+   "title": "Banking complaints officer",
+   "onetCode": "43-4051.00",
+   "onetTitle": "Customer Service Representatives",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Complaints Clerk' (job_titles.csv:24293) and 'Complaints Adjuster' (job_titles.csv:24292) under this code. Tasks read: Task 2579 'Resolve customers' service or billing complaints by performing activities such as exchanging merchandise, refunding money, or adjusting bills' (task_statements.csv:12724); Task 2585 'Obtain and examine all relevant information to assess validity of complaints and to determine possible causes, such as extreme weather conditions that could increase utility bills' (task_statements.csv:12728); Task 2581 'Contact customers to respond to inquiries or to notify them of claim investigation results or any planned adjustments' (task_statements.csv:12720); Task 2582 'Refer unresolved customer grievances to designated departments for further investigation' (task_statements.csv:12723). Draft confirmed. Narrower: complaints to a bank.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4051.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Task 2582 has the anchor pass unresolved complaints to a designated department for further investigation. This label is that department: investigating the case, deciding the outcome and redress, and writing the final reply are its own duties."
+  }
+ ]
+}

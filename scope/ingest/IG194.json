@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG194-INGEST",
+ "ingestBatch": "IG194",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG194",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bb4d0225f840a6ce",
+   "title": "Street food vendor",
+   "onetCode": "41-9091.00",
+   "onetTitle": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Street Vendor' (job_titles.csv:23286) under this code only, incumbent-reported; 'Food Cart Attendant' (job_titles.csv:20197) serves food outside restaurants. Tasks read: Task 13233 'Explain products or services and prices and demonstrate use of products' (task_statements.csv:12418); Task 13231 'Deliver merchandise and collect payment' (task_statements.csv:12420); Task 13237 'Circulate among potential customers or travel by foot, truck, automobile, or bicycle to deliver or sell merchandise or services' (task_statements.csv:12425); Task 13241 'Set up and display sample merchandise at parties or stands' (task_statements.csv:12427). The queue gives no draft code. Narrower: food cooked and sold in the street.",
+   "aliasRefused": "None of the anchor's 12 task statements names food or a licence. Buying fresh stock each day, cooking at the stall, keeping food at a safe temperature, clean water and waste, the food permit and the pitch are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-bbaa7a32c1f2ce92",
+   "title": "Gas distribution technician",
+   "onetCode": "49-9012.00",
+   "onetTitle": "Control and Valve Installers and Repairers, Except Mechanical Door",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Gas Technician' (job_titles.csv:32571) under this code and 49-9031.00 Home Appliance Repairers (job_titles.csv:32709); 'Gas Distribution Engineer' (job_titles.csv:6832) is an engineer and 'Gas Main Fitter' (job_titles.csv:29456) a pipefitter. Tasks read: Task 11794 'Install, inspect and test electric meters, relays, and power sources to detect causes of malfunctions and inaccuracies, using hand tools and testing equipment' (task_statements.csv:15340); Task 11784 'Install regulators and related equipment such as gas meters, odorization units, and gas pressure telemetering equipment' (task_statements.csv:15345); Task 11783 'Test valves and regulators for leaks and accurate temperature and pressure settings, using precision testing equipment' (task_statements.csv:15341); Task 11774 'Turn meters on or off to establish or close service' (task_statements.csv:15343); Task 11785 'Shut off service and notify repair crews when major repairs are required, such as the replacement of underground pipes or wiring' (task_statements.csv:15344). The queue gives no draft code. Narrower: the gas network.",
+   "aliasRefused": "The titles are spread over codes, and none of the anchor's 32 task statements names gas mains or emergencies. Finding and repairing leaks in buried mains, answering a smell-of-gas call at any hour, guarding pipes against corrosion, marking them before others dig and joining plastic pipe are the label's own duties."
+  }
+ ]
+}

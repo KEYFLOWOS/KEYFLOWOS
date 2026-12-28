@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG242-INGEST",
+ "ingestBatch": "IG242",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG242",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-cf94d34a3005cf20",
+   "title": "Infection prevention nurse",
+   "onetCode": "19-1041.00",
+   "onetTitle": "Epidemiologists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Infection Control Nurse (ICN)' (job_titles.csv:8277) and 'Infection Preventionist (IP)' (job_titles.csv:8283) under this code and 'Infection Control Nurse' (job_titles.csv:16444) under 29-1141.00. Tasks read: Task 15215 'Monitor and report incidents of infectious diseases to local and state health agencies' (task_statements.csv:4496); Task 15217 'Educate healthcare workers, patients, and the public about infectious and communicable diseases, including disease transmission and prevention' (task_statements.csv:4495); Task 5422 'Investigate diseases or parasites to determine cause and risk factors, progress, life cycle, or mode of transmission' (task_statements.csv:4494). The queue gives no draft code. Narrower: a nurse inside one hospital.",
+   "aliasRefused": "Ambiguous between the epidemiologist's code and the registered nurse's code. None of the anchor's 16 task statements names a hospital's daily practice. Watching hand washing and cleaning on the wards, deciding who is isolated, tracing an outbreak ward by ward and training staff are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-cfc67dc72ec46006",
+   "title": "Insurance policy administrator",
+   "onetCode": "43-9041.00",
+   "onetTitle": "Insurance Claims and Policy Processing Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Insurance Policy Issue Clerk' (job_titles.csv:26012) under this code only. Tasks read: Task 23319 'Process and record new insurance policies and claims' (task_statements.csv:13292); Task 23317 'Contact insured or other involved persons to obtain missing information' (task_statements.csv:13290); Task 23318 'Review insurance policy to determine coverage' (task_statements.csv:13291); Task 23320 'Organize or work with detailed office or warehouse records, using computers to enter, access, search or retrieve data' (task_statements.csv:13293); Task 23321 'Provide customer service, such as limited instructions on proceeding with claims or referrals to auto repair facilities or local contractors' (task_statements.csv:13294). The queue gives no draft code. Exact: issuing policies, keeping them up to date and answering questions are stated, and the code's definition names modifications to existing policies."
+  }
+ ]
+}

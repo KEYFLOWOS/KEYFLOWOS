@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG063-INGEST",
+ "ingestBatch": "IG063",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG063",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1e0a6cd3cec6bb2e",
+   "title": "Location manager",
+   "onetCode": "27-2012.00",
+   "onetTitle": "Producers and Directors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Location Manager' only for farms, funeral homes and a residual code (job_titles.csv:1063, 1828, 3389), none of them film. Tasks read: Task 22536 'Choose settings and locations for films and determine how scenes will be shot in these settings' (task_statements.csv:7751); Task 22529 'Perform administrative duties, such as preparing operational reports, distributing rehearsal call sheets and script copies, and arranging for rehearsal quarters' (task_statements.csv:7754); Task 22532 'Perform management activities, such as budgeting, scheduling, planning, and marketing' (task_statements.csv:7738). Draft confirmed from the label's film and broadcast sense. Related, not narrower: finding places, agreeing terms with owners, getting permits, and looking after access, parking and neighbours is the label's own work, and in the anchor's 30 task statements the location is only chosen (Task 22536).",
+   "candidate": {
+    "draftCanonicalCandidate": "27-2012.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-1eb20b16a688bff2",
+   "title": "Roadside mechanic",
+   "onetCode": "49-3023.00",
+   "onetTitle": "Automotive Service Technicians and Mechanics",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no roadside title; the nearest is 'Auto Service Mechanic (Automotive Service Mechanic)' (job_titles.csv:32078) under this code. Tasks read: Task 23523 'Inspect vehicles for damage and record findings so that necessary repairs can be made' (task_statements.csv:15104); Task 23524 'Test and adjust repaired systems to meet manufacturers' performance specifications' (task_statements.csv:15102); Task 23525 'Repair, reline, replace, and adjust brakes' (task_statements.csv:15106); Task 23542 'Change spark plugs, fuel filters, air filters, and batteries in hybrid electric vehicles' (task_statements.csv:15123). Draft confirmed. Narrower: repairs at the roadside.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-3023.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Taking the call, reaching the vehicle, making the scene safe, getting the car going again and recovering it when it cannot be repaired are the label's own duties. None of the anchor's 30 task statements names a breakdown, a road scene or towing."
+  }
+ ]
+}

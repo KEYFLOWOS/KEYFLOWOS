@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG229-INGEST",
+ "ingestBatch": "IG229",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG229",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ca268586a35c3065",
+   "title": "Parliamentary clerk",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; 'Municipal Clerk' (job_titles.csv:24192), incumbent-reported, is the nearest. The same anchor as Legislative clerk (IG204). Tasks read: Task 23295 'Plan or direct the maintenance, filing, safekeeping, or computerization of all municipal documents' (task_statements.csv:12672); Task 23283 'Perform general office duties, such as taking or transcribing dictation, typing or proofreading correspondence, distributing or filing official forms, or scheduling appointments' (task_statements.csv:12676); Task 23285 'Respond to requests for information from the public, other municipalities, state officials, or state and federal legislative offices' (task_statements.csv:12680). The queue gives no draft code. Related, not narrower: the anchor serves courts, towns and licence offices, and none of the anchor's 29 task statements names a parliament. Advising the Speaker on procedure, the order paper, questions and motions, serving committees, minutes and the official text of laws is this label's whole job. It may be one dossier with Legislative clerk."
+  },
+  {
+   "id": "PW-DISC-ca3b58e3d6116fee",
+   "title": "Hazardous materials response technician",
+   "onetCode": "47-4041.00",
+   "onetTitle": "Hazardous Materials Removal Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Hazmat Technician (Hazardous Materials Technician)' (job_titles.csv:30144), incumbent-reported, and 'Hazardous Materials Technician (Hazardous Materials Tech)' (job_titles.csv:9414) under 19-4042.00. Tasks read: Task 11584 'Comply with prescribed safety procedures or federal laws regulating waste disposal methods' (task_statements.csv:14438); Task 20797 'Prepare hazardous material for removal or storage' (task_statements.csv:14437); Task 20796 'Build containment areas prior to beginning abatement or decontamination work' (task_statements.csv:14436); Task 11589 'Clean contaminated equipment or areas for reuse, using detergents or solvents, sandblasters, filter pumps, or steam cleaners' (task_statements.csv:14440); Task 11587 'Operate machines or equipment to remove, package, store, or transport loads of waste materials' (task_statements.csv:14442). The queue gives no draft code. Narrower: emergencies.",
+   "aliasRefused": "The anchor plans the removal of asbestos, lead and waste, and only Task 19872 speaks of emergencies, for the cleaning afterwards; none of the anchor's 19 task statements names a leak or people in danger. Naming an unknown substance, setting zones, stopping a leak in a full suit, decontaminating people and working under the fire service's command are the label's own duties."
+  }
+ ]
+}

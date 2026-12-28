@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG259-INGEST",
+ "ingestBatch": "IG259",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG259",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d73a81d0e19f5a76",
+   "title": "CNC operator",
+   "onetCode": "51-9161.00",
+   "onetTitle": "Computer Numerically Controlled Tool Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'CNC Operator (Computer Numerical Control Operator)' (job_titles.csv:46053) under this code, incumbent-reported, and the code's own title is Computer Numerically Controlled Tool Operators; the other codes are 51-4061.00 (job_titles.csv:37129), 51-9162.00 (job_titles.csv:46102): moulders and the programmers of the same machines. Tasks read: Task 11944 'Set up and operate computer-controlled machines or robots to perform one or more machine functions on metal or plastic workpieces' (task_statements.csv:17665); Task 11946 'Review program specifications or blueprints to determine and set machine operations and sequencing, finished workpiece dimensions, or numerical control sequences' (task_statements.csv:17667); Task 11934 'Mount, install, align, and secure tools, attachments, fixtures, and workpieces on machines, using hand tools and precision measuring instruments' (task_statements.csv:17666); Task 11932 'Measure dimensions of finished workpieces to ensure conformance to specifications, using precision measuring instruments, templates, and fixtures' (task_statements.csv:17664); Task 11935 'Listen to machines during operation to detect sounds such as those made by dull cutting tools or excessive vibration, and adjust machines to compensate for problems' (task_statements.csv:17669); Task 11933 'Remove and replace dull cutting tools' (task_statements.csv:17673). The queue gives no draft code. Exact by the code's own title, which settles it over the pattern MULTI."
+  },
+  {
+   "id": "PW-DISC-d7a2bf0a63418a20",
+   "title": "Apprenticeship coordinator",
+   "onetCode": "13-1151.00",
+   "onetTitle": "Training and Development Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Apprenticeship and Training Representative' (job_titles.csv:3160) under this code and 'Apprenticeship Consultant' under 11-3131.00 (job_titles.csv:974). Tasks read: Task 98 'Monitor, evaluate, or record training activities or program effectiveness' (task_statements.csv:1720); Task 20475 'Obtain, organize, or develop training procedure manuals, guides, or course materials, such as handouts or visual materials' (task_statements.csv:1716); Task 103 'Assess training needs through surveys, interviews with employees, focus groups, or consultation with managers, instructors, or customer representatives' (task_statements.csv:1719); Task 20474 'Design, plan, organize, or direct orientation and training programs for employees or customers' (task_statements.csv:1721). The queue gives no draft code. Narrower: apprenticeships.",
+   "aliasRefused": "The titles are split over two codes, and none of the anchor's 20 task statements names apprentices. Finding employers, matching and signing up apprentices, the contract and wage rules, visits at work, records of hours and skills, and help when a placement goes wrong are the label's own duties."
+  }
+ ]
+}

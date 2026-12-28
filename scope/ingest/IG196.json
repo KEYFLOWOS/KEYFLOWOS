@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG196-INGEST",
+ "ingestBatch": "IG196",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG196",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bcd58d6f594b9e40",
+   "title": "Entomology technician",
+   "onetCode": "19-4021.00",
+   "onetTitle": "Biological Technicians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's nearest title is 'Insect Research Technician (Insect Research Tech)' (job_titles.csv:9161) under this code only (19-4012.00, farm science). Tasks read: Task 3741 'Conduct research, or assist in the conduct of research, including the collection of information and samples, such as blood, water, soil, plants and animals' (task_statements.csv:5147); Task 3739 'Isolate, identify and prepare specimens for examination' (task_statements.csv:5151); Task 3749 'Monitor and observe experiments, recording production and test data for evaluation by research personnel' (task_statements.csv:5148); Task 3737 'Keep detailed logs of all work-related activities' (task_statements.csv:5153). The queue gives no draft code. 19-4021.00 is taken because the label is not limited to farming. Narrower: insects.",
+   "aliasRefused": "The nearest title is under another code, and none of the anchor's 18 task statements names insects. Setting traps, rearing colonies, pinning and naming specimens, keeping the collection and testing insects for disease or resistance are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-bd156e0a3f95d4ef",
+   "title": "Marketplace operations specialist",
+   "onetCode": "13-1199.06",
+   "onetTitle": "Online Merchants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Marketplace Manager' (job_titles.csv:3517) under this code only. Tasks read: Task 15718 'Fill customer orders by packaging sold items and documentation for direct shipping or by transferring orders to manufacturers or third-party distributors' (task_statements.csv:1819); Task 15710 'Create, manage, or automate orders or invoices, using order management or invoicing software' (task_statements.csv:1821); Task 15707 'Determine and set product prices' (task_statements.csv:1825); Task 15728 'Correspond with online customers via electronic mail, telephone, or other electronic messaging to address questions or complaints about products, policies, or shipping methods' (task_statements.csv:1823). The queue gives no draft code. Narrower: selling on, or running, a marketplace of many sellers.",
+   "aliasRefused": "Ambiguous between a seller's staff and the platform's own staff, and none of the anchor's 34 task statements names other sellers. Checking and approving sellers, listing rules, fees and payouts, disputes between buyer and seller and removing false goods are the label's own duties."
+  }
+ ]
+}

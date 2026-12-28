@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG354-INGEST",
+ "ingestBatch": "IG354",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG354",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fddc3535be9a51e9",
+   "title": "Marine radio operator",
+   "onetCode": "43-5031.00",
+   "onetTitle": "Public Safety Telecommunicators",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Radio Operator' (job_titles.csv:23629) under a residual code, and no marine one. Tasks read: Task 2710 'Relay information and messages to and from emergency sites, to law enforcement agencies, and to all other individuals or groups requiring notification' (task_statements.csv:13017); Task 2715 'Monitor various radio frequencies, such as those used by public works departments, school security, and civil defense, to stay apprised of developing situations' (task_statements.csv:13019); Task 2706 'Record details of calls, dispatches, and messages' (task_statements.csv:13018). The queue gives no draft code. Related, not narrower: the anchor answers emergency calls on land, and none of the anchor's 18 task statements names ships. Listening day and night on the distress channels, calls between ship and shore, weather and danger warnings, set forms of speech, starting a rescue with the coastguard, the radio log, licence and repair of the sets is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-fe029e64937c2e5e",
+   "title": "Sanitation worker",
+   "onetCode": "53-7081.00",
+   "onetTitle": "Refuse and Recyclable Material Collectors",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Sanitation Worker' under 37-2011.00 (job_titles.csv:20528), 51-9192.00, incumbent-reported (job_titles.csv:46329), 53-7061.00 (job_titles.csv:51963) and 53-7081.00 (job_titles.csv:53426). Tasks read: Task 7174 'Drive trucks, following established routes, through residential streets or alleys or through business or industrial areas' (task_statements.csv:18808); Task 7177 'Dismount garbage trucks to collect garbage and remount trucks to ride to the next collection point' (task_statements.csv:18813); Task 20313 'Dump refuse or recyclable materials at disposal sites' (task_statements.csv:18810); Task 7176 'Operate automated or semi-automated hoisting devices that raise refuse bins and dump contents into openings in truck bodies' (task_statements.csv:18812). The queue gives no draft code. 53-7081.00 is taken because refuse collection is the everyday meaning. Broader: in many countries it also means street sweeping, drains and emptying latrines.",
+   "aliasRefused": "The title is under four codes (LC-D69 pattern MULTI). The dossier must fix the meaning and cover needles, gas in drains and lifting, protective clothing and vaccination, traffic, and the low standing of the work."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG129-INGEST",
+ "ingestBatch": "IG129",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG129",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-5522d446c44c6f01",
+   "title": "Elections returning officer",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Election Clerk' (job_titles.csv:24885), residual, and 'Election Judge' (job_titles.csv:11108). Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21451 'Confer with or interview officials, technical or professional specialists, or applicants to obtain information or to clarify facts relevant to licensing decisions' (task_statements.csv:1314); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312). The queue gives no draft code; this is the anchor also taken for Election officer (IG108), so that the two dossiers can be compared. Related, not narrower: none of the anchor's 16 task statements names elections. Accepting nominations, appointing polling staff, ruling on doubtful ballots and declaring the result under the law are this label's own powers."
+  },
+  {
+   "id": "PW-DISC-5ad25f8a5c0c8a1b",
+   "title": "Hydroponic grower",
+   "onetCode": "45-2092.00",
+   "onetTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Hydroponic Controlled Environment Agricultural Grower' (job_titles.csv:27068) under this code only. Tasks read: Task 23385 'Maintain and repair irrigation and climate control systems' (task_statements.csv:13516); Task 23387 'Record information about crops, such as pesticide use, yields, or costs' (task_statements.csv:13500); Task 23380 'Identify plants, pests, and weeds to determine the selection and application of pesticides and fertilizers' (task_statements.csv:13508); Task 23374 'Harvest fruits and vegetables by hand' (task_statements.csv:13505). Draft confirmed. Narrower: crops grown without soil.",
+   "candidate": {
+    "draftCanonicalCandidate": "45-2092.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 27 task statements names nutrient solution. Mixing the solution, checking its acidity and strength, keeping pumps, light and air right and timing crop cycles are the label's own duties."
+  }
+ ]
+}

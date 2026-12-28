@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG098-INGEST",
+ "ingestBatch": "IG098",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG098",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2d99365e9899d52d",
+   "title": "Goods receiving clerk",
+   "onetCode": "43-5071.00",
+   "onetTitle": "Shipping, Receiving, and Inventory Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Receiving Clerk' (job_titles.csv:25512) under this code only, incumbent-reported (sample_of_reported_titles.csv:5468). Tasks read: Task 20276 'Examine shipment contents and compare with records, such as manifests, invoices, or orders, to verify accuracy' (task_statements.csv:13129); Task 4739 'Record shipment data, such as weight, charges, space availability, damages, or discrepancies, for reporting, accounting, or recordkeeping purposes' (task_statements.csv:13133); Task 4741 'Confer or correspond with establishment representatives to rectify problems, such as damages, shortages, or nonconformance to specifications' (task_statements.csv:13134); Task 20278 'Deliver or route materials to departments using handtruck, conveyor, or sorting bins' (task_statements.csv:13135); Task 4737 'Prepare documents, such as work orders, bills of lading, or shipping orders, to route materials' (task_statements.csv:13131). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-5071.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2db514e34456cf59",
+   "title": "Vehicle mechanic",
+   "onetCode": "49-3023.00",
+   "onetTitle": "Automotive Service Technicians and Mechanics",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Vehicle Mechanic' word for word under 49-3023.00 (job_titles.csv:32118), 49-3052.00 (job_titles.csv:32425), 49-3053.00 (job_titles.csv:32471). Tasks read: Task 23523 'Inspect vehicles for damage and record findings so that necessary repairs can be made' (task_statements.csv:15104); Task 23533 'Perform routine and scheduled maintenance services, such as oil changes, lubrications, and tune-ups' (task_statements.csv:15103); Task 23525 'Repair, reline, replace, and adjust brakes' (task_statements.csv:15106); Task 23528 'Troubleshoot fuel, ignition, and emissions control systems, using electronic testing equipment' (task_statements.csv:15111); Task 23524 'Test and adjust repaired systems to meet manufacturers' performance specifications' (task_statements.csv:15102). Draft confirmed. Cars and light vehicles are the usual meaning.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-3023.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must settle cars and light vans against motorcycles and small engines, and against heavy vehicles (49-3031.00)."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG294-INGEST",
+ "ingestBatch": "IG294",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG294",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e410e2b77000a08f",
+   "title": "Municipal treasurer",
+   "onetCode": "11-3031.01",
+   "onetTitle": "Treasurers and Controllers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'City Treasurer' (job_titles.csv:563) under this code only and 'Treasurer' (job_titles.csv:582), the second incumbent-reported. Tasks read: Task 20168 'Monitor financial activities and details, such as cash flow and reserve levels, to ensure that all legal and regulatory requirements are met' (task_statements.csv:292); Task 8861 'Receive, record, and authorize requests for disbursements in accordance with company policies and procedures' (task_statements.csv:296); Task 8858 'Delegate authority for the receipt, disbursement, banking, protection, and custody of funds, securities, and financial instruments' (task_statements.csv:295); Task 8865 'Coordinate and direct the financial planning, budgeting, procurement, or investment activities of all or part of an organization' (task_statements.csv:298); Task 8856 'Prepare or direct preparation of financial statements, business activity reports, financial position forecasts, annual budgets, or reports required by regulatory agencies' (task_statements.csv:299); Task 8866 'Develop internal control policies, guidelines, and procedures for activities, such as budget administration, cash and credit management, and accounting' (task_statements.csv:300). Receiving, keeping, paying out and reporting money are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: a town or city."
+  },
+  {
+   "id": "PW-DISC-e467ccf5eb5c1402",
+   "title": "Mineral processing engineer",
+   "onetCode": "17-2151.00",
+   "onetTitle": "Mining and Geological Engineers, Including Mining Safety Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Mineral Engineer' (job_titles.csv:6761) under this code only; 'Extractive Metallurgist' (job_titles.csv:6604) is under 17-2131.00. Tasks read: Task 3576 'Evaluate data to develop new mining products, equipment, or processes' (task_statements.csv:3600); Task 3569 'Prepare technical reports for use by mining, engineering, and management personnel' (task_statements.csv:3585); Task 18610 'Supervise, train, and evaluate technicians, technologists, survey personnel, engineers, scientists or other mine personnel' (task_statements.csv:3591). The queue gives no draft code. Narrower: the plant that treats the ore.",
+   "aliasRefused": "The label lies between two codes, and none of the anchor's 18 task statements names treating ore. Crushing, grinding, separating and leaching, tests on ore samples, how much metal is won and lost, water and chemicals and safe storage of waste are the label's own duties."
+  }
+ ]
+}

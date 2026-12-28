@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG169-INGEST",
+ "ingestBatch": "IG169",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG169",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-adc3a3cf3914e8ab",
+   "title": "Radiographer",
+   "onetCode": "29-2034.00",
+   "onetTitle": "Radiologic Technologists and Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Radiographer' (job_titles.csv:17604) under this code, incumbent-reported (sample_of_reported_titles.csv:3846); the other codes are 19-4099.00 (job_titles.csv:9770), 29-2031.00 (job_titles.csv:17524), the first of them residual. Tasks read: Task 22804 'Position patient on examining table and set up and adjust equipment to obtain optimum view of specific body area as requested by physician' (task_statements.csv:9558); Task 22808 'Explain procedures and observe patients to ensure safety and comfort during scan' (task_statements.csv:9552); Task 22805 'Process exposed radiographs using film processors or computer generated methods' (task_statements.csv:9553); Task 22820 'Perform procedures, such as linear tomography, mammography, sonograms, joint and cyst aspirations, routine contrast studies, routine fluoroscopy, or examinations of the head, trunk, or extremities under supervision of physician' (task_statements.csv:9554); Task 22819 'Record, process, and maintain patient data or treatment records and prepare reports' (task_statements.csv:9555). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-adda87ba0c50cd95",
+   "title": "Fishmonger",
+   "onetCode": "51-3021.00",
+   "onetTitle": "Butchers and Meat Cutters",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Seafood Clerk' (job_titles.csv:35583) and 'Seafood Counter Clerk' (job_titles.csv:35584). Tasks read: Task 8786 'Cut, trim, bone, tie, and grind meats, such as beef, pork, poultry, and fish, to prepare in cooking form' (task_statements.csv:15973); Task 8784 'Prepare and place meat cuts and products in display counter to appear attractive and catch the shopper's eye' (task_statements.csv:15971); Task 8783 'Wrap, weigh, label, and price cuts of meat' (task_statements.csv:15972); Task 8787 'Receive, inspect, and store meat upon delivery to ensure meat quality' (task_statements.csv:15975); Task 8785 'Prepare special cuts of meat ordered by customers' (task_statements.csv:15974). The queue gives no draft code. Task 8786 names fish. Narrower: fish and shellfish.",
+   "aliasRefused": "Apart from Task 8786, none of the anchor's 11 task statements names fish. Judging freshness, scaling, gutting and filleting, keeping it on ice, handling live shellfish and telling customers its source and how to cook it are the label's own duties."
+  }
+ ]
+}

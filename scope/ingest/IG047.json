@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG047-INGEST",
+ "ingestBatch": "IG047",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG047",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-17390066c50e120b",
+   "title": "Telecommunications field technician",
+   "onetCode": "49-2022.00",
+   "onetTitle": "Telecommunications Equipment Installers and Repairers, Except Line Installers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Telecommunications Field Technician (Telecom Field Tech)' (job_titles.csv:31472) under this code only. Tasks read: Task 11649 'Test circuits and components of malfunctioning telecommunications equipment to isolate sources of malfunctions, using test meters, circuit diagrams, polarity probes, and other hand tools' (task_statements.csv:14848); Task 11660 'Assemble and install communication equipment such as data and telephone communication lines, wiring, switching equipment, wiring frames, power apparatus, computer systems, and networks' (task_statements.csv:14850); Task 11668 'Run wires between components and to outside cable systems, connecting them to wires from telephone poles or underground cable accesses' (task_statements.csv:14851); Task 11664 'Test connections to ensure that power supplies are adequate and that communications links function' (task_statements.csv:14855); Task 11662 'Collaborate with other workers to locate and correct malfunctions' (task_statements.csv:14853). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-2022.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-17687e595e5db4fd",
+   "title": "Animal shelter attendant",
+   "onetCode": "39-2021.00",
+   "onetTitle": "Animal Caretakers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Animal Shelter Worker' (job_titles.csv:21000) and 'Kennel Attendant' (job_titles.csv:21033) under this code. Tasks read: Task 5072 'Feed and water animals according to schedules and feeding instructions' (task_statements.csv:11467); Task 20132 'Do facility laundry and clean, organize, maintain, and disinfect animal quarters, such as pens and stables, and equipment, such as saddles and bridles' (task_statements.csv:11471); Task 5075 'Examine and observe animals to detect signs of illness, disease, or injury' (task_statements.csv:11469); Task 5086 'Find homes for stray or unwanted animals' (task_statements.csv:11480); Task 5078 'Collect and record animal information, such as weight, size, physical condition, treatments received, medications given, and food intake' (task_statements.csv:11473). Feeding, cleaning, watching health, keeping records and finding homes for strays are all stated. Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "39-2021.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

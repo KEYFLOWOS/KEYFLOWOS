@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG095-INGEST",
+ "ingestBatch": "IG095",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG095",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2c7d306b937c8d42",
+   "title": "Insurance renewal specialist",
+   "onetCode": "43-9041.00",
+   "onetTitle": "Insurance Claims and Policy Processing Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Insurance Specialist' under 43-9041.00 (job_titles.csv:26015) and 41-3021.00 (job_titles.csv:22593). Tasks read: Task 23322 'Correspond with insured or agent to obtain information or to inform them of account status or changes' (task_statements.csv:13295); Task 23323 'Review and verify data, such as age, name, address, and principal sum and value of property, on insurance applications and policies' (task_statements.csv:13296); Task 23338 'Modify, update, or process existing policies and claims to reflect any change in beneficiary, amount of coverage, or type of insurance' (task_statements.csv:13309); Task 23327 'Notify insurance agent and accounting department of policy cancellation' (task_statements.csv:13300). Draft confirmed. Narrower: renewals.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-9041.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 25 task statements names renewal. Watching expiry dates, getting renewal terms, explaining changes in price and cover and keeping the customer lie between this code and the agent (Task 728 of 41-3021.00)."
+  },
+  {
+   "id": "PW-DISC-2cc97e0f8b845820",
+   "title": "Alumni relations officer",
+   "onetCode": "13-1131.00",
+   "onetTitle": "Fundraisers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Donor Relations Officer' (job_titles.csv:3095) under this code and 'Alumni Secretary' (job_titles.csv:25796). Tasks read: Task 18917 'Identify and build relationships with potential donors' (task_statements.csv:1665); Task 18907 'Create or update donor databases' (task_statements.csv:1669); Task 18920 'Plan and direct special events for fundraising, such as silent auctions, dances, golf events, or walks' (task_statements.csv:1686); Task 18908 'Design or produce materials such as posters, Web sites, or newsletters to promote, market, or advertise fundraising events' (task_statements.csv:1683). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 28 task statements names former students. Keeping graduates in touch through events, news, mentoring and chapters is this label's whole job, and giving is only one part of it.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1131.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

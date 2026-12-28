@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG072-INGEST",
+ "ingestBatch": "IG072",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG072",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-21aca3a2b6b8fdf0",
+   "title": "Wastewater laboratory technician",
+   "onetCode": "19-4042.00",
+   "onetTitle": "Environmental Science and Protection Technicians, Including Health",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET has no such title; its 'Wastewater Technician' titles are plant operators (51-8031.00). Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 1566 'Weigh, analyze, or measure collected sample particles, such as lead, coal dust, or rock, to determine concentration of pollutants' (task_statements.csv:5187); Task 1557 'Calculate amount of pollutant in samples or compute air pollution or gas flow in industrial processes, using chemical and mathematical formulas' (task_statements.csv:5195); Task 1553 'Calibrate microscopes or test instruments' (task_statements.csv:5188); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183). Taking wastewater samples, analysing them, keeping the instruments right and reporting results are all stated, so the label has no duties of its own. Draft confirmed. Narrower: one kind of sample.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-4042.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-22295aa8f6611a45",
+   "title": "Policy implementation officer",
+   "onetCode": "13-1111.00",
+   "onetTitle": "Management Analysts",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Policy Officer' under five other codes, all policy analysis (for example job_titles.csv:9065 and job_titles.csv:8716). Tasks read: Task 7278 'Confer with personnel concerned to ensure successful functioning of newly implemented systems or procedures' (task_statements.csv:1634); Task 7282 'Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes' (task_statements.csv:1636); Task 7283 'Prepare manuals and train workers in use of new forms, reports, procedures or equipment, according to organizational policy' (task_statements.csv:1639); Task 7276 'Gather and organize information on problems or procedures' (task_statements.csv:1633). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 11 task statements names public policy; turning an adopted policy into a plan across bodies and tracking its delivery is this label's own work.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1111.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

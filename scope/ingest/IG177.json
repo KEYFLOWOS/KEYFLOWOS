@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG177-INGEST",
+ "ingestBatch": "IG177",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG177",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b2fab5de0ff13263",
+   "title": "Utility connection officer",
+   "onetCode": "43-4051.00",
+   "onetTitle": "Customer Service Representatives",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are clerks, for example 'Utility Clerk' (job_titles.csv:24209). Tasks read: Task 18565 'Confer with customers by telephone or in person to provide information about products or services, take or enter orders, cancel accounts, or obtain details of complaints' (task_statements.csv:12717); Task 2583 'Determine charges for services requested, collect deposits or payments, or arrange for billing' (task_statements.csv:12721); Task 2584 'Complete contract forms, prepare change of address records, or issue service discontinuance orders, using computers' (task_statements.csv:12722); Task 2578 'Keep records of customer interactions or transactions, recording details of inquiries, complaints, or comments, as well as actions taken' (task_statements.csv:12718). The queue gives no draft code. Related, not narrower: the anchor answers customers about any service, and apart from utility bills in Task 2585 none of the anchor's 13 task statements names connections or meters. Checking an application against the plan of the network, arranging the site visit, quoting the cost, booking the crew and recording the new meter is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-b313388ae00efd79",
+   "title": "Computed tomography technologist",
+   "onetCode": "29-2034.00",
+   "onetTitle": "Radiologic Technologists and Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'CT Tech (Computed Tomography Technologist)' (job_titles.csv:17589) under this code, incumbent-reported; the only other code is 29-2031.00 Cardiovascular Technologists ('Computed Tomography Technologist (CTT)' (job_titles.csv:17503)). Tasks read: Task 22808 'Explain procedures and observe patients to ensure safety and comfort during scan' (task_statements.csv:9552); Task 22810 'Key commands and data into computer to document and specify scan sequences, adjust transmitters and receivers, or photograph certain images' (task_statements.csv:9571); Task 22804 'Position patient on examining table and set up and adjust equipment to obtain optimum view of specific body area as requested by physician' (task_statements.csv:9558); Task 22826 'Prepare contrast material, radiopharmaceuticals, or anesthetic or antispasmodic drugs under the direction of a radiologist' (task_statements.csv:9556); Task 22819 'Record, process, and maintain patient data or treatment records and prepare reports' (task_statements.csv:9555). The queue gives no draft code. Exact."
+  }
+ ]
+}

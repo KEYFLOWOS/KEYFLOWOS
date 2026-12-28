@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG350-INGEST",
+ "ingestBatch": "IG350",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG350",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fc4963c1aaf33f4a",
+   "title": "Environmental remediation technician",
+   "onetCode": "19-4042.00",
+   "onetTitle": "Environmental Science and Protection Technicians, Including Health",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Remediation Technician (Remediation Tech)' under 17-3025.00, incumbent-reported (job_titles.csv:7489), and 19-4042.00 (job_titles.csv:9434). Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 20869 'Investigate hazardous conditions or spills or outbreaks of disease or food poisoning, collecting samples for analysis' (task_statements.csv:5182); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183). The queue gives no draft code. Narrower: cleaning up polluted land and water.",
+   "aliasRefused": "The title is under two codes and the hazardous waste removers have a third, and none of the anchor's 25 task statements names the clean-up itself (Task 1564 only hands out clean-up plans). Digging out bad soil, pumping and treating groundwater, running and repairing the units for years, protective clothing, waste papers and proof that the site is clean are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-fc5b10778f14a873",
+   "title": "Desalination plant operator",
+   "onetCode": "51-8031.00",
+   "onetTitle": "Water and Wastewater Treatment Plant and System Operators",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; it lists 'Water Plant Operator' (job_titles.csv:42152) under this code and 51-8013.00 Power Plant Operators (job_titles.csv:41991). Tasks read: Task 926 'Operate and adjust controls on equipment to purify and clarify water, process or dispose of sewage, and generate power' (task_statements.csv:17149); Task 925 'Add chemicals, such as ammonia, chlorine, or lime, to disinfect and deodorize water and other liquids' (task_statements.csv:17151); Task 928 'Collect and test water and sewage samples, using test equipment and color analysis standards' (task_statements.csv:17148); Task 929 'Record operational data, personnel attendance, or meter and gauge readings on specified forms' (task_statements.csv:17150); Task 930 'Maintain, repair, and lubricate equipment, using hand tools and power tools' (task_statements.csv:17155). The queue gives no draft code. Narrower: drinking water from the sea.",
+   "aliasRefused": "None of the anchor's 8 task statements names salt water. The sea intake, filters before the membranes, pumps at very high pressure, washing and changing membranes, salt left in the water, power use, minerals added back and what is done with the brine are the label's own duties."
+  }
+ ]
+}

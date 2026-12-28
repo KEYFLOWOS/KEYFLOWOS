@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG231-INGEST",
+ "ingestBatch": "IG231",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG231",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ca524e07713fe660",
+   "title": "Nurse practitioner",
+   "onetCode": "29-1171.00",
+   "onetTitle": "Nurse Practitioners",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Nurse Practitioners, and O*NET lists 'Certified Nurse Practitioner' (job_titles.csv:16654); the abbreviated title is also under 29-1141.04 Clinical Nurse Specialists. Tasks read: Task 18389 'Develop treatment plans, based on scientific rationale, standards of care, and professional practice guidelines' (task_statements.csv:8901); Task 18382 'Analyze and interpret patients' histories, symptoms, physical findings, or diagnostic information to develop appropriate diagnoses' (task_statements.csv:8903); Task 18385 'Diagnose or treat complex, unstable, comorbid, episodic, or emergency conditions in collaboration with other health care providers as necessary' (task_statements.csv:8904); Task 18396 'Prescribe medication dosages, routes, and frequencies, based on such patient characteristics as age and gender' (task_statements.csv:8905); Task 18394 'Recommend diagnostic or therapeutic interventions with attention to safety, cost, invasiveness, simplicity, acceptability, adherence, and efficacy' (task_statements.csv:8908); Task 18399 'Maintain complete and detailed records of patients' health care plans and prognoses' (task_statements.csv:8900). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-ca57f62affcc9520",
+   "title": "Chemical plant technician",
+   "onetCode": "51-8091.00",
+   "onetTitle": "Chemical Plant and System Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Chemical Plant Operations Technician (Chemical Plan Operations Tech)' (job_titles.csv:42170) under this code, incumbent-reported, and 'Chemical Plant Operator' (job_titles.csv:42171). Tasks read: Task 10494 'Monitor recording instruments, flowmeters, panel lights, or other indicators and listen for warning signals to verify conformity of process conditions' (task_statements.csv:17156); Task 10493 'Move control settings to make necessary adjustments on equipment units affecting speeds of chemical reactions, quality, or yields' (task_statements.csv:17157); Task 10498 'Draw samples of products and conduct quality control tests to monitor processing and to ensure that standards are met' (task_statements.csv:17158); Task 10495 'Control or operate chemical processes or systems of machines, using panelboards, control boards, or semi-automatic equipment' (task_statements.csv:17160); Task 10499 'Regulate or shut down equipment during emergency situations, as directed by supervisory personnel' (task_statements.csv:17162); Task 10496 'Record operating data, such as process conditions, test results, or instrument readings' (task_statements.csv:17159). The queue gives no draft code. Exact."
+  }
+ ]
+}

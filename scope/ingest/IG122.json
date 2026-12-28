@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG122-INGEST",
+ "ingestBatch": "IG122",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG122",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-389e96983751dded",
+   "title": "Semiconductor fabrication operator",
+   "onetCode": "51-9141.00",
+   "onetTitle": "Semiconductor Processing Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Wafer Fabrication Operator' (job_titles.csv:45900) under this code, incumbent-reported; the only other is 51-9021.00 (job_titles.csv:42782). Tasks read: Task 12573 'Manipulate valves, switches, and buttons, or key commands into control panels to start semiconductor processing cycles' (task_statements.csv:17626); Task 12576 'Clean semiconductor wafers using cleaning equipment, such as chemical baths, automatic wafer cleaners, or blow-off wands' (task_statements.csv:17622); Task 12578 'Load and unload equipment chambers and transport finished product to storage or to area for further processing' (task_statements.csv:17625); Task 12575 'Inspect materials, components, or products for surface defects and measure circuitry, using electronic test equipment, precision measuring instruments, microscope, and standard procedures' (task_statements.csv:17620); Task 12574 'Maintain processing, production, and inspection information and reports' (task_statements.csv:17623). Draft confirmed. Exact: a wafer is the semiconductor piece being made.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-9141.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-389fdd8c4bd1f29b",
+   "title": "Industrial production scheduler",
+   "onetCode": "43-5061.00",
+   "onetTitle": "Production, Planning, and Expediting Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Production Scheduler' (job_titles.csv:25432) under this code only, incumbent-reported (sample_of_reported_titles.csv:5463). Tasks read: Task 11375 'Plan production commitments or timetables for business units, specific programs, or jobs, using sales forecasts' (task_statements.csv:13119); Task 11370 'Distribute production schedules or work orders to departments' (task_statements.csv:13112); Task 11365 'Revise production schedules when required due to design changes, labor or material shortages, backlogs, or other interruptions, collaborating with management, marketing, sales, production, or engineering' (task_statements.csv:13113); Task 11363 'Review documents, such as production schedules, work orders, or staffing tables, to determine personnel or materials requirements or material priorities' (task_statements.csv:13114); Task 11368 'Requisition and maintain inventories of materials or supplies necessary to meet production demands' (task_statements.csv:13117). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-5061.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

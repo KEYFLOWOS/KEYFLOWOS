@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG301-INGEST",
+ "ingestBatch": "IG301",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG301",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e6b1668275efea22",
+   "title": "Chef de partie",
+   "onetCode": "35-2014.00",
+   "onetTitle": "Cooks, Restaurant",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Line Cook' (job_titles.csv:19909) under this code and 'Sous Chef' (job_titles.csv:19781), one rank higher. Tasks read: Task 2170 'Season and cook food according to recipes or personal judgment and experience' (task_statements.csv:11003); Task 2173 'Portion, arrange, and garnish food, and serve food to waiters or patrons' (task_statements.csv:11001); Task 18724 'Ensure freshness of food and ingredients by checking for quality, keeping track of old and new items, and rotating stock' (task_statements.csv:11002); Task 2180 'Coordinate and supervise work of kitchen staff' (task_statements.csv:11004); Task 2178 'Estimate expected food consumption, requisition or purchase supplies, or procure food from storage' (task_statements.csv:11015). The queue gives no draft code. Narrower: one section of a large kitchen.",
+   "aliasRefused": "The label stands between cook and chef, and none of the anchor's 20 task statements names a section. Answering for one section (sauce, fish, pastry), getting everything ready before service, timing with the other sections, teaching juniors and taking the head chef's standard are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e77dd91fb308835c",
+   "title": "Industrial coating inspector",
+   "onetCode": "51-9061.00",
+   "onetTitle": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Coating Inspector' (job_titles.csv:44255) under this code only. Tasks read: Task 12474 'Inspect, test, or measure materials, products, installations, or work for conformance to specifications' (task_statements.csv:17432); Task 12480 'Measure dimensions of products to verify conformance to specifications, using measuring instruments, such as rulers, calipers, gauges, or micrometers' (task_statements.csv:17430); Task 12472 'Discard or reject products, materials, or equipment not meeting specifications' (task_statements.csv:17428); Task 12485 'Write test or inspection reports describing results, recommendations, or needed repairs' (task_statements.csv:17433). The queue gives no draft code. Narrower: paint that protects steel.",
+   "aliasRefused": "None of the anchor's 31 task statements names coatings. Judging the blasted surface, salt, dampness and temperature, measuring wet and dry thickness, finding pinholes with a spark, stopping work in bad weather and the daily report under the coating standard are the label's own duties."
+  }
+ ]
+}

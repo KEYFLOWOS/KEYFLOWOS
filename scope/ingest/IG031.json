@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG031-INGEST",
+ "ingestBatch": "IG031",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG031",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0e7ed5d01f74b662",
+   "title": "Medical educator",
+   "onetCode": "25-1071.00",
+   "onetTitle": "Health Specialties Teachers, Postsecondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. The nearest are 'Clinical Instructor' (job_titles.csv:11983) under this code and 'Clinical Educator' (job_titles.csv:10513) under 21-1091.00. Tasks read: Task 6103 'Prepare course materials, such as syllabi, homework assignments, and handouts' (task_statements.csv:6335); Task 6102 'Evaluate and grade students' class work, assignments, and papers' (task_statements.csv:6337); Task 6101 'Compile, administer, and grade examinations, or assign this work to others' (task_statements.csv:6339); Task 6105 'Plan, evaluate, and revise curricula, course content, course materials, and methods of instruction' (task_statements.csv:6342); Task 6106 'Supervise undergraduate or graduate teaching, internship, and research work' (task_statements.csv:6343). Draft confirmed. Narrower: teachers of medicine.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-1071.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The title is ambiguous: 'Clinical Instructor' is under four codes (job_titles.csv:10514, 11983, 12102, 12615). Teaching at the bedside and assessing clinical skill on patients are the label's own duties, and none of the anchor's 22 task statements names a patient."
+  },
+  {
+   "id": "PW-DISC-0e90395e0f4bd22a",
+   "title": "School inspector",
+   "onetCode": "11-9032.00",
+   "onetTitle": "Education Administrators, Kindergarten through Secondary",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. Tasks read: Task 5226 'Observe teaching methods and examine learning materials to evaluate and standardize curricula and teaching techniques and to determine areas for improvement' (task_statements.csv:662); Task 5222 'Evaluate curricula, teaching methods, and programs to determine their effectiveness, efficiency, and use, and to ensure compliance with federal, state, and local regulations' (task_statements.csv:668). Draft confirmed as the nearest certified code. Related, not narrower: the anchor runs a school or district, while an inspector judges schools from outside against a national standard and publishes the finding, which none of its 32 task statements names.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9032.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

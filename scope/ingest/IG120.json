@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG120-INGEST",
+ "ingestBatch": "IG120",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG120",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-3782135a0a73059b",
+   "title": "Security operations centre analyst",
+   "onetCode": "15-1212.00",
+   "onetTitle": "Information Security Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Security Operations Center Analyst (SOC Analyst)' (job_titles.csv:4429) under this code only. Tasks read: Task 5323 'Review violations of computer security procedures and discuss procedures with violators to ensure violations are not repeated' (task_statements.csv:2247); Task 5316 'Monitor current reports of computer viruses to determine when to update virus protection systems' (task_statements.csv:2243); Task 5319 'Monitor use of data files and regulate access to safeguard information in computer files' (task_statements.csv:2250); Task 5321 'Encrypt data transmissions and erect firewalls to conceal confidential information as it is being transmitted and to keep out tainted digital transfers' (task_statements.csv:2244). Draft confirmed. Exact title in American spelling.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1212.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The anchor is the wider planning job, and none of the anchor's 11 task statements names alerts or incidents. Watching alerts in shifts, sorting false from real, containing an attack and handing it on are the label's main work and must be stated."
+  },
+  {
+   "id": "PW-DISC-379bc81045e7780e",
+   "title": "Bulldozer operator",
+   "onetCode": "47-2073.00",
+   "onetTitle": "Operating Engineers and Other Construction Equipment Operators",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Bulldozer Operator' (job_titles.csv:29017) under this code; the only other is 47-5041.00 Continuous Mining Machine Operators (job_titles.csv:30719). Tasks read: Task 9859 'Operate tractors or bulldozers to perform such tasks as clearing land, mixing sludge, trimming backfills, or building roadways or parking lots' (task_statements.csv:13914); Task 9857 'Drive and maneuver equipment equipped with blades in successive passes over working areas to remove topsoil, vegetation, or rocks or to distribute and level earth or terrain' (task_statements.csv:13913); Task 9856 'Load and move dirt, rocks, equipment, or other materials, using trucks, crawler tractors, power cranes, shovels, graders, or related equipment' (task_statements.csv:13912); Task 9853 'Locate underground services, such as pipes or wires, prior to beginning work' (task_statements.csv:13909); Task 9850 'Take actions to avoid potential hazards or obstructions, such as utility lines, other equipment, other workers, or falling objects' (task_statements.csv:13905). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2073.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

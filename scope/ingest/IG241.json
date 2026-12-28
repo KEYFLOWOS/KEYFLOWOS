@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG241-INGEST",
+ "ingestBatch": "IG241",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG241",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-cdf6700cd7af6e32",
+   "title": "Meat inspector",
+   "onetCode": "45-2011.00",
+   "onetTitle": "Agricultural Inspectors",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Meat Inspector' under this code (job_titles.csv:26661); the only other code is 45-2041.00, graders who sort farm products by quality (job_titles.csv:26777). Tasks read: Task 14854 'Inspect food products and processing procedures to determine whether products are safe to eat' (task_statements.csv:13443); Task 14852 'Inspect the cleanliness and practices of establishment employees' (task_statements.csv:13437); Task 14853 'Monitor the operations and sanitary conditions of slaughtering or meat processing plants' (task_statements.csv:13444); Task 14849 'Collect samples from animals, plants, or products and route them to laboratories for microbiological assessment, ingredient verification, or other testing' (task_statements.csv:13440); Task 14850 'Interpret and enforce government acts and regulations and explain required standards to agricultural workers' (task_statements.csv:13436); Task 14851 'Write reports of findings and recommendations and advise farmers, growers, or processors of corrective action to be taken' (task_statements.csv:13439). The queue gives no draft code. 45-2011.00 is taken because the label enforces food law. Exact."
+  },
+  {
+   "id": "PW-DISC-ceac6e3dc597a776",
+   "title": "Food quality assurance technician",
+   "onetCode": "19-4013.00",
+   "onetTitle": "Food Science Technicians",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Food Safety QA Tech (Food Safety Quality Assurance Technician)' (job_titles.csv:9219) and 'Food Quality Technician (Food Quality Tech)' (job_titles.csv:9218) under this code. Tasks read: Task 7576 'Conduct standardized tests on food, beverages, additives, or preservatives to ensure compliance with standards and regulations regarding factors such as color, texture, or nutrients' (task_statements.csv:5139); Task 7582 'Taste or smell foods or beverages to ensure that flavors meet specifications or to select samples with specific characteristics' (task_statements.csv:5131); Task 7581 'Analyze test results to classify products or compare results with standard tables' (task_statements.csv:5135); Task 7579 'Record or compile test results or prepare graphs, charts, or reports' (task_statements.csv:5136); Task 20394 'Maintain records of testing results or other documents as required by state or other governing agencies' (task_statements.csv:5133); Task 20395 'Monitor and control temperature of products' (task_statements.csv:5134). The queue gives no draft code. Exact."
+  }
+ ]
+}

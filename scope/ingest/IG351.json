@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG351-INGEST",
+ "ingestBatch": "IG351",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG351",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-fc70d81ad3ccffe9",
+   "title": "B2B account manager",
+   "onetCode": "41-4012.00",
+   "onetTitle": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Account Manager' under many codes, among them 11-2011.00 (job_titles.csv:203), 11-2022.00 (job_titles.csv:265), 13-2052.00 (job_titles.csv:3800) and 41-3031.00 (job_titles.csv:22616). Tasks read: Task 8117 'Consult with clients after sales or contract signings to resolve problems and to provide ongoing support' (task_statements.csv:12283); Task 8116 'Estimate or quote prices, credit or contract terms, warranties, and delivery dates' (task_statements.csv:12282); Task 20267 'Prepare sales contracts and order forms' (task_statements.csv:12284); Task 8122 'Monitor market conditions, product innovations, and competitors' products, prices, and sales' (task_statements.csv:12286). The queue gives no draft code. Related, not narrower: the anchor sells goods for a maker, and none of the anchor's 18 task statements names keeping a customer for years. One owner for each business customer, a yearly plan, regular reviews, renewal and growth of the contract, putting faults right inside one's own firm and spotting a customer about to leave is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-fca5685ee46a3559",
+   "title": "Trade union organizer",
+   "onetCode": "13-1075.00",
+   "onetTitle": "Labor Relations Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Union Organizer' (job_titles.csv:2898) under this code only. Tasks read: Task 18886 'Negotiate collective bargaining agreements' (task_statements.csv:1502); Task 18883 'Investigate and evaluate union complaints or arguments to determine viability' (task_statements.csv:1503); Task 18878 'Call or meet with union, company, government, or other interested parties to discuss labor relations matters, such as contract negotiations or grievances' (task_statements.csv:1512). The queue gives no draft code. Narrower: bringing workers into the union.",
+   "aliasRefused": "The code is the labour relations specialist, usually on the employer's side, and none of the anchor's 28 task statements names organising. Finding leaders at the workplace, talking to workers one by one, membership, a campaign and vote for recognition, what the law allows and forbids, meetings and action are the label's own duties. Read with Trade union officer (IG272)."
+  }
+ ]
+}

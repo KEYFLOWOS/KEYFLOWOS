@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG183-INGEST",
+ "ingestBatch": "IG183",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG183",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b5c0eaf0a06bc7b0",
+   "title": "Community market organizer",
+   "onetCode": "13-1121.00",
+   "onetTitle": "Meeting, Convention, and Event Planners",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its community organizers are in residual codes (for example 'Community Organizer' (job_titles.csv:10720)). Tasks read: Task 1214 'Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security' (task_statements.csv:1646); Task 1210 'Monitor event activities to ensure compliance with applicable regulations and laws, satisfaction of participants, and resolution of any problems that arise' (task_statements.csv:1651); Task 1217 'Maintain records of event aspects, including financial details' (task_statements.csv:1650); Task 1221 'Direct administrative details, such as financial operations, dissemination of promotional materials, and responses to inquiries' (task_statements.csv:1657). The queue gives no draft code. Narrower: a market that comes back each week or month.",
+   "aliasRefused": "None of the anchor's 21 task statements names stalls or traders. Choosing traders, letting pitches and taking the rent, closing the street, checking food hygiene and scales and settling disputes on the day are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-b64dcc454d8e968a",
+   "title": "Urban forestry technician",
+   "onetCode": "19-4071.00",
+   "onetTitle": "Forest and Conservation Technicians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Forestry Technician (Forestry Tech)' (job_titles.csv:9682) under this code only, incumbent-reported. Tasks read: Task 5581 'Inspect trees and collect samples of plants, seeds, foliage, bark, and roots to locate insect and disease damage' (task_statements.csv:5320); Task 5566 'Thin and space trees and control weeds and undergrowth, using manual tools and chemicals, or supervise workers performing these tasks' (task_statements.csv:5307); Task 21061 'Map forest tract data using digital mapping systems' (task_statements.csv:5311); Task 5563 'Train and lead forest and conservation workers in seasonal activities, such as planting tree seedlings, putting out forest fires, and maintaining recreational facilities' (task_statements.csv:5308). The queue gives no draft code. Narrower: trees in a town.",
+   "aliasRefused": "None of the anchor's 20 task statements names streets or towns. Listing each street tree, judging the danger to people, traffic and buildings, planning pruning near wires and pipes and answering residents are the label's own duties."
+  }
+ ]
+}

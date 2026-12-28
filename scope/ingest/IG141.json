@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG141-INGEST",
+ "ingestBatch": "IG141",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG141",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:06:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-9d94c21c226e28e7",
+   "title": "Hazardous waste technician",
+   "onetCode": "47-4041.00",
+   "onetTitle": "Hazardous Materials Removal Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Hazardous Waste Technician (Hazardous Waste Tech)' (job_titles.csv:30143) under this code; the only other is 19-4042.00, who take samples and test them (job_titles.csv:9415). Tasks read: Task 11587 'Operate machines or equipment to remove, package, store, or transport loads of waste materials' (task_statements.csv:14442); Task 19873 'Sort specialized hazardous waste at landfills or disposal centers, following proper disposal procedures' (task_statements.csv:14444); Task 20797 'Prepare hazardous material for removal or storage' (task_statements.csv:14437); Task 11585 'Record numbers of containers stored at disposal sites, specifying amounts or types of equipment or waste disposed' (task_statements.csv:14439); Task 11584 'Comply with prescribed safety procedures or federal laws regulating waste disposal methods' (task_statements.csv:14438). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-4041.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-9db1f4db5f905ee6",
+   "title": "E-waste dismantling technician",
+   "onetCode": "47-4041.00",
+   "onetTitle": "Hazardous Materials Removal Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. Tasks read: Task 19871 'Process e-waste, such as computer components containing lead or mercury' (task_statements.csv:14450); Task 19870 'Identify or separate waste products or materials for recycling or reuse' (task_statements.csv:14449); Task 19873 'Sort specialized hazardous waste at landfills or disposal centers, following proper disposal procedures' (task_statements.csv:14444); Task 11584 'Comply with prescribed safety procedures or federal laws regulating waste disposal methods' (task_statements.csv:14438). Task 19871 is processing e-waste. Draft 53-7081.00 rejected: that code drives the collection truck. Narrower: one kind of waste.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-7081.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Apart from Task 19871, none of the anchor's 19 task statements names electronics. Taking devices apart by hand, removing batteries and screens safely, wiping or destroying data stores and sorting parts for reuse or metal are the label's own duties."
+  }
+ ]
+}

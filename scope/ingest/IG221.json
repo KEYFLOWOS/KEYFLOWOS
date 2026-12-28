@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG221-INGEST",
+ "ingestBatch": "IG221",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG221",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-c6b8f1cedf7c32a2",
+   "title": "Vehicle body repairer",
+   "onetCode": "49-3021.00",
+   "onetTitle": "Automotive Body and Related Repairers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Automobile Body Repairer' (job_titles.csv:31981) under this code only and 'Truck Body Repairer' (job_titles.csv:32030). Tasks read: Task 2933 'File, grind, sand, and smooth filled or repaired surfaces, using power tools and hand tools' (task_statements.csv:15058); Task 2943 'Fit and weld replacement parts into place, using wrenches and welding equipment, and grind down welds to smooth them, using power grinders and other tools' (task_statements.csv:15060); Task 2944 'Position dolly blocks against surfaces of dented areas and beat opposite surfaces to remove dents, using hammers' (task_statements.csv:15065); Task 2941 'Chain or clamp frames and sections to alignment machines that use hydraulic pressure to align damaged components' (task_statements.csv:15064); Task 2938 'Prime and paint repaired surfaces, using paint sprayguns and motorized sanders' (task_statements.csv:15061); Task 18580 'Inspect repaired vehicles for proper functioning, completion of work, dimensional accuracy, and overall appearance of paint job, and test-drive vehicles to ensure proper alignment and handling' (task_statements.csv:15059). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-c6d43caf9dd7c0e5",
+   "title": "Technical vocational teacher",
+   "onetCode": "25-2032.00",
+   "onetTitle": "Career/Technical Education Teachers, Secondary School",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Vocational Teacher' under 25-2023.00 (job_titles.csv:12928) and 25-2032.00 (job_titles.csv:13092), both incumbent-reported, and 'Vocational School Teacher' (job_titles.csv:12711) after school. Tasks read: Task 6681 'Instruct students in the knowledge and skills required in a specific occupation or occupational field, using a systematic plan of lectures, discussions, audio-visual presentations, and laboratory, shop, and field studies' (task_statements.csv:6937); Task 6676 'Instruct and monitor students in the use and care of equipment and materials to prevent injury and damage' (task_statements.csv:6938); Task 6673 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:6933); Task 6675 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6936). The queue gives no draft code.",
+   "aliasRefused": "The label does not state the level of education, and O*NET has a code for each: middle school, secondary and after school (LC-D69 pattern EDU_LEVEL). The dossier must fix the level or cover all three, with workshop safety, links to employers and practical assessment."
+  }
+ ]
+}

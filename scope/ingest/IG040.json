@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG040-INGEST",
+ "ingestBatch": "IG040",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG040",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-1227867e7388c175",
+   "title": "Floral arrangement artisan",
+   "onetCode": "27-1023.00",
+   "onetTitle": "Floral Designers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Floral Arranger' (job_titles.csv:14385) and 'Floral Artist' (job_titles.csv:14386) under this code only. Tasks read: Task 1725 'Trim material and arrange bouquets, wreaths, terrariums, and other items, using trimmers, shapers, wire, pins, floral tape, foam, and other materials' (task_statements.csv:7612); Task 1720 'Plan arrangement according to client's requirements, using knowledge of design and properties of materials, or select appropriate standard design pattern' (task_statements.csv:7611); Task 1722 'Select flora and foliage for arrangements, working with numerous combinations to synthesize and develop new creations' (task_statements.csv:7618); Task 1721 'Water plants, and cut, condition, and clean flowers and foliage for storage' (task_statements.csv:7617); Task 1724 'Wrap and price completed arrangements' (task_statements.csv:7615). Choosing, preparing and arranging flowers, pricing and selling them are stated tasks, so the label has no duties of its own. Draft confirmed. Narrower: the hand work of a floral designer.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-1023.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-129e9e47938e232c",
+   "title": "Penetration tester",
+   "onetCode": "15-1299.04",
+   "onetTitle": "Penetration Testers",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Penetration Testers. Tasks read: Task 21758 'Identify security system weaknesses, using penetration tests' (task_statements.csv:2685); Task 21754 'Document penetration test findings' (task_statements.csv:2684); Task 21765 'Write audit reports to communicate technical and procedural findings and recommend solutions' (task_statements.csv:2686); Task 21763 'Test the security of systems by attempting to gain access to networks, Web-based applications, or computers' (task_statements.csv:2693); Task 21749 'Develop and execute tests that simulate the techniques of known cyber threat actors' (task_statements.csv:2696). Draft 15-1212.00 rejected: Information Security Analysts protect systems (Tasks 5314, 5321), while testing them by attack has its own code. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1212.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG236-INGEST",
+ "ingestBatch": "IG236",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG236",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:17:55Z",
+ "labels": [
+  {
+   "id": "PW-DISC-cc6e55a18f013c52",
+   "title": "Mas camp worker",
+   "onetCode": "51-6052.00",
+   "onetTitle": "Tailors, Dressmakers, and Custom Sewers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Costume Technician' (job_titles.csv:21371) and 'Costume Seamstress' (job_titles.csv:21368), whose code looks after the clothes of a cast. Tasks read: Task 12176 'Sew garments, using needles and thread or sewing machines' (task_statements.csv:16740); Task 12190 'Measure customers, using tape measures, and record measurements' (task_statements.csv:16742); Task 12180 'Assemble garment parts and join parts with basting stitches, using needles and thread or sewing machines' (task_statements.csv:16745). The queue gives no draft code. Related, not narrower: a mas camp is the workshop where carnival costumes are made, and none of the anchor's 22 task statements names wire, feathers or glue. Bending wire frames, gluing foam, feathers and stones, making many of the same design fast before carnival and giving out and mending costumes is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-cc801ab4ec269f92",
+   "title": "Conservation officer",
+   "onetCode": "33-3031.00",
+   "onetTitle": "Fish and Game Wardens",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Conservation Officer' word for word under 33-3031.00 (job_titles.csv:19230), 19-4071.00 (job_titles.csv:9674), 45-4011.00 (job_titles.csv:27640). Tasks read: Task 7918 'Protect and preserve native wildlife, plants, or ecosystems' (task_statements.csv:10664); Task 7915 'Patrol assigned areas by car, boat, airplane, horse, or on foot to enforce game, fish, or boating laws or to manage wildlife programs, lakes, or land' (task_statements.csv:10665); Task 20584 'Issue warnings or citations and file reports as necessary' (task_statements.csv:10668); Task 20582 'Compile and present evidence for court actions' (task_statements.csv:10663); Task 7933 'Provide advice or information to park or reserve visitors' (task_statements.csv:10669). The queue gives no draft code.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The codes are the game warden, the forest technician and the forest worker; in British use the word also means a guardian of old buildings. The dossier must fix which duty it means."
+  }
+ ]
+}

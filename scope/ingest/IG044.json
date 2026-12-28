@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG044-INGEST",
+ "ingestBatch": "IG044",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG044",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-14d266b97339c42f",
+   "title": "Telecommunications rigger",
+   "onetCode": "49-2021.00",
+   "onetTitle": "Radio, Cellular, and Tower Equipment Installers and Repairers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Radio Rigger' (job_titles.csv:31373) and 'Telecommunication Tower Technician (Telecommunications Tower Tech)' (job_titles.csv:31382) under this code only. Tasks read: Task 19411 'Climb towers to access components, using safety equipment, such as full-body harnesses' (task_statements.csv:14829); Task 19405 'Lift equipment into position, using cranes and rigging tools or equipment, such as gin poles' (task_statements.csv:14831); Task 19402 'Install all necessary transmission equipment components, including antennas or antenna mounts, surge arrestors, transmission lines, connectors, or tower-mounted amplifiers (TMAs)' (task_statements.csv:14820); Task 19408 'Replace existing antennas with new antennas as directed' (task_statements.csv:14822); Task 19401 'Inspect completed work to ensure all hardware is tight, antennas are level, hangers are properly fastened, proper support is in place, or adequate weather proofing has been installed' (task_statements.csv:14817). Climbing, lifting with rigging tools and fitting antennas are stated tasks, so the label has no duties of its own. Draft 49-9052.00 rejected: that code strings and splices cable on lines, and O*NET lists no rigger title under it. Narrower: rigging on telecommunications towers.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-9052.00",
+    "verdict": "REJECTED"
+   }
+  },
+  {
+   "id": "PW-DISC-14d7fe391eaa4479",
+   "title": "Event ticketing officer",
+   "onetCode": "41-2011.00",
+   "onetTitle": "Cashiers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Box Office Attendant' (job_titles.csv:22166) and 'Ticket Seller' (job_titles.csv:22241) under this code. Tasks read: Task 2413 'Sell tickets and other items to customers' (task_statements.csv:12065); Task 2401 'Issue receipts, refunds, credits, or change due to customers' (task_statements.csv:12044); Task 2405 'Establish or identify prices of goods, services, or admission, and tabulate bills, using calculators, cash registers, or optical price scanners' (task_statements.csv:12047); and in 39-3031.00 Task 20764 'Sell or collect admission tickets, passes, or facility memberships from patrons at entertainment events' (task_statements.csv:11544); Task 5097 'Examine tickets or passes to verify authenticity, using criteria such as color or date issued' (task_statements.csv:11548). Draft 43-4181.00 rejected: that code books transport and travel (Tasks 9750, 9754). Related, not narrower: setting up an event's ticket types and allocations, online sales and sales reports is not in the anchor's 28 task statements.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4181.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

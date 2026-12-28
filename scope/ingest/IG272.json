@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG272-INGEST",
+ "ingestBatch": "IG272",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG272",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-dbb95993043d5971",
+   "title": "Machine learning operations engineer",
+   "onetCode": "15-1299.08",
+   "onetTitle": "Computer Systems Engineers/Architects",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Machine Learning Engineer' under 15-1221.00 (job_titles.csv:4457), 15-1299.08 (job_titles.csv:5461) and 15-2051.00 (job_titles.csv:5662), and no operations title. Tasks read: Task 14675 'Monitor system operation to detect potential problems' (task_statements.csv:2768); Task 14676 'Direct the analysis, development, and operation of complete computer systems' (task_statements.csv:2766); Task 14678 'Perform ongoing hardware and software maintenance operations, including installing or upgrading hardware or software' (task_statements.csv:2770). The queue gives no draft code. Narrower: running the models.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 28 task statements names machine learning. Moving models safely into use, keeping versions of data and model, watching for falling accuracy, training again, cost of computers and going back when a release fails are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-dbe1dbcaa6dc1afb",
+   "title": "Hotel reservations agent",
+   "onetCode": "43-4181.00",
+   "onetTitle": "Reservation and Transportation Ticket Agents and Travel Clerks",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Hotel Reservation Agent' under 43-4181.00 (job_titles.csv:24842) and 43-4081.00 Hotel Desk Clerks (job_titles.csv:24503), and 'Reservations Agent' incumbent-reported under this code (job_titles.csv:24855). Tasks read: Task 9750 'Make and confirm reservations for transportation and accommodations, using telephones, faxes, mail, and computers' (task_statements.csv:12923); Task 9757 'Confer with customers to determine their service requirements and travel preferences' (task_statements.csv:12924); Task 9751 'Prepare customer invoices and accept payment' (task_statements.csv:12925); Task 9752 'Answer inquiries regarding information, such as schedules, accommodations, procedures, or policies' (task_statements.csv:12926); Task 9767 'Contact customers or travel agents to advise them of travel conveyance changes or to confirm reservations' (task_statements.csv:12928). The queue gives no draft code. 43-4181.00 is taken because the label takes bookings and does not work at the desk. Exact."
+  }
+ ]
+}

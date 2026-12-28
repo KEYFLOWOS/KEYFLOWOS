@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG100-INGEST",
+ "ingestBatch": "IG100",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG100",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:02:21Z",
+ "labels": [
+  {
+   "id": "PW-DISC-2e0ac9a3b3fdac28",
+   "title": "Surgical technologist",
+   "onetCode": "29-2055.00",
+   "onetTitle": "Surgical Technologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'CST (Certified Surgical Technologist)' (job_titles.csv:17760) under this code only, incumbent-reported, and the code's own title is Surgical Technologists. Tasks read: Task 15242 'Maintain a proper sterile field during surgical procedures' (task_statements.csv:9700); Task 1959 'Count sponges, needles, and instruments before and after operation' (task_statements.csv:9701); Task 1960 'Hand instruments and supplies to surgeons and surgeons' assistants, hold retractors and cut sutures, and perform other tasks as directed by surgeon during operation' (task_statements.csv:9702); Task 1964 'Wash and sterilize equipment, using germicides and sterilizers' (task_statements.csv:9704); Task 15243 'Prepare patients for surgery, including positioning patients on the operating table and covering them with sterile surgical drapes to prevent exposure' (task_statements.csv:9705). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-2055.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2e6567a843c8a8d3",
+   "title": "Insurance surveyor",
+   "onetCode": "13-1031.00",
+   "onetTitle": "Claims Adjusters, Examiners, and Investigators",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no bare title; the nearest is 'Insurance Loss Control Surveyor' (job_titles.csv:5820), listed with land surveyors. Tasks read: Task 21420 'Investigate and assess damage to property and create or review property damage estimates' (task_statements.csv:1279); Task 21421 'Interview or correspond with agents and claimants to correct errors or omissions and to investigate questionable claims' (task_statements.csv:1280); Task 21428 'Verify and analyze data used in settling claims to ensure that claims are valid and that settlements are made according to company practices and procedures' (task_statements.csv:1277). Draft confirmed as the nearest certified code. Related, not narrower: the anchor looks at damage after a claim, and none of the anchor's 29 task statements names risk or prevention. Visiting a site before cover starts, judging its hazards and telling the underwriter what must be improved is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1031.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

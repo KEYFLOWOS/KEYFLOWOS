@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG283-INGEST",
+ "ingestBatch": "IG283",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG283",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-df27287b8d2b3a12",
+   "title": "Special education teacher",
+   "onetCode": "25-2058.00",
+   "onetTitle": "Special Education Teachers, Secondary School",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Special Education Teacher' under 25-2051.00 preschool (job_titles.csv:13133) and the residual 25-2059.00 (job_titles.csv:13331); kindergarten, elementary, middle and secondary each have a code of their own. Tasks read: Task 6790 'Employ special educational strategies and techniques during instruction to improve the development of sensory- and perceptual-motor skills, language, cognition, and memory' (task_statements.csv:7104); Task 6795 'Develop and implement strategies to meet the needs of students with a variety of handicapping conditions' (task_statements.csv:7109); Task 6798 'Confer with parents or guardians, other teachers, counselors, and administrators to resolve students' behavioral and academic problems' (task_statements.csv:7108); Task 6785 'Teach socially acceptable behavior, employing techniques such as behavior modification and positive reinforcement' (task_statements.csv:7107). The queue gives no draft code. 25-2058.00 is taken as one level among five.",
+   "aliasRefused": "The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). The dossier must cover what all levels share: the pupil's own plan, special methods and aids, parents, therapists and the law."
+  },
+  {
+   "id": "PW-DISC-df585d04b51ecf74",
+   "title": "Fisheries inspector",
+   "onetCode": "45-2011.00",
+   "onetTitle": "Agricultural Inspectors",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Fish Inspector' (job_titles.csv:26648) under this code only and 'Fish Hatchery Inspector' (job_titles.csv:26647); 'Fish Warden' (job_titles.csv:19235) is under 33-3031.00. Tasks read: Task 14850 'Interpret and enforce government acts and regulations and explain required standards to agricultural workers' (task_statements.csv:13436); Task 14854 'Inspect food products and processing procedures to determine whether products are safe to eat' (task_statements.csv:13443); Task 14849 'Collect samples from animals, plants, or products and route them to laboratories for microbiological assessment, ingredient verification, or other testing' (task_statements.csv:13440); Task 14851 'Write reports of findings and recommendations and advise farmers, growers, or processors of corrective action to be taken' (task_statements.csv:13439). The queue gives no draft code. Narrower: fish and fishing.",
+   "aliasRefused": "Ambiguous between the inspector of fish as food and the officer who stops boats, who are under two codes. Checking licences, catch, net and fish size at sea and in harbour, closed seasons, illegal boats, evidence for court and landing records are the label's own duties."
+  }
+ ]
+}

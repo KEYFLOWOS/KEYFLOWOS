@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG310-INGEST",
+ "ingestBatch": "IG310",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG310",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ec319b87f38943fd",
+   "title": "Customs tariff specialist",
+   "onetCode": "13-1041.08",
+   "onetTitle": "Customs Brokers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Customs Specialist' (job_titles.csv:2690) under this code and 33-3051.04, the border officers (job_titles.csv:19361), and 'Customs Entry Specialist' (job_titles.csv:2687) here. Tasks read: Task 15941 'Classify goods according to tariff coding system' (task_statements.csv:1433); Task 15942 'Calculate duty and tariff payments owed on shipments' (task_statements.csv:1437); Task 15936 'Pay, or arrange for payment of, taxes and duties on shipments' (task_statements.csv:1432); Task 15933 'Stay abreast of changes in import or export laws or regulations by reading current literature, attending meetings or conferences, or conferring with colleagues' (task_statements.csv:1436); Task 15932 'Request or compile necessary import documentation, such as customs invoices, certificates of origin, and cargo-control documents' (task_statements.csv:1440). Classing goods by the tariff, working out duty and following changes in the law are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: the tariff."
+  },
+  {
+   "id": "PW-DISC-ec901aa5b4b9f0b5",
+   "title": "Calypso performer",
+   "onetCode": "27-2042.00",
+   "onetTitle": "Musicians and Singers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Performer' (job_titles.csv:15107) under this code, incumbent-reported, and two others, and no calypso title. Tasks read: Task 22578 'Sing as a soloist or as a member of a vocal group' (task_statements.csv:7938); Task 22574 'Perform before live audiences in concerts, recitals, educational presentations, and other social gatherings' (task_statements.csv:7927); Task 22575 'Sing a cappella or with musical accompaniment' (task_statements.csv:7941); Task 22603 'Practice performances, individually or in rehearsal with other musicians, to master individual pieces of music or to maintain and improve skills' (task_statements.csv:7928). The queue gives no draft code. Narrower: calypso.",
+   "aliasRefused": "None of the anchor's 26 task statements names calypso; Task 22599 names improvising in general. Writing one's own verses that comment with wit on politics and life, making them up on the spot in a contest, the calypso tent and the carnival season, and the custom of the art are the label's own work."
+  }
+ ]
+}

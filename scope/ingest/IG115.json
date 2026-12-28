@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG115-INGEST",
+ "ingestBatch": "IG115",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG115",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-3523c25f06643a30",
+   "title": "Board secretary",
+   "onetCode": "43-6011.00",
+   "onetTitle": "Executive Secretaries and Executive Administrative Assistants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Board of Education Secretary' (job_titles.csv:1898) and 'Corporation Secretary' (job_titles.csv:1922), both under the residual 11-9199.00. Tasks read: Task 18575 'Prepare agendas and make arrangements, such as coordinating catering for luncheons, for committee, board, and other meetings' (task_statements.csv:13166); Task 2780 'Conduct research, compile data, and prepare papers for consideration and presentation by executives, committees, and boards of directors' (task_statements.csv:13167); Task 2782 'Attend meetings to record minutes' (task_statements.csv:13172); Task 2781 'Compile, transcribe, and distribute minutes of meetings' (task_statements.csv:13177). Draft confirmed. Narrower: serving one board.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-6011.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The nearest titles are the governance officer, not the executive's assistant, and none of the anchor's 22 task statements names governance. Keeping the registers, checking quorum and interests, recording resolutions and filing with the registry are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-35378798300f57ba",
+   "title": "Port health control officer",
+   "onetCode": "13-1041.00",
+   "onetTitle": "Compliance Officers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Port Patrol Officer' (job_titles.csv:2611) and 'Field Health Officer' (job_titles.csv:9886). Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21451 'Confer with or interview officials, technical or professional specialists, or applicants to obtain information or to clarify facts relevant to licensing decisions' (task_statements.csv:1314); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21450 'Report law or regulation violations to appropriate boards or agencies' (task_statements.csv:1313). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 16 task statements names health, ships or disease. Boarding ships and aircraft, inspecting their hygiene, checking travellers for infection and ordering isolation is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

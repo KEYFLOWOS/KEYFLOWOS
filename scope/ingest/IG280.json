@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG280-INGEST",
+ "ingestBatch": "IG280",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG280",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-de71eddf72332a76",
+   "title": "Milking machine operator",
+   "onetCode": "45-2093.00",
+   "onetTitle": "Farmworkers, Farm, Ranch, and Aquacultural Animals",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Milking Machine Operator' under 45-2093.00 (job_titles.csv:27301) and 45-2091.00 (job_titles.csv:26893). Tasks read: Task 13410 'Feed and water livestock and monitor food and water supplies' (task_statements.csv:13527); Task 13412 'Examine animals to detect illness, injury, or disease, and to check physical characteristics, such as rate of weight gain' (task_statements.csv:13529); Task 13415 'Inspect, maintain, and repair equipment, machinery, buildings, pens, yards, and fences' (task_statements.csv:13534); Task 13419 'Herd livestock to pastures for grazing or to scales, trucks, or other enclosures' (task_statements.csv:13528). The queue gives no draft code. 45-2093.00 is taken because the work is with animals.",
+   "aliasRefused": "None of the anchor's 19 task statements names milking. Bringing cows in calmly, cleaning and checking the udder, putting on and taking off the cups, spotting infection, keeping out milk with medicine in it, washing the machine and cooling the milk are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-de817f1843dce727",
+   "title": "Marine biologist",
+   "onetCode": "19-1029.04",
+   "onetTitle": "Biologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Marine Biologist' (job_titles.csv:8130) under this code, incumbent-reported; the only other code is 19-1023.00 Zoologists and Wildlife Biologists (job_titles.csv:8002). Tasks read: Task 176 'Study aquatic plants and animals and environmental conditions affecting them, such as radioactivity or pollution' (task_statements.csv:4391); Task 184 'Measure salinity, acidity, light, oxygen content, and other physical conditions of water to determine their relationship to aquatic life' (task_statements.csv:4394); Task 193 'Study reactions of plants, animals, and marine species to parasites' (task_statements.csv:4398); Task 192 'Develop methods and apparatus for securing representative plant, animal, aquatic, or soil samples' (task_statements.csv:4396); Task 178 'Identify, classify, and study structure, behavior, ecology, physiology, nutrition, culture, and distribution of plant and animal species' (task_statements.csv:4381); Task 175 'Collect and analyze biological data about relationships among and between organisms and their environment' (task_statements.csv:4383). The queue gives no draft code. Exact: life in water, its conditions and marine species are stated."
+  }
+ ]
+}

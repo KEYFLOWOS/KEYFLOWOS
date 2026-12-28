@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG157-INGEST",
+ "ingestBatch": "IG157",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG157",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-a73a3825cc9f0047",
+   "title": "Registered nurse",
+   "onetCode": "29-1141.00",
+   "onetTitle": "Registered Nurses",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Registered Nurse (RN)' (job_titles.csv:16490) under this code, and it is the code's own title; the only other is its own sub-code 29-1141.03 Critical Care Nurses (job_titles.csv:16598). Tasks read: Task 1841 'Record patients' medical information and vital signs' (task_statements.csv:8718); Task 20413 'Administer medications to patients and monitor patients for reactions or side effects' (task_statements.csv:8719); Task 1840 'Monitor, record, and report symptoms or changes in patients' conditions' (task_statements.csv:8721); Task 1843 'Consult and coordinate with healthcare team members to assess, plan, implement, or evaluate patient care plans' (task_statements.csv:8723); Task 1849 'Assess the needs of individuals, families, or communities, including assessment of individuals' home or work environments, to identify potential health or safety problems' (task_statements.csv:8730). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1141.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-a7cdc3fb8cc3e76c",
+   "title": "Secondary school teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Secondary School Teachers, and O*NET lists 'Secondary Teacher' (job_titles.csv:12999) under this code only, incumbent-reported (sample_of_reported_titles.csv:2741). Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6644 'Adapt teaching methods and instructional materials to meet students' varying needs and interests' (task_statements.csv:6905); Task 6647 'Observe and evaluate students' performance, behavior, social development, and physical health' (task_statements.csv:6908). Draft confirmed. Exact: the title names the level.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-2031.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

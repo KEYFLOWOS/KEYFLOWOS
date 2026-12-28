@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG251-INGEST",
+ "ingestBatch": "IG251",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG251",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d3b97ee2f4fe8eac",
+   "title": "Geography teacher",
+   "onetCode": "25-2031.00",
+   "onetTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's geography titles are all under 25-1064.00, higher education, for example 'Geography Instructor' (job_titles.csv:11850), incumbent-reported. Tasks read: Task 6640 'Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies' (task_statements.csv:6902); Task 6643 'Prepare materials and classrooms for class activities' (task_statements.csv:6904); Task 6642 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6906); Task 6641 'Establish clear objectives for all lessons, units, and projects, and communicate those objectives to students' (task_statements.csv:6907). The queue gives no draft code. 25-2031.00 is taken because a geography teacher usually works in a secondary school. Narrower: geography.",
+   "aliasRefused": "The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). None of the anchor's 32 task statements names geography. Teaching with maps and satellite pictures, planning and running safe fieldwork and treating climate, migration and borders fairly are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-d3f07cb85a0ee329",
+   "title": "Heritage conservation architect",
+   "onetCode": "17-1011.00",
+   "onetTitle": "Architects, Except Landscape and Naval",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Architect' (job_titles.csv:5743), incumbent-reported; its heritage titles are historians, for example 'Historic Preservation Specialist' (job_titles.csv:9038). Tasks read: Task 19596 'Plan or design structures such as residences, office buildings, theatres, factories, or other structural properties in accordance with environmental, safety, or other regulations' (task_statements.csv:2974); Task 20479 'Prepare scale drawings or architectural designs, using computer-aided design or other tools' (task_statements.csv:2973); Task 20484 'Conduct periodic on-site observations of construction work to monitor compliance with plans' (task_statements.csv:2978); Task 131 'Consult with clients to determine functional or spatial requirements of structures' (task_statements.csv:2979); Task 134 'Prepare contract documents for building contractors' (task_statements.csv:2976). The queue gives no draft code. Narrower: old and protected buildings.",
+   "aliasRefused": "None of the anchor's 25 task statements names old buildings. Studying the building's past and decay, choosing repair over replacement, lime, stone and timber methods, consent from the heritage authority and guiding craft workers are the label's own duties."
+  }
+ ]
+}

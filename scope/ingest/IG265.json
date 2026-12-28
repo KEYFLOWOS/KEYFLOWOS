@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG265-INGEST",
+ "ingestBatch": "IG265",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG265",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-da0d581362a0b0b9",
+   "title": "Benefits administrator",
+   "onetCode": "13-1141.00",
+   "onetTitle": "Compensation, Benefits, and Job Analysis Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Benefits Administrator (Benefits Admin)' (job_titles.csv:3118) under this code; the only other code is 11-3111.00, the managers of the same work ('Benefits Admin (Benefits Administrator)' (job_titles.csv:916)). Tasks read: Task 3359 'Administer employee insurance, pension, and savings plans, working with insurance brokers and plan carriers' (task_statements.csv:1693); Task 3352 'Ensure company compliance with federal and state laws, including reporting requirements' (task_statements.csv:1694); Task 3353 'Advise managers and employees on state and federal employment regulations, collective agreements, benefit and compensation policies, personnel procedures, and classification programs' (task_statements.csv:1696); Task 3363 'Research employee benefit and health and safety practices, and recommend changes or modifications to existing policies' (task_statements.csv:1695). The queue gives no draft code. Exact: Task 3359 is administering insurance, pension and other employee plans."
+  },
+  {
+   "id": "PW-DISC-da1975c8a2578d94",
+   "title": "Research scientist",
+   "onetCode": "19-1042.00",
+   "onetTitle": "Medical Scientists, Except Epidemiologists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Research Scientist' under many codes, for example 15-1221.00 (job_titles.csv:4468), 15-2031.00 (job_titles.csv:5583) and 15-2051.00 (job_titles.csv:5670). Tasks read: Task 7513 'Plan and direct studies to investigate human or animal disease, preventive methods, and treatments for disease' (task_statements.csv:4510); Task 20201 'Write and publish articles in scientific journals' (task_statements.csv:4514); Task 23906 'Write applications for research grants' (task_statements.csv:4515). The queue gives no draft code. Related, not narrower: no one code covers all sciences; 19-1042.00 is taken only as a large research code. Asking a question no one has answered, designing the study, winning the money, analysing, publishing, review by others and research ethics is what the label means in every field."
+  }
+ ]
+}

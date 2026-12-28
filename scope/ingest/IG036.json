@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG036-INGEST",
+ "ingestBatch": "IG036",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG036",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:56:09Z",
+ "labels": [
+  {
+   "id": "PW-DISC-10545ec646a03af4",
+   "title": "Production supervisor",
+   "onetCode": "51-1011.00",
+   "onetTitle": "First-Line Supervisors of Production and Operating Workers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Production Supervisor' word for word under 51-1011.00 (job_titles.csv:34523, incumbent-reported, sample_of_reported_titles.csv:6728), 27-2012.00 Producers and Directors (job_titles.csv:14655) and 27-2012.05 Media Technical Directors/Managers (job_titles.csv:14721). Tasks read: Task 8454 'Plan and establish work schedules, assignments, and production sequences to meet production goals' (task_statements.csv:15790); Task 8450 'Enforce safety and sanitation regulations' (task_statements.csv:15786); Task 8455 'Inspect materials, products, or equipment to detect defects or malfunctions' (task_statements.csv:15788); Task 8457 'Observe work and monitor gauges, dials, and other indicators to ensure that operators conform to production or processing standards' (task_statements.csv:15793); Task 20155 'Keep records of employees' attendance and hours worked' (task_statements.csv:15787). Draft confirmed: the factory post is the one incumbents report.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-1011.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The title names no industry, so it does not itself rule out film and broadcast production."
+  },
+  {
+   "id": "PW-DISC-10c0de00b507b43b",
+   "title": "Building insulation installer",
+   "onetCode": "47-2131.00",
+   "onetTitle": "Insulation Workers, Floor, Ceiling, and Wall",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Construction Insulation Installer' (job_titles.csv:29283) under this code only. 'Insulation Installer' is also under 47-2132.00 Insulation Workers, Mechanical (job_titles.csv:29331), for pipes and ducts, which the word building rules out. Tasks read: Task 13547 'Fit, wrap, staple, or glue insulating materials to structures or surfaces, using hand tools or wires' (task_statements.csv:14019); Task 13546 'Cover and line structures with blown or rolled forms of materials to insulate against cold, heat, or moisture, using saws, knives, rasps, trowels, blowers, or other tools and implements' (task_statements.csv:14020); Task 13549 'Distribute insulating materials evenly into small spaces within floors, ceilings, or walls, using blowers and hose attachments, or cement mortars' (task_statements.csv:14021); Task 13545 'Measure and cut insulation for covering surfaces, using tape measures, handsaws, power saws, knives, or scissors' (task_statements.csv:14018); Task 13548 'Cover, seal, or finish insulated surfaces or access holes with plastic covers, canvas strips, sealants, tape, cement or asphalt mastic' (task_statements.csv:14024). They cover the whole job, so the label has no duties of its own. Draft confirmed. Narrower: buildings.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2131.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

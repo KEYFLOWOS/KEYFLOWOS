@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG297-INGEST",
+ "ingestBatch": "IG297",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG297",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e561fbfa2e8b6d8a",
+   "title": "Container terminal planner",
+   "onetCode": "43-5061.00",
+   "onetTitle": "Production, Planning, and Expediting Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's near titles are 'Container Coordinator' (job_titles.csv:25466) and 'Terminal Manager' (job_titles.csv:855). Tasks read: Task 11375 'Plan production commitments or timetables for business units, specific programs, or jobs, using sales forecasts' (task_statements.csv:13119); Task 11365 'Revise production schedules when required due to design changes, labor or material shortages, backlogs, or other interruptions, collaborating with management, marketing, sales, production, or engineering' (task_statements.csv:13113); Task 11364 'Confer with department supervisors or other personnel to assess progress and discuss needed changes' (task_statements.csv:13118). The queue gives no draft code. Related, not narrower: the anchor schedules a factory, and none of the anchor's 17 task statements names ships or cranes. Giving each ship a berth, planning which box goes where on ship and in yard by weight, port, cold and danger, sharing out cranes and changing the plan when ships are late is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-e589f027b8f74cc7",
+   "title": "Environmental restoration worker",
+   "onetCode": "19-4071.00",
+   "onetTitle": "Forest and Conservation Technicians",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's restoration titles are for planners, for example 'Restoration Specialist' (job_titles.csv:8564), incumbent-reported. Tasks read: Task 5566 'Thin and space trees and control weeds and undergrowth, using manual tools and chemicals, or supervise workers performing these tasks' (task_statements.csv:5307); Task 5578 'Perform reforestation or forest renewal, including nursery and silviculture operations, site preparation, seeding and tree planting programs, cone collection, and tree improvement' (task_statements.csv:5315); Task 5563 'Train and lead forest and conservation workers in seasonal activities, such as planting tree seedlings, putting out forest fires, and maintaining recreational facilities' (task_statements.csv:5308). The queue gives no draft code. Related, not narrower: the anchor is the technician of a forest, and none of the anchor's 20 task statements names other habitats. Taking out foreign plants, planting native ones on banks, dunes, marsh and old mines, holding soil and water, small machines and chemicals, and watching what survives is this label's whole job."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG248-INGEST",
+ "ingestBatch": "IG248",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG248",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d23586410421abbf",
+   "title": "Food traceability coordinator",
+   "onetCode": "19-5012.00",
+   "onetTitle": "Occupational Health and Safety Technicians",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no traceability title; the nearest is 'Food Safety Coordinator' (job_titles.csv:9954). Tasks read: Task 11082 'Maintain all required environmental records and documentation' (task_statements.csv:5424); Task 20250 'Recommend corrective measures to be applied based on results of environmental contaminant analyses' (task_statements.csv:5428). The queue gives no draft code. Related, not narrower: the anchor inspects workplaces, and none of the anchor's 26 task statements names tracing or recalls. Giving each lot a code, keeping the record from farm to shop, testing that a product can be traced within hours, leading a recall and proving origin to buyers and authorities is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-d2c3d01e3b8c1176",
+   "title": "Home economics teacher",
+   "onetCode": "25-2023.00",
+   "onetTitle": "Career/Technical Education Teachers, Middle School",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Home Economics Teacher' under 25-2023.00 middle school (job_titles.csv:12913) and 25-1192.00 higher education (job_titles.csv:12535). Tasks read: Task 6610 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:6870); Task 6609 'Instruct and monitor students in the use and care of equipment and materials to prevent injuries and damage' (task_statements.csv:6875); Task 6612 'Prepare materials and classrooms for class activities' (task_statements.csv:6871); Task 6618 'Assign and grade class work and homework' (task_statements.csv:6878). The queue gives no draft code.",
+   "aliasRefused": "The label does not state the level of education, and O*NET has a code for each (LC-D69 pattern EDU_LEVEL). None of the anchor's 31 task statements names food, sewing or household money. Practical lessons in the kitchen and sewing room, hygiene and allergies, nutrition and household budgets are the label's own duties."
+  }
+ ]
+}

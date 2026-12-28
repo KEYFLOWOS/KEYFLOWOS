@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG334-INGEST",
+ "ingestBatch": "IG334",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG334",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f718e0f44f09148e",
+   "title": "Vehicle inspection technician",
+   "onetCode": "53-6051.07",
+   "onetTitle": "Transportation Vehicle, Equipment and Systems Inspectors, Except Aviation",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Inspection Technician' (job_titles.csv:51466) under this code only. Tasks read: Task 14570 'Inspect vehicles or equipment to ensure compliance with rules, standards, or regulations' (task_statements.csv:18571); Task 14569 'Inspect vehicles or other equipment for evidence of abuse, damage, or mechanical malfunction' (task_statements.csv:18573); Task 14572 'Conduct vehicle or transportation equipment tests, using diagnostic equipment' (task_statements.csv:18575); Task 19924 'Attach onboard diagnostics (OBD) scanner cables to vehicles to conduct emissions inspections' (task_statements.csv:18577); Task 19927 'Conduct visual inspections of emission control equipment and smoke emitted from gasoline or diesel vehicles' (task_statements.csv:18581); Task 14575 'Issue notices and recommend corrective actions when infractions or problems are found' (task_statements.csv:18574); Task 14574 'Prepare reports on investigations or inspections and actions taken' (task_statements.csv:18579). The queue gives no draft code. Exact: inspecting and testing vehicles against the rules, with a notice and a report, is stated."
+  },
+  {
+   "id": "PW-DISC-f74c9c66001ffb37",
+   "title": "Respiratory therapist",
+   "onetCode": "29-1126.00",
+   "onetTitle": "Respiratory Therapists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Respiratory Therapists, and O*NET lists 'CRT (Certified Respiratory Therapist)' (job_titles.csv:16224), incumbent-reported. Tasks read: Task 397 'Set up and operate devices, such as mechanical ventilators, therapeutic gas administration apparatus, environmental control systems, or aerosol generators, following specified parameters of treatment' (task_statements.csv:8571); Task 400 'Monitor patient's physiological responses to therapy, such as vital signs, arterial blood gases, or blood chemistry changes, and consult with physician if adverse reactions occur' (task_statements.csv:8572); Task 401 'Read prescription, measure arterial blood gases, and review patient information to assess patient condition' (task_statements.csv:8573); Task 398 'Provide emergency care, such as artificial respiration, external cardiac massage, or assistance with cardiopulmonary resuscitation' (task_statements.csv:8575); Task 404 'Maintain charts that contain patients' pertinent identification and therapy information' (task_statements.csv:8578); Task 403 'Enforce safety rules and ensure careful adherence to physicians' orders' (task_statements.csv:8576). The queue gives no draft code. Exact."
+  }
+ ]
+}

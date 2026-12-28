@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG084-INGEST",
+ "ingestBatch": "IG084",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG084",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-27ef8ab6d945f36e",
+   "title": "Echocardiography technician",
+   "onetCode": "29-2032.00",
+   "onetTitle": "Diagnostic Medical Sonographers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Echocardiography Technician (Echocardiography Tech)' under 29-2032.00 Diagnostic Medical Sonographers (job_titles.csv:17543) and 'Echocardiography Technologist' (job_titles.csv:17507) under 29-2031.00. Tasks read: Task 4132 'Conduct electrocardiogram (EKG), phonocardiogram, echocardiogram, stress testing, or other cardiovascular tests to record patients' cardiac activity, using specialized electronic test equipment, recording devices, or laboratory instruments' (task_statements.csv:9495); Task 4144 'Compare measurements of heart wall thickness and chamber sizes to standard norms to identify abnormalities' (task_statements.csv:9505); Task 4142 'Observe ultrasound display screen and listen to signals to record vascular information, such as blood pressure, limb volume changes, oxygen saturation, or cerebral circulation' (task_statements.csv:9507); Task 4133 'Prepare and position patients for testing' (task_statements.csv:9500). Draft 29-2031.00 rejected: the exact title is under the sonographers' code.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-2031.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous: the title is under one code, while the task that names echocardiograms (Task 4132) and the heart measurements (Task 4144) are in the other. The dossier must join the two and leave out scans of other organs."
+  },
+  {
+   "id": "PW-DISC-2823e3407cdf34f9",
+   "title": "Implementation consultant",
+   "onetCode": "15-1211.00",
+   "onetTitle": "Computer Systems Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Implementation Consultant' word for word under 15-1211.00 (job_titles.csv:4270) and 13-1111.00 Management Analysts (job_titles.csv:3017). Tasks read: Task 3469 'Consult with management to ensure agreement on system principles' (task_statements.csv:2210); Task 3472 'Determine computer software or hardware needed to set up or alter systems' (task_statements.csv:2215); Task 3473 'Train staff and users to work with computer systems and programs' (task_statements.csv:2213); Task 3475 'Assess the usefulness of pre-developed application packages and adapt them to a user environment' (task_statements.csv:2214). Draft confirmed: setting up a system and training its users is this code's work.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1211.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between a software roll-out (15-1211.00) and a change of working methods (13-1111.00), and the title names neither. Moving a customer's data, running the go-live and handing over to support are the label's own duties."
+  }
+ ]
+}

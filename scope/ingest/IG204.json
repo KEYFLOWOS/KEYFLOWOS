@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG204-INGEST",
+ "ingestBatch": "IG204",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG204",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bf4027662caa27cd",
+   "title": "Regulatory affairs specialist",
+   "onetCode": "13-1041.07",
+   "onetTitle": "Regulatory Affairs Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Regulatory Affairs Specialists, and O*NET lists 'Drug Regulatory Affairs Specialist' (job_titles.csv:2643) under this code only, incumbent-reported. Tasks read: Task 18048 'Coordinate, prepare, or review regulatory submissions for domestic or international projects' (task_statements.csv:1402); Task 18045 'Communicate with regulatory agencies regarding pre-submission strategies, potential regulatory pathways, compliance test requirements, or clarification and follow-up of submissions under review' (task_statements.csv:1403); Task 18058 'Maintain current knowledge base of existing and emerging regulations, standards, or guidance documents' (task_statements.csv:1404); Task 18055 'Determine the types of regulatory submissions or internal documentation that are required in situations such as proposed device changes or labeling changes' (task_statements.csv:1408); Task 18062 'Prepare or maintain technical files as necessary to obtain and sustain product approval' (task_statements.csv:1409). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-bf5de894beeead67",
+   "title": "Legislative clerk",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's nearest titles are 'Legislative Correspondent' (job_titles.csv:24134) and 'Municipal Clerk' (job_titles.csv:24192) under this code only. Tasks read: Task 23295 'Plan or direct the maintenance, filing, safekeeping, or computerization of all municipal documents' (task_statements.csv:12672); Task 23283 'Perform general office duties, such as taking or transcribing dictation, typing or proofreading correspondence, distributing or filing official forms, or scheduling appointments' (task_statements.csv:12676); Task 23285 'Respond to requests for information from the public, other municipalities, state officials, or state and federal legislative offices' (task_statements.csv:12680). The queue gives no draft code. Related, not narrower: the anchor serves courts, towns and licence offices, and none of the anchor's 29 task statements names bills or votes. Receiving bills and amendments, preparing the order paper, advising the chair on procedure, recording votes and certifying the text that was passed is this label's whole job."
+  }
+ ]
+}

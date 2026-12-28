@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG198-INGEST",
+ "ingestBatch": "IG198",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG198",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bd8c655d032e5f92",
+   "title": "Offshore medic",
+   "onetCode": "29-2043.00",
+   "onetTitle": "Paramedics",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Critical Care Paramedic' (job_titles.csv:17670) under this code only, incumbent-reported. Tasks read: Task 22866 'Assess nature and extent of illness or injury to establish and prioritize medical procedures' (task_statements.csv:9640); Task 22874 'Perform emergency cardiac care, such as cardioversion and manual defibrillation' (task_statements.csv:9637); Task 22876 'Perform emergency pharmacological interventions' (task_statements.csv:9644); Task 22865 'Administer first aid treatment or life support care to sick or injured persons in prehospital settings' (task_statements.csv:9642). The queue gives no draft code. Narrower: the only health worker on a rig or ship.",
+   "aliasRefused": "None of the anchor's 13 task statements names remote work. Holding a daily clinic, keeping a sick person stable for hours or days with a doctor on the line, arranging the helicopter, checking food, water and hygiene and training the first aid team are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-bdadc16f477041fe",
+   "title": "Mobile phone sales adviser",
+   "onetCode": "41-2031.00",
+   "onetTitle": "Retail Salespersons",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Wireless Sales Specialist' under 41-3091.00 (job_titles.csv:22768) and nothing about phones under this code. Tasks read: Task 694 'Greet customers and ascertain what each customer wants or needs' (task_statements.csv:12118); Task 700 'Recommend, select, and help locate or obtain merchandise based on customer needs and desires' (task_statements.csv:12119); Task 706 'Demonstrate use or operation of merchandise' (task_statements.csv:12124); Task 701 'Answer questions regarding the store and its merchandise' (task_statements.csv:12122); Task 697 'Compute sales prices, total purchases, and receive and process cash or credit payment' (task_statements.csv:12120). The queue gives no draft code. 41-2031.00 is taken because the label works in a shop. Narrower: phones and phone plans.",
+   "aliasRefused": "The nearest title is under another code, and none of the anchor's 24 task statements names phones or tariffs. Matching a tariff to use, checking identity and credit, signing the contract, switching a number, moving data to the new phone and cover for loss are the label's own duties."
+  }
+ ]
+}

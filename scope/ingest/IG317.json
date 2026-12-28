@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG317-INGEST",
+ "ingestBatch": "IG317",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG317",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-eeb292e5d3c0fa87",
+   "title": "Commercial contracts specialist",
+   "onetCode": "13-1023.00",
+   "onetTitle": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Contract Specialist' (job_titles.csv:2331) under this code and 'Contracts Specialist' (job_titles.csv:11136) under 23-2011.00. Tasks read: Task 1150 'Evaluate and monitor contract performance to ensure compliance with contractual obligations and to determine need for changes' (task_statements.csv:1262); Task 1146 'Monitor and follow applicable laws and regulations' (task_statements.csv:1254); Task 1145 'Analyze price proposals, financial reports, and other data and information to determine reasonable prices' (task_statements.csv:1259). The queue gives no draft code. Narrower: trade contracts.",
+   "aliasRefused": "The anchor only buys, the other code helps lawyers, and none of the anchor's 19 task statements names clauses or sales. Drafting and negotiating sales as well as purchase terms, risk and liability, changes and claims while the contract runs, renewals and knowing when a lawyer is needed are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-eec63a17ca7d1cd9",
+   "title": "Craft vendor",
+   "onetCode": "41-9091.00",
+   "onetTitle": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; it lists 'Vendor' (job_titles.csv:23289) under this code and 49-9091.00 (job_titles.csv:33621). Tasks read: Task 13233 'Explain products or services and prices and demonstrate use of products' (task_statements.csv:12418); Task 13231 'Deliver merchandise and collect payment' (task_statements.csv:12420); Task 13241 'Set up and display sample merchandise at parties or stands' (task_statements.csv:12427); Task 13240 'Order or purchase supplies' (task_statements.csv:12428). The queue gives no draft code. Narrower: handmade goods.",
+   "aliasRefused": "Read with Market vendor (IG277). None of the anchor's 12 task statements names handmade goods. Choosing makers or making the goods oneself, telling the story of the work, a price that pays for the hours, tourists and fairs, sale on commission and respect for traditional designs are the label's own duties."
+  }
+ ]
+}

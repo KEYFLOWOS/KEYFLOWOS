@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG206-INGEST",
+ "ingestBatch": "IG206",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG206",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:15:31Z",
+ "labels": [
+  {
+   "id": "PW-DISC-bf9647be61f6b8e3",
+   "title": "Railway maintenance engineer",
+   "onetCode": "17-2051.00",
+   "onetTitle": "Civil Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Railroad Engineer' (job_titles.csv:6087) under this code (elsewhere the same title means the train driver) and 'Maintenance Engineer' (job_titles.csv:6081); the track worker is 47-4061.00. Tasks read: Task 148 'Inspect project sites to monitor progress and ensure conformance to design specifications and safety or sanitation standards' (task_statements.csv:3145); Task 147 'Compute load and grade requirements, water flow rates, or material stress factors to determine design specifications' (task_statements.csv:3146); Task 19610 'Direct engineering activities, ensuring compliance with environmental, safety, or other governmental regulations' (task_statements.csv:3143); Task 20490 'Manage and direct the construction, operations, or maintenance activities at project site' (task_statements.csv:3144). The queue gives no draft code. Narrower: keeping railway track and structures safe.",
+   "aliasRefused": "None of the anchor's 16 task statements names railway maintenance. Judging track measurements, setting speed limits on worn track, planning renewals, winning time on a busy line to work and signing it safe for trains are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-bfea1bfb68d73b7c",
+   "title": "Public tender specialist",
+   "onetCode": "13-1023.00",
+   "onetTitle": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Contract Specialist' (job_titles.csv:2331), who buys, and 'Proposal Writer' (job_titles.csv:15485), who sells. Tasks read: Task 1143 'Prepare purchase orders, solicit bid proposals, and review requisitions for goods and services' (task_statements.csv:1257); Task 1145 'Analyze price proposals, financial reports, and other data and information to determine reasonable prices' (task_statements.csv:1259); Task 1146 'Monitor and follow applicable laws and regulations' (task_statements.csv:1254); Task 1157 'Write and review product specifications, maintaining a working technical knowledge of the goods or services to be purchased' (task_statements.csv:1258). The queue gives no draft code. Related, not narrower: the label may stand on either side, and none of the anchor's 19 task statements names public tenders. Publishing or finding the notice, proving eligibility, meeting the formal rules and dates, scoring or writing the offer and answering challenges is this label's whole job."
+  }
+ ]
+}

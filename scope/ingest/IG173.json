@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG173-INGEST",
+ "ingestBatch": "IG173",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG173",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-af8e65a10138083a",
+   "title": "Rocket propulsion engineer",
+   "onetCode": "17-2011.00",
+   "onetTitle": "Aerospace Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Propulsion Engineer' (job_titles.csv:5915) under this code only. Tasks read: Task 20724 'Formulate conceptual design of aeronautical or aerospace products or systems to meet customer requirements or conform to environmental regulations' (task_statements.csv:3071); Task 1337 'Plan or conduct experimental, environmental, operational, or stress tests on models or prototypes of aircraft or aerospace systems or equipment' (task_statements.csv:3074); Task 1339 'Formulate mathematical models or other methods of computer analysis to develop, evaluate, or modify design, according to customer engineering requirements' (task_statements.csv:3076); Task 20726 'Develop design criteria for aeronautical or aerospace products or systems, including testing methods, production costs, quality standards, environmental standards, or completion dates' (task_statements.csv:3081). The queue gives no draft code. Narrower: rocket engines.",
+   "aliasRefused": "None of the anchor's 14 task statements names engines, fuel or thrust. Designing the chamber, nozzle and pumps, choosing propellants, planning a safe hot-fire test and reading its data are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-b01510af5f34e18a",
+   "title": "Solutions architect",
+   "onetCode": "15-1241.00",
+   "onetTitle": "Computer Network Architects",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Solutions Architect' word for word under 15-1241.00 (job_titles.csv:4663), 15-1243.00 (job_titles.csv:4786), 15-1252.00 (job_titles.csv:4989), 15-1253.00 (job_titles.csv:5049), 15-1299.08 (job_titles.csv:5469). Tasks read: Task 18957 'Communicate with customers, sales staff, or marketing staff to determine customer needs' (task_statements.csv:2327); Task 18967 'Develop conceptual, logical, or physical network designs' (task_statements.csv:2323); Task 18981 'Prepare design presentations and proposals for staff or customers' (task_statements.csv:2338); Task 18975 'Evaluate network designs to determine whether customer requirements are met efficiently and effectively' (task_statements.csv:2324). The queue gives no draft code. 15-1241.00 is taken because people in the job reported the title there.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The anchor designs networks. Turning a customer's need into a design across software, data and network, choosing products, estimating cost and guiding the teams that build it are the label's own duties."
+  }
+ ]
+}

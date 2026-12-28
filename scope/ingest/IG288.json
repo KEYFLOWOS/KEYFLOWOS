@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG288-INGEST",
+ "ingestBatch": "IG288",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG288",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e12de220d4ee6ec9",
+   "title": "Payments operations specialist",
+   "onetCode": "43-3031.00",
+   "onetTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Payment Processor' (job_titles.csv:23898) under this code only. Tasks read: Task 2486 'Check figures, postings, and documents for correct entry, mathematical accuracy, and proper codes' (task_statements.csv:12533); Task 2496 'Reconcile or note and report discrepancies found in records' (task_statements.csv:12539); Task 2488 'Comply with federal, state, and company policies, procedures, and regulations' (task_statements.csv:12534); Task 2500 'Receive, record, and bank cash, checks, and vouchers' (task_statements.csv:12536). The queue gives no draft code. Narrower: a bank's or payment firm's own flow of payments.",
+   "aliasRefused": "The anchor keeps a company's books, and none of the anchor's 28 task statements names payment systems. Releasing payments before the daily limit time, repairing rejected ones, calling back wrong ones, matching accounts with other banks, stops for sanctions and keeping service going in a failure are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-e16a1a9e298e7cd8",
+   "title": "Reinsurance treaty analyst",
+   "onetCode": "13-2053.00",
+   "onetTitle": "Insurance Underwriters",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Underwriting Analyst' (job_titles.csv:3886) and 'Reinsurance Clerk' (job_titles.csv:26031). Tasks read: Task 1263 'Evaluate possibility of losses due to catastrophe or excessive insurance' (task_statements.csv:2022); Task 1266 'Authorize reinsurance of policy when risk is high' (task_statements.csv:2025); Task 1265 'Review company records to determine amount of insurance in force on single risk or group of closely related risks' (task_statements.csv:2023). The queue gives no draft code. Related, not narrower: the anchor judges single risks, and none of the anchor's 7 task statements names a treaty. Studying a whole portfolio, working out how much to keep and how much to pass on, pricing layers, comparing wordings, following results and preparing the yearly renewal is this label's whole job."
+  }
+ ]
+}

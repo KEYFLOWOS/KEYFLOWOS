@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG343-INGEST",
+ "ingestBatch": "IG343",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG343",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-f9fde3fed7b8b39b",
+   "title": "Medical physicist",
+   "onetCode": "29-2036.00",
+   "onetTitle": "Medical Dosimetrists",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Medical Physicist' word for word under 29-2036.00 (job_titles.csv:17639), 19-1042.00 (job_titles.csv:8312), 19-2012.00 (job_titles.csv:8376). Tasks read: Task 22833 'Calculate, or verify calculations of, prescribed radiation doses' (task_statements.csv:9610); Task 22834 'Calculate the delivery of radiation treatment, such as the amount or extent of radiation per session, based on the prescribed course of radiation therapy' (task_statements.csv:9609); Task 22850 'Supervise or perform simulations for tumor localizations, using imaging methods such as magnetic resonance imaging, computed tomography, or positron emission tomography scans' (task_statements.csv:9612). The queue gives no draft code. 29-2036.00 is taken because its work is radiation dose for patients.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The code is the planner who works under the physicist. The dossier must cover measuring and checking machines, answering for the dose, scanners and nuclear medicine, radiation protection, new methods and teaching doctors."
+  },
+  {
+   "id": "PW-DISC-fa0580625e272fbd",
+   "title": "Privacy engineer",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Privacy Officer' (job_titles.csv:2103) and 'Data Privacy Officer' (job_titles.csv:4755). Tasks read: Task 21662 'Analyze user needs and software requirements to determine feasibility of design within time and cost constraints' (task_statements.csv:2467); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468). The queue gives no draft code. Related, not narrower: the anchor builds any software, and none of the anchor's 17 task statements names privacy. Turning privacy law into design, collecting less, hiding names, consent and deletion that truly work across systems, tracing where data flows, and tests that people cannot be found again is this label's whole job."
+  }
+ ]
+}

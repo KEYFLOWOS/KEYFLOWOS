@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG345-INGEST",
+ "ingestBatch": "IG345",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG345",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-faa362c420e9f00f",
+   "title": "Railway station manager",
+   "onetCode": "11-3071.00",
+   "onetTitle": "Transportation, Storage, and Distribution Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Station Master' (job_titles.csv:847) under this code only and 'Station Manager' (job_titles.csv:846). Tasks read: Task 21343 'Plan, organize, or manage the work of subordinate staff to ensure that the work is accomplished in a manner consistent with organizational requirements' (task_statements.csv:471); Task 21347 'Develop and document standard and emergency operating procedures for receiving, handling, storing, shipping, or salvaging products or materials' (task_statements.csv:475); Task 21348 'Monitor operations to ensure that staff members comply with administrative policies and procedures, safety rules, union contracts, environmental policies, or government regulations' (task_statements.csv:476); Task 21352 'Prepare and manage departmental budgets' (task_statements.csv:480). The queue gives no draft code. Narrower: a passenger station.",
+   "aliasRefused": "The titles fit, but the code is storage and freight: none of the anchor's 30 task statements names passengers. Trains leaving on time, platform safety and crowds, information when trains are late, disabled travellers, ticket staff, shops, cleaning, crime and emergencies are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-fab7cff67dd64f5e",
+   "title": "Blood donor services coordinator",
+   "onetCode": "31-9097.00",
+   "onetTitle": "Phlebotomists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's near titles are 'Blood Donor Recruiter' (job_titles.csv:23296) and 'Blood Donor Unit Assistant' (job_titles.csv:18678), residual codes. Tasks read: Task 19390 'Monitor blood or plasma donors during and after procedures to ensure health, safety, and comfort' (task_statements.csv:10349); Task 24039 'Confirm the identities of patients by verifying their personal information' (task_statements.csv:10337); Task 19392 'Process blood or other fluid samples for further analysis by other medical professionals' (task_statements.csv:10346). The queue gives no draft code. Related, not narrower: the anchor draws blood, and none of the anchor's 23 task statements names finding donors. Campaigns and blood drives in schools and firms, keeping donors coming back, the calendar and teams, who may give blood, stock by blood group with hospitals and care when a donor faints is this label's whole job."
+  }
+ ]
+}

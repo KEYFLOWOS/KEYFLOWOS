@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG124-INGEST",
+ "ingestBatch": "IG124",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG124",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:03:58Z",
+ "labels": [
+  {
+   "id": "PW-DISC-38e55b677601eb47",
+   "title": "Compost facility operator",
+   "onetCode": "51-8031.00",
+   "onetTitle": "Water and Wastewater Treatment Plant and System Operators",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no composting title; its facility titles are managers and attendants. Tasks read: Task 926 'Operate and adjust controls on equipment to purify and clarify water, process or dispose of sewage, and generate power' (task_statements.csv:17149); Task 928 'Collect and test water and sewage samples, using test equipment and color analysis standards' (task_statements.csv:17148); Task 929 'Record operational data, personnel attendance, or meter and gauge readings on specified forms' (task_statements.csv:17150); Task 927 'Inspect equipment or monitor operating conditions, meters, and gauges to determine load requirements and detect malfunctions' (task_statements.csv:17152). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 8 task statements names compost or solid waste. Taking in and shredding green waste, building and turning heaps, watching heat and moisture, controlling smell and run-off and screening the product is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-8031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-394184954829988d",
+   "title": "No-code application builder",
+   "onetCode": "15-1252.00",
+   "onetTitle": "Software Developers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. Tasks read: Task 21662 'Analyze user needs and software requirements to determine feasibility of design within time and cost constraints' (task_statements.csv:2467); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468); Task 21670 'Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance' (task_statements.csv:2470); Task 21665 'Consult with customers or other departments on project status, proposals, or technical issues, such as software system design or maintenance' (task_statements.csv:2476). Draft confirmed. Narrower: software built without writing code.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1252.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "None of the anchor's 17 task statements names a no-code platform, and the anchor's design work rests on engineering methods (Task 21667). Choosing a platform, joining forms, tables and automations to other services, setting who may see what and staying inside the platform's limits are the label's own duties."
+  }
+ ]
+}

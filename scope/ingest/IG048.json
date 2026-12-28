@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG048-INGEST",
+ "ingestBatch": "IG048",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG048",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:58:44Z",
+ "labels": [
+  {
+   "id": "PW-DISC-17951214f777c002",
+   "title": "Massage therapist",
+   "onetCode": "31-9011.00",
+   "onetTitle": "Massage Therapists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Massage Therapists, and O*NET lists 'Certified Massage Therapist (CMT)' (job_titles.csv:18486) under it, incumbent-reported. Tasks read: Task 7880 'Massage and knead muscles and soft tissues of the body to provide treatment for medical conditions, injuries, or wellness maintenance' (task_statements.csv:10211); Task 7878 'Confer with clients about their medical histories and problems with stress or pain to determine how massage will be most helpful' (task_statements.csv:10213); Task 7879 'Apply finger and hand pressure to specific points of the body' (task_statements.csv:10212); Task 7884 'Develop and propose client treatment plans that specify which types of massage are to be used' (task_statements.csv:10216); Task 23928 'Maintain massage areas by restocking supplies or sanitizing equipment' (task_statements.csv:10214). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "31-9011.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-17e47f15945c8f6d",
+   "title": "Carnival costume assembler",
+   "onetCode": "27-1012.00",
+   "onetTitle": "Craft Artists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its costume titles are 'Costume Designer' (job_titles.csv:14347) and those of 39-3092.00 Costume Attendants (for example 'Costume Technician' (job_titles.csv:21371)). Tasks read: Task 9248 'Cut, shape, fit, join, mold, or otherwise process materials, using hand tools, power tools, or machinery' (task_statements.csv:7521); Task 9247 'Create functional or decorative objects by hand, using a variety of methods and materials' (task_statements.csv:7518); Task 9250 'Select materials for use based on strength, color, texture, balance, weight, size, malleability and other characteristics' (task_statements.csv:7517); Task 9251 'Apply finishes to objects being crafted' (task_statements.csv:7520). Draft confirmed: making decorative objects by hand is the nearest work. Related, not narrower: none of the anchor's 16 task statements names costumes, sewing or fitting a wearer, and making many copies of one section design is not a craft artist's own work.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-1012.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

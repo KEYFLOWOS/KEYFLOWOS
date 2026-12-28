@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG078-INGEST",
+ "ingestBatch": "IG078",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG078",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:00:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-25341065df3117d8",
+   "title": "Well testing technician",
+   "onetCode": "47-5013.00",
+   "onetTitle": "Service Unit Operators, Oil and Gas",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Well Tester' (job_titles.csv:9577) under 19-4043.00 Geological Technicians and 'Well Testing Operator' (job_titles.csv:30608) under 47-5023.00 Earth Drillers. Tasks read: Task 7076 'Install pressure-control devices onto wellheads' (task_statements.csv:14593); Task 7083 'Prepare reports of services rendered, tools used, or time required, for billing purposes' (task_statements.csv:14592); Task 7088 'Interpret instrument readings to ascertain the depth of obstruction' (task_statements.csv:14597). Draft confirmed as the nearest code for service work on an oil or gas well. Related, not narrower: running a flow test through temporary equipment, measuring rates and pressures and taking samples is this label's whole job, and O*NET spreads its titles over two other codes.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-5013.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-2553b476dc17ce8b",
+   "title": "Medical records officer",
+   "onetCode": "29-2072.00",
+   "onetTitle": "Medical Records Specialists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Medical Records Specialists, and O*NET lists 'Medical Records Clerk' (job_titles.csv:17873) under it, incumbent-reported. Tasks read: Task 22886 'Protect the security of medical records to ensure that confidentiality is maintained' (task_statements.csv:9791); Task 22890 'Review records for completeness, accuracy, and compliance with regulations' (task_statements.csv:9792); Task 22887 'Release information to persons or agencies according to regulations' (task_statements.csv:9794); Task 22882 'Maintain or operate a variety of health record indexes or storage and retrieval systems to collect, classify, store, or analyze information' (task_statements.csv:9796); Task 22878 'Compile and maintain patients' medical records to document condition and treatment and to provide data for research or cost control and care improvement efforts' (task_statements.csv:9800). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-2072.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

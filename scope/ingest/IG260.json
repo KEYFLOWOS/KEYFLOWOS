@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG260-INGEST",
+ "ingestBatch": "IG260",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG260",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:20:39Z",
+ "labels": [
+  {
+   "id": "PW-DISC-d7a409ef8b662a76",
+   "title": "Liquidity risk analyst",
+   "onetCode": "13-2054.00",
+   "onetTitle": "Financial Risk Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Risk Analyst' (job_titles.csv:3915), incumbent-reported; 'Treasury Analyst' (job_titles.csv:3798) is under another code. Tasks read: Task 21607 'Conduct statistical analyses to quantify risk, using statistical analysis software or econometric models' (task_statements.csv:2028); Task 21613 'Develop or implement risk-assessment models or methodologies' (task_statements.csv:2034); Task 21614 'Devise scenario analyses reflecting possible severe market events' (task_statements.csv:2035); Task 21612 'Develop contingency plans to deal with emergencies' (task_statements.csv:2033); Task 21605 'Analyze areas of potential risk to the assets, earning capacity, or success of organizations' (task_statements.csv:2026). The queue gives no draft code. Narrower: the risk of running out of cash.",
+   "aliasRefused": "None of the anchor's 30 task statements names cash or funding. Forecasting money in and out day by day, the legal ratios, testing a rush of withdrawals, limits, a store of assets that sell quickly and the emergency funding plan are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-d7bf932845a1db0c",
+   "title": "Special educational needs coordinator",
+   "onetCode": "11-9032.00",
+   "onetTitle": "Education Administrators, Kindergarten through Secondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'SPED Coordinator (Special Education Coordinator)' (job_titles.csv:1172) under this code. Tasks read: Task 5212 'Confer with parents and staff to discuss educational activities, policies, and student behavior or learning problems' (task_statements.csv:661); Task 5226 'Observe teaching methods and examine learning materials to evaluate and standardize curricula and teaching techniques and to determine areas for improvement' (task_statements.csv:662); Task 5232 'Collaborate with teachers to develop and maintain curriculum standards, develop mission statements, and set performance goals and objectives' (task_statements.csv:666); Task 5215 'Counsel and provide guidance to students regarding personal, academic, vocational, or behavioral issues' (task_statements.csv:660). The queue gives no draft code. Narrower: pupils who need extra help.",
+   "aliasRefused": "The anchor runs the whole school, and the coordinator is often a teacher with other classes: special education is only in Task 18588, as support to others; none of the anchor's 32 task statements names a pupil's own plan. Finding pupils who need help, writing and reviewing each plan with parents, arranging assistants, therapists and exam changes and applying for money are the label's own duties, set by law in several countries."
+  }
+ ]
+}

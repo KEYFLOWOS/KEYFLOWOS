@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG292-INGEST",
+ "ingestBatch": "IG292",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG292",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-e2054628926af035",
+   "title": "AI product specialist",
+   "onetCode": "11-2021.00",
+   "onetTitle": "Marketing Managers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET's 'Artificial Intelligence Specialist' titles are for those who build it, for example 'AI Specialist (Artificial Intelligence Specialist)' (job_titles.csv:4909). Tasks read: Task 20709 'Formulate, direct, or coordinate marketing activities or policies to promote products or services, working with advertising or promotion managers' (task_statements.csv:128); Task 952 'Evaluate the financial aspects of product development, such as budgets, expenditures, research and development appropriations, or return-on-investment and profit-loss projections' (task_statements.csv:132); Task 956 'Consult with product development personnel on product specifications, such as design, color, or packaging' (task_statements.csv:136); Task 957 'Compile lists describing product or service offerings' (task_statements.csv:135). The queue gives no draft code. Related, not narrower: the anchor markets any product, and none of the anchor's 20 task statements names artificial intelligence. Finding where it truly helps, saying what it can and cannot do, showing it to customers, judging errors, bias and privacy, feeding back to the builders and teaching users is this label's whole job."
+  },
+  {
+   "id": "PW-DISC-e2365edeee2b09fd",
+   "title": "Magnetic resonance imaging technologist",
+   "onetCode": "29-2035.00",
+   "onetTitle": "Magnetic Resonance Imaging Technologists",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "The code's own title is Magnetic Resonance Imaging Technologists, and O*NET lists 'MRI Technologist (Magnetic Resonance Imaging Technologist)' (job_titles.csv:17633), incumbent-reported. Tasks read: Task 19225 'Operate magnetic resonance imaging (MRI) scanners' (task_statements.csv:9585); Task 19218 'Conduct screening interviews of patients to identify contraindications, such as ferrous objects, pregnancy, prosthetic heart valves, cardiac pacemakers, or tattoos' (task_statements.csv:9583); Task 19226 'Position patients on cradle, attaching immobilization devices, if needed, to ensure appropriate placement for imaging' (task_statements.csv:9587); Task 19228 'Select appropriate imaging techniques or coils to produce required images' (task_statements.csv:9584); Task 19224 'Inspect images for quality, using magnetic resonance scanner equipment and laser camera' (task_statements.csv:9589); Task 19223 'Intravenously inject contrast dyes, such as gadolinium contrast, in accordance with scope of practice' (task_statements.csv:9590). The queue gives no draft code. Exact."
+  }
+ ]
+}

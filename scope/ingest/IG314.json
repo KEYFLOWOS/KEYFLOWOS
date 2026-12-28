@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG314-INGEST",
+ "ingestBatch": "IG314",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG314",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:28:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-ed954f1f8042fda9",
+   "title": "Respite care worker",
+   "onetCode": "31-1122.00",
+   "onetTitle": "Personal Care Aides",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET has no respite title; it lists 'Direct Care Worker' (job_titles.csv:18260) under this code, incumbent-reported. Tasks read: Task 2373 'Care for individuals or families during periods of incapacitation, family disruption, or convalescence, providing companionship, personal care, or help in adjusting to new lifestyles' (task_statements.csv:10056); Task 2370 'Administer bedside or personal care, such as ambulation or personal hygiene assistance' (task_statements.csv:10052); Task 2372 'Perform housekeeping duties, such as cooking, cleaning, washing clothes or dishes, or running errands' (task_statements.csv:10057); Task 2369 'Perform healthcare-related tasks, such as monitoring vital signs and medication, under the direction of registered nurses or physiotherapists' (task_statements.csv:10053); Task 2371 'Prepare and maintain records of client progress and services performed, reporting changes in client condition to manager or supervisor' (task_statements.csv:10051). Task 2373 is caring for people and families through a hard time and giving company; personal care, housekeeping and records are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: care for some hours or days while the family rests."
+  },
+  {
+   "id": "PW-DISC-edd4c6cfec980c4f",
+   "title": "School administrator",
+   "onetCode": "11-9032.00",
+   "onetTitle": "Education Administrators, Kindergarten through Secondary",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'School Administrator (School Admin)' (job_titles.csv:1166) under this code, incumbent-reported. Tasks read: Task 5224 'Recruit, hire, train, and evaluate primary and supplemental staff' (task_statements.csv:665); Task 5229 'Determine allocations of funds for staff, supplies, materials, and equipment, and authorize purchases' (task_statements.csv:671); Task 5225 'Enforce discipline and attendance rules' (task_statements.csv:664); Task 5213 'Prepare and submit budget requests and recommendations, or grant proposals to solicit program funding' (task_statements.csv:673); Task 5212 'Confer with parents and staff to discuss educational activities, policies, and student behavior or learning problems' (task_statements.csv:661); Task 5223 'Set educational standards and goals, and help establish policies and procedures to carry them out' (task_statements.csv:667). The queue gives no draft code. Exact."
+  }
+ ]
+}

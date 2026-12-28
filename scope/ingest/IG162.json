@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG162-INGEST",
+ "ingestBatch": "IG162",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG162",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:23:50Z",
+ "labels": [
+  {
+   "id": "PW-DISC-aaf9df60b99524f1",
+   "title": "Civil registration officer",
+   "onetCode": "43-4031.00",
+   "onetTitle": "Court, Municipal, and License Clerks",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; its registration titles are about hospitals, hotels and schools (for example 'Registration Clerk' (job_titles.csv:24554)). Tasks read: Task 23272 'Record and maintain all vital and fiscal records and accounts' (task_statements.csv:12689); Task 23270 'Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms' (task_statements.csv:12677); Task 23294 'Issue various permits and licenses, such as marriage, fishing, hunting, and dog licenses, and collect appropriate fees' (task_statements.csv:12686); Task 23288 'Answer inquiries from the general public regarding judicial procedures, court appearances, trial dates, adjournments, outstanding warrants, summonses, subpoenas, witness fees, or payment of fines' (task_statements.csv:12675). The queue gives no draft code. Task 23272 is keeping vital records. Narrower: births, marriages and deaths.",
+   "aliasRefused": "Vital records are one of the anchor's tasks, and none of the anchor's 29 task statements names births or deaths. Checking the medical or witness proof, registering late cases, correcting an entry, conducting or recording marriages and sending figures to the statistics office are the label's own duties."
+  },
+  {
+   "id": "PW-DISC-ab18ac34f2854128",
+   "title": "Coffee grower",
+   "onetCode": "11-9013.00",
+   "onetTitle": "Farmers, Ranchers, and Other Agricultural Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Grower' (job_titles.csv:1054) under this code and 45-2092.00, the workers (job_titles.csv:27047). Tasks read: Task 21394 'Direct crop production operations, such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting' (task_statements.csv:612); Task 21392 'Determine types or quantities of crops, plants, or livestock to be grown and raised, based on budgets, federal incentives, market conditions, executive directives, projected sales volumes, or soil conditions' (task_statements.csv:610); Task 21390 'Conduct inspections to determine crop maturity or condition or to detect disease or insect infestation' (task_statements.csv:608); Task 21383 'Negotiate with buyers for the sale, storage, or shipment of crops or livestock' (task_statements.csv:601). The queue gives no draft code. Narrower: coffee.",
+   "aliasRefused": "None of the anchor's 30 task statements names work after the harvest. Looking after trees that bear for years under shade, picking only ripe cherries, pulping, fermenting and drying them and grading the beans for a buyer are the label's own duties."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG186-INGEST",
+ "ingestBatch": "IG186",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG186",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T04:10:28Z",
+ "labels": [
+  {
+   "id": "PW-DISC-b72c58a96badc6f1",
+   "title": "Credit analyst",
+   "onetCode": "13-2041.00",
+   "onetTitle": "Credit Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Credit Analyst' (job_titles.csv:3727) under this code, incumbent-reported (sample_of_reported_titles.csv:784), and it is the code's own title; the only other code is 43-4041.00 Credit Authorizers, Checkers, and Clerks (job_titles.csv:24229). Tasks read: Task 1250 'Analyze credit data and financial statements to determine the degree of risk involved in extending credit or lending money' (task_statements.csv:1961); Task 1255 'Generate financial ratios, using computer programs, to evaluate customers' financial status' (task_statements.csv:1963); Task 1251 'Prepare reports that include the degree of risk involved in extending credit or lending money' (task_statements.csv:1964); Task 1254 'Complete loan applications, including credit analyses and summaries of loan requests, and submit to loan committees for approval' (task_statements.csv:1962); Task 1257 'Compare liquidity, profitability, and credit histories of establishments being evaluated with those of similar establishments in the same industries and geographic locations' (task_statements.csv:1966). The queue gives no draft code. Exact."
+  },
+  {
+   "id": "PW-DISC-b736d4c0d62ed48a",
+   "title": "Home care worker",
+   "onetCode": "31-1122.00",
+   "onetTitle": "Personal Care Aides",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Home Care Aide' (job_titles.csv:18269) under this code and 31-1121.00 Home Health Aides (job_titles.csv:18230), both incumbent-reported. Tasks read: Task 2370 'Administer bedside or personal care, such as ambulation or personal hygiene assistance' (task_statements.csv:10052); Task 2372 'Perform housekeeping duties, such as cooking, cleaning, washing clothes or dishes, or running errands' (task_statements.csv:10057); Task 2373 'Care for individuals or families during periods of incapacitation, family disruption, or convalescence, providing companionship, personal care, or help in adjusting to new lifestyles' (task_statements.csv:10056); Task 2371 'Prepare and maintain records of client progress and services performed, reporting changes in client condition to manager or supervisor' (task_statements.csv:10051); Task 2374 'Instruct or advise clients on issues, such as household cleanliness, utilities, hygiene, nutrition, or infant care' (task_statements.csv:10055). The queue gives no draft code. 31-1122.00 is taken because the label says care, not health: personal care, housework, company and records in the person's home are all stated. Exact."
+  }
+ ]
+}
