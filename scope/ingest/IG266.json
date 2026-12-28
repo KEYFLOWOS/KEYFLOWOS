@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG266-INGEST",
  "ingestBatch": "IG266",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG266",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:20:39Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-da38927b6823b7ef",
@@ -24,9 +24,8 @@
    "onetCode": "29-1216.00",
    "onetTitle": "General Internal Medicine Physicians",
    "semanticRelation": "narrower",
-   "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Pulmonologist' under 29-1216.00 General Internal Medicine Physicians (job_titles.csv:16822) and the residual 29-1229.00 (job_titles.csv:17053). Tasks read: Task 7785 'Treat internal disorders, such as hypertension, heart disease, diabetes, or problems of the lung, brain, kidney, or gastrointestinal tract' (task_statements.csv:9042); Task 7786 'Analyze records, reports, test results, or examination information to diagnose medical condition of patient' (task_statements.csv:9041); Task 7787 'Prescribe or administer medication, therapy, and other specialized medical care to treat or prevent illness, disease, or injury' (task_statements.csv:9043); Task 7790 'Monitor patients' conditions and progress and reevaluate treatments as necessary' (task_statements.csv:9050). The queue gives no draft code. Task 7785 names problems of the lung. Narrower: the lungs only.",
-   "aliasRefused": "The anchor is the general physician who sends patients on to a specialist (Task 7795), and none of the anchor's 19 task statements names the specialist's own work. Breathing tests, looking into the airways, draining fluid, ventilators and oxygen, asthma, tuberculosis, lung cancer and sleep disorders are the label's own duties."
+   "proposedMethod": "ALIAS",
+   "evidence": "Tasks read: Task 7785 'Treat internal disorders, such as hypertension, heart disease, diabetes, or problems of the lung, brain, kidney, or gastrointestinal tract' (task_statements.csv:9042); Task 7786 'Analyze records, reports, test results, or examination information to diagnose medical condition of patient' (task_statements.csv:9041); Task 7787 'Prescribe or administer medication, therapy, and other specialized medical care to treat or prevent illness, disease, or injury' (task_statements.csv:9043); Task 7789 'Manage and treat common health problems, such as infections, influenza or pneumonia, as well as serious, chronic, and complex illnesses, in adolescents, adults, and the elderly' (task_statements.csv:9044); Task 7799 'Provide consulting services to other doctors caring for patients with special or difficult problems' (task_statements.csv:9052). Task 7785 names problems of the lung, and Task 7799 is the specialist's advice to other doctors. The queue gives no draft code. The LC-D69 queue aliases Gastroenterologist, Haematologist and Oncologist to this code, and Rheumatologist (IG017) and Endocrinologist (IG137) are classified the same way. The label has no duties of its own. Narrower: the lungs."
   },
   {
    "id": "PW-DISC-da5e056e1dfd83ed",
@@ -37,5 +36,11 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Plastic Extrusion Operator' (job_titles.csv:36129) under this code only, and the code's own title is Extruding and Drawing Machine operators, Metal and Plastic. Tasks read: Task 8477 'Start machines and set controls to regulate vacuum, air pressure, sizing rings, and temperature, and to synchronize speed of extrusion' (task_statements.csv:16070); Task 8476 'Change dies on extruding machines, according to production line changes' (task_statements.csv:16073); Task 8486 'Load machine hoppers with mixed materials, using augers, or stuff rolls of plastic dough into machine cylinders' (task_statements.csv:16074); Task 8473 'Measure and examine extruded products to locate defects and to check for conformance to specifications, adjusting controls as necessary to alter products' (task_statements.csv:16069); Task 8475 'Install dies, machine screws, and sizing rings on machines that extrude thermoplastic or metal materials' (task_statements.csv:16075); Task 8480 'Troubleshoot, maintain, and make minor repairs to equipment' (task_statements.csv:16072). The queue gives no draft code. Exact."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG266-r1-claude-opus-5-6.json",
+  "findings": [
+   "Pulmonologist -> method changed to ALIAS; Tasks 7785, 7786, 7787, 7789 and 7799 cited; aliasRefused removed"
+  ]
+ }
 }

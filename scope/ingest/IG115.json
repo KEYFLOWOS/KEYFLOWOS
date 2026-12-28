@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG115-INGEST",
  "ingestBatch": "IG115",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG115",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:03:58Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-3523c25f06643a30",
@@ -35,15 +35,21 @@
   {
    "id": "PW-DISC-35378798300f57ba",
    "title": "Port health control officer",
-   "onetCode": "13-1041.00",
-   "onetTitle": "Compliance Officers",
+   "onetCode": "19-4042.00",
+   "onetTitle": "Environmental Science and Protection Technicians, Including Health",
    "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; the nearest are 'Port Patrol Officer' (job_titles.csv:2611) and 'Field Health Officer' (job_titles.csv:9886). Tasks read: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21451 'Confer with or interview officials, technical or professional specialists, or applicants to obtain information or to clarify facts relevant to licensing decisions' (task_statements.csv:1314); Task 21449 'Prepare reports of activities, evaluations, recommendations, or decisions' (task_statements.csv:1312); Task 21450 'Report law or regulation violations to appropriate boards or agencies' (task_statements.csv:1313). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 16 task statements names health, ships or disease. Boarding ships and aircraft, inspecting their hygiene, checking travellers for infection and ordering isolation is this label's whole job.",
+   "evidence": "O*NET lists 'Environmental Health Officer (EHO)' (job_titles.csv:9397), 'Public Health Sanitarian' (job_titles.csv:9431) and 'Sanitarian' (job_titles.csv:9437) under this code. Tasks read: Task 1555 'Inspect sanitary conditions at public facilities' (task_statements.csv:5202); Task 20869 'Investigate hazardous conditions or spills or outbreaks of disease or food poisoning, collecting samples for analysis' (task_statements.csv:5182); Task 1558 'Initiate procedures to close down or fine establishments violating environmental or health regulations' (task_statements.csv:5201). Draft 13-1041.00 rejected: none of its tasks names health or disease. Related, not narrower: none of the anchor's 25 task statements names ships, aircraft, travellers or isolation. Boarding ships and aircraft and dealing with sick travellers is the label's own work.",
    "candidate": {
     "draftCanonicalCandidate": "13-1041.00",
-    "verdict": "CONFIRMED"
+    "verdict": "REJECTED"
    }
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG115-r1-claude-opus-5-6.json",
+  "findings": [
+   "Port health control officer -> code changed to 19-4042.00; draft 13-1041.00 rejected; Tasks 1555, 20869 and 1558 cited"
+  ]
+ }
 }

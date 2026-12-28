@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG190-INGEST",
  "ingestBatch": "IG190",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,16 +16,16 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG190",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:15:31Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-b9fe069decb095de",
    "title": "Scholarship administrator",
-   "onetCode": "13-2072.00",
-   "onetTitle": "Loan Officers",
+   "onetCode": "11-9033.00",
+   "onetTitle": "Education Administrators, Postsecondary",
    "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; the nearest is 'Financial Aid Administrator' (job_titles.csv:4017) under this code only. Tasks read: Task 3408 'Meet with applicants to obtain information for loan applications and to answer questions about the process' (task_statements.csv:2096); Task 3411 'Obtain and compile copies of loan applicants' credit histories, corporate financial statements, and other financial information' (task_statements.csv:2103); Task 3412 'Review and update credit and loan files' (task_statements.csv:2102). The queue gives no draft code. Related, not narrower: the anchor lends money, and apart from Tasks 21635 and 21643 none of the anchor's 30 task statements names students or awards. Publishing the call, checking who is eligible, running the panel, paying the award, following the student's progress and reporting to the donor is this label's whole job."
+   "evidence": "Tasks read: Task 5253 'Direct scholarship, fellowship, and loan programs, performing activities such as selecting recipients and distributing aid' (task_statements.csv:714), the one task in O*NET that names scholarship programs. O*NET has no such title; 'Financial Aid Administrator' (job_titles.csv:4017) at 13-2072.00 is passed over because that code mostly judges credit for loans. The queue gives no draft code. Related, not narrower: the anchor runs a college department, and none of its 27 task statements names a donor. Publishing the call, checking who is eligible, running the panel, following the student's progress and reporting to the donor is the label's own work."
   },
   {
    "id": "PW-DISC-ba049940750031e9",
@@ -36,5 +36,11 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'House Cleaner Supervisor' (job_titles.csv:20370) under this code only. Tasks read: Task 9513 'Inspect work performed to ensure that it meets specifications and established standards' (task_statements.csv:11225); Task 9514 'Plan and prepare employee work schedules' (task_statements.csv:11227); Task 9515 'Perform or assist with cleaning duties as necessary' (task_statements.csv:11226); Task 9522 'Issue supplies and equipment to workers' (task_statements.csv:11231); Task 9524 'Inventory stock to ensure that supplies and equipment are available in adequate amounts' (task_statements.csv:11230). The queue gives no draft code. Exact."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG190-r1-claude-opus-5-6.json",
+  "findings": [
+   "Scholarship administrator -> code changed to 11-9033.00; Task 5253 cited; 13-2072.00 named as the rejected alternative"
+  ]
+ }
 }

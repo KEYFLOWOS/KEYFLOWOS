@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG291-INGEST",
  "ingestBatch": "IG291",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG291",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:23:50Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-e1b5f11b3b54f2d3",
@@ -31,11 +31,18 @@
   {
    "id": "PW-DISC-e1d35e547376a84c",
    "title": "Translation project manager",
-   "onetCode": "15-1299.09",
-   "onetTitle": "Information Technology Project Managers",
-   "semanticRelation": "related",
+   "onetCode": "13-1082.00",
+   "onetTitle": "Project Management Specialists",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; 'Project Manager' is under many codes. Tasks read: Task 16154 'Confer with project personnel to identify and resolve problems' (task_statements.csv:2792); Task 16157 'Monitor or track project milestones and deliverables' (task_statements.csv:2793); Task 16152 'Submit project deliverables, ensuring adherence to quality standards' (task_statements.csv:2794); Task 16156 'Schedule and facilitate meetings related to information technology projects' (task_statements.csv:2797). The queue gives no draft code. Related, not narrower: the anchor runs computer projects, and none of the anchor's 21 task statements names languages. Pricing by word and language, choosing and paying freelance translators, word lists and translation memory, checking by a second linguist, file formats and many deadlines across time zones is this label's whole job."
+   "evidence": "The definition of the code covers projects for clients: 'on a per project basis' (occupation_data.csv, 13-1082.00). Tasks read: Task 21463 'Communicate with key stakeholders to determine project requirements and objectives' (task_statements.csv:1613); Task 21468 'Identify, review, or select vendors or consultants to meet project needs' (task_statements.csv:1630); Task 21473 'Plan, schedule, or coordinate project activities to meet deadlines' (task_statements.csv:1617); Task 21474 'Prepare and submit budget estimates, progress reports, or cost tracking reports' (task_statements.csv:1632); Task 21481 'Submit project deliverables to clients, ensuring adherence to quality standards' (task_statements.csv:1615). O*NET has no such title. The queue gives no draft code. 15-1299.09 passed over: it runs computer projects. Narrower: translation projects.",
+   "aliasRefused": "None of the anchor's 20 task statements names languages or translation. Pricing by word and language, choosing translators for a language and subject, word lists and translation memory, and checking by a second linguist are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG291-r1-claude-opus-5-6.json",
+  "findings": [
+   "Translation project manager -> code changed to 13-1082.00; relation narrower; five tasks cited; aliasRefused added"
+  ]
+ }
 }

@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG255-INGEST",
  "ingestBatch": "IG255",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,17 +16,16 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG255",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:20:39Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-d5700719bae40b0e",
    "title": "University research technician",
    "onetCode": "19-4021.00",
    "onetTitle": "Biological Technicians",
-   "semanticRelation": "exact",
+   "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Research Technician (Research Tech)' under 15-2031.00 (job_titles.csv:5585), 17-3026.01 (job_titles.csv:7562) and 19-4013.00 (job_titles.csv:9238). Tasks read: Task 3741 'Conduct research, or assist in the conduct of research, including the collection of information and samples, such as blood, water, soil, plants and animals' (task_statements.csv:5147); Task 3749 'Monitor and observe experiments, recording production and test data for evaluation by research personnel' (task_statements.csv:5148); Task 3737 'Keep detailed logs of all work-related activities' (task_statements.csv:5153); Task 3744 'Clean, maintain and prepare supplies and work areas' (task_statements.csv:5156). The queue gives no draft code. 19-4021.00 is taken because its tasks are helping with research in a laboratory.",
-   "aliasRefused": "The label does not state the science, and the title is under three other codes. The dossier must cover what is common to all: preparing and running experiments, keeping equipment and stocks, records others can repeat, safety and teaching students to use the laboratory."
+   "evidence": "O*NET lists 'Biological Research Technician (Biological Research Tech)' (job_titles.csv:9256) under this code, but the bare 'Research Technician' only under others: 'Research Technician (Research Tech)' (job_titles.csv:5585), 17-3026.01, 17-3027.01, 19-1029.02, 19-4013.00, 19-4031.00 and 19-4061.00. Tasks read: Task 3741 'Conduct research, or assist in the conduct of research, including the collection of information and samples, such as blood, water, soil, plants and animals' (task_statements.csv:5147); Task 3749 'Monitor and observe experiments, recording production and test data for evaluation by research personnel' (task_statements.csv:5148); Task 3737 'Keep detailed logs of all work-related activities' (task_statements.csv:5153); Task 3744 'Clean, maintain and prepare supplies and work areas' (task_statements.csv:5156). The queue gives no draft code. 19-4021.00 is taken because its tasks are helping with research in a laboratory. Related, not exact: the label does not state the science. The dossier must cover what is common to all: preparing and running experiments, keeping equipment and stocks, records others can repeat, safety and teaching students to use the laboratory."
   },
   {
    "id": "PW-DISC-d5901b3542c0896e",
@@ -37,5 +36,11 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Actuary' (job_titles.csv:5524), incumbent-reported, and 'Enrolled Actuary' (job_titles.csv:5527), the United States licence for pension plans, under this code. Tasks read: Task 3502 'Design, review, and help administer insurance, annuity and pension plans, determining financial soundness and calculating premiums' (task_statements.csv:2814); Task 3501 'Analyze statistical information to estimate mortality, accident, sickness, disability, and retirement rates' (task_statements.csv:2813); Task 24015 'Analyze data to determine premium rates required and cash reserves and liabilities necessary to ensure payment of future benefits' (task_statements.csv:2812); Task 3506 'Provide advice to clients on a contract basis, working as a consultant' (task_statements.csv:2816); Task 3512 'Determine equitable basis for distributing surplus earnings under participating insurance and annuity contracts in mutual companies' (task_statements.csv:2819). Task 3502 names designing and reviewing pension plans; estimating mortality and retirement and working out cost are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: pensions."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG255-r1-claude-opus-5-6.json",
+  "findings": [
+   "University research technician -> relation changed to related; the list of codes corrected to seven"
+  ]
+ }
 }

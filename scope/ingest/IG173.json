@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG173-INGEST",
  "ingestBatch": "IG173",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG173",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:10:28Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-af8e65a10138083a",
@@ -31,12 +31,18 @@
   {
    "id": "PW-DISC-b01510af5f34e18a",
    "title": "Solutions architect",
-   "onetCode": "15-1241.00",
-   "onetTitle": "Computer Network Architects",
+   "onetCode": "15-1299.08",
+   "onetTitle": "Computer Systems Engineers/Architects",
    "semanticRelation": "exact",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Solutions Architect' word for word under 15-1241.00 (job_titles.csv:4663), 15-1243.00 (job_titles.csv:4786), 15-1252.00 (job_titles.csv:4989), 15-1253.00 (job_titles.csv:5049), 15-1299.08 (job_titles.csv:5469). Tasks read: Task 18957 'Communicate with customers, sales staff, or marketing staff to determine customer needs' (task_statements.csv:2327); Task 18967 'Develop conceptual, logical, or physical network designs' (task_statements.csv:2323); Task 18981 'Prepare design presentations and proposals for staff or customers' (task_statements.csv:2338); Task 18975 'Evaluate network designs to determine whether customer requirements are met efficiently and effectively' (task_statements.csv:2324). The queue gives no draft code. 15-1241.00 is taken because people in the job reported the title there.",
-   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The anchor designs networks. Turning a customer's need into a design across software, data and network, choosing products, estimating cost and guiding the teams that build it are the label's own duties."
+   "evidence": "O*NET lists 'Solutions Architect' (job_titles.csv:5469) word for word under this code, 15-1241.00, 15-1243.00, 15-1252.00 and 15-1253.00. Tasks read: Task 14666 'Communicate with staff or clients to understand specific system requirements' (task_statements.csv:2763); Task 14673 'Identify system data, hardware, or software components required to meet user needs' (task_statements.csv:2769); Task 14670 'Collaborate with engineers or software developers to select appropriate design solutions or ensure the compatibility of system components' (task_statements.csv:2774); Task 14682 'Develop system engineering, software engineering, system integration, or distributed system architectures' (task_statements.csv:2782); Task 14667 'Provide advice on project costs, design concepts, or design changes' (task_statements.csv:2783). The queue gives no draft code. People in the job reported the title at both 15-1241.00 and 15-1299.08; this code is taken because its tasks run from the need to the design across hardware and software, while 15-1241.00 designs networks only. Exact by title.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 28 task statements names a bid or a proposal. Shaping the design with the sales side before a contract and guiding the teams that build it are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG173-r1-claude-opus-5-6.json",
+  "findings": [
+   "Solutions architect -> code changed to 15-1299.08; tasks of that code cited; aliasRefused rewritten against them"
+  ]
+ }
 }

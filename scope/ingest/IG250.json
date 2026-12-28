@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG250-INGEST",
  "ingestBatch": "IG250",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG250",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:20:39Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-d37aafcb40977c74",
@@ -24,9 +24,8 @@
    "onetCode": "15-1211.00",
    "onetTitle": "Computer Systems Analysts",
    "semanticRelation": "exact",
-   "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'ERP Consultant (Enterprise Resource Planning Consultant)' (job_titles.csv:4266) under this code only. Tasks read: Task 3469 'Consult with management to ensure agreement on system principles' (task_statements.csv:2210); Task 3474 'Analyze information processing or computation needs and plan and design computer systems, using techniques such as structured analysis, data modeling, and information engineering' (task_statements.csv:2209); Task 3470 'Expand or modify system to serve new purposes or improve work flow' (task_statements.csv:2212); Task 3464 'Provide staff and users with assistance solving computer-related problems, such as malfunctions and program problems' (task_statements.csv:2204). The queue gives no draft code. Exact by title.",
-   "aliasRefused": "The title fits, but none of the anchor's 22 task statements names enterprise software. Comparing the client's way of working with the standard product, setting it up rather than programming it, moving old data, training users and leading the change-over in finance, stock and pay are the label's own duties."
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'ERP Consultant (Enterprise Resource Planning Consultant)' (job_titles.csv:4266) under this code only. Tasks read: Task 3475 'Assess the usefulness of pre-developed application packages and adapt them to a user environment' (task_statements.csv:2214); Task 3473 'Train staff and users to work with computer systems and programs' (task_statements.csv:2213); Task 3467 'Confer with clients regarding the nature of the information processing or computation needs a computer program is to address' (task_statements.csv:2220); Task 3471 'Interview or survey workers, observe job performance, or perform the job to determine what information is processed and how it is processed' (task_statements.csv:2222); Task 3465 'Test, maintain, and monitor computer programs and systems, including coordinating the installation of computer programs and systems' (task_statements.csv:2205); Task 3481 'Supervise computer programmers or other systems analysts or serve as project leaders for particular systems projects' (task_statements.csv:2223); Task 3482 'Use the computer in the analysis and solution of business problems, such as development of integrated production and inventory control and cost analysis systems' (task_statements.csv:2206). The queue gives no draft code. Fitting a ready-made package to the client, learning how the client works, training users, coordinating the installation and leading the project are all the anchor's tasks, so the label has no duties of its own. Exact."
   },
   {
    "id": "PW-DISC-d38eecba405122cf",
@@ -37,5 +36,11 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Health Promotion Specialist' (job_titles.csv:10534) under this code, incumbent-reported. Tasks read: Task 9217 'Develop and present health education and promotion programs, such as training workshops, conferences, and school or community presentations' (task_statements.csv:5620); Task 20236 'Prepare and distribute health education materials, such as reports, bulletins, and visual aids, to address smoking, vaccines, and other public health concerns' (task_statements.csv:5616); Task 9229 'Develop, conduct, or coordinate health needs assessments and other public health surveys' (task_statements.csv:5622); Task 9220 'Develop operational plans and policies necessary to achieve health education objectives and services' (task_statements.csv:5624); Task 9221 'Collaborate with health specialists and civic groups to determine community health needs and the availability of services and to develop goals for meeting needs' (task_statements.csv:5621); Task 9218 'Develop and maintain cooperative working relationships with agencies and organizations interested in public health care' (task_statements.csv:5617). The queue gives no draft code. Exact."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG250-r1-claude-opus-5-6.json",
+  "findings": [
+   "Enterprise resource planning consultant -> method changed to ALIAS; Tasks 3475, 3473, 3467, 3471, 3465, 3481 and 3482 cited; aliasRefused removed"
+  ]
+ }
 }

@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG189-INGEST",
  "ingestBatch": "IG189",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG189",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:15:31Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-b9071c11d5c5a030",
@@ -31,11 +31,17 @@
   {
    "id": "PW-DISC-b9b967ad36db03f4",
    "title": "Informal waste picker",
-   "onetCode": "53-7081.00",
-   "onetTitle": "Refuse and Recyclable Material Collectors",
+   "onetCode": "53-7062.04",
+   "onetTitle": "Recycling and Reclamation Workers",
    "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET's only near title is 'Waste Picker' (job_titles.csv:41189), a residual textile code. Tasks read: Task 7177 'Dismount garbage trucks to collect garbage and remount trucks to ride to the next collection point' (task_statements.csv:18813); Task 20313 'Dump refuse or recyclable materials at disposal sites' (task_statements.csv:18810); Task 7174 'Drive trucks, following established routes, through residential streets or alleys or through business or industrial areas' (task_statements.csv:18808). The queue gives no draft code. Related, not narrower: the anchor is the crew of a collection truck, and none of the anchor's 14 task statements names selling. Finding, sorting and carrying recyclables from streets and dumps, selling them by weight, working without an employer and staying safe among waste is this label's whole job."
+   "evidence": "O*NET's near titles are 'Recycling Sorter' (job_titles.csv:52505) and 'Recyclable Materials Sorter' (job_titles.csv:52503) under this code; 'Scavenger' (job_titles.csv:52353), 'Junkman' (job_titles.csv:53407) and 'Waste Picker' are under others. Tasks read: Task 17872 'Sort materials, such as metals, glass, wood, paper or plastics, into appropriate containers for recycling' (task_statements.csv:18697); Task 17882 'Sort metals to separate high-grade metals, such as copper, brass, and aluminum, for recycling' (task_statements.csv:18700); Task 17873 'Collect recyclable materials from curbside for delivery to designated facilities' (task_statements.csv:18709); Task 17885 'Collect and sort recyclable construction materials, such as concrete, drywall, plastics, or wood, into containers' (task_statements.csv:18702). The queue gives no draft code. 53-7081.00 passed over: it is the crew of a collection truck. Related, not narrower: none of the anchor's 14 task statements names selling. Finding recyclables in streets and dumps, selling them by weight, working without an employer and staying safe among waste is the label's own work."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG189-r1-claude-opus-5-6.json",
+  "findings": [
+   "Informal waste picker -> code changed to 53-7062.04; the claim about the only near title is corrected; four tasks cited"
+  ]
+ }
 }

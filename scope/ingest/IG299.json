@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG299-INGEST",
  "ingestBatch": "IG299",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,16 +16,17 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG299",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:23:50Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-e5e32e63ff609e18",
    "title": "Community rehabilitation worker",
-   "onetCode": "31-2022.00",
-   "onetTitle": "Physical Therapist Aides",
-   "semanticRelation": "related",
+   "onetCode": "21-1094.00",
+   "onetTitle": "Community Health Workers",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; the nearest are 'Rehabilitation Technician (Rehabilitation Tech)' (job_titles.csv:10174) and 'Community Health Advisor' (job_titles.csv:10674). Tasks read: Task 4275 'Instruct, motivate, safeguard, or assist patients practicing exercises or functional activities, under direction of medical staff' (task_statements.csv:10194); Task 4274 'Observe patients during treatment to compile and evaluate data on patients' responses and progress and report to physical therapist' (task_statements.csv:10196); Task 4278 'Confer with physical therapy staff or others to discuss and evaluate patient information for planning, modifying, or coordinating treatment' (task_statements.csv:10195). The queue gives no draft code. Related, not narrower: the anchor helps a therapist in a clinic, and none of the anchor's 19 task statements names homes or villages. Finding disabled people in their homes, teaching simple exercises and aids to the family, helping them into school and work, speaking against stigma and sending hard cases on is this label's whole job."
+   "evidence": "O*NET has no such title; the nearest here is 'Community Health Advisor' (job_titles.csv:10674). Tasks read: Task 19028 'Identify or contact members of high-risk or otherwise targeted groups, such as members of minority populations, low-income populations, or pregnant women' (task_statements.csv:5687); Task 19025 'Conduct home visits for pregnant women, newborn infants, or other high-risk individuals to monitor their progress or assess their needs' (task_statements.csv:5691); Task 19029 'Identify the particular health care needs of individuals in a community or target area' (task_statements.csv:5681); Task 19020 'Advise clients or community groups on issues related to self-care, such as diabetes management' (task_statements.csv:5676); Task 19021 'Advise clients or community groups on issues related to social or intellectual development, such as education, childcare, or problem solving' (task_statements.csv:5690); Task 19039 'Assist families to apply for social services, including Medicaid or Women, Infants, and Children (WIC)' (task_statements.csv:5693); Task 19023 'Advocate for individual or community health needs with government agencies or health service providers' (task_statements.csv:5680); Task 19036 'Refer community members to needed health services' (task_statements.csv:5677). The queue gives no draft code. 31-2022.00 passed over: it helps a therapist in a clinic, but one task is a second anchor for the dossier: Task 4275 of 31-2022.00 'Instruct, motivate, safeguard, or assist patients practicing exercises or functional activities, under direction of medical staff' (task_statements.csv:10194). Narrower: people with disabilities.",
+   "aliasRefused": "None of the anchor's 29 task statements names disability, therapy or aids. Judging what a disabled person can do, teaching exercises at home, making or fitting simple aids and helping the person into school and work are the label's own duties."
   },
   {
    "id": "PW-DISC-e657af0d8663338f",
@@ -37,5 +38,11 @@
    "evidence": "O*NET lists 'Clinical Instructor' word for word under 25-1072.00 (job_titles.csv:12102), 21-1091.00 (job_titles.csv:10514), 25-1071.00 (job_titles.csv:11983), 25-1194.00 (job_titles.csv:12615). Tasks read: Task 6126 'Supervise students' laboratory and clinical work' (task_statements.csv:6358); Task 6145 'Demonstrate patient care in clinical units of hospitals' (task_statements.csv:6364); Task 6127 'Evaluate and grade students' class work, laboratory and clinic work, assignments, and papers' (task_statements.csv:6357); Task 6130 'Assess clinical education needs and patient and client teaching needs using a variety of methods' (task_statements.csv:6360). The queue gives no draft code. 25-1072.00 is taken because its Tasks 6126 and 6145 are teaching beside patients.",
    "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must fix the profession (nursing or any health work) and cover keeping the patient safe while a student practises, judging fitness to practise and signing skills off."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG299-r1-claude-opus-5-6.json",
+  "findings": [
+   "Community rehabilitation worker -> code changed to 21-1094.00; relation narrower; eight tasks cited; aliasRefused added; 31-2022.00 Task 4275 kept as a second anchor"
+  ]
+ }
 }

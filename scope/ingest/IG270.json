@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG270-INGEST",
  "ingestBatch": "IG270",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG270",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:20:39Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-db325234331c221b",
@@ -24,8 +24,9 @@
    "onetCode": "13-1141.00",
    "onetTitle": "Compensation, Benefits, and Job Analysis Specialists",
    "semanticRelation": "narrower",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Pension Administrator (Pension Admin)' (job_titles.csv:3143) under this code only. Tasks read: Task 3359 'Administer employee insurance, pension, and savings plans, working with insurance brokers and plan carriers' (task_statements.csv:1693); Task 3352 'Ensure company compliance with federal and state laws, including reporting requirements' (task_statements.csv:1694); Task 3353 'Advise managers and employees on state and federal employment regulations, collective agreements, benefit and compensation policies, personnel procedures, and classification programs' (task_statements.csv:1696). Task 3359 is administering employee pension plans, so the label has no duties of its own. The queue gives no draft code. Narrower: pensions."
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Pension Administrator (Pension Admin)' (job_titles.csv:3143) under this code only. Tasks read: Task 3359 'Administer employee insurance, pension, and savings plans, working with insurance brokers and plan carriers' (task_statements.csv:1693); Task 3352 'Ensure company compliance with federal and state laws, including reporting requirements' (task_statements.csv:1694); Task 3353 'Advise managers and employees on state and federal employment regulations, collective agreements, benefit and compensation policies, personnel procedures, and classification programs' (task_statements.csv:1696). The queue gives no draft code. Narrower: pensions.",
+   "aliasRefused": "The LC-D69 queue refused the same job, 'Pension administration officer', on this code. The anchor sets pay and benefits for an employer, and none of its 22 task statements names a member, a transfer or a payment. Keeping members' records, working out what each is due, paying pensioners and dealing with transfers, leavers and deaths are the label's own duties. One dossier can serve both labels."
   },
   {
    "id": "PW-DISC-db46c585c45d00e3",
@@ -37,5 +38,11 @@
    "evidence": "O*NET lists 'Grants Specialist' (job_titles.csv:3107) under this code only; 'Grants Officer' is under 43-4061.00 (job_titles.csv:24378) and 'Grants Administrator' (job_titles.csv:1267) under the residual 11-9039.00. Tasks read: Task 18925 'Compile or develop materials to submit to granting or other funding organizations' (task_statements.csv:1672); Task 18926 'Conduct research to identify the goals, net worth, charitable donation history, or other data related to potential donors, potential investors, or general donor markets' (task_statements.csv:1673); Task 18922 'Secure commitments of participation or donation from individuals or corporate donors' (task_statements.csv:1666). The queue gives no draft code. Narrower: research money for a university.",
    "aliasRefused": "The titles are spread over codes. None of the anchor's 28 task statements names researchers. Telling researchers of calls, budgets with overheads, checking rules on ethics and ownership, signing for the university, partners' contracts, following the spending and reporting to the funder are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG270-r1-claude-opus-5-6.json",
+  "findings": [
+   "Pension administrator -> method changed to NEEDS_DOSSIER; aliasRefused names the own duties and the LC-D69 precedent"
+  ]
+ }
 }

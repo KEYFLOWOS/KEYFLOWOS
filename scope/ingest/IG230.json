@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG230-INGEST",
  "ingestBatch": "IG230",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,16 +16,17 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG230",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:17:55Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-ca3cd2d34f1fabd7",
    "title": "Maxi-taxi driver",
-   "onetCode": "53-3054.00",
-   "onetTitle": "Taxi Drivers",
-   "semanticRelation": "related",
+   "onetCode": "53-3052.00",
+   "onetTitle": "Bus Drivers, Transit and Intercity",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Taxi Driver' (job_titles.csv:50715), incumbent-reported, but no shared taxi. Tasks read: Task 23758 'Collect fares or vouchers from passengers, and make change or issue receipts as necessary' (task_statements.csv:18264); Task 23763 'Follow relevant safety regulations and state laws governing vehicle operation, and ensure that passengers follow safety regulations' (task_statements.csv:18269); Task 23766 'Perform routine vehicle maintenance, such as regulating tire pressure and adding gasoline, oil, and water' (task_statements.csv:18272). The queue gives no draft code. Related, not narrower: a maxi-taxi is a minibus that runs a fixed route for a set fare, between a taxi and a bus (53-3052.00), and none of the anchor's 16 task statements names a fixed route. Loading many passengers along the way, set fares and change, the route association and its queue, the route licence and owner's daily share is this label's whole job."
+   "evidence": "O*NET lists 'Jitney Driver' (job_titles.csv:50653) under this code only; a jitney, like a maxi-taxi, is a small shared vehicle on a set route. Tasks read: Task 18794 'Drive vehicles over specified routes or to specified destinations according to time schedules, complying with traffic regulations to ensure that passengers have a smooth and safe ride' (task_statements.csv:18224); Task 18798 'Collect tickets or cash fares from passengers' (task_statements.csv:18229); Task 21085 'Announce stops to passengers' (task_statements.csv:18227); Task 3144 'Inspect vehicles and check gas, oil, and water levels prior to departure' (task_statements.csv:18226). The queue gives no draft code. 53-3054.00 passed over: its transport is on an unplanned basis, usually by meter. Narrower: a minibus on one route.",
+   "aliasRefused": "None of the anchor's 14 task statements names a queue, an association, a licence or an owner. The route association and its queue, the route licence and the owner's daily share are the label's own duties."
   },
   {
    "id": "PW-DISC-ca3e888a2e777279",
@@ -37,5 +38,11 @@
    "evidence": "O*NET lists 'Reliability Engineer' word for word under 17-2112.02 (job_titles.csv:6532), 13-1081.01 (job_titles.csv:2946), 15-1299.08 (job_titles.csv:5467), 17-2141.00 (job_titles.csv:6681), 17-2199.00 (job_titles.csv:6885). Tasks read: Task 18131 'Analyze validation test data to determine whether systems or processes have met validation criteria or to identify root causes of production problems' (task_statements.csv:3411); Task 18127 'Conduct validation or qualification tests of new or existing processes, equipment, or software in accordance with internal protocols or external standards' (task_statements.csv:3415); Task 21052 'Recommend resolution of identified deviations from established product or process standards' (task_statements.csv:3418); Task 18137 'Prepare detailed reports or design statements, based on results of validation and qualification tests or reviews of procedures and protocols' (task_statements.csv:3413). The queue gives no draft code.",
    "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 21 task statements names reliability. Predicting how long equipment lasts, studying how it fails, life tests, spare parts and maintenance plans and finding root causes are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG230-r1-claude-opus-5-6.json",
+  "findings": [
+   "Maxi-taxi driver -> code changed to 53-3052.00; relation narrower; 'Jitney Driver' and four tasks cited; aliasRefused added"
+  ]
+ }
 }

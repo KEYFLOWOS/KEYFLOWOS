@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG191-INGEST",
  "ingestBatch": "IG191",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG191",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:15:31Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-ba0ea59617b8a19c",
@@ -31,12 +31,18 @@
   {
    "id": "PW-DISC-ba12e2cd624d227a",
    "title": "Exam marker",
-   "onetCode": "25-9044.00",
-   "onetTitle": "Teaching Assistants, Postsecondary",
+   "onetCode": "25-9042.00",
+   "onetTitle": "Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education",
    "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Exam Grader (Examination Grader)' under 25-9042.00, school teaching assistants (job_titles.csv:13907). Tasks read: Task 10956 'Evaluate and grade examinations, assignments, or papers, and record grades' (task_statements.csv:7482); Task 10957 'Return assignments to students in accordance with established deadlines' (task_statements.csv:7486); Task 10960 'Prepare or proctor examinations' (task_statements.csv:7487). The queue gives no draft code. 25-9044.00 is taken because Task 10956 is grading examinations. Narrower: marking only.",
-   "aliasRefused": "The title is with another code whose tasks help children in class, and marking is one of the anchor's tasks: none of the anchor's 20 task statements names a marking scheme. Learning the scheme, marking trial papers until in line with other markers, marking large numbers without knowing whose they are and referring odd papers are the label's own duties."
+   "evidence": "O*NET lists 'Exam Grader' (job_titles.csv:13907), 'Exam Scorer' (job_titles.csv:13909), 'Grader' (job_titles.csv:13912) and 'Test Grader' (job_titles.csv:13946) under this code, and none of them under 25-9044.00. Tasks read: Task 22464 'Grade homework and tests, and compute and record results, using answer sheets or electronic marking devices' (task_statements.csv:7446). The queue gives no draft code. The alternative was 25-9044.00 with Task 10956 of 25-9044.00 'Evaluate and grade examinations, assignments, or papers, and record grades' (task_statements.csv:7482). Narrower: marking only.",
+   "aliasRefused": "Marking is one of the anchor's 28 task statements, and none names a marking scheme or an examining body. Learning the scheme, marking trial papers until in line with other markers, marking large numbers without knowing whose they are and referring odd papers are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG191-r1-claude-opus-5-6.json",
+  "findings": [
+   "Exam marker -> code changed to 25-9042.00; the four titles and Task 22464 cited; 25-9044.00 Task 10956 given as the alternative"
+  ]
+ }
 }

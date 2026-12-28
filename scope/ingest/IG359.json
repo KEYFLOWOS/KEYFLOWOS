@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG359-INGEST",
  "ingestBatch": "IG359",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,26 +16,34 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG359",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:28:27Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-ff98e94493bfda3b",
    "title": "Instrument technician",
-   "onetCode": "17-3023.00",
-   "onetTitle": "Electrical and Electronic Engineering Technologists and Technicians",
+   "onetCode": "49-9012.00",
+   "onetTitle": "Control and Valve Installers and Repairers, Except Mechanical Door",
    "semanticRelation": "exact",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Instrument Technician (Instrument Tech)' word for word under 17-3023.00 (job_titles.csv:7356), 49-9062.00 (job_titles.csv:33338) A further one is 17-3024.01 (job_titles.csv:7453). Tasks read: Task 21977 'Set up and operate specialized or standard test equipment to diagnose, test, or analyze the performance of electronic components, assemblies, or systems' (task_statements.csv:3930); Task 21975 'Modify, maintain, or repair electronics equipment or systems to ensure proper functioning' (task_statements.csv:3926); Task 21979 'Identify and resolve equipment malfunctions, working with manufacturers or field representatives as necessary to procure replacement parts' (task_statements.csv:3928); Task 21978 'Read blueprints, wiring diagrams, schematic drawings, or engineering instructions for assembling electronics units, applying knowledge of electronic theory and components' (task_statements.csv:3923). The queue gives no draft code. 17-3023.00 is taken for its tasks on testing and adjusting electronic equipment.",
-   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). In industry the label is the person who keeps gauges, sensors, control valves and safety trips right in a plant; in a hospital it is another job. The dossier must fix the plant meaning and cover calibration, loop checks, permits and gas danger."
+   "evidence": "O*NET lists 'Instrument Technician' (job_titles.csv:32580) word for word under this code, where people in the job reported it, and under 17-3023.00, 17-3024.01, 17-3028.00 and 49-9062.00. Tasks read: Task 21024 'Calibrate instrumentation, such as meters, gauges, and regulators, for pressure, temperature, flow, and level' (task_statements.csv:15339); Task 11783 'Test valves and regulators for leaks and accurate temperature and pressure settings, using precision testing equipment' (task_statements.csv:15341); Task 11786 'Examine valves or mechanical control device parts for defects, dents, or loose attachments, and mark malfunctioning areas of defective units' (task_statements.csv:15350). The queue gives no draft code. This code is taken because its tasks calibrate and test the gauges and valves of a plant; 17-3023.00 is electronics. Exact by title.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). In industry the label is the person who keeps gauges, sensors, control valves and safety trips right in a plant; in a hospital it is another job. The dossier must fix the plant meaning and cover loop checks, permits and gas danger."
   },
   {
    "id": "PW-DISC-ffbbabb7d254c79b",
    "title": "School finance administrator",
-   "onetCode": "11-3031.00",
-   "onetTitle": "Financial Managers",
-   "semanticRelation": "related",
+   "onetCode": "11-3031.01",
+   "onetTitle": "Treasurers and Controllers",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET's near titles are 'School Treasurer' (job_titles.csv:580) and 'Bursar' (job_titles.csv:3581). Tasks read: Task 21315 'Evaluate data pertaining to costs to plan budgets' (task_statements.csv:279); Task 21320 'Prepare financial or regulatory reports required by laws, regulations, or boards of directors' (task_statements.csv:285); Task 21327 'Establish procedures for custody or control of assets, records, loan collateral, or securities to ensure safekeeping' (task_statements.csv:281). The queue gives no draft code. Related, not narrower: the anchor leads finance in a bank or company, and none of the anchor's 17 task statements names a school. Fees and those who cannot pay, state money tied to a purpose, pay of teachers, buying books and meals, small cash, the budget for the school board and the auditor is this label's whole job."
+   "evidence": "O*NET lists 'School Treasurer' (job_titles.csv:580) under this code, where people in the job reported it. Tasks read: Task 8856 'Prepare or direct preparation of financial statements, business activity reports, financial position forecasts, annual budgets, or reports required by regulatory agencies' (task_statements.csv:299); Task 8873 'Compute, withhold, and account for all payroll deductions' (task_statements.csv:307); Task 8860 'Conduct or coordinate audits of company accounts and financial transactions to ensure compliance with state and federal requirements and statutes' (task_statements.csv:309); Task 8861 'Receive, record, and authorize requests for disbursements in accordance with company policies and procedures' (task_statements.csv:296); Task 8872 'Receive cash and checks and make deposits' (task_statements.csv:301); Task 8859 'Maintain current knowledge of organizational policies and procedures, federal and state policies and directives, and current accounting standards' (task_statements.csv:303). The queue gives no draft code. 11-3031.00 passed over: it manages finance in a bank or company. Narrower: the money of a school.",
+   "aliasRefused": "None of the anchor's 22 task statements names a school, fees or a grant. School fees and families who cannot pay, state money given for one purpose, books and meals and reporting to the school board are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG359-r1-claude-opus-5-6.json",
+  "findings": [
+   "Instrument technician -> code changed to 49-9012.00; Tasks 21024, 11783 and 11786 cited; the other four codes listed",
+   "School finance administrator -> code changed to 11-3031.01; relation narrower; six tasks cited; aliasRefused added"
+  ]
+ }
 }

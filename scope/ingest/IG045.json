@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG045-INGEST",
  "ingestBatch": "IG045",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,20 +16,21 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG045",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T03:56:09Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-159b1c6927fa9e1b",
    "title": "Marine engine fitter",
    "onetCode": "49-3031.00",
    "onetTitle": "Bus and Truck Mechanics and Diesel Engine Specialists",
-   "semanticRelation": "related",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Marine Engine Mechanic' (job_titles.csv:32170), 'Diesel Engine Fitter' (job_titles.csv:32137) and 'Boat Engine Installer' (job_titles.csv:32126) under this code; 'Marine Diesel Mechanic' is under both this code (job_titles.csv:32167) and 49-3051.00 (job_titles.csv:32391). Tasks read: Task 2996 'Disassemble and overhaul internal combustion engines, pumps, generators, transmissions, clutches, and differential units' (task_statements.csv:15144); Task 2997 'Rebuild gas or diesel engines' (task_statements.csv:15146); Task 2990 'Specialize in repairing and maintaining parts of the engine, such as fuel injection systems' (task_statements.csv:15147). Draft 49-3051.00 rejected: its tasks are about motorboat and outboard motors (Tasks 13763, 13769), and none names a ship or a diesel engine. Related, not narrower: most of the anchor's 26 tasks are about road vehicles, and none names a vessel.",
+   "evidence": "The definition of the code covers this work: 'maintain and repair any type of diesel engines. Includes mechanics working primarily with automobile or marine diesel engines' (occupation_data.csv, 49-3031.00). O*NET lists 'Marine Engine Mechanic' (job_titles.csv:32170) and 'Diesel Engine Fitter' (job_titles.csv:32137) under this code. Tasks read: Task 2996 'Disassemble and overhaul internal combustion engines, pumps, generators, transmissions, clutches, and differential units' (task_statements.csv:15144); Task 2997 'Rebuild gas or diesel engines' (task_statements.csv:15146); Task 2990 'Specialize in repairing and maintaining parts of the engine, such as fuel injection systems' (task_statements.csv:15147). Draft 49-3051.00 rejected: its tasks are about motorboats and outboard motors. Narrower: marine engines only.",
    "candidate": {
     "draftCanonicalCandidate": "49-3051.00",
     "verdict": "REJECTED"
-   }
+   },
+   "aliasRefused": "None of the anchor's 26 task statements names a ship, a shaft or a trial at sea. Working aboard or in a yard on ship engines, lining the engine up with the propeller shaft and trying it out at sea are the label's own duties."
   },
   {
    "id": "PW-DISC-15d73f5b58690130",
@@ -44,5 +45,11 @@
     "verdict": "CONFIRMED"
    }
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG045-r1-claude-opus-5-6.json",
+  "findings": [
+   "Marine engine fitter -> relation changed to narrower; the definition is quoted; aliasRefused added"
+  ]
+ }
 }

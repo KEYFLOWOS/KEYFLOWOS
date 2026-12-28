@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG225-INGEST",
  "ingestBatch": "IG225",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,26 +16,33 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG225",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:17:55Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-c7fe2a8dbb041ecf",
    "title": "Platform marketplace trust specialist",
-   "onetCode": "13-1199.06",
-   "onetTitle": "Online Merchants",
+   "onetCode": "13-2099.04",
+   "onetTitle": "Fraud Examiners, Investigators and Analysts",
    "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; the nearest are 'Marketplace Manager' (job_titles.csv:3517) under this code only and 'Fraud Prevention Specialist' (job_titles.csv:4231). Tasks read: Task 15728 'Correspond with online customers via electronic mail, telephone, or other electronic messaging to address questions or complaints about products, policies, or shipping methods' (task_statements.csv:1823); Task 15731 'Receive and process payments from customers, using electronic transaction services' (task_statements.csv:1820). The queue gives no draft code. Related, not narrower: the anchor runs a web shop, and none of the anchor's 34 task statements names abuse. Checking who users are, finding false sellers, reviews and goods, judging reports, removing accounts, hearing appeals and answering authorities is this label's whole job."
+   "evidence": "O*NET lists 'Fraud Prevention Specialist' (job_titles.csv:4231) under this code. Tasks read: Task 16045 'Review reports of suspected fraud to determine need for further investigation' (task_statements.csv:2186); Task 16047 'Recommend actions in fraud cases' (task_statements.csv:2187); Task 16054 'Create and maintain logs, records, or databases of information about fraudulent activity' (task_statements.csv:2181); Task 16050 'Design, implement, or maintain fraud detection tools or procedures' (task_statements.csv:2191). The queue gives no draft code. 13-1199.06 passed over: it runs a web shop. Related, not narrower: none of the anchor's 23 task statements names listings, reviews by users or appeals. Finding false sellers, reviews and goods, removing accounts and hearing appeals is the label's own work."
   },
   {
    "id": "PW-DISC-c818e18ff0462c2d",
    "title": "Tax adviser",
    "onetCode": "13-2082.00",
    "onetTitle": "Tax Preparers",
-   "semanticRelation": "narrower",
+   "semanticRelation": "exact",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Tax Advisor' (job_titles.csv:4149) under this code only. Tasks read: Task 7363 'Furnish taxpayers with sufficient information and advice to ensure correct tax form completion' (task_statements.csv:2149); Task 20364 'Explain federal and state tax laws to individuals and companies' (task_statements.csv:2154); Task 20363 'Answer questions and provide future tax planning to clients' (task_statements.csv:2155); Task 7361 'Interview clients to obtain additional information on taxable income and deductible expenses and allowances' (task_statements.csv:2150); Task 7360 'Use all appropriate adjustments, deductions, and credits to keep clients' taxes to a minimum' (task_statements.csv:2148). The queue gives no draft code. The title fits, but the code is Tax Preparers.",
+   "evidence": "O*NET lists 'Tax Advisor' (job_titles.csv:4149) under this code only. Tasks read: Task 7363 'Furnish taxpayers with sufficient information and advice to ensure correct tax form completion' (task_statements.csv:2149); Task 20364 'Explain federal and state tax laws to individuals and companies' (task_statements.csv:2154); Task 20363 'Answer questions and provide future tax planning to clients' (task_statements.csv:2155); Task 7361 'Interview clients to obtain additional information on taxable income and deductible expenses and allowances' (task_statements.csv:2150); Task 7360 'Use all appropriate adjustments, deductions, and credits to keep clients' taxes to a minimum' (task_statements.csv:2148). The queue gives no draft code. Task 20363 already names future tax planning. Exact by title.",
    "aliasRefused": "O*NET defines the code as preparing returns for individuals and small businesses, and none of the anchor's 12 task statements names disputes or company structures. Planning transactions and estates, written opinions, tax across borders and speaking for the client before the tax authority are the label's own duties, which in many countries need a licence."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG225-r1-claude-opus-5-6.json",
+  "findings": [
+   "Platform marketplace trust specialist -> code changed to 13-2099.04; four tasks cited",
+   "Tax adviser -> relation changed to exact; Task 20363 on future tax planning is acknowledged"
+  ]
+ }
 }

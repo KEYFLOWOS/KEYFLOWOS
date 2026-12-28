@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG297-INGEST",
  "ingestBatch": "IG297",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG297",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:23:50Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-e561fbfa2e8b6d8a",
@@ -30,11 +30,18 @@
   {
    "id": "PW-DISC-e589f027b8f74cc7",
    "title": "Environmental restoration worker",
-   "onetCode": "19-4071.00",
-   "onetTitle": "Forest and Conservation Technicians",
-   "semanticRelation": "related",
+   "onetCode": "45-4011.00",
+   "onetTitle": "Forest and Conservation Workers",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET's restoration titles are for planners, for example 'Restoration Specialist' (job_titles.csv:8564), incumbent-reported. Tasks read: Task 5566 'Thin and space trees and control weeds and undergrowth, using manual tools and chemicals, or supervise workers performing these tasks' (task_statements.csv:5307); Task 5578 'Perform reforestation or forest renewal, including nursery and silviculture operations, site preparation, seeding and tree planting programs, cone collection, and tree improvement' (task_statements.csv:5315); Task 5563 'Train and lead forest and conservation workers in seasonal activities, such as planting tree seedlings, putting out forest fires, and maintaining recreational facilities' (task_statements.csv:5308). The queue gives no draft code. Related, not narrower: the anchor is the technician of a forest, and none of the anchor's 20 task statements names other habitats. Taking out foreign plants, planting native ones on banks, dunes, marsh and old mines, holding soil and water, small machines and chemicals, and watching what survives is this label's whole job."
+   "evidence": "The definition of the code covers this work: 'to develop, maintain, or protect areas such as forests, forested areas, woodlands, wetlands, and rangelands' (occupation_data.csv, 45-4011.00). O*NET lists 'Conservation Worker' (job_titles.csv:27642), 'Wetlands Conservation Laborer' (job_titles.csv:27706) and 'Environmental Field Laborer' (job_titles.csv:27644) under this code. Tasks read: Task 7039 'Select tree seedlings, prepare the ground, or plant the trees in reforestation areas, using manual planting tools' (task_statements.csv:13589); Task 7032 'Spray or inject vegetation with insecticides to kill insects or to protect against disease or with herbicides to reduce competing vegetation' (task_statements.csv:13582); Task 7042 'Operate skidders, bulldozers, or other prime movers to pull a variety of scarification or site preparation equipment over areas to be regenerated' (task_statements.csv:13581). The queue gives no draft code. 19-4071.00 passed over: it is the forest technician, who also leads crews. Narrower: bringing damaged land back.",
+   "aliasRefused": "None of the anchor's 17 task statements names dunes, mines, native plants or invasive ones. Removing invasive plants, planting native ones on dunes, marsh and old mines and checking how many survive are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG297-r1-claude-opus-5-6.json",
+  "findings": [
+   "Environmental restoration worker -> code changed to 45-4011.00; relation narrower; the sentence on restoration titles is corrected; three tasks cited; aliasRefused added"
+  ]
+ }
 }

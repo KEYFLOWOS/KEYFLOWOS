@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG209-INGEST",
  "ingestBatch": "IG209",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,16 +16,17 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG209",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:15:31Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-c1828087d6635a2e",
    "title": "Recycling plant operator",
-   "onetCode": "51-9012.00",
-   "onetTitle": "Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",
-   "semanticRelation": "related",
+   "onetCode": "53-7062.04",
+   "onetTitle": "Recycling and Reclamation Workers",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET's nearest titles are 'Recycling Operator' (job_titles.csv:50017) and 'Recycling Center Operator' (job_titles.csv:50048) under this code only, both codes of people who lead. Tasks read: Task 12356 'Set up or adjust machine controls to regulate conditions such as material flow, temperature, or pressure' (task_statements.csv:17263); Task 12357 'Monitor material flow or instruments, such as temperature or pressure gauges, indicators, or meters, to ensure optimal processing conditions' (task_statements.csv:17261); Task 12365 'Inspect machines or equipment for hazards, operating efficiency, malfunctions, wear, or leaks' (task_statements.csv:17262); Task 19918 'Operate machines to process materials in compliance with applicable safety, energy, or environmental regulations' (task_statements.csv:17265). The queue gives no draft code. Related, not narrower: the anchor separates liquids and materials in industry, and none of the anchor's 20 task statements names recycling. Feeding mixed waste, setting screens, magnets and optical sorters, clearing jams safely, pulling out batteries and other dangers and baling to the buyer's grade is this label's whole job."
+   "evidence": "O*NET lists no such title; the nearest here is 'Recycling Sorter' (job_titles.csv:52505). Tasks read: Task 17872 'Sort materials, such as metals, glass, wood, paper or plastics, into appropriate containers for recycling' (task_statements.csv:18697); Task 17874 'Deposit recoverable materials into chutes or place materials on conveyor belts' (task_statements.csv:18704); Task 17877 'Operate balers to compress recyclable materials into bundles or bales' (task_statements.csv:18705); Task 17879 'Operate processing equipment, such as fiber-sorters and grinders, to sort, crush, or grind recyclable materials' (task_statements.csv:18708); Task 17886 'Clean, inspect, or lubricate recyclable collection equipment or perform routine maintenance or minor repairs on recycling equipment, such as star gears, finger sorters, destoners, belts, and grinders' (task_statements.csv:18701). The queue gives no draft code. 51-9012.00 passed over: it separates mostly liquids and has no recycling task. Narrower: the plant, not the collection round.",
+   "aliasRefused": "None of the anchor's 14 task statements names magnets, optical sorters, jams or batteries. Setting optical and magnetic sorters, clearing jams safely, taking out batteries and other hazards and watching the purity of the bales are the label's own duties."
   },
   {
    "id": "PW-DISC-c1bebb7b802bea4f",
@@ -37,5 +38,11 @@
    "evidence": "O*NET lists 'Baggage Handler' under 39-6011.00 (job_titles.csv:21611) and 51-9198.00 (job_titles.csv:46877). Tasks read: Task 2316 'Receive and mark baggage by completing and attaching claim checks' (task_statements.csv:11815); Task 2314 'Transfer luggage, trunks, and packages to and from rooms, loading areas, vehicles, or transportation terminals, by hand or using baggage carts' (task_statements.csv:11819); Task 2318 'Assist travelers and guests with disabilities' (task_statements.csv:11822). The queue gives no draft code.",
    "aliasRefused": "Ambiguous between the hotel porter and the airport worker: none of the anchor's 17 task statements names aircraft. Sorting bags by flight, loading the hold to plan, driving belts and tugs near aircraft, live animals and dangerous goods and tracing lost bags are the airport worker's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG209-r1-claude-opus-5-6.json",
+  "findings": [
+   "Recycling plant operator -> code changed to 53-7062.04; relation narrower; five tasks cited; aliasRefused added"
+  ]
+ }
 }

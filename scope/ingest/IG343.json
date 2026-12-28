@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG343-INGEST",
  "ingestBatch": "IG343",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,17 +16,17 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG343",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:28:27Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-f9fde3fed7b8b39b",
    "title": "Medical physicist",
-   "onetCode": "29-2036.00",
-   "onetTitle": "Medical Dosimetrists",
-   "semanticRelation": "exact",
+   "onetCode": "19-2012.00",
+   "onetTitle": "Physicists",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Medical Physicist' word for word under 29-2036.00 (job_titles.csv:17639), 19-1042.00 (job_titles.csv:8312), 19-2012.00 (job_titles.csv:8376). Tasks read: Task 22833 'Calculate, or verify calculations of, prescribed radiation doses' (task_statements.csv:9610); Task 22834 'Calculate the delivery of radiation treatment, such as the amount or extent of radiation per session, based on the prescribed course of radiation therapy' (task_statements.csv:9609); Task 22850 'Supervise or perform simulations for tumor localizations, using imaging methods such as magnetic resonance imaging, computed tomography, or positron emission tomography scans' (task_statements.csv:9612). The queue gives no draft code. 29-2036.00 is taken because its work is radiation dose for patients.",
-   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The code is the planner who works under the physicist. The dossier must cover measuring and checking machines, answering for the dose, scanners and nuclear medicine, radiation protection, new methods and teaching doctors."
+   "evidence": "O*NET lists 'Medical Physicist' (job_titles.csv:8376) word for word under this code, 19-1042.00 and 29-2036.00, and 'Diagnostic Medical Physicist' (job_titles.csv:8370) and 'Radiation Physicist' (job_titles.csv:8382) under this one. Tasks read: Task 10908 'Collaborate with other scientists in the design, development, and testing of experimental, industrial, or medical equipment, instrumentation, and procedures' (task_statements.csv:4543); Task 10917 'Advise authorities of procedures to be followed in radiation incidents or hazards, and assist in civil defense planning' (task_statements.csv:4552); Task 10915 'Develop standards of permissible concentrations of radioisotopes in liquids and gases' (task_statements.csv:4554). The queue gives no draft code. People in the job reported the title at 29-2036.00 too, but that code is the planner who works under the physicist. Narrower: physics in medicine.",
+   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). None of the anchor's 16 task statements names patients or treatment. Measuring and checking treatment machines, answering for the dose, scanners and nuclear medicine, radiation protection in a hospital and teaching doctors are the label's own duties."
   },
   {
    "id": "PW-DISC-fa0580625e272fbd",
@@ -37,5 +37,11 @@
    "proposedMethod": "NEEDS_DOSSIER",
    "evidence": "O*NET has no such title; the nearest are 'Privacy Officer' (job_titles.csv:2103) and 'Data Privacy Officer' (job_titles.csv:4755). Tasks read: Task 21662 'Analyze user needs and software requirements to determine feasibility of design within time and cost constraints' (task_statements.csv:2467); Task 21669 'Develop or direct software system testing or validation procedures, programming, or documentation' (task_statements.csv:2468). The queue gives no draft code. Related, not narrower: the anchor builds any software, and none of the anchor's 17 task statements names privacy. Turning privacy law into design, collecting less, hiding names, consent and deletion that truly work across systems, tracing where data flows, and tests that people cannot be found again is this label's whole job."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG343-r1-claude-opus-5-6.json",
+  "findings": [
+   "Medical physicist -> code changed to 19-2012.00; relation narrower; Tasks 10908, 10917 and 10915 cited; the other listed codes named"
+  ]
+ }
 }

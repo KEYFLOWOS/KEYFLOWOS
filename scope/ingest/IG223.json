@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG223-INGEST",
  "ingestBatch": "IG223",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG223",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:17:55Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-c70d32470d106ef0",
@@ -34,9 +34,14 @@
    "onetCode": "41-3031.00",
    "onetTitle": "Securities, Commodities, and Financial Services Sales Agents",
    "semanticRelation": "narrower",
-   "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Trader' (job_titles.csv:22710), incumbent-reported; its fixed income titles are managers and analysts, for example 'Fixed Income Portfolio Manager' (job_titles.csv:594). Tasks read: Task 23192 'Make bids or offers to buy or sell securities' (task_statements.csv:12181); Task 23193 'Monitor markets or positions' (task_statements.csv:12182); Task 23194 'Agree on buying or selling prices at optimal levels for clients' (task_statements.csv:12183); Task 23196 'Buy or sell stocks, bonds, commodity futures, foreign currencies, or other securities on behalf of investment dealers' (task_statements.csv:12185); Task 23195 'Keep accurate records of transactions' (task_statements.csv:12184). The queue gives no draft code. Task 23196 names bonds. Narrower: bonds and other debt.",
-   "aliasRefused": "None of the anchor's 30 task statements names yields or interest rates. Quoting prices in bonds that trade rarely, hedging (one word in Task 23207) interest rate and credit risk, borrowing against bonds, auctions and keeping within risk limits are the label's own duties."
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Bond Trader' (job_titles.csv:22623) and 'Bond Broker' (job_titles.csv:22622) under this code only. Tasks read: Task 23192 'Make bids or offers to buy or sell securities' (task_statements.csv:12181); Task 23220 'Price securities or commodities based on market conditions' (task_statements.csv:12209); Task 23193 'Monitor markets or positions' (task_statements.csv:12182); Task 23198 'Report all positions or trading results' (task_statements.csv:12187); Task 23196 'Buy or sell stocks, bonds, commodity futures, foreign currencies, or other securities on behalf of investment dealers' (task_statements.csv:12185); Task 23207 'Devise trading, option, or hedge strategies' (task_statements.csv:12193); Task 23208 'Track and analyze factors that affect price movement, such as trade policies, weather conditions, political developments, or supply and demand changes' (task_statements.csv:12195). The queue gives no draft code. Pricing, dealing, positions, hedging and watching what moves prices are all the anchor's tasks, so the label has no duties of its own. Narrower: bonds and other debt."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG223-r1-claude-opus-5-6.json",
+  "findings": [
+   "Fixed income trader -> method changed to ALIAS; 'Bond Trader' and seven tasks cited; aliasRefused removed"
+  ]
+ }
 }

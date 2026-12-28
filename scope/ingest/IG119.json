@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG119-INGEST",
  "ingestBatch": "IG119",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,19 +16,19 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG119",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:03:58Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-372c74ea8827080c",
    "title": "Diplomat",
-   "onetCode": "11-1021.00",
-   "onetTitle": "General and Operations Managers",
+   "onetCode": "19-3094.00",
+   "onetTitle": "Political Scientists",
    "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; the word stands only in titles of people who serve or teach diplomats (for example 'Diplomatic Interpreter' (job_titles.csv:15600)). Tasks read: Task 933 'Direct and coordinate activities of businesses or departments concerned with the production, pricing, sales, or distribution of products' (task_statements.csv:52); Task 20704 'Establish or implement departmental policies, goals, objectives, or procedures in conjunction with board members, organization officials, or staff members' (task_statements.csv:58); Task 20703 'Direct or coordinate financial or budget activities to fund operations, maximize investments, or increase efficiency' (task_statements.csv:55). Draft confirmed as the nearest certified code. Related, not narrower: none of the anchor's 17 task statements names foreign relations. Representing a state abroad, reporting on the host country, negotiating agreements and protecting citizens is this label's whole job. The dossier may choose another anchor.",
+   "evidence": "O*NET has no such title as a diplomat's own; it stands in titles of people who serve or teach diplomats. Tasks read: Task 5521 'Interpret and analyze policies, public issues, legislation, or the operations of governments, businesses, and organizations' (task_statements.csv:5053); Task 5524 'Forecast political, economic, and social trends' (task_statements.csv:5056); Task 5525 'Consult with and advise government officials, civic bodies, research agencies, the media, political parties, and others concerned with political issues' (task_statements.csv:5057); Task 5523 'Write drafts of legislative proposals, and prepare speeches, correspondence, and policy papers for governmental use' (task_statements.csv:5060). Draft 11-1021.00 rejected: its tasks are about the production, pricing and sales of a business. Related, not narrower: none of the anchor's 14 task statements names negotiating or citizens abroad. Representing a state in another country, negotiating for it and helping its citizens there is the label's own work.",
    "candidate": {
     "draftCanonicalCandidate": "11-1021.00",
-    "verdict": "CONFIRMED"
+    "verdict": "REJECTED"
    }
   },
   {
@@ -44,5 +44,11 @@
     "verdict": "CONFIRMED"
    }
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG119-r1-claude-opus-5-6.json",
+  "findings": [
+   "Diplomat -> code changed to 19-3094.00; draft 11-1021.00 rejected; Tasks 5521, 5523, 5524 and 5525 cited"
+  ]
+ }
 }

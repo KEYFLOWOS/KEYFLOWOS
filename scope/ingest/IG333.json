@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG333-INGEST",
  "ingestBatch": "IG333",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,16 +16,16 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG333",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:28:27Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-f678b6d215c96528",
    "title": "Mas band leader",
-   "onetCode": "27-2041.00",
-   "onetTitle": "Music Directors and Composers",
+   "onetCode": "13-1121.00",
+   "onetTitle": "Meeting, Convention, and Event Planners",
    "semanticRelation": "related",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Band Leader' (job_titles.csv:15026) under this code only, a leader of musicians; a mas band is a carnival group in costume. Tasks read: Task 22545 'Direct groups at rehearsals and live or recorded performances to achieve desired effects such as tonal and harmonic balance dynamics, rhythm, and tempo' (task_statements.csv:7898); Task 22552 'Audition and select performers for musical presentations' (task_statements.csv:7905). The queue gives no draft code. Related, not narrower: none of the anchor's 30 task statements names costumes or a parade. Choosing the theme, designers and costumes, selling places, budget and sponsors, the mas camp where costumes are made, music trucks, food and safety for thousands on the road and the judging points is this label's whole job."
+   "evidence": "O*NET has no such title: 'Band Leader' (job_titles.csv:15026) is a leader of musicians and is a false match, because a mas band is a carnival group in costume. Tasks read: Task 1220 'Meet with sponsors and organizing committees to plan scope and format of events, to establish and monitor budgets, or to review administrative procedures and event progress' (task_statements.csv:1658); Task 1224 'Organize registration of event participants' (task_statements.csv:1660); Task 1227 'Obtain permits from fire and health departments to erect displays and exhibits and serve food at events' (task_statements.csv:1664); Task 1214 'Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security' (task_statements.csv:1646); Task 1225 'Design and implement efforts to publicize events and promote sponsorships' (task_statements.csv:1663). The queue gives no draft code. Related, not narrower: none of the anchor's 21 task statements names costumes or a parade. Choosing the theme, designers and costumes, the mas camp where costumes are made, music trucks and the judging points is the label's own work."
   },
   {
    "id": "PW-DISC-f6b11fb5acdf4776",
@@ -36,5 +36,11 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Plant Technician (Plant Tech)' (job_titles.csv:42181) under this code, incumbent-reported, and 'Chemical Plant Operations Technician (Chemical Plan Operations Tech)' (job_titles.csv:42170) under this code only. Tasks read: Task 10494 'Monitor recording instruments, flowmeters, panel lights, or other indicators and listen for warning signals to verify conformity of process conditions' (task_statements.csv:17156); Task 10493 'Move control settings to make necessary adjustments on equipment units affecting speeds of chemical reactions, quality, or yields' (task_statements.csv:17157); Task 10495 'Control or operate chemical processes or systems of machines, using panelboards, control boards, or semi-automatic equipment' (task_statements.csv:17160); Task 10498 'Draw samples of products and conduct quality control tests to monitor processing and to ensure that standards are met' (task_statements.csv:17158); Task 10499 'Regulate or shut down equipment during emergency situations, as directed by supervisory personnel' (task_statements.csv:17162); Task 10504 'Inspect operating units, such as towers, soap-spray storage tanks, scrubbers, collectors, or driers to ensure that all are functioning and to maintain maximum efficiency' (task_statements.csv:17167). Running, watching, sampling, inspecting and shutting down the process are stated, so the label has no duties of its own. The queue gives no draft code. Narrower: chemicals made from oil and gas."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG333-r1-claude-opus-5-6.json",
+  "findings": [
+   "Mas band leader -> code changed to 13-1121.00; five tasks cited; 'Band Leader' recorded as a false match"
+  ]
+ }
 }

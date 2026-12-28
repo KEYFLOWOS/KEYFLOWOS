@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG282-INGEST",
  "ingestBatch": "IG282",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG282",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:23:50Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-deed445a15dd9588",
@@ -34,9 +34,14 @@
    "onetCode": "19-4042.00",
    "onetTitle": "Environmental Science and Protection Technicians, Including Health",
    "semanticRelation": "narrower",
-   "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Water Analyst' (job_titles.csv:9451) under this code and 19-4031.00 (job_titles.csv:9377). Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 1566 'Weigh, analyze, or measure collected sample particles, such as lead, coal dust, or rock, to determine concentration of pollutants' (task_statements.csv:5187); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183); Task 1553 'Calibrate microscopes or test instruments' (task_statements.csv:5188); Task 1556 'Prepare samples or photomicrographs for testing and analysis' (task_statements.csv:5184). The queue gives no draft code. Narrower: drinking or waste water at a treatment plant.",
-   "aliasRefused": "The title is under two codes, and none of the anchor's 25 task statements names the treatment plant. Daily tests for chlorine, cloudiness and bacteria, telling the operator at once when a limit is passed, setting chemical doses by small trials and proving the laboratory's own accuracy are the label's own duties."
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Water Quality Analyst' (job_titles.csv:9452) and 'Wastewater Analyst' (job_titles.csv:9450) under this code. Tasks read: Task 1550 'Collect samples of gases, soils, water, industrial wastewater, or asbestos products to conduct tests on pollutant levels or identify sources of pollution' (task_statements.csv:5181); Task 1567 'Examine and analyze material for presence and concentration of contaminants, such as asbestos, using variety of microscopes' (task_statements.csv:5204); Task 1553 'Calibrate microscopes or test instruments' (task_statements.csv:5188); Task 1559 'Determine amounts and kinds of chemicals to use in destroying harmful organisms or removing impurities from purification systems' (task_statements.csv:5203); Task 1549 'Record test data and prepare reports, summaries, or charts that interpret test results' (task_statements.csv:5183). The queue gives no draft code. Sampling, testing, keeping instruments right, working out the chemicals needed and reporting are all the anchor's tasks, so the label has no duties of its own, as for Wastewater laboratory technician (IG072). Narrower: drinking water."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG282-r1-claude-opus-5-6.json",
+  "findings": [
+   "Water treatment laboratory analyst -> method changed to ALIAS; Tasks 1550, 1567, 1553, 1559 and 1549 cited; aliasRefused removed"
+  ]
+ }
 }

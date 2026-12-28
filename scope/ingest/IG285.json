@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG285-INGEST",
  "ingestBatch": "IG285",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,7 +16,7 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG285",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:23:50Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-dfc18e4492bf6352",
@@ -24,9 +24,8 @@
    "onetCode": "41-3031.00",
    "onetTitle": "Securities, Commodities, and Financial Services Sales Agents",
    "semanticRelation": "narrower",
-   "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Hybrid Derivatives Trader' (job_titles.csv:22663) and 'Trader' (job_titles.csv:22710) under this code, the second incumbent-reported. Tasks read: Task 23192 'Make bids or offers to buy or sell securities' (task_statements.csv:12181); Task 23193 'Monitor markets or positions' (task_statements.csv:12182); Task 23196 'Buy or sell stocks, bonds, commodity futures, foreign currencies, or other securities on behalf of investment dealers' (task_statements.csv:12185); Task 23207 'Devise trading, option, or hedge strategies' (task_statements.csv:12193). The queue gives no draft code. Task 23207 names option and hedge strategies. Narrower: futures, options and swaps.",
-   "aliasRefused": "None of the anchor's 30 task statements names swaps or margin. Pricing contracts from models, keeping the book neutral as prices move, collateral and margin calls, expiry and delivery, clearing houses and strict limits are the label's own duties."
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Hybrid Derivatives Trader' (job_titles.csv:22663) under this code only. Tasks read: Task 23221 'Purchase or sell financial derivatives for customers' (task_statements.csv:12210); Task 23207 'Devise trading, option, or hedge strategies' (task_statements.csv:12193); Task 23220 'Price securities or commodities based on market conditions' (task_statements.csv:12209); Task 23193 'Monitor markets or positions' (task_statements.csv:12182); Task 23198 'Report all positions or trading results' (task_statements.csv:12187). The queue gives no draft code. Dealing in derivatives, pricing, hedging, watching positions and reporting them are the anchor's tasks, so the label has no duties of its own. The LC-D69 queue aliases Foreign exchange trader and Treasury dealer to this code. Narrower: derivatives."
   },
   {
    "id": "PW-DISC-e074914fbe62f965",
@@ -37,5 +36,11 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Warehouse Shift Supervisor' (job_titles.csv:50036) under this code; the only other code is 11-3071.00, the managers of the whole warehouse (job_titles.csv:879). Tasks read: Task 8561 'Plan work schedules and assign duties to maintain adequate staff for effective performance of activities and response to fluctuating workloads' (task_statements.csv:17939); Task 8564 'Transmit and explain work orders to laborers' (task_statements.csv:17938); Task 8563 'Review work throughout the work process and at completion to ensure that it has been performed properly' (task_statements.csv:17934); Task 20830 'Maintain a safe working environment by monitoring safety procedures and equipment' (task_statements.csv:17932); Task 8570 'Prepare and maintain work records and reports of information such as employee time and wages, daily receipts, or inspection results' (task_statements.csv:17937). The queue gives no draft code. 53-1042.00 is taken because a shift supervisor leads the workers on the floor. Exact."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG285-r1-claude-opus-5-6.json",
+  "findings": [
+   "Derivatives trader -> method changed to ALIAS; Tasks 23221, 23207, 23220, 23193 and 23198 cited; aliasRefused removed. Fixed income trader (IG223) is repaired in the same way"
+  ]
+ }
 }

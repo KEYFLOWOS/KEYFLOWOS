@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG143-INGEST",
  "ingestBatch": "IG143",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -16,20 +16,21 @@
  "authorWorker": "Claude-Gauss",
  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG143",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:06:29Z",
+ "timestampUtc": "2026-12-28T05:16:44Z",
  "labels": [
   {
    "id": "PW-DISC-9e0a9740ba319a75",
    "title": "Carbon accounting specialist",
-   "onetCode": "13-2011.00",
-   "onetTitle": "Accountants and Auditors",
-   "semanticRelation": "related",
+   "onetCode": "13-1199.05",
+   "onetTitle": "Sustainability Specialists",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title; the nearest are 'Sustainability Specialist' (job_titles.csv:3477) and 'Greenhouse Gas Climate Change Specialist' (job_titles.csv:8548). Tasks read: Task 21514 'Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards' (task_statements.csv:1876); Task 21508 'Inspect account books and accounting systems for efficiency, effectiveness, and use of accepted accounting procedures to record transactions' (task_statements.csv:1881); Task 21532 'Prepare, analyze, or verify annual reports, financial statements, and other records, using accepted accounting and statistical procedures to assess financial condition and facilitate financial planning' (task_statements.csv:1883). Draft confirmed as the nearest certified code. Related, not narrower: the anchor counts money, and none of the anchor's 30 task statements names emissions. Setting the boundary, collecting fuel, power and supplier data, turning them into tonnes with emission factors and reporting them for outside checking is this label's whole job.",
+   "evidence": "O*NET has no such title; the nearest here is 'Sustainability Specialist' (job_titles.csv:3477). Tasks read: Task 15980 'Monitor or track sustainability indicators, such as energy usage, natural resource usage, waste generation, and recycling' (task_statements.csv:1806); Task 15971 'Identify or create new sustainability indicators' (task_statements.csv:1815); Task 15978 'Collect information about waste stream management or green building practices to inform decision makers' (task_statements.csv:1812); Task 15976 'Develop reports or presentations to communicate the effectiveness of sustainability initiatives' (task_statements.csv:1810). Draft 13-2011.00 rejected: it counts money, not emissions. Narrower: one sustainability indicator, greenhouse gas emissions.",
    "candidate": {
     "draftCanonicalCandidate": "13-2011.00",
-    "verdict": "CONFIRMED"
-   }
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "None of the anchor's 14 task statements names emissions, carbon or verification. Setting the boundary, choosing emission factors, converting activity into tonnes and preparing for an outside check are the label's own duties."
   },
   {
    "id": "PW-DISC-9e1f31ae30ec5504",
@@ -45,5 +46,11 @@
    },
    "aliasRefused": "None of the anchor's 12 task statements names computing, and most of them are bench work. Modelling molecules, running simulations on large computers, writing code and ranking candidates for the laboratory are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG143-r1-claude-opus-5-6.json",
+  "findings": [
+   "Carbon accounting specialist -> code changed to 13-1199.05; relation narrower; draft 13-2011.00 rejected; four tasks cited; aliasRefused added"
+  ]
+ }
 }
