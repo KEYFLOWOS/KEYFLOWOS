@@ -15,6 +15,7 @@ import {
   Mic,
   MicOff,
   Plus,
+  Rocket,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -24,6 +25,17 @@ import {
 import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
+import {
+  createInitialAudioTelemetry,
+  KeyDuplexAudioController,
+  type KeyAudioTelemetry,
+} from "@/lib/key-void/audio-duplex-engine";
+import {
+  InlineCashflowPulseCard,
+  InlineContactDeckCard,
+  KeyLiveAudioEqualizer,
+} from "@/components/key/void/key-void-micro-apps";
+import { KeyLaunchStudioCard } from "@/components/key/void/key-launch-studio-card";
 import {
   buildVoidDraftFromAiAction,
   evaluateVoidUtterance,
@@ -170,11 +182,15 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
   const [copiedEmbed, setCopiedEmbed] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
   const [appsQuery, setAppsQuery] = useState("");
+  const [launchStudioOpen, setLaunchStudioOpen] = useState(false);
+  const [bargeInArmed, setBargeInArmed] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyTab, setHistoryTab] = useState<"threads" | "actions">("threads");
   const [sheetTarget, setSheetTarget] = useState<{ href: string; label: string } | null>(null);
   const [sheetLoaded, setSheetLoaded] = useState(false);
   const [transcribingLocal, setTranscribingLocal] = useState(false);
+  const audioTelemetryRef = useRef<KeyAudioTelemetry>(createInitialAudioTelemetry());
+  const duplexAudioRef = useRef<KeyDuplexAudioController | null>(null);
   const [journal, setJournal] = useState<KeyJournalState>(() => {
     const initialThread = createFreshThread(INITIAL_TURNS[0]);
     return { activeThreadId: initialThread.id, threads: [initialThread], actions: [] };
@@ -458,6 +474,8 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
           const url = URL.createObjectURL(blob);
           await new Promise<void>((resolve) => {
             const audio = new Audio(url);
+            audio.crossOrigin = "anonymous";
+            duplexAudioRef.current?.attachOutputAudio(audio);
             neuralAudioRef.current = audio;
             isKeySpeakingRef.current = true;
             setSpeaking(true);
@@ -547,12 +565,28 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
   }, []);
 
   useEffect(() => {
+    const controller = new KeyDuplexAudioController(audioTelemetryRef);
+    controller.configureCallbacks({
+      isAgentSpeaking: () => isKeySpeakingRef.current,
+      onBargeIn: () => {
+        interruptKeySpeech();
+        ollamaAbortRef.current?.abort();
+        fireSensory("tick");
+      },
+    });
+    duplexAudioRef.current = controller;
     return () => {
+      controller.dispose();
+      duplexAudioRef.current = null;
       interruptKeySpeech();
       ollamaAbortRef.current?.abort();
       stopListening(false);
     };
   }, [interruptKeySpeech, stopListening]);
+
+  useEffect(() => {
+    duplexAudioRef.current?.setDisallowInterruptions(savingDraft);
+  }, [savingDraft]);
 
   const commitDraftToWorkspace = useCallback(
     async (draft: VoidDraftCard) => {
@@ -1301,9 +1335,8 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
           ]);
           const all = invRes.data ?? [];
           const paid = all.filter((i) => (i.status ?? "").toUpperCase() === "PAID").reduce((s, i) => s + Number(i.total ?? 0), 0);
-          const unpaid = all
-            .filter((i) => !["PAID", "VOID", "CANCELLED"].includes((i.status ?? "").toUpperCase()))
-            .reduce((s, i) => s + Number(i.total ?? 0), 0);
+          const unpaidRows = all.filter((i) => !["PAID", "VOID", "CANCELLED"].includes((i.status ?? "").toUpperCase()));
+          const unpaid = unpaidRows.reduce((s, i) => s + Number(i.total ?? 0), 0);
           const exp30 = Number(expRes.data?.total ?? 0);
           const reply = `Live pulse: ${fmtMoney(paid)} collected, ${fmtMoney(unpaid)} unpaid, and ${fmtMoney(exp30)} in 30-day expenses.`;
           setTurns((prev) => [
@@ -1315,19 +1348,13 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
               tier: "postgres",
               engineLabel: "Postgres · live · $0",
               latencyMs: Date.now() - t0,
-              liveCard: {
-                title: "Live Money & Cash Flow",
-                badge: "30-day pulse",
-                stats: [
-                  { label: "Collected", value: fmtMoney(paid), tone: "teal" },
-                  { label: "Unpaid", value: fmtMoney(unpaid), tone: "amber" },
-                  { label: "30d Expenses", value: fmtMoney(exp30), tone: "amber" },
-                ],
+              cashflowMicroApp: {
+                paidTotal: paid,
+                unpaidTotal: unpaid,
+                expenses30d: exp30,
+                unpaidCount: unpaidRows.length,
+                currency: "TT$",
               },
-              portalLinks: [
-                { label: "Open Money Hub", href: "/app/money", tone: "amber" },
-                { label: "Open Reports", href: "/app/reports", tone: "teal" },
-              ],
               timestamp: Date.now(),
             },
           ]);
@@ -1346,7 +1373,7 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
             totalCount > 0
               ? query.search
                 ? `Found ${totalCount} contact${totalCount === 1 ? "" : "s"} matching "${query.search}".`
-                : `You have ${totalCount} contact${totalCount === 1 ? "" : "s"} in your CRM. Tap Invoice next to anyone to bill them right here.`
+                : `You have ${totalCount} contact${totalCount === 1 ? "" : "s"} in your CRM. Tap Invoice or WhatsApp next to anyone right here.`
               : query.search
                 ? `No contacts matched "${query.search}" in your CRM.`
                 : "You currently have 0 contacts in your CRM — say 'Add customer Maya Singh' to create your first one right here.";
@@ -1359,22 +1386,15 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
               tier: "postgres",
               engineLabel: "Postgres · live · $0",
               latencyMs: Date.now() - t0,
-              liveCard: {
-                title: query.search ? `CRM Search · ${query.search}` : "Your Contacts & Customers",
-                badge: `${totalCount} total`,
-                stats: [{ label: "Total Contacts", value: String(totalCount), tone: "teal" }],
-                rows: contacts.slice(0, 4).map((c) => {
-                  const name = `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.displayName || c.email || "Customer";
-                  return {
-                    title: name,
-                    subtitle: c.email || c.phone || c.status || "Contact",
-                    href: `/app/crm/contacts/${encodeURIComponent(c.id)}`,
-                    runPrompt: `Invoice ${name} $1,500 for services due Friday`,
-                    runLabel: "Invoice",
-                  };
-                }),
+              contactDeckMicroApp: {
+                totalCount,
+                contacts: contacts.slice(0, 5).map((c) => ({
+                  id: c.id,
+                  name: `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.displayName || c.email || "Customer",
+                  subtitle: c.email || c.phone || c.status || "Contact",
+                  phone: c.phone ?? undefined,
+                })),
               },
-              portalLinks: [{ label: "Open Customers & CRM", href: "/app/crm/contacts", tone: "teal" }],
               timestamp: Date.now(),
             },
           ]);
@@ -1812,6 +1832,31 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
         return;
       }
 
+      // Instant Zero-to-Live Brand / Website / Plug-In / SEO / Campaign Launch Studio trigger
+      if (
+        /\b(launch studio|launch my business|build my website|build a website|plug ?in my website|connect my website|create my logo|brand identity|set ?up my marketing|start seo|set ?up my brand)\b/i.test(
+          clean,
+        )
+      ) {
+        setLaunchStudioOpen(true);
+        const reply =
+          "Opening your Zero-to-Live Launch Studio right here — pick your business mode, brand mark, build or plug in your website, configure SEO & socials, and launch your first campaign in 60 seconds.";
+        setTurns((prev) => [
+          ...prev,
+          userTurn,
+          {
+            id: `k-launch-${Date.now()}`,
+            role: "key",
+            text: reply,
+            tier: "code",
+            latencyMs: 1,
+            timestamp: Date.now(),
+          },
+        ]);
+        speakKeyReply(reply);
+        return;
+      }
+
       const res = evaluateVoidUtterance(clean, currentDraft);
 
       if (res.liveQuery) {
@@ -1952,6 +1997,7 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
     }
 
     try {
+      void duplexAudioRef.current?.startMicMonitor().then((armed) => setBargeInArmed(armed));
       speechFinalRef.current = "";
       speechLiveRef.current = "";
       setInterimTranscript("");
@@ -2119,7 +2165,14 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
           {fullViewport && (
             <span className="text-xs sm:text-sm font-bold tracking-[0.16em] text-[#faf8f5] shrink-0">KEYFLOWOS</span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-teal-300 truncate">
+          <span
+            className={cn(
+              "items-center gap-1.5 rounded-full border border-teal-400/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-teal-300 truncate",
+              fullViewport && !listening && !speaking && !thinkingLocal && !savingDraft && !transcribingLocal
+                ? "hidden sm:inline-flex"
+                : "inline-flex",
+            )}
+          >
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full shrink-0",
@@ -2192,6 +2245,20 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
           </button>
           <button
             type="button"
+            onClick={() => setLaunchStudioOpen((v) => !v)}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-medium transition-colors",
+              launchStudioOpen
+                ? "border-orange-400/55 bg-orange-500/18 text-orange-200"
+                : "border-teal-400/30 bg-teal-500/10 text-teal-200 hover:border-orange-400/40",
+            )}
+            title="Zero-to-Live Brand, Website, SEO & Campaign Studio"
+          >
+            <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Launch</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setAppsOpen((v) => !v)}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-neutral-200 hover:border-orange-400/35 hover:text-white transition-colors"
           >
@@ -2260,9 +2327,20 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
               preset="obsidian-void-keyhole"
               voiceLevel={micLevel}
               outputLevel={speaking ? 0.7 : 0}
+              audioTelemetryRef={audioTelemetryRef}
               enableZoom={false}
             />
           </div>
+          {(listening || speaking) && (
+            <div className="mt-1">
+              <KeyLiveAudioEqualizer
+                telemetryRef={audioTelemetryRef}
+                isListening={listening}
+                isSpeaking={speaking}
+                bargeInArmed={bargeInArmed}
+              />
+            </div>
+          )}
         </div>
 
         {/* Right / Lower Column: Rising Lyrics Stream + Bounded Bottom Dock */}
@@ -2422,6 +2500,23 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
                   </div>
                 )}
 
+                {/* Native Zero-Chrome Generative Micro-Apps */}
+                {turn.cashflowMicroApp && (
+                  <InlineCashflowPulseCard
+                    data={turn.cashflowMicroApp}
+                    onRunPrompt={(prompt) => handleUtterance(prompt)}
+                    onOpenRoute={(href) => navigateTo(href)}
+                  />
+                )}
+                {turn.contactDeckMicroApp && (
+                  <InlineContactDeckCard
+                    totalCount={turn.contactDeckMicroApp.totalCount}
+                    contacts={turn.contactDeckMicroApp.contacts}
+                    onRunPrompt={(prompt) => handleUtterance(prompt)}
+                    onOpenRoute={(href) => navigateTo(href)}
+                  />
+                )}
+
                 {/* Inline Clickable Deep-Link Portal Pills */}
                 {turn.portalLinks && turn.portalLinks.length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">
@@ -2454,6 +2549,43 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
               </motion.div>
             );
           })}
+
+          {/* Zero-to-Live Brand, Website / Plug-In, SEO, Social & Campaign Launch Studio */}
+          {launchStudioOpen && (
+            <KeyLaunchStudioCard
+              businessId={getStoredBusinessId()}
+              onClose={() => setLaunchStudioOpen(false)}
+              onOpenRoute={(href) => {
+                setLaunchStudioOpen(false);
+                navigateTo(href);
+              }}
+              onSaved={(summary) => {
+                recordExecutedAction({
+                  id: `launch-${Date.now()}`,
+                  at: Date.now(),
+                  kind: "launch_studio",
+                  title: "Zero-to-Live Brand & Web Setup",
+                  summary,
+                  href: "/app/presence",
+                });
+                setTurns((prev) => [
+                  ...prev,
+                  {
+                    id: `k-launch-saved-${Date.now()}`,
+                    role: "key",
+                    text: summary,
+                    tier: "postgres",
+                    engineLabel: "Postgres · live · $0",
+                    portalLinks: [
+                      { label: "Open Site & Store", href: "/app/presence", tone: "teal" },
+                      { label: "Open Marketing", href: "/app/marketing", tone: "amber" },
+                    ],
+                    timestamp: Date.now(),
+                  },
+                ]);
+              }}
+            />
+          )}
 
           {/* Live Streaming Single-Turn Voice Caption (all spoken words combine into ONE message) */}
           {interimTranscript && (

@@ -43,6 +43,17 @@ export interface PersistedTurn {
       secondaryLabel?: string;
     }>;
   };
+  cashflowMicroApp?: {
+    paidTotal: number;
+    unpaidTotal: number;
+    expenses30d: number;
+    unpaidCount: number;
+    currency: string;
+  };
+  contactDeckMicroApp?: {
+    totalCount: number;
+    contacts: Array<{ id: string; name: string; subtitle: string; phone?: string }>;
+  };
   timestamp: number;
 }
 
