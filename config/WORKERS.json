@@ -86,7 +86,8 @@
     "claude-opus-5-5"
    ],
    "sessionPrefixes": [
-    "w3-s1"
+    "w3-s1",
+    "w3-author-G011"
    ],
    "driveFolder": "Claude/w3/",
    "registeredUtc": "2026-12-28T03:24:13Z",
@@ -100,6 +101,6 @@
   "Claude-Gauss": "2b23f9f4836637cdd7bb7344d30d6fae074c6cf2258d170b76c61b4889479404",
   "Claude-w1": "a449b28a8b0260e1104363b4033fc74bfee8df5128b8bcd3fdfdcb91c12d91ca",
   "Claude-w2": "91dbe86c1a63805f9574e183159325f42f92bf68a1355873579a928cf856dedd",
-  "Claude-w3": "d6029bec39386d3f8a2f5b2f1b674574bf2a7eb94b2860e683dc9fb94f6cb924"
+  "Claude-w3": "99a64e692028a8fd33f72c8b92c537f7a395eb464f38245cad75f2e91f22bfd3"
  }
 }
