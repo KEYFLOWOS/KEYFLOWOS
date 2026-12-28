@@ -481,9 +481,30 @@ export class SemanticMemoryService {
      * other failure (nothing), never the hits of later pages.
      */
     visibleTo?: (hits: SemanticMemory[]) => Promise<boolean[]>;
+    /**
+     * MEM-HONEST-RETRIEVAL: optional status observer invoked with the final
+     * channel outcome (`MATCHES`, `NO_MATCH`, `EMBEDDING_PROVIDER_FAILED`, or
+     * `INDEX_UNAVAILABLE`) so `searchWithStatus` delegates through this single
+     * audited SQL path without duplicating raw pgvector queries.
+     */
+    onStatus?: (outcome: {
+      status: 'MATCHES' | 'NO_MATCH' | 'INDEX_UNAVAILABLE' | 'EMBEDDING_PROVIDER_FAILED';
+      error?: string;
+    }) => void;
   }): Promise<SemanticMemory[]> {
+    let embedding: number[];
     try {
-      const embedding = await this.generateEmbedding(params.businessId, params.query);
+      embedding = await this.generateEmbedding(params.businessId, params.query);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      params.onStatus?.({ status: 'EMBEDDING_PROVIDER_FAILED', error: message });
+      // W7-AI-SERVICES-503 (R0-07a rule): embeddings not configured fails visibly.
+      if (isAiProviderUnavailable(err)) throw err;
+      this.logger.error(`Semantic search failed: ${message}`);
+      return [];
+    }
+
+    try {
       const limit = params.limit ?? 5;
       const minSim = params.minSimilarity ?? 0.7;
 
@@ -546,7 +567,7 @@ export class SemanticMemoryService {
           content: string;
           source_type: string;
           source_id: string;
-          metadata: any;
+          metadata: unknown;
           data_class?: string | null;
           module_scope?: string[] | null;
           similarity: number;
@@ -566,42 +587,90 @@ export class SemanticMemoryService {
       };
       const strip = ({ distance: _distance, ...hit }: SemanticMemory & { distance: string }): SemanticMemory => hit;
 
-      if (!params.visibleTo) return (await page(limit)).map(strip);
-
-      // MEM-SEMANTIC-SIGHT: filtered before the limit is cut (see visibleTo). Each page doubles (fewer round trips past
-      // many withheld hits); a hit is kept once.
-      const want = Math.max(0, Math.trunc(limit) || 0);
-      const visible: SemanticMemory[] = [];
-      const seen = new Set<string>();
-      let batch = Math.max(want * 4, SEMANTIC_PAGE);
-      let after: Cursor | undefined;
-      for (let scanned = 0; visible.length < want && scanned < MAX_SEMANTIC_SCAN; batch *= 2) {
-        const take = Math.min(batch, MAX_SEMANTIC_SCAN - scanned);
-        const rows = await page(take, after);
-        if (rows.length === 0) break;
-        const hits = rows.map(strip);
-        const keep = await params.visibleTo(hits);
-        hits.forEach((hit, i) => {
-          if (keep[i] === true && !seen.has(hit.id)) {
-            seen.add(hit.id);
-            visible.push(hit);
-          }
-        });
-        scanned += rows.length;
-        const last = rows[rows.length - 1];
-        after = { distance: last.distance, id: last.id };
-        if (rows.length < take) break;
+      let hits: SemanticMemory[];
+      if (!params.visibleTo) {
+        hits = (await page(limit)).map(strip);
+      } else {
+        // MEM-SEMANTIC-SIGHT: filtered before the limit is cut (see visibleTo). Each page doubles (fewer round trips past
+        // many withheld hits); a hit is kept once.
+        const want = Math.max(0, Math.trunc(limit) || 0);
+        const visible: SemanticMemory[] = [];
+        const seen = new Set<string>();
+        let batch = Math.max(want * 4, SEMANTIC_PAGE);
+        let after: Cursor | undefined;
+        for (let scanned = 0; visible.length < want && scanned < MAX_SEMANTIC_SCAN; batch *= 2) {
+          const take = Math.min(batch, MAX_SEMANTIC_SCAN - scanned);
+          const rows = await page(take, after);
+          if (rows.length === 0) break;
+          const pageHits = rows.map(strip);
+          const keep = await params.visibleTo(pageHits);
+          pageHits.forEach((hit, i) => {
+            if (keep[i] === true && !seen.has(hit.id)) {
+              seen.add(hit.id);
+              visible.push(hit);
+            }
+          });
+          scanned += rows.length;
+          const last = rows[rows.length - 1];
+          after = { distance: last.distance, id: last.id };
+          if (rows.length < take) break;
+        }
+        hits = visible.slice(0, want);
       }
-      return visible.slice(0, want);
-    } catch (err: any) {
+
+      params.onStatus?.({ status: hits.length > 0 ? 'MATCHES' : 'NO_MATCH' });
+      return hits;
+    } catch (err: unknown) {
       // W7-AI-SERVICES-503 (R0-07a rule): embeddings not configured fails visibly.
       // TemporalFlowService, UnifiedMemoryRetrievalService and (since the
       // W7-AI-SERVICES-503 review repair, SEC503-1 / CR-503-1)
       // FlowOrchestratorService.buildSemanticMemorySection catch it: optional
       // enrichment of a turn that goes on without it.
+      const message = err instanceof Error ? err.message : String(err);
+      params.onStatus?.({ status: 'INDEX_UNAVAILABLE', error: message });
       if (isAiProviderUnavailable(err)) throw err;
-      this.logger.error(`Semantic search failed: ${(err as Error).message}`);
+      this.logger.error(`Semantic search failed: ${message}`);
       return [];
+    }
+  }
+
+  /**
+   * MEM-HONEST-RETRIEVAL: runs semantic search through the single audited
+   * `search` query path and returns an explicit channel status (`MATCHES`,
+   * `NO_MATCH`, `EMBEDDING_PROVIDER_FAILED`, or `INDEX_UNAVAILABLE`) so
+   * callers distinguish retrieval infrastructure failures from an empty store
+   * without leaking withheld-row counts.
+   */
+  async searchWithStatus(
+    params: Omit<Parameters<SemanticMemoryService['search']>[0], 'onStatus'>,
+  ): Promise<{
+    hits: SemanticMemory[];
+    status: 'MATCHES' | 'NO_MATCH' | 'INDEX_UNAVAILABLE' | 'EMBEDDING_PROVIDER_FAILED';
+    error?: string;
+  }> {
+    const box: {
+      outcome: {
+        status: 'MATCHES' | 'NO_MATCH' | 'INDEX_UNAVAILABLE' | 'EMBEDDING_PROVIDER_FAILED';
+        error?: string;
+      } | null;
+    } = { outcome: null };
+    try {
+      const hits = await this.search({
+        ...params,
+        onStatus: (o) => {
+          box.outcome = o;
+        },
+      });
+      if (box.outcome) {
+        return { hits, ...box.outcome };
+      }
+      return { hits, status: hits.length > 0 ? 'MATCHES' : 'NO_MATCH' };
+    } catch (err: unknown) {
+      if (box.outcome) {
+        return { hits: [], ...box.outcome };
+      }
+      const message = err instanceof Error ? err.message : String(err);
+      return { hits: [], status: 'EMBEDDING_PROVIDER_FAILED', error: message };
     }
   }
 

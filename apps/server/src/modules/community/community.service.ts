@@ -335,10 +335,60 @@ export class CommunityService {
     });
   }
 
-  async likePost(postId: string) {
-    return this.prisma.client.communityPost.update({
-      where: { id: postId },
-      data: { likes: { increment: 1 } },
+  async likePost(postId: string, userId: string) {
+    return this.prisma.client.$transaction(async (tx) => {
+      const post = await tx.communityPost.findFirst({
+        where: {
+          id: postId,
+          deletedAt: null,
+          business: { deletedAt: null },
+        },
+        include: {
+          business: { select: { id: true, publicListing: true } },
+        },
+      });
+      if (!post) {
+        throw new NotFoundException('Community post not found');
+      }
+
+      if (!post.business.publicListing) {
+        const membership = await tx.membership.findFirst({
+          where: { businessId: post.businessId, userId },
+          select: { id: true },
+        });
+        if (!membership) {
+          throw new NotFoundException('Community post not found');
+        }
+      }
+
+      // FU-COMMUNITY-LIKE-OWN-ACTION (D-216): atomic, durable per-member idempotency
+      // using AiMemory's @@unique([businessId, category, key]) with ON CONFLICT DO NOTHING
+      // (no schema migration required under D-167).
+      const inserted = await tx.aiMemory.createMany({
+        data: [
+          {
+            businessId: post.businessId,
+            category: 'community_post_like',
+            key: `${postId}:${userId}`,
+            value: '1',
+            source: 'user',
+            dataClass: 'GENERAL',
+            moduleScope: ['community'],
+          },
+        ],
+        skipDuplicates: true,
+      });
+
+      if (inserted.count === 0) {
+        const existingPost = { ...post } as Record<string, unknown>;
+        delete existingPost.business;
+        return existingPost as Omit<typeof post, 'business'>;
+      }
+
+      return tx.communityPost.update({
+        where: { id: postId },
+        data: { likes: { increment: 1 } },
+      });
     });
   }
 

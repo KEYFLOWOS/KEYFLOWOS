@@ -198,6 +198,7 @@ const EXEMPT: Record<string, string> = {
   'FlowSignalController.actionRequired': 'exempt-check',
   'FlowSignalController.snooze': 'exempt-check',
   'VoiceController.synthesize': 'open',
+  'CommunityController.likePost': 'exempt-own',
 };
 
 /**
@@ -206,7 +207,6 @@ const EXEMPT: Record<string, string> = {
  * the gate leaves them (mapped to each route's expected census disposition).
  */
 const NO_TENANT: Record<string, string> = {
-  'CommunityController.likePost': 'open',
   'CommunityController.recordProfileView': 'exempt-own',
 };
 

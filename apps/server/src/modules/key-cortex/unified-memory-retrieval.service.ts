@@ -91,7 +91,13 @@ export class UnifiedMemoryRetrievalService {
       fragments: result.fragments,
       channels: result.channels,
       degradedChannels: result.channels
-        .filter((c) => c.status === 'UNAVAILABLE' || c.status === 'TIMEOUT')
+        .filter(
+          (c) =>
+            c.status === 'UNAVAILABLE' ||
+            c.status === 'TIMEOUT' ||
+            c.status === 'INDEX_UNAVAILABLE' ||
+            c.status === 'EMBEDDING_PROVIDER_FAILED',
+        )
         .map((c) => c.channel),
     };
   }

@@ -207,10 +207,18 @@ export interface MemoryRetrievalDiagnostics {
 /**
  * MEM-HONEST-RETRIEVAL (LC-D56 Lens 1 — Korsakoff outage guard):
  * Distinguishes an empty store (`NO_MATCH`) from an infrastructure failure
- * (`UNAVAILABLE` / `TIMEOUT`). Policy-withheld rows are NEVER reported here so
- * counts never leak across authorization boundaries.
+ * (`UNAVAILABLE` / `TIMEOUT` / `INDEX_UNAVAILABLE` / `EMBEDDING_PROVIDER_FAILED`).
+ * Policy-withheld rows are NEVER reported here so counts never leak across
+ * authorization boundaries.
  */
-export type MemoryChannelStatus = 'OK' | 'NO_MATCH' | 'UNAVAILABLE' | 'TIMEOUT';
+export type MemoryChannelStatus =
+  | 'OK'
+  | 'MATCHES'
+  | 'NO_MATCH'
+  | 'UNAVAILABLE'
+  | 'TIMEOUT'
+  | 'INDEX_UNAVAILABLE'
+  | 'EMBEDDING_PROVIDER_FAILED';
 
 export interface MemoryChannelDiagnostic {
   channel: string;

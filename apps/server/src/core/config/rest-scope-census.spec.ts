@@ -3371,7 +3371,7 @@ describe('CEN-12 (SWP-CENSUS-HIDDEN): the hidden-module controllers carry one wr
     'FlowSignalController.resolve': 'exempt',
     'FlowSignalController.snooze': 'exempt',
     'VoiceController.synthesize': 'exempt', // COR-HID-3: KEY chat's voice follows KEY chat (writes no row)
-    'CommunityController.likePost': 'no-tenant', // COR-HID-2, SEC-HID-3: a bare post id behind AuthGuard alone
+    'CommunityController.likePost': 'exempt', // D-216 (FU-COMMUNITY-LIKE-OWN-ACTION): member's own action via @HiddenModuleWritesExempt, visibility-checked & idempotent per member
     'CommunityController.recordProfileView': 'no-tenant', // P315: upgraded from OptionalAuthGuard to AuthGuard; path names no :businessId tenant
   };
 

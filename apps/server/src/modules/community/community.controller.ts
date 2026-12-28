@@ -1,5 +1,5 @@
 // @keyflow:dormant — UI surface gated by featureFlags (KEY-9 cleanup target).
-import { Body, Controller, Delete, Get, Inject, NotFoundException, Param, Patch, Post, Query, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Inject, NotFoundException, Param, Patch, Post, Query, Req, UnauthorizedException, UseGuards, ValidationPipe } from '@nestjs/common';
 import { CommunityService } from './community.service';
 import { CreatePostDto, CreateCommentDto } from './dto';
 import {
@@ -45,7 +45,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { HiddenModuleWrites, HiddenModuleWritesExempt } from '../../core/auth/hidden-module-writes.decorator';
 import { LISTED_BUSINESS } from './community-listing';
 
 @HiddenModuleWrites('community', 'content')
@@ -142,16 +142,23 @@ export class CommunityController {
   }
 
   /**
-   * A like by the signed-in caller on any business's network post, by its bare id. AuthGuard alone and no tenant in
-   * the path, so @HiddenModuleWrites leaves it (SWP-CENSUS-HIDDEN review COR-HID-2, SEC-HID-3): ModuleScopeGuard
-   * could only read a business the caller names, not the post's (the web sends none, and every caller was refused).
-   * Its census row stays open for a rule bound to the post.
+   * FU-COMMUNITY-LIKE-OWN-ACTION (D-216): liking a community post is the signed-in member's own action,
+   * not a content write in a named business. Exempted explicitly from @HiddenModuleWrites; the service
+   * enforces post visibility (non-deleted post of a listed business or a business the caller belongs to
+   * per D-376/D-104) and durable per-member idempotency.
    */
+  @HiddenModuleWritesExempt(
+    "D-216 (FU-COMMUNITY-LIKE-OWN-ACTION): liking a community post is the signed-in member's own action, bound to visible posts and idempotent per member",
+  )
   @UseGuards(AuthGuard)
   @CrmRateLimit(30, 60_000)
   @Post('community/posts/:postId/like')
-  likePost(@Param('postId') postId: string) {
-    return this.community.likePost(postId);
+  likePost(@Param('postId') postId: string, @Req() req: { user?: { id?: string } }) {
+    const userId = req?.user?.id;
+    if (!userId) {
+      throw new UnauthorizedException('Authenticated user is required to like a community post');
+    }
+    return this.community.likePost(postId, userId);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
