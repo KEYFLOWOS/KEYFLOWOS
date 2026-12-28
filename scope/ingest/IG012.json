@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG012-INGEST",
+ "ingestBatch": "IG012",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG012",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-05a5885cdf352877",
+   "title": "Pattern maker",
+   "onetCode": "51-7032.00",
+   "onetTitle": "Patternmakers, Wood",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Pattern Maker' word for word under 51-7032.00 (job_titles.csv:41330, incumbent-reported) and 51-6092.00 Fabric and Apparel Patternmakers (job_titles.csv:40574, incumbent-reported), and 'Metal Patternmaker' (job_titles.csv:37183) under 51-4062.00. Tasks read: Task 12230 'Read blueprints, drawings, or written specifications to determine sizes and shapes of patterns and required machine setups' (task_statements.csv:16954); Task 12231 'Lay out patterns on wood stock and draw outlines of units, sectional patterns, or full-scale mock-ups of products, based on blueprint specifications and sketches, and using marking and measuring devices' (task_statements.csv:16956); Task 12235 'Fit, fasten, and assemble wood parts together to form patterns, models, or sections, using glue, nails, dowels, bolts, and screws' (task_statements.csv:16955); and in 51-4062.00 Task 12037 'Read and interpret blueprints or drawings of parts to be cast or patterns to be made, compute dimensions, and plan operational sequences' (task_statements.csv:16291). Draft 51-6092.00 rejected: the queue places the label in 'Heavy industry and materials', where patterns are for castings, not garments.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-6092.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous: foundry patterns are made in wood (51-7032.00) and in metal or plastic (51-4062.00), and garment patterns (51-6092.00) carry the same title. The dossier must settle the materials; machining metal and plastic patterns goes beyond the anchor's wood tasks."
+  },
+  {
+   "id": "PW-DISC-05d9d1e1784b23bb",
+   "title": "Reinforcement steel detailer",
+   "onetCode": "17-3011.00",
+   "onetTitle": "Architectural and Civil Drafters",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Steel Detailer' (job_titles.csv:7122) under this code; the only other code with that title is the residual 17-3019.00 (job_titles.csv:7246). Tasks read: Task 21917 'Produce drawings, using computer-assisted drafting systems (CAD) or drafting machines, or by hand, using compasses, dividers, protractors, triangles, and other drafting devices' (task_statements.csv:3825); Task 21926 'Draw rough and detailed scale plans for foundations, buildings, and structures, based on preliminary concepts, sketches, engineering calculations, specification sheets, and other data' (task_statements.csv:3827); Task 21933 'Determine quality, cost, strength, and quantity of required materials, and enter figures on materials lists' (task_statements.csv:3843); Task 21928 'Check dimensions of materials to be used and assign numbers to lists of materials' (task_statements.csv:3845); Task 21918 'Draft plans and detailed drawings for structures, installations, and construction projects, such as highways, sewage disposal systems, and dikes, working from sketches or notes' (task_statements.csv:3840). Drawing the reinforcement and listing the bars and their quantities falls within these tasks, so the label has no duties of its own. Draft confirmed. Narrower: reinforcement drawings only.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-3011.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

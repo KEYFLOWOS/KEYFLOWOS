@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG013-INGEST",
+ "ingestBatch": "IG013",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG013",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-05ec67ca6e5b3188",
+   "title": "Court stenographer",
+   "onetCode": "27-3092.00",
+   "onetTitle": "Court Reporters and Simultaneous Captioners",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Court Stenographer' (job_titles.csv:15630) under this code, incumbent-reported (sample_of_reported_titles.csv:3250); also under 43-9022.00 Word Processors and Typists (job_titles.csv:25910), which does not record proceedings. Tasks read: Task 8655 'Record verbatim proceedings of courts, legislative assemblies, committee meetings, and other proceedings, using computerized recording equipment, electronic stenograph machines, or stenomasks' (task_statements.csv:8136); Task 8653 'Take notes in shorthand or use a stenotype or shorthand machine that prints letters on a paper tape' (task_statements.csv:8142); Task 8656 'Transcribe recorded proceedings in accordance with established formats' (task_statements.csv:8141); Task 8658 'File a legible transcript of records of a court case with the court clerk's office' (task_statements.csv:8140); Task 8660 'Respond to requests during court sessions to read portions of the proceedings already recorded' (task_statements.csv:8144). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-3092.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-065ab7b43306e2ed",
+   "title": "Mental health support worker",
+   "onetCode": "21-1093.00",
+   "onetTitle": "Social and Human Service Assistants",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. 'Mental Health Worker' is under 21-1023.00 (job_titles.csv:10415) and 'MHW (Mental Health Worker)' (job_titles.csv:17746) under 29-2053.00, incumbent-reported; 'Support Worker' (job_titles.csv:10661) is under this code. Tasks read: Task 21179 'Assess clients' cognitive abilities and physical and emotional needs to determine appropriate interventions' (task_statements.csv:5653); Task 21180 'Develop and implement behavioral management and care plans for clients' (task_statements.csv:5654); Task 3754 'Keep records or prepare reports for owner or management concerning visits with clients' (task_statements.csv:5655); Task 3753 'Provide information or refer individuals to public or private agencies or community services for assistance' (task_statements.csv:5659); Task 3761 'Transport and accompany clients to shopping areas or to appointments, using automobile' (task_statements.csv:5670). Draft confirmed: support to people living with a mental health condition is client service help. Narrower: one client group.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1093.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between this code and 29-2053.00 Psychiatric Technicians, whose tasks include watching and calming patients (Tasks 6944, 6946, 6951). Emotional support to people in distress and noticing a crisis are not named in any of the 19 task statements of 21-1093.00."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG011-INGEST",
+ "ingestBatch": "IG011",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG011",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-05803deb3247c47c",
+   "title": "Biomedical equipment maintenance specialist",
+   "onetCode": "49-9062.00",
+   "onetTitle": "Medical Equipment Repairers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Biomedical Equipment Specialist (Biomed Equipment Specialist)' (job_titles.csv:33312) and 'Biomedical Equipment Support Specialist (Biomed Equipment Support Specialist)' (job_titles.csv:33313) under this code only. Tasks read: Task 3066 'Test or calibrate components or equipment, following manufacturers' manuals and troubleshooting techniques, using hand tools, power tools, or measuring devices' (task_statements.csv:15552); Task 3065 'Perform preventive maintenance or service, such as cleaning, lubricating, or adjusting equipment' (task_statements.csv:15553); Task 23980 'Inspect, test, or troubleshoot malfunctioning medical or related equipment, following manufacturers' specifications and using test and analysis instruments' (task_statements.csv:15554); Task 3064 'Keep records of maintenance, repair, and required updates of equipment' (task_statements.csv:15555); Task 3063 'Disassemble malfunctioning equipment and remove, repair, or replace defective parts, such as motors, clutches, or transformers' (task_statements.csv:15556). Maintenance is the anchor's own work, so the label adds no duties. Draft confirmed. Narrower: maintenance within medical equipment repair.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-9062.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-05995d6b67ecdd8d",
+   "title": "Traditional craft instructor",
+   "onetCode": "25-3021.00",
+   "onetTitle": "Self-Enrichment Teachers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest listed title is 'Arts and Crafts Instructor' (job_titles.csv:12259) under a postsecondary code. Tasks read: Task 8668 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:7198); Task 8672 'Prepare materials and classrooms for class activities' (task_statements.csv:7208); Task 8675 'Prepare instructional program objectives, outlines, and lesson plans' (task_statements.csv:7206); Task 8666 'Monitor students' performance to make suggestions for improvement and to ensure that they satisfy course standards, training requirements, and objectives' (task_statements.csv:7203). Draft confirmed: 25-3021.00 teaches people outside formal schooling. Narrower: one subject.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-3021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET defines 25-3021.00 as teaching 'rather than for an occupational objective', while the queue places this label under cultural livelihoods, where a craft is also taught as a trade. The title names neither level nor purpose (same case as the LC-D69 teacher labels). Duties of its own to settle: making the craft to a standard and passing on its materials and methods."
+  }
+ ]
+}

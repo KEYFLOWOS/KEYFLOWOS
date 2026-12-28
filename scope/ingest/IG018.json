@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG018-INGEST",
+ "ingestBatch": "IG018",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG018",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-08007a27f15ca6e7",
+   "title": "Revenue assurance analyst",
+   "onetCode": "13-2011.00",
+   "onetTitle": "Accountants and Auditors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Revenue Audit Clerk' (job_titles.csv:23909), a clerical code. Tasks read: Task 21516 'Review accounts for discrepancies and reconcile differences' (task_statements.csv:1878); Task 21507 'Collect and analyze data to detect deficient controls, duplicated effort, extravagance, fraud, or non-compliance with laws, regulations, and management policies' (task_statements.csv:1884); Task 21514 'Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards' (task_statements.csv:1876); Task 21505 'Prepare detailed reports on audit findings' (task_statements.csv:1882). Draft confirmed as the nearest certified code. Related, not narrower: the anchor audits accounts, while this label tests that every sale or service used was billed and collected, by comparing usage, billing and payment data, which none of its 30 task statements names.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2011.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-08b83904e6f952dc",
+   "title": "Industrial safety officer",
+   "onetCode": "19-5011.00",
+   "onetTitle": "Occupational Health and Safety Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Safety Officer' (job_titles.csv:9926) and 'Industrial Safety and Health Specialist' (job_titles.csv:9899) under this code. 'Safety Officer' is also under 19-5012.00 Occupational Health and Safety Technicians (job_titles.csv:9971), the junior level of the same work. Tasks read: Task 11067 'Inspect or evaluate workplace environments, equipment, or practices to ensure compliance with safety standards and government regulations' (task_statements.csv:5402); Task 11063 'Recommend measures to help protect workers from potentially hazardous work methods, processes, or materials' (task_statements.csv:5398); Task 11064 'Investigate accidents to identify causes or to determine how such accidents might be prevented in the future' (task_statements.csv:5401); Task 11069 'Conduct safety training or education programs and demonstrate the use of safety equipment' (task_statements.csv:5406); Task 11062 'Order suspension of activities that pose threats to workers' health or safety' (task_statements.csv:5400). They cover inspection, accident investigation, training and stopping unsafe work, so the label has no duties of its own. Draft confirmed. Narrower: industrial sites.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-5011.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

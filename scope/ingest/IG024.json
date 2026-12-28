@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG024-INGEST",
+ "ingestBatch": "IG024",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG024",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0bc8922118333750",
+   "title": "Refrigeration technician",
+   "onetCode": "49-9021.00",
+   "onetTitle": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Refrigeration Technician (Refrigeration Tech)' (job_titles.csv:32672) under this code, incumbent-reported; the same title is under 51-9193.00 Cooling and Freezing Equipment Operators (job_titles.csv:46415) and 49-9031.00 Home Appliance Repairers (job_titles.csv:32728). Tasks read: Task 23564 'Perform mechanical overhauls and refrigerant reclaiming' (task_statements.csv:15383); Task 23555 'Connect heating or air conditioning equipment to fuel, water, or refrigerant source to form complete circuit' (task_statements.csv:15386); Task 23581 'Test pipes, lines, components, and connections for leaks' (task_statements.csv:15377); Task 23560 'Braze or solder parts to repair defective joints and leaks' (task_statements.csv:15378); Task 23553 'Repair or replace defective equipment, components, or wiring' (task_statements.csv:15370). Draft confirmed: the label's sector is construction, property and trades.",
+   "candidate": {
+    "draftCanonicalCandidate": "49-9021.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual (51-9193.00, 49-9031.00), the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must settle commercial and cold-store refrigeration against appliance repair and plant operation."
+  },
+  {
+   "id": "PW-DISC-0c1d1295ea1d731e",
+   "title": "Medical device quality engineer",
+   "onetCode": "17-2112.02",
+   "onetTitle": "Validation Engineers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Quality Engineer' (job_titles.csv:6530) and 'Quality Assurance Engineer' (job_titles.csv:6528) under this code, incumbent-reported; 'Quality Engineer' is also under 17-2112.00 (job_titles.csv:6484). Tasks read: Task 18131 'Analyze validation test data to determine whether systems or processes have met validation criteria or to identify root causes of production problems' (task_statements.csv:3411); Task 18127 'Conduct validation or qualification tests of new or existing processes, equipment, or software in accordance with internal protocols or external standards' (task_statements.csv:3415); Task 18146 'Prepare, maintain, or review validation and compliance documentation, such as engineering change notices, schematics, or protocols' (task_statements.csv:3417); Task 18142 'Communicate with regulatory agencies regarding compliance documentation or validation results' (task_statements.csv:3416); Task 21052 'Recommend resolution of identified deviations from established product or process standards' (task_statements.csv:3418). Draft 17-2031.00 rejected: Biomedical Engineers design devices, and O*NET lists only a supplier quality title there (job_titles.csv:5998). Narrower: one industry.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-2031.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "O*NET spreads 'Quality Engineer' over several engineering codes, so the anchor is one of several. The label's own duties are the device maker's quality system: complaints, risk files and corrective action for a regulated device. The anchor's 21 task statements centre on validating processes and equipment."
+  }
+ ]
+}

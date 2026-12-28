@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG019-INGEST",
+ "ingestBatch": "IG019",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG019",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-08e193a79f5e58d2",
+   "title": "Marine surveyor",
+   "onetCode": "17-2121.00",
+   "onetTitle": "Marine Engineers and Naval Architects",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Marine Surveyor' word for word under 17-2121.00 (job_titles.csv:6584) and 53-6051.00 Transportation Inspectors (job_titles.csv:51392), incumbent-reported under both (sample_of_reported_titles.csv:1378; sample_of_reported_titles.csv:8017), and under the residual 17-3029.00 (job_titles.csv:7673). Tasks read: Task 21890 'Perform monitoring activities to ensure that ships comply with international regulations and standards for life-saving equipment and pollution preventatives' (task_statements.csv:3455); Task 21899 'Inspect marine equipment and machinery to draw up work requests and job specifications' (task_statements.csv:3466); Task 21905 'Prepare technical reports for use by engineering, management, or sales personnel' (task_statements.csv:3462); and in 53-6051.00 Task 23851 'Inspect shipments to ensure that freight is securely braced and blocked' (task_statements.csv:18541); Task 23852 'Record details about freight conditions, handling of freight, and any problems encountered' (task_statements.csv:18542). Draft confirmed. Narrower: survey work, not ship design.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-2121.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between ship survey (17-2121.00) and cargo inspection (53-6051.00). Surveying a vessel's condition, damage or cargo for an owner, buyer or insurer is the label's main duty, and the anchor, mostly ship design, has only inspection tasks around it (Tasks 21890, 21899)."
+  },
+  {
+   "id": "PW-DISC-090220448b7f2f7c",
+   "title": "Digital transformation adviser",
+   "onetCode": "13-1111.00",
+   "onetTitle": "Management Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Digital Transformation Director' (job_titles.csv:461), who runs an information systems department. Tasks read: Task 7276 'Gather and organize information on problems or procedures' (task_statements.csv:1633); Task 7277 'Analyze data gathered and develop solutions or alternative methods of proceeding' (task_statements.csv:1635); Task 7282 'Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes' (task_statements.csv:1636); Task 7278 'Confer with personnel concerned to ensure successful functioning of newly implemented systems or procedures' (task_statements.csv:1634); Task 7283 'Prepare manuals and train workers in use of new forms, reports, procedures or equipment, according to organizational policy' (task_statements.csv:1639). Draft confirmed: advising an organisation on changing how it works is management analysis. Narrower: change through digital tools.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1111.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Assessing which digital tools fit a business and planning their introduction is the label's own duty. None of the anchor's 11 task statements names software or digital tools; they speak of systems and procedures in general."
+  }
+ ]
+}

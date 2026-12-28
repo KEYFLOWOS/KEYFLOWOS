@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG020-INGEST",
+ "ingestBatch": "IG020",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG020",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-092a400547a6a4df",
+   "title": "University admissions officer",
+   "onetCode": "11-9033.00",
+   "onetTitle": "Education Administrators, Postsecondary",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no 'University Admissions Officer'. The nearest titles are 'Admissions Coordinator' (job_titles.csv:1184) and 'Admissions Director' (job_titles.csv:1186) here, and 'Admissions Representative' (job_titles.csv:24515) under 43-4111.00. Tasks read: Task 5249 'Participate in student recruitment, selection, and admission, making admissions recommendations when required to do so' (task_statements.csv:708); Task 5241 'Confer with other academic staff to explain and formulate admission requirements and course credit policies' (task_statements.csv:713); Task 5243 'Direct activities of administrative departments, such as admissions, registration, and career services' (task_statements.csv:704); and in 43-4111.00 Task 2632 'Assist individuals in filling out applications or questionnaires' (task_statements.csv:12793); Task 2630 'Review data obtained from interview for completeness and accuracy' (task_statements.csv:12790). Draft confirmed. Narrower: admissions only, within college administration.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9033.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The anchor runs an institution or department; only Task 5249 is admissions work itself. Assessing each application against entry requirements, issuing offers and answering applicants are the label's own duties, and the post sits between the administrator (11-9033.00) and the interviewer (43-4111.00)."
+  },
+  {
+   "id": "PW-DISC-099d652de7841a35",
+   "title": "Yacht skipper",
+   "onetCode": "53-5021.00",
+   "onetTitle": "Captains, Mates, and Pilots of Water Vessels",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Yacht Captain' (job_titles.csv:51113), 'Yacht Master' (job_titles.csv:51114) and 'Skipper' (job_titles.csv:51091) under this code. Bare 'Skipper' is also under 45-3031.00 Fishing and Hunting Workers (job_titles.csv:27608), which the word yacht rules out. Tasks read: Task 23805 'Consult maps, charts, weather reports, or navigation equipment to determine and direct ship movements' (task_statements.csv:18400); Task 23806 'Steer and operate vessels, using radios, depth finders, radars, lights, buoys, or lighthouses' (task_statements.csv:18401); Task 23808 'Dock or undock vessels, sometimes maneuvering through narrow spaces, such as locks' (task_statements.csv:18403); Task 23810 'Inspect vessels to ensure efficient and safe operation of vessels and equipment and conformance to regulations' (task_statements.csv:18405); Task 23809 'Stand watches on vessels during specified periods while vessels are under way' (task_statements.csv:18404). Commanding, navigating and docking the vessel is the whole of the anchor's work, so the label has no duties of its own. Draft confirmed. Narrower: yachts.",
+   "candidate": {
+    "draftCanonicalCandidate": "53-5021.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

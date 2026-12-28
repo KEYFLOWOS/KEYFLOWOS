@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG010-INGEST",
+ "ingestBatch": "IG010",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG010",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-04cd3505fcef0f99",
+   "title": "Warehouse automation technician",
+   "onetCode": "17-3024.00",
+   "onetTitle": "Electro-Mechanical and Mechatronics Technologists and Technicians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Automation Technician' under 17-3024.01 Robotics Technicians (job_titles.csv:7445, incumbent-reported) and 49-2094.00 (job_titles.csv:31652), and 'Automation Technician (Automation Tech)' (job_titles.csv:7375) under this code. Tasks read: Task 10892 'Test performance of electromechanical assemblies, using test instruments such as oscilloscopes, electronic voltmeters, or bridges' (task_statements.csv:3950); Task 22015 'Modify, maintain, or repair electrical, electronic, or mechanical components, equipment, or systems to ensure proper functioning' (task_statements.csv:3953); Task 22014 'Install or program computer hardware or machine or instrumentation software in microprocessor-based systems' (task_statements.csv:3951); Task 19683 'Operate, test, or maintain robotic equipment used for green production applications, such as waste-to-energy conversion systems, minimization of material waste, or replacement of human operators in dangerous work environments' (task_statements.csv:3966). Draft confirmed as the general code. Narrower: automated equipment in warehouses only.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-3024.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET spreads the head title over three codes, so the bare code is ambiguous (LC-D69 patterns HEAD_PHRASE and MULTI). Keeping conveyors, sorters and storage systems running on a live warehouse floor is not named in any of the 28 task statements of 17-3024.00; conveyor mechanics are 49-9041.00 ('Conveyor Mechanic' (job_titles.csv:32784))."
+  },
+  {
+   "id": "PW-DISC-050c0f302098a117",
+   "title": "Career guidance counsellor",
+   "onetCode": "21-1012.00",
+   "onetTitle": "Educational, Guidance, and Career Counselors and Advisors",
+   "semanticRelation": "exact",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Career Guidance Counselor' (job_titles.csv:10035) under this code only, the same title in American spelling. Tasks read: Task 5632 'Refer students to degree programs based on interests, aptitudes, or educational assessments' (task_statements.csv:5476); Task 5626 'Instruct individuals in career development techniques, such as job search and application strategies, resume writing, and interview skills' (task_statements.csv:5480); Task 18631 'Plan and promote career and employment-related programs and events, such as career planning presentations, work experience programs, job fairs, and career workshops' (task_statements.csv:5482); Task 5636 'Interview clients to obtain information about employment history, educational background, and career goals, and to identify barriers to employment' (task_statements.csv:5497); Task 5639 'Refer qualified counselees to employers or employment services for job placement' (task_statements.csv:5502). Draft confirmed. Exact.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1012.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

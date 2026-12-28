@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG023-INGEST",
+ "ingestBatch": "IG023",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG023",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0b951e44410958ac",
+   "title": "Examination accommodations coordinator",
+   "onetCode": "21-1012.00",
+   "onetTitle": "Educational, Guidance, and Career Counselors and Advisors",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Disability Services Coordinator' (job_titles.csv:10043) under this code. Tasks read: Task 5634 'Provide students with disabilities with assistive devices, supportive technology, and assistance accessing facilities, such as restrooms' (task_statements.csv:5494); Task 5625 'Assess needs for assistance, such as rehabilitation, financial aid, or additional vocational training, and refer clients to the appropriate services' (task_statements.csv:5481). Draft 11-9033.00 rejected: O*NET lists no accommodation or disability title under it, and none of its 27 task statements names support for students with disabilities. Related, not narrower: arranging extra time, rooms, readers and papers for examinations is not in the anchor's 35 task statements.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9033.00",
+    "verdict": "REJECTED"
+   }
+  },
+  {
+   "id": "PW-DISC-0bbe68d4884f4266",
+   "title": "Music producer",
+   "onetCode": "27-4014.00",
+   "onetTitle": "Sound Engineering Technicians",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Music Producer' word for word under 27-4014.00 (job_titles.csv:15768) and 27-2041.00 Music Directors and Composers (job_titles.csv:15058), incumbent-reported under both (sample_of_reported_titles.csv:3278; sample_of_reported_titles.csv:3150), and 'Record Producer' (job_titles.csv:14724). Tasks read: Task 7720 'Confer with producers, performers, and others to determine and achieve the desired sound for a production, such as a musical recording or a film' (task_statements.csv:8206); Task 7727 'Record speech, music, and other sounds on recording media, using recording equipment' (task_statements.csv:8208); Task 7729 'Separate instruments, vocals, and other sounds, and combine sounds during the mixing or postproduction stage' (task_statements.csv:8209); Task 7725 'Mix and edit voices, music, and taped sound effects for live performances and for prerecorded events, using sound mixing boards' (task_statements.csv:8213); and in 27-2041.00 Task 22545 'Direct groups at rehearsals and live or recorded performances to achieve desired effects such as tonal and harmonic balance dynamics, rhythm, and tempo' (task_statements.csv:7898); Task 22547 'Apply elements of music theory to create musical and tonal structures, including harmonies and melodies' (task_statements.csv:7900). Draft 27-2012.00 rejected: it is film, stage and broadcast production and lists no music title. Broader: the title joins the sound work of this code with the musical direction of 27-2041.00.",
+   "candidate": {
+    "draftCanonicalCandidate": "27-2012.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

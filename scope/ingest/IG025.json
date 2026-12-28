@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG025-INGEST",
+ "ingestBatch": "IG025",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG025",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0c314db425ad6531",
+   "title": "Port operations supervisor",
+   "onetCode": "11-3071.00",
+   "onetTitle": "Transportation, Storage, and Distribution Managers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. The nearest are 'Terminal Operations Supervisor' (job_titles.csv:856) and 'Dock Superintendent' (job_titles.csv:793) here, and 'Stevedoring Supervisor' (job_titles.csv:50025) under 53-1042.00. Tasks read: Task 21340 'Supervise the activities of workers engaged in receiving, storing, testing, and shipping products or materials' (task_statements.csv:468); Task 21348 'Monitor operations to ensure that staff members comply with administrative policies and procedures, safety rules, union contracts, environmental policies, or government regulations' (task_statements.csv:476); Task 21343 'Plan, organize, or manage the work of subordinate staff to ensure that the work is accomplished in a manner consistent with organizational requirements' (task_statements.csv:471). Draft confirmed. Narrower: ports only.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-3071.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between the manager (11-3071.00) and the first-line supervisor (53-1042.00, 53-1043.00). Berth planning and loading or unloading a ship with gangs and cranes are the label's own duties, and none of the anchor's 30 task statements names a berth or a vessel."
+  },
+  {
+   "id": "PW-DISC-0c7af70c2752f0bc",
+   "title": "Research grants administrator",
+   "onetCode": "11-9121.00",
+   "onetTitle": "Natural Sciences Managers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Research Administrator' (job_titles.csv:1616) under this code, and 'Grants Administrator' under 43-4061.00 (job_titles.csv:24376) and the residual codes 11-9039.00 (job_titles.csv:1267) and 13-1199.00 (job_titles.csv:3366). Tasks read: Task 7206 'Prepare project proposals' (task_statements.csv:869); Task 7217 'Prepare and administer budgets, approve and review expenditures, and prepare financial reports' (task_statements.csv:872); Task 7208 'Review project activities and prepare and review research, testing, or operational reports' (task_statements.csv:865). Draft confirmed as the nearest certified code. Related, not narrower: the anchor manages scientific work, while this label handles funders' rules, applications, awards and reports for other people's research.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9121.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

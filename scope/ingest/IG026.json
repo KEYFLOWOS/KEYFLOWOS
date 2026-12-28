@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG026-INGEST",
+ "ingestBatch": "IG026",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG026",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0c7cb92303c92a8d",
+   "title": "Property and casualty underwriter",
+   "onetCode": "13-2053.00",
+   "onetTitle": "Insurance Underwriters",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Property Underwriter' (job_titles.csv:3881) and 'Casualty Underwriter' (job_titles.csv:3859) under this code. Tasks read: Task 21045 'Examine documents to determine degree of risk from factors such as applicant health, financial standing and value, and condition of property' (task_statements.csv:2019); Task 1261 'Decline excessive risks' (task_statements.csv:2020); Task 1264 'Decrease value of policy when risk is substandard and specify applicable endorsements or apply rating to ensure safe, profitable distribution of risks, using reference materials' (task_statements.csv:2024); Task 1263 'Evaluate possibility of losses due to catastrophe or excessive insurance' (task_statements.csv:2022); Task 1266 'Authorize reinsurance of policy when risk is high' (task_statements.csv:2025). They are underwriting itself, so the label has no duties of its own. Draft confirmed. Narrower: two lines of insurance.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2053.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-0c9a2d36817e7b2d",
+   "title": "Pharmacovigilance officer",
+   "onetCode": "13-1041.07",
+   "onetTitle": "Regulatory Affairs Specialists",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Drug Regulatory Affairs Specialist' (job_titles.csv:2643) under this code. Tasks read: Task 18070 'Review adverse drug reactions and file all related reports in accordance with regulatory agency guidelines' (task_statements.csv:1405); Task 18045 'Communicate with regulatory agencies regarding pre-submission strategies, potential regulatory pathways, compliance test requirements, or clarification and follow-up of submissions under review' (task_statements.csv:1403); Task 18067 'Coordinate recall or market withdrawal activities as necessary' (task_statements.csv:1410); Task 18053 'Compile and maintain regulatory documentation databases or systems' (task_statements.csv:1420). Draft 13-1041.00 rejected: Task 18070, the only one of the two codes' tasks that names adverse drug reactions, is in 13-1041.07. Related, not narrower: the anchor mainly wins and keeps product approvals, while collecting, assessing and following up safety reports, and watching for signals, is this label's whole job.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1041.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

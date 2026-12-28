@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG017-INGEST",
+ "ingestBatch": "IG017",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG017",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-07c8008835d8fb1d",
+   "title": "Credit card operations officer",
+   "onetCode": "43-4041.00",
+   "onetTitle": "Credit Authorizers, Checkers, and Clerks",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest is 'Credit Card Specialist' (job_titles.csv:24236) (the same title is also under 13-2071.00, job_titles.csv:3974). Tasks read: Task 23307 'Prepare credit cards or charge account plates' (task_statements.csv:12711); Task 23301 'Evaluate customers' computerized credit records and payment histories to decide whether to approve new credit, based on predetermined standards' (task_statements.csv:12705); Task 23309 'Consult with customers to resolve complaints or verify financial or credit transactions' (task_statements.csv:12713); Task 23297 'Keep records of customers' charges and payments' (task_statements.csv:12701). Draft confirmed as the nearest certified code. Related, not narrower: the anchor checks and authorises credit, while running a card operation also means blocking lost cards, settling with merchants and card schemes, and working disputed payments, which none of its 16 task statements names.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4041.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-07e636222559ff07",
+   "title": "Rheumatologist",
+   "onetCode": "29-1216.00",
+   "onetTitle": "General Internal Medicine Physicians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Rheumatologist' (job_titles.csv:16823) and 'Rheumatology Physician' (job_titles.csv:16824) under this code; the only other code with the title is the residual 29-1229.00 (job_titles.csv:17059). Tasks read: Task 7786 'Analyze records, reports, test results, or examination information to diagnose medical condition of patient' (task_statements.csv:9041); Task 7785 'Treat internal disorders, such as hypertension, heart disease, diabetes, or problems of the lung, brain, kidney, or gastrointestinal tract' (task_statements.csv:9042); Task 7787 'Prescribe or administer medication, therapy, and other specialized medical care to treat or prevent illness, disease, or injury' (task_statements.csv:9043); Task 7789 'Manage and treat common health problems, such as infections, influenza or pneumonia, as well as serious, chronic, and complex illnesses, in adolescents, adults, and the elderly' (task_statements.csv:9044). Diagnosing and treating joint and immune disease without surgery is the anchor's work on one group of disorders. Draft confirmed. Narrower: one specialty of internal medicine.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1216.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

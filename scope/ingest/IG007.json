@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG007-INGEST",
+ "ingestBatch": "IG007",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG007",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-031028096ae3d0ca",
+   "title": "Public budget analyst",
+   "onetCode": "13-2031.00",
+   "onetTitle": "Budget Analysts",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET title 'Budget Analyst' (job_titles.csv:3701). Tasks read: Task 3394 'Analyze monthly department budgeting and accounting reports to maintain expenditure controls' (task_statements.csv:1948); Task 3402 'Examine budget estimates for completeness, accuracy, and conformance with procedures and regulations' (task_statements.csv:1952); Task 3399 'Summarize budgets and submit recommendations for the approval or disapproval of funds requests' (task_statements.csv:1953); Task 3397 'Match appropriations for specific programs with appropriations for broader programs, including items for emergency funds' (task_statements.csv:1958); Task 3406 'Testify before examining and fund-granting authorities, clarifying and promoting the proposed budgets' (task_statements.csv:1960). Matching appropriations and testifying before fund-granting authorities are public-budget work already, so the label adds no duties. Draft confirmed. Narrower: budget analysts of public bodies.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2031.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-032107025015443b",
+   "title": "Waste collection route planner",
+   "onetCode": "43-5032.00",
+   "onetTitle": "Dispatchers, Except Police, Fire, and Ambulance",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. Read: 'Routing Clerk' (job_titles.csv:25154); tasks Task 2723 'Schedule or dispatch workers, work crews, equipment, or service vehicles to appropriate locations, according to customer requests, specifications, or needs, using radios or telephones' (task_statements.csv:13031); Task 2727 'Prepare daily work and run schedules' (task_statements.csv:13032); Task 2732 'Determine types or amounts of equipment, vehicles, materials, or personnel required, according to work orders or specifications' (task_statements.csv:13039). Draft 13-1081.00 rejected: Logisticians run a customer's whole supply chain (Tasks 8932, 8943, 8950), not collection rounds. Related, not narrower: 43-5032.00 schedules and dispatches vehicles day to day, while the label designs the standing collection routes, which no task statement of that code names (all 12 read).",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1081.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

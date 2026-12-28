@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG014-INGEST",
+ "ingestBatch": "IG014",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG014",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-06a4493d89206c5d",
+   "title": "Lactation consultant",
+   "onetCode": "21-1091.00",
+   "onetTitle": "Health Education Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Lactation Consultant' (job_titles.csv:10539) under this code; the only other code with the title is the residual 29-1299.00 (job_titles.csv:17331). Tasks read: Task 20236 'Prepare and distribute health education materials, such as reports, bulletins, and visual aids, to address smoking, vaccines, and other public health concerns' (task_statements.csv:5616); Task 9217 'Develop and present health education and promotion programs, such as training workshops, conferences, and school or community presentations' (task_statements.csv:5620); Task 9216 'Document activities and record information, such as the numbers of applications completed, presentations conducted, and persons assisted' (task_statements.csv:5619). Draft confirmed. Narrower: one health subject.",
+   "candidate": {
+    "draftCanonicalCandidate": "21-1091.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The anchor designs and runs health education programmes. None of its 16 task statements covers assessing one mother and baby at a feed, or a feeding plan for them, which is what this label does."
+  },
+  {
+   "id": "PW-DISC-06d3656b9071a72b",
+   "title": "Otolaryngologist",
+   "onetCode": "29-1229.00",
+   "onetTitle": "Physicians, All Other",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Otolaryngologist' (job_titles.csv:17040) under this code and under the residual 29-1299.00 (job_titles.csv:17353). O*NET publishes no task statements for 29-1229.00 Physicians, All Other (0 rows in task_statements.csv). Draft confirmed. Narrower: one specialty of a residual code.",
+   "candidate": {
+    "draftCanonicalCandidate": "29-1229.00",
+    "verdict": "CONFIRMED"
+   },
+   "reviewNote": "Owner question: O*NET 29-1229.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69."
+  }
+ ]
+}

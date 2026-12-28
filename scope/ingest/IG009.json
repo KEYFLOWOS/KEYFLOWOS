@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG009-INGEST",
+ "ingestBatch": "IG009",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG009",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-03fb94180aa0ff2c",
+   "title": "Cook",
+   "onetCode": "35-2014.00",
+   "onetTitle": "Cooks, Restaurant",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists the bare title 'Cook' under seven codes: 35-1011.00 (job_titles.csv:19748), 35-2011.00 (19844), 35-2012.00 (19864), 35-2013.00 (19885), 35-2014.00 (19903), 35-2015.00 (19926) and 35-2021.00 (19962). Tasks read: Task 2170 'Season and cook food according to recipes or personal judgment and experience' (task_statements.csv:11003); Task 2176 'Bake, roast, broil, and steam meats, fish, vegetables, and other foods' (task_statements.csv:11005); Task 2173 'Portion, arrange, and garnish food, and serve food to waiters or patrons' (task_statements.csv:11001); Task 18722 'Inspect and clean food preparation areas, such as equipment, work surfaces, and serving areas, to ensure safe and sanitary food-handling practices' (task_statements.csv:11000). Draft confirmed as the nearest single code for the label's sector (Food and hospitality). Broader: the title names no kind of kitchen, so it also covers fast food, institution, private household and short order cooks.",
+   "candidate": {
+    "draftCanonicalCandidate": "35-2014.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-046fb2992a97b360",
+   "title": "Tea plantation worker",
+   "onetCode": "45-2092.00",
+   "onetTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET has no tea or plantation worker title. The nearest are the crop titles of this code, such as 'Berry Picker' (job_titles.csv:26938). Tasks read: Task 23374 'Harvest fruits and vegetables by hand' (task_statements.csv:13505); Task 23392 'Participate in the inspection, grading, sorting, storage, and post-harvest treatment of crops' (task_statements.csv:13502); Task 23380 'Identify plants, pests, and weeds to determine the selection and application of pesticides and fertilizers' (task_statements.csv:13508); Task 23399 'Plant, spray, weed, fertilize, water, and prune plants, shrubs, and trees, using gardening tools' (task_statements.csv:13526). Plucking, pruning, weeding and spraying tea are the harvesting, pruning and spraying these tasks describe, so the label has no duties of its own. Processing leaf in the factory is a different job the label does not name. Draft confirmed. Narrower: one crop.",
+   "candidate": {
+    "draftCanonicalCandidate": "45-2092.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

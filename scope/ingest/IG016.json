@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG016-INGEST",
+ "ingestBatch": "IG016",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG016",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:48:53Z",
+ "labels": [
+  {
+   "id": "PW-DISC-073f07e8a28874a3",
+   "title": "Newspaper circulation officer",
+   "onetCode": "41-1012.00",
+   "onetTitle": "First-Line Supervisors of Non-Retail Sales Workers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Circulation Crew Leader' (job_titles.csv:22129) and 'Newspaper Carriers Supervisor' (job_titles.csv:22142) under this code. Tasks read: Task 9661 'Monitor sales staff performance to ensure that goals are met' (task_statements.csv:12024); Task 9663 'Confer with company officials to develop methods and procedures to increase sales, expand markets, and promote business' (task_statements.csv:12030); Task 9673 'Keep records pertaining to purchases, sales, and requisitions' (task_statements.csv:12028); Task 9666 'Plan and prepare work schedules, and assign employees to specific duties' (task_statements.csv:12031). Draft 43-4151.00 rejected: Order Clerks take and enter single orders and list no circulation title. Related, not narrower: getting copies to outlets and subscribers and counting sales and returns is not in the anchor's 18 task statements.",
+   "candidate": {
+    "draftCanonicalCandidate": "43-4151.00",
+    "verdict": "REJECTED"
+   }
+  },
+  {
+   "id": "PW-DISC-0779d000f87ad568",
+   "title": "School registrar",
+   "onetCode": "43-4199.00",
+   "onetTitle": "Information and Record Clerks, All Other",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_REVIEW",
+   "evidence": "O*NET lists 'Elementary School Registrar' (job_titles.csv:24886) and 'Secondary School Registrar' (job_titles.csv:24908) under this residual code, and publishes no task statements for it (0 rows in task_statements.csv). Draft 11-9032.00 rejected: it is the school's head or administrator, and O*NET lists no registrar title under it. 'College Registrar' (job_titles.csv:1197) is 11-9033.00, for colleges. Narrower: one of the clerks the residual code gathers.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9032.00",
+    "verdict": "REJECTED"
+   },
+   "reviewNote": "Owner question: O*NET 43-4199.00 is covered in v1 only by an LC-D66a no-task alias, with no breadth, lean or depth certificate (state/ATLAS-STATE.json aliasCoveredIds). May a global label be an alias of such a code, or does it need its own dossier? Same question as Plastic surgeon in LC-D69."
+  }
+ ]
+}

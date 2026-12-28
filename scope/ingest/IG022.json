@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG022-INGEST",
+ "ingestBatch": "IG022",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG022",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:50:27Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0a10dd64f368bc7c",
+   "title": "IT asset manager",
+   "onetCode": "11-3021.00",
+   "onetTitle": "Computer and Information Systems Managers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no IT or software asset manager title; every 'Asset Manager' title it lists is financial (for example 'Asset Manager' (job_titles.csv:510)). Tasks read: Task 981 'Purchase necessary equipment' (task_statements.csv:273); Task 974 'Control operational budget and expenditures' (task_statements.csv:272); Task 973 'Evaluate the organization's technology use and needs and recommend improvements, such as hardware and software upgrades' (task_statements.csv:268). Draft confirmed as the nearest certified code. Related, not narrower: the anchor runs an IT department, while this label keeps the register of equipment and software licences through purchase, assignment, renewal and disposal, which none of its 17 task statements names.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-3021.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-0acbf5a96ba9c79c",
+   "title": "Utility outage coordinator",
+   "onetCode": "51-8012.00",
+   "onetTitle": "Power Distributors and Dispatchers",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title; the nearest are 'Power System Dispatcher' (job_titles.csv:41894) and 'Distribution Operator' (job_titles.csv:41883). Tasks read: Task 12302 'Coordinate with engineers, planners, field personnel, or other utility workers to provide information such as clearances, switching orders, or distribution process changes' (task_statements.csv:17040); Task 12299 'Respond to emergencies, such as transformer or transmission line failures, and route current around affected areas' (task_statements.csv:17041); Task 12300 'Prepare switching orders that will isolate work areas without causing power outages, referring to drawings of power systems' (task_statements.csv:17046). Draft confirmed as the nearest code. Related, not narrower: the anchor controls electricity or steam only, while a utility may also be water, gas or telecommunications, and scheduling outages, telling customers and tracking restoration are not in its 14 task statements.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-8012.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}
