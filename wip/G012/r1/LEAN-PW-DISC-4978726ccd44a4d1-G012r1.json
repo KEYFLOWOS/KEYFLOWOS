@@ -1,0 +1,392 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G012r1",
+ "authorSession": "w3-s1/author-G012",
+ "authorWorker": "Claude-w3",
+ "authorModel": "claude-opus-5-5",
+ "decision": "LC-D52a (authoring/LEAN_BRIEF.md), LC-D69a and LC-D69g (decisions/CL-OWNER-DECISION-20261223-D69-r1.json; queue scope/CL-GLOBAL-TITLES-D69-r5.json, needsDossier true), LC-D72 (runbooks/JOIN.md, work_queue unit G012-LEAN-AUTHOR)",
+ "occupationId": "PW-DISC-4978726ccd44a4d1",
+ "title": "Dental therapist",
+ "globalLabel": {
+  "id": "PW-DISC-4978726ccd44a4d1",
+  "title": "Dental therapist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER, needsDossier true, semanticRelation narrower, anchor 29-1021.00, aliasRefused stage REVIEW_R1_DEFECT: 'Separate mid-level clinical profession; not a kind of general dentist.')"
+ },
+ "anchorOnetCodes": [
+  "29-1021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 44.7,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1087 (GLOBAL, score 44.7, tier B, product score 0, inherited from 29-1021.00 narrower)"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (tools/fetch_onet31.sh, archive sha256 55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd, 16237378 bytes); row numbers are 1-based file lines including the header; the anchor 29-1021.00 has 20 tasks at task_statements.csv:8320-8339 (19 Core, 1 Supplemental), of which the 6 a dental therapist does within the GDC scope list are kept.",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1 (read-only worktree); every path:line in this file was read on that commit.",
+  "label": "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule"
+ },
+ "scopeStatement": "Rated for a dental therapist working in a small private dental practice in Trinidad and Tobago alongside a dentist, with a receptionist who books and bills (author judgement; whether dental therapists practise there, and under what rules, was not checked: UNVERIFIED). A dental therapist is a mid-level clinician, distinct from a general dentist (the queue's review r1 refused it as an alias), who examines, gives preventive care and carries out a defined list of restorative and surgical procedures, mostly on primary teeth, and refers what is outside that list to a dentist (General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule). Six anchored duties are O*NET tasks of 29-1021.00 that fall within that list; four label-specific duties are the scope items O*NET's dentist tasks do not state for primary teeth or state only for the dentist. Tasks of the anchor outside the therapist's scope (anaesthesia beyond the therapist's training, prosthodontic design, oral surgery, endodontics on adult teeth, prescribing, business management) are not carried. Health data: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. So every examination, chart, radiograph, procedure and referral reason stays in the practice's dental software; such rows are missing and no clinical feature is proposed. Booking, contact details, invoicing and written material naming no patient are the halves a v1 page can do. Every row was checked against the v1 gate (packages/shared/src/v1-modules.ts): the Client portal (v1-modules.ts:700), Helpdesk (:189), the message intake inbox (:201) and WhatsApp (:784) are deferred and never counted.",
+ "coreDuties": [
+  {
+   "id": "20562",
+   "anchor": "29-1021.00",
+   "duty": "Use masks, gloves, and safety glasses to protect patients and self from infectious diseases.",
+   "taskType": "Core",
+   "importance": 4.98,
+   "rows": [
+    "task_statements.csv:8320",
+    "task_ratings.csv:72801"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6926",
+   "anchor": "29-1021.00",
+   "duty": "Examine teeth, gums, and related tissues, using dental instruments, x-rays, or other diagnostic equipment, to evaluate dental health, diagnose diseases or abnormalities, and plan appropriate treatments.",
+   "taskType": "Core",
+   "importance": 4.85,
+   "rows": [
+    "task_statements.csv:8322",
+    "task_ratings.csv:72819"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6929",
+   "anchor": "29-1021.00",
+   "duty": "Advise or instruct patients regarding preventive dental care, the causes and treatment of dental problems, or oral health care services.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:8326",
+    "task_ratings.csv:72855"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6939",
+   "anchor": "29-1021.00",
+   "duty": "Apply fluoride or sealants to teeth.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:8332",
+    "task_ratings.csv:72909"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6942",
+   "anchor": "29-1021.00",
+   "duty": "Plan, organize, or maintain dental health programs.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:8336",
+    "task_ratings.csv:72945"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6943",
+   "anchor": "29-1021.00",
+   "duty": "Produce or evaluate dental health educational materials.",
+   "taskType": "Supplemental",
+   "importance": 3.69,
+   "rows": [
+    "task_statements.csv:8339",
+    "task_ratings.csv:72972"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "DT-L1",
+   "labelSpecific": true,
+   "duty": "Place direct restorations (fillings) on primary and secondary teeth.",
+   "source": "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule",
+   "rows": [
+    "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "DT-L2",
+   "labelSpecific": true,
+   "duty": "Extract primary (deciduous) teeth.",
+   "source": "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule",
+   "rows": [
+    "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "DT-L3",
+   "labelSpecific": true,
+   "duty": "Carry out pulpotomies and place pre-formed crowns on primary teeth.",
+   "source": "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule",
+   "rows": [
+    "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "DT-L4",
+   "labelSpecific": true,
+   "duty": "Treat hard-tissue disease and soft-tissue conditions within the therapist's scope, and refer the patient to a dentist when the treatment needed is outside it (such as pulp treatment of adult teeth, indirect restorations or extraction of permanent teeth).",
+   "source": "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule",
+   "rows": [
+    "General Dental Council (UK), Guidance on Scope of Practice, effective 1 November 2025, section 2.5 'Dental therapists', p.15 (https://www.gdc-uk.org/docs/default-source/information-standards-and-guidance/scope-of-practice/scope-of-practice-guidance-2025-(1).pdf, read 2026-12-27); a UK regulator's scope list, cited for what the work is, not for any Trinidad and Tobago rule"
+   ],
+   "mechanism": "M12"
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored rows: the 6 tasks of 29-1021.00 within a dental therapist's scope (author judgement against the GDC list), statements copied byte for byte with Task ID, type and importance (IM) from task_ratings.csv. Label-specific rows DT-L1..DT-L4 come from the GDC scope list section 2.5; their wording is the author's summary of that list, not a quotation.",
+ "mechanismNote": "Every row is a clinical act or clinical judgement, M12 human_judgement on the ladder of constitution/chapters/C01-mission-doctrine-and-claims.md:215-227; none is proposed for automation.",
+ "tools": [
+  {
+   "category": "Medical software",
+   "example": "Dental charting software",
+   "row": "software_skills.csv:22280"
+  },
+  {
+   "category": "Medical software",
+   "example": "Dental clinical records software",
+   "row": "software_skills.csv:22281"
+  },
+  {
+   "category": "Medical software",
+   "example": "Henry Schein Dentrix",
+   "row": "software_skills.csv:22293"
+  },
+  {
+   "category": "Medical software",
+   "example": "Open Dental",
+   "row": "software_skills.csv:22304"
+  },
+  {
+   "category": "Office suite software",
+   "example": "Microsoft Office software",
+   "row": "software_skills.csv:22301"
+  }
+ ],
+ "toolsNote": "Five of the anchor's software rows, chosen by author judgement; the label inherits the anchor's tools (no tool row exists for the label in O*NET).",
+ "records": [
+  {
+   "name": "Patient contact record (non-clinical)",
+   "fields": [
+    "patient's name, phone and email",
+    "parent or guardian who pays, as a separate contact",
+    "status and free-text tags with no health content"
+   ],
+   "basis": "duties DT-L2, DT-L4; product: contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617); D-395 limits it to contact details and relevant notes"
+  },
+  {
+   "name": "Visit booking",
+   "fields": [
+    "date and time",
+    "clinician (therapist or dentist)",
+    "service named neutrally",
+    "status including completed and no-show"
+   ],
+   "basis": "duties 6939, DT-L1; product: Booking (packages/db/prisma/schema.prisma:3890-3915)"
+  },
+  {
+   "name": "Visit invoice and payment",
+   "fields": [
+    "service line and price",
+    "payer",
+    "payments received"
+   ],
+   "basis": "duty DT-L1; product: invoice and payments at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922, 2027-2029)"
+  },
+  {
+   "name": "Clinical record (held in the dental software, never in KEYFLOW)",
+   "fields": [
+    "charting and radiographs",
+    "treatment plan and its prescribing dentist",
+    "procedures done per tooth",
+    "clinical consent",
+    "referral reason"
+   ],
+   "basis": "duties 6926, DT-L1..DT-L4; D-395 and D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1400-1401); listed so its absence is deliberate"
+  }
+ ],
+ "journey": [
+  {
+   "step": 1,
+   "duty": "DT-L4",
+   "text": "A parent calls; the receptionist registers the child and the paying parent as contacts with contact details only and books a check-up with the dental therapist."
+  },
+  {
+   "step": 2,
+   "duty": "6926",
+   "text": "The therapist examines the child's teeth and records findings in the dental software, outside KEYFLOW.",
+   "decision": {
+    "question": "Is the treatment needed within the therapist's scope? (GDC list; author judgement on the flow)",
+    "branches": [
+     "within scope: the therapist books the treatment visits (fillings, extraction of primary teeth, pulpotomy, sealants)",
+     "outside scope: the therapist refers to a dentist, who is booked as another clinician; the reason stays in the dental software"
+    ]
+   }
+  },
+  {
+   "step": 3,
+   "duty": "DT-L1",
+   "text": "Treatment visits are booked and completed; each completed booking is invoiced to the parent."
+  },
+  {
+   "step": 4,
+   "duty": "6929",
+   "text": "The therapist gives the child and parent preventive advice in person; a general leaflet naming no patient may follow by email."
+  },
+  {
+   "step": 5,
+   "duty": "6939",
+   "text": "A recall visit for fluoride or sealants is booked months later.",
+   "decision": {
+    "question": "Did the patient attend? ",
+    "branches": [
+     "completed: invoice",
+     "no-show: rebook by phone or email"
+    ]
+   }
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether dental therapists practise, whether and with which body they must be registered, what they may do without a dentist's prescription or supervision, and what consent a child's treatment needs were not checked against a primary source in this session, so nothing is stated and no body is named. The GDC guidance cited is the United Kingdom regulator's and is used only to say what the work is. The product's T&T checklist adds 'Verify industry-specific licensing and regulatory requirements with the relevant authority' only when the business is flagged regulatedIndustry (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60-63) and names no body."
+ },
+ "productGaps": [
+  {
+   "duty": "20562",
+   "status": "missing",
+   "product": "Wearing protective equipment is a physical act at the chair, missing under the rating rule (productGapsNote), as the certified 29-1021.00 dossier rates the same task (LEAN-29-1021.00-L212c1.json row 20562, CL-LEAN-20261217-A297-r1.json). Around it, as context only and not as a workaround: each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), of a service named neutrally (for example 'check-up' or 'follow-up visit').",
+   "followUp": "Not drafted: the act holds no business record a v1 feature would keep (author judgement)."
+  },
+  {
+   "duty": "6926",
+   "status": "missing",
+   "product": "Examining and diagnosing is clinical work whose findings are a clinical record, missing under the rating rule and the health-data rule (productGapsNote), as the certified 29-1021.00 row 6926 was rated. Around it, as context only and not as a workaround: each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), of a service named neutrally (for example 'check-up' or 'follow-up visit'). Not held, by ruling: the charting, radiographs and findings.",
+   "followUp": "The examination and findings: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed."
+  },
+  {
+   "duty": "6929",
+   "status": "missing",
+   "product": "Advising a named patient on their oral health is clinical advice, missing under the rating rule and the health-data rule, as the certified 29-1021.00 row 6929 was rated. Around it, as context only: general guidance naming no patient can go as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128).",
+   "followUp": "The advice given to a patient: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed."
+  },
+  {
+   "duty": "6939",
+   "status": "missing",
+   "product": "Applying fluoride or fissure sealants is a clinical act at the chair, missing under the rating rule, as the certified 29-1021.00 row 6939 was rated. Around it, as context only and not as a workaround: each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), of a service named neutrally (for example 'check-up' or 'follow-up visit').",
+   "followUp": "The procedure record: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed."
+  },
+  {
+   "duty": "6942",
+   "status": "missing",
+   "product": "Planning or running a dental health programme (for example a school screening and fluoride-varnish round, the setting dental therapists are often trained for: author judgement, UNVERIFIED for Trinidad and Tobago) is planning work whose content is oral-health data of a population, missing under the rating rule, as the certified 29-1021.00 row 6942 was rated. Around it, as context only: the schools or sponsors can each be a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617) with free-text Tags (apps/web/src/components/contacts/contact-form.tsx:506-509), found again by the Contacts search over name, email, phone, company, job title, city, country, source and tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:480-490), and follow-ups a contact task with a due date and a reminder at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293; ContactTask.dueDate and remindAt, packages/db/prisma/schema.prisma:3320, 3323). Not held: a programme with its sites, visit dates and children seen.",
+   "followUp": "A programme with sites and visit rounds (no clinical data): not drafted here; the public-body framing of school dental services is L033 FU-ATLAS-PUBLIC-BODY-SCOPE (lean-L033/followups.json), referenced, not amended."
+  },
+  {
+   "duty": "6943",
+   "status": "partial",
+   "product": "Producing educational material that names no patient is something a reachable page does in part, as the certified 29-1021.00 row 6943 was rated partial: a leaflet or handout can be drafted with the document generator on the Outputs tab of Settings > Business profile (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291), whose writes need operations write (apps/server/src/modules/documents/documents.controller.ts:21, 71-72), producing a business document linked to no person (DocumentInstance, packages/db/prisma/schema.prisma:7061), and sent to a school, parent or patient as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128). Not held: evaluating the material's effect, and any material tied to a named patient.",
+   "followUp": "Evaluation of materials: not drafted (author judgement: low value for a small practice); referenced as missing."
+  },
+  {
+   "duty": "DT-L1",
+   "status": "missing",
+   "product": "Placing fillings is a clinical procedure, missing under the rating rule and the health-data rule; the certified 29-1021.00 row 6935 (pulp treatment) and row 6936 (fillings margins) rate the dentist's restorative acts missing. Around it, as context only and not as a workaround: each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), of a service named neutrally (for example 'check-up' or 'follow-up visit'). The visit fee can be an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922) and payments recorded against it at revenue write (commerce.controller.ts:2027-2029), its line naming the service, not the tooth or the diagnosis (D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents).",
+   "followUp": "The restoration record: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed."
+  },
+  {
+   "duty": "DT-L2",
+   "status": "missing",
+   "product": "Extracting primary teeth is a surgical act on a patient, often a child, missing under the rating rule and the health-data rule. Around it, as context only and not as a workaround: each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), of a service named neutrally (for example 'check-up' or 'follow-up visit'). The child is the patient and the parent who pays can be a separate contact (a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617)); paying grants no record access (D-396 (5), docs/reconstruction/BUILD-MAP-001.md:1401). Not held, by ruling: the procedure, the tooth and the consent to treatment.",
+   "followUp": "The extraction and the clinical consent: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed."
+  },
+  {
+   "duty": "DT-L3",
+   "status": "missing",
+   "product": "Pulpotomies and pre-formed crowns on primary teeth are clinical procedures, missing under the rating rule and the health-data rule, as the certified 29-1021.00 row 6935 (treat exposure of pulp) was rated. Around it, as context only and not as a workaround: each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), of a service named neutrally (for example 'check-up' or 'follow-up visit').",
+   "followUp": "The procedure record: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed."
+  },
+  {
+   "duty": "DT-L4",
+   "status": "missing",
+   "product": "Treating within scope is clinical; the referral to a dentist carries the clinical reason, so it is missing under the health-data rule. Around it, as context only: the receiving dentist or practice can be a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617), and a booking for the patient with a dentist on staff (bookable staff at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:539-542) with weekly availability (bookings.controller.ts:595-597)) can be made at bookings write; a covering email naming no clinical reason can go as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128). Not held: the referral with its reason and outcome, and a dentist's sign-off of the therapist's treatment plan.",
+   "followUp": "The referral with its clinical reason: Not drafted, restricted by ruling: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400): a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents; D-396 (1) (docs/reconstruction/BUILD-MAP-001.md:1401): KEYFLOWOS never becomes a second medical record; the clinical application is the system of record for clinical history, diagnoses, medications, care plans, clinical consent and encounter notes. No clinical feature is proposed. A non-clinical referral record (to whom, when, kept or not) is L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) (lean-L078/followups.json), referenced, not amended."
+  }
+ ],
+ "productGapsNote": "10 rows: 0 covered, 1 partial (6943), 9 missing (20562, 6926, 6929, 6939, 6942, DT-L1, DT-L2, DT-L3, DT-L4). RATING RULE (as the certified 29-1021.00 dossier applies it): a clinical or physical act is missing unless keeping the record or schedule is itself the duty; a booking, note or invoice that merely exists around the act does not make it partial. Health-data rule: no clinical, diagnostic, treatment or health datum about any person goes into a KEYFLOW record (D-395, D-396 (1)), so every examination, procedure and referral-reason row is missing, never partial; what the product holds around the act is listed as context only. Partial means a reachable page does part of the duty itself. Rows agree with the certified anchor dossier LEAN-29-1021.00-L212c1.json for the six shared tasks.",
+ "roleAccess": [
+  {
+   "role": "Dental therapist",
+   "module": "bookings",
+   "access": "write",
+   "why": "sees and completes own visits, books recalls (apps/server/src/modules/bookings/bookings.controller.ts:138-140, 204-207); STAFF default bookings write (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Dental therapist",
+   "module": "crm",
+   "access": "read",
+   "why": "patient contact details; STAFF default crm read (module-vocabulary.ts:133); no clinical notes are kept there (D-395)"
+  },
+  {
+   "role": "Dental therapist",
+   "module": "ai",
+   "access": "none",
+   "why": "STAFF default ai none (module-vocabulary.ts:133); notes are never sent to AI under D-395's recommended note rule (docs/reconstruction/BUILD-MAP-001.md:1400)"
+  },
+  {
+   "role": "Dentist (practice owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "document generator writes and approval decisions (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134-135); owner defaults to admin (module-vocabulary.ts:128)"
+  },
+  {
+   "role": "Receptionist",
+   "module": "bookings",
+   "access": "write",
+   "why": "books visits for therapist and dentist; Front desk preset (apps/web/src/app/app/settings/team/page.tsx:24-30)"
+  },
+  {
+   "role": "Receptionist",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:915-922, 2027-2029), a per-module grant above the Front desk preset, which has revenue none (team/page.tsx:24-30)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46-61); server levels are none|read|write|admin (module-vocabulary.ts:72) while this schema holds none|read|write|approve, so 'approve' is not used. The owner defaults to admin (module-vocabulary.ts:128); the STAFF default is bookings write, settings, team and ai none, read elsewhere (module-vocabulary.ts:133); the invite presets are Staff, Admin, Front desk (bookings and crm only) and Bookkeeper (revenue and expenses only) (apps/web/src/app/app/settings/team/page.tsx:21-38); members are invited at team write (apps/server/src/modules/identity/identity.controller.ts:1335-1337). Roles and their split are author judgement, not O*NET or product facts. A patient or parent gets no access: the Client portal is deferred (packages/shared/src/v1-modules.ts:700).",
+ "approvals": [
+  {
+   "decision": "Treatment outside the therapist's scope, and the treatment plan the therapist works to",
+   "approverRole": "Dentist (clinical decision, outside KEYFLOW; author judgement)",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW, by ruling (D-395, D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1400-1401)"
+  },
+  {
+   "decision": "Consent to a child's treatment",
+   "approverRole": "Parent or guardian (author judgement; legal rule UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "clinical consent is held in the clinical application (D-396 (1)); not in KEYFLOW"
+  },
+  {
+   "decision": "A reduced or waived fee",
+   "approverRole": "Dentist (practice owner)",
+   "moneyLimit": null,
+   "product": "an approval request decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134-135)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: neither O*NET nor the product sets a figure; the business sets them. Approval requests are decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134-135), the Approvals screen needing operations (apps/web/src/lib/nav-config.ts:339). Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "'booking.' is emitted on v1 paths as booking.created, confirmed, completed, cancelled and no_show (apps/server/src/modules/bookings/bookings.service.ts:1951-1953, 706, 728, 750, 775) and forwarded by the flow bridge (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). Ownership is author judgement, shared with whoever books. No clinical event is intended (D-396 (1) allows only authorised service events between the systems).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "In the United Kingdom dental therapists register with the General Dental Council (cited source); no primary source for Trinidad and Tobago was checked in this session, so no T&T body is stated (see ttNote)."
+ }
+}

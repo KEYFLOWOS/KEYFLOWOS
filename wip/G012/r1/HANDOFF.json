@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G012-LEAN-AUTHOR",
+ "batch": "G012",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-w3",
+ "session": "w3-s1/author-G012",
+ "model": "claude-opus-5-5",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-4978726ccd44a4d1",
+   "file": "LEAN-PW-DISC-4978726ccd44a4d1-G012r1.json",
+   "sha256": "599ea1c5d992b1991a1b8329b673c4f6ef8391d297b2e678ee0e754bbc022730",
+   "branchPath": "wip/G012/r1/LEAN-PW-DISC-4978726ccd44a4d1-G012r1.json",
+   "driveId": "1TPyOdRoCfli4YBXvibiABrPCc0VhYFAa",
+   "receiptSha256": "fe04d40c79506ff1cdcbea47742ffb452a7ee48196fdf788257591b5fb445546",
+   "receiptDriveId": "143wNVtrRJrCxC_EOOJcdZgp_CzN-sMaO"
+  },
+  {
+   "id": "PW-DISC-9c0dbd8d86f7b386",
+   "file": "LEAN-PW-DISC-9c0dbd8d86f7b386-G012r1.json",
+   "sha256": "e9cc6a801d6718326058e002051dc40a40baf2dd8fe22465a4f949d0200adacb",
+   "branchPath": "wip/G012/r1/LEAN-PW-DISC-9c0dbd8d86f7b386-G012r1.json",
+   "driveId": "1KvHAmuVhxgPKktRJSGMDcCFY3vB5EG4W",
+   "receiptSha256": "7ed55676cafefb4e91bc8b003a61bc03802368c8172eae6d5326bfdb4dcb716f",
+   "receiptDriveId": "1M0yyRheHyIhIHUKNHYX4NcnZVAulTvb9"
+  }
+ ],
+ "note": "Both LEAN_OK (--onet pinned 31.0) and LANE_OK; product cited on KEYFLOWOS main 2dad0e9637c3; Drive Claude/w3/ (13V3IW3KNQvPBvx3pHwxAkImi55aAAqUD) byte-exact readback. Label duties sourced: GDC Scope of Practice 2025 s2.5 (dental therapist), HSU Student Services Adviser JD Jan 2025."
+}

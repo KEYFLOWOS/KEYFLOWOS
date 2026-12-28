@@ -1,0 +1,365 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G012r1",
+ "authorSession": "w3-s1/author-G012",
+ "authorWorker": "Claude-w3",
+ "authorModel": "claude-opus-5-5",
+ "decision": "LC-D52a (authoring/LEAN_BRIEF.md), LC-D69a and LC-D69g (decisions/CL-OWNER-DECISION-20261223-D69-r1.json; queue scope/CL-GLOBAL-TITLES-D69-r5.json, needsDossier true), LC-D72 (runbooks/JOIN.md, work_queue unit G012-LEAN-AUTHOR)",
+ "occupationId": "PW-DISC-9c0dbd8d86f7b386",
+ "title": "Student services adviser",
+ "globalLabel": {
+  "id": "PW-DISC-9c0dbd8d86f7b386",
+  "title": "Student services adviser",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER, needsDossier true, semanticRelation narrower, anchor 21-1012.00, aliasRefused stage R2_PATTERN_RULE, sector 'Medicine, doctor and dental offices')"
+ },
+ "anchorOnetCodes": [
+  "21-1012.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 53.7,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1464 (GLOBAL, score 53.7, tier B, product score 16, module families crm;team_scheduling, inherited from 21-1012.00 narrower)"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (tools/fetch_onet31.sh, archive sha256 55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd, 16237378 bytes); row numbers are 1-based file lines including the header; the anchor 21-1012.00 has 35 tasks at task_statements.csv:5469-5503 (22 Core, 13 Supplemental), of which 5 matching the adviser's work are kept.",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1 (read-only worktree); every path:line in this file was read on that commit.",
+  "label": "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is"
+ },
+ "scopeStatement": "Rated for a student services adviser in the student services office of a small private health-sciences or nursing training institution in Trinidad and Tobago (the label's sector is medicine, doctor and dental offices), with a manager and two or three advisers (author judgement; frame UNVERIFIED). Unlike the anchor's counsellor, the adviser is a first point of contact and practical adviser: reception and appointments, funding and hardship advice, accommodation, events and records (Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is), not counselling. Five anchored duties are 21-1012.00 tasks that fit; four label-specific duties are from the cited job description. Welfare data: no owner ruling admits counselling, health, disability or financial-circumstance content about a student to a KEYFLOW record; D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) covers healthcare businesses only, so such content is held out by author judgement until the owner rules, as the certified 21-1012.00 dossier did. Every row was checked against the v1 gate (packages/shared/src/v1-modules.ts): Helpdesk (:189), the message intake inbox (:201), Events (:222), the store (:357), presence pages (:378) and the Client portal (:700) are deferred and never counted.",
+ "coreDuties": [
+  {
+   "id": "5606",
+   "anchor": "21-1012.00",
+   "duty": "Maintain accurate and complete student records as required by laws, district policies, and administrative regulations.",
+   "taskType": "Core",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:5469",
+    "task_ratings.csv:47484"
+   ],
+   "mechanism": "M01"
+  },
+  {
+   "id": "23991",
+   "anchor": "21-1012.00",
+   "duty": "Refer students to outside counseling services.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:5475",
+    "task_ratings.csv:47538"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "5616",
+   "anchor": "21-1012.00",
+   "duty": "Provide students with information on topics such as college degree programs and admission requirements, financial aid opportunities, trade and technical schools, and apprenticeship programs.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:5478",
+    "task_ratings.csv:47565"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "5625",
+   "anchor": "21-1012.00",
+   "duty": "Assess needs for assistance, such as rehabilitation, financial aid, or additional vocational training, and refer clients to the appropriate services.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:5481",
+    "task_ratings.csv:47592"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "5623",
+   "anchor": "21-1012.00",
+   "duty": "Prepare reports on students and activities as required by administration.",
+   "taskType": "Core",
+   "importance": 3.54,
+   "rows": [
+    "task_statements.csv:5487",
+    "task_ratings.csv:47646"
+   ],
+   "mechanism": "M01"
+  },
+  {
+   "id": "SA-L1",
+   "labelSpecific": true,
+   "duty": "Staff the student services reception, answer queries in person, by phone and email, and direct each student to the right adviser or service, booking appointments with advisers.",
+   "source": "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is",
+   "rows": [
+    "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "SA-L2",
+   "labelSpecific": true,
+   "duty": "Advise prospective and current students on funding, bursaries and hardship funds, including basic needs assessments for hardship applications.",
+   "source": "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is",
+   "rows": [
+    "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "SA-L3",
+   "labelSpecific": true,
+   "duty": "Check and place accommodation adverts and liaise with halls, accommodation providers and landlords.",
+   "source": "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is",
+   "rows": [
+    "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "SA-L4",
+   "labelSpecific": true,
+   "duty": "Coordinate activities and events that promote student services.",
+   "source": "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is",
+   "rows": [
+    "Health Sciences University (UK), job description 'Student Services Adviser (Money and Accommodation)', Student Services, January 2025, Job purpose and Main duties 1-9 (https://hsu.ac.uk/wp-content/uploads/2025/02/Student-Services-Adviser-Money-and-Accommodation-JD.pdf, read 2026-12-27); one employer's description, cited for what the work is"
+   ],
+   "mechanism": "M12"
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored rows: 5 tasks of 21-1012.00 matching the adviser's work (author judgement), statements copied byte for byte with Task ID, type and importance (IM) from task_ratings.csv. Label-specific rows SA-L1..SA-L4 summarise main duties 1, 2, 3 and 6 of the cited job description in the author's words; duties 5, 7 and 8 (records, data analysis, data protection) are carried by anchored rows 5606 and 5623.",
+ "mechanismNote": "5606 and 5623 (keeping and reporting records) are M01 deterministic_code; the rest are human advice, assessment, liaison or coordination, M12 human_judgement (constitution/chapters/C01-mission-doctrine-and-claims.md:215-227).",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Student information systems SIS software",
+   "row": "software_skills.csv:18299"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18278"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18275"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18284"
+  }
+ ],
+ "toolsNote": "Four of the anchor's software rows, chosen by author judgement; the cited job description also names student records systems.",
+ "records": [
+  {
+   "name": "Student contact (partly held)",
+   "fields": [
+    "name, phone, email",
+    "programme and year as business-defined fields",
+    "funding status as a field (no income detail)",
+    "short notes with no welfare content"
+   ],
+   "basis": "duties 5606, SA-L1; product: Contact (packages/db/prisma/schema.prisma:2525), contact fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47)"
+  },
+  {
+   "name": "Adviser appointment",
+   "fields": [
+    "date and time",
+    "adviser",
+    "service named neutrally (funding advice, accommodation advice)",
+    "status"
+   ],
+   "basis": "duty SA-L1; product: Booking (packages/db/prisma/schema.prisma:3890-3915)"
+  },
+  {
+   "name": "Hardship or bursary application (not held)",
+   "fields": [
+    "student",
+    "fund",
+    "needs assessment",
+    "decision and amount",
+    "date paid"
+   ],
+   "basis": "duty SA-L2; not held (productGaps SA-L2); field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Accommodation listing (not held)",
+   "fields": [
+    "landlord or hall",
+    "address and rent",
+    "checked by and when",
+    "status"
+   ],
+   "basis": "duty SA-L3; not held (productGaps SA-L3)"
+  }
+ ],
+ "journey": [
+  {
+   "step": 1,
+   "duty": "SA-L1",
+   "text": "A student phones student services with a money worry; the adviser registers the student as a contact and books a funding appointment.",
+   "decision": {
+    "question": "Is it a funding, accommodation or general query, or a personal or mental-health concern? (author judgement)",
+    "branches": [
+     "practical query: advise or book with the right adviser",
+     "personal or mental-health concern: refer to counselling (outside service or the institution's counsellor), nothing of the concern recorded in KEYFLOW"
+    ]
+   }
+  },
+  {
+   "step": 2,
+   "duty": "SA-L2",
+   "text": "At the appointment the adviser explains bursaries and hardship funds and does a basic needs assessment, outside KEYFLOW.",
+   "decision": {
+    "question": "Does the student qualify for the hardship fund?",
+    "branches": [
+     "yes: application goes to the manager for a decision",
+     "no: advise on other funding or budgeting help"
+    ]
+   }
+  },
+  {
+   "step": 3,
+   "duty": "23991",
+   "text": "Where needed the adviser refers the student to an outside service by email and sets a follow-up task."
+  },
+  {
+   "step": 4,
+   "duty": "5606",
+   "text": "The adviser notes the advice given (no welfare content) and the next step on the student's contact."
+  },
+  {
+   "step": 5,
+   "duty": "5623",
+   "text": "At term end the manager reports students seen and funds awarded to administration, drafted as a document and emailed."
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what rules govern student support at private tertiary institutions, what a student's personal, financial or health information an institution may hold and share and with whose consent, and how long student records must be kept were not checked against a primary source in this session, so nothing is stated and no body is named. Task 5606's 'laws, district policies, and administrative regulations' is O*NET's text and names none. The product's T&T checklist adds 'Verify industry-specific licensing and regulatory requirements with the relevant authority' only when the business is flagged regulatedIndustry (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60-63) and names no body."
+ },
+ "productGaps": [
+  {
+   "duty": "5606",
+   "status": "partial",
+   "product": "Keeping student records is a record duty and reachable pages keep part of it, as the certified 21-1012.00 row 5606 was rated (LEAN-21-1012.00-L179c2.json, CL-LEAN-20261217-A293-r1.json): each student is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617) with business-defined contact fields created at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one value per contact and field (ContactCustomFieldValue, packages/db/prisma/schema.prisma:2732-2744) (programme, year, funding status as fields) and free-text Tags (apps/web/src/components/contacts/contact-form.tsx:506-509), found again by the Contacts search over name, email, phone, company, job title, city, country, source and tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:480-490); what was advised can be a dated contact note at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056) and next steps a contact task with a due date and a reminder at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293; ContactTask.dueDate and remindAt, packages/db/prisma/schema.prisma:3320, 3323). Not held: a student record as such (programme history, enrolment status from the institution's student information system, documents filed against the student), retention to a schedule; any health, disability or welfare detail is held back: no owner ruling allows counselling or welfare content to enter KEYFLOW (author judgement; D-395 covers healthcare businesses only).",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (lean-L068/followups-r2.json) with its L073 amendment (lean-L073/followups-r2.json); filing a document against a contact: L011 draft FU-ATLAS-RECORD-FILING (lean-L011/followups-r2.json) with its L077 retention amendment (lean-L077/followups.json); referenced, not amended."
+  },
+  {
+   "duty": "23991",
+   "status": "partial",
+   "product": "Referring a student to an outside service is done in part by reachable pages, as the certified 21-1012.00 row 23991 was rated: the service is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617) found again by free-text Tags (apps/web/src/components/contacts/contact-form.tsx:506-509), found again by the Contacts search over name, email, phone, company, job title, city, country, source and tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:480-490); a covering note naming no reason can go as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128); the follow-through is a contact task with a due date and a reminder at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293; ContactTask.dueDate and remindAt, packages/db/prisma/schema.prisma:3320, 3323). Not held: the referral as a record with consent to share and outcome.",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION part (3), referrals in and out with consent and outcome (lean-L078/followups.json), with its L101 amendment (lean-L101/followups-r2.json); referenced, not amended."
+  },
+  {
+   "duty": "5616",
+   "status": "missing",
+   "product": "Giving students information on programmes, funding and training is informing as part of advice; keeping a record is not itself the duty, so it is missing under the rating rule, as the certified 21-1012.00 row 5616 was rated. Around it, as context only: general information naming no student can go as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128). Not held: a library of programmes, funds and deadlines.",
+   "followUp": "L068 FU-ATLAS-STUDENT-RECORD with its L073 amendment part (1), programmes as a reference list; referenced, not amended."
+  },
+  {
+   "duty": "5625",
+   "status": "partial",
+   "product": "The task joins assessing need (missing: assessment) with referring to the right service, which reachable pages do in part, as the certified 21-1012.00 row 5625 was rated: the service is a contact, the referral an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128), the follow-through a contact task with a due date and a reminder at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293; ContactTask.dueDate and remindAt, packages/db/prisma/schema.prisma:3320, 3323). Not held: the needs assessment and the referral record with consent and outcome.",
+   "followUp": "L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) (lean-L078/followups.json); referenced, not amended."
+  },
+  {
+   "duty": "5623",
+   "status": "partial",
+   "product": "Preparing reports for administration is a record duty that reachable pages do in part, as the certified 21-1012.00 row 5623 was rated: a written report can be drafted with the document generator on the Outputs tab of Settings > Business profile (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291), whose writes need operations write (apps/server/src/modules/documents/documents.controller.ts:21, 71-72), producing a business document linked to no person (DocumentInstance, packages/db/prisma/schema.prisma:7061) and sent as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128); activity counts by service exist only for paid work, on the Reports page whose door needs revenue and analytics (apps/web/src/lib/nav-config.ts:250). Not held: counts of students seen, queries answered and funds awarded by term.",
+   "followUp": "L068 FU-ATLAS-STUDENT-RECORD with its L073 amendment part (7), counts per programme and term; referenced, not amended."
+  },
+  {
+   "duty": "SA-L1",
+   "status": "partial",
+   "product": "Reception and booking with advisers is done in part by reachable pages: each adviser is bookable staff at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:539-542) with weekly availability (bookings.controller.ts:595-597), and each appointment a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915); a student calling in becomes a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617). Not held: a queue of drop-in queries with who answered and where the student was directed; Helpdesk tickets and the message intake inbox are deferred by the v1 gate (packages/shared/src/v1-modules.ts:189, 201) and not counted.",
+   "followUp": "A query log for a front desk: Helpdesk returns after v1 (packages/shared/src/v1-modules.ts:189-198, defer-v1plus); not drafted here, referenced."
+  },
+  {
+   "duty": "SA-L2",
+   "status": "missing",
+   "product": "Advising on funding and assessing basic needs for a hardship fund is advice and assessment, missing under the rating rule; the assessment holds a student's income and circumstances, which no owner ruling admits to a KEYFLOW record (author judgement). Around it, as context only: the student is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617), the appointment a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915), and the follow-up a contact task with a due date and a reminder at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293; ContactTask.dueDate and remindAt, packages/db/prisma/schema.prisma:3320, 3323). Not held: a hardship application with its assessment, decision and award; a fund award paid to a student is not an invoice or an expense the product models for this purpose.",
+   "followUp": "A hardship or bursary application with assessment, decision and award: not drafted in this batch; an owner question on whether financial-circumstance data about a person may be held is needed first (author judgement); referenced as missing."
+  },
+  {
+   "duty": "SA-L3",
+   "status": "missing",
+   "product": "Checking and placing accommodation adverts and liaising with landlords: landlords and halls can be contacts (a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:611-617), with free-text Tags (apps/web/src/components/contacts/contact-form.tsx:506-509), found again by the Contacts search over name, email, phone, company, job title, city, country, source and tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:480-490)), and liaison an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), opened from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119, 314), one email per recipient (apps/web/src/components/email/compose-modal.tsx:402-408), with to, subject and body only and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117-128), but no reachable page holds an advert list students can browse; the store and presence pages are deferred by the v1 gate (packages/shared/src/v1-modules.ts:357, 378) and not counted. The checking (a judgement on the advert and landlord) is missing under the rating rule.",
+   "followUp": "An accommodation listing board for an institution: not drafted (author judgement: narrow to institutions); referenced as missing."
+  },
+  {
+   "duty": "SA-L4",
+   "status": "missing",
+   "product": "Coordinating events: Events and tickets is deferred by the v1 gate (packages/shared/src/v1-modules.ts:222) and not counted; a talk can be a booking of a service with one staff member (a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) naming one contact and one service (Booking.contactId and serviceId, packages/db/prisma/schema.prisma:3898, 3900) and a staff member (Booking.staffId, schema.prisma:3902), whom the in-app form requires (apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a status PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW or UNCONFIRMED (schema.prisma:3894) and one free-text notes field (Booking.notes, schema.prisma:3915)), which holds one contact per booking, not an audience. Not held: an event with attendees.",
+   "followUp": "Events return after v1 (packages/shared/src/v1-modules.ts:222, defer-v1plus); referenced, not drafted."
+  }
+ ],
+ "productGapsNote": "9 rows: 0 covered, 5 partial (5606, 23991, 5625, 5623, SA-L1), 4 missing (5616, SA-L2, SA-L3, SA-L4). RATING RULE (as the certified 21-1012.00 dossier applies it): advising, informing, assessing and judging are missing unless keeping a record or schedule is itself the duty; a booking or note around the act does not make it partial. Partial means a reachable page does part of the duty itself. The five shared rows agree with the certified anchor dossier LEAN-21-1012.00-L179c2.json.",
+ "roleAccess": [
+  {
+   "role": "Student services adviser",
+   "module": "bookings",
+   "access": "write",
+   "why": "books and completes appointments (apps/server/src/modules/bookings/bookings.controller.ts:138-140, 204-207); STAFF default (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Student services adviser",
+   "module": "crm",
+   "access": "write",
+   "why": "students, services and landlords as contacts with fields, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:611-617, 1054-1056, 1291-1293), a per-module grant above the STAFF default crm read"
+  },
+  {
+   "role": "Student services adviser",
+   "module": "revenue",
+   "access": "write",
+   "why": "the Gmail send needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), a per-module grant; the adviser issues no invoices (author judgement)"
+  },
+  {
+   "role": "Student services adviser",
+   "module": "ai",
+   "access": "none",
+   "why": "STAFF default ai none (module-vocabulary.ts:133); no ruling on welfare content"
+  },
+  {
+   "role": "Student services manager",
+   "module": "operations",
+   "access": "write",
+   "why": "document generator for reports and approval decisions (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134-135)"
+  },
+  {
+   "role": "Student services manager",
+   "module": "team",
+   "access": "write",
+   "why": "invites advisers (apps/server/src/modules/identity/identity.controller.ts:1335-1337)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46-61); server levels are none|read|write|admin (module-vocabulary.ts:72) while this schema holds none|read|write|approve, so 'approve' is not used. The owner defaults to admin (module-vocabulary.ts:128); the STAFF default is bookings write, settings, team and ai none, read elsewhere (module-vocabulary.ts:133); the invite presets are Staff, Admin, Front desk (bookings and crm only) and Bookkeeper (revenue and expenses only) (apps/web/src/app/app/settings/team/page.tsx:21-38); members are invited at team write (apps/server/src/modules/identity/identity.controller.ts:1335-1337). Roles and their split are author judgement, not O*NET or product facts. A student gets no access: the Client portal is deferred (packages/shared/src/v1-modules.ts:700).",
+ "approvals": [
+  {
+   "decision": "Award from a hardship fund or bursary",
+   "approverRole": "Student services manager or a funding panel (author judgement)",
+   "moneyLimit": null,
+   "product": "no fund-award record in v1 (productGaps SA-L2); a General approval request can be filed and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134-135)"
+  },
+  {
+   "decision": "Share a student's information with an outside service",
+   "approverRole": "The student (author judgement; legal rule UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "Settings > Compliance (apps/web/src/lib/nav-config.ts:292) holds marketing and recording consent types, none a consent to share with another service (as found in the certified 21-1012.00 dossier, approvals row 2)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: neither O*NET nor the product sets a figure; the business sets them. Approval requests are decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134-135), the Approvals screen needing operations (apps/web/src/lib/nav-config.ts:339). Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "'booking.' is emitted on v1 paths as booking.created, confirmed, completed, cancelled and no_show (apps/server/src/modules/bookings/bookings.service.ts:1951-1953, 706, 728, 750, 775) and forwarded by the flow bridge (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). Ownership is author judgement, shared with whoever books. Intended, not emitted: an application or referral event, if FU-ATLAS-STUDENT-RECORD or FU-ATLAS-PROGRAMME-PARTICIPATION part (3) is built.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No cited primary source says whether student services advisers in Trinidad and Tobago need any registration or certification; none is stated."
+ }
+}

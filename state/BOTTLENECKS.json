@@ -151,15 +151,15 @@
    "ready": 466,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 209,
+   "remainingLabels": 207,
    "globalsNotOnBranch": 719,
    "wipCap": 10,
-   "openBatches": 1,
+   "openBatches": 2,
    "next": [
+    "G012-LEAN-REVIEW-R1",
     "G013-LEAN-REVIEW-R1",
     "G001-LEAN-AUTHOR",
     "G011-LEAN-AUTHOR",
-    "G012-LEAN-AUTHOR",
     "G002-LEAN-AUTHOR"
    ]
   }
