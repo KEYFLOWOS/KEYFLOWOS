@@ -246,6 +246,12 @@ export function FounderStudioShell() {
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
+            href="/founder-users"
+            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-orange-400/35 bg-orange-500/12 px-3 py-1 text-xs font-medium text-orange-200 hover:bg-orange-500/20"
+          >
+            <span>Test Users</span>
+          </Link>
+          <Link
             href="/founder-chamber"
             className="hidden md:inline-flex items-center gap-1 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-xs text-teal-200 hover:bg-teal-500/20"
           >

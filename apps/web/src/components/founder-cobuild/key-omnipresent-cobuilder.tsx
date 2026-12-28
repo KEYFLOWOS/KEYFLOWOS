@@ -27,6 +27,7 @@ import {
   type UserFlowStep,
 } from "@/lib/founder-cobuild/user-flow-registry";
 import { KeyCoBuilderFlowsTab } from "@/components/founder-cobuild/key-cobuilder-flows-tab";
+import { KeyCoBuilderDummiesTab } from "@/components/founder-cobuild/key-cobuilder-dummies-tab";
 
 function getFounderAuthHeaders(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -70,7 +71,7 @@ export function KeyOmnipresentCoBuilder() {
   const router = useRouter();
   const [unlocked, setUnlocked] = useState(false);
   const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<"observe" | "flows" | "queue">("observe");
+  const [tab, setTab] = useState<"observe" | "flows" | "users" | "queue">("observe");
   const [brain, setBrain] = useState<RefinementBrain>("qwen-local");
   const [picking, setPicking] = useState(false);
   const [selectedEl, setSelectedEl] = useState<ObservedElementSnapshot | null>(null);
@@ -362,11 +363,12 @@ export function KeyOmnipresentCoBuilder() {
           </div>
 
           {/* Mode Tabs */}
-          <div className="shrink-0 flex items-center gap-1 px-3 py-2 border-b border-white/[0.06]">
+          <div className="shrink-0 flex items-center gap-1 px-3 py-2 border-b border-white/[0.06] overflow-x-auto">
             {(
               [
-                { id: "observe", label: "Observe & Refine" },
+                { id: "observe", label: "Observe" },
                 { id: "flows", label: `Flows (${progress.passed}/${progress.total})` },
+                { id: "users", label: "Test Users" },
                 { id: "queue", label: `Queue (${packets.length})` },
               ] as const
             ).map((t) => (
@@ -374,7 +376,7 @@ export function KeyOmnipresentCoBuilder() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                   tab === t.id
                     ? "bg-orange-500 text-[#14110f]"
                     : "border border-white/[0.08] bg-white/[0.03] text-white/65 hover:text-white"
@@ -510,6 +512,20 @@ export function KeyOmnipresentCoBuilder() {
                   </div>
                 )}
               </>
+            )}
+
+            {tab === "users" && (
+              <KeyCoBuilderDummiesTab
+                founderHeaders={getFounderAuthHeaders()}
+                onEnteredAccount={(dest) => {
+                  setOpen(false);
+                  if (typeof window !== "undefined") {
+                    window.location.assign(dest);
+                  } else {
+                    router.push(dest);
+                  }
+                }}
+              />
             )}
 
             {tab === "flows" && (
