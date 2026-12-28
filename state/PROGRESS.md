@@ -121,20 +121,20 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T18:45:45Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T19:00:48Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 910 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 903 |
 | Claude-Gauss | claude | active | 0 | 4 | 0 | 4 | 8 |
 | Claude-w1 | claude | active | 2 | 2 | 0 | 0 | 4 |
 | Claude-w2 | claude | active | 1 | 0 | 0 | 2 | 3 |
 | Claude-w3 | claude | active | 1 | 2 | 0 | 2 | 5 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
-Leases: 2 open, 0 stale (expired, free to take over), 828 done, 2 released, 2 takeovers.
+Leases: 1 open, 0 stale (expired, free to take over), 829 done, 2 released, 2 takeovers.
 Queue depth: 463 units (462 ready, 0 waiting, 1 owner-blocked); 183 global labels still to author; 0 global labels not on the branch; WIP cap 10 (370 open batches). Next: G013-LEAN-RECORD, G007-LEAN-RECORD, G008-LEAN-RECORD, G009-LEAN-RECORD, G010-LEAN-RECORD.
 
 Checks: OK
