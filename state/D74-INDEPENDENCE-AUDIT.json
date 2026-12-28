@@ -9450,7 +9450,7 @@
    "batch": "G008",
    "status": "independent",
    "unitsNow": [
-    "G008-LEAN-REVIEW-R1"
+    "G008-LEAN-RECORD"
    ],
    "voidReviews": [],
    "voidLeaseHolds": []
@@ -9468,7 +9468,7 @@
    "batch": "G010",
    "status": "independent",
    "unitsNow": [
-    "G010-LEAN-REVIEW-R1"
+    "G010-LEAN-RECORD"
    ],
    "voidReviews": [],
    "voidLeaseHolds": []
