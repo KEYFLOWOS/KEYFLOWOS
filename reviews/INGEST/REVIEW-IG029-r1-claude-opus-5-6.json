@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG029-INGEST-REVIEW-R1",
+ "ingestBatch": "IG029",
+ "record": {
+  "file": "scope/ingest/IG029.json",
+  "sha256": "fffc679092b4bbc3b1169a138c2159049f7c4565d11eb15d4de9664981425628",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0dcde23e702ff6d2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Exam Proctor' titles are under 25-9044.00, 25-9042.00 and 43-9061.00; only Task 10960 is invigilation, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-0e726d663218d515",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The code is right and Task 2582 does pass unresolved cases on; the final decision and written reply are not stated, although validity checks and refunds are (see finding)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Banking complaints officer: aliasRefused calls investigating the case and redress the label's own duties, but Task 2585 (assess validity of complaints and causes) and Task 2579 (refunds, bill adjustments) already state part of that.",
+   "fix": "Limit own duties to the formal decision on escalated cases and the written final reply."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

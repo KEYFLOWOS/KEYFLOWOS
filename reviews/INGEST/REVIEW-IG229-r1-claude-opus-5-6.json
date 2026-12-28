@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG229-INGEST-REVIEW-R1",
+ "ingestBatch": "IG229",
+ "record": {
+  "file": "scope/ingest/IG229.json",
+  "sha256": "cb6f3b5cadaf0a5237ac49eec0e3496091c2b0c6ab11993fd69b11e71dd4dc6d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca268586a35c3065",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No O*NET title names a parliament clerk; agendas and minutes (23274, 23269) make 43-4031.00 the best related code, the same choice as Legislative clerk."
+  },
+  {
+   "id": "PW-DISC-ca3b58e3d6116fee",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Hazmat Technician' is reported at 47-4041.00 and task 19872 covers clean-up after emergencies; zones, leak control and decontaminating people are not tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hazardous materials response technician: 'Emergency Spill Response Technician' (job_titles.csv:9392) at 19-4042.00 is a nearer wording and is not disclosed.",
+   "fix": "Add it, with the reason 47-4041.00 is kept."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

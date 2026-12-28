@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG136-INGEST-REVIEW-R1",
+ "ingestBatch": "IG136",
+ "record": {
+  "file": "scope/ingest/IG136.json",
+  "sha256": "baadbeefa6b1424af3a692a3b65626300fa4d01aee4c9e9a2aa4b0be9d5feec2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-8c43631fa84f861c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 31-9099.02 title; scope reprocessing, room setup and assisting are all tasks."
+  },
+  {
+   "id": "PW-DISC-8c47b326fd79d2ca",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1212.00 is the code with explicit access tasks (5317, 5319, 5315); 15-1299.05 has the IAM Manager title but no access task, so the anchor stands and own duties are real."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Identity and access management engineer: the evidence does not say that 'IAM Manager' is under 15-1299.05 Information Security Engineers, a certified engineer code, nor why it was passed over.",
+   "fix": "State the comparison: 15-1212.00 has the access tasks (5317, 5319, 5315), 15-1299.05 has the engineer title."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

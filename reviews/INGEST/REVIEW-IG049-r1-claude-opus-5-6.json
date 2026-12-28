@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG049-INGEST-REVIEW-R1",
+ "ingestBatch": "IG049",
+ "record": {
+  "file": "scope/ingest/IG049.json",
+  "sha256": "e99beb6876dd713896b8c5572426357ccb0a3c62cf0e5103612a92e89966e765",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-18dd58e9cc0e4efe",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Energy Systems Engineer' is only here and none of the 21 tasks names storage or batteries; the one engineering storage task (19949) is for fuel cell vehicles, so no better code."
+  },
+  {
+   "id": "PW-DISC-18ffcc38f5fe1b5b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Railway Signal Technician' is only here; signals, track circuits, crossings and switches (13905, 23936, 13910, 13907) are all stated."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

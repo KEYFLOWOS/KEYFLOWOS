@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG331-INGEST-REVIEW-R1",
+ "ingestBatch": "IG331",
+ "record": {
+  "file": "scope/ingest/IG331.json",
+  "sha256": "3115a88c4133ceb521df8031a891993ba8920387ed1f6b87028e06c22e533a48",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-f55b6bf8b00dfdc9",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "53-2021.00 is the wrong code: 'Aircraft Dispatcher' is at 43-5032.00 (incumbent-reported) and 'Airline Dispatcher' and 'Flight Follower' are at 53-2022.00, whose definition names dispatching."
+  },
+  {
+   "id": "PW-DISC-f5868271c4107271",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Music Teacher', 'Music Instructor' and 'Piano Teacher' are all at 25-3021.00, which beats the 25-3041.00 tutor code; no task there names music, so the dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Aviation dispatcher: wrong code. The evidence says 'Flight Dispatcher' is with the controllers and misses 'Aircraft Dispatcher' (43-5032.00, incumbent-reported), 'Airline Dispatcher' and 'Flight Follower' (53-2022.00, the second incumbent-reported). The 53-2022.00 definition names dispatching, flight records and weather, and its Tasks 10630, 10620, 10624, 10631, 10627 and 10628 give aircrews flight-planning, weather, briefings and itinerary changes. The record itself says the controller works for the state and the dispatcher for the airline.",
+   "fix": "Set onetCode 53-2022.00 Airfield Operations Specialists (certified), relation narrower, NEEDS_DOSSIER with aliasRefused: shared go/no-go decision with the captain, fuel and weight planning, following the flight. Cite 43-5032.00 'Aircraft Dispatcher' and 53-2021.00 'Flight Dispatcher' as the rejected alternatives."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

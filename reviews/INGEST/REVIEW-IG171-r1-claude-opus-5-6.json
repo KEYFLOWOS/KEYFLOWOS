@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG171-INGEST-REVIEW-R1",
+ "ingestBatch": "IG171",
+ "record": {
+  "file": "scope/ingest/IG171.json",
+  "sha256": "3ed50914a184ef57749abc371739a0ad242cb0f054dc19f1dfd0e0ab54fcdfd2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ae80483069aac057",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Wastewater Operator' is only under 51-8031.00, and sampling, dosing and plant control are its tasks."
+  },
+  {
+   "id": "PW-DISC-aea210715128d9d2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1161.01 lists 'Paid Media Specialist' and Tasks 16191 and 20324 place paid ads; 'Media Buyer' sits under two other codes, so a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

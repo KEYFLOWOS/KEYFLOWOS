@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG020-INGEST-REVIEW-R1",
+ "ingestBatch": "IG020",
+ "record": {
+  "file": "scope/ingest/IG020.json",
+  "sha256": "05946b3254b2a0d03200be94ebbea55f165ce546a776c8baefc48be0a4debd6a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-092a400547a6a4df",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Only Task 5249 concerns admission; 'Admissions Representative' and 'Specialist' sit in 43-4111.00, so the level is open and a dossier is right."
+  },
+  {
+   "id": "PW-DISC-099d652de7841a35",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Yacht Captain' and 'Yacht Master' are only under 53-5021.00; navigating, docking, inspecting and directing crew are all stated tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

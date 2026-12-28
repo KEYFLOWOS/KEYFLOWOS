@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG208-INGEST-REVIEW-R1",
+ "ingestBatch": "IG208",
+ "record": {
+  "file": "scope/ingest/IG208.json",
+  "sha256": "2371995f2438517cfb4b3c80a9b84a7fd4e865d296128b295fe3471ae444741d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c0769554eb09119e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Agents and brokers for home and motor cover are in 41-3021.00, while 'Insurance Advisor' is at 13-2052.00; written reasons and disclosure of fees and ties are not tasks."
+  },
+  {
+   "id": "PW-DISC-c130485f1a9defa7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No recovery title exists beyond 'Salvage Determiner' in the same code 13-1031.00; none of the 29 tasks covers recovering money from a third party."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "General insurance adviser: judging need is tasks 722 and 720, and comparing policies and choosing the insurer are 724 and 729, yet they are listed as the label's own duties. The regulated-activity statement has no source in O*NET.",
+   "fix": "Limit aliasRefused to written reasons and disclosure of fees and ties, plus the title being at 13-2052.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

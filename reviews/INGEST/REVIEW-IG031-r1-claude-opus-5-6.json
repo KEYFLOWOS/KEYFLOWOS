@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG031-INGEST-REVIEW-R1",
+ "ingestBatch": "IG031",
+ "record": {
+  "file": "scope/ingest/IG031.json",
+  "sha256": "aa4b19ace2049c634e0ddd8dfce46e97aae93f43b737bb1f49211d690b0ea0c6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0e7ed5d01f74b662",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "I searched the 22 anchor tasks for patient and clinical and found nothing; teaching and assessing at the bedside are therefore own duties."
+  },
+  {
+   "id": "PW-DISC-0e90395e0f4bd22a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 5222 and 5226 evaluate teaching from inside the school; none of the 32 inspects from outside or publishes a finding, so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

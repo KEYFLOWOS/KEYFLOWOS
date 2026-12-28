@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG085-INGEST-REVIEW-R1",
+ "ingestBatch": "IG085",
+ "record": {
+  "file": "scope/ingest/IG085.json",
+  "sha256": "572eeb9a8f9fc933e036e47d6c574af8b9cd9bf8f7aade2331a206b9f8ab1a43",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-288d7654827794da",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Verbatim under 11-9013.00 and 45-2093.00, and only Task 21382 names honeybees; owner or worker is open and hive work is not stated, so the dossier is right."
+  },
+  {
+   "id": "PW-DISC-28ca2d21a29ac913",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Bereavement Counselor' and 'Grief Counselor' are both under 21-1014.00 and the counselling tasks (1592, 1595, 1593) cover grief support without additions; narrower alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

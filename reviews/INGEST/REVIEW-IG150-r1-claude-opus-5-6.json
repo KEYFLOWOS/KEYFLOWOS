@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG150-INGEST-REVIEW-R1",
+ "ingestBatch": "IG150",
+ "record": {
+  "file": "scope/ingest/IG150.json",
+  "sha256": "86bf46a8c3c1e6a43de58e29aa9132080819b804092af7d63ffb426e14be997d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a1fcdfe32633772c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported title at 19-1042.00; Task 7515 on effects of drugs, gases and pesticides and Task 7517 on toxicity are the core of the job."
+  },
+  {
+   "id": "PW-DISC-a2cf90d9b83faa53",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 19-4092.00 title; the second listing, 33-3021.02, is police identification work."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

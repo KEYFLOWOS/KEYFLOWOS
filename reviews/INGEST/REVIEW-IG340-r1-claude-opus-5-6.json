@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG340-INGEST-REVIEW-R1",
+ "ingestBatch": "IG340",
+ "record": {
+  "file": "scope/ingest/IG340.json",
+  "sha256": "f1142f3bae0f480f1df16be57d0920c5394ab8bf14c438641c89bf0bf17d8a27",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f87142f1f87db0f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1212.00 regulates file access (5319, 5317) but no task covers proving identity or credentials, so related with a dossier is acceptable; see the note on missed identity titles."
+  },
+  {
+   "id": "PW-DISC-f8c2bf1fa397ca49",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "29-2012.00 lists 'Lab Assistant (Laboratory Assistant)' incumbent-reported, the strongest single anchor; the field is unstated across many codes, so the dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Digital identity specialist: the evidence says O*NET's digital titles are about marketing, media and evidence, and misses the identity titles 'IAM Consultant' and 'IAM Developer' (13-1199.07) and 'Identity and Access Management Manager' (15-1299.05).",
+   "fix": "Add these titles and say why 15-1212.00 is kept (Tasks 5319 and 5317 on access)."
+  },
+  {
+   "severity": "note",
+   "text": "Laboratory assistant: the evidence omits 'Lab Assistant (Laboratory Assistant)' at 29-2012.00 itself, incumbent-reported, which is the best reason for the code.",
+   "fix": "Cite it in place of 'the usual workplace'."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

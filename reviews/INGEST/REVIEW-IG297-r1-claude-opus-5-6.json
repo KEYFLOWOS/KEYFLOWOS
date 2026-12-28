@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG297-INGEST-REVIEW-R1",
+ "ingestBatch": "IG297",
+ "record": {
+  "file": "scope/ingest/IG297.json",
+  "sha256": "d0e7ed19fdbcbea50a48d4ad3e87d7a5477616bdc026e3e12bbc7c2f241dc3d6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-e561fbfa2e8b6d8a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No planner title for terminals; 43-5061.00 shares timetabling and revising schedules (11375, 11365), berth and stowage planning is separate work, so related is right."
+  },
+  {
+   "id": "PW-DISC-e589f027b8f74cc7",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "A worker's title was put on the technician code: 45-4011.00 Forest and Conservation Workers is defined by manual labour in woodlands and wetlands with planting and erosion control, and is certified."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Environmental restoration worker: wrong code. 45-4011.00 Forest and Conservation Workers (certified) is defined as manual labour 'to develop, maintain, or protect areas such as forests, forested areas, woodlands, wetlands, and rangelands', raising seedlings and 'building structures to control water, erosion, and leaching of soil'; it lists 'Conservation Worker', 'Wetlands Conservation Laborer' and 'Environmental Field Laborer', and has 7039 planting, 7032 herbicide on competing vegetation, 7042 machines for site preparation. The record does not mention it. Its claim that restoration titles are for planners is also false: 'Aquatic' and 'Terrestrial Habitat Restoration Technician' are under 19-1031.00 (job_titles.csv:8150 and 8198).",
+   "fix": "Set onetCode 45-4011.00 Forest and Conservation Workers, relation narrower, keep NEEDS_DOSSIER with aliasRefused naming invasive removal, native planting on dunes, marsh and old mines, and survival monitoring; correct the titles sentence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

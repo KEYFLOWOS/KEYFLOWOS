@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG094-INGEST-REVIEW-R1",
+ "ingestBatch": "IG094",
+ "record": {
+  "file": "scope/ingest/IG094.json",
+  "sha256": "be5d61ba875d1dec526e1df1d2cedbe8ad8bfaf0932f48d6fa495dd3b627a46b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2c0826a6f9096b2f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported and the code's own title; the biochemists' listing is the lesser home, and analysis, method development and quality tests are all tasks, so alias is right."
+  },
+  {
+   "id": "PW-DISC-2c7c38d43f353830",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The electronics repair tasks (886, 887, 882) fit a networked locker, and nothing names doors or stuck parcels; the vending servicers' code is a rival but is about coin machines, so the dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Parcel locker service technician: 49-9091.00 Coin, Vending, and Amusement Machine Servicers is not discussed, although it services unattended public machines on call (Task 13838) and clears stuck products (Task 13839).",
+   "fix": "Name it in the dossier as the rejected alternative and take the stuck-item duty from Task 13839 as a source."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

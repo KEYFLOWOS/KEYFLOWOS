@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG170-INGEST-REVIEW-R1",
+ "ingestBatch": "IG170",
+ "record": {
+  "file": "scope/ingest/IG170.json",
+  "sha256": "2a65c3a34a2e1d07227dfbbcc8ae6679b7b779d4e5c4ee6f1a56cc63172ca355",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ade8101f5f8fa2e9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Pipefitter' is a reported title only under 47-2152.00; layout, cutting, welding and pressure tests cover industrial pipework."
+  },
+  {
+   "id": "PW-DISC-ae0957e97f611dce",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Cost Analyst' is at 13-2031.00 and 13-1051.00; Tasks 3394 and 3401 review running spend, and usage bills and tagging are not covered."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

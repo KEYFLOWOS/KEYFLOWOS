@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG262-INGEST-REVIEW-R1",
+ "ingestBatch": "IG262",
+ "record": {
+  "file": "scope/ingest/IG262.json",
+  "sha256": "9c869133e989d56a632780f475be2e09c630da1ad096b2004b472cf7e8cfd252",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d8b357c74d8124a0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Steward' is an incumbent title of Dishwashers; galley cleaning and stores (11188, 11196) match, cabins, laundry and meal service do not, so related is right."
+  },
+  {
+   "id": "PW-DISC-d8ed3f2974f4ecab",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Cost Accountant' is incumbent-reported under 13-2011.00; its definition covers systems of recording costs and Task 21519 analyses costs; the budget analyst listing is secondary."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

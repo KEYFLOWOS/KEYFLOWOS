@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG036-INGEST-REVIEW-R1",
+ "ingestBatch": "IG036",
+ "record": {
+  "file": "scope/ingest/IG036.json",
+  "sha256": "f26534c27b67ff4ff94cf209bbe09f4ced1985fac972ee56dc275487a931acdf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-10545ec646a03af4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title is also under 27-2012.00 and 27-2012.05, two non-residual codes, so the ambiguity rule applies; 51-1011.00 is clearly the main code."
+  },
+  {
+   "id": "PW-DISC-10c0de00b507b43b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Batts, blown insulation, measuring and sealing (13547, 13546, 13545, 13548) are the whole job; pipe insulation in 47-2132.00 is excluded by 'building'."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

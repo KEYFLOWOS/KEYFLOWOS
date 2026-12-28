@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG273-INGEST-REVIEW-R1",
+ "ingestBatch": "IG273",
+ "record": {
+  "file": "scope/ingest/IG273.json",
+  "sha256": "ce126721bbde890c5a6ee69664720db69ac01435d513352789bbeba46c79179a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dc100874c9f13854",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Claims Examiner titles are insurance (13-1031.00) while benefit entitlement is 43-4061.00 Tasks 9744 and 9735; the split meaning makes related and dossier fair."
+  },
+  {
+   "id": "PW-DISC-dc23a7a4e96d7ca6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No programme-officer title fits; 11-9151.00 shares partner agencies and budgets (1127, 1137) but no donor or overseas work, so related holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

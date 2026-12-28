@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG257-INGEST-REVIEW-R1",
+ "ingestBatch": "IG257",
+ "record": {
+  "file": "scope/ingest/IG257.json",
+  "sha256": "9e7eff20294ffa84f5b10f585aaabb1aae3bd544617e007ccfe000fc88e09faf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d668727b9c34a72d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The only turnaround title is a ship's engineer; 43-5061.00 shares revising schedules (11365) and progress talks (11364) but not plant stoppage control, so related and dossier fit."
+  },
+  {
+   "id": "PW-DISC-d6940003635e5087",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Settlement titles are scattered over 43-3021.00, 23-2093.00, 43-4011.00 and three social codes; the meaning is genuinely open, related with a dossier is honest."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Settlement officer: the list of meanings omits 'Claims settlement officer' already aliased to 13-1031.00 in LC-D69 and 'Securities Settlement Processor' under 43-4011.00.",
+   "fix": "Add both when the dossier fixes the meaning."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

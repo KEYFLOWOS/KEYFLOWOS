@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG005-INGEST-REVIEW-R1",
+ "ingestBatch": "IG005",
+ "record": {
+  "file": "scope/ingest/IG005.json",
+  "sha256": "74afb6a4f26a8f66148d8bbd4a61731e7bbe9e940256494029171dc4d6c4d2c9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0280832f1ad42e5d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Recruiting Coordinator' is under 13-1071.00 and 43-4161.00; Task 18862 has the anchor interview applicants itself, and none of the 26 tasks arranges interviews for others, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-029d6ed123ad1cd0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No O*NET examiner title fits; 11-9033.00 has only assessment design (Task 21041) and accreditation (Task 5237) near this, so related with a dossier is the honest result."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

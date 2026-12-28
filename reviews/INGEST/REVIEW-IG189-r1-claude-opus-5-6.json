@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG189-INGEST-REVIEW-R1",
+ "ingestBatch": "IG189",
+ "record": {
+  "file": "scope/ingest/IG189.json",
+  "sha256": "315f8eb1e581d7d8b586f5d79fb81f14f7ddbf78e9b0bf2ae3a4073fe8d9eac2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-b9071c11d5c5a030",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Title is in three non-residual codes as stated; 15-1252.00 fits better than research scientists or validation engineers, and no task names incidents or on-call work."
+  },
+  {
+   "id": "PW-DISC-b9b967ad36db03f4",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Wrong anchor: 53-7081.00 is a truck crew, while 53-7062.04 Recycling and Reclamation Workers has sorting (17872), sorting metals (17882) and collecting recyclables (17873), and was not considered."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Informal waste picker: 53-7062.04 Recycling and Reclamation Workers was missed. It sorts metals, glass, paper and plastics (17872), separates high-grade metals (17882) and collects recyclables (17873); 53-7081.00 is almost all truck work. The claim that 'Waste Picker' is O*NET's only near title is also false: 'Recyclable Materials Sorter' (52503), 'Recycling Sorter' (52505), 'Scavenger' (52353) and 'Junkman' (53407) exist.",
+   "fix": "Change onetCode to 53-7062.04 (certified now), relation related, NEEDS_DOSSIER; keep selling by weight and working without an employer as the label's own work; correct the title claim."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

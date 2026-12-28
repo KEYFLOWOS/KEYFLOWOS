@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG199-INGEST-REVIEW-R1",
+ "ingestBatch": "IG199",
+ "record": {
+  "file": "scope/ingest/IG199.json",
+  "sha256": "f26bb21ea26d37daee1d7ef0063331fa7221191aaa28a4cb02128aeedb5d4451",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-be39988ff403f5ca",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-9195.04 is the only code shaping glass by hand from molten or heated stock; no task covers mixing or melting a batch, so a dossier for the ambiguity is right."
+  },
+  {
+   "id": "PW-DISC-be72a8941c44f618",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Named in the 29-1218.00 title and reported as 'OB (Obstetrician)'; prenatal to postnatal care and caesareans are tasks 7804 and 7808."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

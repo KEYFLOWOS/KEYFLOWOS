@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG182-INGEST-REVIEW-R1",
+ "ingestBatch": "IG182",
+ "record": {
+  "file": "scope/ingest/IG182.json",
+  "sha256": "bb0296ddbcdb20e279ee98a88eca75ea16492f5c00cf93d58b60a53ffca2f80a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-b54cd284ac537734",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Code is defensible because 'Acoustical Consultant' and 'Acoustical Engineer' are listed at 27-4014.00, but the record itself says none of the 14 recording tasks covers this work, so 'exact' is wrong; it is related."
+  },
+  {
+   "id": "PW-DISC-b5920a3cc11a272e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No modeller title exists in O*NET; Actuaries has the one task on probability tables for natural disasters (3508) and also reinsurance (20951), so related with a dossier is fair."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Building acoustics consultant: semanticRelation 'exact' is contradicted by the record, which says none of the 14 tasks of 27-4014.00 names buildings or noise and that the work is nearer 17-1011.00 and 17-2141.00. The label also adds 'Building' to the listed title. Other labels in this position (Catastrophe modeller, Claims recovery specialist) are 'related'.",
+   "fix": "Set semanticRelation to related; keep 27-4014.00 and NEEDS_DOSSIER; move the aliasRefused text into evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

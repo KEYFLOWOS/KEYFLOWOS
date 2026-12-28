@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG210-INGEST-REVIEW-R1",
+ "ingestBatch": "IG210",
+ "record": {
+  "file": "scope/ingest/IG210.json",
+  "sha256": "f6a35641cd3f511bf56341a8623704faab36d9cdad66941b02192559e6545eeb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c1da1197fa1a679c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET change and incident titles belong to continuity or security codes, not IT service management; 15-1211.00 related is reasonable and no task names incidents or service levels."
+  },
+  {
+   "id": "PW-DISC-c20b5df1711c3148",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Tile Setter' is reported at 47-2044.00; layout, cutting, bedding, grouting and sealing are tasks 2849, 2850, 2853, 2851 and 2871."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

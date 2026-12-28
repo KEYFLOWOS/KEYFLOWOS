@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG169-INGEST-REVIEW-R1",
+ "ingestBatch": "IG169",
+ "record": {
+  "file": "scope/ingest/IG169.json",
+  "sha256": "abc7ec5d14987eaf8b21bc32ef74a08135a35ad5d30eb59fcd73f12a1e0ab5da",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-adc3a3cf3914e8ab",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported title at 29-2034.00; the other listings are residual or cardiovascular, and positioning, exposure and safety are tasks here."
+  },
+  {
+   "id": "PW-DISC-adda87ba0c50cd95",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-3021.00 lists 'Seafood Clerk' and Task 8786 names fish for retail sale; 51-3022.00 is plant trimming, and scaling, gutting and shellfish are not tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

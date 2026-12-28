@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG149-INGEST-REVIEW-R1",
+ "ingestBatch": "IG149",
+ "record": {
+  "file": "scope/ingest/IG149.json",
+  "sha256": "8de3ba12cee471097ab0b33a4cfabf2d213e1ec2a484b23c7b5a6372be51748f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a17511e4dcac88d9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-5061.00 lists both 'Crew Scheduler' and 'Personnel Scheduler', and Task 11377 names personnel schedules; staff rostering is otherwise absent, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-a1ae8088c1fc5934",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Mastering Engineer' appears once, at 27-4014.00; equalising, final sound with producers and format conversion are in its 14 tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Roster coordinator: 'Personnel Scheduler' is also listed under the anchor 43-5061.00 (job_titles.csv:25412), not only 43-3051.00; the omission understates the anchor.",
+   "fix": "Add the listing."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

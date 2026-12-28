@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG074-INGEST-REVIEW-R1",
+ "ingestBatch": "IG074",
+ "record": {
+  "file": "scope/ingest/IG074.json",
+  "sha256": "6da2fdf0a4f6b1367a1f6fb7b5c22ec5d8ed69c2f120ce3f0493cdd31d8189f6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-22c009485a6d8f13",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Confirmed the title verbatim under eight codes (13-2099.01 to 19-4061.00); 15-2051.00 is a fair general home and the ambiguity makes alias wrong, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-2319b18660ecb930",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Foreign Student Advisor' and 'International Student Counselor' are both under 21-1012.00, but no task mentions visas or enrolment reporting, so narrower with a dossier stands."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "International student adviser: the evidence omits the closest title, 'Foreign Student Advisor' (job_titles.csv:10060), and aliasRefused counts helping students settle as the label's own duty although Task 5624 (orientation programs to promote adjustment to new life experiences) partly states it.",
+   "fix": "Cite the title and Task 5624, and rest the refusal on visa advice and reporting to the immigration authority."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

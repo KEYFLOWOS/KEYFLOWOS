@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG235-INGEST-REVIEW-R1",
+ "ingestBatch": "IG235",
+ "record": {
+  "file": "scope/ingest/IG235.json",
+  "sha256": "4561d34c97a857a34b80e910a967db92eef7cbaf07970c30f34dc443d396f8e5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cb9f68e5ccb6daa1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Eligibility Examiner' is reported at 43-4061.00; verifying facts, deciding eligibility and computing amounts are tasks 9736, 9735 and 9744."
+  },
+  {
+   "id": "PW-DISC-cc35786f0ec6892f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "No hotel maintenance title exists; assigning work, contractors, inspections and parts are tasks 2912, 15264, 2915 and 2918, so narrower ALIAS leaves no separate duty."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

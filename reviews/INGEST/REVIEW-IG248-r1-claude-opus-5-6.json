@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG248-INGEST-REVIEW-R1",
+ "ingestBatch": "IG248",
+ "record": {
+  "file": "scope/ingest/IG248.json",
+  "sha256": "e8097b28dde3f149d67438dee6fe81ccdabff3bec3bfcfc64fe5bf5dda2de85d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d23586410421abbf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Only 'Food Safety Coordinator' comes near, under 19-5012.00; I found recall work only in regulatory affairs (Task 18067), so a loose 'related' anchor with a dossier is fair."
+  },
+  {
+   "id": "PW-DISC-d2c3d01e3b8c1176",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Home Economics Teacher' is word for word under 25-2023.00 and 25-1192.00; middle school is the closer school-level code, and level plus kitchen and sewing work justify the dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Food traceability coordinator: recall coordination is a stated task in O*NET, 18067 under 13-1041.07 Regulatory Affairs Specialists, which the record does not mention.",
+   "fix": "Name 13-1041.07 Task 18067 as a second anchor for the recall duty in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

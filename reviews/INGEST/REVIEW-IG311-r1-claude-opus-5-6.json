@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG311-INGEST-REVIEW-R1",
+ "ingestBatch": "IG311",
+ "record": {
+  "file": "scope/ingest/IG311.json",
+  "sha256": "06fd7d6b95729c21c89617ab6aedffc95985cae0db2129732559a515875ceae0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed07402fa1791ce1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Seamstress' is also under 51-6031.00 and 51-6051.00, both non-residual; 51-6052.00 fits custom sewing at home, and the title ambiguity supports a dossier."
+  },
+  {
+   "id": "PW-DISC-ed1115e1f31dc127",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Visual Effects Artist' is listed at 27-1014.00, whose own title is Special Effects Artists; Tasks 6882 to 6884 cover the image work, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

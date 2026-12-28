@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG321-INGEST-REVIEW-R1",
+ "ingestBatch": "IG321",
+ "record": {
+  "file": "scope/ingest/IG321.json",
+  "sha256": "aa807f9b442586cc28bafc8c92da2bfef4eedcf0b2384e42a1a3b3998f758daf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f0b8fc74e73324b0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Town Planner' is only at 19-3051.00, and Tasks 222 and 220 cover recommending on proposals and administering plans, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f10c76d55a919bd3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Consul' sits only in residual 11-9199.00; no 19-3094.00 task names foreign posts or other countries, so related with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

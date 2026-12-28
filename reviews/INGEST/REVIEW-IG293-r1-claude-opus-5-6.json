@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG293-INGEST-REVIEW-R1",
+ "ingestBatch": "IG293",
+ "record": {
+  "file": "scope/ingest/IG293.json",
+  "sha256": "d1d0083cc0b7fd3f98cb5e708030a2e9a5107de765efe6d4340250c6c647de83",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e2cf726306dceff1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Product Manager' is an incumbent title of 11-2021.00; policy wording, actuarial price and regulator approval are outside its 20 tasks."
+  },
+  {
+   "id": "PW-DISC-e40379d896a5c3ce",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 741 plans, describes, arranges and sells itinerary packages, with needs, costs and bookings in 738, 739 and 740; the label is that part of a travel agent's job."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

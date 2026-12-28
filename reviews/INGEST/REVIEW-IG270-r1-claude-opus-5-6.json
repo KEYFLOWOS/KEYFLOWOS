@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG270-INGEST-REVIEW-R1",
+ "ingestBatch": "IG270",
+ "record": {
+  "file": "scope/ingest/IG270.json",
+  "sha256": "561e701f946c9903be960abb33024f089d5a2879bcaa052ffb0d9b646bdcee59",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-db325234331c221b",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Alias is wrong: LC-D69 already refused 'Pension administration officer' on this anchor because member records, benefit calculations and payments are not stated in 13-1141.00."
+  },
+  {
+   "id": "PW-DISC-db46c585c45d00e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Grants Specialist' is under 13-1131.00 only; research budgets, funder rules, signing and post-award reporting are not in the 28 fundraising tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Pension administrator: ALIAS contradicts the pinned LC-D69 queue, where 'Pension administration officer' (same job, same anchor 13-1141.00) is NEEDS_DOSSIER: 'Pension scheme administration (member records, benefit calculations, payments) is largely clerical, not compensation/benefits analysis.' Task 3359 administers plans for an employer; none of the 22 tasks calculates a member's pension, pays pensioners or handles transfers and deaths, so 'no duties of its own' is not true.",
+   "fix": "Change to NEEDS_DOSSIER (narrower) with aliasRefused naming member records, benefit calculation, paying pensions and transfers or leavers; note that one dossier can serve both labels."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG033-INGEST-REVIEW-R1",
+ "ingestBatch": "IG033",
+ "record": {
+  "file": "scope/ingest/IG033.json",
+  "sha256": "7929bdd9b210276b56fadf989bb94e8ba939e77a0ad8a76a18e64223adf31232",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0eb16ff8603e11cd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Scaffold Builder' is a reported title of 47-2031.00, whose only scaffold task is 23440, so related with a dossier is acceptable; 47-2061.00 deserves mention (see finding)."
+  },
+  {
+   "id": "PW-DISC-0ec270d6f0161447",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Letter Sorting Machine Operator' is only here, and operating, jam clearing, routing and bundling (8219, 8221, 8213, 8214) are stated."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Scaffolder: evidence presents dismantling as unstated, but 47-2061.00 Construction Laborers, where it cites 'Scaffolding Operator', has Task 11463 'Erect or dismantle scaffolding, shoring, braces ...', closer than carpenter Task 23440.",
+   "fix": "Cite Task 11463 and use 47-2061.00 as a second anchor in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

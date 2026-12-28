@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG191-INGEST-REVIEW-R1",
+ "ingestBatch": "IG191",
+ "record": {
+  "file": "scope/ingest/IG191.json",
+  "sha256": "fbde7e7bbd850769634f2ead51268b273595ac34aa14df21fa6f0f11ac86e927",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-ba0ea59617b8a19c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Embedded Systems Software Developer' is only in 15-1252.00, a closer match than 'Firmware Engineer' among blockchain or systems engineers; no task names devices, memory or circuits."
+  },
+  {
+   "id": "PW-DISC-ba12e2cd624d227a",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "'Exam Grader', 'Exam Scorer', 'Test Grader' and 'Grader' are all in 25-9042.00, which also has a grading task (22464); no marker title is in 25-9044.00."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Exam marker: O*NET puts 'Exam Grader' (13907), 'Exam Scorer' (13909), 'Grader' (13912) and 'Test Grader' (13946) in 25-9042.00, and none of them in 25-9044.00. The record names only the first and says that code's tasks help children in class, leaving out its task 22464 'Grade homework and tests, and compute and record results'.",
+   "fix": "Change onetCode to 25-9042.00 (certified now), relation narrower, NEEDS_DOSSIER with the same marking duties; quote 22464 and give 25-9044.00 task 10956 as the alternative."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

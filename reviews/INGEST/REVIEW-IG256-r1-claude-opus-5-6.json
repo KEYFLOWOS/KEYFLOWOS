@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG256-INGEST-REVIEW-R1",
+ "ingestBatch": "IG256",
+ "record": {
+  "file": "scope/ingest/IG256.json",
+  "sha256": "2cc66c5ac9faedf8eb70a5f9e75361a6ab8ab476abda336875c7862c5a45bd4b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d5b7731d96a672a6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Business Intelligence Engineer' and Specialist titles are under 15-2051.01, and Tasks 16144, 16139 and 16145 build, maintain and test BI tools; developer adds nothing."
+  },
+  {
+   "id": "PW-DISC-d64844a56facc582",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the title of 17-2199.05 itself; the Robotics Engineers listing (6996) is secondary; alias right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG134-INGEST-REVIEW-R1",
+ "ingestBatch": "IG134",
+ "record": {
+  "file": "scope/ingest/IG134.json",
+  "sha256": "14dbbe204c8a4839b4bf440c174c7a1c85191d34947a9d9e6136250eb86d5b85",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-7ff9964189998d17",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "All volunteer titles are coordinators, managers or a firefighter; visiting, transport and referral tasks make 21-1093.00 the nearest certified code, and unpaid general help is only related."
+  },
+  {
+   "id": "PW-DISC-81951ea1dac9285d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-6061.00 lists Bark, Quebracho Tanner and Retanner while the hide tanners sit in task-less 51-6099.00; no task here names hides, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG147-INGEST-REVIEW-R1",
+ "ingestBatch": "IG147",
+ "record": {
+  "file": "scope/ingest/IG147.json",
+  "sha256": "c50fbf479c78ca30ab5b0a66d9fcb1bf4a7015bd221e61ea22109bd509bf9738",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a0bc28efaa5a6f2e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Coastal titles are engineers and restoration staff; 19-3051.00 fits planning, and none of its 25 tasks mentions coast, flood or water."
+  },
+  {
+   "id": "PW-DISC-a10dc79bbde46f4e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 29-2052.00 title; intake, labelling, stock and compounding are all tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

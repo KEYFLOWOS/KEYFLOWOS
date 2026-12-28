@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG330-INGEST-REVIEW-R1",
+ "ingestBatch": "IG330",
+ "record": {
+  "file": "scope/ingest/IG330.json",
+  "sha256": "196b041e5f8ac8f2bf967d5376bb8ec3574c037b48fdfb68e8fa226fc2571700",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f4f49f1b45c6d1ad",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'School Guidance Counselor' is only at 21-1012.00; Tasks 18627, 5608 and 23991 cover course advice, crisis help and referral, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f5120805be528dbf",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "'Data Center Technician' is only at 15-1299.00, which has 0 task statements and is alias-covered but uncertified in ATLAS-STATE, so NEEDS_REVIEW is the prescribed method."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

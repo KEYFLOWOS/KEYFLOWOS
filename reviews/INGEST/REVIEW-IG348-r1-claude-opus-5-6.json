@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG348-INGEST-REVIEW-R1",
+ "ingestBatch": "IG348",
+ "record": {
+  "file": "scope/ingest/IG348.json",
+  "sha256": "400401c6851633c8d21f53aa6b2232bc123684064b8e79f262a2615c3e4c3faf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fbc17583718806c0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Mine Safety and Health Inspector' is at 19-5011.00 only; Tasks 11067, 11062, 11065, 11071 and 11064 cover inspection, stoppage, ventilation, dust and accidents, so ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-fbde072d63d41bee",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Salon Receptionist' is at 43-4171.00 only; Tasks 747, 751, 745 and 748 cover greeting, bookings, payment and complaints, so narrower ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

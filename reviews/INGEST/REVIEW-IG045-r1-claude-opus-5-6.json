@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG045-INGEST-REVIEW-R1",
+ "ingestBatch": "IG045",
+ "record": {
+  "file": "scope/ingest/IG045.json",
+  "sha256": "3eaea7d12fd8db8cd334ceb85824f9468f57f49eadaaeefe60fa444d1802378f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-159b1c6927fa9e1b",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Code and dossier are right, relation is not: the 49-3031.00 definition covers 'any type of diesel engines' and names marine diesel engine mechanics, so the label is narrower, not related."
+  },
+  {
+   "id": "PW-DISC-15d73f5b58690130",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Museum Attendant' is under 39-7011.00, yet order-keeping and directions (5099, 20766) are in 39-3031.00; no task guards works on show, so related is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Marine engine fitter is marked related because the anchor's tasks name no vessel, but the O*NET definition of 49-3031.00 reads 'maintain and repair any type of diesel engines. Includes mechanics working primarily with automobile or marine diesel engines', and the code lists 'Marine Engine Mechanic', 'Marine Diesel Mechanic' and 'Diesel Engine Fitter'. The label is one post inside the code. The evidence does not mention the definition.",
+   "fix": "Set semanticRelation to narrower, keep 49-3031.00 and NEEDS_DOSSIER, quote the definition, and add aliasRefused naming the label's own duties (work aboard or in a yard on ship engines, alignment to shafting, sea trials) that none of the 26 tasks states."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

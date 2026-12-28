@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG164-INGEST-REVIEW-R1",
+ "ingestBatch": "IG164",
+ "record": {
+  "file": "scope/ingest/IG164.json",
+  "sha256": "bf2dfd07ef7f34c2a0ce29155779351263ab49507097319c25ba248ed4428bd2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ac42d4bc335c5137",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No festival title exists; 13-1121.00 Tasks 1214, 1210 and 1226 run events, which 11-1021.00 lacks, and temporary-site utilities are not covered."
+  },
+  {
+   "id": "PW-DISC-ac444fe3d8af7a98",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Sewer Technician' is only under 47-4071.00 with manhole inspection (11613); the 22 tasks contain no camera survey or condition grading."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Sewer inspection technician: O*NET has a camera-inspection title, 'Sewer Line Photo Inspector', under residual 13-1199.00 (job_titles.csv:3419); it is not mentioned.",
+   "fix": "Add it as supporting evidence for the dossier duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

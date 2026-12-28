@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG117-INGEST-REVIEW-R1",
+ "ingestBatch": "IG117",
+ "record": {
+  "file": "scope/ingest/IG117.json",
+  "sha256": "5e523aa69bc611cec30da590c8319c7452e6e6b4b43fb5c75af7f6f7f48804ce",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3654780a158f0b00",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Verbatim under three residual codes only; 29-1229.00 has no tasks and is held only as an alias (confirmed in aliasCoveredIds), so NEEDS_REVIEW is the method the rules require."
+  },
+  {
+   "id": "PW-DISC-36de6c601707f75a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 53-2022.00; airfield inspection, safety, coordination and emergency tasks are complete and the property inspectors' listing is odd, so exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG253-INGEST-REVIEW-R1",
+ "ingestBatch": "IG253",
+ "record": {
+  "file": "scope/ingest/IG253.json",
+  "sha256": "663c55975114128c6329d1adc11b0b867406fe8f7c536c99b9a4264520f99b1c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d4665145d9a051de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Information Architect' is listed under 15-1243.00, 15-1252.00 and 15-1299.08, none residual by the record's rule, and web content structure is a further meaning; dossier right."
+  },
+  {
+   "id": "PW-DISC-d4cd49a0acdff160",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "17-2161.00 is defined by nuclear energy research and Task 20957 directs nuclear research projects; plasma, magnets and tritium are absent from its 20 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG166-INGEST-REVIEW-R1",
+ "ingestBatch": "IG166",
+ "record": {
+  "file": "scope/ingest/IG166.json",
+  "sha256": "129f7ed7d950d0e9cb3d253082d3c8655518ce6506d52255f12c1fe8504d0348",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ac8c1e740b5140de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No school laboratory title was found; preparing solutions (1540) and equipment care (1541) are the overlap with 19-4031.00, and class support is not covered, so related is right."
+  },
+  {
+   "id": "PW-DISC-acbd7012156c42d2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "33-9099.02 lists 'Loss Prevention Officer' and is the retail code; investigation, surveillance and apprehension are its tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

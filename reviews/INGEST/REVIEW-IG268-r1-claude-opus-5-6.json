@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG268-INGEST-REVIEW-R1",
+ "ingestBatch": "IG268",
+ "record": {
+  "file": "scope/ingest/IG268.json",
+  "sha256": "ed098e290c51b023f8904aa7a7f98cc9f1689face7b2cac86272fd90f5c4a87d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da9cd166848ace69",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-5011.01 holds 'Export Clerk' and the shipping and customs paper tasks 17687 and 17701; letter-of-credit matching and bank presentation remain outside, so the dossier stands."
+  },
+  {
+   "id": "PW-DISC-daa6bba9fe959dab",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Digital Librarian' is under 25-4022.00 only; usage rights, version control and approval flows are not in its 30 tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Export documentation clerk: the refusal says no anchor task names origin papers, but Task 17687, which the record itself quotes, ends 'or certificates of origin', and 17699 is verifying documents against requirements.",
+   "fix": "Delete certificates of origin from the refused duties and from the 'none names' claim; keep letters of credit, export licences and bank presentation."
+  },
+  {
+   "severity": "note",
+   "text": "Digital asset librarian: cataloguing films (22416) and discarding outdated items (22424) are anchor tasks but are listed as the label's own.",
+   "fix": "Anchor tagging and weeding to 22416 and 22424 in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

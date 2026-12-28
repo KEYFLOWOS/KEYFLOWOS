@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG312-INGEST-REVIEW-R1",
+ "ingestBatch": "IG312",
+ "record": {
+  "file": "scope/ingest/IG312.json",
+  "sha256": "9294decbf8bf0ff0e037f045edb0d66b993ab8f320dd883e8f3e2c49e46cfd0d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed69784801b9eec4",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Gas Plant Technician' and 'Gas Processing Plant Operator' are at 51-8092.00; Tasks 14287, 14288 and 14291 are running the processing plant, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-ed6dd5f03d05b4ab",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Tasks 9737, 9736, 9735 and 9733 cover interview, verification, decision and recertification of benefits at 43-4061.00, which is the whole label."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

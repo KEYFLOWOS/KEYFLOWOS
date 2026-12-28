@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG343-INGEST-REVIEW-R1",
+ "ingestBatch": "IG343",
+ "record": {
+  "file": "scope/ingest/IG343.json",
+  "sha256": "9ddaeb667ab6cf1186b77c281293a7a7c6aed0c558aa12a256c5f1cd44a106d6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-f9fde3fed7b8b39b",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "29-2036.00 is the dosimetrist who, by the record's own words, works under the physicist; 19-2012.00 Physicists lists 'Medical Physicist' incumbent-reported plus three sibling titles."
+  },
+  {
+   "id": "PW-DISC-fa0580625e272fbd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No 15-1252.00 task names privacy; only 21672 mentions security needs. The privacy titles in O*NET are compliance or database posts, so related with a dossier is acceptable."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Medical physicist: wrong code. The record calls the anchor 'the planner who works under the physicist', so exact on 29-2036.00 contradicts itself. 19-2012.00 Physicists lists 'Medical Physicist' (incumbent-reported), 'Diagnostic Medical Physicist', 'Radiation Physicist' and 'Health Physicist'. The title is also incumbent-reported at 29-2036.00, so the title count does not decide it, but the scope does: Physicists' Tasks 10908 (medical equipment and procedures), 10917 (radiation incidents) and 10915 (radioisotope limits) cover duties the dosimetrist lacks.",
+   "fix": "Set onetCode 19-2012.00 Physicists (certified), relation narrower, NEEDS_DOSSIER; keep the MULTI reason and name 29-2036.00 and 19-1042.00 as the other listed codes."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

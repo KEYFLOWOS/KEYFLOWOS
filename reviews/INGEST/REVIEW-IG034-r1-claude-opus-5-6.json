@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG034-INGEST-REVIEW-R1",
+ "ingestBatch": "IG034",
+ "record": {
+  "file": "scope/ingest/IG034.json",
+  "sha256": "41d097c3fc1299a87905901b5daf04ec148197a92d8e1ccdf0e90e2fd0c8b4e6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0eeab3d346bb192b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British name for the rebar trade; placing, spacing, tying, cutting and bending bars (13567, 13568, 13571, 13573) are all stated."
+  },
+  {
+   "id": "PW-DISC-0f0c169dba069a1a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Key Account Manager' is under 41-4012.00 only, and quoting, negotiating and after-sale support (8116, 20268, 8117) cover wholesale accounts; the code count is off by one (see finding)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wholesale account manager: evidence says bare 'Account Manager' is under six other codes; the pinned file has five (11-2011.00, 11-2022.00, 11-2033.00, 13-2052.00, 41-3031.00). The sixth hit is 'Account Manager Underwriter'.",
+   "fix": "Correct six to five."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

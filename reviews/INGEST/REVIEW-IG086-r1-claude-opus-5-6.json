@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG086-INGEST-REVIEW-R1",
+ "ingestBatch": "IG086",
+ "record": {
+  "file": "scope/ingest/IG086.json",
+  "sha256": "1c3f9fd38e59b1768567bda5e4516b8bac415d271a8bd81ec45b423edc6deaf9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-28cefe5673d65dd1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 15945, 15932, 15941 and 15942 are the entry papers, while signing and bonding (15924, 15926) belong to the broker, so narrower with a clerical dossier is right."
+  },
+  {
+   "id": "PW-DISC-28d29cf417a74e7b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported and the code's own title; the environmental engineers' listing is a weaker second home, and the 16 tasks cover the work, so exact alias is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Customs clearance clerk: the evidence says that the nearest title is 'Customs Entry Clerk' under Data Entry Keyers, but the anchor itself has 'Customs Entry Writer' and 'Customs Entry Specialist' (job_titles.csv:2687-2688), and 'Import Customs Clearing Agent' is under 43-5011.00 (job_titles.csv:24948).",
+   "fix": "Cite these titles; the first two support the chosen code."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

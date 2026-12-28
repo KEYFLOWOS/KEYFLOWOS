@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG054-INGEST-REVIEW-R1",
+ "ingestBatch": "IG054",
+ "record": {
+  "file": "scope/ingest/IG054.json",
+  "sha256": "3978ab41dd167967d04735e36c7c28c0d9c802635b6d6a77cb1067a5793f4259",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1a8af39810e76511",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title and listed only here; modelling, validation and reporting (7377, 7380, 7384) are stated."
+  },
+  {
+   "id": "PW-DISC-1b1ac888e1b969d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Application Integration Engineer' is here; the 17 general software tasks name no certification, card data or settlement matching, so a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

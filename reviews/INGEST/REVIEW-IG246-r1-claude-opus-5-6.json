@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG246-INGEST-REVIEW-R1",
+ "ingestBatch": "IG246",
+ "record": {
+  "file": "scope/ingest/IG246.json",
+  "sha256": "b90f466db8ffe66207cf92ec471ebf460c4ea924e7275071f2a0e716dbd5c94a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d1b15c1d93b17c6f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British 'energy assessor' equals 47-4011.01 titles Energy Auditor and Energy Rater; inspection, calculation and recommendations are tasks 18073, 18077, 18087; same result as 'Energy efficiency assessor' in LC-D69."
+  },
+  {
+   "id": "PW-DISC-d1d227e684f0e1f3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Curator' is a title of 25-4012.00 only, but its 15 tasks are museum collections; persistent identifiers, formats and reuse access are truly absent, dossier right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

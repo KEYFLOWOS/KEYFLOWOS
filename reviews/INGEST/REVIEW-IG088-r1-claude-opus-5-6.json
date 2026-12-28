@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG088-INGEST-REVIEW-R1",
+ "ingestBatch": "IG088",
+ "record": {
+  "file": "scope/ingest/IG088.json",
+  "sha256": "72b04e371bae6c4d4f62083bc6f34b7c2a8846be7c719339b474ce80d1b72027",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-29b9afda11b1ed07",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Dental Assistant (DA)' is under 31-9091.00 only and is the code's own title; chairside, x-ray and records tasks are all there, so alias is right."
+  },
+  {
+   "id": "PW-DISC-29dbd1d8a7e61614",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The bare title is under food servers and changing-room attendants, while the hotel forms sit under 37-2012.00; the cleaning tasks fit and the ambiguity justifies a dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Room attendant: the evidence misses the strongest title, 'Guest Room Attendant (GRA)' (job_titles.csv:20571), under 37-2012.00. The relation 'exact' is also loose, because the bare title is not listed in this code and the code covers homes and hospitals too.",
+   "fix": "Cite the title and treat the scope as guest rooms only, as aliasRefused already says."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG238-INGEST-REVIEW-R1",
+ "ingestBatch": "IG238",
+ "record": {
+  "file": "scope/ingest/IG238.json",
+  "sha256": "fc8360c8f35fb768990bccdd38cacbcdb1fded725f3c85680a641592297873cc",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cd072a4d5f5ba15c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed at secondary and college level only; the unstated level gives a dossier and 25-2031.00 is the usual meaning; no task names biology or a laboratory."
+  },
+  {
+   "id": "PW-DISC-cd29703eb97d7831",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed at 19-4031.00; the similar short form at 19-4042.00 is environmental; tests, solutions, analysis and equipment care are tasks 1537, 1540, 1538 and 1541."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

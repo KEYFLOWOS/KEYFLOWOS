@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG141-INGEST-REVIEW-R1",
+ "ingestBatch": "IG141",
+ "record": {
+  "file": "scope/ingest/IG141.json",
+  "sha256": "cade92e5e6df2c0a2b450bee9266e37a18d4f49e245d5d1d72b36e07f2971f17",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-9d94c21c226e28e7",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Exact title at 47-4041.00; the 19-4042.00 listing is the sampling role, while packing, sorting, moving and recording hazardous waste are tasks here."
+  },
+  {
+   "id": "PW-DISC-9db1f4db5f905ee6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "47-4041.00 Task 19871 is the only O*NET task that names e-waste and Battery recycling technician has the same pinned anchor, so the code stands, although 53-7062.04 is a close rival."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "E-waste dismantling technician: 53-7062.04 Recycling and Reclamation Workers (certified) is defined as 'Identify and remove hazardous substances. Dismantle components of products such as appliances' and is not mentioned. 47-4041.00 stands because Task 19871 names e-waste.",
+   "fix": "Record the comparison and let the dossier draw on 53-7062.04 Tasks 17871, 17872 and 17882."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

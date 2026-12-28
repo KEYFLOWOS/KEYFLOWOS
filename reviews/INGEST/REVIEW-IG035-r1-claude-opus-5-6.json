@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG035-INGEST-REVIEW-R1",
+ "ingestBatch": "IG035",
+ "record": {
+  "file": "scope/ingest/IG035.json",
+  "sha256": "c9e1595923db2d7a595e2c448ec55f30ccc38f0b3af782b593fcf5acd03e8deb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0f9467276fe97da3",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Produce Broker' is a reported title only here; negotiating, resale, transport and grading (12879, 12880, 12881, 12884) are stated."
+  },
+  {
+   "id": "PW-DISC-0fd9c7390d958685",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title is under 25-9031.00 and 13-1151.00; school versus workplace curricula stays open, so refusing the alias is defensible."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG066-INGEST-REVIEW-R1",
+ "ingestBatch": "IG066",
+ "record": {
+  "file": "scope/ingest/IG066.json",
+  "sha256": "ef8a65eccdd3fbcaf705985edebccb24bc6599cc780d8ad1d64dd1a34b5158b9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1f755f3d3562b016",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported title under 37-1011.00 and its 26 tasks cover scheduling, inspection, stock and room readiness; the personal service supervisor code is the weaker second home, so alias is right."
+  },
+  {
+   "id": "PW-DISC-1f868c2a2be580b8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the singular of the 29-1122.00 occupation title and no other code holds it; nothing beyond the anchor's tasks is implied."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

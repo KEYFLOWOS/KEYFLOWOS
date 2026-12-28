@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG280-INGEST-REVIEW-R1",
+ "ingestBatch": "IG280",
+ "record": {
+  "file": "scope/ingest/IG280.json",
+  "sha256": "2b2c4094470073fd1d8daf15b4a5b70aaeb13168ee8ab6462b9998aea0060842",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-de71eddf72332a76",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Milking Machine Operator' is under 45-2093.00 and 45-2091.00; the livestock code is right, and udder preparation, cup attachment and milk cooling are in none of its 19 tasks."
+  },
+  {
+   "id": "PW-DISC-de817f1843dce727",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Marine Biologist' is incumbent-reported under 19-1029.04; Tasks 176 (aquatic life), 184 (salinity, oxygen) and 193 (marine species) state the marine work."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Milking machine operator: herding (13419), spotting illness (13412) and disinfecting equipment (13417) are anchor tasks but are written as label-specific.",
+   "fix": "Anchor those three and keep udder preparation, cups, withheld milk and cooling as label-specific."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

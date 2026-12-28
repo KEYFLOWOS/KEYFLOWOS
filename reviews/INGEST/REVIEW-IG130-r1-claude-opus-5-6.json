@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG130-INGEST-REVIEW-R1",
+ "ingestBatch": "IG130",
+ "record": {
+  "file": "scope/ingest/IG130.json",
+  "sha256": "07f990aacc89761929d0284d06fd138f74b1c9fa3ff58a64357ebc979f7f4b27",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-6d5b2521e1c4f705",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Basket Maker', 'Basket Weaver' and 'Basket Braider' are listed under 51-7042.00 but its 25 tasks are all machine woodworking, so the title match is exact and hand weaving needs a dossier."
+  },
+  {
+   "id": "PW-DISC-6e4c33e1a520c617",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "'Sail Maker' occurs once in O*NET, under 51-6099.00, which has no tasks and only an alias; NEEDS_REVIEW is the only permitted method."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

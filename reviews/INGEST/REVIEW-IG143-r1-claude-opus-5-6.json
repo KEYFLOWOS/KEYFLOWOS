@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG143-INGEST-REVIEW-R1",
+ "ingestBatch": "IG143",
+ "record": {
+  "file": "scope/ingest/IG143.json",
+  "sha256": "978d68ab63bb1dc7ac98533796625f3cbe4af939ef434c3b605fad44a88d6ea6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-9e0a9740ba319a75",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "13-2011.00 has only money tasks; certified 13-1199.05 has Task 15980 (track energy use, resource use and waste), 15978 (collect data), 15971 (indicators) and 15976 (report), which is this work."
+  },
+  {
+   "id": "PW-DISC-9e1f31ae30ec5504",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No computational chemist title exists; the 12 tasks of 19-2031.00 contain no computing, so narrower with a modelling dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Carbon accounting specialist: wrong code. 13-2011.00 'counts money' (the record's own words). 13-1199.05 Sustainability Specialists, certified and named in the evidence without a reason for passing it over, has Task 15980 (monitor energy usage, resource usage, waste), 15978 (collect information), 15971 (create indicators) and 15976 (reports).",
+   "fix": "Set onetCode 13-1199.05 Sustainability Specialists, relation narrower, NEEDS_DOSSIER; candidate 13-2011.00 REJECTED; quote Tasks 15980, 15971, 15978, 15976; aliasRefused: boundary, emission factors, conversion to tonnes, preparing for outside verification."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

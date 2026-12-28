@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG228-INGEST-REVIEW-R1",
+ "ingestBatch": "IG228",
+ "record": {
+  "file": "scope/ingest/IG228.json",
+  "sha256": "b4f2c0aeb9e406b0fa3974eea8ff769d963b27e7f0834cebc81a4420a1c0da8f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c9c54dfea74ce4e1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported as 'Graduate Teaching Assistant (GTA)' only at 25-9044.00; sections, grading and office hours are tasks."
+  },
+  {
+   "id": "PW-DISC-ca06c93090a0b756",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported at 51-9124.00 and its definition names body shop painters; masking aside, sanding, mixing to match and spraying are tasks 23662, 23658 and 23664."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

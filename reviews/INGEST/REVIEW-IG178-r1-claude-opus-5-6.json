@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG178-INGEST-REVIEW-R1",
+ "ingestBatch": "IG178",
+ "record": {
+  "file": "scope/ingest/IG178.json",
+  "sha256": "1f2c949f596ba6ff9761ef428b2f68a90ea6f01a684ca6c7792d2eb5f951e25a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b3211e31db8c9fc0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-9021.00 lists 'Gristmiller', 'Merchant Miller' and 'Miller'; wheat conditioning, sifting and roll setting by passage are not in its 21 tasks."
+  },
+  {
+   "id": "PW-DISC-b3dbbf905d9b14ec",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1252.00 lists 'Application Integration Engineer' and 'Systems Integration Engineer'; Task 21670 upgrades interfaces, but message and data-contract work is not named."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

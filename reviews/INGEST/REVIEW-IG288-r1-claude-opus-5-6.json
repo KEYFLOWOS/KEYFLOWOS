@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG288-INGEST-REVIEW-R1",
+ "ingestBatch": "IG288",
+ "record": {
+  "file": "scope/ingest/IG288.json",
+  "sha256": "40d2373bfc1ced51c7c9f57811400374ba78188a78f90f0d5b228f3231e6c3e0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e12de220d4ee6ec9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Payment Processor' is under 43-3031.00 only; cut-offs, repair of rejected payments and sanctions stops are not bookkeeping tasks, matching the LC-D69 refusal of Payment operations analyst."
+  },
+  {
+   "id": "PW-DISC-e16a1a9e298e7cd8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-2053.00 has seven tasks on single risks, with reinsurance only authorised in 1266; portfolio retention and layer pricing are different work, related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

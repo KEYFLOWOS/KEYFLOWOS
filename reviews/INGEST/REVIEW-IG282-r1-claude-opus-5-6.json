@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG282-INGEST-REVIEW-R1",
+ "ingestBatch": "IG282",
+ "record": {
+  "file": "scope/ingest/IG282.json",
+  "sha256": "eaa88ffa0176b0d82143b002fa148c56564d1e88adf099ea014d2d9b80d9b651",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-deed445a15dd9588",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The KYC title is under 13-2061.00 only, but its 17 tasks examine institutions, not customers; identity, ownership and sanctions checks are extra, so dossier holds."
+  },
+  {
+   "id": "PW-DISC-deff6b3b7571fcc5",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Water Analyst and Water Quality Analyst are 19-4042.00 titles, dosing is Task 1559, and IG072 aliases Wastewater laboratory technician to this same code; refusal is inconsistent."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Water treatment laboratory analyst: NEEDS_DOSSIER contradicts IG072, where 'Wastewater laboratory technician' is ALIAS to 19-4042.00 with 'no duties of its own'. The refused duties are in the anchor: chemical dosing is Task 1559 'Determine amounts and kinds of chemicals to use in destroying harmful organisms or removing impurities from purification systems'; testing is 1550, 1566 and 1567; the laboratory's accuracy is 1553 and 20871; reporting is 1549 and 1560. 1559 is not cited. The title is also under 19-4031.00, but 19-4042.00 alone adds 'Water Quality Analyst' and 'Wastewater Analyst'.",
+   "fix": "Change to ALIAS (narrower, certified), remove aliasRefused and cite 1550, 1567, 1553, 1559 and 1549."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

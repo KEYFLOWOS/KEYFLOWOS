@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG126-INGEST-REVIEW-R1",
+ "ingestBatch": "IG126",
+ "record": {
+  "file": "scope/ingest/IG126.json",
+  "sha256": "06eca73998cebd586f286bab9d41f2d078180c56d590f00e191e77d35c2bc057",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-3995def37eec9d84",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "19-4031.00 is a chemistry laboratory with no gas-field task, and the quoted tasks belong to the rejected 49-9041.00; 51-8013.00 lists this title plus 'Landfill Gas Collection System Technician' and 'Landfill Gas Plant Field Technician', and its Task 23615 names landfill gas."
+  },
+  {
+   "id": "PW-DISC-3998f8e3d43a1c10",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Insurance Broker' is listed only under 41-3021.00; needs interview, choosing the insurer (729), explaining and selling are tasks, the same shape as the pinned alias Commercial insurance broker."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Landfill gas technician: wrong code and unsupported evidence. The record chooses 19-4031.00 but its three quoted tasks (11815, 11818, 11822) belong to 49-9041.00, the code it rejects. It also says none of the three codes is the field work, yet 51-8013.00 lists 'Landfill Gas Collection System Technician' (job_titles.csv:41946) and 'Landfill Gas Plant Field Technician' (:41949) as well as this title (:41951), and its Task 23615 names landfill gas.",
+   "fix": "Set onetCode 51-8013.00 Power Plant Operators, relation exact, NEEDS_DOSSIER; quote its Task 23615 and other tasks of that code; drop the 49-9041.00 quotes and the 'none is the field work' claim; keep 49-9041.00 REJECTED and the MULTI refusal."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

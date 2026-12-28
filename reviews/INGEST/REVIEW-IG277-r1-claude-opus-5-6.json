@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG277-INGEST-REVIEW-R1",
+ "ingestBatch": "IG277",
+ "record": {
+  "file": "scope/ingest/IG277.json",
+  "sha256": "b3ec1805205b37a5f7ac5cf1fad2b516e00679b9fe28755d43d887ddb5680366",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-dd5564d9bcf7a527",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "41-9091.00 is titled for street vendors and Tasks 13241, 13242 and 13240 set up, stock and supply stands; LC-D69 already aliases 'Fruit and vegetable market vendor' here, so refusal is wrong."
+  },
+  {
+   "id": "PW-DISC-ddb05dd96e7071d5",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Titles fit 21-1021.00, but investigating abuse reports and taking protective action, the heart of this job, is in none of its 21 tasks; O*NET states it as Task 259 of 21-1022.00."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Market vendor: the refusal says the code 'is for sellers who go to the customer', but its title includes News and Street Vendors and Tasks 13241 'Set up and display sample merchandise at parties or stands', 13242 'Stock carts or stands', 13240 'Order or purchase supplies', 13231 collect payment and 21075 persuade customers are stall work. LC-D69 r5 aliases the near-identical 'Fruit and vegetable market vendor', and 'Itinerant trader', to 41-9091.00. Pitch rent, bargaining and own accounts are ordinary to any own-account vendor.",
+   "fix": "Change to ALIAS (exact, certified), remove aliasRefused and cite 13241, 13242, 13240, 13231 and 21075; then re-check Craft vendor (IG317), whose refusal was written to be read with this one."
+  },
+  {
+   "severity": "hold",
+   "text": "Child protection caseworker: 'the label has no duties of its own' is not true of the anchor's tasks. Task 243 only assists with hearings on child abuse; no 21-1021.00 task receives or investigates a report of abuse, judges immediate danger or removes a child in an emergency. O*NET states that duty elsewhere: Task 259 (21-1022.00) 'Investigate child abuse or neglect cases and take authorized protective action when necessary'.",
+   "fix": "Change to NEEDS_DOSSIER (narrower, same code) with aliasRefused naming investigation of reports, safety decisions within legal time limits and emergency protective action; use 21-1022.00 Task 259 as a second anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

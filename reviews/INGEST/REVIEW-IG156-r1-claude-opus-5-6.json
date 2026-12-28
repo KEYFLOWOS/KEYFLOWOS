@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG156-INGEST-REVIEW-R1",
+ "ingestBatch": "IG156",
+ "record": {
+  "file": "scope/ingest/IG156.json",
+  "sha256": "3443aac808226354e43f7322160e7e65e3d8f77d1f25fc13b80802095a487ffb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a6a9186a627c131e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No shore-based ship traffic title exists; Tasks 23805, 23807 and 23818 of 53-5021.00 are the nearest content, and the anchor works aboard, so related is right."
+  },
+  {
+   "id": "PW-DISC-a6d012682cdc00fc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 10848 of 13-1041.01 reviews discharge-permit applications and the code lists 'Permit Specialist', better than draft 13-1041.00; consultation and setting conditions are not tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Vessel traffic service operator: Task 23803 'Prevent ships under navigational control from engaging in unsafe operations' is the closest task and is not quoted.",
+   "fix": "Quote Task 23803 in the dossier evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

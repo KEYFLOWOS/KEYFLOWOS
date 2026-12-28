@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG069-INGEST-REVIEW-R1",
+ "ingestBatch": "IG069",
+ "record": {
+  "file": "scope/ingest/IG069.json",
+  "sha256": "f024d55fc4ecaf8b8f422a147420aff104ac01f300bd8d15a7944599ace49d37",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-20f2bb468d9b8c53",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "43-4061.00 decides welfare claims; 13-1041.00 Compliance Officers is certified, names passport regulations in Task 21448 and holds the titles 'Passport Application Examiner' and 'Passport Clerk', so it is the clearly nearer code."
+  },
+  {
+   "id": "PW-DISC-20fc1ff7aa4fd588",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The two body piercing titles exist only under the residual 39-9099.00, which has no tasks to anchor on; skincare shares hygiene, skin and aftercare only, so related with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Consular officer: wrong nearest code. 43-4061.00 is about welfare, unemployment and housing benefits. 13-1041.00 Compliance Officers has Task 21448 'Advise licensees or other individuals or groups concerning licensing, permit, or passport regulations' (task_statements.csv:1311), Task 21447 evaluating applications for eligibility, Task 21457 informing parties of decisions or appeals, and the titles 'Passport Application Examiner' and 'Passport Clerk' (job_titles.csv:2525-2526).",
+   "fix": "Set onetCode 13-1041.00 Compliance Officers, relation related, method NEEDS_DOSSIER, candidate verdict REJECTED for 43-4061.00, and cite Tasks 21447, 21448, 21451 and 21457."
+  },
+  {
+   "severity": "note",
+   "text": "Consular officer: 'O*NET has no consular title' is not accurate; 'Consul' is under the residual 11-9199.00 (job_titles.csv:1920).",
+   "fix": "Say that the only consular title is 'Consul' under a residual code."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

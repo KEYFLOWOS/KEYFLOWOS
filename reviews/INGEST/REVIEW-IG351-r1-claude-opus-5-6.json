@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG351-INGEST-REVIEW-R1",
+ "ingestBatch": "IG351",
+ "record": {
+  "file": "scope/ingest/IG351.json",
+  "sha256": "605e241fcf4a271b17001f2e7b718de5a03f17381d0fe927f9b80b3ae6fbc376",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fc70d81ad3ccffe9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Key Account Manager' is at 41-4012.00 and Task 8117 gives after-sales support; account planning, renewal and growth are absent, so related with a dossier is fair."
+  },
+  {
+   "id": "PW-DISC-fca5685ee46a3559",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Union Organizer' is at 13-1075.00 only; its union tasks are negotiation and assessing proposals (18878, 18897), not recruiting members, so the dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

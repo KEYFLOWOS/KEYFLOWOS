@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG212-INGEST-REVIEW-R1",
+ "ingestBatch": "IG212",
+ "record": {
+  "file": "scope/ingest/IG212.json",
+  "sha256": "038a230ab9067e0cb0dfc4f829791f32285c66281c7144412e7d25af937e9a3e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c279eb254ae9d107",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No general shop owner title exists; 41-1011.00 supervises staff for an employer, so related fits, although pricing and stock choice are in its tasks."
+  },
+  {
+   "id": "PW-DISC-c27fe57aa37bd422",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Septic Tank Service Technician' is reported at 47-4071.00; cleaning, locating faults, digging and driving are tasks 11610, 11609, 11615 and 11601."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Shopkeeper: choosing stock, setting prices, credit and reordering are listed as the label's own work but are tasks 670, 669, 676 and 661.",
+   "fix": "Rest the case on ownership, rent, tax and risk."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG339-INGEST-REVIEW-R1",
+ "ingestBatch": "IG339",
+ "record": {
+  "file": "scope/ingest/IG339.json",
+  "sha256": "f0fb24a96839a3b286bb9edde97dea72f490e2d3caaa6738af5743ef0200a53d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f83c5df025a3f99d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Office Manager' is incumbent-reported at 43-1011.00; Tasks 9704, 9713 and 9711 cover supervision, schedules and hiring, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f84ce425dbff5985",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Industrial Machinery Sales Representative' is only at 41-4011.00; Tasks 20610, 11261 and 11240 cover selection, cost savings and negotiation, so narrower ALIAS holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Office manager: the title is incumbent-reported at 11-1021.00 as well as at 43-1011.00, which the evidence does not say.",
+   "fix": "Mention it; the choice of 43-1011.00 by its supervisory tasks still holds."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

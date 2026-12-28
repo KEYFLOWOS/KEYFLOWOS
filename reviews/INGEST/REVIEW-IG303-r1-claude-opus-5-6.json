@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG303-INGEST-REVIEW-R1",
+ "ingestBatch": "IG303",
+ "record": {
+  "file": "scope/ingest/IG303.json",
+  "sha256": "f10841592ed6977427907e071896f31bb6b8d060b799a728d905802f7e13c9fe",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e7dce659ef73492f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 1364 and 1365 (development, population and power-system data) tie the planner to 17-2071.00, but none covers load forecasting or a network plan, so the alias refusal is right."
+  },
+  {
+   "id": "PW-DISC-e8cbb6ef0433c1ee",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "23-1022.00 is right over 13-1075.00, whose Task 18903 only selects mediators; Tasks 12993, 12994 and 12995 cover the mediation itself, so narrower ALIAS holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Industrial relations mediator: the evidence gives 'Labor Mediator' only under 13-1075.00, but O*NET also lists it at 23-1022.00 itself, which supports the chosen code.",
+   "fix": "Add the 23-1022.00 listing of 'Labor Mediator'."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG205-INGEST-REVIEW-R1",
+ "ingestBatch": "IG205",
+ "record": {
+  "file": "scope/ingest/IG205.json",
+  "sha256": "4ced77121eb515deeb8d3ef94cb4592ecec538f83ab75e6db3d779f0eaddf9ba",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bf76683e55e22580",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Retail Associate' and 'Retail Sales Clerk' are in 41-2031.00; serving, tills, tickets, stock and returns are tasks 694, 697, 703, 711 and 708."
+  },
+  {
+   "id": "PW-DISC-bf7871d69f0e269b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Code name and reported title at 49-9096.00; the other listing is residual 51-9199.00; gear choice, attaching and signalling loads are tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

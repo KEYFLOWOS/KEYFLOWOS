@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG179-INGEST-REVIEW-R1",
+ "ingestBatch": "IG179",
+ "record": {
+  "file": "scope/ingest/IG179.json",
+  "sha256": "b7c56caf785c6cfd799563bc33f4ac7ae44323447d3a974aeef943f4983d7ead",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b43e7fb6acc64018",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-2054.00 lists 'Loss Control Consultant' and 'Loss Control Inspector' and Task 21632 recommends ways to reduce risk; site inspection is absent, so the dossier is right."
+  },
+  {
+   "id": "PW-DISC-b469852551785c6d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The 29-1213.00 title itself; the other listings are residual or children's surgeons, and skin examination, biopsy and treatment are its tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Insurance loss control specialist: 'exact' rests on 'Loss Control Consultant' only, while aliasRefused says the anchor is mostly financial risk. Also uncited: 'Loss Control Inspector' under the anchor (job_titles.csv:3906) and 'Service Loss Control Consultant' under 17-2111.00 (:6427), whose Tasks 21885 and 21866 are site inspection and its reports.",
+   "fix": "Cite both, and let the dossier take its inspection duties from 17-2111.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG298-INGEST-REVIEW-R1",
+ "ingestBatch": "IG298",
+ "record": {
+  "file": "scope/ingest/IG298.json",
+  "sha256": "d810c958c3d525d763fa1c4ea1714247dde093667d468b63b297d4e340daf148",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e5906465b277efc7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Digital Marketing Manager' is under 11-2021.00; recruiting affiliates, commission tracking and fraud checks are not in its 20 tasks, so narrower with dossier holds."
+  },
+  {
+   "id": "PW-DISC-e5aee149885a6eb9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title; 43-3071.00 shares cash in and out and account opening (2551, 2550, 2571); float, commission and shop setting differ, so related is fair."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Affiliate marketing manager: the one O*NET task naming the work is 16191 under 13-1161.01 Search Marketing Strategists ('affiliate programs'), and anchor Task 955 negotiates contracts with vendors or distributors; neither is cited.",
+   "fix": "Use 13-1161.01 Task 16191 as a second anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

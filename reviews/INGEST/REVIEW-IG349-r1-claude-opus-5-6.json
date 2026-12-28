@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG349-INGEST-REVIEW-R1",
+ "ingestBatch": "IG349",
+ "record": {
+  "file": "scope/ingest/IG349.json",
+  "sha256": "e3a726b8b2b2045a0cb3333c1faa0ede536b2e30b74f66609c9b524774378535",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fc37c7e4b889adec",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "19-1013.00 names soil scientists in its title; Tasks 9024, 9026, 9023 and 9030 are all soil investigation and management, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-fc3a19d16fdd45dc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Clerks, carriers and sorters are separate O*NET codes; 43-5052.00 covers sorting only for delivery (11342), so broader with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

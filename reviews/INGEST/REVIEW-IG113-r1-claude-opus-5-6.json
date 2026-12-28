@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG113-INGEST-REVIEW-R1",
+ "ingestBatch": "IG113",
+ "record": {
+  "file": "scope/ingest/IG113.json",
+  "sha256": "fc22e087ec5d5327dd38f80930cf9e0914216e10942d62673e581368b9b59268",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-3466721e48846e99",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "the code is right but 'related' is wrong: the 17-3021.00 definition is operating consoles and communications systems used to track and position space vehicles, which contains this label, so it is narrower."
+  },
+  {
+   "id": "PW-DISC-34a2d665f2fe9eb8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The underwriting tasks do not draft clauses, though 1264 specifies endorsements; the policy titles are sales or processing posts, so related with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Satellite operations technician: wrong relation. The evidence says 'The anchor tests aircraft and parts', but the O*NET definition of 17-3021.00 is 'Operate, install, adjust, and maintain integrated computer/communications systems, consoles, simulators, and other data acquisition ... equipment, which are used to launch, track, position, and evaluate air and space vehicles'. A satellite operations technician does the space half of that definition.",
+   "fix": "Set semanticRelation narrower, keep 17-3021.00 and NEEDS_DOSSIER, quote the definition, and move shift monitoring, commanding and alarm response to aliasRefused, because the tasks do not state them."
+  },
+  {
+   "severity": "note",
+   "text": "Insurance policy wording specialist: the evidence does not cite Task 1264 '... specify applicable endorsements ...', the only underwriting task that touches policy terms.",
+   "fix": "Cite Task 1264 as the link to the anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

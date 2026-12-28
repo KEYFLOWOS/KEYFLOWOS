@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG328-INGEST-REVIEW-R1",
+ "ingestBatch": "IG328",
+ "record": {
+  "file": "scope/ingest/IG328.json",
+  "sha256": "7e078e30721f843b2c1465b20b6677d12bd1eb8e076555efd908b2e31be241fc",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f44b49f062202108",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 8 tasks at 51-8031.00 names ships, sea water or membranes; only treatment and sampling (926, 928) carry over, so related is right."
+  },
+  {
+   "id": "PW-DISC-f47a73386767a4f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "53-5011.00 covers deck and engine ratings only (14461, 14480), while seafarer includes officers and catering, so broader with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG067-INGEST-REVIEW-R1",
+ "ingestBatch": "IG067",
+ "record": {
+  "file": "scope/ingest/IG067.json",
+  "sha256": "ca552d8d5bf1d7696d8ce016d9df28e70f8681a288645caa034bce78c2614f34",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1f87257fe9e6a43d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The 7 underwriting tasks judge single risks and none designs a product; the insurance sales and processing codes fit no better, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-1fe8804c63071637",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Referee' is under 27-2023.00 only and the officiating, signalling and penalty tasks are the whole job; alias to the code's own title is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Insurance product specialist: the evidence does not mention 15-2011.00 Actuaries, whose Task 3502 'Design, review, and help administer insurance, annuity and pension plans...' (task_statements.csv:2814) is the one O*NET task that names designing insurance; 'Product Development Actuary' (job_titles.csv:5532) is there too.",
+   "fix": "Add this alternative to the dossier and say why the actuarial code was not chosen."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

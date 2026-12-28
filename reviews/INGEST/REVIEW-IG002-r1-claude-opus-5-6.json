@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG002-INGEST-REVIEW-R1",
+ "ingestBatch": "IG002",
+ "record": {
+  "file": "scope/ingest/IG002.json",
+  "sha256": "0144cb4a4a76f826f1b4374998fdd35ee1dfe5a21e76ec981ef936a61eeaef6c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-00a1ba310a353863",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under both 47-2141.00 and 51-9124.00 and reported in both; Task 11514 covers equipment, bridges and structures, and spray-line work is not in the anchor, so not an alias."
+  },
+  {
+   "id": "PW-DISC-00a566df4ea5a2e0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "RF Engineer titles are under 17-2072.00 and 17-2071.00; I read all 20 anchor tasks and none names coverage, spectrum or interference, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

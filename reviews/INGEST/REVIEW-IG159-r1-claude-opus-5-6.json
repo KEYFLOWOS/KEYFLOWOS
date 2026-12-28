@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG159-INGEST-REVIEW-R1",
+ "ingestBatch": "IG159",
+ "record": {
+  "file": "scope/ingest/IG159.json",
+  "sha256": "b86fa06423a8df9516cfe39d0308a56b4569d7156ce817758aa5e4fd09ab86e5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a7f4a963a94914ad",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The only rabbit title is a breeder at 45-2021.00; stock raising, breeding stock, sale and records are 11-9013.00 tasks, consistent with Goat farmer."
+  },
+  {
+   "id": "PW-DISC-a9070f7731fa04c9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported title at 35-1011.00; supervising and instructing cooks (11132, 11135) is the job, unlike the cook code 35-2012.00."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

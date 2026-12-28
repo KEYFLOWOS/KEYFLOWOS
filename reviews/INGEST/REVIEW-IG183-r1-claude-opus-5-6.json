@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG183-INGEST-REVIEW-R1",
+ "ingestBatch": "IG183",
+ "record": {
+  "file": "scope/ingest/IG183.json",
+  "sha256": "d8339fbd6e860493d614ea3a9f2de40e1249e36d19b45f729c3c7ec3b26ddd61",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b5c0eaf0a06bc7b0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Event planners fit the organising work; the nearest unmentioned title, 'Farmers Market Manager', sits with farm managers (11-9013.00) whose tasks are farming, so 13-1121.00 stays best."
+  },
+  {
+   "id": "PW-DISC-b64dcc454d8e968a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Technician level points to 19-4071.00; 'Urban Forester' is the professional code 19-1032.00 and arborists are tree trimmers; no anchor task covers street-tree risk or utilities."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Community market organizer: evidence omits 'Farmers Market Manager' (job_titles.csv:1043, 11-9013.00), a nearer title than 'Community Organizer'; stalls and permits are touched by task 1227.",
+   "fix": "Name the title and say why the farm manager code is not taken."
+  },
+  {
+   "severity": "note",
+   "text": "Urban forestry technician: 'Urban Forester' (job_titles.csv:8261, 19-1032.00) is not mentioned.",
+   "fix": "Add it, with the reason the technician code is kept."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG266-INGEST-REVIEW-R1",
+ "ingestBatch": "IG266",
+ "record": {
+  "file": "scope/ingest/IG266.json",
+  "sha256": "e0ffe8c74c9959303422f65a83377c363f9998e91d67b6b3b22e94a1281ebb02",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-da38927b6823b7ef",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Pulmonologist is listed under 29-1216.00 and Task 7785 names the lung; the reviewed map aliases gastroenterologist, haematologist and oncologist to the same code, so this refusal is inconsistent."
+  },
+  {
+   "id": "PW-DISC-da5e056e1dfd83ed",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Plastic Extrusion Operator' is only under 51-4021.00 and Tasks 8477 and 8475 run and set thermoplastic extruders; alias right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Pulmonologist: NEEDS_DOSSIER contradicts the reviewed treatment of sister specialties on the same anchor. LC-D69 r5 aliases Gastroenterologist, Haematologist and Oncologist to 29-1216.00, and ingest records IG017 Rheumatologist and IG137 Endocrinologist do the same. Task 7785 names 'problems of the lung', 7789 covers complex chronic illness and 7799 consulting to other doctors, so 'the anchor sends patients on to a specialist' is not the whole anchor.",
+   "fix": "Change to ALIAS (narrower), remove aliasRefused and cite Tasks 7785, 7786, 7787, 7789 and 7799."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

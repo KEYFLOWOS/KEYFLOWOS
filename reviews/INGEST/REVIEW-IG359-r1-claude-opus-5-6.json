@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG359-INGEST-REVIEW-R1",
+ "ingestBatch": "IG359",
+ "record": {
+  "file": "scope/ingest/IG359.json",
+  "sha256": "1d2746c7b7d3be2cffc0cdd032eb60b01596fad11f876a908d14c47b70514752",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-ff98e94493bfda3b",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "The record fixes the meaning as plant gauges, sensors and control valves, which is 49-9012.00 (title incumbent-reported, Tasks 21024 and 11783); it is missing from the evidence."
+  },
+  {
+   "id": "PW-DISC-ffbbabb7d254c79b",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "11-3031.01 Treasurers and Controllers lists 'School Treasurer' incumbent-reported and has the budget, payroll, disbursement and audit tasks; 11-3031.00 is mostly branch and loan work."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Instrument technician: wrong code and incomplete evidence. The record defines the job as keeping gauges, sensors, control valves and safety trips right in a plant, yet omits 49-9012.00 Control and Valve Installers and Repairers, where 'Instrument Technician' is incumbent-reported and Task 21024 is calibrating meters, gauges and regulators for pressure, temperature, flow and level, with 11783 and 11786 on testing and examining valves. It also omits 17-3028.00. At 17-3023.00 the title is not incumbent-reported and the tasks are electronics.",
+   "fix": "Set onetCode 49-9012.00 (certified), relation exact by title, NEEDS_DOSSIER (MULTI); list 17-3023.00, 17-3024.01, 17-3028.00 and 49-9062.00 as the other non-residual codes."
+  },
+  {
+   "severity": "hold",
+   "text": "School finance administrator: 11-3031.01 is clearly better. The evidence names 'School Treasurer' as a near title, and it is incumbent-reported at 11-3031.01, whose Tasks 8856 (budgets and reports), 8873 (payroll deductions), 8860 (audits), 8861 (disbursements), 8872 (cash) and 8859 (state policies) are the listed duties. The record rejects 11-3031.00 itself as finance in a bank or company.",
+   "fix": "Set onetCode 11-3031.01 Treasurers and Controllers (certified), relation narrower, NEEDS_DOSSIER; keep only school-specific duties as own (fees and hardship, earmarked state money, books and meals, the school board)."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

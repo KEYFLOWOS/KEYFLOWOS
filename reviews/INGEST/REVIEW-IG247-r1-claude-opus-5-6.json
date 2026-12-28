@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG247-INGEST-REVIEW-R1",
+ "ingestBatch": "IG247",
+ "record": {
+  "file": "scope/ingest/IG247.json",
+  "sha256": "6a0399b2bcdef7af4f607e42b87fab8fcb7e9572604f650b439c8029b1e6e5d7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d1ffbe00c81d0fb0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Disaster Response Director' sits only under 11-9161.00; its tasks plan and report for authorities (7257, 7260, 7266) and none distributes relief goods, so narrower plus dossier holds."
+  },
+  {
+   "id": "PW-DISC-d20e73bd504b2abd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Tower Technician is an incumbent title of 49-2021.00 and Task 19406 is maintaining existing tower equipment; cooling tower and turbine workers carry their own qualifiers."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

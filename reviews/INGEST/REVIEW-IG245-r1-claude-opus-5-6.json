@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG245-INGEST-REVIEW-R1",
+ "ingestBatch": "IG245",
+ "record": {
+  "file": "scope/ingest/IG245.json",
+  "sha256": "cbaab139349d76482b7154b9254ca63dd8dbc532e67cb329b80936bbaa9ac290",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d156dde120ef15db",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET puts banquet titles under food managers and servers, none as coordinator; event planning 13-1121.00 fits and matches the reviewed 'Banqueting coordinator' dossier in the LC-D69 queue."
+  },
+  {
+   "id": "PW-DISC-d1623716f5e571a1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Farm Machinery Mechanic' and 'Agricultural Equipment Mechanic' are both 49-3041.00 titles and its definition is repair of farm machinery; same job, alias right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Banquet coordinator: the pinned LC-D69 queue already holds 'Banqueting coordinator' (13-1121.00, NEEDS_DOSSIER), the same job; and anchor Task 1214 does name catering, facilities and special needs among coordinated services.",
+   "fix": "Plan one dossier for both labels and anchor catering coordination to Task 1214."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

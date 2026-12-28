@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG320-INGEST-REVIEW-R1",
+ "ingestBatch": "IG320",
+ "record": {
+  "file": "scope/ingest/IG320.json",
+  "sha256": "0ccd0c190b50b9c6d1aac31f15568e097d99eed5f82a2ac04032cac27b48ca5d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f0945dc7e0c73b19",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'History Teacher' is word for word at middle, secondary and college codes, so the unstated level blocks an alias; 25-2031.00 is a fair anchor."
+  },
+  {
+   "id": "PW-DISC-f094a2e676a8f0bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Grants Administrator', 'Grants Manager' and 'Grants Officer' are listed at 43-4061.00 and nowhere else fits better outside residual codes; its tasks assess persons, not projects, so a dossier is needed."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Government grants administrator: Task 9744 names grants, but as payments to persons, and the tasks do not contain project grants, so 'related' would describe the match better than narrower. Accepted because the title is listed at the code.",
+   "fix": "Say that narrower is by title, and mention Task 9744."
+  },
+  {
+   "severity": "note",
+   "text": "History teacher is 'exact' while Secondary mathematics teacher (IG319) is 'narrower' on the same code; the first is by listed title, the second by scope.",
+   "fix": "Settle one meaning of exact for subject teachers."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

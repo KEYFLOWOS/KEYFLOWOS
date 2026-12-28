@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG278-INGEST-REVIEW-R1",
+ "ingestBatch": "IG278",
+ "record": {
+  "file": "scope/ingest/IG278.json",
+  "sha256": "afc87da1ddbae62d8f98a6485968d5d74d10033c419780f279fc7b2d448dfa2b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ddb50b0023bf1da9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same job and anchor as Exam marker (IG191); grading is Task 10956 of 25-9044.00, and standardising to a mark scheme is not stated, so the dossier holds."
+  },
+  {
+   "id": "PW-DISC-ddca93cb578c2a23",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Deeds Recorder' and 'Deeds Register' are under 43-4031.00; indexing by owner and plot and checking deeds for registration are not in its 29 tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Examination marker: three exam-marking titles (Exam Grader, Exam Scorer, Test Grader) are under 25-9042.00, and that code does have marking: Task 22464 'Grade homework and tests, and compute and record results'. The refusal describes it only as helping children in class.",
+   "fix": "Mention Task 22464 and add 25-9042.00 as a second anchor, in both this label and IG191."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG030-INGEST-REVIEW-R1",
+ "ingestBatch": "IG030",
+ "record": {
+  "file": "scope/ingest/IG030.json",
+  "sha256": "135a482f1becd6200eae816e8328dd4a865c0dd10d7b1d10857a1fef634c7f42",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0e797c57d7b54ebe",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Evaluating instructional technology (22452), training teachers in it (22453) and advising purchase (6866) are stated, and the near titles are only under 25-9031.00."
+  },
+  {
+   "id": "PW-DISC-0e79d60feaa578e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Lumber Grader' and 'Log Grader' are here, but no anchor task mentions boards or lumber, so the sawn-timber half really is missing."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

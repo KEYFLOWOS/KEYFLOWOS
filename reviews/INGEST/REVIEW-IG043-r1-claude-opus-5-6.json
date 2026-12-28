@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG043-INGEST-REVIEW-R1",
+ "ingestBatch": "IG043",
+ "record": {
+  "file": "scope/ingest/IG043.json",
+  "sha256": "d8ce253767678e9332e0308bbbfde80fc123dcc45726b59fa0d69dd149c82fff",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-147d9fd15cd3f6a2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "All 11 analyst tasks are general procedure work and none names AI, bias or legal risk; 'Data Governance Analyst' is a database code, so related is right."
+  },
+  {
+   "id": "PW-DISC-14897e80d9614800",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 725 and 729 are the only placement tasks among 19; negotiating with several underwriters is not stated, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

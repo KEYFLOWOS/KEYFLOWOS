@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG032-INGEST-REVIEW-R1",
+ "ingestBatch": "IG032",
+ "record": {
+  "file": "scope/ingest/IG032.json",
+  "sha256": "1f17afc6082d2fd8618f31f76967c5ead8b95f0609bac30dd6832cec5ba94a03",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0e963e67812ece59",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Grower' is listed in both 11-9013.00 and 45-2092.00, and mushroom cultivator/picker titles are in the latter; compost and spawning beds are absent from the anchor, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-0e97c81d0f7e39ce",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The only ad operations title is a manager under 11-2011.00; Task 20324 runs banner and video campaigns, so 13-1161.01 as related is reasonable and ad-server work is missing."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

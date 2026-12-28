@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG263-INGEST-REVIEW-R1",
+ "ingestBatch": "IG263",
+ "record": {
+  "file": "scope/ingest/IG263.json",
+  "sha256": "cd436719de8f8f4565db0887eda4d1418de42f716739677056dc16b2b5b68586",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d95fc94b9e56dfc9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Software testing 15-1253.00 is the plain fit (usability feedback in 14653); assistive-technology testing and conformance statements are not in its 30 tasks."
+  },
+  {
+   "id": "PW-DISC-d9d5864ea6a873e6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Art Appraiser' is incumbent-reported under 13-2022.00, whose definition names art; the other listing is residual 27-1019.00."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

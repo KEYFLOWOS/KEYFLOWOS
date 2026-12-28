@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG201-INGEST-REVIEW-R1",
+ "ingestBatch": "IG201",
+ "record": {
+  "file": "scope/ingest/IG201.json",
+  "sha256": "44da1490caea7d31dbcdaef7470835323741eaee0ff7ac7f2ee09db3960ef73e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-be872ea77bd402f0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The process-automation title is with robotics engineers; analysing and linking systems and improving work flow (3474, 3468, 3470) make 15-1211.00 the best related code."
+  },
+  {
+   "id": "PW-DISC-bee105aebf0cc47e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Bursar' is only in 13-2011.00; fee billing, bursaries and support-staff duties are not in its 30 tasks, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG337-INGEST-REVIEW-R1",
+ "ingestBatch": "IG337",
+ "record": {
+  "file": "scope/ingest/IG337.json",
+  "sha256": "8f149d5e35540f84358379672e9cad00497ebbce4cda5961ed104842d3306041",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f7e9f0a97f2dbcb4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Service Loss Control Consultant' is incumbent-reported at 17-2111.00; no task there names insurance or loss estimates, so narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-f7ff356d65905826",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Privacy Officer' is at 11-9199.02 only; its tasks cover compliance reviews (15655) but no task mentions personal data or data-subject requests, so the dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

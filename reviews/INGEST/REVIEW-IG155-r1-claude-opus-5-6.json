@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG155-INGEST-REVIEW-R1",
+ "ingestBatch": "IG155",
+ "record": {
+  "file": "scope/ingest/IG155.json",
+  "sha256": "fbce4d78aae3f58e5814f4b8ba333544190d4fffb3d191b2b452df3dc78e50e0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a58f7972a11c9d39",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-9061.00 lists 'Equipment Inspector' and 'Elevator Inspector' and has Task 12474; cranes, slings and load tests are in none of its 31 tasks."
+  },
+  {
+   "id": "PW-DISC-a65a2697c1fc3e80",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Historical Interpreter' is a reported title at 39-7011.00; commentary, site research and school groups are tasks, and the museum conservator draft is a different job."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cultural heritage interpreter: by the letter of HEAD_PHRASE, 'Interpreter' is a title under 27-3091.00 only, which is language interpreting. The alias is accepted because 'Historical Interpreter' (job_titles.csv:21693) under the anchor is the same sense.",
+   "fix": "State this exception in the evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

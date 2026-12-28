@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG250-INGEST-REVIEW-R1",
+ "ingestBatch": "IG250",
+ "record": {
+  "file": "scope/ingest/IG250.json",
+  "sha256": "1f1e47fdef5ba1b5261644d110a372b44a27651b3f05d2677e8c46c300065633",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-d37aafcb40977c74",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "The title is listed under 15-1211.00 only and the refused duties are mostly there: 3475 adapts pre-developed packages, 3473 trains users, 3471 and 3467 study the client's work, 3481 leads the project."
+  },
+  {
+   "id": "PW-DISC-d38eecba405122cf",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Health Promotion Specialist' is an incumbent title of 21-1091.00 and Task 9217 is health education and promotion programmes; officer adds no duty."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Enterprise resource planning consultant: NEEDS_DOSSIER is refused on duties the anchor contains. Task 3475 'Assess the usefulness of pre-developed application packages and adapt them to a user environment' is configuring a standard product; 3473 is training users; 3467 and 3471 are studying the client's way of working; 3465 coordinates installation; 3481 is leading the project; 3482 covers inventory and cost systems. The claim that no task names enterprise software hides 3475, which the record never cites. O*NET lists the title under this code alone.",
+   "fix": "Change to ALIAS (exact, code certified), remove aliasRefused and cite Tasks 3475, 3473, 3467, 3471, 3465 and 3481."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

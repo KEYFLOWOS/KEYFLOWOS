@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG336-INGEST-REVIEW-R1",
+ "ingestBatch": "IG336",
+ "record": {
+  "file": "scope/ingest/IG336.json",
+  "sha256": "d9cc6ed7d78de40ad5eba7de7174e1741e2c614aa3a3ff587ad85df5a4b1267d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f7b0bf6789c6a48c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Proofreader' is incumbent-reported at 43-9081.00; Tasks 5159, 5161 and 5163 are marking, comparing and routing proofs, and the prepress rival is weaker, so ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f7c14e720464402c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Market Research Interviewer' is incumbent-reported at 43-4111.00; Tasks 2627, 2631 and 2629 are asking, contacting and coding, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

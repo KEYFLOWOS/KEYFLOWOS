@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG079-INGEST-REVIEW-R1",
+ "ingestBatch": "IG079",
+ "record": {
+  "file": "scope/ingest/IG079.json",
+  "sha256": "cc2b3c0b1f6635998697f80349b5e91d8b258f20434f854b44633f3d8745ad91",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2568a9a19d72fa83",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "No financial regulator title exists; 13-2061.00 tasks 7314, 7323, 7315 and 7326 cover enforcing, writing guidance and deciding applications, so exact alias to the examiner code holds."
+  },
+  {
+   "id": "PW-DISC-258f30f98b45d280",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Accreditation Manager' under 11-9199.02 works for the body being accredited; no O*NET task runs external accreditation visits, so related to 13-1041.00 with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

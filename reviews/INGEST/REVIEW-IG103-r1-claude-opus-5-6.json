@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG103-INGEST-REVIEW-R1",
+ "ingestBatch": "IG103",
+ "record": {
+  "file": "scope/ingest/IG103.json",
+  "sha256": "9c79211718768c48770d3e005d1d6ace6be27e43b43d65565689bb62801950c3",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2f90f15850853be1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Verbatim under 11-9141.00, 37-1011.00 and 47-1011.00; tasks 7221, 7240 and 7222 fit the caretaker of a block and the ambiguity justifies a dossier."
+  },
+  {
+   "id": "PW-DISC-2f978249e2d4906f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The head title is under six codes and no task tests trades or portfolios against limits, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

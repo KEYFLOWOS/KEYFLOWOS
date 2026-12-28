@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG026-INGEST-REVIEW-R1",
+ "ingestBatch": "IG026",
+ "record": {
+  "file": "scope/ingest/IG026.json",
+  "sha256": "7699f4fbb4a3f8c66691b8278424eb1e1c36440cf5c58f4fa0d250af73b3ed17",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0c7cb92303c92a8d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Property Underwriter and Casualty Underwriter are both here, and risk review, declining, rating and reinsurance (21045, 1261, 1264, 1266) are the whole job."
+  },
+  {
+   "id": "PW-DISC-0c9a2d36817e7b2d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 18070 is the only task of the two codes on adverse drug reactions; the other hits are in clinical research and nursing, so 13-1041.07 as related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

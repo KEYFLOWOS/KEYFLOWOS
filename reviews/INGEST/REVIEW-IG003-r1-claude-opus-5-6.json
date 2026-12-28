@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG003-INGEST-REVIEW-R1",
+ "ingestBatch": "IG003",
+ "record": {
+  "file": "scope/ingest/IG003.json",
+  "sha256": "23bd3401eb61aa336011fa1e07335bdcc4bc8e14e6d53a95d9f577ba2eaaa10d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-01303d3beb16b992",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Cutting, special cuts, storing and ordering meat are all stated tasks; the only other code, 51-3023.00, is slaughtering, and one other code is below the MULTI threshold."
+  },
+  {
+   "id": "PW-DISC-01578391e92ad110",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "AI Technician is listed only here, and Tasks 8237, 8235, 8247, 8248, 8250 and 8245 cover heat detection, selection, insemination and records, so no duty is missing."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

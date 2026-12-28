@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG107-INGEST-REVIEW-R1",
+ "ingestBatch": "IG107",
+ "record": {
+  "file": "scope/ingest/IG107.json",
+  "sha256": "05a662335afc1b9561a91fcabda0d19f448e0ae276277c1c647467ab24bc980a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3181fca78edb5175",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Production tasks 8451, 8454 and 8457 fit the factory meaning, but floor supervisor titles also sit in retail, catering and gaming, so leaving the setting to a dossier is defensible."
+  },
+  {
+   "id": "PW-DISC-31b219163a2a4840",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The title is under 13-1071.00 and one residual code; recruiting and placing people fits, while no task there names volunteers, so a dossier joining both codes is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Shop floor supervisor: aliasRefused says 'O*NET lists the title under two or more other codes', which is not true of this title. No code lists 'Shop floor supervisor'; the spread is of the near titles 'Shop Supervisor' and 'Floor Supervisor'.",
+   "fix": "Reword: the near titles are spread, and shop floor can also mean a sales floor."
+  },
+  {
+   "severity": "note",
+   "text": "Volunteer coordinator: the four tasks quoted (1135, 1130, 18464, 1129) belong to 11-9151.00, the rejected code, and the evidence does not say so, so they read as tasks of 13-1071.00.",
+   "fix": "Label them as 11-9151.00 tasks and cite the anchor's own, such as 18865, 18862 and 18870."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

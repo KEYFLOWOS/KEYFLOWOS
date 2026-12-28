@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG314-INGEST-REVIEW-R1",
+ "ingestBatch": "IG314",
+ "record": {
+  "file": "scope/ingest/IG314.json",
+  "sha256": "91d0828cfe0808035eb271fc0e8046297260f44e71f4fcc66b6c7e04ea4e331e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed954f1f8042fda9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 2373 at 31-1122.00 is care during family disruption with companionship, and 2370 and 2372 are personal care and housekeeping; respite changes only the duration, so ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-edd4c6cfec980c4f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'School Administrator' is incumbent-reported at 11-9032.00; Tasks 5223, 5224 and 5225 cover policy, staffing and discipline, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

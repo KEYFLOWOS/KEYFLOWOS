@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG063-INGEST-REVIEW-R1",
+ "ingestBatch": "IG063",
+ "record": {
+  "file": "scope/ingest/IG063.json",
+  "sha256": "9da0ed7e62042b877ff37ea7760b963e69ced56708f847f493adb92b446a7b35",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1e0a6cd3cec6bb2e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The three 'Location Manager' titles are farm, funeral and residual; only Task 22536 touches film locations, and permits and owners' terms are absent, so related to 27-2012.00 with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-1eb20b16a688bff2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Searched for roadside, breakdown and tow: no mechanic title, and the only roadside repair task is a truck driver's (10662), so 49-3023.00 narrower with the recovery duties refused is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

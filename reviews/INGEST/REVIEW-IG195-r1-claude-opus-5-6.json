@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG195-INGEST-REVIEW-R1",
+ "ingestBatch": "IG195",
+ "record": {
+  "file": "scope/ingest/IG195.json",
+  "sha256": "78c8bcd2ff0da87faf4e7f6887a34c5388cec9dfa6613cbe768f5ceff60793f9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bc1ffd493c7fdd69",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Protective Relay Technician' is only in 49-2095.00; building, testing and maintaining relay and control systems is task 11742, so ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-bcd252c90309d9d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Vendor Manager' is only in 11-3061.00; service levels, supplier scoring and exit plans are not tasks, though grievances and negotiation are (see finding)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Power systems protection technician: a broken sentence follows the last task ('., so the label has no duties of its own').",
+   "fix": "Restore the start of the sentence."
+  },
+  {
+   "severity": "note",
+   "text": "Vendor relationship manager: the claim that no task names supplier relations overlooks 1029 (vendor grievances and claims against suppliers) and 1030 (formulating policies with suppliers).",
+   "fix": "Quote both and limit the refusal to service levels, scoring, reviews and exit plans."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

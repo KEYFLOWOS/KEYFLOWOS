@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG072-INGEST-REVIEW-R1",
+ "ingestBatch": "IG072",
+ "record": {
+  "file": "scope/ingest/IG072.json",
+  "sha256": "85abe5511bfecc3629baad6dfc887d31e790a98ce04d30753ea493b68f8d5977",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-21aca3a2b6b8fdf0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 1550 names industrial wastewater samples and 1566, 1553, 1557 and 1549 cover analysis, calibration and reporting; 'Environmental Laboratory Technician' is also here, so a narrower alias holds."
+  },
+  {
+   "id": "PW-DISC-22295aa8f6611a45",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Implementation Consultant' is under 13-1111.00 while 'Policy Officer' titles sit with economists and political scientists who analyse policy; no task names public policy delivery, so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

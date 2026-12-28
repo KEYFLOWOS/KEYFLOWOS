@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG292-INGEST-REVIEW-R1",
+ "ingestBatch": "IG292",
+ "record": {
+  "file": "scope/ingest/IG292.json",
+  "sha256": "c0e48f119b7ec5a6a32db5890e75784e282b55d20667f6de643a8b337092e779",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e2054628926af035",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "AI specialist titles are builders; 11-2021.00 shares product consultation (956) only, so a loose related anchor with a dossier is acceptable."
+  },
+  {
+   "id": "PW-DISC-e2365edeee2b09fd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the title of 29-2035.00; screening, positioning, scanning and image checks (19218, 19226, 19225, 19224) are complete."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "AI product specialist: 'Product Specialist' itself is an O*NET title, under 41-9011.00 Demonstrators and Product Promoters (Task 13190 demonstrates and explains products), and the record does not mention it.",
+   "fix": "Weigh 41-9011.00 as a second anchor for showing the product to customers."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

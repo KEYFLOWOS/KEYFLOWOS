@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG187-INGEST-REVIEW-R1",
+ "ingestBatch": "IG187",
+ "record": {
+  "file": "scope/ingest/IG187.json",
+  "sha256": "9a2f6dfb6ebca92dd7f40d71ee05335625a53d489071713b2d702308df5fe006",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b74d288b47303609",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Civil Preparedness Officer' is only in 11-9161.00; plans (7254), exercises (7264), training (7261) and response (7257) are all tasks."
+  },
+  {
+   "id": "PW-DISC-b79ddd40d8322bd0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British spelling of the 13-1075.00 name; 'Labor Relations Representative' is there too; bargaining, grievances and hearings are tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

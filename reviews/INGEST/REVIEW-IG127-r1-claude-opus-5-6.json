@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG127-INGEST-REVIEW-R1",
+ "ingestBatch": "IG127",
+ "record": {
+  "file": "scope/ingest/IG127.json",
+  "sha256": "b64bca422f9ef0f26fce4f5ba6acae9ed5acd02ecd683e69a896405d7723f892",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3a37f5d8c8998b02",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "11-3031.00 lists 'Branch Manager' and Task 21312 names branches and insurance departments; the other listing, 41-1011.00, is retail and is excluded by the word insurance."
+  },
+  {
+   "id": "PW-DISC-3bbbf202b2edbba8",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Exact title only under residual 39-9099.00 and 27-1019.00, both without tasks, and 39-9099.00 is not certified, so NEEDS_REVIEW is the required method."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

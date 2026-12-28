@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG131-INGEST-REVIEW-R1",
+ "ingestBatch": "IG131",
+ "record": {
+  "file": "scope/ingest/IG131.json",
+  "sha256": "588b273450f1b22fc06710664f25c399e0080c4caaa32e8561a9713e0fe6ec54",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-7c9957835b059ff2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Agricultural Extension Agent' and 'Extension Worker' are under 25-9021.00; the aide is the agent's helper, not the adviser, so alias is rightly refused."
+  },
+  {
+   "id": "PW-DISC-7d246ff25608d0c0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title at 37-2011.00 and Task 9559 is cleaning chimneys and flues; flue inspection, draught test and certificate are absent from the other janitor tasks, so a dossier is justified."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

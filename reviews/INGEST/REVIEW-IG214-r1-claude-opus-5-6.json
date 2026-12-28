@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG214-INGEST-REVIEW-R1",
+ "ingestBatch": "IG214",
+ "record": {
+  "file": "scope/ingest/IG214.json",
+  "sha256": "6d0a2b70421c819ee6bf23929d25114a205c7806a4f9cea3367f357a895b921c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c3d0c4a6a997fde1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Electric Vehicle Supply Equipment Technician' is only in 49-2092.00; wiring-code installation, network links and direct-current safety are not tasks."
+  },
+  {
+   "id": "PW-DISC-c40f402b56fc24f9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Farm operators belong in 11-9013.00; breeding and selling stock are tasks 21382 and 21383, but farrowing, weaning, biosecurity and slurry are not."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Electric vehicle charging station technician: 'none of the 31 tasks names chargers' is loose, since 11722 is 'Repair and operate battery-charging equipment'.",
+   "fix": "Say no task names vehicle chargers and quote 11722."
+  },
+  {
+   "severity": "note",
+   "text": "Pig farmer: breeding stock (21382), brood stock (21384), selling livestock (21383) and disease checks (21391) are tasks but are not quoted, while selling and disease are claimed as own duties.",
+   "fix": "Quote them and narrow the refusal to farrowing, weaning, feeding, biosecurity and slurry."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

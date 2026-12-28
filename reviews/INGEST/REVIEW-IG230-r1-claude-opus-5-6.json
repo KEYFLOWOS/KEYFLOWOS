@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG230-INGEST-REVIEW-R1",
+ "ingestBatch": "IG230",
+ "record": {
+  "file": "scope/ingest/IG230.json",
+  "sha256": "6f993f544191d4d63c7144a13afab0b392a0a2082adf7e334d88fbac3e4ebcb1",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-ca3cd2d34f1fabd7",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "O*NET lists 'Jitney Driver', the fixed-route shared taxi, only at 53-3052.00, whose tasks are driving specified routes (18794) and taking fares (18798); 53-3054.00 is defined as unplanned trips by meter."
+  },
+  {
+   "id": "PW-DISC-ca3e888a2e777279",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in five codes as stated and reported at 17-2112.02; no task there names reliability or failure, so the ambiguity dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Maxi-taxi driver: the evidence says O*NET has no shared taxi, but 'Jitney Driver' (job_titles.csv:50653) is listed only at 53-3052.00 Bus Drivers, Transit and Intercity. That code drives specified routes (18794), takes cash fares (18798) and announces stops (21085); 53-3054.00 is defined as transport on an unplanned basis, usually by meter.",
+   "fix": "Change onetCode to 53-3052.00 (certified now), relation narrower, NEEDS_DOSSIER for the route association, queue, route licence and owner's daily share; cite 'Jitney Driver'."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

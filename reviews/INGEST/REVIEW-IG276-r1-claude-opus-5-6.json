@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG276-INGEST-REVIEW-R1",
+ "ingestBatch": "IG276",
+ "record": {
+  "file": "scope/ingest/IG276.json",
+  "sha256": "24cd932a24ca517818bc8b99f0717aff2a4af34676e8a426e3a27fcca1a3e1ef",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dd22951e45f31dff",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 25-2031.00, 25-2022.00 and two postsecondary codes; secondary is the usual sense, level is open and laboratory teaching is unnamed."
+  },
+  {
+   "id": "PW-DISC-dd53fac675c664fd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-9061.00 lists 'Petroleum Inspector' and has measuring, sampling and reporting (12474, 12482, 12485); tank ullage and bunker disputes are absent, related is fair."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Bunker fuel surveyor: the closest title, 'Petroleum Inspector' (job_titles.csv:44630 under this anchor, also 25614 under 43-5111.00 and 51400 under 53-6051.00), is not mentioned, nor are the tank-measuring tasks 14319 and 14325 of 51-8093.00 or 12803 of 53-7121.00.",
+   "fix": "Cite Petroleum Inspector as the title evidence and take 51-8093.00 as a second anchor for sampling and tank temperatures."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

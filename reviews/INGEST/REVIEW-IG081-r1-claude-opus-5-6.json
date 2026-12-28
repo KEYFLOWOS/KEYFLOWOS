@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG081-INGEST-REVIEW-R1",
+ "ingestBatch": "IG081",
+ "record": {
+  "file": "scope/ingest/IG081.json",
+  "sha256": "bf16e207b12528a6ba646ef14c30b50564e4a183490f212ce340301272a0dd08",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-26bf3fd1a172e326",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No moderator title or post-moderation task exists anywhere in O*NET, and the social media titles are marketing; the complaint tasks of 43-4051.00 are the nearest, so related is right."
+  },
+  {
+   "id": "PW-DISC-26f23ef9ddfcd444",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Umpire' is under 27-2023.00 only and is in the occupation's name; tasks 3909, 3910 and 3911 are the whole job, so exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

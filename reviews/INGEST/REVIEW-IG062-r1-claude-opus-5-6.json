@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG062-INGEST-REVIEW-R1",
+ "ingestBatch": "IG062",
+ "record": {
+  "file": "scope/ingest/IG062.json",
+  "sha256": "774dba7772a92c4baa4f9d531e5d60677cafe262b3bc75e41b2612457ce2cb4d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1ddce3baa91f5aed",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Analyst' is under 15-2051.00 and its tasks cover cleaning, analysing and charting data; insurance ratios and regulator returns are not in them, so narrower with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-1df07cfa90d513aa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Compared 19-1012.00 with 19-4013.00 (Sensory Scientist, Taste Tester, Task 7582 taste or smell foods): a specialist who designs panels fits the scientist code better, and no task names panels, so related stands."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Sensory evaluation specialist: the evidence says Task 7489 is the only task that studies flavour and texture, but Task 7485 'Test new products for flavor, texture, color, nutritional content...' under the same code is closer and is not cited.",
+   "fix": "Cite Task 7485 beside 7489 and say that it tests products, but names no taste panel."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

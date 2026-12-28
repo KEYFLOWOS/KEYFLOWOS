@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG019-INGEST-REVIEW-R1",
+ "ingestBatch": "IG019",
+ "record": {
+  "file": "scope/ingest/IG019.json",
+  "sha256": "28c64e1ffe131480ee1f0b3f089821de313a2a187f957ac455cec4ea5870b232",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-08e193a79f5e58d2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Reported under both 17-2121.00 and 53-6051.00; the anchor only has inspection for work requests (21899) and compliance (21890), nothing for damage or insurers, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-090220448b7f2f7c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "All 11 management analyst tasks read: general systems and procedures, no digital tool selection, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG300-INGEST-REVIEW-R1",
+ "ingestBatch": "IG300",
+ "record": {
+  "file": "scope/ingest/IG300.json",
+  "sha256": "189083a8dffb2773cfbdc38490dec0fa0d20b5d0e7ec30573b9adf72b220ab56",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e695b08bc12f1489",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Governance Analyst' is under 15-1243.00 and Task 21652 describes data elements; business ownership, access and retention decisions are not database design, so related is right."
+  },
+  {
+   "id": "PW-DISC-e6ae6dc694a42f2e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Horticulturist' is under 19-1013.00, whose definition covers trees, shrubs and nursery stock; the other listing is farm labour, so the scientist code is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

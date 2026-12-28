@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG310-INGEST-REVIEW-R1",
+ "ingestBatch": "IG310",
+ "record": {
+  "file": "scope/ingest/IG310.json",
+  "sha256": "05ba89f07194a80db40eff94adf39c10260bf23975e3f0e55b9f7ab226215186",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ec319b87f38943fd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Tasks 15941, 15942, 15934 and 15933 cover classification, duty calculation, rate quotes and law changes, so the tariff specialist has no duty outside 13-1041.08."
+  },
+  {
+   "id": "PW-DISC-ec901aa5b4b9f0b5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "27-2042.00 covers singing and improvising (22578, 22599) but no task has performers writing their own topical verse, so the calypso dossier is justified."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

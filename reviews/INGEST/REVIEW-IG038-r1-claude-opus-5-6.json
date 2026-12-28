@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG038-INGEST-REVIEW-R1",
+ "ingestBatch": "IG038",
+ "record": {
+  "file": "scope/ingest/IG038.json",
+  "sha256": "e35d83f016540df7a08b1d07cb4a91b397dfc266448917d6d768ee633aa254ab",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-115b08698852cc1a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Evaluating applications, issuing licences, collecting fees and verifying holders (21447, 21452, 21453, 21455) cover registration; the clerk code only handles paperwork."
+  },
+  {
+   "id": "PW-DISC-11b89550c861b393",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "I searched the 16 anchor tasks for data, privacy and risk and found none, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

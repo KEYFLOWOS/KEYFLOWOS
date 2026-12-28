@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG354-INGEST-REVIEW-R1",
+ "ingestBatch": "IG354",
+ "record": {
+  "file": "scope/ingest/IG354.json",
+  "sha256": "74086b3276349672dc1f3fdbed60560640b23365e08adbacf9dabffcf930891f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fddc3535be9a51e9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-5031.00 Task 2715 monitors radio frequencies but no task names ships or coast; 'Radio Operator' is only at residual 43-2099.00, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-fe029e64937c2e5e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Sanitation Worker' is word for word under four codes; no 53-7081.00 task covers sweeping or drains, so broader with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

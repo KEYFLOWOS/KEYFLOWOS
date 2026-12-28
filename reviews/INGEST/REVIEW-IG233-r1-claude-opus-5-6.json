@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG233-INGEST-REVIEW-R1",
+ "ingestBatch": "IG233",
+ "record": {
+  "file": "scope/ingest/IG233.json",
+  "sha256": "563850b758434df8b915d0a5032131780d535098c4e9eade16b809d1087b9d25",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca96786fe67839de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Loading, transforming, mapping and testing warehouse data (16132, 16124, 16130) fit 15-1243.01; agreed business measures and serving analysts are not tasks."
+  },
+  {
+   "id": "PW-DISC-caea8a215280b8dd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "New computing technology and designing computers (14626, 14633) fit 15-1221.00; quantum titles are in physics and nanosystems codes and no task names quantum work."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

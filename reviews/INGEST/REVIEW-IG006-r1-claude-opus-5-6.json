@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG006-INGEST-REVIEW-R1",
+ "ingestBatch": "IG006",
+ "record": {
+  "file": "scope/ingest/IG006.json",
+  "sha256": "bac18f83f652c8831e1009f638b9b2bd961e91dd8b0210a615f733b7a6d73896",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-02a51e9e856119e7",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Ceiling grids, panels and tiles are stated (Tasks 13519, 13508, 13527); 47-2211.00 also lists the title but is sheet metal work, so the alias stands."
+  },
+  {
+   "id": "PW-DISC-02ab93bd21d271a2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Hand harvesting (23374, 23370) and post-harvest sorting (23392) are stated, and 'seasonal' is only a contract term, so there are no own duties."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

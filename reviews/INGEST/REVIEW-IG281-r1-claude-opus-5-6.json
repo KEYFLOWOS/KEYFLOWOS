@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG281-INGEST-REVIEW-R1",
+ "ingestBatch": "IG281",
+ "record": {
+  "file": "scope/ingest/IG281.json",
+  "sha256": "44f5d28207695c867077fb3df4e41bf2a241a746d041de636ba2fda55146c7d6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dea6686e965f7b1e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent title under 43-1011.00, whose Task 9704 names supervising customer service employees; the 41-1012.00 listing is sales supervision."
+  },
+  {
+   "id": "PW-DISC-deb015f5b5347051",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "51-8012.00 is Power Distributors and Dispatchers; switching orders, power flow and outages (12300, 12304, 12299) are the grid desk, alias right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

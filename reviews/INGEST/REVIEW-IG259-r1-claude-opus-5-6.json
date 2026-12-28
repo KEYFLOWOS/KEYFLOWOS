@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG259-INGEST-REVIEW-R1",
+ "ingestBatch": "IG259",
+ "record": {
+  "file": "scope/ingest/IG259.json",
+  "sha256": "18f99a6159faa2612b261adf296d3ef1498bd247ebc2339cac0e80c92a5564a4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d73a81d0e19f5a76",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Four listings read; 51-4061.00 is model makers and 51-9162.00 programmers, while 51-9161.00 bears the title itself and Task 11944 operates the machine; alias right."
+  },
+  {
+   "id": "PW-DISC-d7a2bf0a63418a20",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Apprenticeship and Training Representative' is a 13-1151.00 title; Tasks 100 and 111 touch placement, but contracts, wage rules and workplace visits are not stated."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Apprenticeship coordinator: anchor Task 100 'Coordinate recruitment and placement of training program participants' covers part of 'matching and signing up apprentices' and is not cited.",
+   "fix": "Anchor recruitment and placement to Task 100 in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

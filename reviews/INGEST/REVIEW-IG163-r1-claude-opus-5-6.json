@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG163-INGEST-REVIEW-R1",
+ "ingestBatch": "IG163",
+ "record": {
+  "file": "scope/ingest/IG163.json",
+  "sha256": "aad98c03913d9c6859b15329a7199d385cc66c70f2638f683c2aff918ebe9dc3",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ab321ab0cfa30b57",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British spelling of the 29-9092.00 title; every genetic counselor title is under this code only."
+  },
+  {
+   "id": "PW-DISC-abc1f8e47f2d6b4a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exam titles are proctors and graders; 43-9061.00 lists 'Examination Proctor' and has only general office tasks, so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

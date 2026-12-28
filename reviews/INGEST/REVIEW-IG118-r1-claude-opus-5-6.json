@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG118-INGEST-REVIEW-R1",
+ "ingestBatch": "IG118",
+ "record": {
+  "file": "scope/ingest/IG118.json",
+  "sha256": "b5a778bee1feaf62e32c7c0f339a1223e3e1a2cfe3d529834edc22d049bfb7c2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-370db4c3cdaa47c6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the singular of the 27-4012.00 title, and signal, sound, fault and station network tasks cover the job, so exact alias is right."
+  },
+  {
+   "id": "PW-DISC-371f5ceb3dae0d2c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title; the two other listings are engineers' codes, and repair, programming and testing tasks are complete, so alias is right in spite of the shared title."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

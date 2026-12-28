@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG236-INGEST-REVIEW-R1",
+ "ingestBatch": "IG236",
+ "record": {
+  "file": "scope/ingest/IG236.json",
+  "sha256": "38c4780d5414c756242f7121c64ae46f1e9e90806a5fa9acd63e056099ab6766",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cc6e55a18f013c52",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Garment making fits 51-6052.00 and its tasks do not name wire, feathers or glue; 39-3092.00 constructs costumes in one task (9621) but mostly dresses a cast."
+  },
+  {
+   "id": "PW-DISC-cc801ab4ec269f92",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in three non-residual codes as stated; wildlife protection and enforcement tasks make 33-3031.00 the usual sense, with a dossier to fix the duty."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mas camp worker: the evidence says 39-3092.00 only looks after clothes, but its task 9621 is 'Design or construct costumes or send them to tailors'.",
+   "fix": "Quote 9621 when rejecting that code."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

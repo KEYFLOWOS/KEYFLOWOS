@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG217-INGEST-REVIEW-R1",
+ "ingestBatch": "IG217",
+ "record": {
+  "file": "scope/ingest/IG217.json",
+  "sha256": "652d415846815b12c65dba833eb38246df5715f7946882b4c1538eddc79ba14f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c4a444d78746987e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Insurance Broker' is in 41-3021.00 and placing cover is tasks 725 and 729; no task names reinsurance or treaties, so related is right."
+  },
+  {
+   "id": "PW-DISC-c4f59c84e0649e1a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Embedded Engineer' is only in 15-1252.00; board work and the hardware split with 17-2061.00 are not in its 17 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

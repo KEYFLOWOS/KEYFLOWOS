@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG114-INGEST-REVIEW-R1",
+ "ingestBatch": "IG114",
+ "record": {
+  "file": "scope/ingest/IG114.json",
+  "sha256": "0646ce9a9191f29458eaf77fcf455a1906783fc4d002e31f881d13e560a8bb3a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-35165e5523fce9e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Harbor Department Manager' and 'Dockmaster' are under 11-3071.00; only ship captains' tasks name harbours and those are on board, so related with a dossier is acceptable."
+  },
+  {
+   "id": "PW-DISC-35230690c92231de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Power Generation Engineer' is under 17-2071.00 only and the design tasks fit, but running output, outages and grid duties are absent, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Electricity generation engineer: the evidence does not cite Task 19618 'Develop systems that produce electricity with renewable energy sources...', the anchor's one task that names generating electricity.",
+   "fix": "Cite it, and keep the refusal to operating duties."
+  },
+  {
+   "severity": "note",
+   "text": "Harbourmaster: 'O*NET keeps its harbour titles here' is not accurate. 'Harbor Pilot', 'Ship Harbor Pilot' and 'Port Captain' are under 53-5021.00 (job_titles.csv:51047, 51085, 51066), whose Tasks 23818 (advise ships' masters on harbor rules) and 23828 (checking for oil spills around ports or harbors) are the only ones that name harbour work.",
+   "fix": "Correct the sentence, name 53-5021.00 as the rejected seagoing alternative, and use Tasks 23818 and 23828 as sources in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

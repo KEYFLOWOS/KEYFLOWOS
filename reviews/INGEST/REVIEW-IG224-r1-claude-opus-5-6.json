@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG224-INGEST-REVIEW-R1",
+ "ingestBatch": "IG224",
+ "record": {
+  "file": "scope/ingest/IG224.json",
+  "sha256": "837841e2c70b63f699291fa412de50d47a2e065ff78b9dbe3bf52974608c74f9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c72098290920d802",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 47-2181.00 name; shingles, single-ply, flashing, insulation and waterproofing are all tasks."
+  },
+  {
+   "id": "PW-DISC-c7b1870e7b43ea4f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in three non-residual codes as stated; task 3202 names forklifts, so 53-7051.00 is right and the dossier follows the ambiguity rule."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

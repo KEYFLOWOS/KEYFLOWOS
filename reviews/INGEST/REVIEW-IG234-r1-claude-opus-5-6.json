@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG234-INGEST-REVIEW-R1",
+ "ingestBatch": "IG234",
+ "record": {
+  "file": "scope/ingest/IG234.json",
+  "sha256": "a1a15886c8e7ef2470df14974f2cf7d708d2abeefd8a51243563c002239e9295",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-caffcb5116169215",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Named in the 51-8093.00 title and reported there; the other listing is residual; panels, pumps, patrols and samples are tasks."
+  },
+  {
+   "id": "PW-DISC-cb219119928abfb2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Agricultural Extension Agent' and 'Extension Officer' are only in 25-9021.00; advice, demonstrations and farm visits are tasks 10976, 10984 and 10981."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

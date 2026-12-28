@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG347-INGEST-REVIEW-R1",
+ "ingestBatch": "IG347",
+ "record": {
+  "file": "scope/ingest/IG347.json",
+  "sha256": "2e6fa020a3ff1199d1913119994a005d165c80149e563f5382f0b81396146b6b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fb5864373b18cb6f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Tasks 23240, 23238, 23255 and 23262 at 43-3021.00 cover preparing, checking, rating and explaining bills; the utility only narrows the customer base, so ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-fb8ed7bdfbec6fd1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Administrative Officer' is incumbent-reported at 11-3012.00 and also listed at 43-1011.00 and 43-6011.00, so the anchor is right and the rank ambiguity needs a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

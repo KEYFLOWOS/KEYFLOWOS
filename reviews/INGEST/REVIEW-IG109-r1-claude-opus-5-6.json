@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG109-INGEST-REVIEW-R1",
+ "ingestBatch": "IG109",
+ "record": {
+  "file": "scope/ingest/IG109.json",
+  "sha256": "ba9b28d15f81b17b0ec8c85dd4fb9be97b0de8a3ba3cab2bc5c0583e5548fae8",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-328217f8bb06c966",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Logistics titles are under 13-1081.00 and tasks 8934 and 8950 fit, while no disaster title is a supply post and no task covers field stores or donors; narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-32bb6c683453cf80",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported and the code's own title; tasks 3094, 20292, 20293 and 3110 are the trade, and the maintenance workers' listing is secondary, so exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

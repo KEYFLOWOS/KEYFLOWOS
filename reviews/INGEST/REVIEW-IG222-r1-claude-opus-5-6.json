@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG222-INGEST-REVIEW-R1",
+ "ingestBatch": "IG222",
+ "record": {
+  "file": "scope/ingest/IG222.json",
+  "sha256": "60807ee95a487336ed2f8b5add55a2b22c40c57a7296b48e1da08ac16d0bf716",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c6d5cacc8fd48a65",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 19-4012.01 name; sensors, GPS guidance, yield maps and soil grids are tasks 18280, 20874 and 20872."
+  },
+  {
+   "id": "PW-DISC-c6e96deeae62d569",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported at 39-9031.00; the other listing is college teachers; planning, demonstrating and correcting exercise are tasks 4558, 4562 and 4559."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

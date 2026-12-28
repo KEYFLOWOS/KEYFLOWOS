@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG260-INGEST-REVIEW-R1",
+ "ingestBatch": "IG260",
+ "record": {
+  "file": "scope/ingest/IG260.json",
+  "sha256": "b475e298dbca6a8c66ec0a0b37f1cc6588859becf95fa7e8399b9af79a84e252",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d7a409ef8b662a76",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-2054.00 is defined by credit and market risk and no task names cash or funding; liquidity ratios, cash forecasts and asset buffers are extra."
+  },
+  {
+   "id": "PW-DISC-d7bf932845a1db0c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Special Education Coordinator' is under 11-9032.00 and only Task 18588 mentions special education; individual pupil plans and exam arrangements are extra duties."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Liquidity risk analyst: 'the emergency funding plan' and 'testing a rush of withdrawals' overlap anchor Tasks 21612 (contingency plans) and 21614 (scenario analyses of severe events), both of which the record cites.",
+   "fix": "Anchor those two duties and keep cash forecasting, legal ratios and the liquid-asset store as label-specific."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

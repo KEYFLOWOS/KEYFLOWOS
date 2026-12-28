@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG012-INGEST-REVIEW-R1",
+ "ingestBatch": "IG012",
+ "record": {
+  "file": "scope/ingest/IG012.json",
+  "sha256": "f461d7d866afc7cb12cd27c1b14aabe161e2934a0add177fbe8553882848802c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-05a5885cdf352877",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Casting patterns fit 51-7032.00 (its definition says sand molds for castings), not garment code 51-6092.00; metal patterns in 51-4062.00 keep the material open, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-05d9d1e1784b23bb",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Steel Detailer' is here; foundation plans (21926), material quantities (21933) and weights (21938) cover bar drawings and schedules. My rebar title search shows only site and shop workers elsewhere."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

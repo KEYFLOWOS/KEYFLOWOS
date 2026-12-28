@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG267-INGEST-REVIEW-R1",
+ "ingestBatch": "IG267",
+ "record": {
+  "file": "scope/ingest/IG267.json",
+  "sha256": "3f51e9c8d03e0871bfd3a9954df21321d68424573be2bc5c58e5173bacad8239",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da6495b52efd2315",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Collections Officer' is under 43-3011.00 only; grace periods, cancellation and reinstatement of cover and broker balances are outside its 15 tasks."
+  },
+  {
+   "id": "PW-DISC-da868e8395873e6a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the title of 49-9092.00 itself; inspection, welding and salvage tasks are complete."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

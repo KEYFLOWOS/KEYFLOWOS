@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG082-INGEST-REVIEW-R1",
+ "ingestBatch": "IG082",
+ "record": {
+  "file": "scope/ingest/IG082.json",
+  "sha256": "29c534f38b7f17e4b25f1fd3c64314687e88959f28e1266358d073774824a8a4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-272c898818977952",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Modern Languages Professor' is college level while 'Language Teacher' spans three codes; the secondary code is the plain default and the unsettled level justifies the dossier."
+  },
+  {
+   "id": "PW-DISC-27aca5c51ac8651a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the singular of the 17-2011.00 title and its 14 tasks cover design, testing and diagnosis; exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

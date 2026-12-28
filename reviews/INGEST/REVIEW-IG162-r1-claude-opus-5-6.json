@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG162-INGEST-REVIEW-R1",
+ "ingestBatch": "IG162",
+ "record": {
+  "file": "scope/ingest/IG162.json",
+  "sha256": "7bff518cf299542de5eb37c52fd87f9f92949947086a5b2561eabff33e4aee4c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-aaf9df60b99524f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-4031.00 lists 'Registrar' and has Task 23272 on vital records and 23294 on marriage licences; late registration and corrections are not tasks."
+  },
+  {
+   "id": "PW-DISC-ab18ac34f2854128",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "11-9013.00 is right and narrower holds; pulping, fermenting and drying the cherry are in none of the 30 tasks, so a dossier is defensible although similar crops were aliased."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Civil registration officer: the statement that registration titles are only hospitals, hotels and schools misses 'Registrar' under this very code (job_titles.csv:24201).",
+   "fix": "Cite it; it strengthens the code."
+  },
+  {
+   "severity": "note",
+   "text": "Coffee grower: 'none of the 30 tasks names work after the harvest' is not accurate. Task 21397 names grading and Task 21383 storage and shipment. The pinned queue also made Cocoa farmer and Coconut grower aliases of this code.",
+   "fix": "Limit aliasRefused to pulping, fermenting and drying, and say why coffee differs from cocoa."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

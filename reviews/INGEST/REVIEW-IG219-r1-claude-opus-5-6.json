@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG219-INGEST-REVIEW-R1",
+ "ingestBatch": "IG219",
+ "record": {
+  "file": "scope/ingest/IG219.json",
+  "sha256": "c19fda7338d7e8959321cef78c1ea5e515b3a286cf9edc62b66a33a1de557ad2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c5c76fcc62469bf0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Geospatial Engineer' is only in 15-1299.02 and data building is task 21722; automated pipelines, tiling and serving data are not tasks."
+  },
+  {
+   "id": "PW-DISC-c6193ab35e198429",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Queries, checks and audits (16280, 16281, 16278) fit 15-2051.02; source comparison, consent and site visits are not there, so the two-way ambiguity is real."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

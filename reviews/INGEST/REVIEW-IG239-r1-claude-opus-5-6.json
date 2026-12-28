@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG239-INGEST-REVIEW-R1",
+ "ingestBatch": "IG239",
+ "record": {
+  "file": "scope/ingest/IG239.json",
+  "sha256": "011695380e43a75625d34747e64c63bfcb62804313c9e931c7648ed53e70db15",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cd345d428571553f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Compliance Specialist' is at 13-1041.00 and privacy titles are managers at 11-9199.02, so specialist level fits here; no task names personal data."
+  },
+  {
+   "id": "PW-DISC-cd415ba4687ee4c8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Mechanical Drawing Teacher' is at college level; school subject teaching fits 25-2032.00 and no task names drawing, so the level rule gives a dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Privacy compliance specialist: 'under this code only (11-9199.02)' points to a different code from the one chosen, and 'Compliance Specialist' is also at 13-2061.00.",
+   "fix": "Write 'under 11-9199.02 only' and add the second code."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

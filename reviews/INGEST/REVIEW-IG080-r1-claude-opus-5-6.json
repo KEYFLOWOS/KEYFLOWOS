@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG080-INGEST-REVIEW-R1",
+ "ingestBatch": "IG080",
+ "record": {
+  "file": "scope/ingest/IG080.json",
+  "sha256": "0cc6e4e3b1a2f74fb400e2e3d08abb65f7c37a5887a53e00a7448680cfc3a5b6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2612e42d8604b12d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 11625, 11632 and 11626 are on-site installation and repair of shop machines, and the cash register servicing titles sit here too; card terminal security is missing, so narrower dossier holds."
+  },
+  {
+   "id": "PW-DISC-26bc2a6c96458393",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Curator' is only with the museum curators, whose work is collections; the data code shares cleaning and sampling (21826, 21825) but not labelling or consent, so related is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Point of sale support technician: the evidence says O*NET has no such title but omits the closest ones, 'Cash Register Mechanic' and 'Cash Register Servicer' (job_titles.csv:31276-31277), both under 49-2011.00 only.",
+   "fix": "Cite them; they strengthen the choice of code."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

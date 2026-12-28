@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG190-INGEST-REVIEW-R1",
+ "ingestBatch": "IG190",
+ "record": {
+  "file": "scope/ingest/IG190.json",
+  "sha256": "46aa174cdd3ef49190e113a3c3229564cb30837573148651650a9126aac54a17",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-b9fe069decb095de",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "11-9033.00 states this work outright in task 5253 (direct scholarship and fellowship programs, selecting recipients and distributing aid); the record chose Loan Officers without seeing it."
+  },
+  {
+   "id": "PW-DISC-ba049940750031e9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'House Cleaner Supervisor' is only in 37-1011.00; inspecting work, rosters and supplies are tasks 9513, 9514 and 9522."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Scholarship administrator: 11-9033.00 task 5253 reads 'Direct scholarship, fellowship, and loan programs, performing activities such as selecting recipients and distributing aid', the only O*NET task naming scholarship programs, and was not mentioned. Loan Officers mostly judges credit. The 'apart from Tasks 21635 and 21643' claim also misses 21645 on financial aid programs.",
+   "fix": "Change onetCode to 11-9033.00 Education Administrators, Postsecondary (certified now), relation related, NEEDS_DOSSIER; quote task 5253 and mention 'Financial Aid Administrator' at 13-2072.00 as the rejected alternative."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

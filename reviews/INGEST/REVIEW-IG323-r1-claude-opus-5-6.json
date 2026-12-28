@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG323-INGEST-REVIEW-R1",
+ "ingestBatch": "IG323",
+ "record": {
+  "file": "scope/ingest/IG323.json",
+  "sha256": "4cf447d0a39ff1f1bafdb0b14a713e62dbca8e2ee029b3338f94be1f494d8bd9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f145c6fd2adc7165",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Anti-Fraud Operations Analyst' is at 13-2099.04 only; Tasks 16045, 16057 and 16050 cover reviewing alerts, data analysis and detection tools, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f1e3476df43ca88e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Pet Groomer' is incumbent-reported at 39-2021.00; Task 5079 is washing, brushing and clipping and 5084 is the talk with owners, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

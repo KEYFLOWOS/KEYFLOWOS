@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG254-INGEST-REVIEW-R1",
+ "ingestBatch": "IG254",
+ "record": {
+  "file": "scope/ingest/IG254.json",
+  "sha256": "cc67ced22063275413b4d6a6d0d2b1c87ed4bd2374885488c4caa45ebe52a829",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d4f2b2bc46bff194",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Field Clerk' is under 43-9061.00 and 43-3031.00; general clerical tasks fit and the drilling report and people-on-board lists are not in the 20 tasks."
+  },
+  {
+   "id": "PW-DISC-d530f4ccdbbb30ad",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Searched accessib* in titles: only lift technicians; software is the likely sense, and no 15-1252.00 task names disabled users, so related with dossier is fair."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Accessibility engineer: the evidence prints 'Usability Engineer' twice without saying the second is under another code (4999 is 15-1252.00, 5064 is 15-1253.00), and omits 17-2112.01 Human Factors Engineers (6512).",
+   "fix": "Name the codes beside each Usability Engineer citation."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

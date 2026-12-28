@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG059-INGEST-REVIEW-R1",
+ "ingestBatch": "IG059",
+ "record": {
+  "file": "scope/ingest/IG059.json",
+  "sha256": "8a3990d0b33a85eb2c827892e110f5e3ec5b8d3139a340ce971a365c822637bb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1c825fcc0da9947b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Central Sterile Technician titles are here; cleaning, autoclaves, test records and tray assembly (4292, 4293, 4294, 4291) are the whole job."
+  },
+  {
+   "id": "PW-DISC-1d0777a9b2f07be4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Oil and Gas Analyst' is in 19-4031.00 but 'Oil Laboratory Analyst' and 'Petroleum Analyst' are in 19-4043.00, so the anchor is open and a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

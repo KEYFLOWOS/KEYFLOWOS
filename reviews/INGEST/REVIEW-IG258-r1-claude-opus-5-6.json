@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG258-INGEST-REVIEW-R1",
+ "ingestBatch": "IG258",
+ "record": {
+  "file": "scope/ingest/IG258.json",
+  "sha256": "7d7805c5e5cbb338d883938524110fbdff83b44df619e5c284b8496e0f03cd3f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d71fb798d0b1dd45",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Nuclear Plant Operator (NPO)' and the incumbent Nuclear Power Reactor Operator are 51-8011.00 titles; tasks include turbines and work outside the control room (8511, 8515)."
+  },
+  {
+   "id": "PW-DISC-d73624560d397846",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Three listings confirmed (15-1243.01, 15-2051.00, 19-4099.01); Task 16121 verifies data quality in 15-1243.01, so the anchor and the multi-code refusal both hold."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG018-INGEST-REVIEW-R1",
+ "ingestBatch": "IG018",
+ "record": {
+  "file": "scope/ingest/IG018.json",
+  "sha256": "85ca42a7f0aac6c5e1e03d9b5626478239945515f5f7271666aba804e2b1859e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-08007a27f15ca6e7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Read the 30 anchor tasks: analysis of controls and revenue (21507, 21519) but no matching of usage to bills, so related with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-08b83904e6f952dc",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Safety Officer' is here; inspection, accident investigation, training and stop-work (11067, 11064, 11069, 11062) leave no duty of its own."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Revenue assurance analyst: evidence says the nearest title is 'Revenue Audit Clerk' in a clerical code, but 'Revenue Accountant' is under the anchor 13-2011.00 (job_titles.csv:3614).",
+   "fix": "Cite 'Revenue Accountant' as the nearest title."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

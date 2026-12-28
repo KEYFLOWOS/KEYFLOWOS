@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG174-INGEST-REVIEW-R1",
+ "ingestBatch": "IG174",
+ "record": {
+  "file": "scope/ingest/IG174.json",
+  "sha256": "2a0d169d3541d8143d8bd5a947c7e823ebea7a686840c8a9f242eaadc617d681",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b029cda7710a266d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Vocational Rehabilitation Counselor' is a reported title at 21-1015.00; plan, barriers, evaluations and placement follow-up are all tasks."
+  },
+  {
+   "id": "PW-DISC-b0c017ca7d49cece",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1243.00 is the only code where the title is in the reported sample, as the record says; the ambiguity over three codes is stated and a dossier is required either way."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Enterprise architect: 15-1299.08 also lists the title, and its Tasks 14681 (organizational impact of information systems), 14684 (standards) and 14685 are closer to the stated duties than database design.",
+   "fix": "Have the dossier draw on 15-1299.08 beside 15-1243.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG153-INGEST-REVIEW-R1",
+ "ingestBatch": "IG153",
+ "record": {
+  "file": "scope/ingest/IG153.json",
+  "sha256": "ea05b5b48a4b11bb77d032b9ca90c877c4c817d080b874e590bb1b00d10b195c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a4b168e5352a4095",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Fraud Analyst' is only under 13-2099.04 and Task 16057 analyses billing irregularities; same as the pinned alias Insurance fraud analyst."
+  },
+  {
+   "id": "PW-DISC-a4ec3de39167adf3",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "33-9094.00 is the dedicated code with 'School Bus Attendant'; the general 'Transportation Attendant' (53-6061.00) is not school work, and the driver draft is rightly rejected."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

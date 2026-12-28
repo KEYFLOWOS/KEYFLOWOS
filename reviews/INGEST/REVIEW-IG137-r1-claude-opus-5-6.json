@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG137-INGEST-REVIEW-R1",
+ "ingestBatch": "IG137",
+ "record": {
+  "file": "scope/ingest/IG137.json",
+  "sha256": "415a0e8e9b58f10ff4abbf5428f277665b6ae32d939dfab31f2a4015025fa075",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-8c5bcb7f9b631cda",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title at 51-9021.00, the other listing being a metal milling code; weighing (12380) and mixing (12395) exist but pelleting, medicated feed and batch tracing do not."
+  },
+  {
+   "id": "PW-DISC-8d0e18791f910b59",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 29-1216.00 and otherwise only as a researcher in 19-1042.00; Task 7785 names diabetes and the pinned aliases Haematologist and Gastroenterologist use the same anchor."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

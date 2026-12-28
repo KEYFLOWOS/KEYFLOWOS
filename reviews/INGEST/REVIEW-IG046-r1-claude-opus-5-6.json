@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG046-INGEST-REVIEW-R1",
+ "ingestBatch": "IG046",
+ "record": {
+  "file": "scope/ingest/IG046.json",
+  "sha256": "7cd22deeb5c99ead8c9fb550b79cfd42060c72abc1a482d4548b572d4e478a3b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-162094c4d87101ff",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Reported under both 47-2021.00 and 47-2022.00, so the title is wider than brick and block; the third listing is missing from the evidence (see finding)."
+  },
+  {
+   "id": "PW-DISC-166d0f5dc6fbf133",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title is under 25-3021.00 and 27-2022.00 with 'Swim Instructor' in 39-9031.00; no anchor task covers water safety, so a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mason: evidence gives two codes for the bare title, but it is also listed under 47-2051.00 Cement Masons and Concrete Finishers.",
+   "fix": "Add 47-2051.00; it supports the broader relation."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

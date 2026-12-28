@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG101-INGEST-REVIEW-R1",
+ "ingestBatch": "IG101",
+ "record": {
+  "file": "scope/ingest/IG101.json",
+  "sha256": "5191c0cfb2e1f391156b6cb5f3544eebac75c8790ae22cc4168de03c92f0ae37",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2e9926caf5a34b36",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the singular of the 29-1051.00 title; checking, dispensing, advising and record tasks are complete, so exact alias is right."
+  },
+  {
+   "id": "PW-DISC-2eb7c458046966f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The refrigeration tasks fit the plant only, the storage titles are a slaughterhouse worker and supervisors, and no task holds or logs room temperature, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

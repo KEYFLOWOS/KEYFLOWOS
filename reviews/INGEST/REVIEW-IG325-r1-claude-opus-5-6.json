@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG325-INGEST-REVIEW-R1",
+ "ingestBatch": "IG325",
+ "record": {
+  "file": "scope/ingest/IG325.json",
+  "sha256": "f03c3a16f294e998329b6b5279b8de9c074c79472644bdf55e9969051c14cfc0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f26f4ed16dd8abed",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Biomedical Engineer' is incumbent-reported at 17-2031.00 with only a residual rival; Tasks 21847, 8968 and 8979 cover design and safety evaluation, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f289be79fe16caee",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1041.00 tasks are about licensing (21451, 21452, 21455) and none names consumers or trader disputes, so related with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Consumer protection officer: 'Weights and Measures Sealer' is listed at 13-1041.00 and supports the code, but the evidence does not mention it.",
+   "fix": "Add it to the evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

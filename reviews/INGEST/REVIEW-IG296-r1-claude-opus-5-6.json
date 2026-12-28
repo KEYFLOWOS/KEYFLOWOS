@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG296-INGEST-REVIEW-R1",
+ "ingestBatch": "IG296",
+ "record": {
+  "file": "scope/ingest/IG296.json",
+  "sha256": "31dce9f9b89d5683217a2906ede25f384c3596ff4bec8b45f720fd0d52130706",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e4d11c355fe349b4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Land Surveyor' is under 17-1022.00 as an incumbent title; subdivision layout, setting out roads and earthwork volumes are not in its 24 tasks."
+  },
+  {
+   "id": "PW-DISC-e4d8efa3b006dc58",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Procurement Agent' is under 13-1023.00; the officer title sits with clerks, and statutory tender procedure, scoring panels and appeals are not stated."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Land development surveyor: the pattern-MULTI argument is weak, because LC-D69 aliases plain 'Land surveyor' to 17-1022.00 despite the same three listings; levels (3532) and title plans (3528, 3536) are also anchor tasks.",
+   "fix": "Rest the refusal on subdivision, setting out and earth volumes only."
+  },
+  {
+   "severity": "note",
+   "text": "Public procurement officer: soliciting bids (1143), bid-procedure policy (1159) and following laws (1146) are anchor tasks; 1159 is not cited.",
+   "fix": "Anchor bid procedure to 1143 and 1159."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

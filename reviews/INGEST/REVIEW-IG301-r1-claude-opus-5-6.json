@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG301-INGEST-REVIEW-R1",
+ "ingestBatch": "IG301",
+ "record": {
+  "file": "scope/ingest/IG301.json",
+  "sha256": "dbe15365729c207f07ae5a034fc33492fe3b99c5a740efd94553d740c1c52a06",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e6b1668275efea22",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET has 'Line Cook' at 35-2014.00 and no section-chef title; Task 2180 only coordinates staff in general and no task names a kitchen section, so narrower with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-e77dd91fb308835c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Coating Inspector' is listed only under 51-9061.00; a search of its 31 tasks for coat/paint finds nothing beyond removing surface defects (12487), so the coating duties are the label's own."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

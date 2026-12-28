@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG025-INGEST-REVIEW-R1",
+ "ingestBatch": "IG025",
+ "record": {
+  "file": "scope/ingest/IG025.json",
+  "sha256": "cb16df92539ea6010299743d8a94e04fef93619b205fbe4b101267921212ba4b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0c314db425ad6531",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Terminal Operations Supervisor' and 'Dock Superintendent' are here; no task names a berth or a vessel, and the first-line supervisor codes compete, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-0c7af70c2752f0bc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Research Administrator' is under 11-9121.00; proposals and budgets (7206, 7217) touch it, but administering funders' awards for others is not stated, so related holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Research grants administrator: evidence omits the 13-1131.00 Fundraisers titles 'Grant Coordinator' and 'Grants Specialist' (job_titles.csv:3104, 3107), a certified code with Task 18925 on materials for granting organisations.",
+   "fix": "Have the dossier weigh 13-1131.00 as a second anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

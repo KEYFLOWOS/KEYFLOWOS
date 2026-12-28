@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG324-INGEST-REVIEW-R1",
+ "ingestBatch": "IG324",
+ "record": {
+  "file": "scope/ingest/IG324.json",
+  "sha256": "a7892f6162be838fbe859f1c74ca5671724fea282959c24a56963f1cc82016e0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f1e66d4e5b7251e6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The only wound titles in O*NET are a nurse practitioner and a physician; no 29-1141.00 task mentions wounds or dressings, so narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-f256048b3772a85e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 7662 and 7665 give scheduling and logs, but 27-2012.03 is mainly direction, staffing and on-air work (7664, 7668, 7679), so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

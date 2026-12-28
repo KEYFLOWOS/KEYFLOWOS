@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG095-INGEST-REVIEW-R1",
+ "ingestBatch": "IG095",
+ "record": {
+  "file": "scope/ingest/IG095.json",
+  "sha256": "7f590cae221efa58070e218b720af6f3d74890a27141595252e2c72289a7d215",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2c7d306b937c8d42",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Policy update tasks 23338 and 23322 fit renewals, while renewal by name is only in the agents' Task 728, as the record says; narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-2cc97e0f8b845820",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Alumni Secretary' is clerical and alumni appear only in a college administrators' fundraising task; relation building in 13-1131.00 is the nearest, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

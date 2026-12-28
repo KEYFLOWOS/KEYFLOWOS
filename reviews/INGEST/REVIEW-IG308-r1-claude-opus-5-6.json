@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG308-INGEST-REVIEW-R1",
+ "ingestBatch": "IG308",
+ "record": {
+  "file": "scope/ingest/IG308.json",
+  "sha256": "0657fec8e26b83ef50b3fddfbc4a68f5f3cd18deaf8bd196a0197a11b627f123",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eb547ff6f05f0f42",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Leasing Manager' and 'Commercial Property Manager' are both at 11-9141.00; Tasks 7219, 7225 and 7231 cover showing, negotiating and marketing space, so ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-eb5d057f882b9502",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "11-3031.00 Task 21312 names risk and insurance departments and no task names claims; 13-1031.00 is the staff supervised, not the manager, so related with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

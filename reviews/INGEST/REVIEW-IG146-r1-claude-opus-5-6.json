@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG146-INGEST-REVIEW-R1",
+ "ingestBatch": "IG146",
+ "record": {
+  "file": "scope/ingest/IG146.json",
+  "sha256": "cbe239bab5b8f96eecf7827cef7e116781415d1b75de5b0eb18c2686ac253a9f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a044e4e9156076d0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-4021.00 alone holds 'Dispute Resolution Analyst', 'Dispute Specialist' and 'Chargeback Specialist'; scheme rules and liability decisions are not in its 17 tasks."
+  },
+  {
+   "id": "PW-DISC-a0800997eb2fed3f",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "'Notary Public' occurs once, in residual 43-9199.00 without tasks, so NEEDS_REVIEW is required; the common-law and civil-law question is properly raised."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

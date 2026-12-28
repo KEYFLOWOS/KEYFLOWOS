@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG218-INGEST-REVIEW-R1",
+ "ingestBatch": "IG218",
+ "record": {
+  "file": "scope/ingest/IG218.json",
+  "sha256": "b8e18d15d178a81fc21489f19367b758f829452cbfcc4dfe45553bceca63f681",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c5aea93ad8f3d0cd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Pipeline Construction Inspector' supports 47-4011.00 and field inspection fits better than the product testers of 51-9061.00, where 'Pipe Line Inspector' is also listed; corrosion and in-line data are not tasks."
+  },
+  {
+   "id": "PW-DISC-c5b2bc81c9fd0833",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Family Member Caretaker' and 'Guardian Family Member' are listed at 31-1122.00, which supports the code; an unpaid relative is still related, not a kind of paid aide."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pipeline inspector: 'Pipe Line Inspector' is listed at 51-9061.00 (job_titles.csv:44642) and is not disclosed; the evidence implies the construction title is the only one.",
+   "fix": "Disclose it and say why 47-4011.00 is kept."
+  },
+  {
+   "severity": "note",
+   "text": "Unpaid family caregiver: 'Family Member Caretaker' (18264) and 'Guardian Family Member' (18267) are in the chosen code and are not cited.",
+   "fix": "Add them as support."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

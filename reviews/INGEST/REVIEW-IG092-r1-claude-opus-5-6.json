@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG092-INGEST-REVIEW-R1",
+ "ingestBatch": "IG092",
+ "record": {
+  "file": "scope/ingest/IG092.json",
+  "sha256": "94a4c6d34f9f43cd988e1d054bd970b51a7d1655ab2a753cf6caeb7fece2cea0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2b4156a9dc79bcf2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Verbatim under 53-7062.04, whose first task is sorting recyclables; the other home is a coordinators' code, so rejecting the wider 53-7062.00 and aliasing is right."
+  },
+  {
+   "id": "PW-DISC-2b860b74dd6da10b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The title is word for word under 41-2022.00 only and its 19 tasks cover identifying, ordering and selling parts; exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG291-INGEST-REVIEW-R1",
+ "ingestBatch": "IG291",
+ "record": {
+  "file": "scope/ingest/IG291.json",
+  "sha256": "fe25b0d983841098a09d8026f1247039fa0de74983119963ce00330f44caad83",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-e1b5f11b3b54f2d3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Ramp Agent' is under 53-7062.00 and 53-2022.00; moving luggage and cargo (10781, 10782) decides the code, while marshalling, chocks and pushback are unstated."
+  },
+  {
+   "id": "PW-DISC-e1d35e547376a84c",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "An IT-only code was used for a non-IT project role: certified 13-1082.00 Project Management Specialists covers projects of any product or service with the same tasks and no computer scope."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Translation project manager: wrong code. The record itself says 15-1299.09 'runs computer projects' and so calls the match only related. 13-1082.00 Project Management Specialists (certified) is defined as coordinating schedule, procurement, staffing and budget 'of a product or service on a per project basis' with client contact, and has 21463 client requirements, 21468 selecting vendors, 21473 scheduling to deadlines, 21474 estimates and 21481 deliverables to clients. It is not mentioned. IG112 Construction scheduler already uses it.",
+   "fix": "Set onetCode 13-1082.00 Project Management Specialists, relation narrower, keep NEEDS_DOSSIER with aliasRefused naming linguist selection, term bases and translation memory, and second-linguist checks."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

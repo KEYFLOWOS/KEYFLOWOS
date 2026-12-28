@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG084-INGEST-REVIEW-R1",
+ "ingestBatch": "IG084",
+ "record": {
+  "file": "scope/ingest/IG084.json",
+  "sha256": "0f35b4863c97ade0e1f3d234b7900638ea34b5c4505095493a37d58b91b311b3",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-27ef8ab6d945f36e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Echocardiography Technician' is verbatim under 29-2032.00, though the only technician task naming echocardiograms (4132) is in 29-2031.00; the dossier that joins both is right."
+  },
+  {
+   "id": "PW-DISC-2823e3407cdf34f9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Verbatim under 15-1211.00 and 13-1111.00 only; tasks 3473 and 3475 fit a software roll-out, and the two-way title justifies the dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Echocardiography technician: 'exact' rests on the verbatim title only. In content the label covers one organ of the sonographers' code, as aliasRefused itself says ('leave out scans of other organs').",
+   "fix": "In the dossier treat the scope as narrower than 29-2032.00."
+  },
+  {
+   "severity": "note",
+   "text": "Echocardiography technician: the four tasks quoted (4132, 4144, 4142, 4133) are all from 29-2031.00, the rejected draft code, and none is from the chosen 29-2032.00; the evidence does not say so beside the quotes.",
+   "fix": "Label them as 29-2031.00 tasks and add the anchor's own, such as 432, 435 and 436."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

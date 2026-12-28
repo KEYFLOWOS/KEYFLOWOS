@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG326-INGEST-REVIEW-R1",
+ "ingestBatch": "IG326",
+ "record": {
+  "file": "scope/ingest/IG326.json",
+  "sha256": "15d20695e0f35c5cbc4fab5234d52d9b8018e258221d7d4f96cac36cc493e116",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f2bf683da9f3d8f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Editors' Task 1790 recommends manuscripts to the publisher, showing it is a different role; 'Publisher' is otherwise residual or desktop publishing, so related holds."
+  },
+  {
+   "id": "PW-DISC-f3341b48c65dfb5b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Wildlife Rehabilitator' is at 39-2021.00 and 33-9011.00; Task 5077 (treating injured animals) favours the first, and release and wild-animal handling are missing, so the dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wildlife rehabilitator: aliasRefused says the title is under two or more other non-residual codes, but there is only one other, 33-9011.00. The refusal still stands on the missing wild-animal and release duties.",
+   "fix": "Drop the MULTI sentence and rest the refusal on the duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

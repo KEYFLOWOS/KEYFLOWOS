@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG007-INGEST-REVIEW-R1",
+ "ingestBatch": "IG007",
+ "record": {
+  "file": "scope/ingest/IG007.json",
+  "sha256": "415c6dccdc471f026f16915df70dc46e274facbc27ace38aa4c245d20c33b97e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-031028096ae3d0ca",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Matching appropriations (3397) and testifying to fund-granting authorities (3406) are already public-sector budget work, so narrower alias is right."
+  },
+  {
+   "id": "PW-DISC-032107025015443b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Read all 12 dispatcher tasks: daily run schedules (2727) but no design of standing routes; 13-1081.00 is wider supply chain work. 'Route Manager' (53-1043.00) is a supervisor, not a better code."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

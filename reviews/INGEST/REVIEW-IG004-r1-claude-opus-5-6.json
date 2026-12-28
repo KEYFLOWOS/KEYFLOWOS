@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG004-INGEST-REVIEW-R1",
+ "ingestBatch": "IG004",
+ "record": {
+  "file": "scope/ingest/IG004.json",
+  "sha256": "f083567191a8775e713db57a5fe0fe2b79c66baa10b312b95ee5b438203f724e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-019ac0f3d184ca1e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Title form 'Financial Crimes Investigator' is under three codes and 13-2099.04 is the best on tasks (16056, 16045); two other non-residual codes justify refusing the alias."
+  },
+  {
+   "id": "PW-DISC-021d22c2c857e8bf",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Gathering, authenticating, interpreting and publishing (Tasks 3718, 3717, 3722, 3727) are the entire job; the assistant title in 19-4061.00 is a different post."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG244-INGEST-REVIEW-R1",
+ "ingestBatch": "IG244",
+ "record": {
+  "file": "scope/ingest/IG244.json",
+  "sha256": "f9032270382bd1d86a24853482a4f327d3479c6ce5edb7b6a9a5cd44664a9cc1",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d077b2f494fa6cb2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No O*NET title or task was found for moderating posted content; 43-4051.00 only shares complaint review (2585), so related with a dossier is honest."
+  },
+  {
+   "id": "PW-DISC-d0e8f113d93953d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Revenue Manager' is under 11-9081.00 and 11-1021.00 only; the hotel qualifier settles Lodging Managers, and demand forecasting and daily pricing are not in its 24 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

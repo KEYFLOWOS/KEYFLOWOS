@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG090-INGEST-REVIEW-R1",
+ "ingestBatch": "IG090",
+ "record": {
+  "file": "scope/ingest/IG090.json",
+  "sha256": "a1c9116f6e99b605a35a946d977c1a91c1bc4291fb5a09f40b851c7f77fc3c97",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2ae7ca9fda22f84a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Executive Recruiter' and 'Headhunter' are under 13-1071.00 only, and searching, interviewing and referring (18865, 18862, 18871) are the job, so a narrower alias holds."
+  },
+  {
+   "id": "PW-DISC-2b0dd530c0ee82e0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Searched insolvency, bankruptcy, liquidator and creditor: only a judge and a sales title exist, and no accountant task winds up a company, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

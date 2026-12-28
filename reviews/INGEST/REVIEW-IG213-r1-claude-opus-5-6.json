@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG213-INGEST-REVIEW-R1",
+ "ingestBatch": "IG213",
+ "record": {
+  "file": "scope/ingest/IG213.json",
+  "sha256": "57fbf7913200235eb636852f49adbdbdac24615b15cfabe4e4ce9a8e899ed157",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c2c58b5e3613fae9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Claims Coordinator' is only in 43-9041.00; none of its 25 tasks covers surge planning, deploying adjusters or reinsurer totals."
+  },
+  {
+   "id": "PW-DISC-c30fa833e5203698",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Gas Meter Mechanic' and 'Gas Meter Prover' are only in 49-9012.00; installing, proving, dismantling and turning on meters are tasks 11784, 11790, 11788 and 11774."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

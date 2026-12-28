@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG061-INGEST-REVIEW-R1",
+ "ingestBatch": "IG061",
+ "record": {
+  "file": "scope/ingest/IG061.json",
+  "sha256": "4f541737843e30d306243391780b72b21fb62b0406969813d3038f4f17a93d45",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1db4dd8e53a49663",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title sits under 15-1232.00 and also 15-1253.00 and 17-2072.01; user support is the plain reading, and refusing the alias for the three-way title is sound."
+  },
+  {
+   "id": "PW-DISC-1dc4542fcc63367e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Read the 14 calibration tasks: 22100 is the only one measuring parts, and 'Metrology Technician' itself is under 49-2093/49-2094, so a narrower dossier under calibration (the metrology calibration title) is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG121-INGEST-REVIEW-R1",
+ "ingestBatch": "IG121",
+ "record": {
+  "file": "scope/ingest/IG121.json",
+  "sha256": "4592121466bc461fe1e37f065111a78821362d60b06a292196ec8d5a7e86ad36",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-380738a21c3d8984",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "11-9032.00 runs schools and, as the record itself says, has no abuse or protection task; 21-1021.00 (certified) has Task 243 on child abuse, Task 250 liaison with protective services and referral Task 245, lists 'Child Protection Specialist', and is the pinned LC-D69 anchor of 'Safeguarding officer'."
+  },
+  {
+   "id": "PW-DISC-389bf0ec04903032",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No accessibility title exists outside lift installers; 15-1255.00 is the only occupation whose definition names accessibility standards and Task 21703 names accessibility as a legal point, so related plus dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Safeguarding lead: wrong code. 11-9032.00 (school administrators) has no protection task, as the evidence itself states. 21-1021.00 has Tasks 243 (child abuse), 250 (liaison with protective services) and 245 (referral), lists 'Child Protection Specialist' (job_titles.csv:10267), is certified, and is the pinned LC-D69 anchor of the sister label 'Safeguarding officer'.",
+   "fix": "Set onetCode 21-1021.00 Child, Family, and School Social Workers, relation related, NEEDS_DOSSIER; candidate 11-9032.00 REJECTED; quote Tasks 243, 250, 245 and 239, and keep the adult-at-risk and staff-training duties for the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

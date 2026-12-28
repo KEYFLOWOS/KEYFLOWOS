@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG177-INGEST-REVIEW-R1",
+ "ingestBatch": "IG177",
+ "record": {
+  "file": "scope/ingest/IG177.json",
+  "sha256": "b59de1abb343a7911212edb8e77dfbbe96c7fedadfddaf6537462e3650ed1df7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b2fab5de0ff13263",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No connections title exists apart from general utility clerks; order-taking and charges (18565, 2583) overlap with 43-4051.00, network checks and meters do not."
+  },
+  {
+   "id": "PW-DISC-b313388ae00efd79",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "29-2034.00 holds the CT titles and its definition names CAT scans; scan sequences (22810) and contrast (22826) are tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

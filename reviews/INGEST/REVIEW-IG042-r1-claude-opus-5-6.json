@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG042-INGEST-REVIEW-R1",
+ "ingestBatch": "IG042",
+ "record": {
+  "file": "scope/ingest/IG042.json",
+  "sha256": "9281c52298a7ff549b74fcb21958f5183728c0b041608481da6dd828f1291897",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-13b1837b1668e9f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Casework tasks 3753, 3759 and 3770 are the nearest; none of the 19 names abuse monitoring or advocacy with authorities, so related is right."
+  },
+  {
+   "id": "PW-DISC-13fb4a67b44325e4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title is also under 43-9021.00 and 25-4011.00, two non-residual codes; filing and retrieval (2597, 20630) make 43-4071.00 the right anchor."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG227-INGEST-REVIEW-R1",
+ "ingestBatch": "IG227",
+ "record": {
+  "file": "scope/ingest/IG227.json",
+  "sha256": "74b084c7ee5bd12cddc0d79bb71c2754cb76a8facbd395618526b54b52b09cb7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c900e68840effc20",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No street performer title exists and 'Juggler' is in residual 27-2099.00; live performance task 22574 makes Musicians and Singers a fair related code."
+  },
+  {
+   "id": "PW-DISC-c9c0fbb97cbfe9f7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Event planning, contracts, registration and accounts are tasks 1214, 1219, 1224 and 1217; costumes, instalments and the parade are not, so related stands."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Carnival band administrator: registering participants is task 1224 and security and catering are task 1214, though all are listed as the label's own work.",
+   "fix": "Quote 1224 and keep costumes, instalments, competition entry and the parade."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

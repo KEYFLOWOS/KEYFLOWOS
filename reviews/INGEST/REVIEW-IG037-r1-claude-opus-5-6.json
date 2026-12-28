@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG037-INGEST-REVIEW-R1",
+ "ingestBatch": "IG037",
+ "record": {
+  "file": "scope/ingest/IG037.json",
+  "sha256": "67488f05130876f87e6fdd1d4153d63fd14533b8ef244a6c242e311287b67dd8",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-10dc1025daac9be8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 29-2036.00 as a reported title; dose calculation and treatment planning (22833, 22838) are there, while 29-1124.00 delivers treatment."
+  },
+  {
+   "id": "PW-DISC-10ddc5e26ec066f4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Ramp Agent' is here; the definition says luggage but none of the 13 tasks names aircraft or baggage, so aircraft handling is the label's own work."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

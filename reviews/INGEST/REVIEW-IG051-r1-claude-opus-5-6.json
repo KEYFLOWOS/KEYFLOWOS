@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG051-INGEST-REVIEW-R1",
+ "ingestBatch": "IG051",
+ "record": {
+  "file": "scope/ingest/IG051.json",
+  "sha256": "0ac0116f31efb48da448ebb571a993788ef368ed6bc765daa0114fad6788e8de",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-19db7131117e5a70",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Power System Dispatcher' and 'Distribution Operator' are here; switching orders, flow control and emergencies (12300, 12304, 12299) cover the job."
+  },
+  {
+   "id": "PW-DISC-19ee26822fe967cb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title is also under 11-3071.00 and 27-2012.05, two non-residual codes, so the ambiguity rule applies; 11-1021.00 is the right anchor."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

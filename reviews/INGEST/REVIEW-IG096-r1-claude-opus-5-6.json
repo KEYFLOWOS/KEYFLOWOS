@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG096-INGEST-REVIEW-R1",
+ "ingestBatch": "IG096",
+ "record": {
+  "file": "scope/ingest/IG096.json",
+  "sha256": "c83b8eb7c169a433d8cb0d0e27fe3b31a18890549017f5cf661fcaeb2a3da56f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2d0cea816304353b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Pool cleaner titles are with the janitors, whose work lacks water testing; tasks 928, 925 and 18585 match pool water care but not bathers, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-2d1525c953cb0f74",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "A farmer who runs the holding is 11-9013.00; breeding, brood stock, milking and selling are in tasks 21382, 21384, 21397 and 21383, so the narrower alias holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Goat farmer: the reasoning 'its goat title is a worker, so the farmer is this code' is weak, because O*NET also puts 'Livestock Farmer' and 'Dairy Farmer' only under the workers' code 45-2093.00 (job_titles.csv:27288, 27218).",
+   "fix": "Rest the choice on the code's description and tasks (running the holding, selling, records), not on the title list."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG186-INGEST-REVIEW-R1",
+ "ingestBatch": "IG186",
+ "record": {
+  "file": "scope/ingest/IG186.json",
+  "sha256": "217d663552178956e440d54a31e0f6608844c40bdf79544f9473e64d060c6e20",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b72c58a96badc6f1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Code name and reported title at 13-2041.00; the other listing, 43-4041.00, is clerks; ratio analysis and risk reports are tasks 1255 and 1251."
+  },
+  {
+   "id": "PW-DISC-b736d4c0d62ed48a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Home Care Aide' is reported in both 31-1122.00 and 31-1121.00; the label does not claim health care, and personal care, housework and records (2370, 2372, 2371) are stated, so Personal Care Aides is the better pick."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

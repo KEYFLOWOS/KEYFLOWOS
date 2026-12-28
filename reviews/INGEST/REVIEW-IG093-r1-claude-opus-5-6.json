@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG093-INGEST-REVIEW-R1",
+ "ingestBatch": "IG093",
+ "record": {
+  "file": "scope/ingest/IG093.json",
+  "sha256": "e37ba95b6da9ff5c17f62d72657ad1782437a50d08f6851bf1c69f178eadc3ff",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-2b92a98aca62e5fa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Groundskeeper' is under 37-3011.00 and Task 9605 covers turf fields, but rolling, creases and covers are in no task, so narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-2bbbb6809098d748",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "51-9021.00 is a factory crushing code; a quarry is a surface mine, and 47-5022.00 (certified) digs, breaks and loads rock and gravel at the pit and holds 'Pit Operator'."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Quarry operator: wrong anchor. The evidence admits that 51-9021.00 has none of the drilling, breaking out or loading, and its two quoted titles are not in that code: 'Quarry Plant Crusher Operator' is under 47-5041.00 and 'Quarry Worker' under 47-5051.00 (Rock Splitters, Quarry), which the record does not say. 47-5022.00 Excavating and Loading Machine and Dragline Operators, Surface Mining works 'at surface mining site ... to excavate and load loose materials', with Task 12777 (power shovels, scraper loaders), 12781 (breaking rock) and 12785 (levels of rock or gravel), and lists 'Pit Operator' (job_titles.csv:30523). It is certified now.",
+   "fix": "Set onetCode 47-5022.00 with its exact title, relation broader (crushing and drilling lie outside it), NEEDS_DOSSIER, draft verdict REJECTED; name 47-5051.00 and 51-9021.00 as the splitting and crushing parts."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

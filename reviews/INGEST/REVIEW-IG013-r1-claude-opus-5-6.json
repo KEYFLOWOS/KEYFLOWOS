@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG013-INGEST-REVIEW-R1",
+ "ingestBatch": "IG013",
+ "record": {
+  "file": "scope/ingest/IG013.json",
+  "sha256": "3f96b9ca9a6a224f7a5b90b9dbf35eaaeec7a1499f1f26c6f14419dab319a7aa",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-05ec67ca6e5b3188",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported title in 27-3092.00 with verbatim recording and transcripts (8655, 8656); the only other listing, 43-9022.00, is typing."
+  },
+  {
+   "id": "PW-DISC-065ab7b43306e2ed",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Support Worker' is under 21-1093.00 and its tasks name client support but no crisis response; the psychiatric technician overlap is real, so a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mental health support worker: evidence omits 31-1133.00 Psychiatric Aides, where 'Mental Health Worker (MHW)' is incumbent-reported (job_titles.csv:18405).",
+   "fix": "Add 31-1133.00 to the codes the dossier must weigh."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG283-INGEST-REVIEW-R1",
+ "ingestBatch": "IG283",
+ "record": {
+  "file": "scope/ingest/IG283.json",
+  "sha256": "c1511df2f1897b50d6f79a81fc4c9ad8961c0253e7f18425189f1a37ad2482fa",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-df27287b8d2b3a12",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The title is listed for several levels, including 25-2058.00 as 'SPED Teacher (Special Education Teacher)'; the level is unstated, so exact with dossier is right."
+  },
+  {
+   "id": "PW-DISC-df585d04b51ecf74",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Fish Inspector' and Task 14846 (inspect fish operations) place it under 45-2011.00; sea patrol, licences and catch limits are not among its 22 tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Special education teacher: the evidence says the title is under 25-2051.00 and 25-2059.00, leaving the reader to think the chosen code lacks it; it is also listed as 'SPED Teacher (Special Education Teacher)' under 25-2058.00 and 25-2055.00.",
+   "fix": "Add those listings; they are the actual support for 25-2058.00 as exact."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

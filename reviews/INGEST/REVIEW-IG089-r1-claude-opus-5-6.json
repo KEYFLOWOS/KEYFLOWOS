@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG089-INGEST-REVIEW-R1",
+ "ingestBatch": "IG089",
+ "record": {
+  "file": "scope/ingest/IG089.json",
+  "sha256": "70ee9370477534ae471c578d421e00760d172fea2a009c72a3c8c9609d7bf589",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2a43fe723199dd82",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Water Distribution Operator' is under 51-8031.00, so the network link is real, but no task there finds leaks; the plumbers' Task 23472 tests indoor pipes, so related with a dossier is acceptable."
+  },
+  {
+   "id": "PW-DISC-2ab1f6f810a3c318",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the singular of the 29-9099.01 title and does not say nurse; its 36 tasks cover pregnancy, birth and aftercare, so rejecting 29-1161.00 and the alias are right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Water network leak detection technician: 'Leak Detection Engineer' is not the nearest title. 'Leak Detector' and 'Leak Inspector' are under 51-9061.00 (job_titles.csv:44493, 44495) and 'Water Distribution Operator' is under the anchor (job_titles.csv:42147).",
+   "fix": "Cite 'Water Distribution Operator' as support for the code and mention the inspectors' titles as rejected."
+  },
+  {
+   "severity": "note",
+   "text": "Midwife: 'Direct-Entry Midwife' is also listed under 29-1161.00 (job_titles.csv:16640), so the title is not only 'joined to nurse' there.",
+   "fix": "Correct the sentence; the choice of code does not change."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

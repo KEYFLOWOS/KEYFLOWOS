@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG269-INGEST-REVIEW-R1",
+ "ingestBatch": "IG269",
+ "record": {
+  "file": "scope/ingest/IG269.json",
+  "sha256": "20327d2275e0b6f0cbf3566eec32fa3e3701147b14a25871c852c6695b3af76c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-db0f53dcda55c126",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Four listings confirmed at three levels plus self-enrichment; 25-2032.00 is the secondary code that carries the title, so exact with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-db20d1a5865eb62c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "29-1223.00 is Psychiatrists; diagnosis, medication and care plans (1827, 1828, 1832) are the whole job."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG341-INGEST-REVIEW-R1",
+ "ingestBatch": "IG341",
+ "record": {
+  "file": "scope/ingest/IG341.json",
+  "sha256": "9ec786d99680f79063cd9c94e5be372b68197dbb137cc2b5861c12aa674b439e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f90f3f0591f10963",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'NDT Technician' is incumbent-reported at 17-3029.01; Tasks 16622, 16618, 16623 and 16625 cover ultrasonic, radiographic, calibration and reports, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f97b51fcb24072b3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Shellfish Manager' is at 11-9013.00 only; its fish tasks (21372, 21373) are hatchery and stocking work, not beds, tides or shellfish safety, so the dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

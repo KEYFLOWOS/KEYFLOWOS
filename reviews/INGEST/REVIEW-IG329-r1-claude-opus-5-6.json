@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG329-INGEST-REVIEW-R1",
+ "ingestBatch": "IG329",
+ "record": {
+  "file": "scope/ingest/IG329.json",
+  "sha256": "1a0e80bad05b8d540538617032d5dc2045db0ba9bffb76e849359392f6854a69",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f485f6ce668e7cbf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Security Officer' is reported at 33-9032.00; Tasks 2131, 2133 and 2139 cover patrol, access and screening but none names ports, vessels or cargo, so the dossier holds."
+  },
+  {
+   "id": "PW-DISC-f4cc788c79e5915e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 6453 names on-the-job classes at 25-1194.00 but no task covers apprentices, employers or logbooks; narrower with a dossier is fair."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

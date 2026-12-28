@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG193-INGEST-REVIEW-R1",
+ "ingestBatch": "IG193",
+ "record": {
+  "file": "scope/ingest/IG193.json",
+  "sha256": "aeb3059782045cb037785c960f1078496a34628cd76bb389852cee6c2428652c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bb223f223e74d1e0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Maintenance Scheduler' is also listed at 43-5061.00, which supports the code; no task covers a shutdown, critical path or contractors, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-bb28c53c96f6ef73",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "'Fish Net Maker' is only in 51-6099.00; that code has no tasks and no certificate now, so NEEDS_REVIEW is the correct method."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Turnaround planner: evidence says the ship's engineer title is the only near one, but 'Maintenance Scheduler' is in the chosen code (job_titles.csv:25379).",
+   "fix": "Add it as support for 43-5061.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

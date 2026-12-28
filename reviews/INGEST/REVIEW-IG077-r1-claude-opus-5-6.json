@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG077-INGEST-REVIEW-R1",
+ "ingestBatch": "IG077",
+ "record": {
+  "file": "scope/ingest/IG077.json",
+  "sha256": "883c4893cb5ce3a3e6e70f7fc7677f38f906ea7d09516ec541064bd2c8b5b318",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-250d0634de748a5c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Animal Health Technician' is under three codes and the 28 tasks are clinic and laboratory work with no herd or outbreak duty, so narrower with a dossier is a fair call."
+  },
+  {
+   "id": "PW-DISC-252b69464c1b2df7",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Both coordinator titles are under 39-9032.00 only and tasks 2381, 21010, 2385 and 2395 cover planning, leading and welcoming guests; narrower alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

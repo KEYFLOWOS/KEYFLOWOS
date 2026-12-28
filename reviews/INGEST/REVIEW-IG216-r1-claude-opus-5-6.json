@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG216-INGEST-REVIEW-R1",
+ "ingestBatch": "IG216",
+ "record": {
+  "file": "scope/ingest/IG216.json",
+  "sha256": "f5f264cc7971f790db197d3be50bf62a966af5821fd3eae94ba972a0d55f482f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c44417e602e93449",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Tour Guide' is only in 39-7011.00 and guiding is covered; agreements with residents, hosts and income sharing are not in its 19 tasks."
+  },
+  {
+   "id": "PW-DISC-c477b2766f66fdbd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in four non-residual codes as stated; design, server and security tasks make 15-1299.08 the best of them, and the ambiguity rule gives a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

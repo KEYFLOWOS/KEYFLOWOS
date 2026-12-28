@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG302-INGEST-REVIEW-R1",
+ "ingestBatch": "IG302",
+ "record": {
+  "file": "scope/ingest/IG302.json",
+  "sha256": "b07911bc46d5257e63fb8a35fb9610855765591b40cf782c4fa039bc25a4a2db",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e780e91cd41960df",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1081.00 holds Logistics Clerk, Specialist and Technician; none of its 22 tasks matches military, defence or food supply, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-e7d3c94dd1a4796d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Scene Painter' and 'Scenic Artist' both sit only under 27-1013.00; no task there mentions theatre or stage work, so exact by title with a dossier is sound."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

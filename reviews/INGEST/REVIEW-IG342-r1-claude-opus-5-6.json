@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG342-INGEST-REVIEW-R1",
+ "ingestBatch": "IG342",
+ "record": {
+  "file": "scope/ingest/IG342.json",
+  "sha256": "ea52666be48918297c0e91ad29ba4e3e672ad893702c928c0631762f851e172c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f9aac8c5eba4b427",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Caterer' is listed only at 35-2021.00, but no task there covers prices, menu planning, events or running a business, so the alias refusal is right."
+  },
+  {
+   "id": "PW-DISC-f9f7628e3f2c5e2f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Airline Ticket Agent' is only at 43-4181.00; Tasks 9750, 9753 and 9751 cover booking, issuing tickets and payment, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

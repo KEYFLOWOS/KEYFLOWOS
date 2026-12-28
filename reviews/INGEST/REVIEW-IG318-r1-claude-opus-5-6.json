@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG318-INGEST-REVIEW-R1",
+ "ingestBatch": "IG318",
+ "record": {
+  "file": "scope/ingest/IG318.json",
+  "sha256": "3a3c3bd3bbc9131368f8c691709239714ab030599099b3f80cc0c5e6ab63795f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eeef78737167033a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "A spelling variant of the code title at 29-1211.00; Tasks 7753, 7754 and 7760 are giving, monitoring and coordinating anaesthesia, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-eef0d9ee65812331",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No athletic equipment title exists outside residual codes; 29-9091.00 touches gear in Tasks 4236 and 4238 while being mainly injury care, so related is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Athletic equipment technician: Task 4238 (maintaining equipment, stocking supplies) is the closest task and is not cited, although the record says no task names stores.",
+   "fix": "Cite Task 4238 and reword the claim."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

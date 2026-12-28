@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG223-INGEST-REVIEW-R1",
+ "ingestBatch": "IG223",
+ "record": {
+  "file": "scope/ingest/IG223.json",
+  "sha256": "0e57a23a01d547bbe7ad05bbb7e371689000c483f90afc4c048947abfdb7ed3a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-c70d32470d106ef0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in three non-residual codes as stated; product inspection tasks 12474 and 12480 make 51-9061.00 right and the ambiguity rule gives a dossier."
+  },
+  {
+   "id": "PW-DISC-c71885fcd012e23d",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "'Bond Trader' and 'Bond Broker' are listed only at 41-3031.00, the same job by another name; pricing, positions, bonds and hedging are tasks 23220, 23193, 23196 and 23207, so refusing ALIAS rests on a false claim."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Fixed income trader: the evidence says the fixed income titles are managers and analysts, but 'Bond Trader' (job_titles.csv:22623) and 'Bond Broker' (22622) are listed only in the chosen code. The refused duties are largely tasks: bids and offers (23192), pricing (23220), positions (23193, 23198), bonds (23196), hedge strategies (23207) and price factors (23208).",
+   "fix": "Change proposedMethod to ALIAS, keep 41-3031.00 and narrower, cite 'Bond Trader' and the tasks above, and remove aliasRefused."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

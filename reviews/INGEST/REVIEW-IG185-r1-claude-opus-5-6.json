@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG185-INGEST-REVIEW-R1",
+ "ingestBatch": "IG185",
+ "record": {
+  "file": "scope/ingest/IG185.json",
+  "sha256": "6611a8bb89cb99342b5c20a0fed847ba376cc8fc2074cccc0d5420c9982d7ec4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b6b3b40496c3cc94",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "17-2141.00 has the building cooling, ventilation and heat-loss tasks (19628, 19627); no task covers lifts, lighting, drainage or fire systems, so narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-b6d20cbed95bcede",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Early Childhood Education Director' and 'Childcare Center Director' are in 11-9031.00; staffing, budget, parents and compliance are all tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG345-INGEST-REVIEW-R1",
+ "ingestBatch": "IG345",
+ "record": {
+  "file": "scope/ingest/IG345.json",
+  "sha256": "23b57d9ea5825788bb0cb8ef1a35c5a1989e5cb08669b97c306a413ae5b8bd28",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-faa362c420e9f00f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Station Master' is at 11-3071.00 only; no task there names passengers, trains or stations, so narrower by title with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-fab7cff67dd64f5e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "31-9097.00 has donor tasks (19390, 19388, 19394) but nothing on recruiting donors or organising drives, so related with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Blood donor services coordinator: the own-duty list includes who may give blood and care when a donor faints, but 31-9097.00 has these in Tasks 19388 and 19390.",
+   "fix": "Remove these two from the own duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

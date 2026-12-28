@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG196-INGEST-REVIEW-R1",
+ "ingestBatch": "IG196",
+ "record": {
+  "file": "scope/ingest/IG196.json",
+  "sha256": "bad0ae209ba4bb5d1042747ae1f2c9fe59858283ddf19147b2eec79f0b94bb30",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bcd58d6f594b9e40",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "19-4012.00 has the insect title and a survey task (5538), but its core is field work with farm machines; general laboratory and specimen work in 19-4021.00 fits a label not tied to farming."
+  },
+  {
+   "id": "PW-DISC-bd156e0a3f95d4ef",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Marketplace Manager' is only in 13-1199.06; none of the 34 tasks covers other sellers, payouts or seller approval (checked)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Entomology technician: evidence does not say that 19-4012.00 also has the task 'Conduct insect or plant disease surveys' (5538).",
+   "fix": "Quote it when rejecting 19-4012.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

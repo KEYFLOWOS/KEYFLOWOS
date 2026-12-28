@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG306-INGEST-REVIEW-R1",
+ "ingestBatch": "IG306",
+ "record": {
+  "file": "scope/ingest/IG306.json",
+  "sha256": "3087f74b5095aed8854b89734c8212b3540b771866a5157c67e17a16bb280e11",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ea3e51089c40c82b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No circular-economy title exists; 13-1199.05 touches waste only as data and indicators (15978, 15980), not reuse or take-back, so related is right."
+  },
+  {
+   "id": "PW-DISC-ea4bba27b6146525",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Exhibit Designer' is under 27-1027.00 only, and Tasks 9284, 9294 and 9291 take the job from choosing objects to checking the installed exhibit; exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

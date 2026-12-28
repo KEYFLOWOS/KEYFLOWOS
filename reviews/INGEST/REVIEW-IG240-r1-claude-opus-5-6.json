@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG240-INGEST-REVIEW-R1",
+ "ingestBatch": "IG240",
+ "record": {
+  "file": "scope/ingest/IG240.json",
+  "sha256": "a75830da0cc203bd2c4bd154c385eca2dd62349400149334176ddd377644c504",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cde1c9386d2ad701",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British spelling of the 51-9071.00 name; making, setting, repair, polishing and grading stones are tasks 23622, 23620, 23623, 23624 and 23635."
+  },
+  {
+   "id": "PW-DISC-cde7f776b996cfa2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Shelter Advocate' is at 21-1093.00 besides a residual code; overnight intake, beds and overdose response are not in its 19 tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Homeless shelter worker: house rules (3762), overseeing residents (3758) and locating housing for displaced people (3770) are partly in the anchor but are refused as own duties or not quoted.",
+   "fix": "Quote them and rest the refusal on night intake, beds and meals, conflict and overdose."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

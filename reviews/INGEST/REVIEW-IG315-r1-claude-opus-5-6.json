@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG315-INGEST-REVIEW-R1",
+ "ingestBatch": "IG315",
+ "record": {
+  "file": "scope/ingest/IG315.json",
+  "sha256": "eab417ad760d28a22af8b844b94dd38fd5fd90e09f584b72e9282c7788a9d13f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eddee8edf9206fa9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Ceramic Artist' is incumbent-reported at 27-1012.00, whose definition names pottery; Tasks 9247, 9248 and 9251 cover shaping and finishing, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-ee01a47671596c34",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Appraisal (7632), classification (7631), access policy (7637) and reference (7633) at 25-4011.00 cover state records; only the employer differs, so narrower ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG355-INGEST-REVIEW-R1",
+ "ingestBatch": "IG355",
+ "record": {
+  "file": "scope/ingest/IG355.json",
+  "sha256": "12f2ef6090c5cfe6a0c0ae0ad3093fb37084c48b9af327f8a357861f8e97ec4e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fe065200d877df7f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Records Manager' is incumbent-reported at 15-1299.03, and two more non-residual codes list it; the tasks are electronic content (16234, 16239), so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-fe4b7bec97ac84f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Model Risk Manager' is at 13-2099.01 and 13-2054.00; Task 15996 verifies results with independent models but nothing covers AI, bias or drift, so the dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

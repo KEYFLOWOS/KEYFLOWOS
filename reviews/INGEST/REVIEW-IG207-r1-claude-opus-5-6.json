@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG207-INGEST-REVIEW-R1",
+ "ingestBatch": "IG207",
+ "record": {
+  "file": "scope/ingest/IG207.json",
+  "sha256": "d10bb7281b43a32b2a296903758dfcb11c20dc042e294b71bb4e98f214096889",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bff311e34b40247c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Caseworker' is in 21-1021.00 and assessment, plans and referral are tasks 235, 241 and 245; no O*NET title or anchor task names refugees."
+  },
+  {
+   "id": "PW-DISC-c00f054c9a6b0f02",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Raw Mill Operator' is listed at 51-9021.00, which supports the code; the kiln is in 51-9051.00, so neither covers the whole plant and related is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cement plant operator: 'Raw Mill Operator' (job_titles.csv:42717) in the chosen code is not cited.",
+   "fix": "Add it as support for 51-9021.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

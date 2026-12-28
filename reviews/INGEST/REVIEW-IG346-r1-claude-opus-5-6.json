@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG346-INGEST-REVIEW-R1",
+ "ingestBatch": "IG346",
+ "record": {
+  "file": "scope/ingest/IG346.json",
+  "sha256": "65b7015c2ac3a71c7226d1027de7fd3ed860b2f83402112c49cd795d1d4c9071",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-faf795c650b354f5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "49-9063.00 has tuning and dent removal (11871, 11881) but no task on making pans from drums, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-fb3e29cd44c1e918",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Insurance survey titles are scattered over 17-1022.00, 13-2054.00 and 17-2111.00; hazard evaluation (21867, 21865) makes 17-2111.00 a reasonable single anchor, with a dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Steelpan maker: the evidence misses 'Instrument Builder' at 49-9063.00 itself and 'Musical Instrument Maker' at 51-9195.00.",
+   "fix": "Add both titles; the first supports the chosen code."
+  },
+  {
+   "severity": "note",
+   "text": "Insurance risk surveyor: 'under this code only with land surveyors' reads as if 'Insurance Loss Control Surveyor' were at 17-2111.00; it is at 17-1022.00. 'Insurance Inspector' at 13-1031.00 is also missed.",
+   "fix": "Name the code of each quoted title and add 13-1031.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

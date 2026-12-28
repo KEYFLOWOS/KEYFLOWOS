@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG202-INGEST-REVIEW-R1",
+ "ingestBatch": "IG202",
+ "record": {
+  "file": "scope/ingest/IG202.json",
+  "sha256": "272870692472e7ddead47087bc552679bc8394a9695e47be9472a57474eba84b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bee55cdc87d88a8c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in three non-residual codes as stated; the programming tasks favour 15-1252.00 over game designers and animators, and no task names games."
+  },
+  {
+   "id": "PW-DISC-bee887d31acd3118",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'E-Commerce Specialist' is at 13-1199.06; descriptions and images are tasks 15734 and 15729, but product categories, attributes and supplier feeds are not."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

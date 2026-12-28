@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG194-INGEST-REVIEW-R1",
+ "ingestBatch": "IG194",
+ "record": {
+  "file": "scope/ingest/IG194.json",
+  "sha256": "8292a1aedfb2a6eda2815c2e199f6c7f5d1711cdc75d335cc604e7f76ebb26e9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bb4d0225f840a6ce",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Street Vendor' is only in 41-9091.00, which also has fruit, peanut and popcorn vendors; cooking, food safety and the permit are absent from its 12 tasks."
+  },
+  {
+   "id": "PW-DISC-bbaa7a32c1f2ce92",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Gas Utility Worker' is only in 49-9012.00, which supports the code; task 11785 hands buried pipe repairs to other crews, so mains and leak response are real extra duties."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Gas distribution technician: 'Gas Utility Worker' (job_titles.csv:32572) is only in the chosen code and is not cited, although the record says titles are spread.",
+   "fix": "Add it."
+  },
+  {
+   "severity": "note",
+   "text": "Street food vendor: 'Hot Dog Vendor' is at 35-3023.00 and 35-3041.00 and is not mentioned; buying supplies is partly task 13240.",
+   "fix": "Mention the food-service titles and drop plain buying from the refused duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

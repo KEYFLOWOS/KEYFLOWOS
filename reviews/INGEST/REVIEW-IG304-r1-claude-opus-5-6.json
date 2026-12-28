@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG304-INGEST-REVIEW-R1",
+ "ingestBatch": "IG304",
+ "record": {
+  "file": "scope/ingest/IG304.json",
+  "sha256": "a48fad3d49323990f1fbbdda1f2bd27729128dedab242b8bfea4095a1c2ee154",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e9bcbe8553d577e9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Industrial Arts Teacher' is word for word under five teaching codes at different levels; 25-2032.00 is the sensible anchor and the level ambiguity supports a dossier."
+  },
+  {
+   "id": "PW-DISC-e9be6daf5b43f8aa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Environmental Technician' is under 19-4042.00, 17-3025.00 and 19-4021.00, all non-residual; the sampling tasks fit 19-4042.00 best and the ambiguity supports a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

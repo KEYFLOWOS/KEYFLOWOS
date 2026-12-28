@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG070-INGEST-REVIEW-R1",
+ "ingestBatch": "IG070",
+ "record": {
+  "file": "scope/ingest/IG070.json",
+  "sha256": "8ffc26247737ff0ca0f7ce9710a7bb7398b525ae5444c8d4bf697109e888c80a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-213e88ec8794cce8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Mediator' is incumbent-reported under 23-1022.00 and Tasks 12993 to 12996 are the mediation work; narrower because the code also has arbitration, with no duty left over."
+  },
+  {
+   "id": "PW-DISC-2144d64513ec695e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Makeup Artist (MUA)' is under 39-5091.00 only and its tasks cover choosing, applying and removing makeup, including client instruction (14817); bridal work has its own title elsewhere."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mediator: the evidence says that arbitrators and conciliators 'decide a case'. Conciliators help parties settle and do not decide; Task 12999 (written decisions) is arbitration work.",
+   "fix": "Say 'arbitrators, who decide a case, and conciliators'."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

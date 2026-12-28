@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG014-INGEST-REVIEW-R1",
+ "ingestBatch": "IG014",
+ "record": {
+  "file": "scope/ingest/IG014.json",
+  "sha256": "54c47f636b6a2eb701e1bea295e9d09dd1d82f0f94593ddd48a641333f12895b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-06a4493d89206c5d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 21-1091.00; all 16 tasks are programme work and none covers one mother and baby at a feed, so narrower with its own clinical duties is right."
+  },
+  {
+   "id": "PW-DISC-06d3656b9071a72b",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Title is under residual 29-1229.00, which has 0 task rows and is held only in aliasCoveredIds, so NEEDS_REVIEW is the required method."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG316-INGEST-REVIEW-R1",
+ "ingestBatch": "IG316",
+ "record": {
+  "file": "scope/ingest/IG316.json",
+  "sha256": "af649b56cc17380dafa8941ac61f5d6d68133f9049c8b8f5ee303778876c0f14",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ee8c95133912925a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Well Services Operator' is at 47-5013.00; Tasks 7078, 7076 and 7085 cover cleaning out, pressure control and fishing, so the technician adds nothing of its own."
+  },
+  {
+   "id": "PW-DISC-ee9d869e17deed3e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "19-2021.00 is the right code; model coupling, checks against past climate and downscaling are not in its tasks, so a dossier is defensible, though Task 9079 should be cited (see note)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Climate modeller: the evidence leaves out the closest task, 9079 'Conduct numerical simulations of climate conditions to understand and predict global or regional weather patterns', and 19759. 'Mostly the weather forecaster' understates how much climate modelling the anchor holds.",
+   "fix": "Cite Task 9079 and limit aliasRefused to what is missing: coupled components, checks against the past, uncertainty and downscaling."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

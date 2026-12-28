@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG098-INGEST-REVIEW-R1",
+ "ingestBatch": "IG098",
+ "record": {
+  "file": "scope/ingest/IG098.json",
+  "sha256": "a462a5eb889730054f85cfb79f8f0bcd9757520f0395b5e1a7eecec91192a74d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2d99365e9899d52d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Receiving Clerk' is under 43-5071.00 only and checking, recording and routing deliveries are tasks 20276, 4739 and 20278, so the alias is right."
+  },
+  {
+   "id": "PW-DISC-2db514e34456cf59",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Confirmed verbatim under 49-3023.00, 49-3052.00 and 49-3053.00; cars are the plain meaning and the three-way title justifies a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

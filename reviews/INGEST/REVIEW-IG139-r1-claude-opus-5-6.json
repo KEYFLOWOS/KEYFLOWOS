@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG139-INGEST-REVIEW-R1",
+ "ingestBatch": "IG139",
+ "record": {
+  "file": "scope/ingest/IG139.json",
+  "sha256": "d9ba288f0156234160b3ed54d07655636c27443c5dfa9d2db36d2c340031c6c6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-90952bc60bd3c25b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title under both 25-3011.00 and 25-9031.00; the teacher-or-coach ambiguity is real, so a dossier rather than an alias is right."
+  },
+  {
+   "id": "PW-DISC-9d4328ee98977441",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title at 29-1222.00 with autopsy (17184) and testimony (17177); death certificate and scene work are coroner Tasks 8915 and 8916, so the dossier is justified."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Literacy specialist: 'planning help for those who fall behind' and 'coaching' are partly in the anchor (Task 6838 remedial programs, Task 6859 training tutors).",
+   "fix": "Rest the refusal on the two-code ambiguity."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

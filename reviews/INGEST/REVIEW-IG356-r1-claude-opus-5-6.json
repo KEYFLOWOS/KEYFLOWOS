@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG356-INGEST-REVIEW-R1",
+ "ingestBatch": "IG356",
+ "record": {
+  "file": "scope/ingest/IG356.json",
+  "sha256": "409ae04763f9670898eb80d36b81d71b7bbab5ba1f85e40d8a0894e3d1a1e00c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fe661a571cc89c75",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1081.00 Tasks 8934 and 8949 cover allocation and movement of goods; none names food or perishables, so narrower with a dossier is fair."
+  },
+  {
+   "id": "PW-DISC-fed5704441dd54cc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "25-9031.00 writes examinations and measurement tools as one part of curriculum work (22444, 22446); item trialling, statistics and equating are absent, so related holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Assessment designer: Task 22446 'Develop measurement tools to evaluate the effectiveness of instruction' is close to test design and is not cited.",
+   "fix": "Cite Task 22446 beside 22444."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

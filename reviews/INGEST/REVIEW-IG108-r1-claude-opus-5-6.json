@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG108-INGEST-REVIEW-R1",
+ "ingestBatch": "IG108",
+ "record": {
+  "file": "scope/ingest/IG108.json",
+  "sha256": "7309f455005b7882962f8225e5d827fd5574b7f9aa21df7c4c40a881e5528364",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-31e7ebd6c76b2730",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Vineyard Tender', 'Grape Picker' and 'Grape Cutter' are under 45-2092.00; pruning, spraying, irrigation and hand picking are tasks 23399, 23374 and 23372, so alias is right."
+  },
+  {
+   "id": "PW-DISC-320d1dd38b534994",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No O*NET task names voters or ballots; compared the municipal clerks' code, which is mostly court and licence paperwork, so eligibility checking in 13-1041.00 as related is acceptable."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

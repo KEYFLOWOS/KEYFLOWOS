@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG198-INGEST-REVIEW-R1",
+ "ingestBatch": "IG198",
+ "record": {
+  "file": "scope/ingest/IG198.json",
+  "sha256": "4fe8101a71fd2ad5f6f9770700c71653daa723ebda7936890987aa87d8dfd203",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bd8c655d032e5f92",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Emergency care tasks fit Paramedics and no offshore title exists; daily clinic, long holding care and hygiene checks are absent from its 13 tasks."
+  },
+  {
+   "id": "PW-DISC-bdadc16f477041fe",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Shop selling fits 41-2031.00 better than 41-3091.00, where 'Wireless Sales Specialist' sits; tariffs, credit checks and number transfer are not tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mobile phone sales adviser: signing the contract and cover for loss are partly tasks 704 (sales contracts) and 713 (insurance, financing, service contracts).",
+   "fix": "Drop them from aliasRefused; tariff, credit check, number transfer and data transfer are enough."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

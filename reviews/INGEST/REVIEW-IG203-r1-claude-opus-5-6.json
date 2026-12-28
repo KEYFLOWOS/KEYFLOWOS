@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG203-INGEST-REVIEW-R1",
+ "ingestBatch": "IG203",
+ "record": {
+  "file": "scope/ingest/IG203.json",
+  "sha256": "493b22467c0c3bea8f8e2151bc332192b36b8192b18d6c66e4e41824f5244e0f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bf22b6d6a3d3f7b2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British spelling of 'School Counselor', reported only at 21-1012.00; counselling, crisis help, referral and records are tasks."
+  },
+  {
+   "id": "PW-DISC-bf2aa63796e42e61",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Reported at 15-1231.00 and also listed at 15-1244.00 and 49-2022.00, so the ambiguity rule applies; 15-1231.00 itself has cabling and wireless tasks (18999, 18996)."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

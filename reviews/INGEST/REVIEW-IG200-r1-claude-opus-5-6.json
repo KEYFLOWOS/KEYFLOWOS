@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG200-INGEST-REVIEW-R1",
+ "ingestBatch": "IG200",
+ "record": {
+  "file": "scope/ingest/IG200.json",
+  "sha256": "57e08d330a3d9224ff3213f65f0fbf97b668a98c6ce889020222b710a6627f1c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-be7aae990128febe",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Reported at 43-5051.00; 43-9051.00 covers mail clerks outside the postal service; weighing, stamps, registration and sorting are tasks."
+  },
+  {
+   "id": "PW-DISC-be853661d7f105ab",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No insurance operations title exists; 11-1021.00 covers running departments and none of its 17 tasks names insurance (checked)."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

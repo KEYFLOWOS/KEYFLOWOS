@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG237-INGEST-REVIEW-R1",
+ "ingestBatch": "IG237",
+ "record": {
+  "file": "scope/ingest/IG237.json",
+  "sha256": "5f16cc3e059f2a77d2e2f950f2ed627c03bbeba2e8c771189c886a743dce9214",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ccab1b752d9438bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No rights or royalty title for publishing exists; negotiating and collecting under contract (12869, 12865) make 13-1011.00 a fair related code."
+  },
+  {
+   "id": "PW-DISC-cccfc53bb73ae440",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Property Underwriter' is only in 13-2053.00; condition of property, catastrophe exposure, limits and reinsurance are tasks 21045, 1263, 1265 and 1266."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

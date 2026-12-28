@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG284-INGEST-REVIEW-R1",
+ "ingestBatch": "IG284",
+ "record": {
+  "file": "scope/ingest/IG284.json",
+  "sha256": "55d10013a8878d8f98ee2827f9a3cb3194b71277dfbbc0c3429fab1f87159af4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-df885ca8c094d365",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "29-1249.00 has the title, zero task rows and only an alias certificate; 29-1243.00 is children's surgery, so an owner question like Plastic surgeon is correct."
+  },
+  {
+   "id": "PW-DISC-df89eca9a07dd1a7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No chandler title exists; 41-4012.00 shares quoting and order taking (8116, 20267), while port delivery and customs stores do not appear, so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

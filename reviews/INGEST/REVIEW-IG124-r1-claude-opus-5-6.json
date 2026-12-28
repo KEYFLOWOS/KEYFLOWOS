@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG124-INGEST-REVIEW-R1",
+ "ingestBatch": "IG124",
+ "record": {
+  "file": "scope/ingest/IG124.json",
+  "sha256": "1b30e78d9438e4488877801ef5510e322adea588f80c8b3bb23dc756e22399e6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-38e55b677601eb47",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No composting title in O*NET; 'Transfer Station Operator' under 53-7062.04 is sorting recyclables, while 51-8031.00 at least runs and monitors a biological treatment plant, so related with a dossier is defensible."
+  },
+  {
+   "id": "PW-DISC-394184954829988d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Application Developer' sits under 15-1252.00 and no title or task names no-code or low-code work; narrower with own platform duties is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

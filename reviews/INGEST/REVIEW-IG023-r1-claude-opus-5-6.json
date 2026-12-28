@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG023-INGEST-REVIEW-R1",
+ "ingestBatch": "IG023",
+ "record": {
+  "file": "scope/ingest/IG023.json",
+  "sha256": "e11c27186a3087d97b8d2e9a2d41cbeb77a9c8806893e5ca6ee97d0b01c535bf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0b951e44410958ac",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Disability Services Coordinator' is under 21-1012.00 with Tasks 5634 and 5625, a better base than 11-9033.00; exam arrangements are not among its 35 tasks."
+  },
+  {
+   "id": "PW-DISC-0bbe68d4884f4266",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Reported under both 27-4014.00 and 27-2041.00; the title joins recording work with musical direction, so broader is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG275-INGEST-REVIEW-R1",
+ "ingestBatch": "IG275",
+ "record": {
+  "file": "scope/ingest/IG275.json",
+  "sha256": "724cfda5821770bf2d2dcab18711d12c4b976f246dc60dc71ab27b3aca57e0d5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dcc8d34ec4e0e6d2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "University chairs are 11-9033.00 but no school equivalent exists; teaching code 25-2031.00 covers only the classroom half, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-dd1df687a2068237",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Production Supervisor' is an incumbent title of 51-1011.00; costume prototyping, material take-off for sections and parade-day repair are not in its 20 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

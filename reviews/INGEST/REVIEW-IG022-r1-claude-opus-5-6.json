@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG022-INGEST-REVIEW-R1",
+ "ingestBatch": "IG022",
+ "record": {
+  "file": "scope/ingest/IG022.json",
+  "sha256": "39f13d4584b1e37510cdc1afbe7c6e5842e51aedda93856bc553bfd727191e09",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0a10dd64f368bc7c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Every O*NET 'Asset Manager' title is financial; the 17 IT manager tasks have equipment purchase (981) but no register, licence or disposal work, so related holds."
+  },
+  {
+   "id": "PW-DISC-0acbf5a96ba9c79c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No outage title exists; the 14 anchor tasks cover switching (12300) and emergencies (12299) but not customer notices or restoration tracking, so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

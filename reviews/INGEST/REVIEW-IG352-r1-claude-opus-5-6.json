@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG352-INGEST-REVIEW-R1",
+ "ingestBatch": "IG352",
+ "record": {
+  "file": "scope/ingest/IG352.json",
+  "sha256": "3af6014e64540953ba291dceeb762781db0c76ca11a72b6df59b14f0d7dd4ee8",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-fce89f77d74a5e88",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "19-4012.00 is the research and laboratory helper; the inspection, sampling, labelling, certificate and enforcement duties the record lists are tasks of 45-2011.00 Agricultural Inspectors."
+  },
+  {
+   "id": "PW-DISC-fd6e249d141d3697",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "'Wig Maker' is only at residual 51-9199.00 and 51-2099.00; 51-9199.00 has 0 tasks and is alias-covered but uncertified, so NEEDS_REVIEW is correct."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Seed quality inspector: wrong code. The record says the inspector has powers in the field and the trade that the 19-4012.00 analyst lacks. Those are tasks of 45-2011.00 Agricultural Inspectors, which the evidence never considers: 14846 inspect commodities for compliance, 14849 collect samples for laboratories, 14850 enforce regulations, 14857 label, seal and issue official certificates, 14863 certify qualities and grades.",
+   "fix": "Set onetCode 45-2011.00 Agricultural Inspectors (certified), relation narrower, NEEDS_DOSSIER; keep as own duties seed purity, germination, field inspection of seed crops and lot tracing, and cite 19-4012.00 Task 20535 as the laboratory alternative."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

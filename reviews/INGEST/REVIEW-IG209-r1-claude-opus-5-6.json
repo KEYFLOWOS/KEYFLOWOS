@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG209-INGEST-REVIEW-R1",
+ "ingestBatch": "IG209",
+ "record": {
+  "file": "scope/ingest/IG209.json",
+  "sha256": "b0fc40eb3f2d8776637b24e014f53badad67752ab2e86554c095a201e3e086a1",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-c1828087d6635a2e",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "53-7062.04 Recycling and Reclamation Workers has sorting (17872), balers (17877) and sorting and grinding equipment (17879); 51-9012.00 is mostly tanks, valves and liquids."
+  },
+  {
+   "id": "PW-DISC-c1bebb7b802bea4f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Title is at 39-6011.00 and helper code 51-9198.00 only; hotel and terminal porter tasks do not cover loading aircraft, so the ambiguity and dossier are right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Recycling plant operator: 53-7062.04 Recycling and Reclamation Workers was missed. It sorts materials (17872), loads conveyors (17874), runs balers (17877), operates fiber-sorters and grinders (17879) and maintains the line (17886). The evidence instead says the nearest titles lead people and that no anchor task names recycling, which only shows the anchor 51-9012.00 is wrong.",
+   "fix": "Change onetCode to 53-7062.04 (certified now), relation narrower, NEEDS_DOSSIER for optical and magnetic sorting controls, safe clearing of jams and removing batteries; quote the five tasks."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

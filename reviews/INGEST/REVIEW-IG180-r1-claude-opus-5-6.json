@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG180-INGEST-REVIEW-R1",
+ "ingestBatch": "IG180",
+ "record": {
+  "file": "scope/ingest/IG180.json",
+  "sha256": "a801659d86e7857869e83e094a987216ac67d3eaf62003b7a2d8da0e55ac2988",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b4cbd6d0d2d2ee27",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Named in the 29-1229.01 title and a reported title there; the other two listings are residual, and Task 17076 is the job."
+  },
+  {
+   "id": "PW-DISC-b4ed9d3715c1bde8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Ship Carpenter' and 'Wood Boat Builder' are under 47-2031.00 and 'Shipwright Helper' under carpenters' helpers; hull work is in none of the 29 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

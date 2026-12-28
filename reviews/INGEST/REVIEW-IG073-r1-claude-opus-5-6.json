@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG073-INGEST-REVIEW-R1",
+ "ingestBatch": "IG073",
+ "record": {
+  "file": "scope/ingest/IG073.json",
+  "sha256": "f4fe84cebb3643900fdaab92c312d5cd926de44ff32868160b2ecc8199846e2a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-227cac71cfa10ade",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Store Merchandiser' and 'Visual Merchandiser (VM)' are both under 27-1026.00 only and its 24 tasks cover planning, building, signing and changing displays; exact alias is right."
+  },
+  {
+   "id": "PW-DISC-22bc6931dcebe631",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Warehouse Packager' and 'Warehouse Packer' are under 53-7064.00 and assembling, sealing, labelling and moving packs are all tasks there; the general 'Warehouse Attendant' code is correctly set aside."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

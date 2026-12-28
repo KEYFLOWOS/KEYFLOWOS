@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG055-INGEST-REVIEW-R1",
+ "ingestBatch": "IG055",
+ "record": {
+  "file": "scope/ingest/IG055.json",
+  "sha256": "b40f88a243e58e7c88e5661259ed54bf88134a4b1301de6bd5bb94e7d967cb7e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1b84fecd639ed243",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title is also under 29-2072.00 and 43-6013.00, two non-residual codes, and no anchor task submits or chases insurance claims, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-1bab4d459a302161",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Research Instrumentation Technician' is only under 17-3023.00; no task covers optical or vacuum instruments or helping experiments, so a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

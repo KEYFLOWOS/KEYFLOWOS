@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG290-INGEST-REVIEW-R1",
+ "ingestBatch": "IG290",
+ "record": {
+  "file": "scope/ingest/IG290.json",
+  "sha256": "30d9081be1beec87ca150ca8ce04df52ac76fd7fb86288071c2dc80822dc7e3d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e19d8ccc40154cdf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No academic quality title exists; 11-9033.00 shares outcome assessment (21041) and accreditor contact (5246), but not external examining or review cycles, so related is fair."
+  },
+  {
+   "id": "PW-DISC-e1a4983f19bbff94",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'HVAC Tech' is an incumbent title of 49-9021.00 and Task 23580 services HVAC systems; the abbreviation is the same job."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Academic quality assurance officer: Task 5246 'Consult with government regulatory and licensing agencies to ensure the institution's conformance with applicable standards' is the nearest anchor task and is not cited.",
+   "fix": "Anchor work with the accrediting body to Task 5246."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

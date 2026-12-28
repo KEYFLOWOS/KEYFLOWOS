@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG232-INGEST-REVIEW-R1",
+ "ingestBatch": "IG232",
+ "record": {
+  "file": "scope/ingest/IG232.json",
+  "sha256": "a34f9cd377d25263812e50a4046a5f4602ca07803d53e24d94e2ddebd6733b1f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca6961085f9555ea",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Farm classes and demonstrations (10975, 10984) fit 25-9021.00; 'Farm Instructor' is at college level, and running a teaching farm with pupils is not a task."
+  },
+  {
+   "id": "PW-DISC-ca842b74690d38ba",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Heat Treat Technician' is reported only at 51-4191.00; furnaces, quenching, records and hardness tests are tasks 12089, 12091, 12088 and 12102."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

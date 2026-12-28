@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG357-INGEST-REVIEW-R1",
+ "ingestBatch": "IG357",
+ "record": {
+  "file": "scope/ingest/IG357.json",
+  "sha256": "1e953123b578034ccc748475ca0c3483f2e8f892a503030bbdb5efbecf125f76",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ff046f01796cf7d3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1071.00 recruits for an employer (18868, 18862); no task names a commission, merit system or appeals, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-ff32dc423222da26",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Treasury Analyst' is at 13-2051.00 and 13-2061.00; no 13-2051.00 task covers a company's own cash, currency or bank accounts, so exact by title with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

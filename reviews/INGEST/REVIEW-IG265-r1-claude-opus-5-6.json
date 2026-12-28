@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG265-INGEST-REVIEW-R1",
+ "ingestBatch": "IG265",
+ "record": {
+  "file": "scope/ingest/IG265.json",
+  "sha256": "1a4881bfe8c6c0a727f34e149faa60cc2fbdba69ae6c4a92ce3cff0ce979f986",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da0d581362a0b0b9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 3359 administers insurance, pension and savings plans and the title is listed under 13-1141.00; the manager code is a different level."
+  },
+  {
+   "id": "PW-DISC-da1975c8a2578d94",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Counted the title under 24 codes, so no single code can hold it; 19-1042.00 is a fair loose anchor and 'related' is honest."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

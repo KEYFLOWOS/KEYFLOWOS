@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG358-INGEST-REVIEW-R1",
+ "ingestBatch": "IG358",
+ "record": {
+  "file": "scope/ingest/IG358.json",
+  "sha256": "ca52bbdbb3395033faa4066ca59deb6d6c505bb97153ab76d868c7694ae8f7fd",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ff47da092932885b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "25-9021.00 has community and farmers' group work (10982, 10986) but nothing on forming or auditing cooperatives, so related with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-ff8dc4dd6f33202a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Portfolio Manager' is incumbent-reported at 11-3031.03 and listed at four more non-residual codes, so the anchor is right and the ambiguity needs a dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cooperative development officer: 'the anchor advises single farmers' is not accurate, since Task 10986 is acting for farmers' groups and 10982 is organising community organisations.",
+   "fix": "Correct the sentence; the relation and method stand."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

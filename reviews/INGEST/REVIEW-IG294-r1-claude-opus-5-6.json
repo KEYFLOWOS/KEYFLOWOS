@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG294-INGEST-REVIEW-R1",
+ "ingestBatch": "IG294",
+ "record": {
+  "file": "scope/ingest/IG294.json",
+  "sha256": "e48d83ce90316aa69ae5313ef7da9826dac0663b9034c8cf4359bb2b655afe74",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e410e2b77000a08f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'City Treasurer' and 'County Treasurer' are both 11-3031.01 titles; custody, disbursement, investment and reporting (8858, 8861, 8865, 8856) cover the office."
+  },
+  {
+   "id": "PW-DISC-e467ccf5eb5c1402",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Mineral Engineer' is a 17-2151.00 title; comminution, flotation, leaching and recovery accounting are not in its 18 tasks, so narrower with dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mineral processing engineer: 'none of the anchor's 18 task statements names treating ore' is false; Task 3578 is 'Design mining and mineral treatment equipment and machinery in collaboration with other engineering specialists', and it is not cited.",
+   "fix": "Correct the claim, cite Task 3578 and anchor plant equipment design to it."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

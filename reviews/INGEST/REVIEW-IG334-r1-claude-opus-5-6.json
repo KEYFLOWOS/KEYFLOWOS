@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG334-INGEST-REVIEW-R1",
+ "ingestBatch": "IG334",
+ "record": {
+  "file": "scope/ingest/IG334.json",
+  "sha256": "29deeb37cd8dfced4d05e676f36345071698725d5abcd2e6b30bc08c0ea8ebd6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f718e0f44f09148e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Vehicle Inspector' and 'Inspection Technician' are at 53-6051.07; Tasks 14570, 14572, 19924 and 14575 cover check, test, emissions and notice, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f74c9c66001ffb37",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code title at 29-1126.00 is the label; Tasks 397, 400 and 401 cover ventilators, monitoring and blood gases, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

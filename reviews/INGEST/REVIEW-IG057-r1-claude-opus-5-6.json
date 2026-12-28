@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG057-INGEST-REVIEW-R1",
+ "ingestBatch": "IG057",
+ "record": {
+  "file": "scope/ingest/IG057.json",
+  "sha256": "64a8db48225b913e7c75bd6752926140509020e938e3af72cee3133d9013e125",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1c0d97ffe208ac0b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Gas Controller' is only here and the definition speaks of pressure on main pipelines; 53-7071.00 runs compressor stations, so 51-8092.00 is the better code."
+  },
+  {
+   "id": "PW-DISC-1c2985e7dde6e260",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 13590 is the only broad waterproofing task among 25 roofing tasks, so related is acceptable; the evidence overstates one missing duty (see finding)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Waterproofing technician: evidence calls membranes below ground the label's own work, but Task 13590 states attaching waterproofing membranes to foundations and basements.",
+   "fix": "Limit own duties to injection, joints and leak tracing."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

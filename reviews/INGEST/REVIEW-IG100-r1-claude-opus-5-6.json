@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG100-INGEST-REVIEW-R1",
+ "ingestBatch": "IG100",
+ "record": {
+  "file": "scope/ingest/IG100.json",
+  "sha256": "f3a5c581e681b4fd65d1cc044183ad0d874cd2198a15ad59cf10f8c70cd8d813",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2e0ac9a3b3fdac28",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the singular of the 29-2055.00 title, the certified form is listed here only, and sterile field, counts and passing instruments are the core tasks; alias is right."
+  },
+  {
+   "id": "PW-DISC-2e6567a843c8a8d3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No task inspects a risk before cover except an agent's (733); the insurance inspector titles are under 13-1031.00, so related with a dossier is acceptable."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Insurance surveyor: 'Insurance Loss Control Surveyor' is not the only near title. 'Insurance Inspector' and 'Commercial Insurance Inspector' are under 13-1031.00 itself (job_titles.csv:2418, 2392), 'Loss Control Inspector' under 13-2054.00 (3906) and 'Risk Control Consultant' under 19-5011.00 (9917).",
+   "fix": "Cite the insurance inspector titles as support and name the other two codes as sources for the survey duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

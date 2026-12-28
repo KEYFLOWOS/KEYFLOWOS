@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG333-INGEST-REVIEW-R1",
+ "ingestBatch": "IG333",
+ "record": {
+  "file": "scope/ingest/IG333.json",
+  "sha256": "a496370694b891bcf8ca0c890b35052289671a0c3caed2d14d1e1e8adf3bcb18",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-f678b6d215c96528",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "27-2041.00 rests only on the look-alike title 'Band Leader', a leader of musicians; the duties the record itself lists fit 13-1121.00 event planners far better."
+  },
+  {
+   "id": "PW-DISC-f6b11fb5acdf4776",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Chemical Plant Operations Technician' is at 51-8091.00; Tasks 10494, 10498, 10499 and 10504 cover monitoring, sampling, shutdown and inspection, so narrower ALIAS holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Mas band leader: wrong code. 'Band Leader' at 27-2041.00 is a leader of musicians, which the record admits, so the title gives no support, and none of its music tasks fits. The duties listed (selling places, budget, sponsors, food, trucks, safety on the road) match 13-1121.00: Tasks 1220 sponsors and budgets, 1224 registering participants, 1227 permits and food, 1214 coordinating services, 1225 publicity and sponsorship.",
+   "fix": "Set onetCode 13-1121.00 Meeting, Convention, and Event Planners (certified), relation related, NEEDS_DOSSIER; keep theme, costumes, the mas camp and judging as the label's own duties and cite 'Band Leader' as a rejected false match."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

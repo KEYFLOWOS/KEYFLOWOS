@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG132-INGEST-REVIEW-R1",
+ "ingestBatch": "IG132",
+ "record": {
+  "file": "scope/ingest/IG132.json",
+  "sha256": "59b95bddb4a3309ac1581a90da56c3412cab1f5deb9ef4ce2411ca5abb3e5110",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-7d4dc4fee97ee172",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET satellite titles are installers and operators; 17-2072.00 lists 'Communications Engineer' and 'Telecommunications Engineer', and none of its 20 tasks covers link budgets or antennas."
+  },
+  {
+   "id": "PW-DISC-7d5e67ea89190f03",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Checked the 29 tasks: catching (23427), gear repair (23408) and preserving (23409) are present; fishing for the household changes the purpose, not the duties, as with the pinned alias Smallholder farmer."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

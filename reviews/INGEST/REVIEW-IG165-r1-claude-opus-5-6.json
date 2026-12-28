@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG165-INGEST-REVIEW-R1",
+ "ingestBatch": "IG165",
+ "record": {
+  "file": "scope/ingest/IG165.json",
+  "sha256": "b52e2b928622814ba03316ab17b566cd44d75096ec32065ff0fbd4033c63007f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ac54734b496e1342",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "13-1031.00 lists Medical Claims Examiner, Analyst and Specialist; Task 21419 reviews treatment records and medical bills, and the clerk title is a different one."
+  },
+  {
+   "id": "PW-DISC-ac77cde5b6dcca59",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title at 19-3041.00 and 15-2041.00, both in the reported sample; population estimation is in none of the 15 sociologist tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Medical claims reviewer: by the letter of HEAD_PHRASE, 'Reviewer' is a title under 27-3041.00 and 43-9041.00 and not the anchor. The alias is accepted because 'Medical Claims Examiner' (job_titles.csv:2425) and Task 21419 match the work.",
+   "fix": "State this exception in the evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

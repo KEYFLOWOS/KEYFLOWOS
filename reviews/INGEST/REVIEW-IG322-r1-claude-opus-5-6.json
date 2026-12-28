@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG322-INGEST-REVIEW-R1",
+ "ingestBatch": "IG322",
+ "record": {
+  "file": "scope/ingest/IG322.json",
+  "sha256": "6c477442e02df2c45fb482deec9ff0732993901e7e63548d39e5289e7d2ea05c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f116c9958a0459fb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The only tie to 25-9044.00 is Task 10960 (prepare or proctor examinations) and the 'Exam Proctor' title; running an examination session is outside it, so related holds."
+  },
+  {
+   "id": "PW-DISC-f142e6154133ab07",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 23542 covers hybrid batteries only and no 49-3023.00 task mentions high voltage or inverters, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

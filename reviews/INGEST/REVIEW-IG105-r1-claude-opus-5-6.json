@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG105-INGEST-REVIEW-R1",
+ "ingestBatch": "IG105",
+ "record": {
+  "file": "scope/ingest/IG105.json",
+  "sha256": "26026266d8beadb1220331d7823806de39238d51667217b82bc601eef03d13bd",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-30aaf399158da818",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Policy Advisor' is under 19-3094.00 too, and tasks 5521, 5525 and 5522 analyse and advise on public policy, so rejecting 13-1111.00 and the narrower dossier are right."
+  },
+  {
+   "id": "PW-DISC-30be8192043857e1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 29-1021.00 and Task 6937 names periodontal surgery, with only a residual second home, so the narrower alias is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Policy adviser: aliasRefused calls drafting papers for a minister the label's own duty, but Task 5523 'Write drafts of legislative proposals, and prepare speeches, correspondence, and policy papers for governmental use' states it. The evidence also does not say that 'Policy Advisor' is listed under 19-3094.00 itself (job_titles.csv:9062).",
+   "fix": "Drop the drafting duty from the refusal, rest it on the five-code title, and cite Task 5523 and the title line."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

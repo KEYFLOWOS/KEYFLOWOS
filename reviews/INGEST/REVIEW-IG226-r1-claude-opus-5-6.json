@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG226-INGEST-REVIEW-R1",
+ "ingestBatch": "IG226",
+ "record": {
+  "file": "scope/ingest/IG226.json",
+  "sha256": "e2608be4b77248deb5284d31acd5106444ea1f523fdc172d0486e2d81423e4e5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c8249f6204b2f005",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Bank officer titles are all in 13-2072.00; none of its 30 tasks covers other banks, sanctions checks or payment routes, so related is right."
+  },
+  {
+   "id": "PW-DISC-c8a843b9b679c3c0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Returns Clerk', 'Returns Associate' and 'Returns Coordinator' are in 41-2021.00, which accepts and examines articles (690, 685); 43-4051.00 is a close rival (see finding)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Returns processing clerk: no task is quoted, and the evidence does not say so. 43-4051.00 also lists 'Returns Clerk' and has the closest tasks: 2589 (compare disputed merchandise, prepare invoices for returned goods) and 2579 (exchange merchandise, refund money).",
+   "fix": "Quote tasks 690 and 685 of the anchor and explain why 43-4051.00 is not taken."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

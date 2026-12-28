@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG097-INGEST-REVIEW-R1",
+ "ingestBatch": "IG097",
+ "record": {
+  "file": "scope/ingest/IG097.json",
+  "sha256": "5f381032e4dece3f61058ee895e33337eaafab5c18d75f2f3afca1fc23812292",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2d53eda9fa9f2375",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Economist' is under 19-3011.00 only, and tasks 20052, 21106 and 7541 already cover public policy and legislative hearings, so the narrower alias is right."
+  },
+  {
+   "id": "PW-DISC-2d6cfbde4e830b17",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Fire alarm titles cluster under 49-2098.00, whose title names fire alarms; installing, testing and fault finding are tasks, so exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

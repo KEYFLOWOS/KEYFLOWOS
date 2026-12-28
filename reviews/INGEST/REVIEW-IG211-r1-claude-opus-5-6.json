@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG211-INGEST-REVIEW-R1",
+ "ingestBatch": "IG211",
+ "record": {
+  "file": "scope/ingest/IG211.json",
+  "sha256": "e9000402c355f2925c7e007a1808027568dabb520aeff05bca02fa566d4cb4ba",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c219746ef2913d82",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Flight Follower', 'Airline Dispatcher' and five flight operations titles are in 53-2022.00, so the code is right; route, fuel and go/no-go decisions are not among its tasks."
+  },
+  {
+   "id": "PW-DISC-c24a81586d7eac40",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "All three crisis titles are in 21-1023.00 and its definition names crisis intervention; none of the 13 tasks covers calls, imminent danger or safety plans."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Flight operations officer: evidence omits 'Airline Dispatcher' (50278) and 'Flight Follower' (50290) in the chosen code and 'Aircraft Dispatcher' (25108) at 43-5032.00.",
+   "fix": "Add them; they decide the code better than the titles quoted."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

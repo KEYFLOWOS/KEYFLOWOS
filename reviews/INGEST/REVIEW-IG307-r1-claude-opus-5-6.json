@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG307-INGEST-REVIEW-R1",
+ "ingestBatch": "IG307",
+ "record": {
+  "file": "scope/ingest/IG307.json",
+  "sha256": "dc9b1605b7f88dc071b3342c4294c598d3d84daf94c2c5bc7276b7d20cd5bda2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ea4c6dbfa557e674",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET's 'Personal Shopper' is at 13-1199.06 (web orders) and residual 41-9099.00; retail Task 700 selects goods for customers but does not buy on their behalf, so related holds."
+  },
+  {
+   "id": "PW-DISC-ea79a11e03fa71d8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Electrocardiogram Technician' is listed under 29-2031.00; Tasks 4132 and 4135 are the ECG and electrode placement, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

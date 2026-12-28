@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG313-INGEST-REVIEW-R1",
+ "ingestBatch": "IG313",
+ "record": {
+  "file": "scope/ingest/IG313.json",
+  "sha256": "f7b1b30fe1ec1224a6f7cae1dc37f6a75b3130830d59153b48b10cb3a01c3ad4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed74b5276be5a71c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Tasks 3809, 3810, 3815 and 21065 cover cleaning, storage, registration and database entry of objects, so the collections technician adds no duty to 25-4013.00."
+  },
+  {
+   "id": "PW-DISC-ed928ac385e4e9d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Mechanical Piping Designer' and 'Piping Drafter' at 17-3013.00 support the code, and no task there mentions pipe or valves, so the dossier is right; see the note on 'exact'."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Piping designer: 'exact' is generous. The title is word for word only under 17-2121.00 and 47-2152.00; 17-3013.00 has 'Mechanical Piping Designer' and 'Piping Drafter', and is wider than piping. Accepted under the exact-by-title usage; the method does not depend on it.",
+   "fix": "State that exact is by the near title 'Mechanical Piping Designer', or use narrower; cite 'Piping Drafter' too."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG231-INGEST-REVIEW-R1",
+ "ingestBatch": "IG231",
+ "record": {
+  "file": "scope/ingest/IG231.json",
+  "sha256": "b08ffedaf40d4264bb2a373c35bfba388cf6b447fa20684753eb238d7bb8c85f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca524e07713fe660",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 29-1171.00 name; 'NP (Nurse Practitioner)' at 29-1141.04 is confirmed as the only plain duplicate; diagnosis, prescribing and plans are tasks."
+  },
+  {
+   "id": "PW-DISC-ca57f62affcc9520",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Chemical Plant Operations Technician' is reported at 51-8091.00; control, sampling, patrol and records are tasks 10495, 10498, 10502 and 10496."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

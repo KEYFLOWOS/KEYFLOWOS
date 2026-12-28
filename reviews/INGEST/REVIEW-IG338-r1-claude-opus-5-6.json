@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG338-INGEST-REVIEW-R1",
+ "ingestBatch": "IG338",
+ "record": {
+  "file": "scope/ingest/IG338.json",
+  "sha256": "4b2988d524f8c6bb1dc76452a01fb690d6317301d029e9735b69ae9f2d261b26",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f8118a24f5386569",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Condominium Association Manager' is at 11-9141.00 only; Tasks 7238, 7220 and 7222 cover boards, monthly assessments and complaints, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f8170ac9cfd46307",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Pulp Mill Operator' is word for word at 51-9012.00 against a residual rival; no task names pulp or chemical cooking, so exact by title with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG299-INGEST-REVIEW-R1",
+ "ingestBatch": "IG299",
+ "record": {
+  "file": "scope/ingest/IG299.json",
+  "sha256": "a6f0101e7c26585f5f2d13f4c263674f15397cc745fcc9325120095abc0cfa30",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-e5e32e63ff609e18",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Physical Therapist Aides work inside a clinic; the label's own listed duties are those of certified 21-1094.00 Community Health Workers: home visits 19025, referral 19036, advocacy 19023."
+  },
+  {
+   "id": "PW-DISC-e657af0d8663338f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Four listings confirmed; 25-1072.00 Tasks 6126 and 6145 supervise clinical work and demonstrate patient care on wards, so the anchor and the ambiguity refusal hold."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Community rehabilitation worker: wrong code. 31-2022.00 shares only exercises (4275), and the record itself notes it is clinic work under a therapist. The duties it lists for the label match 21-1094.00 Community Health Workers (certified): finding people at home (19028, 19025, 19029), teaching families self-care (19020), help with education and services (19021, 19039), speaking up for them (19023) and referring on (19036). The record names 'Community Health Advisor' as a near title but gives no reason for passing over its code.",
+   "fix": "Set onetCode 21-1094.00 Community Health Workers, relation narrower, keep NEEDS_DOSSIER with aliasRefused naming disability assessment, home exercises and aids, and inclusion in school and work; keep 31-2022.00 Task 4275 as a second anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

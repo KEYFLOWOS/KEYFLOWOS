@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG204-INGEST-REVIEW-R1",
+ "ingestBatch": "IG204",
+ "record": {
+  "file": "scope/ingest/IG204.json",
+  "sha256": "795ed6afb237c0dd4fc72a7d384a0e17f8a9186e90707ffd1e4e2ace642cdbea",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bf4027662caa27cd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 13-1041.07 name; submissions, agency contact and technical files are tasks 18048, 18045 and 18062."
+  },
+  {
+   "id": "PW-DISC-bf5de894beeead67",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No legislative clerk title exists; 43-4031.00 covers council agendas, minutes and ordinances (23274, 23269, 23276) but no bills, votes or procedure advice, so related is fair."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG144-INGEST-REVIEW-R1",
+ "ingestBatch": "IG144",
+ "record": {
+  "file": "scope/ingest/IG144.json",
+  "sha256": "7b02413f91a761904890369ebbc5b49c95f9917c1c28c89c4bc24fb851467726",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-9e3049006a0d8462",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The three 'Production Coordinator' listings are industrial; Task 22529 (call sheets, reports) is the only overlap with production-office work, so related is fair."
+  },
+  {
+   "id": "PW-DISC-9f4cdbdf1e285d18",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Exact title at 19-1031.03, and the only one of the three codes where it is a reported title; patrol and rule enforcement are missing, so a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Park ranger: 'none names patrols or rescue' is literally true, but Task 3689 is emergency duties to protect human life and Task 3693 is routine maintenance on park structures, so rescue and mending are partly covered.",
+   "fix": "Say so in aliasRefused and rest it on patrol and enforcement."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

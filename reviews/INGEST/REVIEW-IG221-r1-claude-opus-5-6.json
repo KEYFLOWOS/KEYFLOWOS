@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG221-INGEST-REVIEW-R1",
+ "ingestBatch": "IG221",
+ "record": {
+  "file": "scope/ingest/IG221.json",
+  "sha256": "90b92814aefb9f6277e76dc562c60cb8b1757fcc5408b9b337ec0c67561bf37f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c6b8f1cedf7c32a2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Automobile Body Repairer' and 'Truck Body Repairer' are in 49-3021.00; dents, panels, frames and refinishing are all tasks."
+  },
+  {
+   "id": "PW-DISC-c6d43caf9dd7c0e5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Vocational Teacher' is reported at both middle and secondary codes; 25-2032.00 is the usual level and the education-level rule gives a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

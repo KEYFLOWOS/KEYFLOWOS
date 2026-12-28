@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG099-INGEST-REVIEW-R1",
+ "ingestBatch": "IG099",
+ "record": {
+  "file": "scope/ingest/IG099.json",
+  "sha256": "603612b047a25e57cbf836dd15f845dd7f12ab183f76d721d590a2ea76944b98",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2dfc27de465e90e2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 21371 is managing a plant nursery and the nursery manager title is here only; operating means running it, not labouring in it, so the narrower alias is right."
+  },
+  {
+   "id": "PW-DISC-2e06aaadb8fdce37",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The American spelling is under 51-4072.00 with six sister titles and the moulding tasks are complete; the non-plastic moulders' listing is secondary, so alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

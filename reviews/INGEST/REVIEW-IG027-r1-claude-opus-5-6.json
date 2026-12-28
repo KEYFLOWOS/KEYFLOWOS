@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG027-INGEST-REVIEW-R1",
+ "ingestBatch": "IG027",
+ "record": {
+  "file": "scope/ingest/IG027.json",
+  "sha256": "1fdb9dd30cb11a7c0fa17e02b6daed35ce236ab6655cac81a18f20f212a97b9a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0cf5dc895d54c754",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 29-1229.02 and 29-1214.00; the hospitalist definition mentions intensive care units but none of its 14 tasks names life support, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-0d007bf0734d4d2a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title; outreach, referral, home visits and client records are all stated, and 21-1091.00 is only a secondary listing."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

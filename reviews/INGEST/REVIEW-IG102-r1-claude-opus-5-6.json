@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG102-INGEST-REVIEW-R1",
+ "ingestBatch": "IG102",
+ "record": {
+  "file": "scope/ingest/IG102.json",
+  "sha256": "07971aaba40c68475884e89cc421d60c80037d8aeb149444e66f9054b3429a10",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2f2e3786681c4660",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The title is under four other codes, but none has a trust duty (13-2051.00, checked in full, is securities analysis); client asset care in 13-2052.00 is nearer, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-2f30a2ec837cd942",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Tasks 21458 to 21461 are in-house compliance work that applies to an insurer unchanged, and the head title is here, so the narrower alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG068-INGEST-REVIEW-R1",
+ "ingestBatch": "IG068",
+ "record": {
+  "file": "scope/ingest/IG068.json",
+  "sha256": "f36e1d409dca114024157e6f603d4b1616915e9120ea3da3f8299fbc5965ea76",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-205d6bbf726339d5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No task in O*NET runs an ethics committee; 11-9121.01 Task 15595 is the applicant's side of review, so the application-checking tasks of 13-1041.00 are the nearest and related is right."
+  },
+  {
+   "id": "PW-DISC-20c9abc854f258ac",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The 31-1122.00 description names individuals with disabilities, daily living and community settings, and tasks 2370, 2377 and 2379 cover the work, so a narrower alias holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Disability support worker: the evidence omits 'Support Worker' (job_titles.csv:10661) and 'Direct Support Specialist' (job_titles.csv:10631), both under 21-1093.00.",
+   "fix": "Mention them as the rejected alternative; the personal care code still fits better because its description names disability and daily living."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG242-INGEST-REVIEW-R1",
+ "ingestBatch": "IG242",
+ "record": {
+  "file": "scope/ingest/IG242.json",
+  "sha256": "ca63bdc5d74bd22e95d0575c71516a9ed901ee30b5d3b8c317763677cb5fa1a6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cf94d34a3005cf20",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "19-1041.00 carries most infection-prevention titles (Infection Prevention Specialist, incumbent ICP and Nurse Epidemiologist), so the code is defensible; ward surveillance and isolation are not in its 16 tasks, dossier right."
+  },
+  {
+   "id": "PW-DISC-cfc67dc72ec46006",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "43-9041.00 Tasks 23319 and 23338 cover issuing and modifying policies and 'Insurance Policy Issue Clerk' is only there; no administrator duty is missing."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Infection prevention nurse: the record names 29-1141.00 as the rival code but omits its Task 1860 'Direct or coordinate infection control programs', the one RN task that names this work; and 'training staff' is listed as the label's own although anchor Task 15217 already educates healthcare workers.",
+   "fix": "Cite Task 1860 as a second anchor in the dossier and drop staff education from the label-specific duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

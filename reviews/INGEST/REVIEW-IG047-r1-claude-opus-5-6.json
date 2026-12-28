@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG047-INGEST-REVIEW-R1",
+ "ingestBatch": "IG047",
+ "record": {
+  "file": "scope/ingest/IG047.json",
+  "sha256": "b2f1d2b4cfdf4ecc2444c42b18498b6d391b2fb66775f7a6077a02e112c0eed7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-17390066c50e120b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Telecommunications Field Technician' is an O*NET title here only; testing, installing, wiring and climbing (11649, 11660, 11668, 11665) are stated."
+  },
+  {
+   "id": "PW-DISC-17687e595e5db4fd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Animal Shelter Worker' is here, and feeding, cleaning, health checks and rehoming (5072, 20132, 5075, 5086) are stated, so no own duties remain."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

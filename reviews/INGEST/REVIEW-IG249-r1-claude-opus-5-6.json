@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG249-INGEST-REVIEW-R1",
+ "ingestBatch": "IG249",
+ "record": {
+  "file": "scope/ingest/IG249.json",
+  "sha256": "c0b982c6f0cbc4ccf20a13a0c5a3fc9aa7cf9c50fc2b4a0af0d86706830e90a8",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d2c6ded3a6e1c6a6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Metallurgist' is incumbent-reported under 17-2131.00 and the other listing (19-2032.00) is the research side; Task 9012 modifies metal alloys; alias right."
+  },
+  {
+   "id": "PW-DISC-d2e9e6f76f47ffcc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Securities Settlement Processor' is only under 43-4011.00 and Task 20622 documents trades; fails, custodians and penalties are not in its 10 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

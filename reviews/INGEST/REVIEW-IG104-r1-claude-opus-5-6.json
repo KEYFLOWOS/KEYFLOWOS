@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG104-INGEST-REVIEW-R1",
+ "ingestBatch": "IG104",
+ "record": {
+  "file": "scope/ingest/IG104.json",
+  "sha256": "c582295e909127b3e6134c4a17a5ce85c3e67eb0edc28d2c22c8511a2a239771",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2facfa5c942ff3d5",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The American spelling is under 11-3071.00 only and incumbent-reported; staff, stock, safety and budget tasks cover the job, so exact alias is right."
+  },
+  {
+   "id": "PW-DISC-304677d11f3187cb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Verbatim under three codes; tasks 21837, 21827 and 21824 build and test models but none runs them in service, so the dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

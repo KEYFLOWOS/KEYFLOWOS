@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG106-INGEST-REVIEW-R1",
+ "ingestBatch": "IG106",
+ "record": {
+  "file": "scope/ingest/IG106.json",
+  "sha256": "02a39dbea460b2a17a103885f8c658199275889024f2a7c743a4e57abfe1010b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-30cc43d5aa8db4da",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Under 13-1131.00 with 'Contract Grant Writer' and 'Grant Writing Specialist'; Task 18925 is preparing funding bids and 18926 researching funders, so the narrower alias holds."
+  },
+  {
+   "id": "PW-DISC-316ff451a2e101ec",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Coach' is incumbent-reported here and the 27 tasks cover practice, tactics, safety and selection; school teachers' listings are an extra duty, so exact alias is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Grant writer: Task 18912 (strategies to increase contributions) is general fundraising and does not support a writing post.",
+   "fix": "Rest the evidence on Tasks 18925 and 18926 only."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

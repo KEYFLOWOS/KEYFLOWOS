@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG091-INGEST-REVIEW-R1",
+ "ingestBatch": "IG091",
+ "record": {
+  "file": "scope/ingest/IG091.json",
+  "sha256": "f4a45e1e7b451b03c9bc37a6ef5a9d41ea7583dbc6f6dadd18af968a1865f4c7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2b1395042e6b8300",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The 43-5021.00 description itself names travelling by motorcycle and the tasks cover route, handover and signature, so the narrower alias is right."
+  },
+  {
+   "id": "PW-DISC-2b28c85885780992",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No agro-processing title exists; the food technician tasks test and monitor products but do not mill or dry crops, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

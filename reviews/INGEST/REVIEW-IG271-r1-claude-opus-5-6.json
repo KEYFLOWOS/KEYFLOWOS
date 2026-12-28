@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG271-INGEST-REVIEW-R1",
+ "ingestBatch": "IG271",
+ "record": {
+  "file": "scope/ingest/IG271.json",
+  "sha256": "dbda3dec2e8a9583e8a75d50fed2dbf07a366459bc26dfacf8bda4763d2bbbee",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dbaa0e299ecdce83",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Union Representative, Organizer and Steward titles all sit under 13-1075.00; recruiting members, ballots and strikes appear in none of its 28 tasks, dossier right."
+  },
+  {
+   "id": "PW-DISC-dbaad75c491b393f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Customs Officer' is an incumbent title of 33-3051.04 only and Tasks 9454, 9458 and 9459 inspect goods, set duty and take samples; examining adds nothing."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Trade union officer: 'the anchor's tasks are mostly the employer's' needs softening: Task 18889 presents 'the position of the company or of labor' and 18900 prepares evidence for disciplinary hearings.",
+   "fix": "Anchor hearing representation to 18900 and 18889 in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

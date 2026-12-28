@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG173-INGEST-REVIEW-R1",
+ "ingestBatch": "IG173",
+ "record": {
+  "file": "scope/ingest/IG173.json",
+  "sha256": "3dc01d0fa23c7e97c419d2d1da8bfb2e58a8782b43f153a97e31a55db4d4109a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-af8e65a10138083a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Propulsion Engineer' and 'Rocket Scientist' are under 17-2011.00; none of its 14 tasks names engines, fuel or propulsion."
+  },
+  {
+   "id": "PW-DISC-b01510af5f34e18a",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "15-1241.00 is limited to networks; certified 15-1299.08 also lists the title as a reported one shown in My Next Move, and its definition ('design and develop solutions to complex applications problems') and Tasks 14673, 14670 and 14682 are this job."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Solutions architect: wrong code. 15-1241.00 is taken 'because people in the job reported the title there', but the reported-title sample has it for 15-1299.08 too (sample_of_reported_titles.csv:1100, as well as :947), so the reason does not separate them. 15-1299.08 Computer Systems Engineers/Architects is certified, defined as designing 'solutions to complex applications problems, system administration issues, or network concerns', also lists 'Cloud Solution Architect', and has Tasks 14673, 14670, 14682 and 14667 (needs, design choice, integration architecture, cost advice), the very duties the record says 15-1241.00 lacks.",
+   "fix": "Set onetCode 15-1299.08 Computer Systems Engineers/Architects, relation exact, NEEDS_DOSSIER (MULTI stays); quote Tasks 14666, 14673, 14670, 14682 and 14667 and rewrite aliasRefused against them."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG181-INGEST-REVIEW-R1",
+ "ingestBatch": "IG181",
+ "record": {
+  "file": "scope/ingest/IG181.json",
+  "sha256": "924aae2aac560972d0310ae0bb803ea72376a4624d94dc51ce198f0208f593a6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b4fd9bf995ea930e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Title is in the code name and reported there (29-1224.00); the only other listing is residual 29-1229.00; reading and reporting images are tasks 17254 and 17242, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-b5446b89c9d856b0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'School Custodian' and 'School Janitor' sit only in 37-2011.00; locking up (20590), minor repairs (9555), grounds (20591) and setting out furniture (9548) are all tasks, so no duty is left over."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

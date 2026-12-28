@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG332-INGEST-REVIEW-R1",
+ "ingestBatch": "IG332",
+ "record": {
+  "file": "scope/ingest/IG332.json",
+  "sha256": "dbf330414ef3afdd7e8b1b9f96d61083064e1bd7d7b8794c223b1b519077f008",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f604e838a583d6f2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "41-9091.00 covers street selling (13237, 13231) but no task names food, frying or hygiene, so narrower with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-f658e2d83a95757c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Registrar' is listed at 43-4031.00; its tasks prepare orders and dockets (23275, 23296) but give no judicial or managerial power, so the dossier is justified."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

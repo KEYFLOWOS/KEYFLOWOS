@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG015-INGEST-REVIEW-R1",
+ "ingestBatch": "IG015",
+ "record": {
+  "file": "scope/ingest/IG015.json",
+  "sha256": "00efe3ece7175608de65da7202ec1b2acc7524cebf8bc36d9a8af152df5aaf83",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-06f44577921c91ba",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Bare title is under both 47-2231.00 and 47-2152.04 and reported in both, so it is wider than photovoltaic work alone."
+  },
+  {
+   "id": "PW-DISC-07046199894f69b0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The anchor decides and mediates; only Task 12995 (setting appointments) is coordination, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

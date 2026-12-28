@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG279-INGEST-REVIEW-R1",
+ "ingestBatch": "IG279",
+ "record": {
+  "file": "scope/ingest/IG279.json",
+  "sha256": "2ed4f78bbd50a7d6a225646e0f5ac18fbb7e5ba5dbf6caee9057e3b21139e665",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-ddeb717cc849d300",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Mobile Application Developer' and 'Mobile Device Developer' are both under 15-1252.00 and its design, build and test tasks are platform-neutral; alias right."
+  },
+  {
+   "id": "PW-DISC-de54e0f3d48407d7",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "The code excludes special education, yet learning support is mainly help for pupils with special needs, which is 25-9043.00 (Tasks 22506, 22507, 22487); the record never mentions that code."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Learning support assistant: ALIAS to 25-9042.00 'Except Special Education' is not safe. In British and Caribbean schools the post supports pupils with special needs; O*NET puts every 'Learning Support Teacher' title under special-education codes and the assistant's version of that work under 25-9043.00: 22506 'Provide assistance to students with special needs', 22507 assistive devices, 22487 behaviour programmes. None of these is in 25-9042.00. LC-D69 also refused 'Teaching assistant' on 25-9042.00 and refused 'Learning support specialist' as special-needs support. One title, 'Learning Support Aide', does not settle it.",
+   "fix": "Change to NEEDS_DOSSIER with aliasRefused naming one-to-one support under a pupil's plan, assistive aids, personal care and behaviour programmes; anchor on 25-9042.00 and 25-9043.00."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

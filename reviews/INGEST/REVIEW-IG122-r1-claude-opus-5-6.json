@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG122-INGEST-REVIEW-R1",
+ "ingestBatch": "IG122",
+ "record": {
+  "file": "scope/ingest/IG122.json",
+  "sha256": "d48ab22d3a8f3085e62049936fdba8944773607c05dac8c7a6fd010cc2ec3ff1",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-389e96983751dded",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Wafer Fabrication Operator' is listed here and otherwise only under grinding code 51-9021.00; loading, etching, cleaning and inspecting wafers are all tasks here, so exact and ALIAS hold."
+  },
+  {
+   "id": "PW-DISC-389fdd8c4bd1f29b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Production Scheduler' is listed under 43-5061.00 alone and Tasks 11375, 11370 and 11365 are making, issuing and revising the schedule; 'industrial' adds no duty."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Semiconductor fabrication operator: by the letter of the LC-D69 HEAD_PHRASE rule, 'Fabrication Operator' is a title under 51-4031.00 only. The alias is accepted here because 'Wafer Fabrication Operator' (job_titles.csv:45900) is under the anchor and the duties all match.",
+   "fix": "State this exception in the evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

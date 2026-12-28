@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG274-INGEST-REVIEW-R1",
+ "ingestBatch": "IG274",
+ "record": {
+  "file": "scope/ingest/IG274.json",
+  "sha256": "7344e1872f2ca932822e60941def47519464c810caf3f4ca26a5469abb597a7f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dc32ddaf93602336",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The only distribution-technician title is under 51-8012.00, not the anchor, but the field work is 49-9051.00 Task 8416; that title split supports a dossier."
+  },
+  {
+   "id": "PW-DISC-dc5945e7f9b7f87b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Psychologist' is incumbent-reported under 19-3033.00 and also under 19-3032.00; the bare title spans school and research work, so a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Electrical distribution technician: most listed duties are already anchor tasks: transformers and switches 8416, faults 8417 and 8420, making lines safe 8413, meters 8424. The refusal stands only on the title being listed under another code (51-8012.00).",
+   "fix": "State in the dossier that these are anchored duties; keep substations, network switching with control and voltage complaints as label-specific."
+  },
+  {
+   "severity": "note",
+   "text": "Psychologist: the record calls the label 'wider than any one code' yet marks it exact.",
+   "fix": "Say that 'exact' refers to the word-for-word title, as for the other multi-code labels."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

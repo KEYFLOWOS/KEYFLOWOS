@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG188-INGEST-REVIEW-R1",
+ "ingestBatch": "IG188",
+ "record": {
+  "file": "scope/ingest/IG188.json",
+  "sha256": "244add6d238493525f6ce2b5f13e311562be3b00fb63868e7abe28b3700069b2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b7f4e108eb29d284",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No container repairer title exists; welding, straightening and reassembly (23582, 23604, 23608) make 51-4121.00 a tenable related code, though 49-3043.00 deserves a comparison (see finding)."
+  },
+  {
+   "id": "PW-DISC-b7fbdcbc73e67860",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Psychiatric RN' is reported at 29-1141.00 and a community nurse is not normally an advanced prescriber, so Registered Nurses, narrower, dossier holds; no task names mental health (checked)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Container repair technician: 49-3043.00 is dismissed in half a sentence although it inspects exteriors and interiors for damage (9989), repairs roofs (10000), flooring (9999) and steel or wood fittings (9992). The statement that no welder task names damage hides 23604 (dismantling, straightening, reshaping) and 23608 (hammering out bulges).",
+   "fix": "Compare 51-4121.00 with 49-3043.00 in the evidence and quote 23604 and 23608."
+  },
+  {
+   "severity": "note",
+   "text": "Community psychiatric nurse: evidence does not say that 'Psychiatric Nurse' (job_titles.csv:16559) and 'Mental Health Nurse' (16550) are listed only at 29-1141.02, which also gives injections (17333), home health services (17314) and community mental health programs (17317).",
+   "fix": "Disclose these titles and keep the reason that the label is not an advanced practice nurse."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

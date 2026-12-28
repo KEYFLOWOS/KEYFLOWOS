@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG123-INGEST-REVIEW-R1",
+ "ingestBatch": "IG123",
+ "record": {
+  "file": "scope/ingest/IG123.json",
+  "sha256": "a98145cd1a2a08f8344b790c5a7466124625c0c3a3d058bad022f8ca3a694d5e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-38abcea5537b8a49",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Singular of the 17-3031.00 title itself; field survey and map-drafting tasks are both present in its 30 tasks."
+  },
+  {
+   "id": "PW-DISC-38ad020ad0bc3363",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Exact title at 11-9013.00; the rival 45-1011.00 is crew supervision, and spraying, crop inspection, buyer negotiation and hiring are all in the anchor's tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

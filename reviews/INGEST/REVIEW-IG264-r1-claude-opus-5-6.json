@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG264-INGEST-REVIEW-R1",
+ "ingestBatch": "IG264",
+ "record": {
+  "file": "scope/ingest/IG264.json",
+  "sha256": "71deb7a62ef2c54a8cda7e8bb7f6b3a573dd0d41893ce2755c115e39cfb56f42",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d9e07e128e4d77bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Five listings confirmed, three of them specialised social work codes; no single one covers the title, so exact by title with a dossier follows the multi-code rule."
+  },
+  {
+   "id": "PW-DISC-d9e69ad1395b1f5b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The title is listed under 15-1253.00 and tasks 14650 (automated scripts) and 14659 (automated testing tools) state the automation work; alias right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Quality assurance automation engineer: the two tasks that actually name automation, 14650 and 14659, are not cited.",
+   "fix": "Cite 14650 and 14659."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

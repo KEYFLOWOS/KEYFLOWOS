@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG251-INGEST-REVIEW-R1",
+ "ingestBatch": "IG251",
+ "record": {
+  "file": "scope/ingest/IG251.json",
+  "sha256": "2d4e14a8b86cf3fc9e2814909658f603d07593c0f31d651bfbc579fbe4d1adfe",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d3b97ee2f4fe8eac",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Geography titles exist only at 25-1064.00 (postsecondary); secondary school is the usual setting, level is unstated and geography fieldwork is unnamed, so narrower with dossier is right."
+  },
+  {
+   "id": "PW-DISC-d3f07cb85a0ee329",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Only the head title Architect matches, under 17-1011.00; conservation consent, lime and timber repair are not among its 25 tasks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Heritage conservation architect: 'names old buildings' is literally true but anchor Tasks 24016 'Inspect the condition of structures' and 19591 (upgrades to existing buildings) are close and uncited.",
+   "fix": "Anchor the building-condition survey to Task 24016 in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

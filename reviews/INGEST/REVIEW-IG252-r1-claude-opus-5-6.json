@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG252-INGEST-REVIEW-R1",
+ "ingestBatch": "IG252",
+ "record": {
+  "file": "scope/ingest/IG252.json",
+  "sha256": "8d79fc19b61999cd59f95b19412732e3e124dc2fa651a61f3b452ea519d4bf6f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d433b0af027197fe",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Accounting Specialist is an incumbent title of 43-3031.00; reconciling and statements (2496, 2491) fit, while treaty shares and run-off years are not in any of its tasks."
+  },
+  {
+   "id": "PW-DISC-d461f25985347a48",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Claims Auditor' and 'Medical Claims Examiner' are both 13-1031.00 titles; sampling, checking billing codes and recovery are not in its 29 tasks, so the dossier stands though narrowly."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Medical claims auditor: the refusal says only Task 21439 is relevant, but the anchor's definition opens with 'Review settled claims to determine that payments and settlements are made in accordance with company practices', and 21419 (medical records and bills), 21437 (detailed bill reviews) and 21427 also cover auditing.",
+   "fix": "Anchor bill, record and overpayment review to 21419, 21437, 21427 and 21439; keep only code checking, sampling, recovery and prevention advice as label-specific."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG176-INGEST-REVIEW-R1",
+ "ingestBatch": "IG176",
+ "record": {
+  "file": "scope/ingest/IG176.json",
+  "sha256": "c6b276de30cb015fde0870692652d16ec381066fd99c2e9c0aee1733b5eb5d26",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b217c796eadb25c2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "47-2132.00 lists 'Industrial Insulator' and Task 13558 insulates industrial equipment, pipes and vessels."
+  },
+  {
+   "id": "PW-DISC-b28e68cc80e39bac",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-6011.00 is right and in fact lists 'Corporate Secretary'; statutory registers and annual returns are in none of its 22 tasks, so a dossier is needed."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Corporate secretarial officer: 'nearest is Corporation Secretary, residual' overlooks 'Corporate Secretary' under the anchor itself, 43-6011.00 (job_titles.csv:25692).",
+   "fix": "Cite line 25692; it strengthens the code."
+  },
+  {
+   "severity": "note",
+   "text": "Industrial insulation installer: the direct title 'Industrial Insulator' (job_titles.csv:29329) under 47-2132.00 is not cited.",
+   "fix": "Add it; it strengthens the alias."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

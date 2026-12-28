@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG078-INGEST-REVIEW-R1",
+ "ingestBatch": "IG078",
+ "record": {
+  "file": "scope/ingest/IG078.json",
+  "sha256": "78759c1ee419535c6646dfd8520b7622eed049d5e8eeead0f01870533570f3cc",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-25341065df3117d8",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "47-5013.00 clears obstructions; 19-4043.00 is certified, holds the title 'Well Tester', and its description charts pressure and temperature of wells, which is the measuring work of this label."
+  },
+  {
+   "id": "PW-DISC-2553b476dc17ce8b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Seven Medical/Health Records titles sit under 29-2072.00 and its tasks cover security, completeness, release and retrieval; an officer post implies nothing further, so exact alias is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Well testing technician: wrong code. The duties the evidence itself names (measuring rates and pressures, taking samples) are absent from 47-5013.00, but 19-4043.00 Geological Technicians, Except Hydrologic Technicians says 'Chart pressure, temperature, and other characteristics of wells or bore holes', has Task 22262 (test and analyze samples), 22263 (collect fluid samples), 22264 (record testing data), 22275 (set up instruments) and 22276 (record readings for oil or gas), and lists 'Well Tester' (job_titles.csv:9577). It is certified now.",
+   "fix": "Set onetCode 19-4043.00 with its exact title, keep related and NEEDS_DOSSIER (flowing the well through temporary surface equipment is still the label's own duty), set the draft verdict REJECTED and cite Tasks 22262-22264 and 22275-22276."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG148-INGEST-REVIEW-R1",
+ "ingestBatch": "IG148",
+ "record": {
+  "file": "scope/ingest/IG148.json",
+  "sha256": "2ee924c1b11270d203305c7e81e963559e86aba5a2c62ced50906ba8ed10db39",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a12a5822b52359ad",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Wardrobe Assistant' is only under 39-3092.00 and dressing, pressing, inventory and quick-change tasks cover it."
+  },
+  {
+   "id": "PW-DISC-a144438d8d35ef3d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Digital Investigator' is device forensics at 15-1299.06; 13-1041.00 offers investigation, warning and reporting tasks but nothing on online accounts, so related is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

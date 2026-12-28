@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG009-INGEST-REVIEW-R1",
+ "ingestBatch": "IG009",
+ "record": {
+  "file": "scope/ingest/IG009.json",
+  "sha256": "c66ab843d1e30d1c09cb828d73bcb727cb8700bdecda9fc7fba69a56368e65ee",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-03fb94180aa0ff2c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Bare 'Cook' counted under exactly the seven codes cited; the title names no kitchen type, so broader than 35-2014.00 is right."
+  },
+  {
+   "id": "PW-DISC-046fb2992a97b360",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Pruning, weeding, spraying (23399) and harvesting (23370) cover field work on tea; no O*NET tea title or closer code turned up in my search."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG087-INGEST-REVIEW-R1",
+ "ingestBatch": "IG087",
+ "record": {
+  "file": "scope/ingest/IG087.json",
+  "sha256": "7a59dacb38faa6ee4852b95e841ec8957db713abc079ade88f4acdb7ce23fb2a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-28d3d6609528e913",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Portable Sawmill Operator' and the sawmill hand titles are under 51-7041.00, and log planning, sawing, edging and blade care are all tasks, so a narrower alias is right."
+  },
+  {
+   "id": "PW-DISC-291ec492ffe62b9b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Patrol by boat and protecting ecosystems (7915, 7918) are warden tasks; no ranger title fits the sea and reef surveys are not stated, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

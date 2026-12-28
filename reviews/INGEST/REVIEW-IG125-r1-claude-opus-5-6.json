@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG125-INGEST-REVIEW-R1",
+ "ingestBatch": "IG125",
+ "record": {
+  "file": "scope/ingest/IG125.json",
+  "sha256": "33c44b75517034a7b541ce0e48a9873e7729036cbba6be7bae3068787268bbd5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-39680c7067f8b696",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Exact title at 13-1131.00, the other listing being residual 41-9099.00; donor relationships (18917), thanks (18931) and records (18907) are tasks."
+  },
+  {
+   "id": "PW-DISC-397b1edf5713825f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Youth care titles are scattered (21-1093.00, 21-1014.00, 21-1021.00); 21-1093.00 has Task 3758 on residents' group activities, and night duty and crisis work with minors are not in its 19 tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

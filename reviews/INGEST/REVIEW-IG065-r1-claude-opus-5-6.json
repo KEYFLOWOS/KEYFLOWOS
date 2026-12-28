@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG065-INGEST-REVIEW-R1",
+ "ingestBatch": "IG065",
+ "record": {
+  "file": "scope/ingest/IG065.json",
+  "sha256": "a53b88f1cbce985dd12c78e5ab77d6fc0f11c461e6effd002d73947e3fe64ab2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1f32a2e770b19789",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Metal Polisher' is verbatim under 51-4033.00 and only bare or hand polisher titles are under 51-9022.00; the second home at 51-9071.00 and the hand/machine question justify a dossier."
+  },
+  {
+   "id": "PW-DISC-1f46257ab0b393bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 18 DBA tasks names backup, failover or incident work, and 'Site Reliability Engineer' lies under other codes, so narrower with those duties refused is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

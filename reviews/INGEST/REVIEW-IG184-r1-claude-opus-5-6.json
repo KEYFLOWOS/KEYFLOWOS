@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG184-INGEST-REVIEW-R1",
+ "ingestBatch": "IG184",
+ "record": {
+  "file": "scope/ingest/IG184.json",
+  "sha256": "c3ff2ba07d987aa60ed2969cdefe371e4ebc45089cc89315f3a169747c69d9df",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b67b8e2e8472a0a8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Barbers is the code name; cutting (8050), shaving (8063) and beard trimming (8056) are core tasks and nothing separate is left."
+  },
+  {
+   "id": "PW-DISC-b6a72ad8d1441293",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Title is listed at 17-2051.01 and its parent only; task 16323 names highways and streets, so the specific code and exact ALIAS are right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

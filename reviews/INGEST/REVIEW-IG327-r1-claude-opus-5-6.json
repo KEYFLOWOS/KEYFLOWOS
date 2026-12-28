@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG327-INGEST-REVIEW-R1",
+ "ingestBatch": "IG327",
+ "record": {
+  "file": "scope/ingest/IG327.json",
+  "sha256": "8c9d229bb1f96ffcd4f6e6e13d08e11e3f3b274975720748e3fb039e21481688",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f36875b221dbda23",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Management Consultant' is incumbent-reported at 13-1111.00; Tasks 7285, 7281 and 7282 are planning the study, interviews and recommendations, so exact ALIAS holds."
+  },
+  {
+   "id": "PW-DISC-f38e3e0c35e3c980",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Insurance Sales Representative' is listed only at 41-3021.00; Tasks 721, 723 and 724 are selling, prospecting and explaining policies, so exact ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

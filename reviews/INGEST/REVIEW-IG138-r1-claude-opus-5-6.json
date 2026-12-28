@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG138-INGEST-REVIEW-R1",
+ "ingestBatch": "IG138",
+ "record": {
+  "file": "scope/ingest/IG138.json",
+  "sha256": "f59ebb4bd8b528ffb02f17d23d71e60178b3704b306cd06bb8dde18daa288a93",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-8d2bd6a40f92d072",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Configuration Manager' is listed only under 15-1211.00 and version, baseline and release control appear in none of its 22 tasks."
+  },
+  {
+   "id": "PW-DISC-8ee7a84ccc83df09",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1041.00 Task 21461 verifies documented procedures, whereas both Quality Auditor codes test products; related with a dossier for audit programmes is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Quality management auditor: 'Quality Auditor' is also under 19-4099.01 Quality Control Analysts (job_titles.csv:9811), not only 51-9061.00.",
+   "fix": "Add the listing to the evidence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

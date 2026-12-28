@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG285-INGEST-REVIEW-R1",
+ "ingestBatch": "IG285",
+ "record": {
+  "file": "scope/ingest/IG285.json",
+  "sha256": "c322831ec5c195864d289388ebc73ed2dec15d4bfca633bfca38bfa18303e61e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-dfc18e4492bf6352",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Anchor Task 23221 is 'Purchase or sell financial derivatives for customers', which the record misses; with 23207, 23220 and 23193 the trading work is stated, so alias, as for Foreign exchange trader."
+  },
+  {
+   "id": "PW-DISC-e074914fbe62f965",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Warehouse Shift Supervisor' is under 53-1042.00 and the managers' code 11-3071.00; assigning duties and checking work on the floor (8561, 8563) decides it."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Derivatives trader: the refusal overlooks the anchor task that names the label's work, 23221 'Purchase or sell financial derivatives for customers' (41-3031.00). Pricing is 23220, hedging the book 23207 'Devise trading, option, or hedge strategies', watching positions 23193 and reporting them 23198, rule limits 23205. 'Hybrid Derivatives Trader' is a title of this code only, and LC-D69 r5 aliases 'Foreign exchange trader' and 'Treasury dealer' to it.",
+   "fix": "Change to ALIAS (narrower), remove aliasRefused and cite 23221, 23207, 23220, 23193 and 23198; re-check Fixed income trader (IG223) for the same pattern."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

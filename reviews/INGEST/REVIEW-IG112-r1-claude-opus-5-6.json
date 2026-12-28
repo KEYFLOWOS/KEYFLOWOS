@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG112-INGEST-REVIEW-R1",
+ "ingestBatch": "IG112",
+ "record": {
+  "file": "scope/ingest/IG112.json",
+  "sha256": "7c7d345a594ae933d35ba47424dcf91576311b31a92d58051c9b5c55354a814f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-33edfeff1e292d58",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "No bookshop title exists; the retail tasks 694, 700, 705 and 697 cover advising, ordering and selling any goods, so the narrower alias to 41-2031.00 is right."
+  },
+  {
+   "id": "PW-DISC-342457878156eb8f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Scheduler' is under four other codes, all appointments, office or supply posts; tasks 21473 and 21470 are the nearest and no site programme work is stated, so related with a dossier is acceptable."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Construction scheduler: the evidence misses 'Project Controller' (job_titles.csv:2986), the nearest planning title, which is under 13-1082.00 itself.",
+   "fix": "Cite it as title support for the code."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

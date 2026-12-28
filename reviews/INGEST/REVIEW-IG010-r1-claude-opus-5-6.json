@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG010-INGEST-REVIEW-R1",
+ "ingestBatch": "IG010",
+ "record": {
+  "file": "scope/ingest/IG010.json",
+  "sha256": "bdf44e107878d82cf9af25642a0d8aca6ab385656e7d6b82b1b847504ee0be99",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-04cd3505fcef0f99",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Automation Technician' is under 17-3024.00, 17-3024.01 and 49-2094.00, and none of the 28 anchor tasks names conveyors, sorters or storage systems, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-050c0f302098a117",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Career Guidance Counselor' is an O*NET title here only; career instruction, client interviews and employer referral (5626, 5636, 5639) are stated."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

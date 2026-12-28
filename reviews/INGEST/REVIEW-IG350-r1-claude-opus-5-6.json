@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG350-INGEST-REVIEW-R1",
+ "ingestBatch": "IG350",
+ "record": {
+  "file": "scope/ingest/IG350.json",
+  "sha256": "fae66a5bbd5a85ddcd0fc3dda886a86ece476822da740d5cbeee5811f9b56759",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-fc4963c1aaf33f4a",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "17-3025.00 is the better code: 'Remediation Technician' is incumbent-reported there and it has clean-up tasks (3653, 19688, 3648) that the record says 19-4042.00 lacks."
+  },
+  {
+   "id": "PW-DISC-fc5b10778f14a873",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 8 tasks at 51-8031.00 names salt, membranes or brine; running, dosing and testing (926, 925, 928) carry over, so narrower with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Environmental remediation technician: 17-3025.00 is clearly better. 'Remediation Technician' is incumbent-reported there but not at 19-4042.00, and 'Environmental Remediation Engineering Technician' is there as well. The record refuses the alias because 19-4042.00 has no clean-up task, while 17-3025.00 has 3653 (cleanup of hazardous spills), 19688 (equipment used to clean pollutants from soil, air or water) and 3648 (disposal of hazardous materials).",
+   "fix": "Set onetCode 17-3025.00 Environmental Engineering Technologists and Technicians (certified), relation narrower, NEEDS_DOSSIER; restate aliasRefused against its 23 tasks (excavation, long-running groundwater treatment, proof of closure)."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

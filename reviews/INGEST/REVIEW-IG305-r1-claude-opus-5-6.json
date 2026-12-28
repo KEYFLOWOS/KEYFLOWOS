@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG305-INGEST-REVIEW-R1",
+ "ingestBatch": "IG305",
+ "record": {
+  "file": "scope/ingest/IG305.json",
+  "sha256": "3714344934d0876ecd2915aa788219f0e37f88b288116a31e043e83340ff6d85",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e9d063545c9be2a7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-3011.00 covers chasing overdue accounts (2473, 2475) and credit extensions (2482) but no setting of limits or credit vetting, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-ea2afec607936f12",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Music Arranger' is under 27-2041.00 and Task 22564 is arranging; nothing there names steelpan or teaching parts by ear, so narrower with a dossier is fair."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

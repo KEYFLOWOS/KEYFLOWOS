@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG160-INGEST-REVIEW-R1",
+ "ingestBatch": "IG160",
+ "record": {
+  "file": "scope/ingest/IG160.json",
+  "sha256": "ff02620b0e2c8196914e52b1af0d1b7e4204ec3f3f3076b71b0453d50eca7e08",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a93cc4566301151a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Hair Colorist' is only under 39-5012.00 and Task 639 is bleaching, dyeing and tinting hair."
+  },
+  {
+   "id": "PW-DISC-a9d29591ac849d0b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Planting, irrigation (21377), pests, harvest and sale are 11-9013.00 tasks; same treatment as the pinned alias Cocoa farmer."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:03Z"
+}

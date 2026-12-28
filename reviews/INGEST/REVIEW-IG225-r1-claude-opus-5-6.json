@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG225-INGEST-REVIEW-R1",
+ "ingestBatch": "IG225",
+ "record": {
+  "file": "scope/ingest/IG225.json",
+  "sha256": "4cd8920b73636b0fa5c30dcf06cefa0eb56570645106d4766d4336745ca5abc6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-c7fe2a8dbb041ecf",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "13-2099.04 is clearly nearer: reviewing reports of suspected fraud (16045), recommending action (16047) and running detection tools (16050), while the two shop tasks quoted for 13-1199.06 have nothing to do with trust."
+  },
+  {
+   "id": "PW-DISC-c818e18ff0462c2d",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "'Tax Advisor' is the same title, reported only at 13-2082.00, so the relation is exact; 'narrower' contradicts the record's own point that the label goes beyond the code."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Platform marketplace trust specialist: 13-2099.04 Fraud Examiners, Investigators and Analysts is clearly nearer than Online Merchants. It reviews reports of suspected fraud (16045), recommends action (16047), logs fraudulent activity (16054) and runs detection tools (16050). The record cites 'Fraud Prevention Specialist' without giving its code or rejecting it, and quotes two shop tasks that do not concern trust.",
+   "fix": "Change onetCode to 13-2099.04 (certified now), relation related, NEEDS_DOSSIER for listings, reviews, account removal and appeals."
+  },
+  {
+   "severity": "hold",
+   "text": "Tax adviser: 'Tax Advisor' is the same title, reported at 13-2082.00 and listed under no other code, so the relation is exact. 'Narrower' cannot stand beside the claim that the label goes beyond the code's returns for individuals and small businesses.",
+   "fix": "Set semanticRelation to exact and keep NEEDS_DOSSIER with aliasRefused; mention that task 20363 already covers future tax planning."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

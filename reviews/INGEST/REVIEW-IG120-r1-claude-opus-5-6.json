@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG120-INGEST-REVIEW-R1",
+ "ingestBatch": "IG120",
+ "record": {
+  "file": "scope/ingest/IG120.json",
+  "sha256": "bd6bc9e8ff4344b5318050346604b434398528c8409272560b8d1a5c7a20caf2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3782135a0a73059b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The American spelling is under 15-1212.00 only, but its 11 tasks plan and guard files and none sorts alerts or contains attacks, so a dossier in spite of the exact title is right."
+  },
+  {
+   "id": "PW-DISC-379bc81045e7780e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Under 47-2073.00 with 'Angle Dozer Operator', and tasks 9859, 9857 and 9864 name bulldozers and blades; the mining listing is secondary, so exact alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

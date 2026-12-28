@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG083-INGEST-REVIEW-R1",
+ "ingestBatch": "IG083",
+ "record": {
+  "file": "scope/ingest/IG083.json",
+  "sha256": "fb279bf16bcc95b20a8d02987f0a180331df2839f769cfed85005317a8987055",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-27cb1ac95b0119f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Checked the pension fund, benefits and estate trustee titles: none governs a scheme for its members, and the 17 finance manager tasks do not either, so related with a dossier is fair."
+  },
+  {
+   "id": "PW-DISC-27ee3b79f9a47613",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Passport Clerk' and 'Passport Application Examiner' are under 13-1041.00 only and Task 21448 names passport regulations, so rejecting the welfare draft and the narrower alias are right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

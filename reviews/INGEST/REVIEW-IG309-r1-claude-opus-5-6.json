@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG309-INGEST-REVIEW-R1",
+ "ingestBatch": "IG309",
+ "record": {
+  "file": "scope/ingest/IG309.json",
+  "sha256": "9f0b6411852e1ed84f3051f2f45317e147113f511d286de1388c9e264ab9785a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eb6e8a1b113421c0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Loan Processor' is incumbent-reported at 43-4131.00; the other listing, 43-4041.00, is credit checking, and Tasks 11291 and 11305 match processing exactly."
+  },
+  {
+   "id": "PW-DISC-eb70d73495902567",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Farm Worker' is listed only at 45-2092.00, and Tasks 23374, 23399 and 23392 cover hand harvest, planting and sorting; 'migrant' adds no work content, so ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:01Z"
+}

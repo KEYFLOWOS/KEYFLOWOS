@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG289-INGEST-REVIEW-R1",
+ "ingestBatch": "IG289",
+ "record": {
+  "file": "scope/ingest/IG289.json",
+  "sha256": "2244c9eb3d3bb557469dbfee2a670ecdba07df46598777380470ae7a95988826",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e17d7f128a0efceb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Four listings confirmed; account opening tasks 4722 and 4725 make 43-4141.00 a sound anchor and advice, sales and lending justify the dossier."
+  },
+  {
+   "id": "PW-DISC-e184f5f5da54cf5a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "29-1141.03 is the label's own title; monitoring, ventilator set-up and sepsis watch (18334, 18332) are stated, alias right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

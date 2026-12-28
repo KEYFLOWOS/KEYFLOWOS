@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG116-INGEST-REVIEW-R1",
+ "ingestBatch": "IG116",
+ "record": {
+  "file": "scope/ingest/IG116.json",
+  "sha256": "702137274b6e97fa5c9d8a26f9f68b63dbf0409dfae2378326c97b5a26dce2ff",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-354f8c9bba9bcd3e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Claims Auditor' is under 13-1031.00 only and the definition opens with reviewing settled claims against company practice, so the narrower alias is right."
+  },
+  {
+   "id": "PW-DISC-3599d81c92113951",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Searched costs, fees and billing: only a billing clerk title exists and no paralegal task names costs, but document and court filing work is shared, so related with a dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:24Z"
+}

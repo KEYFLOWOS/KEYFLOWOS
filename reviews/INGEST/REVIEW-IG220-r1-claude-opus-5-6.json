@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG220-INGEST-REVIEW-R1",
+ "ingestBatch": "IG220",
+ "record": {
+  "file": "scope/ingest/IG220.json",
+  "sha256": "1e3f18e690988f21dd6957233dac212c36e5ffd2015a133fc28f1ff8dadad264",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c61debe348740a58",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Title is in five codes exactly as stated; 53-3032.00 is the reported general truck code and the vehicle class must be settled by a dossier."
+  },
+  {
+   "id": "PW-DISC-c6753bdeb473326e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed in four non-residual codes; inventory reductions, transactions and turns (15881, 15897, 15902) make 13-1081.02 the best fit."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:10:12Z"
+}

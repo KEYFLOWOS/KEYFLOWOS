@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG243-INGEST-REVIEW-R1",
+ "ingestBatch": "IG243",
+ "record": {
+  "file": "scope/ingest/IG243.json",
+  "sha256": "1f04a18c70d0c6f1d5b03db73b1b8bf665877dd2d1e5641a916b2c88fe8303c5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d0145e7996d6e33f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Welding Instructor' is listed word for word under 25-1194.00 and 25-2032.00; the level is open and no task of 25-1194.00 names welding, so exact with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-d038ca250906653a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Shoe Maker' is incumbent-reported under both 51-6041.00 (craft) and 51-6042.00 (machine); the craft code is the usual sense and the two-sided ambiguity supports a dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Shoe maker: the refusal rests on ambiguity alone; two duties it lists for the craft are already anchor tasks (14078 taking measurements, 14066 selecting materials).",
+   "fix": "In the dossier anchor those duties to 14078 and 14066; keep only last-making and customer fitting as label-specific."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

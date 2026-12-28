@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG286-INGEST-REVIEW-R1",
+ "ingestBatch": "IG286",
+ "record": {
+  "file": "scope/ingest/IG286.json",
+  "sha256": "6d7215f012523fc4fa8f9b35295afb9947b82842a56f0970612f59586bf311e9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-e085d5de7640e10d",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "The reason for passing over the title is false: 'Election Clerk' is also under 43-9061.00 Office Clerks, General, a certified code with 20 tasks, while 43-4031.00 has no election title or task."
+  },
+  {
+   "id": "PW-DISC-e08bb5eb2f30138e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under 43-5061.00, 43-5111.00 and 53-7065.00; Task 11368 maintains inventories, and the three-way split requires a dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Polling station officer: wrong code. The evidence says 'Election Clerk' and 'Election Judge' are 'residual codes with no tasks', but job_titles.csv:26131 lists 'Election Clerk' under 43-9061.00, which is neither residual nor taskless. 43-4031.00 is held only by general questioning and court inquiries (23270, 23288) and has no election title. LC-D69 anchors the parallel one-off role 'Exam administrator' on 43-9061.00.",
+   "fix": "Set onetCode 43-9061.00 Office Clerks, General, keep related and NEEDS_DOSSIER, correct the evidence sentence and cite 43-9061.00 tasks (826 answering people, 834 checking records, 841 counting)."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}

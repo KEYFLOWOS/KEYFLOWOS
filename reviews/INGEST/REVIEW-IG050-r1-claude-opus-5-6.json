@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG050-INGEST-REVIEW-R1",
+ "ingestBatch": "IG050",
+ "record": {
+  "file": "scope/ingest/IG050.json",
+  "sha256": "a529bba3b9365a97ca16a77562a84d378399d786ccb91f28e8ab65076106bdeb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1915092091ef610f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The four codes with the exact title pave roads, lay blocks or run power plants or are residual; 51-9023.00 mixes to formula and has no heating or burner task, so related is right."
+  },
+  {
+   "id": "PW-DISC-198f48d21b2f6e96",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Treasury Analyst' is under 13-2051.00; I searched its 26 tasks for cash and liquidity and found none, so the treasury duties are its own."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

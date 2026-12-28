@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG048-INGEST-REVIEW-R1",
+ "ingestBatch": "IG048",
+ "record": {
+  "file": "scope/ingest/IG048.json",
+  "sha256": "a4cc0a5d0ef7256015be16c81883da1b354ee0b7e51443d8043bc441ad088d18",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-17951214f777c002",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title, with massage, client history and treatment plans (7880, 7878, 7884) all stated."
+  },
+  {
+   "id": "PW-DISC-17e47f15945c8f6d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Handmade decorative work fits 27-1012.00 as related, and no task there names costumes; 39-3092.00 has a costume construction task the evidence omits (see finding)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Carnival costume assembler: evidence names 39-3092.00 only for its titles and omits its Task 9621 'Design or construct costumes or send them to tailors ...'; the code also lists 'Costume Seamstress' and 'Costume Cutter'.",
+   "fix": "Have the dossier weigh 39-3092.00 as a second anchor for construction duties."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

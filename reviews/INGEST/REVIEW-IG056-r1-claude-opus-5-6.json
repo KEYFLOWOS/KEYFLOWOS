@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG056-INGEST-REVIEW-R1",
+ "ingestBatch": "IG056",
+ "record": {
+  "file": "scope/ingest/IG056.json",
+  "sha256": "8a3ef33a6c5b9b292a898bcbe764d03af01998f6492a9e38f0893ff85a2ce24d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1bad865c9d2dc8cd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Stock Broker' is here; bids, trades, order tickets and client advice (23192, 23196, 23197, 23210) are the job, and no title search result points elsewhere."
+  },
+  {
+   "id": "PW-DISC-1bcd0807df86fff9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Protection Engineer' is here; I searched the 22 tasks for protect, relay and fault and found none, so the duties are really its own."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:09:52Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG295-INGEST-REVIEW-R1",
+ "ingestBatch": "IG295",
+ "record": {
+  "file": "scope/ingest/IG295.json",
+  "sha256": "3280ff586ed28e59f4ed6010e3054b0317712221be84c370ca9580d021a9ed29",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e49c7223b8396ad4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No transfer-pricing title; 13-2011.00 shares tax returns and representing clients (21526, 21528) only, so related with a dossier is honest."
+  },
+  {
+   "id": "PW-DISC-e4c58b41e3a46b04",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Claims Adjuster' is an incumbent title of 13-1031.00; cover, damage and settlement are 21417, 21420, 21445, and LC-D69 aliases 'Insurance loss adjuster' the same way."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:11:04Z"
+}
