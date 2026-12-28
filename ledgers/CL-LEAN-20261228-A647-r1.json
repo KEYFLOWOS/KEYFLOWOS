@@ -1,0 +1,104 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261228-A647-r1",
+  "ledgerSequence": "A647",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "w1-s1",
+  "recorderWorker": "Claude-w1",
+  "timestampUtc": "2026-12-28T17:48:18Z",
+  "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-w1, author Claude-Gauss, reviewer Claude-w2: three different workers)",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "G006",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "PW-DISC-a8507566c58cb8ad",
+    "PW-DISC-a9b92097dfe568d6"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "PW-DISC-a8507566c58cb8ad",
+      "title": "Public sector human resources specialist",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G006",
+      "authorBatch": "G006",
+      "payload": {
+        "file": "LEAN-PW-DISC-a8507566c58cb8ad-G006r1.json",
+        "sha256": "4bb03f36a14ed43b14af1b8ae7369d370adb3c0d9c57029080c7277f4dd4ed8d",
+        "bytes": 34264,
+        "driveFileId": "1SHJ3_1Ok-ORdN27v5_kvF2Rt8nIz4cZ_",
+        "receiptSha256": "faf0b0529977c2c47fe5e55ada5119463931c12607c40a299eb8f662ec321bf0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "w2-s1/review-G006",
+        "model": "claude-sonnet-5-6",
+        "worker": "Claude-w2",
+        "result": "PASS",
+        "file": "REVIEW-PW-DISC-a8507566c58cb8ad-G006-r1-claude-sonnet-5-6-Claude-w2.json",
+        "sha256": "262c83d73ba2401c4014ba15af690509c46b9be1d51661f282f9a560d7b2e376",
+        "branchPath": "reviews/LEAN/REVIEW-PW-DISC-a8507566c58cb8ad-G006-r1-claude-sonnet-5-6-Claude-w2.json",
+        "driveFileId": "1X-ZqpImfH5Y5B6Ftza3Zzio5d0B9weZB",
+        "receiptSha256": "98640a21c5056faa080024b3f278eb8ade714b8656389155a37cdd97da5f0274",
+        "receiptDriveFileId": "1aFZTuo3oDxXH7VVFCk1kU6SCtfrIEzGu",
+        "driveNote": "byte-exact copy uploaded to Claude/w1/ by the recorder (the reviewer left no Drive copy)"
+      }
+    },
+    {
+      "id": "PW-DISC-a9b92097dfe568d6",
+      "title": "Freight rate analyst",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G006",
+      "authorBatch": "G006",
+      "payload": {
+        "file": "LEAN-PW-DISC-a9b92097dfe568d6-G006r1.json",
+        "sha256": "e8b23d4896b8847e9cba34d8bc779100ee1bae0d4b96e2646dc646ebd642fe8d",
+        "bytes": 29156,
+        "driveFileId": "1XzkRRzMFwnUtBy5QWfnbra5-J7akqPvG",
+        "receiptSha256": "6a34b36c06e81f53d7899fc85e18536dbbb817cddf12ecc7b9f07d145c22a6be"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "w2-s1/review-G006",
+        "model": "claude-sonnet-5-6",
+        "worker": "Claude-w2",
+        "result": "PASS",
+        "file": "REVIEW-PW-DISC-a9b92097dfe568d6-G006-r1-claude-sonnet-5-6-Claude-w2.json",
+        "sha256": "7c5fe21fe178fc65427853253b34087bc35cbbfb423890b0f82d1add1a2e9b73",
+        "branchPath": "reviews/LEAN/REVIEW-PW-DISC-a9b92097dfe568d6-G006-r1-claude-sonnet-5-6-Claude-w2.json",
+        "driveFileId": "1aGiHDlrdL_EPXIestSxa0A0-GmrzHCbb",
+        "receiptSha256": "85e1919531ce72d58067bea0c8b1fa877be98655f2ea4318e76a4b37b2ea16fc",
+        "receiptDriveFileId": "1irqDZ1uR8VGMPi3vU7ehH10T4rnUhTOt",
+        "driveNote": "byte-exact copy uploaded to Claude/w1/ by the recorder (the reviewer left no Drive copy)"
+      }
+    }
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 2
+  },
+  "baseline": {
+    "before": {
+      "leanCertified": 907,
+      "source": "state/ATLAS-STATE.json v1_leanCertified.covered before this ledger"
+    },
+    "after": {
+      "leanCertified": 909
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false,
+    "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 and verified Drive payload and receipt bytes against the hand-off sha256."
+  }
+}
