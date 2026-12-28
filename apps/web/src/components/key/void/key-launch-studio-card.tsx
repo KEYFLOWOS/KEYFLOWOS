@@ -24,7 +24,7 @@ import {
   type BusinessModeId,
   type WebsiteStrategy,
 } from "@/lib/key-void/launch-studio-engine";
-import { updateBusiness } from "@/lib/client";
+import { updateBusiness } from "@/lib/client/quotes-identity-services";
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
 
 type StudioStep = 0 | 1 | 2 | 3 | 4;

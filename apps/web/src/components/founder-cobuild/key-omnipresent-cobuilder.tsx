@@ -345,6 +345,14 @@ export function KeyOmnipresentCoBuilder() {
             </div>
             <button
               type="button"
+              onClick={() => router.push("/founder-studio")}
+              className="rounded-full border border-teal-400/35 bg-teal-500/12 px-2 py-0.5 text-[10px] font-semibold text-teal-200 hover:bg-teal-500/20 shrink-0"
+              title="Open Founder-Only 6-Mode Sovereign Render Studio"
+            >
+              Studio
+            </button>
+            <button
+              type="button"
               onClick={() => setOpen(false)}
               aria-label="Minimize KEY Co-Builder"
               className="rounded-lg p-1 text-white/55 hover:bg-white/[0.08] hover:text-white"
