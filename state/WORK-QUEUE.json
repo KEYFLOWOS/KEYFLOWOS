@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G002",
+   "G006",
    "G008",
    "G010",
    "G011",
@@ -240,14 +241,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 6,
-    "AUTHOR": 403
+    "REVIEW": 7,
+    "AUTHOR": 402
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 647,
+  "remainingLabels": 645,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6697,6 +6698,38 @@
    "queuePosition": 218
   },
   {
+   "id": "G006-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G006",
+   "ids": [
+    "PW-DISC-a8507566c58cb8ad",
+    "PW-DISC-a9b92097dfe568d6"
+   ],
+   "titles": [
+    "Public sector human resources specialist",
+    "Freight rate analyst"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G006-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    8,
+    "G006-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 219
+  },
+  {
    "id": "G008-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -6726,7 +6759,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 219
+   "queuePosition": 220
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -6758,7 +6791,7 @@
     12,
     "G010-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G015-LEAN-REVIEW-R1",
@@ -6790,7 +6823,7 @@
     14,
     "G015-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G003-LEAN-AUTHOR",
@@ -6819,7 +6852,7 @@
     5,
     "G003-LEAN-AUTHOR"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G004-LEAN-AUTHOR",
@@ -6848,7 +6881,7 @@
     6,
     "G004-LEAN-AUTHOR"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G005-LEAN-AUTHOR",
@@ -6876,35 +6909,6 @@
     1,
     7,
     "G005-LEAN-AUTHOR"
-   ],
-   "queuePosition": 224
-  },
-  {
-   "id": "G006-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G006",
-   "ids": [
-    "PW-DISC-a8507566c58cb8ad",
-    "PW-DISC-a9b92097dfe568d6"
-   ],
-   "titles": [
-    "Public sector human resources specialist",
-    "Freight rate analyst"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    8,
-    "G006-LEAN-AUTHOR"
    ],
    "queuePosition": 225
   },

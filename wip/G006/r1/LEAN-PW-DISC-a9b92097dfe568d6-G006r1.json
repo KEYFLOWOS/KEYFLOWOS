@@ -1,0 +1,460 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G006r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G006",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a9b92097dfe568d6",
+ "title": "Freight rate analyst",
+ "globalLabel": {
+  "id": "PW-DISC-a9b92097dfe568d6",
+  "title": "Freight rate analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4322 (canonicalCandidate 13-1081.00)"
+ },
+ "anchorOnetCodes": [
+  "13-1081.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 62.2,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1490"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1081.00 (L074c3, sha256 ca735ba0...); label-specific rows with the certified 13-1081.02 (L191c2), 43-5011.01 (L109c2) and 11-3071.00 (L041c2). Differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation descriptions occupation_data.csv:78 and occupation_data.csv:80; the 22 tasks of 13-1081.00 are task_statements.csv:1530-1551",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, checked against a text pattern by the build script and read"
+ },
+ "scopeStatement": "Rated for a freight rate analyst in a small Trinidad and Tobago freight forwarder, trucking firm or importer: collects carriers' rates by lane, mode and weight or volume, keeps the rate file current, prices customer quotations from it, checks carriers' bills against the agreed rate and reports freight cost and margin. Unlike the logistician of the anchor dossier the analyst does not run stock, warehouses or staff. Rating engines, carrier portals and transport management systems are separate systems outside KEYFLOW and no module is stretched to stand for them. What KEYFLOW holds is carriers and customers as contacts, products with a price, quotes and invoices, bills and reports. A case-insensitive search of apps, packages/shared/src and the Prisma schema, tests left out, for freight, 'fuel surcharge', 'rate card', 'per lane' and waybill finds no rate record: only code comments (apps/server/src/core/inventory/purchase-order-lines.ts:20), KEY memory test data, an hourly-rate card on the pricing page and the Pricing Sheet document type (apps/server/src/modules/documents/document-taxonomy.ts:209).",
+ "coreDuties": [
+  {
+   "id": "8933",
+   "duty": "Develop an understanding of customers' needs and take actions to ensure that such needs are met.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:1531",
+    "task_ratings.csv:13158"
+   ],
+   "anchor": "13-1081.00"
+  },
+  {
+   "id": "8950",
+   "duty": "Manage subcontractor activities, reviewing proposals, developing performance specifications, and serving as liaisons between subcontractors and organizations.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:1532",
+    "task_ratings.csv:13167"
+   ],
+   "anchor": "13-1081.00"
+  },
+  {
+   "id": "8943",
+   "duty": "Develop proposals that include documentation for estimates.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:1533",
+    "task_ratings.csv:13176"
+   ],
+   "anchor": "13-1081.00"
+  },
+  {
+   "id": "8949",
+   "duty": "Redesign the movement of goods to maximize value and minimize costs.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:1536",
+    "task_ratings.csv:13203"
+   ],
+   "anchor": "13-1081.00"
+  },
+  {
+   "id": "8940",
+   "duty": "Report project plans, progress, and results.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:1541",
+    "task_ratings.csv:13248"
+   ],
+   "anchor": "13-1081.00"
+  },
+  {
+   "id": "L-15886",
+   "duty": "Develop or maintain freight rate databases for use by supply chain departments to determine the most economical modes of transportation.",
+   "taskType": "Supplemental",
+   "importance": 3.69,
+   "rows": [
+    "task_statements.csv:1607",
+    "task_ratings.csv:13842"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.02 Logistics Analysts, task 15886, statement copied exactly (task_statements.csv:1607; importance and type are that occupation's). Keeping the file of freight rates is the centre of this job; no 13-1081.00 task names rates."
+  },
+  {
+   "id": "L-15888",
+   "duty": "Contact carriers for rates or schedules.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:1595",
+    "task_ratings.csv:13734"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.02 Logistics Analysts, task 15888, statement copied exactly (task_statements.csv:1595; importance and type are that occupation's). Collecting carriers' rates is how the file is filled; the anchor states only managing subcontractors."
+  },
+  {
+   "id": "L-15896",
+   "duty": "Manage systems to ensure that pricing structures adequately reflect logistics costing.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:1596",
+    "task_ratings.csv:13743"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.02 Logistics Analysts, task 15896, statement copied exactly (task_statements.csv:1596; importance and type are that occupation's). Setting and updating the selling price so that it covers the carrier's cost is analyst work that the anchor does not state."
+  },
+  {
+   "id": "L-17693",
+   "duty": "Negotiate shipping rates with freight carriers.",
+   "taskType": "Core",
+   "importance": 4.63,
+   "rows": [
+    "task_statements.csv:12966",
+    "task_ratings.csv:113517"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5011.01 Freight Forwarders, task 17693, statement copied exactly (task_statements.csv:12966; importance and type are that occupation's). Agreeing the buying rate is commonly part of the job in a small forwarder; author judgement that the analyst does it and not only the manager."
+  },
+  {
+   "id": "L-21361",
+   "duty": "Examine invoices and shipping manifests for conformity to tariff and customs regulations.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:489",
+    "task_ratings.csv:3960"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3071.00 Transportation, Storage, and Distribution Managers, task 21361, statement copied exactly (task_statements.csv:489; importance and type are that occupation's). Checking a freight bill against the tariff is the control side of the job. O*NET words it for a manager and joins it to customs rules; the freight tariff half is what applies here."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 5 of the 22 tasks of 13-1081.00 (all are Core). Left out: 8934, 8951, 8936, 8939 and 20847 (stock, samples, control of goods, directing a team, hiring), 8932 (account relationships), 8937 (service performance reviews), which the certified 13-1081.00 dossier rates; 8942 (same proposal as 8943), 8935 (collaboration), 8948 (following technology) and the engineering support tasks 8938, 8945, 8952, 8944, 8946, 8941, 8947. Label-specific: three 13-1081.02 tasks, one 43-5011.01 and one 11-3071.00, copied exactly. O*NET lists the title Transportation Analyst under 13-1081.02 (job_titles.csv:2978), and Freight Rate Clerk and Freight Rate Specialist under 43-3021.00 (job_titles.csv:23737-23738); 13-1081.02 looks a closer anchor than 13-1081.00, but the queue sets the anchor. Not used: 43-5011.01 task 17696 (freight quotations, the same record as 8943) and 43-3021.00 tasks 23260 and 23257 (setting rates, updating rate manuals), covered by 15896 and 15886.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3725"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Structured query language SQL",
+   "row": "software_skills.csv:3743"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "SAP software",
+   "row": "software_skills.csv:3741"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Microsoft Power BI",
+   "row": "software_skills.csv:3816"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:3812"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "CargoWise ediEnterprise",
+   "row": "software_skills.csv:27543"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "TMW Enterprise Transportation Management Systems",
+   "row": "software_skills.csv:27563"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3727"
+  }
+ ],
+ "toolsNote": "3 rows of 13-1081.00 for data work plus its Outlook row (software_skills.csv:3719-3745), 2 of 13-1081.02 (software_skills.csv:3794-3846) and 2 forwarding and transport systems of 43-5011.01 (software_skills.csv:27541-27564). The warehouse, RFID, project and drawing rows of the anchor are left out because the analyst does not use them (author judgement).",
+ "records": [
+  {
+   "name": "Carrier rate",
+   "fields": [
+    "carrier",
+    "origin, destination and mode",
+    "equipment or service",
+    "weight or volume band and minimum charge",
+    "base rate and currency",
+    "fuel and other surcharges",
+    "valid from and to",
+    "source (contract, tariff or spot quote)"
+   ],
+   "basis": "tasks 15886, 15888, 17693; product: none; a contact custom field holds one value per contact and field (packages/db/prisma/schema.prisma:2746)"
+  },
+  {
+   "name": "Customer freight quotation",
+   "fields": [
+    "customer",
+    "lane and mode",
+    "cargo, weight and volume",
+    "chargeable weight or volume",
+    "buying cost",
+    "selling rate and surcharges",
+    "margin",
+    "valid until",
+    "accepted or lost, and why"
+   ],
+   "basis": "tasks 8943, 8933, 15896; product: Quote and QuoteItem (packages/db/prisma/schema.prisma:3564; packages/db/prisma/schema.prisma:3612), with no cost, lane or weight on a line"
+  },
+  {
+   "name": "Freight bill check",
+   "fields": [
+    "carrier and bill number",
+    "shipment reference",
+    "amount billed by charge",
+    "amount expected from the agreed rate",
+    "difference and reason",
+    "claimed, credited or accepted"
+   ],
+   "basis": "task 21361; product: a bill (apps/server/src/modules/expenses/bills.controller.ts:30) with one description and amount"
+  },
+  {
+   "name": "Freight cost and margin report",
+   "fields": [
+    "period",
+    "lane, mode, carrier and customer",
+    "shipments and weight",
+    "cost",
+    "revenue",
+    "margin",
+    "change from the last period"
+   ],
+   "basis": "tasks 8940, 8949; product: totals by expense category, vendor and customer only (productGaps 8940)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the customer's lanes, volumes and cargo details",
+   "duty": "8933"
+  },
+  {
+   "step": "Look up the lane in the rate file",
+   "duty": "L-15886",
+   "decision": {
+    "question": "Is there a valid rate for this lane, mode and weight?",
+    "branches": [
+     "yes: use it",
+     "expired: ask the carrier to extend or renew it",
+     "none: ask carriers for a rate"
+    ]
+   }
+  },
+  {
+   "step": "Ask carriers for rates and compare them on the same basis, surcharges included",
+   "duty": "L-15888"
+  },
+  {
+   "step": "Negotiate the buying rate and its validity",
+   "duty": "L-17693"
+  },
+  {
+   "step": "Set the selling rate over cost",
+   "duty": "L-15896",
+   "decision": {
+    "question": "Does the price reach the margin the business wants?",
+    "branches": [
+     "yes: quote",
+     "no: get the manager's approval, find a cheaper carrier or decline"
+    ]
+   }
+  },
+  {
+   "step": "Send the quotation with its validity",
+   "duty": "8943"
+  },
+  {
+   "step": "Check the carrier's bill against the agreed rate",
+   "duty": "L-21361",
+   "decision": {
+    "question": "Does the bill match the rate and the actual weight?",
+    "branches": [
+     "yes: pass for payment",
+     "no: dispute the difference with the carrier"
+    ]
+   }
+  },
+  {
+   "step": "Report freight cost and margin by lane and customer",
+   "duty": "8940"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether any freight, port, haulage or courier charge is regulated or must be filed, how VAT applies to local and international freight, customs duties and broker licensing were not checked against a primary source, so nothing is stated. The product's checklist is about the business only (VAT item, apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:53)."
+ },
+ "productGaps": [
+  {
+   "duty": "8933",
+   "status": "partial",
+   "product": "a customer's lanes, volumes and cargo can be kept as notes on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056) and in business-defined custom fields (apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47), one value per contact and field (packages/db/prisma/schema.prisma:2746). Not held: a list of lanes with volumes per customer from which a quotation is priced",
+   "followUp": "L026 draft FU-ATLAS-SOLUTION-QUOTE (requirements per opportunity); referenced."
+  },
+  {
+   "duty": "8950",
+   "status": "partial",
+   "product": "a carrier can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612; apps/server/src/modules/crm/crm.controller.ts:617) marked Supplier or Contractor (packages/shared/src/contact-relationship.ts:6; packages/shared/src/contact-relationship.ts:9; apps/web/src/components/contacts/contact-form.tsx:598) with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293), and a vendor agreement or vendor evaluation checklist drafted (apps/server/src/modules/documents/document-taxonomy.ts:274; apps/server/src/modules/documents/document-taxonomy.ts:277) with the document generator on Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72). Not held: carriers' offers side by side, agreed terms with renewal dates, and on-time or damage results: Suppliers, Procurement and Contracts are deferred by the v1 gate (packages/shared/src/v1-modules.ts:679; packages/shared/src/v1-modules.ts:661; packages/shared/src/v1-modules.ts:562) and not counted",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); point (2) of L109 draft FU-ATLAS-FORWARDING-FILE (carrier rate sheets per lane); Contracts returns by release decision (D-152), not drafted; referenced."
+  },
+  {
+   "duty": "8943",
+   "status": "partial",
+   "product": "a freight quotation is a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) with lines of description, quantity and unit price (packages/db/prisma/schema.prisma:3614; packages/db/prisma/schema.prisma:3616) and an expiry date (packages/db/prisma/schema.prisma:3578), accepted by the customer at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261) and turned into an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). Not held: chargeable weight or volume, the carrier's cost and the surcharges behind a line, so the estimate is worked out elsewhere and typed in",
+   "followUp": "L026 draft FU-ATLAS-SOLUTION-QUOTE (cost build-up), L008 draft FU-ATLAS-WEIGHT-RATE-CARD and L018 draft FU-ATLAS-AGENCY-SALE (supplier cost against client price); referenced."
+  },
+  {
+   "duty": "8949",
+   "status": "missing",
+   "product": "finding a cheaper way to move goods is analysis and judgement. The product has nothing to compare routes or modes with: freight costs entered as bills or expenses are read by category and vendor only (apps/web/src/app/app/reports/components/expenses-view.tsx:56; apps/web/src/app/app/reports/components/expenses-view.tsx:71), and a shipment with its carrier, weight and cost (packages/db/prisma/schema.prisma:6000) is reached only from /app/marketplace, which the v1 gate defers (packages/shared/src/v1-modules.ts:772)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY (deliveries as records) and point (2) of L109 draft FU-ATLAS-FORWARDING-FILE (carrier rate sheets per lane); referenced. Route and network optimisation is not proposed (author judgement)."
+  },
+  {
+   "duty": "8940",
+   "status": "partial",
+   "product": "the Reports page (apps/web/src/lib/nav-config.ts:250) shows spend by category and by top vendor (apps/web/src/app/app/reports/components/expenses-view.tsx:56; apps/web/src/app/app/reports/components/expenses-view.tsx:71), which gives freight cost per carrier when bills name the carrier, and revenue by customer and by service (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:36; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37). Not held: cost or margin by lane, mode or shipment, and rate changes over time",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL (bill lines) and L006 draft FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "L-15886",
+   "status": "partial",
+   "product": "rates can be kept only in rough form: a selling rate as a product with a name, price and category (packages/db/prisma/schema.prisma:3494; apps/server/src/modules/commerce/commerce.controller.ts:364) at revenue write, 25 products on the Free plan (apps/server/src/modules/subscriptions/plans.ts:348); a buying rate as a note (apps/server/src/modules/crm/crm.controller.ts:1056) or custom field on the carrier's contact (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:6); and a Pricing Sheet, 'Rate card and pricing schedule' (apps/server/src/modules/documents/document-taxonomy.ts:209), drafted with the document generator on Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72). Not held: a rate by carrier, lane, mode and weight or volume band with surcharges and validity dates, or a search for the cheapest. The one table with a rate per kilogram, the store's shipping zones (packages/db/prisma/schema.prisma:5854), has no lane, and store checkout charges its base fee only (apps/server/src/modules/site/delegates/store-order-creation.delegate.ts:179)",
+   "followUp": "Point (2) of L109 draft FU-ATLAS-FORWARDING-FILE (carrier rate sheets per lane) and L008 draft FU-ATLAS-WEIGHT-RATE-CARD (selling charge by zone and weight band); referenced. The certified 13-1081.02 dossier notes that freight rating itself was left outside the product."
+  },
+  {
+   "duty": "L-15888",
+   "status": "missing",
+   "product": "contacting carriers is a conversation. Around it, a carrier can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612; apps/server/src/modules/crm/crm.controller.ts:617) marked Supplier or Contractor (packages/shared/src/contact-relationship.ts:6; packages/shared/src/contact-relationship.ts:9; apps/web/src/components/contacts/contact-form.tsx:598) and can be sent an email through the business's Gmail from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119; apps/web/src/components/email/compose-modal.tsx:405) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1590; apps/server/src/modules/commerce/commerce.controller.ts:1591), and the rate received typed into a note (apps/server/src/modules/crm/crm.controller.ts:1056); no request for rates to several carriers, and no reply as a rate, is held",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo) (request and compare quotes); referenced."
+  },
+  {
+   "duty": "L-15896",
+   "status": "partial",
+   "product": "a product has a price (packages/db/prisma/schema.prisma:3494), a wholesale price (apps/web/src/app/app/commerce/products/product-wholesale-price.tsx:105; apps/server/src/modules/commerce/commerce.controller.ts:429) that fills quote and invoice lines (apps/web/src/app/app/finance/components/revenue-composer.tsx:109; apps/web/src/app/app/finance/components/revenue-composer.tsx:117), and a cost profile with a shipping estimate and duties (packages/db/prisma/schema.prisma:7478; packages/db/prisma/schema.prisma:7484) whose margin shows on the product panel (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:498). Not usable today: the panel's save sends POST (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:555; apps/web/src/lib/api/product-cost.ts:49) while the server has GET and PATCH there (apps/server/src/modules/commerce/commerce.controller.ts:493; apps/server/src/modules/commerce/commerce.controller.ts:525). Not held: a price that follows a carrier's rate or a fuel surcharge",
+   "followUp": "L025 draft FU-ATLAS-COST-PROFILE-SAVE (still open on this main); planned MD-PROC-LANDED-COST-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17759, todo); L008 draft FU-ATLAS-WEIGHT-RATE-CARD; referenced."
+  },
+  {
+   "duty": "L-17693",
+   "status": "missing",
+   "product": "negotiating is spoken. The agreed rate can be noted on the carrier's contact (apps/server/src/modules/crm/crm.controller.ts:1056) and confirmed by email, but keeping it is not the duty, and no rate record receives it",
+   "followUp": "Point (2) of L109 draft FU-ATLAS-FORWARDING-FILE (carrier rate sheets per lane); planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); referenced. The negotiation itself is not proposed."
+  },
+  {
+   "duty": "L-21361",
+   "status": "missing",
+   "product": "checking a freight bill needs an agreed rate and the bill's own charges, and neither is held: a bill is one description and amount (apps/server/src/modules/expenses/bills.controller.ts:37; apps/server/src/modules/expenses/bills.controller.ts:38) and an expense line has an amount, category, description and tax rate (apps/server/src/modules/expenses/dto/expenses.dto.ts:3). Customs entries have server routes (apps/server/src/modules/marketplace/marketplace.controller.ts:307; apps/server/src/modules/marketplace/marketplace.controller.ts:319), but the only web component for them (apps/web/src/app/app/marketplace/components/customs-tab.tsx) is imported by no page, and the manifest is in the carrier's system",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL (the carrier's bill number and charges), point (2) of L109 draft FU-ATLAS-FORWARDING-FILE (carrier rate sheets per lane) and L041 draft FU-ATLAS-CUSTOMS-ENTRY; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Freight rate analyst",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 8933, 8950, 15888: carriers and customers with notes, fields and tasks (apps/server/src/modules/crm/crm.controller.ts:612; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Freight rate analyst",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 8943, 15886, 15896: quotes and product prices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:360) and email to carriers (apps/server/src/modules/commerce/commerce.controller.ts:1590); the same level records payments and refunds, which the owner may keep"
+  },
+  {
+   "role": "Freight rate analyst",
+   "module": "expenses",
+   "access": "read",
+   "why": "tasks 21361, 8940: carriers' bills (apps/server/src/modules/expenses/bills.controller.ts:20); entering and paying them needs write (apps/server/src/modules/expenses/bills.controller.ts:52) and stays with accounts, so one person does not both check and pay"
+  },
+  {
+   "role": "Freight rate analyst",
+   "module": "analytics",
+   "access": "read",
+   "why": "task 8940: the Reports page needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Freight rate analyst",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 8950, 15886: drafting the vendor agreement and pricing sheet (apps/server/src/modules/documents/documents.controller.ts:21); it also approves requests (apps/server/src/modules/approvals/approval.controller.ts:135), more than the role needs"
+  },
+  {
+   "role": "Freight rate analyst",
+   "module": "settings",
+   "access": "read",
+   "why": "the door to Settings > Business profile (apps/web/src/lib/nav-config.ts:279)"
+  },
+  {
+   "role": "Freight rate analyst",
+   "module": "storefront",
+   "access": "none",
+   "why": "no stock or listing duty, unlike the logistician of 13-1081.00; author judgement"
+  },
+  {
+   "role": "Operations or commercial manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "approves quotations under the usual margin; author judgement"
+  },
+  {
+   "role": "Accounts clerk",
+   "module": "expenses",
+   "access": "write",
+   "why": "enters and pays carriers' bills (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). No invite preset fits the role; it needs per-module levels (WORK-LEDGER FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874, covers narrower presets). Roles and levels are author judgement.",
+ "approvals": [
+  {
+   "decision": "Quote below the usual margin or give a discount",
+   "approverRole": "Operations or commercial manager",
+   "moneyLimit": null,
+   "product": "a quote needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:1298); a Quote Discount request can be filed on the Approvals page (apps/web/src/app/app/approvals/page.tsx:411; apps/server/src/modules/approvals/approval-request.service.ts:28), not tied to the quote"
+  },
+  {
+   "decision": "Accept a carrier contract or rate agreement",
+   "approverRole": "Owner or operations manager",
+   "moneyLimit": null,
+   "product": "no v1 record: Contracts is deferred (packages/shared/src/v1-modules.ts:562)"
+  },
+  {
+   "decision": "Accept or dispute a difference on a carrier's bill",
+   "approverRole": "Operations manager",
+   "moneyLimit": null,
+   "product": "no record of a difference; a bill is paid at expenses write with no approval step on the route (apps/server/src/modules/expenses/bills.controller.ts:55; L001 draft FU-ATLAS-BILL-PAY-APPROVAL)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote."
+ ],
+ "ownedEventsNote": "quote.created and quote.sent are emitted (apps/server/src/modules/commerce/commerce.service.ts:3468; apps/server/src/modules/commerce/commerce.service.ts:2493); ownership is author judgement, shared with whoever sells. bill.created and bill.paid (apps/server/src/modules/expenses/expenses.service.ts:708; apps/server/src/modules/expenses/expenses.service.ts:910) belong to accounts. No event exists for a rate added or expiring.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence for freight rate analysts or forwarders in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 6 partial (8933, 8950, 8943, 8940, L-15886, L-15896); 4 missing (8949, L-15888, L-17693, L-21361). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty itself or keeps its own record; advising, judging, negotiating and analysing are missing. Differs from certified 13-1081.00 (L074c3) on row 8949, partial there on expenses read by category and client: missing here because redesigning movements is analysis under LC-D64, as the certified 13-1081.02 dossier (L191c2) rates cost analysis and efficiency review (15894, 15892), and cost reports are counted once, under 8940. Rows 8933, 8950, 8943 and 8940 agree with it. Label rows agree with the certified dossiers of their source codes: L-15886 and L-15896 partial and L-15888 missing (L191c2), L-17693 missing (43-5011.01, L109c2), L-21361 missing (11-3071.00, L041c2).",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:10Z",
+  "note": "one shared product survey for both G006 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,550 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G006r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G006",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a8507566c58cb8ad",
+ "title": "Public sector human resources specialist",
+ "globalLabel": {
+  "id": "PW-DISC-a8507566c58cb8ad",
+  "title": "Public sector human resources specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4282 (canonicalCandidate 13-1071.00)"
+ },
+ "anchorOnetCodes": [
+  "13-1071.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 70.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1485"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1071.00 (L046r2, sha256 dfd54431...); the two 13-1141.00 rows with the certified L227r2. Differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation descriptions occupation_data.csv:75 and occupation_data.csv:85; the 26 tasks of 13-1071.00 are task_statements.csv:1469-1494",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, checked against a text pattern by the build script and read"
+ },
+ "scopeStatement": "Rated for a human resources specialist in a public body (a ministry, municipal or statutory body): fills graded posts by advertised competition under written rules, keeps the service record, advises managers on regulations and collective agreements, and supports the classification of posts. In many public services the final decision on an appointment belongs to a separate authority; which authority decides what in Trinidad and Tobago was not checked (ttNote). KEYFLOWOS is built for small businesses, not government: the rows say what a small public body with its own KEYFLOW workspace could do, not that a ministry would run its personnel system there. KEYFLOW has team members, contacts, a calendar, approvals and a document generator. Structure (org units, job roles) is deferred by the v1 gate (packages/shared/src/v1-modules.ts:472), as are Payroll (packages/shared/src/v1-modules.ts:256) and Team performance (packages/shared/src/v1-modules.ts:535), and none of them counts. A case-insensitive search of apps, packages/shared/src and the Prisma schema, tests left out, for vacanc, merit, grievance, 'eligible list' and 'order of merit' finds one relevant line, a keyword list for KEY (apps/server/src/modules/key-cortex/key-cortex-expertise-lens.service.ts:194), and no record.",
+ "coreDuties": [
+  {
+   "id": "18861",
+   "duty": "Interpret and explain human resources policies, procedures, laws, standards, or regulations.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:1469",
+    "task_ratings.csv:12600"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18859",
+   "duty": "Hire employees and process hiring-related paperwork.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:1470",
+    "task_ratings.csv:12609"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18866",
+   "duty": "Prepare or maintain employment records related to events, such as hiring, termination, leaves, transfers, or promotions, using human resources management system software.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:1472",
+    "task_ratings.csv:12627"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18852",
+   "duty": "Address employee relations issues, such as harassment allegations, work complaints, or other employee concerns.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:1473",
+    "task_ratings.csv:12636"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18868",
+   "duty": "Review employment applications and job orders to match applicants with job requirements.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:1474",
+    "task_ratings.csv:12645"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18860",
+   "duty": "Inform job applicants of details such as duties and responsibilities, compensation, benefits, schedules, working conditions, or promotion opportunities.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:1475",
+    "task_ratings.csv:12654"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18871",
+   "duty": "Select qualified job applicants or refer them to managers, making hiring recommendations when appropriate.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:1476",
+    "task_ratings.csv:12663"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18863",
+   "duty": "Maintain and update human resources documents, such as organizational charts, employee handbooks or directories, or performance evaluation forms.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:1478",
+    "task_ratings.csv:12681"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18857",
+   "duty": "Contact job applicants to inform them of the status of their applications.",
+   "taskType": "Core",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:1480",
+    "task_ratings.csv:12699"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18862",
+   "duty": "Interview job applicants to obtain information on work history, training, education, or job skills.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:1482",
+    "task_ratings.csv:12717"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18853",
+   "duty": "Analyze employment-related data and prepare required reports.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:1485",
+    "task_ratings.csv:12744"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18874",
+   "duty": "Evaluate recruitment or selection criteria to ensure conformance to professional, statistical, or testing standards, recommending revisions, as needed.",
+   "taskType": "Supplemental",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:1492",
+    "task_ratings.csv:12807"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "L-3351",
+   "duty": "Evaluate job positions, determining classification, exempt or non-exempt status, and salary.",
+   "taskType": "Supplemental",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:1700",
+    "task_ratings.csv:14679"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1141.00 Compensation, Benefits, and Job Analysis Specialists, task 3351, statement copied exactly (task_statements.csv:1700; importance and type are that occupation's). Classifying posts against a grading scheme, which fixes the pay grade, is routine public service HR work; 13-1071.00 has no task for it."
+  },
+  {
+   "id": "L-3353",
+   "duty": "Advise managers and employees on state and federal employment regulations, collective agreements, benefit and compensation policies, personnel procedures, and classification programs.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:1696",
+    "task_ratings.csv:14643"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1141.00 Compensation, Benefits, and Job Analysis Specialists, task 3353, statement copied exactly (task_statements.csv:1696; importance and type are that occupation's). Public service terms are set by regulations, collective agreements and classification rules; 13-1071.00 states only interpreting policies and laws (18861), not advice on collective agreements and classification."
+  },
+  {
+   "id": "L-2701",
+   "duty": "Arrange for advertising or posting of job vacancies and notify eligible workers of position availability.",
+   "taskType": "Supplemental",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:12900",
+    "task_ratings.csv:112923"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4161.00 Human Resources Assistants, Except Payroll and Timekeeping, task 2701, statement copied exactly (task_statements.csv:12900; importance and type are that occupation's). Open advertisement of a post and notice of it to eligible serving officers is what separates public competition from ordinary recruiting; 13-1071.00 states only searching for candidates (18865). O*NET files the titles Civil Service Clerk and Civil Service Worker under 43-4161.00 (job_titles.csv:24732-24733)."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 19 Core tasks of 13-1071.00, plus Supplemental 18874 because testing selection criteria against a standard is central where appointment is by merit. Left out Core tasks: 18864 (keeping up with US equal opportunity law), 18870 (orientation), 18856 (developing policy with management, set centrally in a public service), 18854 (exit interviews), 18865 (searching for candidates; the public form is L-2701), 18867, 18872 and 18858 (advice and strategy on interviewing, retention and recruiting). The certified 13-1071.00 dossier rates 18870, 18854 and 18865. Left out Supplemental: 21097, 18869, 18855, 18876, 18873, 18875. Label-specific: two 13-1141.00 tasks and one 43-4161.00 task, copied exactly. Not used: 13-1141.00 task 3355 (classification complaints, close to 18852) and 11-3121.00 task 998 (representing the organisation at personnel hearings, a manager's task).",
+ "tools": [
+  {
+   "category": "Human resources software",
+   "example": "Human resource information system (HRIS)",
+   "row": "software_skills.csv:3575"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Oracle PeopleSoft Human Capital Management",
+   "row": "software_skills.csv:3634"
+  },
+  {
+   "category": "Human resources software",
+   "example": "SAP ERP Human Capital Management",
+   "row": "software_skills.csv:3658"
+  },
+  {
+   "category": "Human resources software",
+   "example": "Applicant tracking software",
+   "row": "software_skills.csv:3526"
+  },
+  {
+   "category": "Human resources software",
+   "example": "Job posting software",
+   "row": "software_skills.csv:3589"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Assessment software",
+   "row": "software_skills.csv:3530"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3605"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3619"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3608"
+  }
+ ],
+ "toolsNote": "9 of the 172 rows at software_skills.csv:3513-3684, chosen for a large employer's personnel system, open advertisement, scored assessment and written submissions. Which system a T&T public body uses was not checked.",
+ "records": [
+  {
+   "name": "Post and classification",
+   "fields": [
+    "post title and number",
+    "grade and salary range",
+    "duties and required qualifications",
+    "unit",
+    "filled, vacant or acting",
+    "date and authority of the last classification decision"
+   ],
+   "basis": "tasks 3351, 18866; product: none in v1; the deferred JobRole (packages/db/prisma/schema.prisma:2330) has a name, description and level, no grade or salary range"
+  },
+  {
+   "name": "Vacancy and competition file",
+   "fields": [
+    "post advertised",
+    "notice text and where published",
+    "opening and closing dates",
+    "applications received",
+    "eligibility check against the stated requirements",
+    "panel members and scores",
+    "ranked list",
+    "recommendation, decision and who decided"
+   ],
+   "basis": "tasks 2701, 18868, 18862, 18871, 18874; product: none; planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo)"
+  },
+  {
+   "name": "Officer's service record",
+   "fields": [
+    "name and contact",
+    "post, grade and unit",
+    "appointment type (temporary, acting, permanent) with dates",
+    "confirmation, transfers and promotions",
+    "leave",
+    "discipline and appeals",
+    "separation date and reason"
+   ],
+   "basis": "tasks 18859, 18866; product: Membership (packages/db/prisma/schema.prisma:2222) holds role, access and creation date only"
+  },
+  {
+   "name": "Employee relations case",
+   "fields": [
+    "raised by and about whom",
+    "date",
+    "rule or agreement clause at issue",
+    "investigator",
+    "finding",
+    "decision, by whom and when",
+    "appeal"
+   ],
+   "basis": "tasks 18852, 3353; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Confirm the post is vacant and its duties and grade are current",
+   "duty": "L-3351",
+   "decision": {
+    "question": "Have the duties changed since the post was last classified?",
+    "branches": [
+     "no: go to advertisement",
+     "yes: have the post evaluated and the grade decided first"
+    ]
+   }
+  },
+  {
+   "step": "Set the requirements and the scoring before anyone applies",
+   "duty": "18874"
+  },
+  {
+   "step": "Advertise the post and notify eligible serving officers",
+   "duty": "L-2701"
+  },
+  {
+   "step": "Check each application against the advertised requirements",
+   "duty": "18868",
+   "decision": {
+    "question": "Is the applicant eligible on the advertised terms?",
+    "branches": [
+     "yes: call to assessment or interview",
+     "no: record the reason and tell the applicant",
+     "late or incomplete: apply the published rule"
+    ]
+   }
+  },
+  {
+   "step": "Hold the panel interview and score each candidate",
+   "duty": "18862"
+  },
+  {
+   "step": "Submit the ranked list and recommendation to the deciding authority",
+   "duty": "18871",
+   "decision": {
+    "question": "Does the authority accept the recommendation?",
+    "branches": [
+     "yes: issue the offer",
+     "no: return to the ranked list or readvertise"
+    ]
+   }
+  },
+  {
+   "step": "Tell candidates the result",
+   "duty": "18857"
+  },
+  {
+   "step": "Complete the hiring papers and open the service record",
+   "duty": "18866"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which commission or authority appoints, promotes and disciplines in each part of the public service, how posts are advertised and classified, which regulations and collective agreements apply, appeal rights and record retention were not checked against a primary source, so nothing is stated. The Service Commissions Department site was tried and could not be opened from this session. O*NET's exempt and non-exempt status and state and federal regulations are United States terms, quoted as written. The product's checklist is about a business only (employer registration for National Insurance, apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:42)."
+ },
+ "productGaps": [
+  {
+   "duty": "18861",
+   "status": "missing",
+   "product": "interpreting and explaining rules is advice. A written handbook or leave policy (apps/server/src/modules/documents/document-taxonomy.ts:239; apps/server/src/modules/documents/document-taxonomy.ts:244) can stand beside it, but it is drafted for a business and holds no service regulation or its version",
+   "followUp": "Policy documents with versions and review dates: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo); referenced. The advice itself is not proposed."
+  },
+  {
+   "duty": "18859",
+   "status": "partial",
+   "product": "the hiring paperwork in part: an offer letter can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:238) with the document generator on Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72), and a hire who will use the workspace is invited on Settings > Team (apps/web/src/lib/nav-config.ts:288) at team write (apps/server/src/modules/identity/identity.controller.ts:1336; apps/server/src/modules/identity/identity.controller.ts:1337). Not held: the letter is linked to no person (packages/db/prisma/schema.prisma:7063); the member record has no post, grade, appointment type or start date (packages/db/prisma/schema.prisma:2222); an instrument of appointment from a deciding authority",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L006 hire-record amendment; planned MD-HR-ENGAGEMENTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17240, todo) and MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo); referenced."
+  },
+  {
+   "duty": "18866",
+   "status": "partial",
+   "product": "the Activity tab of Settings > Team lists invitations, removals and role changes (apps/web/src/app/app/settings/team/page.tsx:554; apps/server/src/modules/identity/identity.service.ts:1293; apps/server/src/modules/identity/identity.service.ts:1424; apps/server/src/modules/identity/identity.service.ts:1473), and leave can be a Time Off request on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:416), which needs operations write (apps/server/src/modules/approvals/approval-request.service.ts:33). Not held: a service record. Removing a member deletes the membership (apps/server/src/modules/identity/identity.service.ts:1417), a role change is an access change and not a promotion, and no acting appointment, confirmation, transfer or leave balance is kept",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; planned MD-HR-ENGAGEMENTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17240, todo), MD-HR-LEAVE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17333, todo) and S3-E6-HR-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6794, todo); referenced."
+  },
+  {
+   "duty": "18852",
+   "status": "missing",
+   "product": "handling a complaint is investigation and judgement, and no v1 record holds a complaint with restricted readers: a contact note (apps/server/src/modules/crm/crm.controller.ts:1056) is read by every crm reader unless that reader is limited to their own book (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)",
+   "followUp": "L006 amendment of L004 draft FU-ATLAS-STAFF-FILE (complaints readable by the owner and investigator only) and planned S3-E6-HR-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6794, todo); referenced."
+  },
+  {
+   "duty": "18868",
+   "status": "partial",
+   "product": "an applicant can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612; apps/server/src/modules/crm/crm.controller.ts:617), tagged (apps/web/src/app/app/crm/pipeline/bulk-action-bar.tsx:131) and given business-defined custom fields (apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) for qualifications and an eligibility result. Not held: the vacancy to match against, the closing date, the application papers, the reason an applicant was ruled out as its own record; applicants use up the plan's contact limit (50 on Free, apps/server/src/modules/subscriptions/plans.ts:344)",
+   "followUp": "Planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo) and MD-HR-RECRUIT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17455, todo); L011 draft FU-ATLAS-RECORD-FILING (papers filed on a contact); referenced."
+  },
+  {
+   "duty": "18860",
+   "status": "partial",
+   "product": "the duties and terms can be written as a job description (apps/server/src/modules/documents/document-taxonomy.ts:241) with the document generator on Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72), and the applicant, kept as a contact, can be sent an email through the business's Gmail from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119; apps/web/src/components/email/compose-modal.tsx:405) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1590; apps/server/src/modules/commerce/commerce.controller.ts:1591), with recipient, subject and body only (apps/server/src/modules/commerce/commerce.controller.ts:1598; apps/server/src/modules/commerce/commerce.controller.ts:1600). Not held: the document as an attachment, and the grade, salary range and allowances of the post to quote from",
+   "followUp": "L013 amendment of L011 draft FU-ATLAS-RECORD-FILING (attach a filed document); planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo); referenced."
+  },
+  {
+   "duty": "18871",
+   "status": "missing",
+   "product": "selecting and recommending is a judgement, and the record it leaves, a scored and ranked list with the recommendation and the authority's decision, is not held. A General request on the Approvals page (apps/web/src/app/app/approvals/page.tsx:410) can carry a title and text to named members, but it is tied to no post, candidate or score, and an outside commission is not a member. Contact fields hold one value per contact and field (packages/db/prisma/schema.prisma:2746), not a score per panel member",
+   "followUp": "Planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo), whose scope names vacancies, applicants and offer to engagement but no panel scores or ranked list; stated here for whoever designs it, not drafted: public bodies are not the product's audience."
+  },
+  {
+   "duty": "18863",
+   "status": "partial",
+   "product": "an employee handbook, performance review template and leave policy (apps/server/src/modules/documents/document-taxonomy.ts:239; apps/server/src/modules/documents/document-taxonomy.ts:242; apps/server/src/modules/documents/document-taxonomy.ts:244) can be drafted with the document generator on Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) and edited by section (apps/server/src/modules/documents/documents.controller.ts:102); the member list on Settings > Team (apps/web/src/app/app/settings/team/page.tsx:523) is a directory of people with sign-ins. Not held: the organisation chart, which is in the deferred Structure module (packages/shared/src/v1-modules.ts:472; apps/web/src/lib/nav-config.ts:289)",
+   "followUp": "Structure returns by release decision (D-152), not drafted; L012 policy-acknowledgement amendment of L004 draft FU-ATLAS-STAFF-FILE; referenced."
+  },
+  {
+   "duty": "18857",
+   "status": "partial",
+   "product": "a candidate kept as a contact can be told the result in an email through the business's Gmail from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119; apps/web/src/components/email/compose-modal.tsx:405) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1590; apps/server/src/modules/commerce/commerce.controller.ts:1591), one message per recipient, or given a dated follow-up task at crm write (apps/server/src/modules/crm/crm.controller.ts:1293). Not held: an application status that the message reports, or a list of who has been told",
+   "followUp": "Planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo); referenced."
+  },
+  {
+   "duty": "18862",
+   "status": "partial",
+   "product": "what a candidate says can be kept as a note on the contact (apps/server/src/modules/crm/crm.controller.ts:1056) or in business-defined custom fields (apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47), and the interview time as a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:449; apps/server/src/modules/calendar/calendar.controller.ts:450), whose dialog sends no candidate or panel member (apps/web/src/app/app/calendar/create-event-dialog.tsx:165). Not held: set questions with a score per question and per panel member. The interview itself is spoken",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE and L013 draft FU-ATLAS-MEETING-SCHEDULE (attendees); planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo); referenced."
+  },
+  {
+   "duty": "18853",
+   "status": "partial",
+   "product": "Settings > Team reads a member count, open tasks per member and recent activity (apps/server/src/modules/identity/identity.service.ts:1598; apps/server/src/modules/identity/identity.service.ts:1633; apps/server/src/modules/identity/identity.service.ts:1627). Not held: posts filled and vacant, acting appointments, time to fill, leavers, absence, or any figure over time",
+   "followUp": "L046 people-report amendment of L004 draft FU-ATLAS-STAFF-FILE; referenced."
+  },
+  {
+   "duty": "18874",
+   "status": "missing",
+   "product": "testing selection criteria against professional or statistical standards is analysis and judgement; the product holds no criteria, scores or outcomes to test",
+   "followUp": "Not drafted (author judgement): analysis outside the product; the scores it would need are named under 18871."
+  },
+  {
+   "duty": "L-3351",
+   "status": "missing",
+   "product": "evaluating a post to decide its grade is a judgement, and no v1 record holds posts with a grade or salary range: JobRole (packages/db/prisma/schema.prisma:2330) and PayRate (packages/db/prisma/schema.prisma:2407) belong to the deferred Structure and Payroll modules (packages/shared/src/v1-modules.ts:479; packages/shared/src/v1-modules.ts:256). A drafted job description (apps/server/src/modules/documents/document-taxonomy.ts:241) can describe the post but not classify it",
+   "followUp": "L227 amendment of L191 draft FU-ATLAS-PAY-STRUCTURE (job evaluation and pay ranges); referenced. The judgement itself is not proposed."
+  },
+  {
+   "duty": "L-3353",
+   "status": "missing",
+   "product": "advising on regulations, collective agreements and classification is advice, and the product holds no agreement or regulation text to advise from",
+   "followUp": "L223 draft FU-ATLAS-COLLECTIVE-AGREEMENT, an owner question first; referenced. The advice itself is not proposed."
+  },
+  {
+   "duty": "L-2701",
+   "status": "partial",
+   "product": "the notice text can be drafted as a job description, described in the catalogue as a 'Standardized job posting' (apps/server/src/modules/documents/document-taxonomy.ts:241), with the document generator on Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72), and a serving officer kept as a contact marked Employee (packages/shared/src/contact-relationship.ts:10; apps/web/src/components/contacts/contact-form.tsx:598) can be sent an email through the business's Gmail from the contact page's composer (apps/web/src/components/contacts/contact-detail-info.tsx:119; apps/web/src/components/email/compose-modal.tsx:405) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1590; apps/server/src/modules/commerce/commerce.controller.ts:1591). Not held: a vacancy with opening and closing dates, a public notice page (the website pages builder is deferred, packages/shared/src/v1-modules.ts:378), a send to all eligible officers at once (email marketing is deferred, packages/shared/src/v1-modules.ts:728), and proof of who was notified",
+   "followUp": "Planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo) and MD-HR-RECRUIT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17455, todo); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Public sector HR specialist",
+   "module": "team",
+   "access": "write",
+   "why": "tasks 18859, 18866: invite and remove members (apps/server/src/modules/identity/identity.controller.ts:1336; apps/server/src/modules/identity/identity.controller.ts:1377); changing a member's access needs team admin (apps/server/src/modules/identity/identity.controller.ts:1364) and stays with the head of the body"
+  },
+  {
+   "role": "Public sector HR specialist",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 18868, 18857, 18862: applicants as contacts with notes and tasks (apps/server/src/modules/crm/crm.controller.ts:612; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Public sector HR specialist",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 18862: interview times (apps/server/src/modules/calendar/calendar.controller.ts:449)"
+  },
+  {
+   "role": "Public sector HR specialist",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 18859, 18860, 18863, 2701: drafting documents (apps/server/src/modules/documents/documents.controller.ts:21); the same level approves requests (apps/server/src/modules/approvals/approval.controller.ts:135), more than the role needs"
+  },
+  {
+   "role": "Public sector HR specialist",
+   "module": "settings",
+   "access": "read",
+   "why": "the door to Settings > Business profile (apps/web/src/lib/nav-config.ts:279)"
+  },
+  {
+   "role": "Public sector HR specialist",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 18857, 18860, 2701: the only v1 email to a contact needs it (apps/server/src/modules/commerce/commerce.controller.ts:1590). It also opens invoices and payments, which the role should not have; a body that refuses it sends notices from its own mail system, and the email part of those rows then falls away"
+  },
+  {
+   "role": "Public sector HR specialist",
+   "module": "expenses",
+   "access": "none",
+   "why": "no money duty; author judgement"
+  },
+  {
+   "role": "Head of the body or permanent head",
+   "module": "team",
+   "access": "write",
+   "why": "adds and removes staff access; author judgement"
+  },
+  {
+   "role": "Head of the body or permanent head",
+   "module": "operations",
+   "access": "write",
+   "why": "decides requests on the Approvals page (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). No invite preset fits the role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:110); it needs per-module levels (WORK-LEDGER FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874, covers narrower presets). Roles and levels are author judgement.",
+ "approvals": [
+  {
+   "decision": "Appoint, promote or confirm an officer",
+   "approverRole": "The deciding authority under the body's rules, never the HR specialist",
+   "moneyLimit": null,
+   "product": "no record; an authority outside the workspace cannot be an approver (productGaps 18871)"
+  },
+  {
+   "decision": "Change the classification or grade of a post",
+   "approverRole": "The classification or finance authority",
+   "moneyLimit": null,
+   "product": "no record (productGaps L-3351)"
+  },
+  {
+   "decision": "Approve leave",
+   "approverRole": "Head of unit, never the officer",
+   "moneyLimit": null,
+   "product": "a Time Off request on the Approvals page (apps/web/src/app/app/approvals/page.tsx:416); only a member with operations write can raise one (apps/server/src/modules/approvals/approval-request.service.ts:33)"
+  },
+  {
+   "decision": "Disciplinary action",
+   "approverRole": "The disciplinary authority under the body's rules",
+   "moneyLimit": null,
+   "product": "no case record (productGaps 18852)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are described in general terms because the T&T authorities were not checked; author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. The router sends employee., hr. and onboarding. to an HR administrator and candidate. and application. to a recruiter (apps/server/src/modules/flow-signal/flow-router.service.ts:69; apps/server/src/modules/flow-signal/flow-router.service.ts:72), but a search of apps/server/src/modules for a literal emit of these prefixes finds none; team changes write activity rows (apps/server/src/modules/identity/identity.service.ts:1293), not events.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications or registration for public service HR officers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 9 partial (18859, 18866, 18868, 18860, 18863, 18857, 18862, 18853, L-2701); 6 missing (18861, 18852, 18871, 18874, L-3351, L-3353). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty itself or keeps its own record; advising, judging, negotiating and analysing are missing. Differs from certified 13-1071.00 (L046r2) on row 18871, partial there on a note or General request: missing here because LC-D64, decided after that dossier, rates judging acts missing, and because the public record of selection (scores, ranked list, the authority's decision) is not held. The other nine shared rows (18859, 18866, 18852, 18868, 18860, 18863, 18857, 18862, 18853) have the same status. roleAccess also differs: revenue is write here and none there, because the email that both dossiers count needs it. L-3351 and L-3353 agree with certified 13-1141.00 (L227r2). 18861, 18874 and L-2701 have no row in 13-1071.00; no certified lean row for 43-4161.00 task 2701 was found.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:10Z",
+  "note": "one shared product survey for both G006 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
