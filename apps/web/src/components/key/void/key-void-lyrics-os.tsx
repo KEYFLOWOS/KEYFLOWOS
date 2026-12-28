@@ -155,7 +155,22 @@ function speakWithBargeIn(
   }
 }
 
-export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boolean }) {
+export interface KeyVoidLyricsOSProps {
+  fullViewport?: boolean;
+  variant?: "page" | "drawer";
+  prefillPrompt?: string;
+  onPrefillConsumed?: () => void;
+  onNavigate?: (href: string) => void;
+}
+
+export function KeyVoidLyricsOS({
+  fullViewport = false,
+  variant = "page",
+  prefillPrompt,
+  onPrefillConsumed,
+  onNavigate,
+}: KeyVoidLyricsOSProps) {
+  const isDrawer = variant === "drawer";
   const [turns, setTurns] = useState<LyricTurn[]>(INITIAL_TURNS);
   const [input, setInput] = useState("");
   const [interimTranscript, setInterimTranscript] = useState("");
@@ -338,18 +353,29 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
     };
   }, []);
 
+  // Sync prefill prompt passed from Ask KEY buttons / page context into the unified KEY composer
+  useEffect(() => {
+    const trimmed = prefillPrompt?.trim();
+    if (!trimmed) return;
+    queueMicrotask(() => {
+      setInput(trimmed);
+      onPrefillConsumed?.();
+    });
+  }, [onPrefillConsumed, prefillPrompt]);
+
   // Viewport + orientation + mobile virtual-keyboard aware sizing
   const effectiveHeight = fullViewport ? viewport.height : Math.max(260, viewport.height - 56);
-  const isLandscapeShort = viewport.width >= 560 && effectiveHeight < 500;
+  const isLandscapeShort = !isDrawer && viewport.width >= 560 && effectiveHeight < 500;
   const isCompactHeight = effectiveHeight < 500;
   const isNarrow = viewport.width < 640;
-  const orbSize = isLandscapeShort
+  const baseOrbSize = isLandscapeShort
     ? Math.min(120, Math.max(82, Math.floor(effectiveHeight * 0.34)))
     : isCompactHeight
       ? 60
       : isNarrow
         ? Math.min(124, Math.max(80, Math.floor(effectiveHeight * 0.16)))
         : Math.min(168, Math.max(108, Math.floor(effectiveHeight * 0.19)));
+  const orbSize = isDrawer ? Math.min(104, baseOrbSize) : baseOrbSize;
   const ringInnerPx = orbSize + 18;
   const ringOuterPx = orbSize + 44;
 
@@ -1630,14 +1656,15 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
     [drainNeuralTtsQueue, interruptKeySpeech, stopListening, voiceReplyEnabled],
   );
 
-  // Speculative prefetch: warm Postgres workspace snapshot silently on mount for 0ms Q&A cache hit
+  // Speculative prefetch: warm Postgres workspace snapshot silently on full-page mount for 0ms Q&A cache hit
+  // (drawer mode loads the snapshot lazily on first question so opening KEY over any page fires zero extra network requests)
   useEffect(() => {
-    if (!getStoredToken()) return;
+    if (isDrawer || !getStoredToken()) return;
     const t = setTimeout(() => {
       void loadLiveWorkspaceSnapshot();
     }, 180);
     return () => clearTimeout(t);
-  }, [loadLiveWorkspaceSnapshot]);
+  }, [isDrawer, loadLiveWorkspaceSnapshot]);
 
   const askLocalOllama = useCallback(
     async (clean: string) => {
@@ -2095,6 +2122,12 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
       setAppsOpen(false);
       ensureTokenCookieMirror();
 
+      // In slide-out drawer mode, close the drawer and navigate directly to the target page
+      if (isDrawer && onNavigate) {
+        onNavigate(href);
+        return;
+      }
+
       // Phase D Zero-Reload In-Place Workspace Sheet: inside authenticated /app/key/void,
       // open any /app/* tool in a live obsidian slide-over sheet so KEY's 3D canvas & chat never reload!
       if (!fullViewport && !forceFullPage && href.startsWith("/app/") && !href.startsWith("/app/key/void")) {
@@ -2114,7 +2147,7 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
         setTimeout(() => setNavigatingHref((curr) => (curr === href ? null : curr)), 12_000);
       }
     },
-    [fullViewport, interruptKeySpeech, navigatingHref, stopListening],
+    [fullViewport, interruptKeySpeech, isDrawer, navigatingHref, onNavigate, stopListening],
   );
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -2321,7 +2354,7 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
         <div
           className={cn(
             "relative flex flex-col items-center justify-center shrink-0 overflow-hidden",
-            isLandscapeShort ? "w-[172px] sm:w-[212px] px-2 border-r border-white/[0.06]" : "py-1",
+            isLandscapeShort ? "w-[172px] sm:w-[212px] px-2 border-r border-white/[0.06]" : "py-5",
           )}
         >
           <div className="relative flex items-center justify-center">

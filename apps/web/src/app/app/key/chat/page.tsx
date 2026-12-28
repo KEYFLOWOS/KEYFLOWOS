@@ -1,11 +1,18 @@
-import type { Metadata } from "next";
-import { KeyFullChatShellV2 } from "@/components/key/chat/key-full-chat-shell-v2";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "KEY Chat — AI Command Center",
-  description: "Chat with KEY, your AI business operating system. Manage tasks, get insights, and automate workflows.",
-};
-
-export default function KeyChatPage() {
-  return <KeyFullChatShellV2 />;
+export default async function KeyChatPage({
+  searchParams,
+}: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const resolved = searchParams ? await searchParams : undefined;
+  const qs = new URLSearchParams();
+  if (resolved) {
+    for (const [key, value] of Object.entries(resolved)) {
+      if (typeof value === "string") qs.append(key, value);
+      else if (Array.isArray(value)) value.forEach((v) => qs.append(key, v));
+    }
+  }
+  const suffix = qs.toString();
+  redirect(suffix ? `/app/key/void?${suffix}` : "/app/key/void");
 }
