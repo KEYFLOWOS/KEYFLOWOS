@@ -60,7 +60,8 @@
     "claude-opus-5-5"
    ],
    "sessionPrefixes": [
-    "w1-s1"
+    "w1-s1",
+    "w1-author-G012"
    ],
    "driveFolder": "Claude/w1/",
    "registeredUtc": "2026-12-28T03:24:28Z",
@@ -99,7 +100,7 @@
   "ChatGPT": "92bbe653f5b1930042a339461aca7450b6880e05a986e5dc776472de8f5cc1ed",
   "Claude": "f84a66d3643ac4d239fa727b6957a7a3e343e8a408ef71778571a7c23dee6ee8",
   "Claude-Gauss": "2b23f9f4836637cdd7bb7344d30d6fae074c6cf2258d170b76c61b4889479404",
-  "Claude-w1": "a449b28a8b0260e1104363b4033fc74bfee8df5128b8bcd3fdfdcb91c12d91ca",
+  "Claude-w1": "9aba7cf6a9c8fff3574dcbd63d53add712b2452412a65ab437aaa99b1564da3e",
   "Claude-w2": "91dbe86c1a63805f9574e183159325f42f92bf68a1355873579a928cf856dedd",
   "Claude-w3": "99a64e692028a8fd33f72c8b92c537f7a395eb464f38245cad75f2e91f22bfd3"
  }

@@ -7,7 +7,8 @@
   "claude-opus-5-5"
  ],
  "sessionPrefixes": [
-  "w1-s1"
+  "w1-s1",
+  "w1-author-G012"
  ],
  "driveFolder": "Claude/w1/",
  "registeredUtc": "2026-12-28T03:24:28Z",
