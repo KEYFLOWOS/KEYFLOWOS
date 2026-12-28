@@ -147,11 +147,11 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 633,
-   "ready": 621,
+   "units": 625,
+   "ready": 624,
    "waiting": 0,
-   "ownerBlocked": 12,
-   "remainingLabels": 642,
+   "ownerBlocked": 1,
+   "remainingLabels": 653,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
    "openBatches": 218,
