@@ -70,7 +70,6 @@ const KNOWN_UNVERIFIED = ['recurring_invoice.deleted', 'relationship_health.chan
  */
 const KNOWN_PUBLISH_ONLY: Readonly<Record<string, string>> = {
   'action.failed': 'unreviewed 2026-12-19',
-  'action.undone': 'unreviewed 2026-12-19',
   'agent.message': 'unreviewed 2026-12-19',
   'agent.state_changed': 'unreviewed 2026-12-19',
   'approval.auto_approved': 'unreviewed 2026-12-19',
@@ -103,7 +102,6 @@ const KNOWN_PUBLISH_ONLY: Readonly<Record<string, string>> = {
   'delegation_loop.started': 'unreviewed 2026-12-19',
   'delegation_loop.trust_degraded': 'unreviewed 2026-12-19',
   'delegation_loop.trust_elevated': 'unreviewed 2026-12-19',
-  'feedback.correction_proposed': 'unreviewed 2026-12-19',
   'goal.achieved': 'unreviewed 2026-12-19',
   'goal.created': 'unreviewed 2026-12-19',
   'goal.deleted': 'unreviewed 2026-12-19',

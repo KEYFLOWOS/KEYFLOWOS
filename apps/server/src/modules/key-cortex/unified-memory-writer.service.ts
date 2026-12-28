@@ -35,6 +35,7 @@ const MEMORY_SOURCE_TO_CORTEX_SOURCE: Record<
   pattern_analysis: 'genome',
   feedback_loop: 'conversation',
   role_engine: 'inferred',
+  human_undo: 'explicit',
 };
 
 function normalizeSource(

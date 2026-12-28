@@ -3,6 +3,10 @@ const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { AiUsageService } from './ai-usage.service';
 import { GenomeSignalService } from '../business-genome/key-genome/genome-signal.service';
+import {
+  extractDeterministicGenomeCandidates,
+  runDeterministicFirstWithFallback,
+} from '../../core/ai/deterministic-escalation.helper';
 
 interface FactCandidate {
   section: string;
@@ -66,25 +70,39 @@ export class ConversationGenomeExtractorService {
     if (userText.length < MIN_USER_MESSAGE_LENGTH) return;
     if (!this.allowExtraction(businessId)) return;
 
+    const messages = [
+      { role: 'system' as const, content: EXTRACTION_PROMPT },
+      {
+        role: 'user' as const,
+        content: `USER SAID:\n"""${userText.slice(0, 1200)}"""\n\nASSISTANT REPLIED (context only, do not extract from it):\n"""${(assistantReply ?? '').slice(0, 600)}"""`,
+      },
+    ];
+
     let candidates: FactCandidate[];
     try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'genome_extraction',
-        {
-          messages: [
-            { role: 'system', content: EXTRACTION_PROMPT },
+      const outcome = await runDeterministicFirstWithFallback<FactCandidate[]>({
+        operationId: 'genome_extraction',
+        enginesEvaluated: ['E07'],
+        reasonCode: 'unstructured_natural_language',
+        inputPayload: messages,
+        deterministicSolve: () => extractDeterministicGenomeCandidates(userText),
+        llmFallback: async (escalationEvidence, partialValue) => {
+          const response = await this.aiUsage.trackAndComplete(
+            businessId,
+            undefined,
+            'genome_extraction',
             {
-              role: 'user',
-              content: `USER SAID:\n"""${userText.slice(0, 1200)}"""\n\nASSISTANT REPLIED (context only, do not extract from it):\n"""${(assistantReply ?? '').slice(0, 600)}"""`,
-            },
-          ],
-          maxTokens: 300,
-          temperature: 0,
-        } as never,
-      );
-      candidates = parseCandidates(response.content ?? '');
+              messages,
+              maxTokens: 300,
+              temperature: 0,
+              escalationEvidence,
+            } as never,
+          );
+          const llmCandidates = parseCandidates(response.content ?? '');
+          return [...(partialValue ?? []), ...llmCandidates];
+        },
+      });
+      candidates = outcome.value;
     } catch (err) {
       this.logger.warn(`Genome extraction call failed for ${businessId}: ${(err as Error).message}`);
       return;

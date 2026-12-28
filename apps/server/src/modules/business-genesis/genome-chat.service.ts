@@ -17,6 +17,7 @@ import {
   proposalTextStatesMoney,
   structuredValueStatesMoney,
 } from '../business-genome/key-genome/genome-finance-scope';
+import { runDeterministicFirstWithFallback } from '../../core/ai/deterministic-escalation.helper';
 
 export interface GenomeChatMessage {
   id: string;
@@ -222,13 +223,29 @@ export class GenomeChatService {
 
     let assistantContent: string;
     try {
-      const response = await this.aiUsage!.trackAndComplete(businessId, userId, 'genome_chat', {
-        taskCategory: 'extraction',
-        messages,
-        temperature: 0.4,
-        maxTokens: 2048,
+      const outcome = await runDeterministicFirstWithFallback<string>({
+        operationId: 'genome_chat',
+        enginesEvaluated: ['E03', 'E07'],
+        reasonCode: 'unstructured_natural_language',
+        inputPayload: messages,
+        deterministicSolve: () => ({
+          resolved: false,
+          engine: 'E03',
+          outcome: 'unstructured_input',
+          summary: `Deterministic genome readiness audit loaded ${history.length} prior turn(s) for business ${businessId}; conversational coaching requires bounded LLM synthesis.`,
+        }),
+        llmFallback: async (escalationEvidence) => {
+          const response = await this.aiUsage!.trackAndComplete(businessId, userId, 'genome_chat', {
+            taskCategory: 'extraction',
+            messages,
+            temperature: 0.4,
+            maxTokens: 2048,
+            escalationEvidence,
+          });
+          return response.content ?? "I'm not sure how to respond to that. Could you rephrase?";
+        },
       });
-      assistantContent = response.content ?? 'I\'m not sure how to respond to that. Could you rephrase?';
+      assistantContent = outcome.value;
     } catch (err: any) {
       this.logger.warn(`Genome Chat AI call failed for ${businessId}: ${(err as Error).message}`);
       assistantContent = 'KEY is having trouble thinking right now. Please try again in a moment.';
