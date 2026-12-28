@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G009",
+ "rows": [
+  {
+   "id": "FU-ATLAS-ASSESSMENT-MODERATION",
+   "title": "Assessment moderation record for a private training institute: no v1 page holds a sample of marked work with the first mark, the moderated mark, the assessor and the reason, or the decision taken on the group (no model or page matches the search in LEAN-PW-DISC-a6790d9b14ec5592-G009r1 scopeStatement; a generated document can carry a typed report with no link to a course, assessor or sample, packages/db/prisma/schema.prisma:7063)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P3",
+   "source": "G009 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G009 (Claude-Gauss, claude-opus-5-6), 2026-12-28; draft only, not in WORK-LEDGER; PW-DISC-a6790d9b14ec5592 (Assessment moderator) rows L-5663, L-17029, L-101, 22438",
+   "note": "Depends on L068 draft FU-ATLAS-STUDENT-RECORD, part (4), which holds one mark per student and course and waits on an owner ruling on whether schools are in v1's audience; build as an addition to it, not beside it. Adds: check of an assessment before use, sample by candidate number, second mark and reason, decision (stand, change, re-mark), comparison by assessor, feedback and actions. Who may read marks, and marks of learners under 18, wait on the same ruling. Checked: L068 and L252 follow-up files read, and a Drive search for follow-up files containing 'moderation' (one hit, L094, on customer reviews); the other follow-up files were not read one by one.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G009r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G009",
+ "workerName": "Claude-Gauss",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a6790d9b14ec5592",
+ "title": "Assessment moderator",
+ "globalLabel": {
+  "id": "PW-DISC-a6790d9b14ec5592",
+  "title": "Assessment moderator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4266 (canonicalCandidate 25-9031.00, relation unstated)"
+ },
+ "anchorOnetCodes": [
+  "25-9031.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 36.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1483"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 25-9031.00 (L252) row by row, and with rows 17029 and 17035 of 25-3041.00 (L237c2, read from Drive); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header, copied by script; importance is the IM row of task_ratings.csv; the 30 tasks of 25-9031.00 are task_statements.csv:7393-7422; occupation description occupation_data.csv:362",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, checked by script against the text expected on the line"
+ },
+ "scopeStatement": "Author judgement: rated for a person a private training institute or assessment body in Trinidad and Tobago engages, on staff or per assignment, to check that its assessors mark to the same standard. The moderator is sent an assessment, its marking scheme and a sample of marked work, marks the sample again, agrees or changes the marks, tells the assessors why and reports. The anchor, 25-9031.00, describes curriculum coordination (occupation_data.csv:362) and names no marking, so most of its tasks are left out. That moderators work this way is general trade knowledge: pages describing it were found by web search but could not be opened from this session, so none is cited. A public examinations council or ministry is outside v1's audience until the owner rules (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE as amended by L252). Search on the pin over apps and packages (.ts, .tsx, .prisma, tests left out, whole words, any case) for moderated mark, moderation sample, mark scheme, marking scheme, gradebook, exam paper, exam script, assessor and rubric: 0 lines.",
+ "coreDuties": [
+  {
+   "id": "6864",
+   "duty": "Plan and conduct teacher training programs and conferences dealing with new classroom procedures, instructional materials and equipment, and teaching aids.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:7394",
+    "task_ratings.csv:64809"
+   ],
+   "anchor": "25-9031.00"
+  },
+  {
+   "id": "6865",
+   "duty": "Advise teaching and administrative staff in curriculum development, use of materials and equipment, and implementation of state and federal programs and procedures.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:7397",
+    "task_ratings.csv:64836"
+   ],
+   "anchor": "25-9031.00"
+  },
+  {
+   "id": "22438",
+   "duty": "Analyze performance data to determine effectiveness of instructional systems, courses, or instructional materials.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7407"
+   ],
+   "anchor": "25-9031.00"
+  },
+  {
+   "id": "22447",
+   "duty": "Edit instructional materials, such as books, simulation exercises, lesson plans, instructor guides, and tests.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7416"
+   ],
+   "anchor": "25-9031.00"
+  },
+  {
+   "id": "L-5663",
+   "duty": "Evaluate and grade students' class work, assignments, and papers.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:5866",
+    "task_ratings.csv:51057"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1011.00 Business Teachers, Postsecondary, task 5663, statement copied exactly (task_statements.csv:5866; importance and type are that occupation's). Marking the sampled work again, on the same scale as the first assessor, is the centre of moderation; no 25-9031.00 task names grading."
+  },
+  {
+   "id": "L-17029",
+   "duty": "Maintain records of students' assessment results, progress, feedback, or school performance, ensuring confidentiality of all records.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:7257",
+    "task_ratings.csv:63576"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-3041.00 Tutors, task 17029, statement copied exactly (task_statements.csv:7257; importance and type are that occupation's). The moderator keeps the first mark, the moderated mark and the feedback for each sampled piece, in confidence; no 25-9031.00 task names keeping results."
+  },
+  {
+   "id": "L-101",
+   "duty": "Evaluate training materials prepared by instructors, such as outlines, text, or handouts.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:1723",
+    "task_ratings.csv:14886"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1151.00 Training and Development Specialists, task 101, statement copied exactly (task_statements.csv:1723; importance and type are that occupation's). Applied to the assessment brief and marking scheme an instructor sends for checking before use; the anchor has the coordinator write or edit such material, not judge another person's."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 4 of the 30 tasks of 25-9031.00: standardisation sessions for assessors (6864), advice to teaching staff on how they assess (6865), reading the spread of marks (22438) and correcting tests (22447). Tasks 22438 and 22447 have no Task Type and no importance row in this release, so both are null. Left out: classroom observation, codes and state policy, committees, public speaking, teaching students, purchasing, grants, resource libraries and curriculum or courseware design (6871, 6867, 6863, 6877, 6866, 6875, 6876, 6870, 6873, 6878, 6881, 22437, 22439-22446, 22448-22453), which are the coordinator's work; the certified 25-9031.00 dossier rates them all. Label-specific: three tasks of other O*NET occupations, copied exactly. O*NET has no title for an assessment moderator, so their fit to this job is author judgement. Not placed on a duty, because no O*NET task states it: deciding whether a whole group's marks move after the sample.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:20647"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:20657"
+  },
+  {
+   "category": "Document management software",
+   "example": "Adobe Acrobat",
+   "row": "software_skills.csv:20596"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Learning management system LMS",
+   "row": "software_skills.csv:20644"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:20654"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:20631"
+  }
+ ],
+ "toolsNote": "6 of the 88 rows at software_skills.csv:20596-20683, chosen for sampling sheets, reports, scanned work, submitted work and correspondence. Design and web-authoring software is the coordinator's and is left out. The learner system that holds the submitted work stays outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Moderation sample",
+   "fields": [
+    "course, assessment and sitting",
+    "assessor",
+    "candidate number (no name)",
+    "why chosen (top, middle, borderline, fail)",
+    "first mark",
+    "moderated mark",
+    "reason for any difference"
+   ],
+   "basis": "tasks 5663, 17029; no product record. Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Moderation report",
+   "fields": [
+    "assessment and assessors covered",
+    "size of the sample",
+    "decision (marks stand, marks change, all work re-marked)",
+    "findings on the marking",
+    "actions with owner and date",
+    "signed by and date"
+   ],
+   "basis": "tasks 6865, 22438; product: can be typed as a generated document (DocumentInstance, packages/db/prisma/schema.prisma:7063) with who approved it (apps/server/src/modules/documents/documents.service.ts:523), with no link to a sample, course or assessor"
+  },
+  {
+   "name": "Assessment and marking scheme check",
+   "fields": [
+    "assessment and version",
+    "learning outcomes covered",
+    "marks add up",
+    "wording and level",
+    "changes asked for",
+    "cleared for use by and date"
+   ],
+   "basis": "tasks 101, 22447; product: a generated document with versions (packages/db/prisma/schema.prisma:7103) if the assessment is written in KEYFLOW; the check itself is not held"
+  },
+  {
+   "name": "Standardisation session",
+   "fields": [
+    "date and assessment",
+    "assessors present",
+    "pieces marked together",
+    "marks given by each assessor",
+    "agreed standard"
+   ],
+   "basis": "task 6864; product: the time only, as a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Check the assessment and its marking scheme before learners sit it",
+   "duty": "L-101",
+   "decision": {
+    "question": "Is it fit to use?",
+    "branches": [
+     "yes: cleared",
+     "no: returned to the instructor with the changes needed"
+    ]
+   }
+  },
+  {
+   "step": "Correct the wording or marks of the assessment that was returned",
+   "duty": "22447"
+  },
+  {
+   "step": "Hold a session where assessors mark the same pieces and agree the standard",
+   "duty": "6864"
+  },
+  {
+   "step": "Take a sample of marked work across assessors and grades and mark it again",
+   "duty": "L-5663",
+   "decision": {
+    "question": "Do the two marks agree closely enough? (the allowed difference is set by the programme)",
+    "branches": [
+     "yes: the marks stand",
+     "no, one piece: agree the mark with the assessor",
+     "no, a pattern: widen the sample"
+    ]
+   }
+  },
+  {
+   "step": "Record the first mark, the moderated mark and the reason for each piece",
+   "duty": "L-17029"
+  },
+  {
+   "step": "Compare the spread of marks by assessor and question",
+   "duty": "22438",
+   "decision": {
+    "question": "Is one assessor marking high or low throughout?",
+    "branches": [
+     "no: report and close",
+     "yes: recommend that the group's marks change or are marked again"
+    ]
+   }
+  },
+  {
+   "step": "Explain the findings to the assessors and the programme head and report",
+   "duty": "6865"
+  }
+ ],
+ "journeyNote": "The order and decisions are author judgement about moderation in a private institute, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether moderation is required, by which awarding, accreditation or examinations body, how large a sample must be, who may moderate and how long results must be kept were not checked against a primary source, so nothing is stated and no body is named. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "6864",
+   "status": "missing",
+   "product": "planning and running a session is training. A calendar event can hold its time (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) but not who attended or the marks each assessor gave, and does no part of the session",
+   "followUp": "Not drafted: training is an act (rating rule). Training given per member: L004 draft FU-ATLAS-STAFF-FILE; the session's marks: G009 draft FU-ATLAS-ASSESSMENT-MODERATION."
+  },
+  {
+   "duty": "6865",
+   "status": "missing",
+   "product": "advising teaching staff is an act. The advice can be written up as a generated document (apps/server/src/modules/documents/documents.controller.ts:73) or sent by email (apps/server/src/modules/commerce/commerce.controller.ts:1591); neither gives the advice",
+   "followUp": "Not drafted: advising has no record of its own (rating rule). Feedback tied to an assessor and sample: G009 draft FU-ATLAS-ASSESSMENT-MODERATION."
+  },
+  {
+   "duty": "22438",
+   "status": "missing",
+   "product": "no v1 page holds marks to analyse: the search in scopeStatement finds no mark, sample or moderation record, and KEYFLOW's own Learn courses are deferred by the v1 gate (packages/shared/src/v1-modules.ts:768) and are not a school's courses",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, part (4), results per student and course with one mark, date and assessor (lean-L068/followups.json, read from Drive), owner ruling first; comparison by assessor: G009 draft FU-ATLAS-ASSESSMENT-MODERATION."
+  },
+  {
+   "duty": "22447",
+   "status": "partial",
+   "product": "A document can be drafted with the generator in Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:73), which needs settings read (apps/web/src/lib/nav-config.ts:279) and operations write (apps/server/src/modules/documents/documents.controller.ts:21). Its sections, a test's text included, can then be edited by hand on the document page (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.controller.ts:102) or rewritten on an instruction (apps/server/src/modules/documents/documents.controller.ts:92), marked In Review or Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) with the approver kept (apps/server/src/modules/documents/documents.service.ts:523) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: a test made outside KEYFLOW, which would first have to be typed in; a document type for a test (a search of apps/server/src/modules/documents/document-taxonomy.ts for course, lesson, curricul, training, syllab, exam, teach and manual finds none); a new version for a hand edit, which is only logged (apps/server/src/modules/documents/documents.service.ts:488), while the AI rewrite makes one (apps/server/src/modules/documents/documents.service.ts:439); a link to a course. The generator always uses AI",
+   "followUp": "Material kept by version: L036 draft FU-ATLAS-DELIVERABLE-REVISION; course and assessment by version: the L252 amendment of L068 draft FU-ATLAS-STUDENT-RECORD. Referenced."
+  },
+  {
+   "duty": "L-5663",
+   "status": "missing",
+   "product": "marking work is judgement, and no v1 page holds a marking scheme, a candidate's piece or a mark (search in scopeStatement)",
+   "followUp": "The marking is not proposed (rating rule). The two marks: G009 draft FU-ATLAS-ASSESSMENT-MODERATION."
+  },
+  {
+   "duty": "L-17029",
+   "status": "missing",
+   "product": "no v1 page keeps this record: a candidate's first mark, moderated mark, reason and feedback. The stand-in is a contact with a Number field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3) or a dated note (apps/server/src/modules/crm/crm.controller.ts:1056), which would mean making a contact of every sampled candidate, who is no customer of the moderator and is known by number; a field holds one current value, with no assessor or assessment beside it. A generated document can carry a typed table, with no reader rule of its own",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, part (4), results per student and course with one mark, date and assessor (lean-L068/followups.json, read from Drive), owner ruling first; first and moderated mark side by side: G009 draft FU-ATLAS-ASSESSMENT-MODERATION."
+  },
+  {
+   "duty": "L-101",
+   "status": "missing",
+   "product": "evaluating another person's assessment is judgement. A Quality Control Checklist document can be generated (apps/server/src/modules/documents/document-taxonomy.ts:302) and a document marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575); that records a result once the judgement is made, not outcomes covered or marks checked",
+   "followUp": "Not drafted: evaluation (rating rule). The check and its clearance for use: G009 draft FU-ATLAS-ASSESSMENT-MODERATION."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Assessment moderator",
+   "module": "operations",
+   "access": "write",
+   "why": "task 22447: generating and editing documents (apps/server/src/modules/documents/documents.controller.ts:21); above the Staff default of read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so a per-member change; it also lets the member decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:135), more than the role needs"
+  },
+  {
+   "role": "Assessment moderator",
+   "module": "settings",
+   "access": "read",
+   "why": "the document list sits under Settings (apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282), which the Staff default denies (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  },
+  {
+   "role": "Assessment moderator",
+   "module": "crm",
+   "access": "none",
+   "why": "the moderator works on candidate numbers and needs no customer record; author judgement"
+  },
+  {
+   "role": "Assessment moderator",
+   "module": "revenue",
+   "access": "none",
+   "why": "no fee or payment in the role; author judgement"
+  },
+  {
+   "role": "Programme head",
+   "module": "operations",
+   "access": "write",
+   "why": "marks the report or assessment Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Change the marks of a whole group after moderation",
+   "approverRole": "Programme head",
+   "moneyLimit": null,
+   "product": "none: no v1 record of marks"
+  },
+  {
+   "decision": "Clear an assessment for use",
+   "approverRole": "Programme head, on the moderator's advice",
+   "moneyLimit": null,
+   "product": "a document written in KEYFLOW can be marked Approved, with who and when (apps/server/src/modules/documents/documents.service.ts:523); any member with operations write can do it, its author included"
+  }
+ ],
+ "approvalsNote": "No decision here is about money, so limits are null. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None. The role has no v1 record that emits an event; a document's status change is written to its own change log. Wanted if the G009 draft is built: a moderation decided.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether a moderator needs a qualification, registration or appointment in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 1 partial (22447); 6 missing (6864, 6865, 22438, L-5663, L-17029, L-101). Rating rule LC-D64: partial only where a page a user can reach does part of the duty or keeps its own record. The four anchored rows agree with the certified 25-9031.00 (L252). L-101 agrees with 13-1151.00 row 101, missing, as quoted in L252 (that dossier was not opened here). L-5663 follows 25-3041.00 row 17035, scoring assessments, missing (L237c2). One difference: L-17029 is partial in 25-3041.00 (L237c2), where the tutor's student is a customer already kept as a contact with notes and bookings; it is missing here because the candidate is not a customer and the record is a pair of marks per sampled piece, which no page keeps.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:39Z",
+  "note": "one shared product survey for the G009 batch; not split per dossier"
+ }
+}

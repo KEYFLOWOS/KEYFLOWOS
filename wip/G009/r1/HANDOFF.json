@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G009-LEAN-AUTHOR",
+ "batch": "G009",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G009",
+ "model": "claude-opus-5-6",
+ "status": "IN_PROGRESS",
+ "payloads": [
+  {
+   "id": "PW-DISC-a6790d9b14ec5592",
+   "file": "LEAN-PW-DISC-a6790d9b14ec5592-G009r1.json",
+   "sha256": "5d3fd4d2e27a201ebf6e34021ed8a986ca0c22ac515ac2d178fe3ac483cabb1b",
+   "branchPath": "wip/G009/r1/LEAN-PW-DISC-a6790d9b14ec5592-G009r1.json",
+   "driveId": "1YKL_ezlEvjKHbn1oygNfrD4v5Q52bi5I",
+   "receiptSha256": "29b3f23e4f4c77c61db2b59201cdc0e5418b5e1ea43c17532755d459edd70387",
+   "receiptFile": "wip/G009/r1/LEAN-PW-DISC-a6790d9b14ec5592-G009r1-receipt.json"
+  },
+  {
+   "id": "followups-G009",
+   "file": "followups-G009.json",
+   "sha256": "d18b13512f9c9a9fb2fab9356c1ca5e3364fc25aea82464ab824e968ff931e67",
+   "branchPath": "wip/G009/r1/followups-G009.json",
+   "driveId": "1itmtY5mBbT2Q24Plw7zea6OjO1SnIMEV",
+   "receiptSha256": "c9ef01ef00bc10ef6d6f3158491f5416e8447443f3b87e54c02752dd1bd6d548",
+   "receiptFile": "wip/G009/r1/followups-G009-receipt.json"
+  },
+  {
+   "id": "PW-DISC-a4829ae04fe7b2c7",
+   "file": "DRAFT-LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json",
+   "sha256": "bdf31873feb0eae4477c6fc684df03dd2f37ddb3d1c6312f5ad404699735ec71",
+   "branchPath": "wip/G009/r1/DRAFT-LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json"
+  }
+ ],
+ "note": "DECISION_NEEDED (owner). Assessment moderator is finished: LEAN_OK, LANE_OK. School psychologist is a DRAFT and is not finished: lean_check says LC_D69A_NO_LABEL_DUTY, because the title is the anchor 19-3034.00 in the singular and no duty of its own was found with a source that could be opened. Either the owner lets it count as an alias (LC-D69g; needs a queue change), or a source is found for a duty of its own (candidate: evaluation reports supporting exam concessions in Trinidad and Tobago; storage.moe.gov.tt is blocked from here). Do not pad it to pass the check."
+}

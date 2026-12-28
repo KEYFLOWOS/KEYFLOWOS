@@ -13,10 +13,38 @@
  "expiresUtc": "2026-12-28T21:47:34Z",
  "ttlMin": 360,
  "handoff": {
-  "branchPaths": [],
+  "branchPaths": [
+   {
+    "path": "wip/G009/r1/DRAFT-LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json",
+    "sha256AtHandoff": "bdf31873feb0eae4477c6fc684df03dd2f37ddb3d1c6312f5ad404699735ec71"
+   },
+   {
+    "path": "wip/G009/r1/HANDOFF.json",
+    "sha256AtHandoff": "8a283ea2cd9623da76cbb91cd2f34e335cb3e2ae73753b054b768f989939fd49"
+   },
+   {
+    "path": "wip/G009/r1/LEAN-PW-DISC-a6790d9b14ec5592-G009r1-receipt.json",
+    "sha256AtHandoff": "29b3f23e4f4c77c61db2b59201cdc0e5418b5e1ea43c17532755d459edd70387"
+   },
+   {
+    "path": "wip/G009/r1/LEAN-PW-DISC-a6790d9b14ec5592-G009r1.json",
+    "sha256AtHandoff": "5d3fd4d2e27a201ebf6e34021ed8a986ca0c22ac515ac2d178fe3ac483cabb1b"
+   },
+   {
+    "path": "wip/G009/r1/followups-G009-receipt.json",
+    "sha256AtHandoff": "c9ef01ef00bc10ef6d6f3158491f5416e8447443f3b87e54c02752dd1bd6d548"
+   },
+   {
+    "path": "wip/G009/r1/followups-G009.json",
+    "sha256AtHandoff": "d18b13512f9c9a9fb2fab9356c1ca5e3364fc25aea82464ab824e968ff931e67"
+   }
+  ],
   "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "driveFolder": "Claude/Claude-Gauss/",
+  "note": "DECISION_NEEDED: School psychologist, alias or own dossier; Assessment moderator finished",
+  "atUtc": "2026-12-28T15:56:24Z",
+  "by": "Claude-Gauss",
+  "token": 1
  },
  "history": [],
  "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
