@@ -95,7 +95,7 @@ export function UniversalCaptureBar({
   return (
     <div
       data-testid="universal-capture-bar"
-      className="sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 mt-4 flex flex-col items-center pointer-events-none"
+      className="relative z-10 mt-6 mb-2 flex flex-col items-center"
     >
       {menuOpen && (
         <div

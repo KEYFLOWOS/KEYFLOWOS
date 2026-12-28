@@ -43,13 +43,16 @@ interface KpiMetricProps {
 function KpiMetric({ icon: Icon, label, value, color, score }: KpiMetricProps) {
   return (
     <div
-      className="rounded-xl p-2.5 border transition-colors"
-      style={{ background: `${color}08`, borderColor: `${color}25` }}
+      className="rounded-xl p-3 border border-border/70 dark:border-white/[0.08] bg-card/70 dark:bg-white/[0.025] transition-colors"
+      style={{
+        background: `color-mix(in srgb, ${color} 7%, transparent)`,
+        borderColor: `color-mix(in srgb, ${color} 22%, transparent)`,
+      }}
     >
       <div className="flex items-center gap-2 mb-1.5">
         <div
           className="flex h-6 w-6 items-center justify-center rounded-lg flex-shrink-0"
-          style={{ background: `${color}18` }}
+          style={{ background: `color-mix(in srgb, ${color} 16%, transparent)` }}
         >
           <Icon className="h-3 w-3" style={{ color }} />
         </div>

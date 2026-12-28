@@ -313,7 +313,7 @@ export function DesktopSidebar({
     >
       {/* ─── Primary Rail (Obsidian Void × Sovereign Aurora) ─── */}
       <div
-        className="w-16 flex flex-col items-center border-r border-border/70 dark:border-white/[0.07] h-full py-3 gap-1 flex-shrink-0 relative overflow-y-auto backdrop-blur-2xl"
+        className="w-[76px] flex flex-col items-center border-r border-border/70 dark:border-white/[0.07] h-full py-3 px-1 gap-1 flex-shrink-0 relative overflow-y-auto backdrop-blur-2xl"
         style={{ background: "hsl(var(--kf-sidebar-bg) / 0.94)" }}
       >
         {/* KEYFLOWOS Home Mark — straight to Today */}
@@ -337,7 +337,7 @@ export function DesktopSidebar({
               key={hub.id}
               href={hub.href}
               className={cn(
-                "w-14 min-h-[48px] py-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
+                "w-[66px] min-h-[48px] py-1 px-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
                 isActive
                   ? "text-foreground dark:text-[#faf8f5] bg-primary/10 dark:bg-white/[0.06]"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/40 dark:hover:bg-white/[0.04]",
@@ -348,7 +348,7 @@ export function DesktopSidebar({
             >
               <RailIndicator active={isActive} />
               <Icon className={cn("w-[18px] h-[18px] transition-transform group-hover:scale-110", isActive && "text-primary")} aria-hidden="true" />
-              <span className="mt-0.5 text-[11px] leading-tight font-medium text-center">{hub.label}</span>
+              <span className="mt-0.5 text-[10.5px] leading-tight font-medium text-center truncate max-w-[60px]">{hub.label}</span>
             </Link>
           );
         })}
@@ -370,7 +370,7 @@ export function DesktopSidebar({
               type="button"
               onClick={() => setDrawerSurface((prev) => (prev === surface ? null : surface))}
               className={cn(
-                "w-14 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
+                "w-[66px] min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center transition-all relative group focus-ring",
                 open
                   ? "text-foreground bg-primary/10 dark:bg-white/[0.07]"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/40 dark:hover:bg-white/[0.04]",
@@ -381,7 +381,7 @@ export function DesktopSidebar({
               <RailIndicator active={open} />
               <FlowConnector active={open} />
               <Icon className={cn("w-[18px] h-[18px]", open && "text-primary")} aria-hidden="true" />
-              <span className="mt-0.5 text-[11px] leading-tight font-medium">{label}</span>
+              <span className="mt-0.5 text-[10.5px] leading-tight font-medium">{label}</span>
             </button>
           );
         })}
