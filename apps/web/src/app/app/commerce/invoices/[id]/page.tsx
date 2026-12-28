@@ -21,6 +21,7 @@ import { attemptIdempotencyKey, newPaymentAttempt, type PaymentAttempt } from ".
 import { ownBusinessCountry, readWhatsAppShareNumber } from "@/lib/whatsapp";
 import { useWhatsAppDocumentShare } from "@/components/whatsapp/whatsapp-document-share";
 import { invoiceDocumentOf, invoicePdfBlob, STATUS_META, DropdownItem, InfoCard, ActionButton, InvoicePrintSheet } from "./components/invoice-document-pdf";
+import "./print.css";
 
 const STATUS_ORDER = ["DRAFT", "SENT", "PAID", "OVERDUE", "VOID"];
 
