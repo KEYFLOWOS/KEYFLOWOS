@@ -44,6 +44,7 @@ export interface GatewayTraceUsageParams {
   traceId?: string;
   attemptIndex?: number;
   outcome: GatewayTraceOutcome;
+  outputStrategy?: string | null;
 }
 
 export function traceGatewayAttemptError(
@@ -94,6 +95,7 @@ export function traceGatewayAttemptUsage(
     latencyMs: params.latencyMs,
     fallbackUsed: params.fallbackUsed,
     contractType: params.request.expectedContract ?? null,
+    ...(params.outputStrategy !== undefined ? { outputStrategy: params.outputStrategy } : {}),
     source: params.source,
   });
 }

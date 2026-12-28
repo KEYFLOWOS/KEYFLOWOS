@@ -161,6 +161,8 @@ export interface LlmTraceInput {
   attemptIndex?: number;
   /** RR-AI-TRACE-ATTEMPTS-CORRELATION: attempt outcome ('ok' | 'error' | 'contract_violation'). */
   outcome?: 'ok' | 'error' | 'contract_violation';
+  /** RR-RESPONSE-FORMAT-HONEST: structured output strategy used by the provider ('native_schema' | 'native_json' | 'prompted' | 'none'). */
+  outputStrategy?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -241,6 +243,7 @@ export function buildTraceExport(input: LlmTraceInput, now = Date.now()): Export
     int('key.latency_ms', latencyMs),
   ];
   if (input.contractType) attributes.push(str('key.contract_type', input.contractType));
+  if (input.outputStrategy) attributes.push(str('key.output_strategy', input.outputStrategy));
   if (input.sessionId) attributes.push(str('langfuse.session.id', input.sessionId));
   if (input.correlationId) attributes.push(str('key.correlation_id', input.correlationId));
   if (typeof input.attemptIndex === 'number') attributes.push(int('key.attempt_index', input.attemptIndex));
