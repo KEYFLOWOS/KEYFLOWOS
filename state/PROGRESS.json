@@ -8379,9 +8379,9 @@
    "openBatches": 4,
    "next": [
     "G012-LEAN-RECORD",
-    "G001-LEAN-REVIEW-R1",
     "G011-LEAN-REVIEW-R1",
     "G013-LEAN-REVIEW-R1",
+    "G001-LEAN-REPAIR-R2",
     "G002-LEAN-AUTHOR"
    ]
   }

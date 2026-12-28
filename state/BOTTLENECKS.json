@@ -346,9 +346,9 @@
    "openBatches": 4,
    "next": [
     "G012-LEAN-RECORD",
-    "G001-LEAN-REVIEW-R1",
     "G011-LEAN-REVIEW-R1",
     "G013-LEAN-REVIEW-R1",
+    "G001-LEAN-REPAIR-R2",
     "G002-LEAN-AUTHOR"
    ]
   }
@@ -3583,10 +3583,10 @@
   ],
   "certificates": 1822,
   "supersedingRevisions": 921,
-  "reviews": 2446,
-  "holdReviews": 339,
-  "passReviews": 2093,
-  "holdsPerCertificate": 0.186,
+  "reviews": 2448,
+  "holdReviews": 340,
+  "passReviews": 2094,
+  "holdsPerCertificate": 0.187,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -3599,9 +3599,9 @@
    "2026-12-22": 129
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1306,
+   "UNCLASSIFIED": 1315,
    "KL_HONESTY": 126,
-   "SETUP_PRESTATE": 88,
+   "SETUP_PRESTATE": 89,
    "REPEAT_DECISION": 40,
    "UNBOUND_REFERENCE_OR_AMOUNT": 33,
    "TIMESTAMP_WINDOW": 30,

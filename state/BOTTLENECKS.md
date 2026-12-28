@@ -139,7 +139,7 @@ Process friction in review notes: STALE_CONTROLS_FIXTURES 5 notes (D307).
 
 ## Lean pipeline (author -> lean_check -> review -> record)
 
-1,822 lean certificates (921 superseding revisions); 2,446 reviews, 339 HOLD (0.186 holds per certificate). Top hold patterns: UNCLASSIFIED 1306, KL_HONESTY 126, SETUP_PRESTATE 88, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
+1,822 lean certificates (921 superseding revisions); 2,448 reviews, 340 HOLD (0.187 holds per certificate). Top hold patterns: UNCLASSIFIED 1315, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
 
 ## Alias pipeline (map -> review rounds -> record)
 
@@ -169,6 +169,6 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 31 open, 0 stale (expired, free to take over), 4 done, 0 released, 0 takeovers.
-Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 203 global labels still to author; 719 global labels not on the branch; WIP cap 10 (4 open batches). Next: G012-LEAN-RECORD, G001-LEAN-REVIEW-R1, G011-LEAN-REVIEW-R1, G013-LEAN-REVIEW-R1, G002-LEAN-AUTHOR.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 203 global labels still to author; 719 global labels not on the branch; WIP cap 10 (4 open batches). Next: G012-LEAN-RECORD, G011-LEAN-REVIEW-R1, G013-LEAN-REVIEW-R1, G001-LEAN-REPAIR-R2, G002-LEAN-AUTHOR.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

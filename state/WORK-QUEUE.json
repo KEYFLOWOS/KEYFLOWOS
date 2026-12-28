@@ -23,7 +23,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 1,
-    "REVIEW": 3,
+    "REVIEW": 2,
+    "REPAIR": 1,
     "AUTHOR": 102,
     "INGEST": 360
    },
@@ -67,38 +68,6 @@
    "queuePosition": 1
   },
   {
-   "id": "G001-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G001",
-   "ids": [
-    "PW-DISC-a85191a9620a015f",
-    "PW-DISC-a3812d9ec69a1aa4"
-   ],
-   "titles": [
-    "Residential care manager",
-    "Pharmacy counter assistant"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G001-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    0,
-    "G001-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 2
-  },
-  {
    "id": "G011-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -128,7 +97,7 @@
     1,
     "G011-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 3
+   "queuePosition": 2
   },
   {
    "id": "G013-LEAN-REVIEW-R1",
@@ -159,6 +128,37 @@
     1,
     3,
     "G013-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 3
+  },
+  {
+   "id": "G001-LEAN-REPAIR-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REPAIR",
+   "batch": "G001",
+   "ids": [
+    "PW-DISC-a85191a9620a015f",
+    "PW-DISC-a3812d9ec69a1aa4"
+   ],
+   "titles": [
+    "Residential care manager",
+    "Pharmacy counter assistant"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G001-LEAN-REVIEW-R1"
+   ],
+   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    2,
+    1,
+    0,
+    "G001-LEAN-REPAIR-R2"
    ],
    "queuePosition": 4
   },
