@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-a45d49f7c9f64065-G004r1.json",
+  "sha256": "e8eabbe1f3f0ce930f23a3529de13ecbcf777f638c97932b64ed0658ccf2c885"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches wip/G004/r1/HANDOFF.json; tools/lean_check.py LEAN_OK on pinned O*NET 31.0 and tools/lane_check.py LANE_OK rerun by the reviewer; a script matched every duty's task_statements.csv row (task id, statement, Core/Supplemental type, anchor code) and task_ratings.csv IM value, and every tool row: no mismatch. Every path:line cite resolves on KEYFLOWOS main af6bc72db and each cited line was read. Spot checks on main: sales_team, helpdesk, budgets, continental_ops, store, contracts, procurement and suppliers are all treatment defer-v1plus in packages/shared/src/v1-modules.ts (v1 gate holds); no apps/web code calls b2b-profiles or reads creditLimit (row 8125 missing holds); stock is decremented only by delivery notes (continental-ops, hidden) and store fulfilment (gated), never by an invoice (rows 8127 and L-20775 hold).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Labels L-716 (41-2031.00) and L-20775 (41-2022.00) are label-specific tasks from neighbouring codes; they fit a building-materials trade desk. Licensing is UNVERIFIED with no body named: nothing invented.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "followups-G004 FU-ATLAS-SELLING-UNIT: no row with a similar id or subject (unit, UOM, measure, pack) in ledgers/, wip/ or research/ on the branch other than this draft; FU-ATLAS-CLIENT-MEASUREMENTS is a different subject. Drive drafts were not searched by the reviewer.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T21:40:06Z"
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-a772fe2de30f615e-G004r1.json",
+  "sha256": "dda24641fd1ad0becd7d58730e58e34e01a7021fc8080d338b38f0952fea7263"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches wip/G004/r1/HANDOFF.json; tools/lean_check.py LEAN_OK on pinned O*NET 31.0 and tools/lane_check.py LANE_OK rerun by the reviewer; a script matched every duty's task_statements.csv row (task id, statement, Core/Supplemental type, anchor code) and task_ratings.csv IM value, and every tool row: no mismatch. Every path:line cite resolves on KEYFLOWOS main af6bc72db and each cited line was read. Spot checks on main: crm-revenue.service.ts:275-276 sums i.total over OPEN_RECEIVABLE_STATUSES with no payment netting (row 18559 'not right' holds); REMINDABLE_INVOICE_STATUSES is SENT, OVERDUE, PARTIALLY_PAID (row 2475); contracts and legal are defer-v1plus.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The in-house reading of the title and the legal-file duty L-18491 (23-2011.00) are author judgement, stated as such in scopeStatement; licensing is UNVERIFIED with no body named: nothing invented.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T21:40:06Z"
+}
