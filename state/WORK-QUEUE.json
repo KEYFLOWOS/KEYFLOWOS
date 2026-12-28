@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G002",
+   "G008",
    "G011",
    "G012",
    "G013",
@@ -237,14 +238,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 3,
-    "AUTHOR": 406
+    "REVIEW": 4,
+    "AUTHOR": 405
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 653,
+  "remainingLabels": 651,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6694,6 +6695,38 @@
    "queuePosition": 218
   },
   {
+   "id": "G008-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G008",
+   "ids": [
+    "PW-DISC-a504cd5eb08b9fb3",
+    "PW-DISC-a86e31a4ebc00a74"
+   ],
+   "titles": [
+    "Plasterer",
+    "Literary translator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G008-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    10,
+    "G008-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 219
+  },
+  {
    "id": "G003-LEAN-AUTHOR",
    "class": "lean-global",
    "kind": "lean",
@@ -6720,7 +6753,7 @@
     5,
     "G003-LEAN-AUTHOR"
    ],
-   "queuePosition": 219
+   "queuePosition": 220
   },
   {
    "id": "G004-LEAN-AUTHOR",
@@ -6749,7 +6782,7 @@
     6,
     "G004-LEAN-AUTHOR"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G005-LEAN-AUTHOR",
@@ -6778,7 +6811,7 @@
     7,
     "G005-LEAN-AUTHOR"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G006-LEAN-AUTHOR",
@@ -6807,7 +6840,7 @@
     8,
     "G006-LEAN-AUTHOR"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G007-LEAN-AUTHOR",
@@ -6835,35 +6868,6 @@
     1,
     9,
     "G007-LEAN-AUTHOR"
-   ],
-   "queuePosition": 223
-  },
-  {
-   "id": "G008-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G008",
-   "ids": [
-    "PW-DISC-a504cd5eb08b9fb3",
-    "PW-DISC-a86e31a4ebc00a74"
-   ],
-   "titles": [
-    "Plasterer",
-    "Literary translator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    10,
-    "G008-LEAN-AUTHOR"
    ],
    "queuePosition": 224
   },

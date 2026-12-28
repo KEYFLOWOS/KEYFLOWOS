@@ -1,0 +1,503 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G008r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G008",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a504cd5eb08b9fb3",
+ "title": "Plasterer",
+ "globalLabel": {
+  "id": "PW-DISC-a504cd5eb08b9fb3",
+  "title": "Plasterer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4250 (anchor 47-2161.00, semantic relation unstated)"
+ },
+ "anchorOnetCodes": [
+  "47-2161.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 47.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1481"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 47-2161.00 (L204c1); label-specific rows compared with certified 47-2081.00 (L233c1) and 47-2031.00 (L221c1). Differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; description occupation_data.csv:738; the 15 tasks of 47-2161.00 are task_statements.csv:14138-14152; the job title Plasterer is job_titles.csv:29549",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "scopeStatement": "Rated for a jobbing plasterer in Trinidad and Tobago, self-employed or with one or two helpers, who renders and plasters block walls and ceilings inside and out, repairs cracked or loose plaster, and prices small jobs for homeowners and builders. This frame is author judgement; whether such tradespeople use KEYFLOW is not known. O*NET lists the bare title Plasterer under the anchor (job_titles.csv:29549), so most duties are the anchor's. What differs is repair of old plaster and pricing from measurements, which the anchor's tasks do not state, and less stucco-system work. What KEYFLOW can hold is the business around the work: customer, quote, visit, materials bought, invoice. The Free plan allows 25 bookings a month (apps/server/src/modules/subscriptions/plans.ts:346), one staff member (apps/server/src/modules/subscriptions/plans.ts:347), five invoices a month (apps/server/src/modules/subscriptions/plans.ts:345) and one stock location (apps/server/src/modules/subscriptions/plans.ts:364). A case-insensitive search of the .ts, .tsx and .prisma files under apps and packages, spec and test files left out, finds no line for plaster, stucco, scaffold, snag or take-off.",
+ "coreDuties": [
+  {
+   "id": "9878",
+   "duty": "Apply coats of plaster or stucco to walls, ceilings, or partitions of buildings, using trowels, brushes, or spray guns.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:14139",
+    "task_ratings.csv:124002"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9883",
+   "duty": "Clean and prepare surfaces for applications of plaster, cement, stucco, or similar materials, such as by drywall taping.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:14140",
+    "task_ratings.csv:124011"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9880",
+   "duty": "Create decorative textures in finish coat, using brushes or trowels, sand, pebbles, or stones.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:14141",
+    "task_ratings.csv:124020"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9879",
+   "duty": "Mix mortar and plaster to desired consistency or direct workers who perform mixing.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:14142",
+    "task_ratings.csv:124029"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "20789",
+   "duty": "Cover surfaces such as windows, doors, or sidewalks to protect from splashing.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:14138",
+    "task_ratings.csv:123993"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "20790",
+   "duty": "Clean job sites.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:14143",
+    "task_ratings.csv:124038"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9884",
+   "duty": "Rough the undercoat surface with a scratcher so the finish coat will adhere.",
+   "taskType": "Supplemental",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:14144",
+    "task_ratings.csv:124047"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "20791",
+   "duty": "Set up scaffolds.",
+   "taskType": "Supplemental",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:14145",
+    "task_ratings.csv:124056"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9882",
+   "duty": "Cure freshly plastered surfaces.",
+   "taskType": "Supplemental",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:14146",
+    "task_ratings.csv:124065"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9885",
+   "duty": "Apply weatherproof, decorative coverings to exterior surfaces of buildings, such as by troweling or spraying on coats of stucco.",
+   "taskType": "Supplemental",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:14147",
+    "task_ratings.csv:124074"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "20792",
+   "duty": "Determine materials needed to complete the job and place orders accordingly.",
+   "taskType": "Supplemental",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:14148",
+    "task_ratings.csv:124083"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "9888",
+   "duty": "Mold or install ornamental plaster pieces, panels, or trim.",
+   "taskType": "Supplemental",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:14152",
+    "task_ratings.csv:124119"
+   ],
+   "anchor": "47-2161.00"
+  },
+  {
+   "id": "L-13528",
+   "duty": "Remove existing plaster, drywall, or paneling, using crowbars and hammers.",
+   "taskType": "Core",
+   "importance": 3.31,
+   "rows": [
+    "task_statements.csv:13947",
+    "task_ratings.csv:122274"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2081.00 Drywall and Ceiling Tile Installers, task 13528, statement copied exactly (task_statements.csv:13947; importance and type are that occupation's). Taking off loose or damaged plaster is the first step of a repair job, and no task of the anchor states removal."
+  },
+  {
+   "id": "L-23452",
+   "duty": "Fill cracks or other defects in plaster or plasterboard and sand patch, using patching plaster, trowel, and sanding tool.",
+   "taskType": "Core",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:13721",
+    "task_ratings.csv:120240"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2031.00 Carpenters, task 23452, statement copied exactly (task_statements.csv:13721; importance and type are that occupation's). Patching cracks in existing plaster is common small-job work for a plasterer; the anchor states new coats only."
+  },
+  {
+   "id": "L-11515",
+   "duty": "Calculate amounts of required materials and estimate costs, based on surface measurements or work orders.",
+   "taskType": "Core",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:14045",
+    "task_ratings.csv:123156"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2141.00 Painters, Construction and Maintenance, task 11515, statement copied exactly (task_statements.csv:14045; importance and type are that occupation's). A self-employed plasterer measures the walls and prices the job; the anchor states working out materials and ordering, not estimating cost."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: all six Core tasks and six of the nine Supplemental tasks. Left out Supplemental: 9881 (exterior insulation systems), 9887 (spraying acoustic material) and 9886 (guide wires and lath for stucco), which belong to the stucco and specialist side of the anchor and are not ordinary work for this title (author judgement); the certified 47-2161.00 dossier rates all three missing. Label-specific: three tasks of other occupations copied exactly. In task 13528 the drywall and panelling part, and in 23452 the plasterboard part, are read as incidental.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Cost estimating software",
+   "row": "software_skills.csv:28965"
+  },
+  {
+   "category": "Project management software",
+   "example": "Construction Software Center EasyEst",
+   "row": "software_skills.csv:28962"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28970"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:28972"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Turtle Creek Software Goldenseal",
+   "row": "software_skills.csv:28976"
+  }
+ ],
+ "toolsNote": "5 of the 18 rows at software_skills.csv:28959-28976, the ones a small trade business could use for pricing, letters and accounts. The pinned CSVs hold no hand-tool file, so trowels, hawks, floats and mixers are not listed as O*NET facts.",
+ "records": [
+  {
+   "name": "Customer and site",
+   "fields": [
+    "customer name and phone",
+    "site address",
+    "who gives access",
+    "walls and ceilings to be done",
+    "finish wanted"
+   ],
+   "basis": "tasks 9880, 11515; product: contact (apps/server/src/modules/crm/crm.controller.ts:617) and the site address on the booking (packages/db/prisma/schema.prisma:3918)"
+  },
+  {
+   "name": "Quote",
+   "fields": [
+    "lines with quantity, unit price and total",
+    "repair and preparation priced apart from new coats",
+    "notes",
+    "accepted date"
+   ],
+   "basis": "task 11515; product: quote and lines (apps/server/src/modules/commerce/commerce.controller.ts:1298; packages/db/prisma/schema.prisma:3612); measured wall areas are not held as fields"
+  },
+  {
+   "name": "Repair and coat record",
+   "fields": [
+    "wall or ceiling",
+    "what was removed",
+    "background and preparation",
+    "mix and date of each coat",
+    "curing finished",
+    "photos before and after"
+   ],
+   "basis": "tasks 13528, 23452, 9878, 9879, 9882; no product record (free text in booking notes at most); field list is author judgement"
+  },
+  {
+   "name": "Materials bought",
+   "fields": [
+    "supplier",
+    "items and quantities",
+    "amount and date",
+    "receipt",
+    "customer the purchase was for"
+   ],
+   "basis": "task 20792; product: expense with client and receipt (packages/db/prisma/schema.prisma:5007; packages/db/prisma/schema.prisma:4985)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Visit the site, tap the old plaster and measure the walls",
+   "duty": "L-11515",
+   "decision": {
+    "question": "Is the old plaster sound?",
+    "branches": [
+     "yes: price patching and a new finish",
+     "loose in places: price removal and repair of those areas",
+     "failed or damp throughout: price full removal, and ask the customer to have the cause of damp dealt with first"
+    ]
+   }
+  },
+  {
+   "step": "Price the job as a quote and send it to the customer",
+   "duty": "L-11515",
+   "decision": {
+    "question": "Does the customer accept?",
+    "branches": [
+     "yes: agree a date and buy materials",
+     "wants changes: send a changed quote",
+     "no: close it"
+    ]
+   }
+  },
+  {
+   "step": "Work out and buy cement, sand, lime or bagged plaster",
+   "duty": "20792"
+  },
+  {
+   "step": "Cover doors, windows and floors, then take off loose plaster and prepare the background",
+   "duty": "L-13528"
+  },
+  {
+   "step": "Mix and apply the undercoat, scratch it, then apply the finish coat",
+   "duty": "9878"
+  },
+  {
+   "step": "Keep the new work damp while it cures",
+   "duty": "9882"
+  },
+  {
+   "step": "Clean the site, walk round with the customer and send the invoice",
+   "duty": "20790"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a plasterer must be registered, licensed or certified, and what rules apply to scaffolds, dust or site waste, were not checked against a primary source, so nothing is stated. The product's checklist asks the owner to verify industry licensing only when the business is flagged as regulated (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "9878",
+   "status": "missing",
+   "product": "applying plaster is skilled hand work; a visit can be a booking at the site address with one staff member and free-text notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917), which is only the schedule around the work. Not held: which coats went on which wall, with mix and date. Photos of the work cannot be filed on the job: a job photo table exists (packages/db/prisma/schema.prisma:13268) but its service is exposed only by a getter with no caller found (apps/server/src/modules/bookings/bookings.service.ts:372)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (work done per visit); L011 draft FU-ATLAS-RECORD-FILING (photos on the job). Referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9883",
+   "status": "missing",
+   "product": "cleaning and preparing the background is hand work; a visit can be a booking at the site address with one staff member and free-text notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917), which is only the schedule around the work. Not held: the preparation done per wall",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9880",
+   "status": "missing",
+   "product": "making a textured finish is hand work. The finish agreed can be typed into the quote's notes (packages/db/prisma/schema.prisma:3576) or the booking's, which does no part of the act. Not held: a sample or photo of the texture agreed",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "9879",
+   "status": "missing",
+   "product": "mixing is physical and directing the person who mixes is supervising. Cement, sand and lime can be stock items in whole units (packages/db/prisma/schema.prisma:5891; packages/db/prisma/schema.prisma:5900), but a mix ratio has no field and nothing leaves stock when the work is done",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-CONSUMPTION (materials used leaving stock) and L001 draft FU-ATLAS-SERVICE-RECORD (mix used). Referenced."
+  },
+  {
+   "duty": "20789",
+   "status": "missing",
+   "product": "covering doors, windows and floors is physical; a visit can be a booking at the site address with one staff member and free-text notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917), which is only the schedule around the work. Photos of the work cannot be filed on the job: a job photo table exists (packages/db/prisma/schema.prisma:13268) but its service is exposed only by a getter with no caller found (apps/server/src/modules/bookings/bookings.service.ts:372), so the condition before work is not kept either",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING (photos before work); referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "20790",
+   "status": "missing",
+   "product": "cleaning is physical. When the job ends the booking drawer can capture a client sign-off (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:603), but it adds only a dated line to the notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:614) and keeps the signature in the page's own state (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:207); it does no part of the cleaning",
+   "followUp": "L061 draft FU-ATLAS-SITE-DIARY (finish check per job); referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9884",
+   "status": "missing",
+   "product": "scratching the undercoat is hand work; a visit can be a booking at the site address with one staff member and free-text notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917), which is only the schedule around the work",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (coats per wall); referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "20791",
+   "status": "missing",
+   "product": "setting up a scaffold is physical work at height. The business's own scaffold can be an Equipment entry in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110) and hire can be an expense (apps/server/src/modules/expenses/expenses.controller.ts:168); neither does part of the act. Not held: a check of the scaffold before use",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER and L097 draft FU-ATLAS-PERMIT-TO-WORK; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9882",
+   "status": "missing",
+   "product": "curing is physical. A return visit can be another booking (apps/server/src/modules/bookings/bookings.controller.ts:207); no page holds when a coat was applied or when it may be painted",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD and L061 draft FU-ATLAS-SITE-DIARY; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9885",
+   "status": "missing",
+   "product": "rendering an outside wall is hand work; a visit can be a booking at the site address with one staff member and free-text notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917), which is only the schedule around the work. Not held: the products used per wall",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "20792",
+   "status": "partial",
+   "product": "the order half: a purchase is recorded as an expense (apps/server/src/modules/expenses/expenses.controller.ts:168) or a bill to pay later (apps/server/src/modules/expenses/bills.controller.ts:30) at expenses write from Money > Expenses (apps/web/src/lib/nav-config.ts:243), naming the client (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:794) and keeping the receipt (packages/db/prisma/schema.prisma:4985); the order can go to the supplier as an email with no attachment at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117); leftover bags can be stock on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/server/src/modules/marketplace/marketplace.controller.ts:191). Not held: quantities worked out from wall areas, and a purchase order (Procurement is deferred by the v1 gate and not counted, packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment (measured take-off) and L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; purchase orders return with Procurement (D-152), not drafted. Referenced."
+  },
+  {
+   "duty": "9888",
+   "status": "missing",
+   "product": "moulding and fixing cornices or trim is hand work. Bought-in pieces can be lines on the quote (packages/db/prisma/schema.prisma:3612), which does no part of it. Not held: the profile used per room",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD; L011 draft FU-ATLAS-RECORD-FILING. Referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-13528",
+   "status": "missing",
+   "product": "taking off old plaster is physical. Rubble removal paid for is an expense (apps/server/src/modules/expenses/expenses.controller.ts:168), not part of the act. Photos of the work cannot be filed on the job: a job photo table exists (packages/db/prisma/schema.prisma:13268) but its service is exposed only by a getter with no caller found (apps/server/src/modules/bookings/bookings.service.ts:372), so what was found behind the plaster is not kept with the job",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING and L001 draft FU-ATLAS-SERVICE-RECORD; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-23452",
+   "status": "missing",
+   "product": "filling and sanding a patch is hand work; a visit can be a booking at the site address with one staff member and free-text notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917), which is only the schedule around the work. Not held: where the repairs were, to answer a later complaint",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-11515",
+   "status": "partial",
+   "product": "the cost estimate half: the price is a quote on the Sales page (apps/web/src/app/app/commerce/page.tsx:620) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298), with lines of description, quantity and unit price (packages/db/prisma/schema.prisma:3612), so a wall area can be typed as the quantity; the customer accepts it at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261) or the plasterer marks it accepted (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:738), and it converts to an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). Not held: measurements per wall, materials worked out from them, and the cost behind each line",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Plasterer (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 11515: quotes, invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Plasterer (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "customers and suppliers as contacts (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "role": "Plasterer (owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits at the site (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Plasterer (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "task 20792: materials bought (apps/server/src/modules/expenses/expenses.controller.ts:168; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Plasterer (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "only if leftover materials are kept as stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191)"
+  },
+  {
+   "role": "Helper or second plasterer",
+   "module": "bookings",
+   "access": "write",
+   "why": "sees the day's visits and adds notes (apps/server/src/modules/bookings/bookings.controller.ts:172); this is the Staff default (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Helper or second plasterer",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices stay with the owner; lower than the Staff default of read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); author judgement"
+  },
+  {
+   "role": "Helper or second plasterer",
+   "module": "ai",
+   "access": "none",
+   "why": "the Staff default (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91); author judgement keeps it"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. An owner holds every module by default; the owner rows name the ones the work uses.",
+ "approvals": [
+  {
+   "decision": "Accept the price and start work",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "accepted at the quote link (apps/server/src/modules/commerce/commerce.controller.ts:1261) or marked accepted by a revenue writer (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:738)"
+  },
+  {
+   "decision": "Extra repair found after the old plaster is off",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "an accepted quote cannot be edited, so extra work is a new quote (apps/server/src/modules/commerce/commerce.service.ts:313), not linked to the first; change orders sit in Projects, deferred by the v1 gate (packages/shared/src/v1-modules.ts:515)"
+  },
+  {
+   "decision": "Buy materials for a job",
+   "approverRole": "Plasterer (owner)",
+   "moneyLimit": null,
+   "product": "an expense needs expenses write only (apps/server/src/modules/expenses/expenses.controller.ts:168); an expense approval request can be filed separately (apps/server/src/modules/approvals/approval-request.service.ts:26)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking.",
+  "quote."
+ ],
+ "ownedEventsNote": "Ownership is author judgement. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) and booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) follow the visit; quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468) and quote.accepted (apps/server/src/modules/commerce/commerce.service.ts:2496) follow the price. No event is emitted for a coat applied or a wall cured.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No primary source was checked on licensing, registration or trade certification of plasterers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (20792, L-11515); 13 missing (9878, 9883, 9880, 9879, 20789, 20790, 9884, 20791, 9882, 9885, 9888, L-13528, L-23452). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty itself or keeps the duty's own record; hand work, supervising and cleaning are missing. All twelve anchored rows have the same status as certified 47-2161.00 (L204c1); rows 13528 and 23452 agree with certified 47-2081.00 (L233c1) and 47-2031.00 (L221c1), and row 11515 follows the partial rating of the painters' row that L204c1 cites. Differences from L204c1 are in scope and wording only: three stucco or specialist tasks are left out, three label duties are added, and line numbers follow the newer main. Newer code checked and not counted: the job photo table with no page or route behind it (row 9878), and the dispatch planner on the Bookings page, whose jobs live only in the page's state (apps/web/src/app/app/bookings/components/dispatch-scheduler-panel.tsx:58). No new follow-up is drafted: each gap is held by a draft named on its row; the content of those drafts was taken from the certified dossiers, not reopened.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:53:53Z",
+  "note": "one shared product survey for both G008 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

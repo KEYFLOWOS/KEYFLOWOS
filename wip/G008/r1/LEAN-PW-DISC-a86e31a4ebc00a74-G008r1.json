@@ -1,0 +1,516 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G008r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G008",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a86e31a4ebc00a74",
+ "title": "Literary translator",
+ "globalLabel": {
+  "id": "PW-DISC-a86e31a4ebc00a74",
+  "title": "Literary translator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4298 (anchor 27-3091.00, semantic relation unstated)"
+ },
+ "anchorOnetCodes": [
+  "27-3091.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 36.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1487"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 27-3091.00 (L250c1); label-specific rows compared with certified 27-3043.05 (L242c1), 27-3041.00 (L132c2) and 13-1011.00 (L063c3). Differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; description occupation_data.csv:402; the 17 tasks of 27-3091.00 are task_statements.csv:8117-8133; the title Literary translator is not in job_titles.csv under that code (rows 15589-15623; the nearest are Translator :15622 and Freelance Translator :15605)",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "scopeStatement": "Rated for a freelance literary translator based in Trinidad and Tobago who translates novels, stories, poems or plays for publishers, usually one long book at a time, and runs a one-person business. This frame is author judgement; whether such translators use KEYFLOW is not known. It differs from the anchor's practice of business documents and interpreting: there is no interpreting, the client is a publisher, permission from the rights holder comes first, the text goes through editing rounds, and pay can come in instalments and royalties. How a particular contract pays is not stated as fact: no contract or guideline was opened. The book itself, source and translation, stays in the translator's own word processor; KEYFLOW can hold the publisher as a contact, the fee as a quote or invoice, short notes, dates and payments. A case-insensitive search of the .ts, .tsx and .prisma files under apps and packages, for the words royalty, royalties, manuscript, glossary, glossaries, termbase and publisher contract, finds one line, a comment on the notes catalogue (apps/web/src/lib/notes-catalog.ts:63).",
+ "coreDuties": [
+  {
+   "id": "9331",
+   "duty": "Read written materials, such as legal documents, scientific works, or news reports, and rewrite material into specified languages.",
+   "taskType": "Supplemental",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:8131",
+    "task_ratings.csv:71244"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9336",
+   "duty": "Check original texts or confer with authors to ensure that translations retain the content, meaning, and feeling of the original material.",
+   "taskType": "Supplemental",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:8126",
+    "task_ratings.csv:71199"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9329",
+   "duty": "Proofread, edit, and revise translated materials.",
+   "taskType": "Supplemental",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:8129",
+    "task_ratings.csv:71226"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9327",
+   "duty": "Identify and resolve conflicts related to the meanings of words, concepts, practices, or behaviors.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:8123",
+    "task_ratings.csv:71172"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9337",
+   "duty": "Compile information on content and context of information to be translated and on intended audience.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:8124",
+    "task_ratings.csv:71181"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9333",
+   "duty": "Compile terminology and information to be used in translations, including technical terms such as those for legal or medical material.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:8120",
+    "task_ratings.csv:71145"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9332",
+   "duty": "Refer to reference materials, such as dictionaries, lexicons, encyclopedias, and computerized terminology banks, as needed to ensure translation accuracy.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:8121",
+    "task_ratings.csv:71154"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9330",
+   "duty": "Check translations of technical terms and terminology to ensure that they are accurate and remain consistent throughout translation revisions.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:8122",
+    "task_ratings.csv:71163"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9326",
+   "duty": "Follow ethical codes that protect the confidentiality of information.",
+   "taskType": "Core",
+   "importance": 4.86,
+   "rows": [
+    "task_statements.csv:8117",
+    "task_ratings.csv:71118"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "9338",
+   "duty": "Discuss translation requirements with clients and determine any fees to be charged for services provided.",
+   "taskType": "Supplemental",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:8133",
+    "task_ratings.csv:71262"
+   ],
+   "anchor": "27-3091.00"
+  },
+  {
+   "id": "L-1794",
+   "duty": "Arrange for copyright permissions.",
+   "taskType": "Supplemental",
+   "importance": 3.22,
+   "rows": [
+    "task_statements.csv:8065",
+    "task_ratings.csv:70650"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3041.00 Editors, task 1794, statement copied exactly (task_statements.csv:8065; importance and type are that occupation's). A translation needs the rights holder's permission before it is published; the translator or the publisher asks for it (author judgement on who does). The anchor does not mention rights."
+  },
+  {
+   "id": "L-11049",
+   "duty": "Prepare works in appropriate format for publication, and send them to publishers or producers.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:8105",
+    "task_ratings.csv:71010"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3043.05 Poets, Lyricists and Creative Writers, task 11049, statement copied exactly (task_statements.csv:8105; importance and type are that occupation's). Sending a sample or the finished translation to publishers is how literary work is placed; the anchor assumes a client who already has a document."
+  },
+  {
+   "id": "L-11053",
+   "duty": "Confer with clients, editors, publishers, or producers to discuss changes or revisions to written material.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:8107",
+    "task_ratings.csv:71028"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3043.05 Poets, Lyricists and Creative Writers, task 11053, statement copied exactly (task_statements.csv:8107; importance and type are that occupation's). Working through the editor's changes with the publisher is part of every book; the anchor names authors only."
+  },
+  {
+   "id": "L-12865",
+   "duty": "Collect fees, commissions, or other payments, according to contract terms.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:1215",
+    "task_ratings.csv:10368"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1011.00 Agents and Business Managers of Artists, Performers, and Athletes, task 12865, statement copied exactly (task_statements.csv:1215; importance and type are that occupation's). For this title: collecting instalments and any royalties the publishing contract gives. The anchor stops at setting the fee."
+  },
+  {
+   "id": "L-11056",
+   "duty": "Attend book launches and publicity events, or conduct public readings.",
+   "taskType": "Core",
+   "importance": 3.0,
+   "rows": [
+    "task_statements.csv:8110",
+    "task_ratings.csv:71055"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3043.05 Poets, Lyricists and Creative Writers, task 11056, statement copied exactly (task_statements.csv:8110; importance and type are that occupation's). Reading from the translation at launches and festivals is part of the literary setting and appears nowhere in the anchor."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: six of the eight Core tasks and four of the nine Supplemental tasks. Left out: 9328 and 9335 (interpreting speech), 9334 and 9340 (school interpreting), 9339 (software), 9341 (training other translators) and 9342 (guiding tourists), none of which is literary translation; the certified 27-3091.00 dossier rates all seven missing. Label-specific: five tasks of other occupations copied exactly. Getting copyright registered for one's own work (27-3043.05 task 11050) is left out because whether any such step applies was not checked.",
+ "tools": [
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:22021"
+  },
+  {
+   "category": "Dictionary software",
+   "example": "Electronic dictionaries",
+   "row": "software_skills.csv:22006"
+  },
+  {
+   "category": "Foreign language software",
+   "example": "OmegaT",
+   "row": "software_skills.csv:22022"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:22019"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:22017"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:22027"
+  }
+ ],
+ "toolsNote": "6 of the 28 rows at software_skills.csv:22000-22027: the word processor, dictionaries, a translation-memory tool, email, a spreadsheet and the browser. The machine-translation products in those rows are not listed as tools of this title (author judgement).",
+ "records": [
+  {
+   "name": "Book and permission",
+   "fields": [
+    "title, author and source language",
+    "rights holder and publisher",
+    "permission asked, granted or refused, with dates",
+    "languages and territories covered",
+    "end date"
+   ],
+   "basis": "task 1794; product: at most a Contract entry in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:39) with name, provider, link, identifier and expiry; no field for language or territory"
+  },
+  {
+   "name": "Submission",
+   "fields": [
+    "publisher and editor",
+    "sample or full text sent, as a link",
+    "date sent",
+    "answer and date",
+    "date to chase"
+   ],
+   "basis": "task 11049; product: contact note (apps/server/src/modules/crm/crm.controller.ts:1056) and contact task (apps/server/src/modules/crm/crm.controller.ts:1293); no submission record of its own"
+  },
+  {
+   "name": "Term and name list",
+   "fields": [
+    "word, name or phrase in the source",
+    "choice made in the translation",
+    "reason",
+    "where it first appears"
+   ],
+   "basis": "tasks 9333, 9330; product: free text in a contact note (apps/server/src/modules/crm/crm.controller.ts:1056); field list is author judgement"
+  },
+  {
+   "name": "Draft and revision log",
+   "fields": [
+    "draft number and date",
+    "chapters covered",
+    "editor's queries",
+    "answers and changes made"
+   ],
+   "basis": "tasks 9329, 11053, 9336; no product record"
+  },
+  {
+   "name": "Fee, instalments and royalties",
+   "fields": [
+    "fee and what it is based on",
+    "instalment, trigger and due date",
+    "amount received and date",
+    "royalty period, copies, rate and amount"
+   ],
+   "basis": "tasks 9338, 12865; product: quote (apps/server/src/modules/commerce/commerce.controller.ts:1298), invoice (apps/server/src/modules/commerce/commerce.controller.ts:922) and payment (apps/server/src/modules/commerce/commerce.controller.ts:2029); no royalty statement"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Choose a book and find out who holds the translation rights",
+   "duty": "L-1794",
+   "decision": {
+    "question": "Are the rights free for this language?",
+    "branches": [
+     "yes: ask for permission or tell the publisher they are free",
+     "already sold: choose another book",
+     "no answer: set a date to ask again"
+    ]
+   }
+  },
+  {
+   "step": "Translate a sample and send it to publishers",
+   "duty": "L-11049",
+   "decision": {
+    "question": "Does a publisher take it?",
+    "branches": [
+     "yes: agree the fee and dates",
+     "asks for changes to the sample: revise and resend",
+     "no: record the answer and try the next publisher"
+    ]
+   }
+  },
+  {
+   "step": "Agree the fee, instalments and delivery date",
+   "duty": "9338"
+  },
+  {
+   "step": "Study the book, its period and its readers, and start a list of names and terms",
+   "duty": "9337"
+  },
+  {
+   "step": "Translate the book draft by draft",
+   "duty": "9331"
+  },
+  {
+   "step": "Put open questions to the author or check them against the original",
+   "duty": "9336"
+  },
+  {
+   "step": "Revise, answer the editor and check the proofs",
+   "duty": "L-11053"
+  },
+  {
+   "step": "Invoice each instalment as it falls due and check royalties",
+   "duty": "L-12865"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: how copyright treats a translation, whether any registration applies, how foreign royalties are taxed and whether any body represents translators were not checked against a primary source, so nothing is stated. The product's checklist is about the business only and asks the owner to verify industry licensing only when the business is flagged as regulated (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "9331",
+   "status": "missing",
+   "product": "translating a book is skilled writing done outside KEYFLOW. No page keeps a source text or translation against a contact or quote; the document generator drafts the business's own papers, holds no link to a contact (packages/db/prisma/schema.prisma:7063) and needs operations write (apps/server/src/modules/documents/documents.controller.ts:21), so it does not hold a book. KEY chat was not counted: it keeps no record of the text against a book or client, and it was not run",
+   "followUp": "The act itself is not proposed. The text and its versions: L011 draft FU-ATLAS-RECORD-FILING and L036 draft FU-ATLAS-DELIVERABLE-REVISION; referenced."
+  },
+  {
+   "duty": "9336",
+   "status": "missing",
+   "product": "checking the original and talking to the author are reading and conversation. A question can go by email (apps/server/src/modules/commerce/commerce.controller.ts:1591) and the answer be typed into a note (apps/server/src/modules/crm/crm.controller.ts:1056); that is a message around the check, not the check",
+   "followUp": "Not drafted: a check and a conversation with no record of their own."
+  },
+  {
+   "duty": "9329",
+   "status": "missing",
+   "product": "proofreading and revising are reading judgement and writing on a text KEYFLOW does not hold; the document generator drafts the business's own papers, holds no link to a contact (packages/db/prisma/schema.prisma:7063) and needs operations write (apps/server/src/modules/documents/documents.controller.ts:21), so it does not hold a book",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION (versions of a piece); referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9327",
+   "status": "missing",
+   "product": "settling what a word, image or custom means is the translator's judgement. The choice can be typed into a note (apps/server/src/modules/crm/crm.controller.ts:1056), rated under 9333",
+   "followUp": "Not drafted: a judgement with no record of its own."
+  },
+  {
+   "duty": "9337",
+   "status": "partial",
+   "product": "the record half: what the book is about, who it is for and what the publisher wants can be kept as a dated note on the publisher at crm write (apps/server/src/modules/crm/crm.controller.ts:1056) or in the quote's notes (packages/db/prisma/schema.prisma:3576). The research itself is not done by the product. Not held: a brief per book with its own fields",
+   "followUp": "L152 amendment, point (1), of L036 draft FU-ATLAS-DELIVERABLE-REVISION (brief per job); referenced."
+  },
+  {
+   "duty": "9333",
+   "status": "partial",
+   "product": "the record half: a list of names and terms can be kept as free text in a contact note (apps/server/src/modules/crm/crm.controller.ts:1056) or a Text custom field on the contact (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) at crm write. Not held: source and target term as fields, searchable, one list per book",
+   "followUp": "Not drafted: a term list with its own fields belongs to translation software such as the O*NET tool rows, outside KEYFLOW's business records (as the certified anchor)."
+  },
+  {
+   "duty": "9332",
+   "status": "missing",
+   "product": "consulting dictionaries and other references is reading; no page of the product offers a dictionary or term bank (search in scopeStatement)",
+   "followUp": "Not drafted: reading with no record of its own."
+  },
+  {
+   "duty": "9330",
+   "status": "missing",
+   "product": "checking that names and terms stay the same through every draft is a check on a text KEYFLOW does not hold; a typed list (apps/server/src/modules/crm/crm.controller.ts:1056) is not compared with anything",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION (versions); referenced. The check itself is not proposed."
+  },
+  {
+   "duty": "9326",
+   "status": "partial",
+   "product": "the record half only: what the business holds about publishers, fees and unpublished projects can be kept from a helper or bookkeeper by module level on Settings > Team (apps/web/src/app/app/settings/team/page.tsx:537; levels apps/server/src/core/authority/module-vocabulary.ts:72) and by limiting a member to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284). A translator working alone gains little from this. Conduct, such as not showing an unpublished book, is the translator's own. A Non-Disclosure Agreement can be generated (apps/server/src/modules/documents/document-taxonomy.ts:275) but is not tied to a contact",
+   "followUp": "A signed agreement filed on the contact: L011 draft FU-ATLAS-RECORD-FILING; referenced. The conduct is not proposed."
+  },
+  {
+   "duty": "9338",
+   "status": "partial",
+   "product": "the fee half: the fee is a quote on the Sales page (apps/web/src/app/app/commerce/page.tsx:620) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298), with lines of quantity and unit price (packages/db/prisma/schema.prisma:3612), so a rate per word, page or poem fits; it is accepted at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261) or marked accepted (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:738) and converts to an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). The discussion is a conversation and not counted. Not held: instalments or a royalty rate as terms",
+   "followUp": "Advance and royalty rate per work: L221 amendment, point (3), of L132 draft FU-ATLAS-EDITORIAL-PLAN; referenced. The conversation is not proposed."
+  },
+  {
+   "duty": "L-1794",
+   "status": "partial",
+   "product": "the record half: a permission obtained can be kept as an entry of type Contract in the Asset Registry (apps/web/src/app/app/profile/components/business-genome-tab.tsx:160; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:39), with name, provider, link, identifier and expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110), and entries near expiry are listed when the panel opens (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:231). It opens from Settings > Business Genome (apps/web/src/lib/nav-config.ts:286; apps/web/src/app/app/genome/components/genome-quick-launcher.tsx:35) behind settings access (apps/web/src/lib/nav-config.ts:279) and needs content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19). The request can be an email (apps/server/src/modules/commerce/commerce.controller.ts:1591) with a task to chase the answer (apps/server/src/modules/crm/crm.controller.ts:1293). Asking for and negotiating the permission is not done by the product. Not held: language, territory or a link to the rights holder; a contract record is in Contracts, deferred by the v1 gate (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "Rights in a work with territory, term and end date: L221 amendment, point (3), of L132 draft FU-ATLAS-EDITORIAL-PLAN, written for the author who grants rights; the translator's side, rights received, is the same record seen from the other party. Referenced. Contracts returns by release decision (D-152)."
+  },
+  {
+   "duty": "L-11049",
+   "status": "partial",
+   "product": "the sending half: a sample goes to the publisher, kept as a contact (apps/server/src/modules/crm/crm.controller.ts:617), by email at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so the text travels as a link; the date and answer are a dated note (apps/server/src/modules/crm/crm.controller.ts:1056) and the date to chase is a contact task (apps/server/src/modules/crm/crm.controller.ts:1293). Preparing the text is not done by the product. Not held: one list of who has seen which book, or the reply itself (email threads sit in the KEY inbox, deferred by the v1 gate, packages/shared/src/v1-modules.ts:809)",
+   "followUp": "L221 amendment, point (2), of L132 draft FU-ATLAS-EDITORIAL-PLAN (submissions per work); referenced."
+  },
+  {
+   "duty": "L-11053",
+   "status": "missing",
+   "product": "discussing changes with an editor is conversation and judgement. A call can be a calendar event with a description (apps/web/src/app/app/calendar/create-event-dialog.tsx:167) and the outcome a note (apps/server/src/modules/crm/crm.controller.ts:1056), both around the act. Not held: which change was asked for on which draft",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; referenced. The conversation is not proposed."
+  },
+  {
+   "duty": "L-12865",
+   "status": "partial",
+   "product": "an instalment or a royalty amount is invoiced to the publisher at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) with a free-text line (packages/db/prisma/schema.prisma:3694), and the money received is recorded against it (apps/server/src/modules/commerce/commerce.controller.ts:2029) with evidence such as a remittance slip (packages/db/prisma/schema.prisma:3725). Not held: the contract terms that say when an instalment falls due, and a royalty statement with copies, rate and advance still to be earned back, so the amount is worked out by hand and royalties paid without an invoice need one raised to be recorded this way",
+   "followUp": "L221 amendment, point (4), of L132 draft FU-ATLAS-EDITORIAL-PLAN (statements received per agreement and period, matched to money received); referenced."
+  },
+  {
+   "duty": "L-11056",
+   "status": "missing",
+   "product": "reading in public is performing. The date can be a calendar event (apps/web/src/app/app/calendar/create-event-dialog.tsx:167) and a paid reading an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922), neither part of the act; ticketed events are deferred by the v1 gate (packages/shared/src/v1-modules.ts:222)",
+   "followUp": "Not drafted: attending and performing, with no record of its own."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Literary translator (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "publishers, editors and authors as contacts, with notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Literary translator (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, payments and email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Literary translator (owner)",
+   "module": "content",
+   "access": "write",
+   "why": "task 1794: writing an Asset Registry entry (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Literary translator (owner)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Asset Registry is behind the Settings door (apps/web/src/lib/nav-config.ts:279)"
+  },
+  {
+   "role": "Literary translator (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "task 9326: only if someone else is given access (apps/web/src/app/app/settings/team/page.tsx:537)"
+  },
+  {
+   "role": "Bookkeeper",
+   "module": "revenue",
+   "access": "read",
+   "why": "checks instalments received; author judgement"
+  },
+  {
+   "role": "Bookkeeper",
+   "module": "crm",
+   "access": "none",
+   "why": "notes on unpublished projects stay with the translator; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. An owner holds every module by default; the owner rows name the ones the work uses.",
+ "approvals": [
+  {
+   "decision": "Permission to translate and publish the book",
+   "approverRole": "Rights holder (author, estate or original publisher)",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; the answer is kept as a note or an Asset Registry entry (row L-1794)"
+  },
+  {
+   "decision": "Accept the fee",
+   "approverRole": "Publisher",
+   "moneyLimit": null,
+   "product": "accepted at the quote link (apps/server/src/modules/commerce/commerce.controller.ts:1261) when the translator sends a quote; a publisher that uses its own contract signs outside KEYFLOW"
+  },
+  {
+   "decision": "Accept the finished translation",
+   "approverRole": "Publisher's editor",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; typed into a note"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "invoice."
+ ],
+ "ownedEventsNote": "Ownership is author judgement: the translator works alone and raises both. quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468), quote.accepted (apps/server/src/modules/commerce/commerce.service.ts:2496) and invoice.created (apps/server/src/modules/commerce/commerce.service.ts:1214). Unlike the anchor, booking. is not listed, because there are no interpreting assignments. No event is emitted for a submission, a permission or a delivered draft.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No primary source was checked on licensing, certification or registration of translators in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 7 partial (9337, 9333, 9326, 9338, L-1794, L-11049, L-12865); 8 missing (9331, 9336, 9329, 9327, 9332, 9330, L-11053, L-11056). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty itself or keeps the duty's own record; reading, writing, judging, conversation and performing are missing. All ten anchored rows have the same status as certified 27-3091.00 (L250c1). Rows 11049, 11053 and 11056 agree with certified 27-3043.05 (L242c1) and row 12865 with 13-1011.00 (L063c3). Row 1794 has no certified row: the selection note of 27-3041.00 (L132c2) says in passing that no v1 page holds permissions, while L242c1 rates the like task 11050 partial on the Asset Registry; this dossier follows L242c1, because the registry entry was read again and does keep a permission's name, holder and end date. Setting difference from the anchor: no interpreting and no bookings, so booking rows drop out of access and events. No new follow-up is drafted: the gaps are held by the drafts named on the rows; the L221 amendment was opened and read, the other drafts are named as the certified dossiers describe them.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:53:53Z",
+  "note": "one shared product survey for both G008 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
