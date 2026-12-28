@@ -66,8 +66,8 @@ describe('the ROUTE_PARITY ledger is honest about what the client still calls', 
   it('the reader saw the ledger (anti-vacuity)', () => {
     expect(raw.length).toBeGreaterThan(500);
     expect(raw).toContain('| path | client source | recorded |');
-    // Shrink-only floor: reaching 0 is a human edit to this line, celebrated.
-    expect(rows.length).toBeGreaterThan(0);
+    // Shrink-only floor locked at 0: all 6 previously absent endpoints shipped and live-probed 401.
+    expect(rows.length).toBe(0);
   });
 
   it('every row is well-formed', () => {

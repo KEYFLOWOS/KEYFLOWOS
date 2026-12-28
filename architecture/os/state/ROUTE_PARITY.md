@@ -31,17 +31,11 @@ the gate; keep the table exactly: `| path | client source | recorded |`.
 
 | path | client source | recorded |
 |---|---|---|
-| `/whatsapp/businesses/:id/status` | apps/web/src/app/app/key-connect/components/whatsapp/whatsapp-manage-drawer.tsx | 2026-08-11 |
-| `/whatsapp/businesses/:id/conversations` | apps/web/src/app/app/key-connect/components/whatsapp/whatsapp-manage-drawer.tsx | 2026-08-11 |
-| `/whatsapp/businesses/:id/conversations/:conversationId` | apps/web/src/app/app/key-connect/components/whatsapp/whatsapp-manage-drawer.tsx | 2026-08-11 |
-| `/whatsapp/businesses/:id/templates` | apps/web/src/app/app/key-connect/components/whatsapp/whatsapp-manage-drawer.tsx | 2026-08-11 |
-| `/whatsapp/businesses/:id/messages` | apps/web/src/app/app/key-connect/components/whatsapp/whatsapp-manage-drawer.tsx | 2026-08-11 |
-| `/commerce/businesses/:id/recurring-invoices/:invoiceId/history` | apps/web/src/lib/client.ts | 2026-08-11 |
 
-The five WhatsApp rows make the entire manage drawer inert — the server's
-WhatsApp controller has only `config`, `send`, `test` and webhooks, and
-`/messages` is not `/send` under another name (the client posts
-`{to, body, scheduledAt}`; `/send` takes `{to, message}` with no scheduling).
+All 6 previously absent endpoints have shipped and been live-probed `401`
+(mounted & auth-guarded, zero `404`s on 2026-12-28): the 5 WhatsApp manage-drawer
+routes (`whatsapp.controller.ts:168-208`) and recurring-invoice history
+(`recurring-invoice.controller.ts:188`). Ledger locked at `0`.
 
 ## Not ledgered (context, awaiting re-derivation)
 
