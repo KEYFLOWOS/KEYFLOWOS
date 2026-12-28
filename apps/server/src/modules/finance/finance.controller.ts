@@ -9,6 +9,7 @@ import type { Response } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { ReceivablesService } from './receivables.service';
@@ -152,7 +153,7 @@ export class FinanceController {
   // (job-role-tool-families.spec.ts): finance_post_journal_entry is revenue write there.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('journal-entries')
+  @UseInterceptors(IdempotencyInterceptor) @Post('journal-entries')
   async createJournalEntry(
     @Param('businessId') businessId: string,
     @Body() body: CreateJournalEntryDto,
@@ -492,7 +493,7 @@ export class FinanceController {
   // unchanged. test/finance-intel-doors.integration.test.ts proves it on a real database.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  @Post('intelligence/scan')
+  @UseInterceptors(IdempotencyInterceptor) @Post('intelligence/scan')
   async runIntelScan(@Param('businessId') businessId: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.intel.scan(businessId);
@@ -500,7 +501,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('intelligence/actions/:id/resolve')
+  @UseInterceptors(IdempotencyInterceptor) @Post('intelligence/actions/:id/resolve')
   async resolveIntelAction(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -513,7 +514,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('intelligence/actions/:id/dismiss')
+  @UseInterceptors(IdempotencyInterceptor) @Post('intelligence/actions/:id/dismiss')
   async dismissIntelAction(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -554,7 +555,7 @@ export class FinanceController {
   }
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounts')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts')
   async createAccount(
     @Param('businessId') businessId: string,
     @Body() body: CreateAccountInput,
@@ -567,7 +568,7 @@ export class FinanceController {
   }
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('accounts/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('accounts/:id')
   async updateAccount(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -579,7 +580,7 @@ export class FinanceController {
   }
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('accounts/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('accounts/:id')
   async archiveAccount(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -599,7 +600,7 @@ export class FinanceController {
   // SWP-CENSUS-OPEN-WRITES (D-146, coawrite): the chart's rows are what every posting names; only Money write changes them.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('chart-of-accounts')
+  @UseInterceptors(IdempotencyInterceptor) @Post('chart-of-accounts')
   async createCoa(
     @Param('businessId') businessId: string,
     @Body() body: CreateCoaInput,
@@ -610,7 +611,7 @@ export class FinanceController {
   }
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('chart-of-accounts/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('chart-of-accounts/:id')
   async updateCoa(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -622,7 +623,7 @@ export class FinanceController {
   }
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('chart-of-accounts/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('chart-of-accounts/:id')
   async archiveCoa(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -642,7 +643,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('tax-rates')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax-rates')
   async createTaxRate(
     @Param('businessId') businessId: string,
     @Body() body: UpsertTaxRateInput,
@@ -654,7 +655,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('tax-rates/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('tax-rates/:id')
   async updateTaxRate(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -667,7 +668,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('tax-rates/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('tax-rates/:id')
   async deleteTaxRate(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -742,7 +743,7 @@ export class FinanceController {
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  @Patch('settings')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('settings')
   async patchSettings(
     @Param('businessId') businessId: string,
     @Body() body: UpdateFinanceSettingsInput,
@@ -767,7 +768,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('bank-rules')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-rules')
   async createBankRule(
     @Param('businessId') businessId: string,
     @Body() body: CreateBankRuleInput,
@@ -791,7 +792,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('bank-rules/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('bank-rules/:id')
   async updateBankRule(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -804,7 +805,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('bank-rules/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('bank-rules/:id')
   async deleteBankRule(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -816,7 +817,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('bank-rules/apply')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-rules/apply')
   async applyBankRules(
     @Param('businessId') businessId: string,
     @Body() body: CategorizeBankTransactionsDto,
@@ -828,7 +829,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounts/:accountId/bank-rules/apply')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts/:accountId/bank-rules/apply')
   async applyBankRulesToAccount(
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
@@ -861,7 +862,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('recurring-journal-entries')
+  @UseInterceptors(IdempotencyInterceptor) @Post('recurring-journal-entries')
   async createRecurringJournal(
     @Param('businessId') businessId: string,
     @Body() body: CreateRecurringJournalEntryInput,
@@ -885,7 +886,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('recurring-journal-entries/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('recurring-journal-entries/:id')
   async updateRecurringJournal(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -898,7 +899,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('recurring-journal-entries/:id/run')
+  @UseInterceptors(IdempotencyInterceptor) @Post('recurring-journal-entries/:id/run')
   async runRecurringJournal(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -910,7 +911,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('recurring-journal-entries/:id/cancel')
+  @UseInterceptors(IdempotencyInterceptor) @Post('recurring-journal-entries/:id/cancel')
   async cancelRecurringJournal(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -922,7 +923,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('recurring-journal-entries/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('recurring-journal-entries/:id')
   async deleteRecurringJournal(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -944,7 +945,7 @@ export class FinanceController {
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounts/:accountId/bank-transactions/import')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts/:accountId/bank-transactions/import')
   @UseInterceptors(FileInterceptor('file', {
     storage: memoryStorage(),
     limits: { fileSize: 10 * 1024 * 1024 },
@@ -980,7 +981,7 @@ export class FinanceController {
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounts/:accountId/import-profile')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts/:accountId/import-profile')
   async saveImportProfile(
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
@@ -1004,7 +1005,7 @@ export class FinanceController {
    * up is the business owner's (assertGoogleConnectOwner, 403 GOOGLE_CONNECT_OWNER_ONLY before anything
    * is stored), as running a sweep is below.
    */
-  @Post('accounts/:accountId/statement-sources')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts/:accountId/statement-sources')
   async setStatementSources(
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
@@ -1022,7 +1023,7 @@ export class FinanceController {
    * W11-GOOGLE-STATEMENT-SOURCE-OWNER (D-132, D-99): it reads the business Gmail or Drive, so it is the
    * business owner's (403 GOOGLE_CONNECT_OWNER_ONLY before either is read).
    */
-  @Post('accounts/:accountId/statement-sources/:source/sweep')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts/:accountId/statement-sources/:source/sweep')
   async sweepStatementSource(
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
@@ -1056,7 +1057,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounts/:accountId/bank-transactions/auto-match')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounts/:accountId/bank-transactions/auto-match')
   async runAutoMatch(
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
@@ -1073,7 +1074,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('bank-transactions/:bankTransactionId/match')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-transactions/:bankTransactionId/match')
   async manualMatch(
     @Param('businessId') businessId: string,
     @Param('bankTransactionId') bankTransactionId: string,
@@ -1087,7 +1088,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('bank-transactions/:bankTransactionId/unmatch')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-transactions/:bankTransactionId/unmatch')
   async unmatch(
     @Param('businessId') businessId: string,
     @Param('bankTransactionId') bankTransactionId: string,
@@ -1099,7 +1100,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('bank-transactions/:bankTransactionId/ignore')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-transactions/:bankTransactionId/ignore')
   async ignoreBankRow(
     @Param('businessId') businessId: string,
     @Param('bankTransactionId') bankTransactionId: string,
@@ -1124,7 +1125,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('reconciliations')
+  @UseInterceptors(IdempotencyInterceptor) @Post('reconciliations')
   async createReconciliation(
     @Param('businessId') businessId: string,
     @Body() body: CreateBankReconciliationDto,
@@ -1156,7 +1157,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('reconciliations/:id/complete')
+  @UseInterceptors(IdempotencyInterceptor) @Post('reconciliations/:id/complete')
   async completeReconciliation(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1210,7 +1211,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('tax-liabilities/recompute')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax-liabilities/recompute')
   async recomputeTaxLiabilities(
     @Param('businessId') businessId: string,
     @Req() req: any,
@@ -1253,7 +1254,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('tax-liabilities/:id/file')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax-liabilities/:id/file')
   async fileTaxLiability(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1271,7 +1272,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('expenses', 'write')
-  @Post('tax-liabilities/:id/pay')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax-liabilities/:id/pay')
   async payTaxLiability(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1301,7 +1302,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('tax/liabilities/recompute')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax/liabilities/recompute')
   recomputeTaxLiabilitiesAlias(
     @Param('businessId') businessId: string,
     @Req() req: any,
@@ -1327,7 +1328,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('tax/liabilities/:id/file')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax/liabilities/:id/file')
   fileTaxLiabilityAlias(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1337,7 +1338,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('expenses', 'write')
-  @Post('tax/liabilities/:id/pay')
+  @UseInterceptors(IdempotencyInterceptor) @Post('tax/liabilities/:id/pay')
   payTaxLiabilityAlias(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1387,7 +1388,7 @@ export class FinanceController {
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  @Post('accountant-export')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accountant-export')
   async accountantExportSigned(
     @Param('businessId') businessId: string,
     @Body() body: ExportAccountantPackDto,
@@ -1482,7 +1483,7 @@ export class FinanceController {
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  @Post('accountant-export/email')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accountant-export/email')
   async accountantExportEmailSend(
     @Param('businessId') businessId: string,
     @Body() body: EmailAccountantPackDto,
@@ -1539,7 +1540,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('reserves')
+  @UseInterceptors(IdempotencyInterceptor) @Post('reserves')
   async createReserve(
     @Param('businessId') businessId: string,
     @Body() body: CreateCashReserveDto,
@@ -1552,7 +1553,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('reserves/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('reserves/:id')
   async updateReserve(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1566,7 +1567,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('reserves/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('reserves/:id')
   async deleteReserve(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1596,7 +1597,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('credit-notes')
+  @UseInterceptors(IdempotencyInterceptor) @Post('credit-notes')
   async createCreditNote(
     @Param('businessId') businessId: string,
     @Body() body: CreateCreditNoteInput,
@@ -1625,7 +1626,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('credit-notes/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('credit-notes/:id')
   async updateCreditNote(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1638,7 +1639,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('credit-notes/:id/apply')
+  @UseInterceptors(IdempotencyInterceptor) @Post('credit-notes/:id/apply')
   async applyCreditNote(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1652,7 +1653,7 @@ export class FinanceController {
   // posting of an APPLIED note, as apply records the member on the original.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('credit-notes/:id/void')
+  @UseInterceptors(IdempotencyInterceptor) @Post('credit-notes/:id/void')
   async voidCreditNote(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.creditNotes.void(businessId, id, { userId: req.user?.id });
@@ -1660,7 +1661,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('credit-notes/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('credit-notes/:id')
   async deleteCreditNote(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.creditNotes.remove(businessId, id);
@@ -1678,7 +1679,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounting-periods')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounting-periods')
   async createAccountingPeriod(
     @Param('businessId') businessId: string,
     @Body() body: CreateAccountingPeriodInput,
@@ -1698,7 +1699,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('accounting-periods/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('accounting-periods/:id')
   async updateAccountingPeriod(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1712,7 +1713,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounting-periods/:id/close')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounting-periods/:id/close')
   async closeAccountingPeriod(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1725,7 +1726,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('accounting-periods/:id/reopen')
+  @UseInterceptors(IdempotencyInterceptor) @Post('accounting-periods/:id/reopen')
   async reopenAccountingPeriod(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.accountingPeriods.reopen(businessId, id);
@@ -1733,7 +1734,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('accounting-periods/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('accounting-periods/:id')
   async deleteAccountingPeriod(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     // V1-15b repair2 (review SEC9-1): the owner's or an admin's call, like close / reopen.
@@ -1755,7 +1756,7 @@ export class FinanceController {
    */
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
-  @Post('bank-connections')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-connections')
   async createBankConnection(@Param('businessId') businessId: string, @Body() body: CreateBankConnectionInput, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.bankConnections.create(businessId, body);
@@ -1770,7 +1771,7 @@ export class FinanceController {
   // SWEEP-P0-FOLLOWUP (owner question 12): settings admin; see createBankConnection.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
-  @Patch('bank-connections/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('bank-connections/:id')
   async updateBankConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: UpdateBankConnectionInput, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.bankConnections.update(businessId, id, body);
@@ -1780,7 +1781,7 @@ export class FinanceController {
   // like the other bank-connection writes (SWEEP-P0-FOLLOWUP), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
-  @Post('bank-connections/:id/sync')
+  @UseInterceptors(IdempotencyInterceptor) @Post('bank-connections/:id/sync')
   async syncBankConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: SyncBankFeedCursorDto, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.bankConnections.recordSync(businessId, id, body.cursor);
@@ -1789,7 +1790,7 @@ export class FinanceController {
   // SWEEP-P0-FOLLOWUP (owner question 12): settings admin; see createBankConnection.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
-  @Delete('bank-connections/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('bank-connections/:id')
   async deleteBankConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.bankConnections.remove(businessId, id);
@@ -1811,7 +1812,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('exchange-rates')
+  @UseInterceptors(IdempotencyInterceptor) @Post('exchange-rates')
   async createExchangeRate(@Param('businessId') businessId: string, @Body() body: CreateExchangeRateInput, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.exchangeRates.create(businessId, body);
@@ -1820,7 +1821,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('exchange-rates/bulk')
+  @UseInterceptors(IdempotencyInterceptor) @Post('exchange-rates/bulk')
   async bulkCreateExchangeRates(@Param('businessId') businessId: string, @Body() body: BulkCreateExchangeRatesDto, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.exchangeRates.bulkCreate(businessId, body.rates);
@@ -1840,7 +1841,7 @@ export class FinanceController {
   // V1-AR-ACCESS-1 (AR-03, D-373): a Money setting; revenue write (D-57), not membership alone.
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('exchange-rates/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('exchange-rates/:id')
   async deleteExchangeRate(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.exchangeRates.remove(businessId, id);
@@ -1858,7 +1859,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('fixed-assets')
+  @UseInterceptors(IdempotencyInterceptor) @Post('fixed-assets')
   async createFixedAsset(@Param('businessId') businessId: string, @Body() body: CreateFixedAssetInput, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.fixedAssets.create(businessId, body);
@@ -1874,7 +1875,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Patch('fixed-assets/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('fixed-assets/:id')
   async updateFixedAsset(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: UpdateFixedAssetInput, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.fixedAssets.update(businessId, id, body);
@@ -1882,7 +1883,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('fixed-assets/:id/depreciate')
+  @UseInterceptors(IdempotencyInterceptor) @Post('fixed-assets/:id/depreciate')
   async depreciateFixedAsset(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: RunDepreciationAsOfDto, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     if (body.asOf) {
@@ -1907,7 +1908,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Post('fixed-assets/:id/dispose')
+  @UseInterceptors(IdempotencyInterceptor) @Post('fixed-assets/:id/dispose')
   async disposeFixedAsset(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
@@ -1920,7 +1921,7 @@ export class FinanceController {
 
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
-  @Delete('fixed-assets/:id')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('fixed-assets/:id')
   async deleteFixedAsset(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.fixedAssets.remove(businessId, id);

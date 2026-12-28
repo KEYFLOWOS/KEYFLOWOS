@@ -5,6 +5,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
+import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { Response } from 'express';
 import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
 import { CreateExpenseCategoryDto, CreateExpenseDto, ScanExpenseReceiptDto, UpdateExpenseDto, UpsertExpenseBudgetDto } from './dto/expenses.dto';
@@ -165,7 +166,7 @@ export class ExpensesController {
   @RequirePlanLimit('expenses')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('expenses', 'expense_created', 'expense')
-  @Post('businesses/:businessId/expenses')
+  @UseInterceptors(IdempotencyInterceptor) @Post('businesses/:businessId/expenses')
   createExpense(
     @Param('businessId') businessId: string,
     @Body() body: CreateExpenseDto,
@@ -177,7 +178,7 @@ export class ExpensesController {
   @RequireModuleScope('expenses', 'write')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('expenses', 'expense_updated', 'expense')
-  @Patch('businesses/:businessId/expenses/:expenseId')
+  @UseInterceptors(IdempotencyInterceptor) @Patch('businesses/:businessId/expenses/:expenseId')
   updateExpense(
     @Param('businessId') businessId: string,
     @Param('expenseId') expenseId: string,
@@ -190,7 +191,7 @@ export class ExpensesController {
   @RequireModuleScope('expenses', 'write')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('expenses', 'expense_deleted', 'expense')
-  @Delete('businesses/:businessId/expenses/:expenseId')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('businesses/:businessId/expenses/:expenseId')
   deleteExpense(
     @Param('businessId') businessId: string,
     @Param('expenseId') expenseId: string,
@@ -207,7 +208,7 @@ export class ExpensesController {
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'write')
-  @Post('businesses/:businessId/expense-categories')
+  @UseInterceptors(IdempotencyInterceptor) @Post('businesses/:businessId/expense-categories')
   createCategory(
     @Param('businessId') businessId: string,
     @Body() body: CreateExpenseCategoryDto,
@@ -217,7 +218,7 @@ export class ExpensesController {
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'write')
-  @Delete('businesses/:businessId/expense-categories/:categoryId')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('businesses/:businessId/expense-categories/:categoryId')
   deleteCategory(
     @Param('businessId') businessId: string,
     @Param('categoryId') categoryId: string,
@@ -242,7 +243,7 @@ export class ExpensesController {
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'write')
-  @Post('businesses/:businessId/expense-budgets')
+  @UseInterceptors(IdempotencyInterceptor) @Post('businesses/:businessId/expense-budgets')
   upsertBudget(
     @Param('businessId') businessId: string,
     @Body() body: UpsertExpenseBudgetDto,
@@ -252,7 +253,7 @@ export class ExpensesController {
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'write')
-  @Delete('businesses/:businessId/expense-budgets/:budgetId')
+  @UseInterceptors(IdempotencyInterceptor) @Delete('businesses/:businessId/expense-budgets/:budgetId')
   deleteBudget(
     @Param('businessId') businessId: string,
     @Param('budgetId') budgetId: string,
@@ -262,7 +263,7 @@ export class ExpensesController {
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'read')
-  @Post('businesses/:businessId/expenses/extract-receipt')
+  @UseInterceptors(IdempotencyInterceptor) @Post('businesses/:businessId/expenses/extract-receipt')
   async extractReceipt(
     @Param('businessId') businessId: string,
     @Body() body: ScanExpenseReceiptDto,

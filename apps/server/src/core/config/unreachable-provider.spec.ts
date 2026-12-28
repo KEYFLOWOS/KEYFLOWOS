@@ -74,7 +74,6 @@ const UNREACHABLE_ACKNOWLEDGED = new Set<string>([
   // blast radius, and this session has already spent its time undoing one of
   // those made carelessly.
   'RequestTimeoutInterceptor',
-  'IdempotencyInterceptor',
 ]);
 
 const FRAMEWORK_DRIVEN =

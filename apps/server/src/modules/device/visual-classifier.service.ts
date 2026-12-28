@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { parseOcrBankTransferSlip, parseReceiptDocument } from '@keyflow/shared';
 
 export interface VisualClassification {
   detectedType: string;
@@ -12,10 +13,8 @@ export interface VisualClassification {
 /**
  * Deterministic visual intake classifier.
  *
- * Uses filename, content type, and extracted text heuristics to classify
- * captured images into business object types.
- *
- * Future: replace with actual vision API (Google Vision, OpenAI GPT-4V, etc.)
+ * Uses filename, content type, and Engine E08 (CCA-012) linear-time deterministic
+ * parsers to classify captured documents and receipts without LLM overhead.
  */
 @Injectable()
 export class VisualClassifierService {
@@ -25,7 +24,8 @@ export class VisualClassifierService {
     _sizeBytes: number | null,
     extractedText?: string,
   ): VisualClassification {
-    const text = (extractedText ?? '').toLowerCase();
+    const rawText = extractedText ?? '';
+    const text = rawText.toLowerCase();
     const name = (fileName ?? '').toLowerCase();
 
     // Business card detection
@@ -36,13 +36,14 @@ export class VisualClassifierService {
       return this.classifyBusinessCard(text);
     }
 
-    // Receipt detection
+    // Receipt / bank-transfer slip detection (Engine E08 deterministic O(n) parser)
     if (this.matchesAny(text, [
       'receipt', 'invoice', 'total', 'subtotal', 'tax', 'vat', 'change',
       'cashier', 'pos', 'merchant', 'payment', 'paid', 'thank you for your',
       'purchase', 'qty', 'quantity', 'item', 'price',
-    ]) || this.matchesAny(name, ['receipt', 'bill', 'invoice', 'ticket'])) {
-      return this.classifyReceipt(text);
+      'bank transfer', 'wire transfer', 'deposit slip', 'reference:', 'confirmation:',
+    ]) || this.matchesAny(name, ['receipt', 'bill', 'invoice', 'ticket', 'slip', 'transfer'])) {
+      return this.classifyReceipt(rawText);
     }
 
     // Document/contract detection
@@ -92,12 +93,14 @@ export class VisualClassifierService {
     };
   }
 
-  private classifyReceipt(text: string): VisualClassification {
-    const data = this.extractReceiptFields(text);
+  private classifyReceipt(rawText: string): VisualClassification {
+    const data = this.extractReceiptFields(rawText);
+    const e08Confidence = typeof data.deterministicConfidence === 'number' ? data.deterministicConfidence : 0;
+    const confidenceScore = e08Confidence > 0 ? Math.max(60, Math.round(e08Confidence * 100)) : 75;
     return {
       detectedType: 'receipt',
-      confidenceScore: 80,
-      extractedText: text.slice(0, 1000),
+      confidenceScore,
+      extractedText: rawText.slice(0, 1000),
       extractedData: data,
       recommendedActions: [
         { type: 'create_expense', label: 'Create expense record', priority: 90 },
@@ -173,26 +176,46 @@ export class VisualClassifierService {
     return result;
   }
 
-  private extractReceiptFields(text: string): Record<string, unknown> {
-    const result: Record<string, unknown> = {};
+  private extractReceiptFields(rawText: string): Record<string, unknown> {
+    const receipt = parseReceiptDocument(rawText);
+    const bankSlip = parseOcrBankTransferSlip(rawText);
+    const useBankSlip = bankSlip.confidence > receipt.confidence;
 
-    // Try to find total
-    const totalMatch = text.match(/(?:total|amount|sum)[\s:]*([\d,]+\.?\d*)/i);
-    if (totalMatch) result.total = totalMatch[1];
+    const result: Record<string, unknown> = {
+      deterministicEngine: 'E08',
+      deterministicDocumentKind: useBankSlip ? 'bank_slip' : 'receipt',
+      deterministicConfidence: useBankSlip ? bankSlip.confidence : receipt.confidence,
+      needsEscalation: useBankSlip ? bankSlip.needsEscalation : receipt.needsEscalation,
+    };
 
-    // Try to find tax
-    const taxMatch = text.match(/(?:tax|vat|gst)[\s:]*([\d,]+\.?\d*)/i);
-    if (taxMatch) result.tax = taxMatch[1];
+    const cents = useBankSlip ? bankSlip.amountCents : receipt.totalCents;
+    if (cents !== null) {
+      result.totalCents = cents;
+      result.total = (cents / 100).toFixed(2);
+    }
+    if (!useBankSlip && receipt.taxCents !== null) {
+      result.taxCents = receipt.taxCents;
+      result.tax = (receipt.taxCents / 100).toFixed(2);
+    }
+    const currency = useBankSlip ? bankSlip.currency : receipt.currency;
+    if (currency) result.currency = currency;
 
-    // Try to find date
-    const dateMatch = text.match(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/);
-    if (dateMatch) result.date = dateMatch[1];
+    const dateIso = useBankSlip ? bankSlip.dateIso : receipt.dateIso;
+    if (dateIso) {
+      result.date = dateIso;
+    } else {
+      const slashDateMatch = rawText.match(/\b(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/);
+      if (slashDateMatch) result.date = slashDateMatch[1];
+    }
 
-    // Try to find merchant name (first line that looks like a business name)
-    const lines = text.split(/\n/);
+    if (receipt.receiptNumber) result.receiptNumber = receipt.receiptNumber;
+    if (bankSlip.referenceNumber) result.referenceNumber = bankSlip.referenceNumber;
+
+    // Merchant name (first reasonable non-totals line)
+    const lines = rawText.split(/\r?\n/);
     for (const line of lines) {
       const l = line.trim();
-      if (l.length > 3 && l.length < 50 && /[a-zA-Z]{3,}/.test(l) && !/total|tax|cash|change|qty/i.test(l)) {
+      if (l.length > 3 && l.length < 50 && /[a-zA-Z]{3,}/.test(l) && !/total|tax|vat|cash|change|qty|amount|transfer|reference/i.test(l)) {
         result.merchant = l;
         break;
       }
