@@ -382,6 +382,14 @@ export const BACKGROUND_TENANCY_CENSUS: readonly BackgroundTenancyRow[] = [
     wrappingMethod: 'DurableOutboxService.relayDue',
     notes: 'Wave 3B (D06): claims due outbox envelopes under runPlatformSystemJob and runs each tenant side-effect handler inside runForTenant(envelope.businessId, ...)',
   },
+  {
+    key: 'SocialTokenRefreshService.onModuleInit[SocialTokenRefreshService]',
+    file: 'modules/social/social-token-refresh.service.ts',
+    kind: 'safeInterval',
+    mode: 'PER_TENANT_WRAPPED',
+    wrappingMethod: 'SocialTokenRefreshService.sweepExpiringTokens',
+    notes: 'Wave G3: sweeps expiring social OAuth connections and wraps each refreshConnectionToken() call in runForTenant(conn.businessId, ...)',
+  },
 
   // ── GLOBAL (7) ─────────────────────────────────────────────────────────────
   {

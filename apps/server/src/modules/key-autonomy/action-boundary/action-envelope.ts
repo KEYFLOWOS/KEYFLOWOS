@@ -144,6 +144,14 @@ export const BOUNDARY_CAPABILITIES: readonly string[] = [
   'time_update_entry',
   'update_business_blueprint',
   'update_status_with_confirmation',
+  'brand_generate_logo',
+  'brand_setup_kit',
+  'domain_connect_and_verify',
+  'lead_form_create_and_embed',
+  'site_configure_and_publish',
+  'site_create_bookable_service',
+  'social_sync_handles',
+  'website_import_existing',
 ];
 
 export function isBoundaryCapability(name: string | null | undefined): boolean {

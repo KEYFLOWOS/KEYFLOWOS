@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
+import { compileSeoBriefDeterministic } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AI_USAGE_PORT, AiUsagePort } from '../../core/ports/ai-usage.port';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -67,10 +68,11 @@ export class SeoContentService {
     targetPath?: string;
     contentType?: string;
     notes?: string;
+    useAiCreative?: boolean;
   }) {
     const business = await this.prisma.client.business.findFirst({
       where: { id: businessId, deletedAt: null },
-      select: { name: true, industry: true, country: true },
+      select: { name: true, industry: true, country: true, currency: true },
     });
 
     const relatedKeywords = await this.prisma.client.seoKeyword.findMany({
@@ -79,40 +81,17 @@ export class SeoContentService {
       take: 20,
     });
 
-    const systemPrompt = `You are an SEO content strategist for ${business?.name ?? 'a business'} ` +
-      `(${business?.industry ?? 'general'} industry, based in ${business?.country ?? 'Trinidad and Tobago'}). ` +
-      `Generate a detailed content brief in JSON format. ` +
-      `Output ONLY valid JSON with this exact shape: ` +
-      `{"title": string, "primaryKeyword": string, "secondaryKeywords": string[], ` +
-      `"searchIntent": "informational"|"navigational"|"commercial"|"transactional", ` +
-      `"recommendedWordCount": number, "outline": [{"heading": string, "level": "h2"|"h3", "talkingPoints": string[]}], ` +
-      `"metaTitle": string, "metaDescription": string, "callToAction": string, ` +
-      `"competitorAngle": string, "internalLinkSuggestions": string[]}`;
-
-    const userPrompt = `Generate a content brief for the keyword: "${data.targetKeyword}"\n` +
-      `Content type: ${data.contentType ?? 'blog post / landing page'}\n` +
-      (data.targetPath ? `Target page path: ${data.targetPath}\n` : '') +
-      `Related tracked keywords: ${relatedKeywords.map(k => k.keyword).join(', ')}\n` +
-      (data.notes ? `Additional notes: ${data.notes}\n` : '') +
-      `\nUse Caribbean / Trinidad-relevant context where appropriate. Currency is TTD. ` +
-      `Be specific and actionable. Return only JSON.`;
-
-    let aiResult: { content?: string } | null = null;
-    try {
-      aiResult = await this.aiUsage.callAi({
-        businessId,
-        feature: 'seo_content_brief',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-        maxTokens: 2000,
-        temperature: 0.6,
-        responseMode: 'structured_json',
-      });
-    } catch (err: unknown) {
-      this.logger.error(`AI brief generation failed: ${err instanceof Error ? err.message : String(err)}`);
-    }
+    // LC-D40a: Compile the full SEO brief deterministically first (0 AI tokens, global D-388).
+    const deterministic = compileSeoBriefDeterministic({
+      targetKeyword: data.targetKeyword,
+      businessName: business?.name,
+      industry: business?.industry,
+      country: business?.country,
+      targetPath: data.targetPath,
+      contentType: data.contentType,
+      relatedKeywords: relatedKeywords.map((k) => k.keyword),
+      notes: data.notes,
+    });
 
     interface ParsedContentBrief {
       title: string;
@@ -128,29 +107,57 @@ export class SeoContentService {
       internalLinkSuggestions: string[];
     }
     let parsed: ParsedContentBrief = {
-      title: `Content brief: ${data.targetKeyword}`,
-      primaryKeyword: data.targetKeyword,
-      secondaryKeywords: [],
-      searchIntent: 'informational',
-      recommendedWordCount: 1200,
-      outline: [],
-      metaTitle: '',
-      metaDescription: '',
-      callToAction: '',
-      competitorAngle: '',
-      internalLinkSuggestions: [],
+      title: deterministic.title,
+      primaryKeyword: deterministic.primaryKeyword,
+      secondaryKeywords: deterministic.secondaryKeywords,
+      searchIntent: deterministic.searchIntent,
+      recommendedWordCount: deterministic.recommendedWordCount,
+      outline: deterministic.outline,
+      metaTitle: deterministic.metaTitle,
+      metaDescription: deterministic.metaDescription,
+      callToAction: deterministic.callToAction,
+      competitorAngle: deterministic.competitorAngle,
+      internalLinkSuggestions: deterministic.internalLinkSuggestions,
     };
 
-    if (aiResult?.content) {
+    // Only escalate to AI when caller explicitly opts in for creative expansion.
+    if (data.useAiCreative === true) {
+      const locationClause = business?.country ? `based in ${business.country}` : 'serving a global audience';
+      const currencyClause = business?.currency ? `Workspace currency: ${business.currency}.` : '';
+      const systemPrompt =
+        `You are an SEO content strategist for ${business?.name ?? 'a business'} ` +
+        `(${business?.industry ?? 'general'} industry, ${locationClause}). ${currencyClause} ` +
+        `Refine the content brief in valid JSON with exact keys: ` +
+        `{"title": string, "primaryKeyword": string, "secondaryKeywords": string[], ` +
+        `"searchIntent": "informational"|"navigational"|"commercial"|"transactional", ` +
+        `"recommendedWordCount": number, "outline": [{"heading": string, "level": "h2"|"h3", "talkingPoints": string[]}], ` +
+        `"metaTitle": string, "metaDescription": string, "callToAction": string, ` +
+        `"competitorAngle": string, "internalLinkSuggestions": string[]}`;
       try {
-        const cleaned = aiResult.content
-          .replace(/^```json\s*/i, '')
-          .replace(/^```\s*/i, '')
-          .replace(/\s*```$/i, '')
-          .trim();
-        parsed = { ...parsed, ...(JSON.parse(cleaned) as Partial<ParsedContentBrief>) };
+        const aiResult = await this.aiUsage.callAi({
+          businessId,
+          feature: 'seo_content_brief',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            {
+              role: 'user',
+              content: `Keyword: "${data.targetKeyword}"\nContent type: ${data.contentType ?? 'landing page'}\n${data.notes ? `Notes: ${data.notes}` : ''}`,
+            },
+          ],
+          maxTokens: 1500,
+          temperature: 0.5,
+          responseMode: 'structured_json',
+        });
+        if (aiResult?.content) {
+          const cleaned = aiResult.content
+            .replace(/^```json\s*/i, '')
+            .replace(/^```\s*/i, '')
+            .replace(/\s*```$/i, '')
+            .trim();
+          parsed = { ...parsed, ...(JSON.parse(cleaned) as Partial<ParsedContentBrief>) };
+        }
       } catch (err: unknown) {
-        this.logger.warn(`Failed to parse AI brief JSON: ${err instanceof Error ? err.message : String(err)}`);
+        this.logger.warn(`AI creative SEO expansion skipped, keeping deterministic brief: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
 

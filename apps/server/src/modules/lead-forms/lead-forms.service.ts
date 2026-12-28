@@ -42,6 +42,43 @@ export class LeadFormsService {
     });
   }
 
+  async getPublicForm(formId: string) {
+    const form = await this.prisma.client.leadForm.findFirst({
+      where: { id: formId, deletedAt: null, isActive: true },
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        fields: true,
+        settings: true,
+        business: {
+          select: {
+            name: true,
+            logoUrl: true,
+            primaryColor: true,
+            secondaryColor: true,
+            slug: true,
+          },
+        },
+      },
+    });
+    if (!form) {
+      throw new NotFoundException('Lead form not found or inactive');
+    }
+    return {
+      id: form.id,
+      name: form.name,
+      description: form.description,
+      fields: form.fields,
+      settings: form.settings,
+      businessName: form.business.name,
+      logoUrl: form.business.logoUrl,
+      primaryColor: form.business.primaryColor,
+      secondaryColor: form.business.secondaryColor,
+      businessSlug: form.business.slug,
+    };
+  }
+
   async createForm(input: {
     businessId: string;
     name: string;

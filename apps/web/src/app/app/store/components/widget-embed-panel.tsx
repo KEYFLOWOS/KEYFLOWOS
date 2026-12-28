@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { Copy, CheckCircle2, Code, Calendar, ShoppingCart, CreditCard, Monitor, Smartphone } from "lucide-react";
+import { Copy, CheckCircle2, Code, Calendar, ShoppingCart, ExternalLink, Monitor, Smartphone } from "lucide-react";
 
-type WidgetType = "booking" | "cart" | "pay";
+type WidgetType = "booking" | "cart" | "storefront";
 
 interface Props {
   slug: string;
@@ -13,7 +13,7 @@ interface Props {
 const WIDGET_CONFIGS: Record<WidgetType, { label: string; icon: React.ElementType; description: string; defaultHeight: number }> = {
   booking: { label: "Booking Widget", icon: Calendar, description: "Let customers book appointments directly on your website.", defaultHeight: 600 },
   cart: { label: "Product Cart", icon: ShoppingCart, description: "Sell products with an embedded shopping cart.", defaultHeight: 700 },
-  pay: { label: "Payment Link", icon: CreditCard, description: "Embed a quick payment form for any amount.", defaultHeight: 500 },
+  storefront: { label: "Website CTA Button", icon: ExternalLink, description: "Add a styled button linking to your full hosted storefront.", defaultHeight: 520 },
 };
 
 export function WidgetEmbedPanel({ slug, primaryColor = "#f97316" }: Props) {
@@ -24,9 +24,21 @@ export function WidgetEmbedPanel({ slug, primaryColor = "#f97316" }: Props) {
   const [previewKey, setPreviewKey] = useState(0);
 
   const domain = typeof window !== "undefined" ? window.location.origin : "";
-  const widgetUrl = `${domain}/widgets/${widgetType}/${slug}?theme=${theme}&primary=${encodeURIComponent(color)}`;
+  const safeSlug = encodeURIComponent(slug);
+  const widgetUrl =
+    widgetType === "storefront"
+      ? `${domain}/book/${safeSlug}`
+      : `${domain}/widgets/${widgetType}/${safeSlug}?theme=${theme}&primary=${encodeURIComponent(color)}`;
 
-  const iframeCode = `<iframe
+  const iframeCode =
+    widgetType === "storefront"
+      ? `<a
+  href="${widgetUrl}"
+  target="_blank"
+  rel="noopener noreferrer"
+  style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;background:${color};color:#ffffff;font-weight:600;text-decoration:none;font-family:system-ui,sans-serif;"
+>Book &amp; Shop Online</a>`
+      : `<iframe
   src="${widgetUrl}"
   width="100%"
   height="${WIDGET_CONFIGS[widgetType].defaultHeight}"

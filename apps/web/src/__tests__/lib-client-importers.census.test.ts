@@ -526,7 +526,6 @@ export const LIB_CLIENT_IMPORTERS_ALLOWLIST: readonly string[] = [
   "app/app/store/components/catalog-manager.tsx",
   "app/app/store/components/catalog-mode.tsx",
   "app/app/store/components/conversion-insights.tsx",
-  "app/app/store/components/custom-domain-panel.tsx",
   "app/app/store/components/design-mode.tsx",
   "app/app/store/components/faq-manager.tsx",
   "app/app/store/components/faq-placeholder-warning.tsx",

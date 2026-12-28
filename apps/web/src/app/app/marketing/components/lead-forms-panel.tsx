@@ -243,8 +243,8 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
   }, [businessId, expandedForm, submissions]);
 
   const copyEmbed = useCallback((formId: string) => {
-    const url = `${window.location.origin}/forms/${formId}`;
-    const snippet = `<iframe src="${url}" width="100%" height="500" frameborder="0"></iframe>`;
+    const url = `${window.location.origin}/widgets/form/${formId}`;
+    const snippet = `<iframe src="${url}" width="100%" height="540" style="border:0;border-radius:12px" loading="lazy"></iframe>`;
     navigator.clipboard.writeText(snippet);
     setCopiedEmbed(formId);
     setTimeout(() => setCopiedEmbed(null), 2000);

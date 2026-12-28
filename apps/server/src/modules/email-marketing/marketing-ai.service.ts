@@ -1,5 +1,11 @@
 import { Injectable, Inject, Logger, forwardRef } from '@nestjs/common';
 import type { Prisma } from '@keyflow/db';
+import {
+  analyzeCampaignPerformanceDeterministic,
+  recommendAudienceSegmentsDeterministic,
+  optimizeSubjectLinesDeterministic,
+  analyzeLeadFormsDeterministic,
+} from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { MarketingStrategyService } from './marketing-strategy.service';
@@ -263,11 +269,8 @@ Respond in valid JSON:
     }
   }
 
-  async campaignPerformanceAnalyzer(businessId: string, query: string) {
-    const start = Date.now();
-    const sanitized = this.sanitizeAiInput(query, 500);
-    const context = await this.strategyService.buildMarketingContext(businessId);
-
+  async campaignPerformanceAnalyzer(businessId: string, _query: string) {
+    // LC-D40a: 100% deterministic Wilson 95% CI, z-test trend detection, and benchmark scoring (0 AI tokens).
     const campaigns = await this.db.emailCampaign.findMany({
       where: { businessId, deletedAt: null, status: 'SENT' },
       select: {
@@ -275,335 +278,92 @@ Respond in valid JSON:
         totalRecipients: true, sentCount: true, openCount: true, clickCount: true,
       },
       orderBy: { sentAt: 'desc' },
-      take: 20,
+      take: 50,
     });
 
-    const performanceContext = campaigns.map((c) => {
-      const openRate = c.sentCount && c.sentCount > 0 ? ((c.openCount ?? 0) / c.sentCount * 100).toFixed(1) : '0';
-      const clickRate = c.sentCount && c.sentCount > 0 ? ((c.clickCount ?? 0) / c.sentCount * 100).toFixed(1) : '0';
-      return `  - "${c.name}" | Open: ${openRate}% | Click: ${clickRate}% | Recipients: ${c.totalRecipients ?? 0} | Sent: ${c.sentAt ? new Date(c.sentAt).toLocaleDateString('en-TT') : 'N/A'}`;
-    }).join('\n');
-
-    const prompt = `You are an email marketing performance analyst for a Caribbean service business (TTD currency, Trinidad & Tobago).
-Analyze campaign performance data and provide actionable improvement suggestions.
-
-Business Context:
-${context}
-
-Sent Campaign Performance:
-${performanceContext || '  No sent campaigns yet'}
-
-User question: "${sanitized}"
-
-Respond in valid JSON:
-{
-  "summary": "Executive summary of campaign performance",
-  "overallMetrics": {
-    "averageOpenRate": 22.5,
-    "averageClickRate": 5.2,
-    "totalCampaignsSent": 10,
-    "totalRecipients": 500,
-    "bestPerformingCampaign": "Campaign Name",
-    "worstPerformingCampaign": "Campaign Name"
-  },
-  "trends": [
-    { "trend": "Open rates improving", "direction": "up|down|stable", "impact": "high|medium|low" }
-  ],
-  "recommendations": [
-    { "title": "Optimize send times", "description": "...", "expectedImpact": "Increase open rate by 5-10%", "priority": "high|medium|low" }
-  ],
-  "performanceScore": 72,
-  "performanceLabel": "good"
-}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'marketing_performance_analysis',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: sanitized },
-      ],
-      maxTokens: 2000,
-      temperature: 0.4,
-      outputCategory: 'reports',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Campaign performance analysis took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return {
-        summary: result.content,
-        overallMetrics: { averageOpenRate: 0, averageClickRate: 0, totalCampaignsSent: campaigns.length, totalRecipients: 0, bestPerformingCampaign: '', worstPerformingCampaign: '' },
-        trends: [],
-        recommendations: [],
-        performanceScore: 50,
-        performanceLabel: 'fair',
-      };
-    }
+    return analyzeCampaignPerformanceDeterministic(
+      campaigns.map((c) => ({
+        id: c.id,
+        name: c.name,
+        subject: c.subject,
+        sentAt: c.sentAt,
+        totalRecipients: c.totalRecipients ?? 0,
+        sentCount: c.sentCount ?? 0,
+        openCount: c.openCount ?? 0,
+        clickCount: c.clickCount ?? 0,
+      })),
+    );
   }
 
-  async audienceSegmentAdvisor(businessId: string, query: string) {
-    const start = Date.now();
-    const sanitized = this.sanitizeAiInput(query, 500);
-    const context = await this.strategyService.buildMarketingContext(businessId);
-
+  async audienceSegmentAdvisor(businessId: string, _query: string) {
+    // LC-D40a: 100% deterministic lifecycle, recency, and tag-cohort segmentation (0 AI tokens).
     const contacts = await this.db.contact.findMany({
       where: { businessId, deletedAt: null },
       select: {
-        id: true, firstName: true, lastName: true, email: true,
-        status: true, tags: true, source: true,
-        createdAt: true,
+        id: true, email: true, status: true, tags: true, source: true, createdAt: true,
       },
       orderBy: { createdAt: 'desc' },
-      take: 200,
+      take: 500,
     });
 
-    const contactContext = `Total contacts: ${contacts.length}
-Status breakdown: ${JSON.stringify(contacts.reduce((acc: Record<string, number>, c) => { acc[c.status ?? 'UNKNOWN'] = (acc[c.status ?? 'UNKNOWN'] || 0) + 1; return acc; }, {}))}
-Source breakdown: ${JSON.stringify(contacts.reduce((acc: Record<string, number>, c) => { if (c.source) acc[c.source] = (acc[c.source] || 0) + 1; return acc; }, {}))}
-With email: ${contacts.filter(c => c.email).length}`;
-
-    const prompt = `You are an audience segmentation AI advisor for a Caribbean service business (TTD currency, Trinidad & Tobago).
-Analyze CRM contacts and recommend optimal audience segments for email campaigns.
-
-Business Context:
-${context}
-
-Contact Data:
-${contactContext}
-
-User question: "${sanitized}"
-
-Respond in valid JSON:
-{
-  "summary": "Overview of audience segmentation opportunities",
-  "suggestedSegments": [
-    {
-      "name": "Segment Name",
-      "description": "Who is in this segment",
-      "filter": { "tags": [], "status": null, "source": null },
-      "estimatedSize": 50,
-      "campaignIdeas": ["Welcome series", "Upsell high-value services"],
-      "expectedEngagement": "high|medium|low",
-      "reasoning": "Why this segment matters"
-    }
-  ],
-  "audienceInsights": [
-    { "insight": "30% of contacts have no tags", "action": "Tag contacts for better segmentation", "priority": "high|medium|low" }
-  ],
-  "recommendations": [
-    { "title": "Create win-back segment", "description": "...", "expectedImpact": "Re-engage 20% of dormant contacts" }
-  ]
-}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'marketing_audience_advisor',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: sanitized },
-      ],
-      maxTokens: 2000,
-      temperature: 0.4,
-      outputCategory: 'marketing',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Audience segment advisor took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return {
-        summary: result.content,
-        suggestedSegments: [],
-        audienceInsights: [],
-        recommendations: [],
-      };
-    }
+    return recommendAudienceSegmentsDeterministic(contacts);
   }
 
   async subjectLineOptimizer(businessId: string, query: string) {
-    const start = Date.now();
+    // LC-D40a: 100% deterministic SpamAssassin/RFC-5322 subject linting & historical open-rate lift (0 AI tokens).
     const sanitized = this.sanitizeAiInput(query, 500);
-
     const sentCampaigns = await this.db.emailCampaign.findMany({
       where: { businessId, deletedAt: null, status: 'SENT' },
-      select: {
-        subject: true, openCount: true, sentCount: true, clickCount: true,
-      },
+      select: { subject: true, openCount: true, sentCount: true },
       orderBy: { sentAt: 'desc' },
-      take: 20,
+      take: 30,
     });
 
-    const subjectPerformance = sentCampaigns.map((c) => {
-      const openRate = c.sentCount && c.sentCount > 0 ? ((c.openCount ?? 0) / c.sentCount * 100).toFixed(1) : '0';
-      const clickRate = c.sentCount && c.sentCount > 0 ? ((c.clickCount ?? 0) / c.sentCount * 100).toFixed(1) : '0';
-      return `  - "${c.subject}" | Open: ${openRate}% | Click: ${clickRate}%`;
-    }).join('\n');
-
-    const prompt = `You are an email subject line optimization AI for a Caribbean service business (Trinidad & Tobago).
-Generate optimized subject line variations based on historical performance and best practices.
-
-Historical Subject Line Performance:
-${subjectPerformance || '  No historical data available'}
-
-User request: "${sanitized}"
-
-Consider Caribbean audience preferences, local language nuances, and email marketing best practices.
-Generate subject lines that are compelling, concise (under 60 characters), and avoid spam triggers.
-
-Respond in valid JSON:
-{
-  "originalAnalysis": "Analysis of the user's request/existing subject line",
-  "variations": [
-    {
-      "subject": "Subject line text",
-      "previewText": "Suggested preview text",
-      "strategy": "curiosity|urgency|personalization|benefit|question|social_proof",
-      "predictedOpenRate": "18-25%",
-      "reasoning": "Why this subject line should perform well",
-      "characterCount": 45,
-      "emojiSuggestion": "Optional emoji placement"
-    }
-  ],
-  "bestPractices": [
-    "Keep subject lines under 50 characters for mobile",
-    "Use personalization tokens when possible"
-  ],
-  "avoidList": ["Words or patterns to avoid based on historical data"]
-}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'marketing_subject_optimizer',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: sanitized },
-      ],
-      maxTokens: 1500,
-      temperature: 0.6,
-      outputCategory: 'marketing',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Subject line optimizer took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return {
-        originalAnalysis: result.content,
-        variations: [],
-        bestPractices: [],
-        avoidList: [],
-      };
-    }
+    return optimizeSubjectLinesDeterministic(
+      sanitized,
+      sentCampaigns.map((c) => ({
+        subject: c.subject,
+        openCount: c.openCount ?? 0,
+        sentCount: c.sentCount ?? 0,
+      })),
+    );
   }
 
-  async leadFormOptimizer(businessId: string, query: string) {
-    const start = Date.now();
-    const sanitized = this.sanitizeAiInput(query, 500);
-
+  async leadFormOptimizer(businessId: string, _query: string) {
+    // LC-D40a: 100% deterministic form-friction & monthly velocity scoring (0 AI tokens).
     const forms = await this.db.leadForm.findMany({
       where: { businessId, deletedAt: null },
       select: {
-        id: true, name: true, description: true, fields: true, isActive: true,
-        settings: true, createdAt: true,
+        id: true, name: true, fields: true, isActive: true,
         _count: { select: { submissions: true } },
       },
       orderBy: { createdAt: 'desc' },
-      take: 20,
+      take: 50,
     });
 
     const submissions = await this.db.leadFormSubmission.findMany({
       where: { businessId },
-      select: { formId: true, createdAt: true, source: true },
+      select: { formId: true, createdAt: true },
       orderBy: { createdAt: 'desc' },
-      take: 200,
+      take: 500,
     });
 
-    const submissionsByForm: Record<string, number> = {};
     const submissionsByMonth: Record<string, number> = {};
-    submissions.forEach((s) => {
-      submissionsByForm[s.formId] = (submissionsByForm[s.formId] || 0) + 1;
+    for (const s of submissions) {
       const month = new Date(s.createdAt).toISOString().slice(0, 7);
       submissionsByMonth[month] = (submissionsByMonth[month] || 0) + 1;
-    });
-
-    const formContext = forms.map((f) => {
-      const fields = Array.isArray(f.fields) ? (f.fields as unknown as FormFieldLike[]) : [];
-      const fieldCount = fields.length;
-      const fieldNames = fields.length > 0 ? fields.map((field) => field.name || field.label).join(', ') : 'Unknown';
-      return `  - "${f.name}" | ${f.isActive ? 'Active' : 'Inactive'} | Fields: ${fieldCount} (${fieldNames}) | Submissions: ${f._count.submissions} [ID: ${f.id}]`;
-    }).join('\n');
-
-    const prompt = `You are a lead form conversion optimization AI for a Caribbean service business (Trinidad & Tobago).
-Analyze form structure, submission rates, and suggest improvements to increase conversions.
-
-Forms:
-${formContext || '  No forms yet'}
-
-Submission Trends: ${JSON.stringify(submissionsByMonth)}
-
-User request: "${sanitized}"
-
-Respond in valid JSON:
-{
-  "summary": "Overview of form performance and conversion opportunities",
-  "formAnalysis": [
-    {
-      "formId": "...",
-      "formName": "...",
-      "currentSubmissions": 50,
-      "conversionScore": 75,
-      "issues": [
-        { "issue": "Too many required fields", "severity": "high|medium|low", "suggestion": "Reduce to 3-4 essential fields" }
-      ],
-      "fieldRecommendations": [
-        { "action": "remove|add|modify|reorder", "field": "Company Name", "reason": "Low-value field increasing friction" }
-      ]
     }
-  ],
-  "generalRecommendations": [
-    { "title": "Add social proof", "description": "...", "expectedImpact": "Increase submissions by 15-25%", "priority": "high|medium|low" }
-  ],
-  "submissionTrends": {
-    "direction": "up|down|stable",
-    "monthlyAverage": 25,
-    "bestMonth": "2024-01",
-    "insight": "Submissions peak during..."
-  }
-}`;
 
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'marketing_form_optimizer',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: sanitized },
-      ],
-      maxTokens: 2000,
-      temperature: 0.4,
-      outputCategory: 'marketing',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Lead form optimizer took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
-      return {
-        summary: result.content,
-        formAnalysis: [],
-        generalRecommendations: [],
-        submissionTrends: { direction: 'stable', monthlyAverage: 0, bestMonth: '', insight: '' },
-      };
-    }
+    return analyzeLeadFormsDeterministic(
+      forms.map((f) => ({
+        id: f.id,
+        name: f.name,
+        isActive: f.isActive,
+        fields: Array.isArray(f.fields) ? (f.fields as unknown as Array<FormFieldLike & { type?: string; required?: boolean }>) : [],
+        submissionsCount: f._count.submissions,
+      })),
+      submissionsByMonth,
+    );
   }
 
 }

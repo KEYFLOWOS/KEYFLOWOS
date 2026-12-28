@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, ForbiddenException, Get, HttpException, Inject, Logger, Param, Patch, Post, Query, Req, UseGuards, BadRequestException } from '@nestjs/common';
+import { Body, Controller, Delete, ForbiddenException, Get, HttpException, Inject, Logger, Optional, Param, Patch, Post, Query, Req, UseGuards, BadRequestException } from '@nestjs/common';
 import { randomBytes, createHash, createHmac, timingSafeEqual } from 'crypto';
 import type { Request } from 'express';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -8,6 +8,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { SocialService } from './social.service';
 import { SocialConnectionsService } from './social-connections.service';
 import { SocialAnalyticsService } from './social-analytics.service';
+import { SocialTokenRefreshService } from './social-token-refresh.service';
 import { MetaSocialIngestionService } from './meta-social-ingestion.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingress-logger.service';
@@ -108,6 +109,7 @@ export class SocialController {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(WebhookIngressLoggerService) private readonly webhookLogger: WebhookIngressLoggerService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
+    @Optional() @Inject(SocialTokenRefreshService) private readonly tokenRefresh?: SocialTokenRefreshService,
   ) {}
 
   @Public('Public social module health probe endpoint')
@@ -553,13 +555,13 @@ export class SocialController {
         await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
         break;
       case 'LINKEDIN':
-        authUrl = `https://www.linkedin.com/oauth/v2/authorization?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=w_member_social&response_type=code&state=${stateToken}`;
+        authUrl = `https://www.linkedin.com/oauth/v2/authorization?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=openid%20profile%20w_member_social&response_type=code&state=${stateToken}`;
         await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
         break;
       case 'TWITTER': {
         const codeVerifier = randomBytes(32).toString('base64url');
         const codeChallenge = createHash('sha256').update(codeVerifier).digest('base64url');
-        authUrl = `https://twitter.com/i/oauth2/authorize?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=tweet.write%20tweet.read%20users.read&response_type=code&code_challenge=${codeChallenge}&code_challenge_method=S256&state=${stateToken}`;
+        authUrl = `https://twitter.com/i/oauth2/authorize?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=tweet.write%20tweet.read%20users.read%20offline.access&response_type=code&code_challenge=${codeChallenge}&code_challenge_method=S256&state=${stateToken}`;
         await this.connections.storeOAuthSession(stateToken, { codeVerifier, platform: platformUpper, businessId });
         break;
       }
@@ -573,6 +575,16 @@ export class SocialController {
     }
 
     return { authUrl, redirectUri, state: stateToken };
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  @Get('businesses/:businessId/connections/readiness')
+  getConnectionReadiness(@Param('businessId') businessId: string) {
+    if (!this.tokenRefresh) {
+      throw new BadRequestException('Social token readiness service unavailable');
+    }
+    return this.tokenRefresh.getConnectionReadiness(businessId);
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)

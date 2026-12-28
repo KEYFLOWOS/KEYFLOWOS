@@ -1,3 +1,4 @@
+import { GROWTH_FLOW_TOOLS } from './growth-tools';
 export type RiskLevel = 'low' | 'medium' | 'high';
 export type RiskTier = 1 | 2 | 3 | 4;
 export type ToolFamily = 'read' | 'draft' | 'organize' | 'execute' | 'crud';
@@ -832,7 +833,7 @@ export const FLOW_TOOLS: FlowTool[] = [
       properties: {
         productId: { type: 'string', description: 'Product to update' },
         description: { type: 'string', description: 'New product description' },
-        price: { type: 'number', description: 'New price (TTD)' },
+        price: { type: 'number', description: 'New price in the workspace currency' },
         category: { type: 'string', description: 'New category' },
       },
       required: ['productId'],
@@ -2608,6 +2609,8 @@ export const FLOW_TOOLS: FlowTool[] = [
       properties: {
         content: { type: 'string', description: 'The post content/caption' },
         scheduledFor: { type: 'string', description: 'Optional schedule date in ISO format' },
+        mediaUrls: { type: 'array', items: { type: 'string' }, description: 'Optional list of public media URLs (images or videos) to attach to the post' },
+        channelIds: { type: 'array', items: { type: 'string' }, description: 'Optional list of social connection IDs or platform names to target' },
       },
       required: ['content'],
     },
@@ -7864,7 +7867,7 @@ export const FLOW_TOOLS: FlowTool[] = [
       },
     },
   },
-
+  ...GROWTH_FLOW_TOOLS,
 ];
 
 /**

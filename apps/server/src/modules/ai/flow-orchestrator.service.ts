@@ -1,3 +1,4 @@
+import { executeGrowthTool } from './growth-tools';
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException, type OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
@@ -116,6 +117,7 @@ import { SupplierService } from '../supplier/supplier.service';
 import { GovernanceService } from '../governance/governance.service';
 import { RetainerService } from '../retainers/retainer.service';
 import { PortalService } from '../portal/portal.service';
+import { tryRunDeterministicGrowthFastPath } from './deterministic-growth-fast-path';
 
 /**
  * The risk register's fixed vocabularies, mirroring
@@ -2814,6 +2816,12 @@ export class FlowOrchestratorService implements OnModuleInit {
       userId, toolSight,
     );
 
+    const fastPathReply = await tryRunDeterministicGrowthFastPath({
+      message, selectedToolNames: selectedTools.map((t) => t.function.name), onWarn: (msg) => this.logger.warn(msg),
+      execute: (toolName, toolArgs, callId) => this.executeTool(businessId, toolName, toolArgs, callId, undefined, chatToolAction({ surface: 'CHAT', principalUserId: userId ?? null, crew, sourceId: callId, sessionId: effectiveSessionId, toolSight, ...(envelope && !userId ? { staffBridge: true } : {}) }, toolName, server)),
+    });
+    if (fastPathReply) return fastPathReply;
+
     let systemPrompt: string;
     if (detectedRole && detectedRole !== 'general') {
       const businessContext = onboardingDirective + contextSnapshot + memorySection + semanticMemorySection + pageContextSection + blueprintSection;
@@ -3433,7 +3441,6 @@ ${triage.standingContext}`;
       };
     }
 
-
     // ─── ESCALATION ─────────────────────────────────────────────
     // The thalamus has been able to grade a message `deliberate` since it was
     // built, and until now that only widened the token budget. This is the
@@ -3569,8 +3576,6 @@ ${triage.standingContext}`;
           return;
         }
       }
-
-
 
       const usage = {
         promptTokens: streamUsage?.promptTokens ?? 0,
@@ -5874,15 +5879,11 @@ ${triage.standingContext}`;
 
       case 'social_create_post': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
-        const post = await this.getSocial().createDraft(
-          businessId,
-          args.content,
-          [],
-          args.scheduledFor ? new Date(args.scheduledFor).toISOString() : undefined,
-          [],
-        );
-        return { post, id: post.id };
-              });
+          const mediaUrls = Array.isArray(args.mediaUrls) ? args.mediaUrls.filter((u: unknown): u is string => typeof u === 'string' && u.trim().length > 0) : [];
+          const channelIds = Array.isArray(args.channelIds) ? args.channelIds.filter((c: unknown): c is string => typeof c === 'string' && c.trim().length > 0) : [];
+          const post = await this.getSocial().createDraft(businessId, args.content, mediaUrls, args.scheduledFor ? new Date(args.scheduledFor).toISOString() : undefined, channelIds);
+          return { post, id: post.id };
+        });
       }
 
       case 'social_publish_post': {
@@ -6564,7 +6565,6 @@ ${triage.standingContext}`;
           contacts: contacts.slice(0, 50),
         };
       }
-
 
       // ========== EXECUTE FAMILY ==========
 
@@ -8855,11 +8855,9 @@ ${triage.standingContext}`;
           includeStructure: structureModule ? sight.moduleSight(structureModule) !== 'off' : false,
         });
       }
-
       case 'people_workload': {
         return this.getTaskAssignment().workloadSummary(businessId);
       }
-
       case 'people_org_chart': {
         const structure = this.getStructure();
         const [tree, stats] = await Promise.all([
@@ -8868,14 +8866,12 @@ ${triage.standingContext}`;
         ]);
         return { tree, stats };
       }
-
       case 'people_recommend_assignee': {
         return this.getAssignmentRecommender().recommend(businessId, {
           taskType: args.taskType ?? 'ContactTask',
           taskTitle: args.taskTitle,
         });
       }
-
       case 'people_assign_task': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // businessId is passed explicitly. Without it TaskAssignmentService
@@ -8909,21 +8905,17 @@ ${triage.standingContext}`;
         const requests = await this.getProcurement().list(businessId);
         return { requests, count: requests.length };
       }
-
       case 'procurement_get_request': {
         const request = await this.getProcurement().get(businessId, args.requestId);
         return { request };
       }
-
       case 'procurement_list_suppliers': {
         const suppliers = await this.getProcurement().listSuppliers(businessId);
         return { suppliers };
       }
-
       case 'procurement_get_stats': {
         return this.getProcurement().getStats(businessId);
       }
-
       case 'procurement_create_request': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().create(
@@ -8938,7 +8930,6 @@ ${triage.standingContext}`;
         return { id: request.id, request };
               });
       }
-
       case 'procurement_update_request': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().update(businessId, args.requestId, {
@@ -8948,14 +8939,12 @@ ${triage.standingContext}`;
         return { id: request.id };
               });
       }
-
       case 'procurement_submit_for_review': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().submitForReview(businessId, args.requestId);
         return { id: request.id, status: request.status };
               });
       }
-
       case 'procurement_select_vendor': {
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().selectVendor(businessId, args.requestId, args.supplierConnectionId);
@@ -9127,6 +9116,19 @@ ${triage.standingContext}`;
         });
       }
 
+      case 'brand_generate_logo': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'brand_setup_kit': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'site_configure_and_publish': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'site_create_bookable_service': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'lead_form_create_and_embed': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'domain_connect_and_verify': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'website_import_existing': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'social_sync_handles': return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, (a) => executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, a));
+      case 'website_generate_embeds': return executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, args);
+      case 'growth_presence_audit': return executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, args);
+      case 'social_audit_connections': return executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, args);
+      case 'social_get_connect_links': return executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, args);
+      case 'social_validate_and_utm': return executeGrowthTool({ moduleRef: this.moduleRef, prisma: this.prisma }, businessId, toolName, args);
       default:
         // Bridged organ tools, before we give up. These are declared as
         // FlowTools so they inherit role, route and tier gating, but the work

@@ -6,6 +6,10 @@ interface LinkedInErrorResponse {
   message?: string;
 }
 
+function getLinkedInVersion(): string {
+  return process.env.LINKEDIN_API_VERSION?.trim() || '202504';
+}
+
 export class LinkedInPublisher extends BasePublisher {
   platform = 'LINKEDIN';
 
@@ -46,7 +50,7 @@ export class LinkedInPublisher extends BasePublisher {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
-          'LinkedIn-Version': '202401',
+          'LinkedIn-Version': getLinkedInVersion(),
           'X-Restli-Protocol-Version': '2.0.0',
         },
         body: JSON.stringify(body),
@@ -93,7 +97,7 @@ export class LinkedInPublisher extends BasePublisher {
       const res = await fetch(url, {
         headers: {
           'Authorization': `Bearer ${connection.token}`,
-          'LinkedIn-Version': '202401',
+          'LinkedIn-Version': getLinkedInVersion(),
           'X-Restli-Protocol-Version': '2.0.0',
         },
       });
