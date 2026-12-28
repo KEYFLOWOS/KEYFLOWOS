@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG113-INGEST-REVIEW-R2",
+ "ingestBatch": "IG113",
+ "record": {
+  "file": "scope/ingest/IG113.json",
+  "sha256": "4412f2dd5c0bb0b2bf75670be8162133df314dea213c832a39ac8b5de5765784",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3466721e48846e99",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: the quoted definition matches occupation_data.csv and covers tracking and positioning space vehicles, so narrower is right; commands, shifts and alarms are in none of the 11 tasks, so the alias refusal holds."
+  },
+  {
+   "id": "PW-DISC-34a2d665f2fe9eb8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: no underwriting task drafts clauses and the policy specialist titles are sales or processing posts, so related with a dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Insurance policy wording specialist: Task 1264, which has the underwriter 'specify applicable endorsements', is still not cited, although it is the anchor's only task that touches policy terms.",
+   "fix": "Cite Task 1264 in the dossier as the link to the anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:26:59Z"
+}

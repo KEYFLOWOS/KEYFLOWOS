@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG255-INGEST-REVIEW-R2",
+ "ingestBatch": "IG255",
+ "record": {
+  "file": "scope/ingest/IG255.json",
+  "sha256": "7a85780d87bfd25d502a1e8d20e64a8d0cb639717fd7dfe0b1fa46f654583e6b",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d5700719bae40b0e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Relation is now related. The bare Research Technician title is under exactly the seven codes given and only 'Biological Research Technician' is under 19-4021.00; dossier still needed because the science is open."
+  },
+  {
+   "id": "PW-DISC-d5901b3542c0896e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Same decision as round 1; Task 3502 designs and reviews pension plans and 'Enrolled Actuary' is at line 5527 of 15-2011.00, so no duty is left over."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "University research technician: the code of the first listing (job_titles.csv:5585) is not named, so a reader sees six codes and a line number.",
+   "fix": "Write 15-2031.00 beside line 5585."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

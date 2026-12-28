@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG331-INGEST-REVIEW-R2",
+ "ingestBatch": "IG331",
+ "record": {
+  "file": "scope/ingest/IG331.json",
+  "sha256": "b53b1cc016d6c7b23b23d2a9f36f4061335b4d580b79a30f573e260deb1dabb7",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f55b6bf8b00dfdc9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 53-2022.00 names dispatching in its definition and lists 'Airline Dispatcher' and 'Flight Follower'; the six quoted tasks match, and joint release, load and fuel planning are missing, so narrower with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-f5868271c4107271",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and re-checked: 25-3021.00 also lists 'Music Teacher' and 'Piano Teacher', none of its 30 tasks names music, and the tutor code is a real rival, so the dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Aviation dispatcher: 'none of the 27 tasks names fuel loads, weight or the captain' is literally true, but Tasks 10616 and 10626 name refueling and 10617 names radio contact with aircraft commanders.",
+   "fix": "When the dossier is written, say that these tasks cover refueling and radio contact but not fuel planning or joint release."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:03Z"
+}

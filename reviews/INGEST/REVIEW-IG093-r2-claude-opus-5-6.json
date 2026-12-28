@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG093-INGEST-REVIEW-R2",
+ "ingestBatch": "IG093",
+ "record": {
+  "file": "scope/ingest/IG093.json",
+  "sha256": "ee43712e12ee6ab09fae4fefcd3e3eb97208e5849363696de5994f443c69e016",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2b92a98aca62e5fa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: Task 9605 covers turf fields, while rolling, creases and covers are in none of the 19 tasks, so narrower with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-2bbbb6809098d748",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 47-5022.00 works at a surface mining site and holds 'Pit Operator'; the three tasks and both other quarry titles are quoted with the right codes, and crushing is in none of its 16 tasks, so broader holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:26:59Z"
+}

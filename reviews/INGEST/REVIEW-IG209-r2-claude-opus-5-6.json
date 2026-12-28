@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG209-INGEST-REVIEW-R2",
+ "ingestBatch": "IG209",
+ "record": {
+  "file": "scope/ingest/IG209.json",
+  "sha256": "e0e0760c6927e2193924f5a0f174aa3cf41fd40ead15c2b79f598a88f2620dfd",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c1828087d6635a2e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 53-7062.04 runs sorters, grinders, balers and conveyors (17879, 17877, 17874), so it is the right code. Narrower with a dossier holds; none of the 14 tasks names magnets, optical sorters or jams."
+  },
+  {
+   "id": "PW-DISC-c1bebb7b802bea4f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: 'Baggage Handler' is under 39-6011.00 and 51-9198.00, and none of the anchor's 17 tasks names aircraft, so a dossier must settle the airport sense."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Recycling plant operator: the text says the nearest title is 'Recycling Sorter' under this code. Revision 1's disclosure of nearer titles under other codes was dropped: 'Recycling Operator' (job_titles.csv:50017 at 53-1042.00 and 50053 at 53-1042.01) and 'Recycling Center Operator' (50048, 53-1042.01).",
+   "fix": "Name both titles with their lines and say why they are passed over: those codes supervise or coordinate recycling work."
+  },
+  {
+   "severity": "note",
+   "text": "Recycling plant operator: aliasRefused claims 'taking out batteries and other hazards' as an own duty, but the anchor's definition says 'Identify and remove hazardous substances' and task 17871 extracts chemicals from discarded appliances.",
+   "fix": "Drop 'and other hazards'; keep only batteries."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

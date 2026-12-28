@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG140-INGEST-REVIEW-R2",
+ "ingestBatch": "IG140",
+ "record": {
+  "file": "scope/ingest/IG140.json",
+  "sha256": "81209323615f2f48c5ad81ad5299dd3af144d354c267e455dffbb75e9f0da1a1",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-9d6ae646a452dcd4",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Unchanged and still right: the title is under 47-4021.00 alone and in the reported-title sample at line 6084."
+  },
+  {
+   "id": "PW-DISC-9d72e455cc909850",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 'Billing Specialist' is at line 23716 under 43-3021.00 and not under 43-9041.00, so ALIAS is refused; no 43-9041.00 task names billing or resubmitting refused claims, so the own duties are real."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Insurance billing specialist: wording slip in the evidence, 'and at 43-3021.00 Task 23240 of 43-3021.00' names the code twice.",
+   "fix": "Drop the first 'at 43-3021.00' at the next edit."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:05Z"
+}

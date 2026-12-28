@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG286-INGEST-REVIEW-R2",
+ "ingestBatch": "IG286",
+ "record": {
+  "file": "scope/ingest/IG286.json",
+  "sha256": "eea4b1c3946dccc967faafb5b36d96fccd1e136d1959738425d21bcdfd98d0fb",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e085d5de7640e10d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Code now 43-9061.00, which lists 'Election Clerk' at line 26131; none of its 20 tasks names voting, and 43-4031.00 has no election title, so related with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-e08bb5eb2f30138e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same decision as round 1; listed word for word under 43-5061.00, 43-5111.00 and 53-7065.00, so the title stays ambiguous."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Polling station officer: 'Election Clerk' is cited under 43-9061.00 without saying it is also under the residual 43-4199.00 (job_titles.csv:24885). The code choice is unaffected.",
+   "fix": "Add the second listing and say that 43-4199.00 is residual."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

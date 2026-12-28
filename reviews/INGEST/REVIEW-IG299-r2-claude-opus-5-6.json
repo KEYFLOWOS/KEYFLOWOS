@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG299-INGEST-REVIEW-R2",
+ "ingestBatch": "IG299",
+ "record": {
+  "file": "scope/ingest/IG299.json",
+  "sha256": "70631a4c4b1cfc633111c8aa718da6900a2b9810f6ded69805c1887d17da11e7",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e5e32e63ff609e18",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Code now 21-1094.00, narrower. Home visits (19025), self-care advice (19020), referral (19036) and advocacy (19023) match; none of the 29 tasks names disability or therapy."
+  },
+  {
+   "id": "PW-DISC-e657af0d8663338f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same decision as round 1; the four listings and Tasks 6126 and 6145 on clinical teaching are correct, so the anchor and the ambiguity refusal hold."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

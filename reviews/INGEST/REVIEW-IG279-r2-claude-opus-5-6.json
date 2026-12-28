@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG279-INGEST-REVIEW-R2",
+ "ingestBatch": "IG279",
+ "record": {
+  "file": "scope/ingest/IG279.json",
+  "sha256": "1ae8e7cbfee6b4d969554a836c22e6052e41af6e0910790a4f37732671b91cf5",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ddeb717cc849d300",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Same decision as round 1; the five software tasks quoted hold for any device and 'Mobile Application Developer' is under 15-1252.00 only."
+  },
+  {
+   "id": "PW-DISC-de54e0f3d48407d7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Now NEEDS_DOSSIER. None of the 28 tasks of 25-9042.00 names special needs or disability, and 22506, 22507 and 22487 are correctly quoted from 25-9043.00."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Learning support assistant: 'exact by title' sits awkwardly beside a refusal which says that the post often does work the code's title excludes. The relation rests on 'Learning Support Aide' (job_titles.csv:13922) alone; it does not change the method.",
+   "fix": "Have the dossier settle whether the relation is broader, since the label spans 25-9042.00 and 25-9043.00."
+  },
+  {
+   "severity": "note",
+   "text": "Learning support assistant: personal care is listed as an own duty, but the nearest task of the second anchor is not cited: 22495 'Instruct students in daily living skills required for independent maintenance and self-sufficiency, such as hygiene, safety, or food preparation'.",
+   "fix": "Add Task 22495 of 25-9043.00 to the second-anchor list."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

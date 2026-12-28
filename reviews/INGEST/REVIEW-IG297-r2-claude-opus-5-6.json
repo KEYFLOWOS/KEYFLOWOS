@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG297-INGEST-REVIEW-R2",
+ "ingestBatch": "IG297",
+ "record": {
+  "file": "scope/ingest/IG297.json",
+  "sha256": "91da59f8aafdab410f15903746c121d268214c8c55abb9d4419ea438596d35d9",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e561fbfa2e8b6d8a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same decision as round 1; the 17 tasks of 43-5061.00 plan production, not berths, stowage or cranes, so related with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-e589f027b8f74cc7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Code now 45-4011.00, narrower. The definition names wetlands and rangelands, 7039 plants, 7032 sprays competing vegetation; none of the 17 tasks names dunes, mines, native or invasive plants."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Environmental restoration worker: removing invasive plants is called an own duty, while Task 7031 'Identify diseased or undesirable trees and remove them, using power saws or hand saws' is not cited and overlaps it in part, as cited Task 7032 does.",
+   "fix": "Cite Task 7031 and limit the own duty to telling invasive from native plants and clearing them without harm to the native ones."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

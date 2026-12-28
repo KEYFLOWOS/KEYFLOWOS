@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG143-INGEST-REVIEW-R2",
+ "ingestBatch": "IG143",
+ "record": {
+  "file": "scope/ingest/IG143.json",
+  "sha256": "50e094bdff908a92a5c690614532bacf0ab9034cfa23ee6c9dfcaee3265017ef",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-9e0a9740ba319a75",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 13-1199.05 tracks energy, resource and waste indicators (15980) and reports on them; I also tested 19-2041.01, which is policy and advocacy work with no measuring task, so 13-1199.05 is the better code."
+  },
+  {
+   "id": "PW-DISC-9e1f31ae30ec5504",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: none of the 12 tasks of 19-2031.00 names computing, modelling or software."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Carbon accounting specialist: O*NET does have a greenhouse-gas title, 'Greenhouse Gas Climate Change Specialist' under 19-2041.01 Climate Change Policy Analysts (job_titles.csv:8548), which the record does not mention. The code still stands, because the 14 tasks of 19-2041.01 are policy research, briefs and outreach, none of them measuring emissions.",
+   "fix": "Mention the title and why it is passed over when the dossier is written."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:05Z"
+}

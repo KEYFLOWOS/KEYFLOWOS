@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG333-INGEST-REVIEW-R2",
+ "ingestBatch": "IG333",
+ "record": {
+  "file": "scope/ingest/IG333.json",
+  "sha256": "cefc9666bd325eef02657e154f7ebeaf944aadb505ef1bf43c82c1c4fe575d6d",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f678b6d215c96528",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 13-1121.00 Tasks 1220, 1224, 1227, 1214 and 1225 match sponsors, sign-up, permits, services and publicity; none of its 21 tasks names costumes, a theme or a parade, so related with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-f6b11fb5acdf4776",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Unchanged and re-checked: Tasks 10493 to 10495, 10498, 10499 and 10504 at 51-8091.00 cover control, sampling, shutdown and inspection, so narrower ALIAS holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:27:03Z"
+}

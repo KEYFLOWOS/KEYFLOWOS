@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG069-INGEST-REVIEW-R2",
+ "ingestBatch": "IG069",
+ "record": {
+  "file": "scope/ingest/IG069.json",
+  "sha256": "79050e1ad846c6fc913ecdee54b2de88e2f539131c502f9043f87c4d12e702c0",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-20f2bb468d9b8c53",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 13-1041.00 is certified, Task 21448 names passport regulations and lines 2525-2526 are its passport titles; visas and citizens abroad are in none of its 16 tasks, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-20fc1ff7aa4fd588",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged text and still right: the piercing titles are only under residual 39-9099.00, and the 18 skincare tasks share hygiene and aftercare but never pierce."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Consular officer: 'Consul' (job_titles.csv:1920), the only consular title in O*NET, is under the residual 11-9199.00 and is still not mentioned.",
+   "fix": "Name it in the dossier as a residual-code title."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:26:59Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG285-INGEST-REVIEW-R2",
+ "ingestBatch": "IG285",
+ "record": {
+  "file": "scope/ingest/IG285.json",
+  "sha256": "289af2676004cfd64e9888413ccb55f5ad04c442ba9957bd50cb0ccc299af26c",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dfc18e4492bf6352",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Now ALIAS, narrower. Task 23221 buys and sells derivatives, 23207 devises hedges, 23220 prices; LC-D69 does alias Foreign exchange trader and Treasury dealer to 41-3031.00."
+  },
+  {
+   "id": "PW-DISC-e074914fbe62f965",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Same decision as round 1; the title is under 53-1042.00 and 11-3071.00 and Tasks 8561, 8563 and 8564 are supervising on the floor."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

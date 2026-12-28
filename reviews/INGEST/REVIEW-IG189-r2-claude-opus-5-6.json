@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG189-INGEST-REVIEW-R2",
+ "ingestBatch": "IG189",
+ "record": {
+  "file": "scope/ingest/IG189.json",
+  "sha256": "dd9dd3841e0a04cc5f85d03a0766f46c4594474ba48a5b9fba2afd1fc0427978",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b9071c11d5c5a030",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: the title is listed word for word under 15-1252.00, 15-1221.00 and 17-2112.02, so an alias would be ambiguous."
+  },
+  {
+   "id": "PW-DISC-b9b967ad36db03f4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 53-7062.04 sorts and collects recyclables (17872, 17882, 17873, 17885, all quoted correctly). None of its 14 tasks names selling, so related with a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Informal waste picker: 'Waste Picker' is cited as being under another code but, unlike the other titles in the sentence, without its line.",
+   "fix": "Cite 'Waste Picker' (job_titles.csv:41189, 51-6099.00)."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

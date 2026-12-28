@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG190-INGEST-REVIEW-R2",
+ "ingestBatch": "IG190",
+ "record": {
+  "file": "scope/ingest/IG190.json",
+  "sha256": "9ccae9450c9ab71aeac8e76ce954410f0eab2a9b97e1498ea9e68b140361ada0",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b9fe069decb095de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 11-9033.00 holds task 5253 (line 714), which directs scholarship programs. Related is right because the anchor runs a college department; none of its 27 tasks names a donor."
+  },
+  {
+   "id": "PW-DISC-ba049940750031e9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Unchanged and still right: 'House Cleaner Supervisor' (20370) is only under 37-1011.00 and the five tasks cover the job, so the alias holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Scholarship administrator: 'checking who is eligible' and 'running the panel' are called the label's own work, but they overlap 'selecting recipients' in the quoted task 5253.",
+   "fix": "Limit the own work to publishing the call, following the student's progress and reporting to the donor."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

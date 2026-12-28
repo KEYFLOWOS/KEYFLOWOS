@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG225-INGEST-REVIEW-R2",
+ "ingestBatch": "IG225",
+ "record": {
+  "file": "scope/ingest/IG225.json",
+  "sha256": "4f33380fa2c3d5d8c36a5bf0cd70cb98e432adf74a55f41792d4bf023c68ec67",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c7fe2a8dbb041ecf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 13-2099.04 reviews suspected fraud, recommends action and maintains detection tools (16045, 16047, 16050). None of its 23 tasks names listings, user reviews or appeals, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-c818e18ff0462c2d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 finding fixed: 'Tax Advisor' (4149) is only under 13-2082.00, so exact is right, and task 20363 on future tax planning is acknowledged. Disputes and cross-border tax still justify the dossier."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Tax adviser: aliasRefused still claims 'planning transactions' as an own duty, although the evidence accepts that task 20363 already covers future tax planning. The remark that many countries need a licence is stated without a source; it is not from the O*NET data.",
+   "fix": "Limit the own duties to estates, written opinions, tax across borders and speaking for the client before the tax authority; source the licence remark or remove it."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

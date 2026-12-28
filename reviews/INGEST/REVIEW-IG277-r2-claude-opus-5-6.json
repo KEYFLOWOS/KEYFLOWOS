@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG277-INGEST-REVIEW-R2",
+ "ingestBatch": "IG277",
+ "record": {
+  "file": "scope/ingest/IG277.json",
+  "sha256": "14414b200e8d004537c935c442220f4149935067443297c326193d27e206d484",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dd5564d9bcf7a527",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Now ALIAS, exact. Tasks 13241 and 13242 set up and stock stands, 13240 buys supplies, 13231 takes payment; LC-D69 aliases Fruit and vegetable market vendor to the same code."
+  },
+  {
+   "id": "PW-DISC-ddb05dd96e7071d5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Now NEEDS_DOSSIER. No 21-1021.00 task names investigating a report or an emergency, and Task 259 is correctly quoted from 21-1022.00 as the second anchor."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Child protection caseworker: the refusal is right on the tasks but leaves out the closest evidence against it. 'Child Protective Investigator' is a title of this anchor (job_titles.csv:10268), and Task 240 includes 'interviewing the child and family to determine whether further action is required'; Task 251 places children in foster homes or institutions.",
+   "fix": "Name title 10268 and Tasks 240 and 251 in the evidence, and say they do not state receiving reports, legal time limits or emergency removal."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

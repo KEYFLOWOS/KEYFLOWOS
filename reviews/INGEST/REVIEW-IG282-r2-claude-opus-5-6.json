@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG282-INGEST-REVIEW-R2",
+ "ingestBatch": "IG282",
+ "record": {
+  "file": "scope/ingest/IG282.json",
+  "sha256": "d0a4d8320c556d39b173f8c2b1d064d723a0190587a95e1ee9bd205b6c33c2fb",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-deed445a15dd9588",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same decision as round 1; the KYC title is under 13-2061.00 only, while its 17 tasks examine institutions, so identity, ownership and sanctions checks remain extra."
+  },
+  {
+   "id": "PW-DISC-deff6b3b7571fcc5",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Now ALIAS, narrower. Task 1559 works out purification chemicals, 1550 samples water, 1553 calibrates; Wastewater laboratory technician (IG072) is ALIAS on the same code."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

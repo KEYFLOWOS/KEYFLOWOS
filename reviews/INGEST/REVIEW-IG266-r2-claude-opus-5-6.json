@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG266-INGEST-REVIEW-R2",
+ "ingestBatch": "IG266",
+ "record": {
+  "file": "scope/ingest/IG266.json",
+  "sha256": "dd06a0590ae94bf4875045513c28383cdb796ec5c70b4524e4b4823f56597c0f",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da38927b6823b7ef",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Now ALIAS, narrower. Task 7785 names problems of the lung, 7799 is consulting to other doctors, and the five sister specialties cited are indeed ALIAS on 29-1216.00."
+  },
+  {
+   "id": "PW-DISC-da5e056e1dfd83ed",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Same decision as round 1; 'Plastic Extrusion Operator' is under 51-4021.00 only, and the quoted die, hopper and control tasks match."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

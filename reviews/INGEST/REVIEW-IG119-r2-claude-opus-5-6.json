@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG119-INGEST-REVIEW-R2",
+ "ingestBatch": "IG119",
+ "record": {
+  "file": "scope/ingest/IG119.json",
+  "sha256": "799d2a072b95a75cc2816587cd3e329afc4d62140ac192cfa8d2c0944029cdc1",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-372c74ea8827080c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: Tasks 5521, 5523, 5524 and 5525 are quoted correctly from 19-3094.00 and match political reporting and advice; negotiating and citizens abroad are in none of its 14 tasks, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-3733f7562a293e8b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Unchanged and still right: incumbent-reported under 45-2011.00, whose tasks include sampling, certifying grades and issuing official grading certificates; exact alias holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Diplomat: the evidence still leaves out 'Consul' and 'Commercial Attache' (job_titles.csv:1920, 1915), diplomatic posts that O*NET lists under the residual 11-9199.00.",
+   "fix": "Name them in the dossier as residual-code titles."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:26:59Z"
+}

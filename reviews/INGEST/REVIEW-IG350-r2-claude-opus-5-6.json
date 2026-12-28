@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG350-INGEST-REVIEW-R2",
+ "ingestBatch": "IG350",
+ "record": {
+  "file": "scope/ingest/IG350.json",
+  "sha256": "d26858861e02b592ba617694385479cbbfe92ff69d0ad23c118fcaf04b2e02f8",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fc4963c1aaf33f4a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 17-3025.00 has 'Remediation Technician' incumbent-reported and Tasks 3653, 19688 and 3648; excavation, long-term treatment and proof of closure are still missing, so narrower with a dossier holds. One negative claim is inaccurate (see note)."
+  },
+  {
+   "id": "PW-DISC-fc5b10778f14a873",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and re-checked: all 8 tasks at 51-8031.00 are general water treatment without salt, membranes or brine, so narrower with a dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Environmental remediation technician: aliasRefused says none of the 23 tasks names groundwater, but Task 20514 is 'Collect and analyze pollution samples, such as air or ground water'. Task 19689, evaluating and selecting technologies to clean up polluted sites, is also not cited. Neither changes the code, relation or method, because sampling and choosing technology are not digging or running a treatment system.",
+   "fix": "Reword to 'no task names digging out soil, pumping or treating groundwater, or proving a site clean' and cite 20514 and 19689."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:03Z"
+}

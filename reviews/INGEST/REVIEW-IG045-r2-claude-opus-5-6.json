@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG045-INGEST-REVIEW-R2",
+ "ingestBatch": "IG045",
+ "record": {
+  "file": "scope/ingest/IG045.json",
+  "sha256": "34f945a254afd45afbfbd6ec84d65b14cb6200028aefdbff34cff8080b71361c",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-159b1c6927fa9e1b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Relation is now narrower and the quoted definition matches occupation_data.csv word for word; I re-read all 26 tasks and none names a ship, shaft or sea trial, so the own duties and the dossier stand."
+  },
+  {
+   "id": "PW-DISC-15d73f5b58690130",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: order, directions and exhibit questions (5099, 20766, 20767) are in 39-3031.00, but none of its 23 tasks guards the works or reports damage, so related with a dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Marine engine fitter: the reason for rejecting 49-3051.00 says its tasks are about 'motorboats and outboard motors', but none of its 13 tasks says outboard; its definition covers 'inboard or inboard-outboard boat engines'. The revision also dropped the round 1 statement that 'Marine Diesel Mechanic' is listed under both 49-3031.00 (job_titles.csv:32167) and 49-3051.00 (job_titles.csv:32391). The rejection itself stands: the 49-3051.00 tasks are motorboat work and none names a diesel engine.",
+   "fix": "In the dossier, describe 49-3051.00 by its definition and mention the shared title; no new revision is needed."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:26:44Z"
+}

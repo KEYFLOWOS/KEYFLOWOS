@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG270-INGEST-REVIEW-R2",
+ "ingestBatch": "IG270",
+ "record": {
+  "file": "scope/ingest/IG270.json",
+  "sha256": "37f8ad9a20403ddee7579fd5136f0c383eb635ba4826e06bfadb0c38d025c236",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-db325234331c221b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Now NEEDS_DOSSIER. LC-D69 does refuse Pension administration officer on 13-1141.00, and I confirmed that none of the 22 tasks names a member, a transfer or a payment."
+  },
+  {
+   "id": "PW-DISC-db46c585c45d00e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same decision as round 1; the 28 fundraising tasks do not cover overhead budgets, signing for the university or reporting to a research funder."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

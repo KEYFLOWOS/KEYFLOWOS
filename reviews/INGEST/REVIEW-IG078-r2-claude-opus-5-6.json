@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG078-INGEST-REVIEW-R2",
+ "ingestBatch": "IG078",
+ "record": {
+  "file": "scope/ingest/IG078.json",
+  "sha256": "6da4cd80e2f8d9d52bc032e4f98afa7ac9c0adc3a1e5494621fca30a81cd7f25",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-25341065df3117d8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 'Well Tester' is under 19-4043.00 and the five quoted tasks match the file; none of its 29 tasks names flow or separators, so related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-2553b476dc17ce8b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Unchanged and still right: seven medical or health records titles sit under 29-2072.00 and the privacy, completeness and release tasks are the whole post."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Well testing technician: the evidence says that measuring the well's pressures is the label's own work, but the code's definition includes 'Chart pressure, temperature, and other characteristics of wells or bore holes'. No task states it, so the claim about tasks is true.",
+   "fix": "Quote the definition in the dossier and keep only the flow test through surface equipment as fully the label's own."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:26:59Z"
+}

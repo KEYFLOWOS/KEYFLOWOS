@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG291-INGEST-REVIEW-R2",
+ "ingestBatch": "IG291",
+ "record": {
+  "file": "scope/ingest/IG291.json",
+  "sha256": "8d5809838a490435447458a5d46de14ceed726867c9310d33886eab04217c5bb",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e1b5f11b3b54f2d3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Same decision as round 1; 'Ramp Agent' is split between 53-7062.00 and 53-2022.00 and none of the anchor's 13 tasks names aircraft."
+  },
+  {
+   "id": "PW-DISC-e1d35e547376a84c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Code now 13-1082.00, narrower. The definition quote and Tasks 21463, 21468, 21473, 21474 and 21481 match, and none of the 20 tasks names languages or translation."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}

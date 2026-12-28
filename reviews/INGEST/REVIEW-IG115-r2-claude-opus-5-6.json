@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG115-INGEST-REVIEW-R2",
+ "ingestBatch": "IG115",
+ "record": {
+  "file": "scope/ingest/IG115.json",
+  "sha256": "7472e9652a0167d99a045171623ead671814de20343c78d760aac039c8a5d683",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3523c25f06643a30",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The code, relation and method are still right: board agendas and minutes are tasks 18575, 2782 and 2781, while registers, quorum and filings are not stated; one sentence about titles stays inaccurate (see note)."
+  },
+  {
+   "id": "PW-DISC-35378798300f57ba",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: the three health titles and Tasks 1555, 20869 and 1558 are under 19-4042.00 as quoted; also compared 19-5011.00, which is centred on workplaces, and none of the 25 tasks names ships or travellers."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Board secretary: aliasRefused still says that the nearest titles are the governance officer and not the executive's assistant, but 'Corporate Secretary' is under 43-6011.00 itself (job_titles.csv:25692).",
+   "fix": "Drop that sentence and cite the title; the missing registry, quorum and filing duties are enough to refuse the alias."
+  },
+  {
+   "severity": "note",
+   "text": "Port health control officer: 19-5011.00 is a close second and is not mentioned. It has Task 11072 'Investigate health-related complaints and inspect facilities to ensure that they comply with public health legislation and regulations' and the titles 'Field Health Officer' and 'Sanitarian Inspector' (job_titles.csv:9886, 9932).",
+   "fix": "Name it in the dossier as the rejected alternative and use Task 11072 as a source."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:26:59Z"
+}

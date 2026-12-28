@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG223-INGEST-REVIEW-R2",
+ "ingestBatch": "IG223",
+ "record": {
+  "file": "scope/ingest/IG223.json",
+  "sha256": "71979bf3cd67de413ea67a9656602c834eba214997f0a46fb4fcb8d57d4de602",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c70d32470d106ef0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: 'Quality Inspector' is under 51-9061.00, 43-5111.00 and 53-6051.01, and job holders reported it at 51-9061.00. Ambiguous, so a dossier."
+  },
+  {
+   "id": "PW-DISC-c71885fcd012e23d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Round 1 hold fixed: 'Bond Trader' (22623) and 'Bond Broker' (22622) are only under 41-3031.00, the seven quoted tasks cover pricing, dealing, positions and hedging, and no separate duty remains. A narrower alias is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

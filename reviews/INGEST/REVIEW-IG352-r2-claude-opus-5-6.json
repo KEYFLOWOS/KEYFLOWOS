@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG352-INGEST-REVIEW-R2",
+ "ingestBatch": "IG352",
+ "record": {
+  "file": "scope/ingest/IG352.json",
+  "sha256": "255a6ac345cead67578161ebfccbde9ebc11b8fa50fe9785a8229db4a9b8c666",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fce89f77d74a5e88",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 45-2011.00 Tasks 14846, 14849, 14850, 14857 and 14863 are inspection, sampling, enforcement and certificates; none of its 22 tasks names seeds, purity or germination, so narrower with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-fd6e249d141d3697",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Unchanged and re-checked: 'Wig Maker' is only at two residual codes, and 51-9199.00 has 0 tasks and only an alias in ATLAS-STATE, so NEEDS_REVIEW holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Seed quality inspector: the evidence does not cite the nearest listed titles, 'Agricultural Commodities Inspector', 'Grain Inspector' and 'Plant Inspector' at 45-2011.00, and has the clumsy wording 'its Task 20535 of 19-4012.00'.",
+   "fix": "Add the titles and tidy the sentence."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:03Z"
+}

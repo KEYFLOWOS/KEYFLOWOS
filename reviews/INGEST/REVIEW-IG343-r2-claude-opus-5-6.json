@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG343-INGEST-REVIEW-R2",
+ "ingestBatch": "IG343",
+ "record": {
+  "file": "scope/ingest/IG343.json",
+  "sha256": "dc3999afbae9fe6bd269108d95aaebe93df3615cfc023a4ce943710860437624",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f9fde3fed7b8b39b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: 19-2012.00 lists 'Medical Physicist' and two sibling titles; Tasks 10908, 10917 and 10915 match as quoted, and none of its 16 tasks names patients or treatment, so narrower with a dossier holds."
+  },
+  {
+   "id": "PW-DISC-fa0580625e272fbd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and re-checked: none of the 17 tasks at 15-1252.00 names privacy, only security needs in 21672, so related with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:27:03Z"
+}

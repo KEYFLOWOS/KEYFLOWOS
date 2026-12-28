@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG191-INGEST-REVIEW-R2",
+ "ingestBatch": "IG191",
+ "record": {
+  "file": "scope/ingest/IG191.json",
+  "sha256": "1c4d997f38c55ec18ae09f77fbb84c0a7f3dab5a0a5e284d0844a7ea5de51c32",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ba0ea59617b8a19c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: 'Embedded Systems Software Developer' (4942) supports narrower, and 'Firmware Engineer' sits under two other codes, so a dossier is needed."
+  },
+  {
+   "id": "PW-DISC-ba12e2cd624d227a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 'Exam Grader', 'Exam Scorer', 'Grader' and 'Test Grader' are all under 25-9042.00 and task 22464 is grading tests. Narrower with a dossier is right; none of the 28 tasks names a marking scheme or an examining body."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

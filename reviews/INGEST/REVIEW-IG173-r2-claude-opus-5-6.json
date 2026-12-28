@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG173-INGEST-REVIEW-R2",
+ "ingestBatch": "IG173",
+ "record": {
+  "file": "scope/ingest/IG173.json",
+  "sha256": "4251786dc4adad447e9cacca7555ee2b54899039ce651d88c9b0a23f0dc63f0c",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-af8e65a10138083a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: 'Propulsion Engineer' is under 17-2011.00 only and none of its 14 tasks names engines, fuel or thrust."
+  },
+  {
+   "id": "PW-DISC-b01510af5f34e18a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fixed: the five quoted tasks are 15-1299.08's own, the five listing codes and both reported-title codes are stated correctly, and no task names a bid or proposal, so exact with a dossier holds."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Solutions architect: 'guiding the teams that build it' is claimed as an own duty, but Task 14672 (technical guidance or support for the development of systems) and Task 14676 (direct the development of complete computer systems) of the anchor already cover it.",
+   "fix": "Keep only the pre-contract work with the sales side, bids and proposals as own duties; MULTI already carries the refusal."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:27:05Z"
+}

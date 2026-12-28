@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG230-INGEST-REVIEW-R2",
+ "ingestBatch": "IG230",
+ "record": {
+  "file": "scope/ingest/IG230.json",
+  "sha256": "9d744b2bed37ffe364e928266f429ec4c012872202e9009d3c802b6bf45e2149",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca3cd2d34f1fabd7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 'Jitney Driver' (50653) is only under 53-3052.00, and tasks 18794, 18798 and 21085 are a set route with fares and stops. Narrower with a dossier is right; none of the 14 tasks names a queue, association, licence or owner."
+  },
+  {
+   "id": "PW-DISC-ca3e888a2e777279",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: 'Reliability Engineer' is under five codes, none of them settling the sense, so exact by title with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

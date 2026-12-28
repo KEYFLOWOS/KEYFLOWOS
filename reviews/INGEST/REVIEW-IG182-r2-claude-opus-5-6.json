@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG182-INGEST-REVIEW-R2",
+ "ingestBatch": "IG182",
+ "record": {
+  "file": "scope/ingest/IG182.json",
+  "sha256": "1ca48ace4e67c934465c862a1bc6e0ce7ccc833b72108b601e0ee10a2682a4c8",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b54cd284ac537734",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Round 1 hold fixed: 'related' is right, because 27-4014.00 records and mixes sound and none of its 14 tasks names buildings or noise. 'Acoustical Consultant' (15747) and 'Acoustical Engineer' (15748) are under the code, and tasks 7720, 18662 and 7729 match their lines."
+  },
+  {
+   "id": "PW-DISC-b5920a3cc11a272e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged and still right: task 3508 is probability tables for natural disasters, while running catastrophe models over a portfolio is not an actuary task, so related with a dossier holds."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:27:40Z"
+}

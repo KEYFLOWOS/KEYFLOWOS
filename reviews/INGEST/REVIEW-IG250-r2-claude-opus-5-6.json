@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG250-INGEST-REVIEW-R2",
+ "ingestBatch": "IG250",
+ "record": {
+  "file": "scope/ingest/IG250.json",
+  "sha256": "9e78a1e7e6f02e0b2b50d62e3d5bf44be509ca3e745d0d6f4cc1970171e88f22",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d37aafcb40977c74",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Now ALIAS, exact. Tasks 3475 (adapting ready-made packages), 3473 (training users), 3465 (coordinating installation) and 3481 (leading the project) are quoted correctly and the ERP Consultant title is under 15-1211.00 only."
+  },
+  {
+   "id": "PW-DISC-d38eecba405122cf",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Same decision as round 1; Task 9217 is presenting health education and promotion programmes, and the added quotes of 20236, 9229, 9220, 9221 and 9218 match the source."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T05:28:10Z"
+}
