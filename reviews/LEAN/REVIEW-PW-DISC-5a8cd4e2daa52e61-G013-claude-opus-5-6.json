@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5a8cd4e2daa52e61-G013r1.json",
+  "sha256": "7e80a18d808661f15c5c4cf989f8605681d3527f99a4698014acd37bcb304670"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; every task statement, type and importance compared by script with the pinned O*NET 31.0 CSVs and the cited job-title rows and tools read there (all equal); product path:line cites printed from KEYFLOWOS 2dad0e9637c3 and read; label-specific rows compared with the certified dossiers of the occupations they come from (LEAN-21-1091.00-L142c2, LEAN-13-1151.00-L189c1, LEAN-49-9062.00-L087c2, downloaded from Drive); 20237 (missing) and 9216 (partial) agree with LEAN-21-1091.00-L142c2. The five anchor rows have the same status as LEAN-25-1072.00-L291 (downloaded from Drive, compared by script).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The new draft FU-ATLAS-STAFF-TRAINING-RECORD repeats what is already held: L004 draft FU-ATLAS-STAFF-FILE ('Per-team-member file for training given, evaluations ...') with its L020 credential and L099 continuing-education amendments, and planned S3-E6-CREDENTIAL-SERVER. The certified LEAN-21-1091.00-L142c2 row 20237 names exactly these.",
+   "fix": "Withdraw the new draft and reference L004 FU-ATLAS-STAFF-FILE on rows LS-20237 and LS-9216 (completions per period: L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (4), as the certified row 9216 does). It can be done in the batch's r2."
+  },
+  {
+   "severity": "note",
+   "text": "Tools rows name the file and element but no line. The rows are software_skills.csv:19531 (Blackboard Learn), 19536 (Desire2Learn LMS software) and 19533 (Collaborative editing software).",
+   "fix": "Add the line numbers."
+  }
+ ],
+ "timestampUtc": "2026-12-28T03:44:18Z"
+}

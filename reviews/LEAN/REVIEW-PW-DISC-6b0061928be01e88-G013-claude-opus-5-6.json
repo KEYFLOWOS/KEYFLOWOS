@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6b0061928be01e88-G013r1.json",
+  "sha256": "f163769e02d59db960c6d45121590c5dd97ed2c35b31f008425d0b545eb112a2"
+ },
+ "result": "HOLD",
+ "checked": "payload sha256 equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; every task statement, type and importance compared by script with the pinned O*NET 31.0 CSVs and the cited job-title rows and tools read there (all equal); product path:line cites printed from KEYFLOWOS 2dad0e9637c3 and read; label-specific rows compared with the certified dossiers of the occupations they come from (LEAN-21-1091.00-L142c2, LEAN-13-1151.00-L189c1, LEAN-49-9062.00-L087c2, downloaded from Drive); 94 (missing) and 95 (partial) agree with LEAN-13-1151.00-L189c1; 3064 does not agree with LEAN-49-9062.00-L087c2 (partial). The five anchor rows have the same status as LEAN-25-1071.00-L364r2 (downloaded from Drive, compared by script).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row LS-3064 (Keep records of maintenance, repair, and required updates of equipment) is rated missing because 'No page holds an equipment item or its maintenance history'. The first half is false on the cited commit. Settings > Compliance (apps/web/src/app/app/settings/compliance/page.tsx:135) renders a form 'Register Equipment / Device Serial Asset' (workspace-assets-and-state-panel.tsx:228-262) that saves an asset label, serial number, site, warranty expiry and 'Next PM or calibration date' through PUT assets (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423-437, operations write and owner only). Settings > Business profile > Business genome also has an Asset Registry with an Equipment type, identifier and expiry date (asset-registry-panel.tsx:38). The duty is record keeping, and the next maintenance date per item is part of that record, so the row is partial. The same task is certified partial in LEAN-49-9062.00-L087c2 row 3064.",
+   "fix": "Rate LS-3064 partial, cite the Settings > Compliance form and its route with the owner-only limit, and say what is not held: a dated history of maintenance, repairs and software updates per item. Update productGapsNote (0 covered, 4 partial, 4 missing), the record 'Simulator maintenance log' and the row's followUp."
+  },
+  {
+   "severity": "note",
+   "text": "The new draft FU-ATLAS-EQUIPMENT-MAINT-LOG repeats L003 draft FU-ATLAS-EQUIPMENT-REGISTER ('... and a service log with the next service due') and planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, serial, status, maintenance and calibration due). Its title also repeats the claim that no v1 page holds an equipment item.",
+   "fix": "Withdraw the draft and reference both."
+  },
+  {
+   "severity": "note",
+   "text": "The new draft FU-ATLAS-BOOKABLE-RESOURCE repeats L002 draft FU-ATLAS-SLOT-CAPACITY ('Capacity and resources on a bookable service', named resources checked by the same slot check), which the certified LEAN-13-1151.00-L189c1 row 95 references.",
+   "fix": "Withdraw the draft and reference L002 FU-ATLAS-SLOT-CAPACITY."
+  },
+  {
+   "severity": "note",
+   "text": "Tools rows name the file and element but no line. The rows are software_skills.csv:19498 (Articulate Rapid E-Learning Studio), 19514 (Netter's 3D Interactive Anatomy) and 19529 (TurningPoint).",
+   "fix": "Add the line numbers."
+  }
+ ],
+ "timestampUtc": "2026-12-28T03:44:18Z"
+}
