@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "176833a9e16d01a376751bf1bcac0f43a262e42f",
-  "main_commit_date": "2026-12-24T07:34:06Z",
+  "main_sha": "c5a0236cd138628fbf69fe641396c2ba66913696",
+  "main_commit_date": "2026-12-28T11:01:51Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -60,19 +60,19 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 369,
-    "points": 535.5,
-    "pct_by_points": 93.9
+    "packets": 385,
+    "points": 555,
+    "pct_by_points": 97.3
    },
    "in-progress": {
-    "packets": 2,
-    "points": 4,
-    "pct_by_points": 0.7
+    "packets": 0,
+    "points": 0,
+    "pct_by_points": 0
    },
    "todo": {
-    "packets": 25,
-    "points": 31,
-    "pct_by_points": 5.4
+    "packets": 11,
+    "points": 15.5,
+    "pct_by_points": 2.7
    }
   },
   "by_step": {
@@ -95,9 +95,9 @@
     "total": 7
    },
    "3": {
-    "done": 138,
+    "done": 147,
     "in-progress": 0,
-    "todo": 11,
+    "todo": 2,
     "total": 149
    },
    "4": {
@@ -107,21 +107,21 @@
     "total": 53
    },
    "5": {
-    "done": 89,
+    "done": 91,
     "in-progress": 0,
-    "todo": 3,
+    "todo": 1,
     "total": 92
    },
    "6": {
-    "done": 37,
-    "in-progress": 2,
+    "done": 39,
+    "in-progress": 0,
     "todo": 1,
     "total": 40
    },
    "7": {
-    "done": 29,
+    "done": 32,
     "in-progress": 0,
-    "todo": 5,
+    "todo": 2,
     "total": 34
    },
    "8": {
@@ -139,38 +139,34 @@
     "total": 87
    },
    "launch": {
-    "done": 242,
-    "in-progress": 1,
-    "todo": 12,
+    "done": 244,
+    "in-progress": 0,
+    "todo": 11,
     "total": 255
    },
    "follow-on": {
-    "done": 40,
-    "in-progress": 1,
-    "todo": 13,
+    "done": 54,
+    "in-progress": 0,
+    "todo": 0,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 31,
+   "prior-status-file": 28,
    "prior-status-file+moot": 2,
-   "code-commit-subject+verified": 204,
-   "recorded-delivery+verified": 10,
+   "code-commit-subject+verified": 218,
+   "recorded-delivery+verified": 12,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-one-side+verified": 1,
-   "code-commit-subject+verified+journey-red(stale-run)": 1,
-   "code-commit-subject+verified+journey-red": 1,
-   "no-evidence": 13,
+   "no-evidence": 2,
    "compacted-tests-only": 2
   },
-  "uncertain": [
-   "VAT-BASICS"
-  ],
-  "todo_with_dependencies_met": 14,
-  "todo_with_dependencies_met_launch": 3,
-  "stalled_ready": 11,
-  "stalled_ready_launch": 1,
+  "uncertain": [],
+  "todo_with_dependencies_met": 4,
+  "todo_with_dependencies_met_launch": 4,
+  "stalled_ready": 2,
+  "stalled_ready_launch": 2,
   "rework": {
    "repair_commits": 21,
    "post_merge_fixes": 7,
@@ -312,9 +308,8 @@
   ],
   "plan_recorded_total": 34,
   "longest_remaining_depends_on_chain": {
-   "weight": 10,
+   "weight": 9,
    "chain": [
-    "SWEEP-RERUN-S3",
     "SWEEP-RERUN-S4",
     "SWEEP-RERUN-S5",
     "SWEEP-RERUN-S6",
@@ -327,40 +322,28 @@
  },
  "ready": [
   {
-   "id": "SWEEP-RERUN-S3",
-   "step": 3,
+   "id": "SWEEP-RERUN-S4",
+   "step": 4,
    "priority": "P1",
    "size": "S",
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 8,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "RR-MIGRATION-CASH-TARGET",
-   "step": 3,
-   "priority": "P3",
-   "size": "XS",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 1,
-   "ready_since": "2026-12-02T18:48:59Z",
+   "unblocks": 7,
+   "ready_since": "2026-12-06T07:29:46Z",
    "stalled": true
   },
   {
-   "id": "RR-MIGRATION-UNDO-TABLE",
-   "step": 3,
-   "priority": "P3",
+   "id": "MIGRATION-SET-B",
+   "step": 7,
+   "priority": "P0",
    "size": "S",
-   "lane": "server",
-   "track": "follow-on",
+   "lane": "gate",
+   "track": "launch",
    "on_critical_path": false,
-   "unblocks": 1,
-   "ready_since": "2026-12-02T18:48:59Z",
-   "stalled": true
+   "unblocks": 5,
+   "ready_since": "2026-12-17T20:29:21Z",
+   "stalled": false
   },
   {
    "id": "RR-DB-CRYPTO-PROD-GUARD",
@@ -385,127 +368,31 @@
    "unblocks": 0,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "MEM-HONEST-RETRIEVAL",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-27T03:07:24Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-LLM-ADMISSION-CONTROL",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T06:55:46Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-RESPONSE-FORMAT-HONEST",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-COMMUNITY-LIKE-OWN-ACTION",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "RR-INTEGRITY-WATCH",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-KEY-CORTEX-SIZE-RATCHET",
-   "step": 3,
-   "priority": "P3",
-   "size": "XS",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-MODEL-SELECTION-ONE-SEAM",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-26T09:34:03Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-WEB-CLIENT-RATCHET",
-   "step": 3,
-   "priority": "P3",
-   "size": "XS",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "W11-RELEASE0-INDEX-STALE",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-27T22:07:03Z",
-   "stalled": true
   }
  ],
  "ready_launch": [
   {
-   "id": "SWEEP-RERUN-S3",
-   "step": 3,
+   "id": "SWEEP-RERUN-S4",
+   "step": 4,
    "priority": "P1",
    "size": "S",
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 8,
-   "ready_since": null,
+   "unblocks": 7,
+   "ready_since": "2026-12-06T07:29:46Z",
+   "stalled": true
+  },
+  {
+   "id": "MIGRATION-SET-B",
+   "step": 7,
+   "priority": "P0",
+   "size": "S",
+   "lane": "gate",
+   "track": "launch",
+   "on_critical_path": false,
+   "unblocks": 5,
+   "ready_since": "2026-12-17T20:29:21Z",
    "stalled": false
   },
   {
@@ -1775,10 +1662,16 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "909b7ff7",
+    "9d301871"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -1822,7 +1715,7 @@
     "SWEEP-RERUN-S2"
    ],
    "title": "Browser sweep checkpoint after step 3",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MOUNT-QUOTES",
@@ -2708,7 +2601,7 @@
     "SWEEP-RERUN-S3"
    ],
    "title": "Browser sweep checkpoint after step 4",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "W11-RUNWAY-LEDGER-CASH",
@@ -3372,15 +3265,12 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+verified+journey-red(stale-run)",
-   "uncertain": true,
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "0765d058",
     "8345e5d2"
-   ],
-   "journey_red": [
-    "E4"
    ],
    "rework": {
     "repair_commits": 0,
@@ -3394,7 +3284,7 @@
     "BIZ-SETTINGS-WEB"
    ],
    "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "CUSTOMER-PAGE-HONESTY",
@@ -3690,16 +3580,13 @@
    "size": "M",
    "lane": "web",
    "track": "follow-on",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+verified+journey-red",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "7e0ee547",
     "9fd96749",
     "078d7272"
-   ],
-   "journey_red": [
-    "L3"
    ],
    "rework": {
     "repair_commits": 1,
@@ -3712,7 +3599,7 @@
     "WEDGE-HIDE-STORE"
    ],
    "title": "+ New > Quick sale: pick items, take cash or bank transfer, optional customer, share the receipt by WhatsApp or QR",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "PLAN-TABLE",
@@ -4421,10 +4308,15 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ee5eceec"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -4433,7 +4325,7 @@
     "W11-PAGING-TOTAL-ORDER-C"
    ],
    "title": "release0-index.json: drop the explained entries whose todo is gone (three with a wrong status)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MIGRATION-SET-B",
@@ -4457,7 +4349,7 @@
     "TOF-TIER-PRICING-ROUTES"
    ],
    "title": "Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "SWEEP-RERUN-S7",
@@ -5160,10 +5052,12 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "0ebda1ad"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -5172,7 +5066,7 @@
     "SWP-CENSUS-HIDDEN"
    ],
    "title": "Liking a community post is the member's own action (D-216)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-WA-CONTACT-PHONE",
@@ -5753,6 +5647,7 @@
    "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "1f2479b5",
     "dcedb7b2",
     "8b44d3bb",
     "a1d0e984",
@@ -5981,10 +5876,12 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "0ebda1ad"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -5993,7 +5890,7 @@
     "MEM-CLASS-READ"
    ],
    "title": "Memory retrieval reports channel failures distinctly from 'nothing found', and KEY says 'not recorded'",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MEM-CONSOLIDATION-CHECKPOINT",
@@ -6554,10 +6451,16 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "bff196b6",
+    "db9ec5d7"
+   ],
+   "via": [
+    "trailer:Packet"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -6566,7 +6469,7 @@
     "RR-GATEWAY-TYPED-FAILURES"
    ],
    "title": "Per-business admission control on model calls: a bounded number in flight per business, shared across replicas, with a typed capacity refusal",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-CORTEX-BUS-BACKPRESSURE",
@@ -6642,10 +6545,12 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ad61f806"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -6654,7 +6559,7 @@
     "RR-MODEL-LIFECYCLE-GUARD"
    ],
    "title": "One model-selection seam: delete the dead cortex provider-selection map and ratchet model ids outside the gateway",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-DIRECT-PROVIDER-CENSUS",
@@ -6731,17 +6636,24 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "b1690ebf",
+    "3b9e2902",
+    "ec1208f2"
+   ],
+   "via": [
+    "trailer:Packet"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
    },
    "depends_on": [],
    "title": "GatewayRequest.responseFormat is honoured: provider-native JSON mode where supported, prompted fallback otherwise, and the strategy used is recorded",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-AI-CONTRACT-ZOD-FIRST",
@@ -7304,10 +7216,12 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "b41c2dc7"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -7316,7 +7230,7 @@
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "Isolated migration: the key_undoable_actions table for durable KEY undo records, proven on a fresh database",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-UNDO-DURABLE",
@@ -7325,10 +7239,12 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "5fbdc0ed"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -7337,7 +7253,7 @@
     "RR-MIGRATION-UNDO-TABLE"
    ],
    "title": "KEY undo records are durable (database, business-scoped, atomic claim) instead of a 5-minute in-process Map",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-ACTION-INTENT-ONE-CLASSIFIER",
@@ -7568,10 +7484,12 @@
    "size": "XS",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "bef246a5"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -7580,7 +7498,7 @@
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "Isolated migration: Business.cashRunwayTargetMonths (nullable Float), proven on a fresh database",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-CASH-TARGET",
@@ -7589,10 +7507,16 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "68f07f8c",
+    "f12e37f7"
+   ],
+   "via": [
+    "trailer:Packet"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -7602,7 +7526,7 @@
     "W11-RUNWAY-LEDGER-CASH"
    ],
    "title": "Owner-set cash runway target: the 'Protect cash runway' money move fires against the business's own target instead of a hard-coded three months, revenue-scoped and suggestion-only",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-LANGFUSE-INGESTION-CUTOVER",
@@ -7720,17 +7644,19 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "716e5caa"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
    },
    "depends_on": [],
    "title": "Read-only integrity check for impossible cross-business states between a row and its parent, served on demand to the platform super-admin",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-CRON-OCCURRENCE-LOCK",
@@ -7893,17 +7819,19 @@
    "size": "XS",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "8ad70137"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
    },
    "depends_on": [],
    "title": "lib/client.ts ratchet: no new web file may import the monolithic client; the importer list may only shrink",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-KEY-CORTEX-SIZE-RATCHET",
@@ -7912,17 +7840,19 @@
    "size": "XS",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "8ad70137"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
    },
    "depends_on": [],
    "title": "key-cortex size ratchet: its source file count and largest-file line counts may fall, never rise",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-UNUSED-MODEL-CENSUS",
