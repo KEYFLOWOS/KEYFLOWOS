@@ -34,25 +34,25 @@ export function PageHeader({
   const bgColor = `color-mix(in srgb, ${color} 10%, transparent)`;
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 pb-4 border-b border-border/50 dark:border-white/[0.07]">
       {breadcrumbs && <div className="mb-3">{breadcrumbs}</div>}
 
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         {/* Left: icon + title + subtitle */}
-        <div className="flex items-start gap-3 min-w-0 flex-1">
+        <div className="flex items-start gap-3.5 min-w-0 flex-1">
           <div
-            className="w-9 h-9 rounded-xl border border-border/60 dark:border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5"
+            className="w-10 h-10 rounded-2xl border border-border/60 dark:border-white/[0.09] dark:bg-white/[0.03] flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm"
             style={{ background: bgColor }}
           >
             <Icon className="w-[18px] h-[18px]" style={{ color }} />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl font-bold tracking-[-0.02em] text-foreground truncate">{title}</h1>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-foreground truncate">{title}</h1>
               {titleExtra}
             </div>
             {subtitle && (
-              <p className="text-sm text-muted-foreground mt-1 leading-relaxed max-w-xl">{subtitle}</p>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed max-w-2xl">{subtitle}</p>
             )}
           </div>
         </div>
@@ -63,7 +63,7 @@ export function PageHeader({
           {actionLabel && onAction && (
             <button
               onClick={onAction}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#f97316] to-[#ea580c] text-white hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(249,115,22,0.5)] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#f97316] to-[#ea580c] text-white hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(249,115,22,0.55)] active:scale-[0.98]"
               {...(actionDataAttr ? { "data-walkthrough": actionDataAttr } : {})}
             >
               <ActionIcon className="w-3.5 h-3.5" />

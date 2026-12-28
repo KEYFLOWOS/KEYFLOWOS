@@ -1,22 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUp,
   Check,
   Clock,
-  Copy,
-  ExternalLink,
   Grid2X2,
   Loader2,
   Mic,
   MicOff,
   Plus,
   Rocket,
-  RotateCcw,
   Sparkles,
   Volume2,
   VolumeX,
@@ -36,6 +32,13 @@ import {
   KeyLiveAudioEqualizer,
 } from "@/components/key/void/key-void-micro-apps";
 import { KeyLaunchStudioCard } from "@/components/key/void/key-launch-studio-card";
+import { KeyVoidLiveKitButton } from "@/components/key/void/key-void-livekit-button";
+import { KeyVoidDraftCard } from "@/components/key/void/key-void-draft-card";
+import {
+  KeyVoidAppsModal,
+  KeyVoidHistoryModal,
+  KeyVoidWorkspaceSheet,
+} from "@/components/key/void/key-void-overlays";
 import {
   buildVoidDraftFromAiAction,
   evaluateVoidUtterance,
@@ -62,7 +65,10 @@ import {
   createFreshThread,
   loadLocalJournal,
   logInteractionToServer,
+  mergeJournalStates,
   saveLocalJournal,
+  syncJournalFromPostgres,
+  syncJournalToPostgres,
   upsertThreadTurns,
   type KeyJournalState,
   type LoggedActionRecord,
@@ -103,21 +109,6 @@ interface SpeechRecognitionLike {
   start: () => void;
   stop: () => void;
 }
-
-const VOID_RUN_ACTIONS = [
-  { label: "Create Invoice", prompt: "Invoice Marcus Grant $3,400 for brand strategy due Friday" },
-  { label: "Create Quote", prompt: "Quote Sarah Chen $5,200 for website launch" },
-  { label: "Remind Unpaid", prompt: "Who owes me money and draft a WhatsApp reminder" },
-  { label: "Mark Invoice Paid", prompt: "Mark unpaid invoice paid" },
-  { label: "Add Product", prompt: "Add product Brand Audit for $1,200" },
-  { label: "Log Expense", prompt: "Log $450 fuel expense" },
-  { label: "Add Customer", prompt: "Add customer Maya Singh maya@brand.co 868-555-0192" },
-  { label: "Log CRM Note", prompt: "Note on Marcus Grant: confirmed Friday delivery" },
-  { label: "Money Snapshot", prompt: "How's my money?" },
-  { label: "Unpaid Invoices", prompt: "Show my unpaid invoices" },
-  { label: "My Customers", prompt: "Show my customers" },
-  { label: "Business Pulse", prompt: "Give me a business overview" },
-] as const;
 
 const INITIAL_TURNS: LyricTurn[] = [
   {
@@ -184,6 +175,8 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
   const [appsQuery, setAppsQuery] = useState("");
   const [launchStudioOpen, setLaunchStudioOpen] = useState(false);
   const [bargeInArmed, setBargeInArmed] = useState(false);
+  const [cloudJournalSynced, setCloudJournalSynced] = useState(false);
+  const [liveKitActive, setLiveKitActive] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyTab, setHistoryTab] = useState<"threads" | "actions">("threads");
   const [sheetTarget, setSheetTarget] = useState<{ href: string; label: string } | null>(null);
@@ -248,8 +241,33 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
       } catch {
         // Ignore malformed draft cache
       }
+      // Tier-3 Cross-Device Postgres Journal Hydration (phone <-> laptop seamless sync)
+      if (scopeId) {
+        void syncJournalFromPostgres(scopeId).then((remote) => {
+          if (!remote) return;
+          setCloudJournalSynced(true);
+          setJournal((curr) => {
+            const merged = mergeJournalStates(curr, remote);
+            saveLocalJournal(scopeId, merged);
+            return merged;
+          });
+        });
+      }
     });
   }, []);
+
+  // Debounced Tier-3 Postgres Journal Sync so phone & laptop stay identical
+  useEffect(() => {
+    if (typeof window === "undefined" || !hydratedSessionRef.current) return;
+    const scopeId = getStoredBusinessId();
+    if (!scopeId) return;
+    const timer = window.setTimeout(() => {
+      void syncJournalToPostgres(scopeId, journal).then((ok) => {
+        if (ok) setCloudJournalSynced(true);
+      });
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [journal]);
 
   // Persist every new turn immediately to localStorage AND append to durable server NDJSON journal!
   useEffect(() => {
@@ -2179,17 +2197,19 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
                 listening ? "bg-teal-300 animate-ping" : speaking ? "bg-orange-400 animate-pulse" : "bg-teal-400",
               )}
             />
-            {listening
-              ? "Listening"
-              : transcribingLocal
-                ? "Whisper · $0"
-                : thinkingLocal
-                  ? "KEY · Local $0"
-                  : savingDraft
-                    ? "Saving to DB"
-                    : speaking
-                      ? "KEY · Speaking"
-                      : "KEY"}
+            {liveKitActive
+              ? "LiveKit · Full-Duplex"
+              : listening
+                ? "Listening"
+                : transcribingLocal
+                  ? "Whisper · $0"
+                  : thinkingLocal
+                    ? "KEY · Local $0"
+                    : savingDraft
+                      ? "Saving to DB"
+                      : speaking
+                        ? "KEY · Speaking"
+                        : "KEY"}
           </span>
         </div>
 
@@ -2243,6 +2263,27 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
           >
             {voiceReplyEnabled ? <Volume2 className="h-3.5 w-3.5 text-orange-400" /> : <VolumeX className="h-3.5 w-3.5" />}
           </button>
+          <KeyVoidLiveKitButton
+            businessId={getStoredBusinessId()}
+            onAgentStateChange={(active, lkState) => {
+              setLiveKitActive(active);
+              setSpeaking(active && lkState === "speaking");
+              setListening(active && lkState === "listening");
+            }}
+            onAttachRemoteAudio={(el) => duplexAudioRef.current?.attachOutputAudio(el)}
+            onError={(msg) => {
+              setTurns((prev) => [
+                ...prev,
+                {
+                  id: `k-lk-${Date.now()}`,
+                  role: "key",
+                  text: msg,
+                  tier: "code",
+                  timestamp: Date.now(),
+                },
+              ]);
+            }}
+          />
           <button
             type="button"
             onClick={() => setLaunchStudioOpen((v) => !v)}
@@ -2645,132 +2686,21 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
           )}
 
           {/* Real-Time Live-Filling Patchable Draft Card */}
-          <AnimatePresence>
-            {activeDraft && activeDraft.status !== "cancelled" && (
-              <motion.div
-                key={activeDraft.id}
-                initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.97 }}
-                className="relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#08090d]/92 p-4 sm:p-5 backdrop-blur-2xl shadow-[0_24px_64px_-20px_rgba(0,0,0,0.95)]"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-teal-400/55"
-                />
-
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div>
-                    <h3 className="text-sm sm:text-base font-semibold text-[#faf8f5]">
-                      {activeDraft.title}
-                    </h3>
-                    <p className="text-xs text-neutral-400 mt-0.5">{activeDraft.subtitle}</p>
-                  </div>
-                  <span
-                    className={cn(
-                      "shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider",
-                      activeDraft.status === "approved"
-                        ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
-                        : "border-orange-400/35 bg-orange-500/12 text-orange-300",
-                    )}
-                  >
-                    {activeDraft.status === "approved" ? "Confirmed" : "Live Draft"}
-                  </span>
-                </div>
-
-                <dl className="grid grid-cols-2 gap-2 mb-3.5">
-                  {activeDraft.fields.map((f) => (
-                    <div
-                      key={f.key}
-                      className={cn(
-                        "rounded-xl border px-2.5 py-2 transition-all duration-300",
-                        f.justUpdated
-                          ? "border-orange-400/55 bg-orange-500/10 shadow-[0_0_20px_-8px_rgba(249,115,22,0.5)]"
-                          : "border-white/[0.08] bg-white/[0.025]",
-                      )}
-                    >
-                      <dt className="flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-neutral-400">
-                        <span className="truncate">{f.label}</span>
-                        {f.justUpdated && <span className="text-orange-300 shrink-0">Updated</span>}
-                      </dt>
-                      <dd className="mt-0.5 text-xs sm:text-sm font-semibold text-[#faf8f5] tabular-nums truncate">
-                        {f.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                {activeDraft.embedSnippet && (
-                  <div className="mb-4 rounded-xl border border-teal-400/25 bg-black/70 p-3">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-teal-300">
-                        1-Line Universal Website Plug-In
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          void navigator.clipboard.writeText(activeDraft.embedSnippet ?? "");
-                          setCopiedEmbed(true);
-                          setTimeout(() => setCopiedEmbed(false), 1800);
-                        }}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-300 hover:text-white"
-                      >
-                        {copiedEmbed ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                        <span>{copiedEmbed ? "Copied" : "Copy"}</span>
-                      </button>
-                    </div>
-                    <code className="block font-mono text-[11px] text-neutral-200 break-all">
-                      {activeDraft.embedSnippet}
-                    </code>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {activeDraft.status !== "approved" ? (
-                    <>
-                      <button
-                        type="button"
-                        disabled={savingDraft}
-                        onClick={() => void commitDraftToWorkspace(activeDraft)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#f97316] to-[#ea580c] px-4 py-2 text-xs font-semibold text-white hover:brightness-110 shadow-[0_0_24px_-6px_rgba(249,115,22,0.6)] active:scale-95 disabled:opacity-60 transition-all"
-                      >
-                        {savingDraft ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
-                        <span>{savingDraft ? "Saving to Postgres…" : activeDraft.primaryActionLabel}</span>
-                      </button>
-                      {undoStack.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => handleUtterance("Undo")}
-                          className="inline-flex items-center gap-1 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3 py-2 text-xs font-medium text-neutral-300 hover:text-white transition-colors"
-                        >
-                          <RotateCcw className="h-3.5 w-3.5" />
-                          <span>Undo</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleUtterance("Cancel")}
-                        className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] px-3 py-2 text-xs text-neutral-400 hover:text-white transition-colors"
-                      >
-                        Discard
-                      </button>
-                    </>
-                  ) : (
-                    activeDraft.portalLink && (
-                      <button
-                        type="button"
-                        onClick={() => navigateTo(activeDraft.portalLink!.href)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 transition-colors"
-                      >
-                        <span>{activeDraft.portalLink.label}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    )
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <KeyVoidDraftCard
+            draft={activeDraft}
+            savingDraft={savingDraft}
+            canUndo={undoStack.length > 0}
+            copiedEmbed={copiedEmbed}
+            onCopyEmbed={(snippet) => {
+              void navigator.clipboard.writeText(snippet).catch(() => {});
+              setCopiedEmbed(true);
+              setTimeout(() => setCopiedEmbed(false), 1800);
+            }}
+            onApprove={(d) => void commitDraftToWorkspace(d)}
+            onUndo={() => handleUtterance("Undo")}
+            onDiscard={() => handleUtterance("Cancel")}
+            onOpenPortal={(href) => navigateTo(href)}
+          />
 
           <div ref={lyricsEndRef} />
         </div>
@@ -2820,277 +2750,40 @@ export function KeyVoidLyricsOS({ fullViewport = false }: { fullViewport?: boole
       </div>
         </div>
       </div>
-      {/* Phase D: Zero-Reload In-Place Workspace Slide-Over Sheet (keeps KEY alive underneath!) */}
-      <AnimatePresence>
-        {sheetTarget && (
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="absolute inset-0 z-30 flex flex-col bg-[#050609]/98 backdrop-blur-2xl overflow-hidden"
-          >
-            <div className="shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 py-2 border-b border-white/[0.09] bg-black/90">
-              <button
-                type="button"
-                onClick={() => setSheetTarget(null)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-teal-500/12 px-3 py-1.5 text-xs font-semibold text-teal-200 hover:border-orange-400/45 hover:bg-orange-500/15 transition-all"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to KEY</span>
-              </button>
-              <span className="text-xs font-semibold text-[#faf8f5] truncate">{sheetTarget.label}</span>
-              <button
-                type="button"
-                onClick={() => navigateTo(sheetTarget.href, sheetTarget.label, true)}
-                className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-neutral-300 hover:text-white transition-colors shrink-0"
-                title="Open full screen"
-              >
-                <span className="hidden sm:inline">Full Screen</span>
-                <ExternalLink className="h-3 w-3" />
-              </button>
-            </div>
-            <div className="relative flex-1 min-h-0 w-full bg-black">
-              {!sheetLoaded && (
-                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-black/90 text-neutral-300">
-                  <Loader2 className="h-5 w-5 animate-spin text-orange-400" />
-                  <p className="text-xs font-mono uppercase tracking-wider text-neutral-400">
-                    Opening {sheetTarget.label}…
-                  </p>
-                </div>
-              )}
-              <iframe
-                src={sheetTarget.href}
-                title={sheetTarget.label}
-                onLoad={() => setSheetLoaded(true)}
-                className="h-full w-full border-0 bg-black"
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Durable Interaction History & Action Audit Log Overlay */}
-      <AnimatePresence>
-        {historyOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setHistoryOpen(false)}
-            className="absolute inset-0 z-30 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[82dvh] flex flex-col rounded-3xl border border-white/[0.11] bg-[#07080c]/96 p-4 sm:p-5 shadow-2xl"
-            >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div>
-                  <h3 className="text-sm font-semibold text-[#faf8f5]">Interaction History & Audit Log</h3>
-                  <p className="text-xs text-neutral-400">Every spoken & typed turn + executed action is permanently logged</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setHistoryOpen(false)}
-                  className="rounded-full border border-white/[0.1] px-2.5 py-1 text-xs text-neutral-300 hover:text-white"
-                >
-                  Done
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1.5 mb-3">
-                <button
-                  type="button"
-                  onClick={() => setHistoryTab("threads")}
-                  className={cn(
-                    "rounded-full px-3 py-1 text-xs font-medium border transition-colors",
-                    historyTab === "threads"
-                      ? "border-orange-400/45 bg-orange-500/15 text-orange-200"
-                      : "border-white/[0.08] bg-white/[0.03] text-neutral-400 hover:text-white",
-                  )}
-                >
-                  Conversations ({journal.threads.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHistoryTab("actions")}
-                  className={cn(
-                    "rounded-full px-3 py-1 text-xs font-medium border transition-colors",
-                    historyTab === "actions"
-                      ? "border-teal-400/45 bg-teal-500/15 text-teal-200"
-                      : "border-white/[0.08] bg-white/[0.03] text-neutral-400 hover:text-white",
-                  )}
-                >
-                  Action Log ({journal.actions.length})
-                </button>
-              </div>
-
-              <div className="flex-1 min-h-0 overflow-y-auto space-y-2 pr-0.5">
-                {historyTab === "threads" ? (
-                  journal.threads.map((thread) => {
-                    const active = thread.id === journal.activeThreadId;
-                    return (
-                      <button
-                        key={thread.id}
-                        type="button"
-                        onClick={() => {
-                          setJournal((prev) => {
-                            const next = { ...prev, activeThreadId: thread.id };
-                            saveLocalJournal(getStoredBusinessId(), next);
-                            return next;
-                          });
-                          setTurns(thread.turns);
-                          setHistoryOpen(false);
-                        }}
-                        className={cn(
-                          "w-full text-left rounded-2xl border p-3 transition-all",
-                          active
-                            ? "border-orange-400/45 bg-orange-500/10"
-                            : "border-white/[0.08] bg-white/[0.03] hover:border-teal-400/35",
-                        )}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs font-semibold text-[#faf8f5] truncate">{thread.title}</p>
-                          <span className="font-mono text-[10px] text-neutral-400 shrink-0">
-                            {thread.turns.length} turns
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-neutral-400 truncate mt-0.5">
-                          {thread.turns[thread.turns.length - 1]?.text ?? ""}
-                        </p>
-                      </button>
-                    );
-                  })
-                ) : journal.actions.length === 0 ? (
-                  <p className="text-xs text-neutral-400 py-6 text-center">
-                    No executed Postgres actions logged yet. Approve an invoice, payment, expense, product, or reminder to see it recorded here.
-                  </p>
-                ) : (
-                  journal.actions.map((act) => (
-                    <div
-                      key={act.id}
-                      className="flex items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#faf8f5] truncate">{act.title}</p>
-                        <p className="text-[11px] text-neutral-400 truncate mt-0.5">{act.summary}</p>
-                      </div>
-                      {act.href && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setHistoryOpen(false);
-                            navigateTo(act.href!);
-                          }}
-                          className="shrink-0 rounded-lg border border-teal-400/35 bg-teal-500/12 px-2.5 py-1 text-[11px] font-medium text-teal-200 hover:bg-teal-500/20"
-                        >
-                          Open
-                        </button>
-                      )}
-                    </div>
-                  ))
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Full All-31-Tools & End-to-End In-Void Actions Portal Overlay */}
-      <AnimatePresence>
-        {appsOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setAppsOpen(false)}
-            className="absolute inset-0 z-30 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[82dvh] flex flex-col rounded-3xl border border-white/[0.11] bg-[#07080c]/96 p-4 sm:p-5 shadow-2xl"
-            >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div>
-                  <h3 className="text-sm font-semibold text-[#faf8f5]">Run with KEY or Jump Anywhere</h3>
-                  <p className="text-xs text-neutral-400">Every business action & all {VOID_VERIFIED_ROUTES.length} KEYFLOWOS screens</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setAppsOpen(false)}
-                  className="rounded-full border border-white/[0.1] px-2.5 py-1 text-xs text-neutral-300 hover:text-white"
-                >
-                  Done
-                </button>
-              </div>
-
-              <input
-                type="text"
-                value={appsQuery}
-                onChange={(e) => setAppsQuery(e.target.value)}
-                placeholder="Search any tool (invoices, store, seo, payroll, crm…)"
-                className="w-full mb-3 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2 text-xs text-[#faf8f5] placeholder:text-neutral-500 outline-none focus:border-orange-400/50"
-              />
-
-              <div className="flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
-                {!appsQuery.trim() && (
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-300 mb-2">
-                      Run End-to-End With KEY
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {VOID_RUN_ACTIONS.map((act) => (
-                        <button
-                          key={act.label}
-                          type="button"
-                          onClick={() => {
-                            setAppsOpen(false);
-                            handleUtterance(act.prompt);
-                          }}
-                          className="rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1.5 text-xs font-medium text-orange-200 hover:bg-orange-500/20 active:scale-95 transition-all"
-                        >
-                          {act.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal-300 mb-2">
-                    Open Any Workspace Screen ({VOID_VERIFIED_ROUTES.length})
-                  </p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {VOID_VERIFIED_ROUTES.filter((r) => {
-                      const q = appsQuery.trim().toLowerCase();
-                      if (!q) return true;
-                      return r.label.toLowerCase().includes(q) || r.href.toLowerCase().includes(q);
-                    }).map((route) => (
-                      <button
-                        key={route.href}
-                        type="button"
-                        onClick={() => navigateTo(route.href)}
-                        className="text-left rounded-2xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 hover:border-teal-400/40 hover:bg-white/[0.06] transition-all"
-                      >
-                        <p className="text-xs font-semibold text-[#faf8f5] truncate">
-                          {route.label.replace(/^Open\s+/i, "")}
-                        </p>
-                        <p className="font-mono text-[10px] text-neutral-500 truncate mt-0.5">{route.href}</p>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Extracted Overlays: Zero-Reload Workspace Sheet, Cross-Device History Log & All-Apps Portal */}
+      <KeyVoidWorkspaceSheet
+        target={sheetTarget}
+        loaded={sheetLoaded}
+        onLoaded={() => setSheetLoaded(true)}
+        onClose={() => setSheetTarget(null)}
+        onOpenFullScreen={(href, label) => navigateTo(href, label, true)}
+      />
+      <KeyVoidHistoryModal
+        open={historyOpen}
+        tab={historyTab}
+        journal={journal}
+        cloudSynced={cloudJournalSynced}
+        onTabChange={setHistoryTab}
+        onClose={() => setHistoryOpen(false)}
+        onSelectThread={(thread) => {
+          setJournal((prev) => {
+            const next = { ...prev, activeThreadId: thread.id };
+            saveLocalJournal(getStoredBusinessId(), next);
+            return next;
+          });
+          setTurns(thread.turns);
+          setHistoryOpen(false);
+        }}
+        onOpenRoute={(href) => navigateTo(href)}
+      />
+      <KeyVoidAppsModal
+        open={appsOpen}
+        query={appsQuery}
+        onQueryChange={setAppsQuery}
+        onClose={() => setAppsOpen(false)}
+        onRunPrompt={(prompt) => handleUtterance(prompt)}
+        onNavigate={(href) => navigateTo(href)}
+      />
     </div>
   );
 }

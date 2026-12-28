@@ -4,6 +4,8 @@ import {
   createFreshThread,
   deriveThreadTitle,
   journalStorageKey,
+  mergeJournalStates,
+  serializeJournalForPostgres,
   upsertThreadTurns,
   type KeyJournalState,
   type PersistedTurn,
@@ -75,5 +77,55 @@ describe("key-interaction-journal", () => {
     });
     expect(state.actions).toHaveLength(1);
     expect(state.actions[0].recordId).toBe("inv_1");
+  });
+
+  it("merges phone and laptop journals without losing threads or duplicating actions", () => {
+    const phoneThread = {
+      id: "thr-shared",
+      title: "Shared thread",
+      createdAt: 1000,
+      updatedAt: 5000,
+      turns: [
+        WELCOME,
+        { id: "u1", role: "user" as const, text: "From phone", timestamp: 2000 },
+        { id: "k1", role: "key" as const, text: "Got it", timestamp: 3000 },
+      ],
+    };
+    const laptopStale = {
+      id: "thr-shared",
+      title: "Shared thread",
+      createdAt: 1000,
+      updatedAt: 2000,
+      turns: [WELCOME],
+    };
+    const laptopOnly = {
+      id: "thr-laptop",
+      title: "Laptop thread",
+      createdAt: 4000,
+      updatedAt: 6000,
+      turns: [WELCOME, { id: "u2", role: "user" as const, text: "From laptop", timestamp: 6000 }],
+    };
+
+    const merged = mergeJournalStates(
+      {
+        activeThreadId: "thr-laptop",
+        threads: [laptopOnly, laptopStale],
+        actions: [{ id: "a1", at: 3000, kind: "invoice", title: "INV-1", summary: "s1" }],
+      },
+      {
+        activeThreadId: "thr-shared",
+        threads: [phoneThread],
+        actions: [
+          { id: "a1", at: 3000, kind: "invoice", title: "INV-1", summary: "s1" },
+          { id: "a2", at: 4000, kind: "expense", title: "Fuel", summary: "s2" },
+        ],
+      },
+    );
+
+    expect(merged.threads).toHaveLength(2);
+    expect(merged.threads.find((t) => t.id === "thr-shared")?.turns).toHaveLength(3);
+    expect(merged.actions.map((a) => a.id)).toEqual(["a2", "a1"]);
+    const json = serializeJournalForPostgres(merged);
+    expect(JSON.parse(json).threads).toHaveLength(2);
   });
 });

@@ -115,8 +115,7 @@ export function StandardModuleLayout({
               <a
                 key={a.href}
                 href={a.href}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium
-                  bg-muted hover:bg-muted/80 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-border/50 dark:border-white/[0.09] bg-muted/60 dark:bg-white/[0.03] hover:border-teal-400/40 hover:bg-muted dark:hover:bg-white/[0.07] transition-all"
                 style={{ color: "hsl(var(--kf-foreground))" }}
               >
                 {a.label}
