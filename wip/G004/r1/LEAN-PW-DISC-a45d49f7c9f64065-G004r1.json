@@ -1,0 +1,592 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G004r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G004",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a45d49f7c9f64065",
+ "title": "Building supplies salesperson",
+ "globalLabel": {
+  "id": "PW-DISC-a45d49f7c9f64065",
+  "title": "Building supplies salesperson",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4234 (canonicalCandidate 41-4012.00, relation unstated)"
+ },
+ "anchorOnetCodes": [
+  "41-4012.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 91.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1479"
+ },
+ "derivedFrom": "certified 41-4012.00 dossier (L006 line, Drive id 1NWGmxq1l8LKsXR46wiX-Ahpm0PqEKOfY, sha256 20528c76ed51502716f95ad44e39837a89c16091e2e5654b9dabd9031a15ac6b) used as the rating baseline; every product cite re-read on the commit below",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (db_31_0_csv); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:633; the 18 tasks of 41-4012.00 are task_statements.csv:12280-12297",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, checked by script against an expected text when this file was built. Read, not run"
+ },
+ "scopeStatement": "Rated for a salesperson of a building materials merchant or distributor in Trinidad and Tobago who sells lumber, steel, cement, roofing, tiles, paint and fittings to contractors, small builders and homeowners, at the trade desk, by phone and on site visits, often on account and with delivery to a site. The trade detail in this file (site delivery, trade accounts, quantities from a plan) is author judgement, not an O*NET or product fact. Shelf and display work in a self-service hardware store is left out.",
+ "coreDuties": [
+  {
+   "id": "8113",
+   "duty": "Answer customers' questions about products, prices, availability, product uses, and credit terms.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:12280",
+    "task_ratings.csv:107388"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8116",
+   "duty": "Estimate or quote prices, credit or contract terms, warranties, and delivery dates.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:12282",
+    "task_ratings.csv:107406"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8118",
+   "duty": "Prepare drawings, estimates, and bids that meet specific customer needs.",
+   "taskType": "Supplemental",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:12294",
+    "task_ratings.csv:107514"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8117",
+   "duty": "Consult with clients after sales or contract signings to resolve problems and to provide ongoing support.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12283",
+    "task_ratings.csv:107415"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20267",
+   "duty": "Prepare sales contracts and order forms.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12284",
+    "task_ratings.csv:107424"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8119",
+   "duty": "Provide customers with product samples and catalogs.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:12285",
+    "task_ratings.csv:107433"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8124",
+   "duty": "Perform administrative duties, such as preparing sales budgets and reports, keeping sales records, and filing expense account reports.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:12287",
+    "task_ratings.csv:107451"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8115",
+   "duty": "Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:12288",
+    "task_ratings.csv:107460"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8120",
+   "duty": "Identify prospective customers by using business directories, following leads from existing clients, participating in organizations and clubs, and attending trade shows and conferences.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:12289",
+    "task_ratings.csv:107469"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8127",
+   "duty": "Check stock levels and reorder merchandise as necessary.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12291",
+    "task_ratings.csv:107487"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20268",
+   "duty": "Negotiate details of contracts and payments.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12293",
+    "task_ratings.csv:107505"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8125",
+   "duty": "Obtain credit information about prospective customers.",
+   "taskType": "Supplemental",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:12295",
+    "task_ratings.csv:107523"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8121",
+   "duty": "Arrange and direct delivery and installation of products and equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:12297",
+    "task_ratings.csv:107541"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "L-716",
+   "duty": "Estimate quantity and cost of merchandise required, such as paint or floor covering.",
+   "taskType": "Supplemental",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:12139",
+    "task_ratings.csv:106155"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 41-2031.00 Retail Salespersons task 716, task_statements.csv:12139 (importance task_ratings.csv:106155), copied exactly; the label's own work: turning a room, roof or wall into a quantity of material and a price; 41-4012.00 has no quantity duty"
+  },
+  {
+   "id": "L-20775",
+   "duty": "Fill customer orders from stock, and place orders when requested items are out of stock.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:12101",
+    "task_ratings.csv:105813"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 41-2022.00 Parts Salespersons task 20775, task_statements.csv:12101 (importance task_ratings.csv:105813), copied exactly; a building supplies salesperson sells from a stocked yard and orders in what is short; 41-4012.00 only forwards orders to manufacturers"
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 13 of the 18 tasks of 41-4012.00. Left out: 8114 (recommending products: spoken advice that no page does or records), 8122 (watching the market for new products and competitors), 8126 (forwarding orders to manufacturers, replaced for a stockist by L-20775), 8128 and 8129 (a wholesaler's work inside its retail customers' shops). Label-specific: one task each from Retail Salespersons and Parts Salespersons, the two O*NET occupations whose tasks name estimating a covering material and filling an order from stock. No task was reworded.",
+ "tools": [
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Autodesk AutoCAD",
+   "row": "software_skills.csv:26273"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Computerized call calendars",
+   "row": "software_skills.csv:26279"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Contact management systems",
+   "row": "software_skills.csv:26281"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Contract tracking software",
+   "row": "software_skills.csv:26283"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:26318"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26332"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26337"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "NetSuite ERP",
+   "row": "software_skills.csv:26350"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Sales force automation software",
+   "row": "software_skills.csv:26370"
+  }
+ ],
+ "toolsNote": "9 of the 138 rows at software_skills.csv:26257-26394; medical, web development and statistics rows left out as not this title's work. O*NET lists no take-off or estimating package for 41-4012.00.",
+ "records": [
+  {
+   "name": "Trade customer account",
+   "fields": [
+    "business or contractor name",
+    "buyer and site contact",
+    "address",
+    "price tier",
+    "payment terms",
+    "credit limit",
+    "salesperson"
+   ],
+   "basis": "tasks 8113, 8125; product: Contact (packages/db/prisma/schema.prisma:2527) holds company, address, price tier (packages/db/prisma/schema.prisma:2564) and owner (packages/db/prisma/schema.prisma:2559), not terms or a credit limit"
+  },
+  {
+   "name": "Material take-off",
+   "fields": [
+    "job or room",
+    "measured lengths, areas and openings",
+    "material and size",
+    "coverage per unit",
+    "waste allowance",
+    "units to supply"
+   ],
+   "basis": "tasks 716, 8118; no product record: a quote line (packages/db/prisma/schema.prisma:3612) holds only the resulting quantity"
+  },
+  {
+   "name": "Quotation",
+   "fields": [
+    "customer and site",
+    "item, size and grade",
+    "quantity and unit",
+    "unit price",
+    "discount",
+    "valid until",
+    "delivery terms"
+   ],
+   "basis": "task 8116; product: Quote (packages/db/prisma/schema.prisma:3564), with no delivery field and no unit on a line"
+  },
+  {
+   "name": "Sales order",
+   "fields": [
+    "customer",
+    "items ordered",
+    "in stock or to be ordered",
+    "delivery or collection",
+    "promised date",
+    "customer acceptance"
+   ],
+   "basis": "tasks 20267, 20775; product: an accepted quote (packages/db/prisma/schema.prisma:3585) and the invoice made from it, with no order between them"
+  },
+  {
+   "name": "Yard stock by location",
+   "fields": [
+    "product and size",
+    "quantity on hand",
+    "quantity reserved",
+    "reorder level",
+    "location"
+   ],
+   "basis": "tasks 8127, 20775; product: InventoryStock (packages/db/prisma/schema.prisma:5891), whole units"
+  },
+  {
+   "name": "Site delivery note",
+   "fields": [
+    "order",
+    "site address",
+    "items and quantities loaded",
+    "driver and truck",
+    "received by",
+    "shortages or damage"
+   ],
+   "basis": "task 8121; product: DeliveryNote (packages/db/prisma/schema.prisma:5086) belongs to a hidden module"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the enquiry at the desk, by phone or on site, and find out what is being built",
+   "duty": "8113",
+   "decision": {
+    "question": "Is the customer already on file?",
+    "branches": [
+     "yes: open the contact and its price tier",
+     "no: add a contact as a lead (8120)"
+    ]
+   }
+  },
+  {
+   "step": "Work out the quantities from the plan or the measurements, with waste",
+   "duty": "L-716",
+   "decision": {
+    "question": "Are the measurements reliable?",
+    "branches": [
+     "yes: work out the units to supply",
+     "no: visit the site or ask for the plan first"
+    ]
+   }
+  },
+  {
+   "step": "Check what is in the yard",
+   "duty": "L-20775",
+   "decision": {
+    "question": "Is all of it in stock?",
+    "branches": [
+     "yes: quote from stock",
+     "part of it: offer a substitute or order in the rest with a date",
+     "none: order in or decline"
+    ]
+   }
+  },
+  {
+   "step": "Quote price, terms and delivery",
+   "duty": "8116",
+   "decision": {
+    "question": "Does the customer accept?",
+    "branches": [
+     "yes: take the order",
+     "wants a better price or time to pay: negotiate (20268)",
+     "no: record it and follow up later"
+    ]
+   }
+  },
+  {
+   "step": "For a sale on account, check the customer's credit",
+   "duty": "8125",
+   "decision": {
+    "question": "Is credit agreed?",
+    "branches": [
+     "yes: sell on the agreed terms",
+     "no: payment before the goods leave"
+    ]
+   }
+  },
+  {
+   "step": "Write up the order and invoice it",
+   "duty": "20267"
+  },
+  {
+   "step": "Arrange the truck, the site address and the unloading",
+   "duty": "8121"
+  },
+  {
+   "step": "Call after delivery about shortages, damage or surplus",
+   "duty": "8117",
+   "decision": {
+    "question": "Is something wrong?",
+    "branches": [
+     "yes: replace, collect or credit",
+     "no: ask about the next stage of the job"
+    ]
+   }
+  },
+  {
+   "step": "Keep the sales records and report to the sales manager",
+   "duty": "8124"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: product standards for building materials, consumer refund or exchange rules, tax treatment of particular materials and rules for collecting credit information were not checked against a primary source, so none is stated. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "8113",
+   "status": "partial",
+   "product": "price is answered from the product list at revenue read (apps/server/src/modules/commerce/commerce.controller.ts:346) and the customer's tier price (apps/server/src/modules/commerce/commerce.controller.ts:445; tiers apps/server/src/modules/commerce/pricing.service.ts:13); quantity on hand per location is on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219; apps/server/src/modules/marketplace/marketplace.controller.ts:181). Not held: credit terms. A business profile with a credit limit and payment days exists only as an API (apps/server/src/modules/governance/relationship-crm.controller.ts:148; apps/server/src/modules/governance/relationship-crm.service.ts:410); a search of apps/web/src for relationship-crm and b2b-profile finds no caller. A price has no unit such as length, sheet or bag (packages/db/prisma/schema.prisma:3490)",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; the unit: new draft FU-ATLAS-SELLING-UNIT (followups-G004.json)."
+  },
+  {
+   "duty": "8116",
+   "status": "partial",
+   "product": "a quote is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) from the Sales page's composer (apps/web/src/app/app/commerce/page.tsx:52), which fills in the customer's tier price (apps/web/src/app/app/finance/components/revenue-composer.tsx:109; apps/web/src/lib/api/pricing.ts:120), with an expiry date (apps/server/src/modules/commerce/dto/create-quote.dto.ts:87), discount (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95) and free-text notes (apps/server/src/modules/commerce/dto/create-quote.dto.ts:103); it is emailed (apps/server/src/modules/commerce/commerce.controller.ts:1624) and accepted by link (apps/server/src/modules/commerce/commerce.controller.ts:1261). Not held: a delivery date, payment terms or a warranty, except typed in the notes",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS (terms) and L006 draft FU-ATLAS-ORDER-DELIVERY (promised date); referenced."
+  },
+  {
+   "duty": "8118",
+   "status": "partial",
+   "product": "the estimate or bid itself is a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298), edited until it fits the customer (apps/server/src/modules/commerce/commerce.controller.ts:1332); a line on goods not tracked in stock takes two decimals (apps/server/src/modules/commerce/dto/document-line-item.dto.ts:14). Not held: a drawing or plan attached to the quote, the measurements behind a quantity, or alternatives side by side: the quote model has no such field (packages/db/prisma/schema.prisma:3564)",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 take-off amendment, and L011 draft FU-ATLAS-RECORD-FILING for the plan; referenced."
+  },
+  {
+   "duty": "8117",
+   "status": "missing",
+   "product": "consulting the customer and settling the problem is the duty and is spoken work. Around it, a note (apps/server/src/modules/crm/crm.controller.ts:1056) or task (apps/server/src/modules/crm/crm.controller.ts:1293) can be kept on the contact, and a credit note (apps/server/src/modules/finance/finance.controller.ts:1599) or refund (apps/server/src/modules/commerce/commerce.controller.ts:2233) pays money back once decided, but none of these does part of the duty; the case record, Helpdesk, is hidden (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG and L005 draft FU-ATLAS-RETURN-RESTOCK (surplus or damaged material coming back); referenced."
+  },
+  {
+   "duty": "20267",
+   "status": "partial",
+   "product": "an accepted quote (packages/db/prisma/schema.prisma:3585) becomes an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1362), and an invoice can be made directly (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: a sales order between the two; Contracts are hidden (packages/shared/src/v1-modules.ts:562) and store orders are offered only to a business that already sold online (packages/shared/src/v1-modules.ts:357)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "8119",
+   "status": "partial",
+   "product": "the catalogue is the products page linked from Sales (apps/web/src/app/app/commerce/page.tsx:561), with price, SKU and an image given as a link (packages/db/prisma/schema.prisma:3498). Not held: a catalogue or price list to hand a contractor at their tier. A tile or paint sample given out is only a stock adjustment, whose reasons have none for samples (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:644), so it needs Manual Adjustment with a note (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:633) and names no customer",
+   "followUp": "L006 draft FU-ATLAS-CATALOG-SAMPLES; referenced."
+  },
+  {
+   "duty": "8124",
+   "status": "partial",
+   "product": "sales records are the quotes and invoices, and revenue by customer or product is reported at revenue read (apps/server/src/modules/reports/reports.controller.ts:340; apps/web/src/lib/nav-config.ts:250). Not held: the salesperson: report dimensions are customer, product, service or source (apps/server/src/modules/reports/reports.controller.ts:352), an invoice names none (packages/db/prisma/schema.prisma:3629), Sales team is hidden (packages/shared/src/v1-modules.ts:170) and so are Budgets (packages/shared/src/v1-modules.ts:279). An expense can be recorded with a receipt (apps/server/src/modules/expenses/expenses.controller.ts:168; packages/db/prisma/schema.prisma:4985) but not as a claim to approve and repay",
+   "followUp": "L006 drafts FU-ATLAS-SALES-REP-ATTRIBUTION and FU-ATLAS-EXPENSE-CLAIM; referenced."
+  },
+  {
+   "duty": "8115",
+   "status": "partial",
+   "product": "customers are contacts (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056), dated tasks (apps/server/src/modules/crm/crm.controller.ts:1293) and a next action date (packages/db/prisma/schema.prisma:2574), and a member can be limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:279); deals are available once Advanced CRM is turned on (apps/web/src/app/app/profile/components/my-business-section.tsx:300; apps/server/src/modules/crm/crm-deals.controller.ts:271). Not held: a log of site visits and calls: the contact page ignores its log action (apps/web/src/components/contacts/contact-detail.tsx:156) and Call tasks are hidden (packages/shared/src/v1-modules.ts:180); and a repeating visit round: a task has no recurrence (packages/db/prisma/schema.prisma:3316)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG and L006 draft FU-ATLAS-CALL-CYCLE; referenced."
+  },
+  {
+   "duty": "8120",
+   "status": "covered",
+   "product": "the prospect record is whole: a contact is added at crm write (apps/server/src/modules/crm/crm.controller.ts:617) as a lead by default (packages/db/prisma/schema.prisma:2535) with its source (packages/db/prisma/schema.prisma:2536), and a list from a directory or trade show is brought in from a file (apps/server/src/modules/crm/crm.controller.ts:1506) or a scan (apps/server/src/modules/crm/crm.controller.ts:1579). Finding the prospects is fieldwork, as in the certified anchor row. The Free plan holds 50 contacts (apps/server/src/modules/subscriptions/plans.ts:344)"
+  },
+  {
+   "duty": "8127",
+   "status": "partial",
+   "product": "quantity on hand (packages/db/prisma/schema.prisma:5900) and reorder level (packages/db/prisma/schema.prisma:5902) per product and location show on the Inventory page (apps/web/src/app/app/inventory/page.tsx:219), with a low-stock filter (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178). Not held: reordering by purchase order, hidden with Procurement (packages/shared/src/v1-modules.ts:661); and goods sold on an invoice do not leave stock, so on-hand is right only after an adjustment (apps/server/src/modules/marketplace/marketplace.controller.ts:623)",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK; purchase orders return with Procurement (D-152), not drafted; referenced."
+  },
+  {
+   "duty": "20268",
+   "status": "partial",
+   "product": "the agreed price is put on record by editing the quote (apps/server/src/modules/commerce/commerce.controller.ts:1332) with a discount (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95) and sending it again (apps/server/src/modules/commerce/commerce.controller.ts:1624); the invoice carries a due date (packages/db/prisma/schema.prisma:3647) and takes part payments (apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: payment terms per customer or an agreed instalment schedule. The negotiating is spoken work",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS and L002 draft FU-ATLAS-INSTALMENT-PLAN; referenced."
+  },
+  {
+   "duty": "8125",
+   "status": "missing",
+   "product": "no page holds a credit application, reference or check; the credit limit is written only through an API that no page calls (apps/server/src/modules/governance/relationship-crm.controller.ts:148) and no quote or invoice code reads it",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; referenced."
+  },
+  {
+   "duty": "8121",
+   "status": "missing",
+   "product": "delivery notes (packages/db/prisma/schema.prisma:5086) and dispatch belong to Continental operations, hidden in v1 (packages/shared/src/v1-modules.ts:342); store fulfilment sits behind the store gate (packages/shared/src/v1-modules.ts:357); an invoice has no delivery address, date or status (packages/db/prisma/schema.prisma:3629). Unloading and installing are physical",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "L-716",
+   "status": "partial",
+   "product": "the cost side is done: a quote line multiplies a typed quantity by the product's or tier price (apps/server/src/modules/commerce/commerce.controller.ts:1298; packages/db/prisma/schema.prisma:3612). The quantity is not worked out: no length, area, coverage or waste field; a search of apps and packages for take-off, square foot, board foot, coverage per, waste factor and unitOfMeasure finds no estimating code. The unit converter in Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:127) is a case, box and each demonstration that saves nothing and is not on products or quotes",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 take-off amendment, referenced; the unit on the product and line: new draft FU-ATLAS-SELLING-UNIT (followups-G004.json)."
+  },
+  {
+   "duty": "L-20775",
+   "status": "partial",
+   "product": "on-hand per location is on the Inventory page (apps/web/src/app/app/inventory/page.tsx:219; apps/server/src/modules/marketplace/marketplace.controller.ts:181), and the goods taken out can be entered as an adjustment at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623). Not held: a sale on an invoice does not take the goods out of stock; an order placed for a customer or on a supplier: Procurement (packages/shared/src/v1-modules.ts:661) and Suppliers (packages/shared/src/v1-modules.ts:679) are hidden. Stock is whole units (packages/db/prisma/schema.prisma:5900) and a stock-tracked line must be whole (apps/server/src/modules/commerce/commerce.service.ts:872), by ruling (docs/reconstruction/BUILD-MAP-001.md:1173)",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK and L005 draft FU-ATLAS-SPECIAL-ORDER; purchase orders return with Procurement (D-152), not drafted; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Building supplies salesperson",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 8115, 8120: contacts, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); can be limited to own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:279)"
+  },
+  {
+   "role": "Building supplies salesperson",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 8116, 20267: quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); the same level opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233) and credit notes (apps/server/src/modules/finance/finance.controller.ts:1599), more than the role needs. The Staff preset gives revenue read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is a per-member change; WORK-LEDGER row FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874) holds this"
+  },
+  {
+   "role": "Building supplies salesperson",
+   "module": "storefront",
+   "access": "read",
+   "why": "tasks 8127, 20775: stock levels; the stock read route has no module scope of its own (apps/server/src/modules/marketplace/marketplace.controller.ts:181). Adjusting stock needs write (apps/server/src/modules/marketplace/marketplace.controller.ts:623), left to the yard"
+  },
+  {
+   "role": "Building supplies salesperson",
+   "module": "expenses",
+   "access": "none",
+   "why": "no claim level exists; expenses write (apps/server/src/modules/expenses/expenses.controller.ts:168) opens the business's expenses; author judgement"
+  },
+  {
+   "role": "Building supplies salesperson",
+   "module": "settings",
+   "access": "none",
+   "why": "not part of the role"
+  },
+  {
+   "role": "Sales manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "discounts, credit notes, refunds and sales reports"
+  },
+  {
+   "role": "Sales manager or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "all customers and moving accounts between salespeople"
+  },
+  {
+   "role": "Sales manager or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock adjustments (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Discount beyond the customer's tier price",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "any member with revenue write sets a discount on a quote (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95); a discount request can be filed separately (apps/server/src/modules/approvals/approval-request.service.ts:28) but does not hold the quote"
+  },
+  {
+   "decision": "Open a trade account with terms and a credit limit",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "no record a page reaches"
+  },
+  {
+   "decision": "Release goods to a customer over the limit or behind on payment",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "no check on a quote or invoice"
+  },
+  {
+   "decision": "Take back surplus or damaged material and credit it",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "a credit note (apps/server/src/modules/finance/finance.controller.ts:1599) or refund (apps/server/src/modules/commerce/commerce.controller.ts:2233) needs revenue write only"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "crm.deal."
+ ],
+ "ownedEventsNote": "quote.created is emitted when a quote is made (apps/server/src/modules/commerce/commerce.service.ts:3468); crm.deal.created (apps/server/src/modules/crm/crm-deals.service.ts:291) only where Advanced CRM is on. Invoice events belong to accounts receivable (apps/server/src/modules/flow-signal/flow-router.service.ts:27).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any registration of building materials salespeople in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "1 covered (8120); 11 partial (8113, 8116, 8118, 20267, 8119, 8124, 8115, 8127, 20268, L-716, L-20775); 3 missing (8117, 8125, 8121). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty itself or keeps the duty's own record; talking, advising, judging and physical work are missing. Rows 8113, 8116, 8117, 20267, 8119, 8124, 8115, 8120, 8127, 20268, 8125 and 8121 have the same rating as certified 41-4012.00. No shared row differs. 8118 is not rated in the anchor dossier; it is partial here because the quote is the estimate or bid. L-20775 agrees with certified 41-2022.00 (partial). 8122 and 8126 are in the anchor dossier and left out here.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:56:32Z",
+  "note": "one shared product survey for both G004 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

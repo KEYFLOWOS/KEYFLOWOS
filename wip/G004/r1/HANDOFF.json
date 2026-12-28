@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G004-LEAN-AUTHOR",
+ "batch": "G004",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G004",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-a45d49f7c9f64065",
+   "file": "LEAN-PW-DISC-a45d49f7c9f64065-G004r1.json",
+   "sha256": "e8eabbe1f3f0ce930f23a3529de13ecbcf777f638c97932b64ed0658ccf2c885",
+   "branchPath": "wip/G004/r1/LEAN-PW-DISC-a45d49f7c9f64065-G004r1.json",
+   "driveId": "1DPpkQtm51dBx9QZ0fo-_s8F7Y15HIgpP",
+   "receiptSha256": "bd8d07af8ddb862571769cbb1ae9c671c2337be4bc8be13978a0f0bb38347d98",
+   "receiptFile": "wip/G004/r1/LEAN-PW-DISC-a45d49f7c9f64065-G004r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-a772fe2de30f615e",
+   "file": "LEAN-PW-DISC-a772fe2de30f615e-G004r1.json",
+   "sha256": "dda24641fd1ad0becd7d58730e58e34e01a7021fc8080d338b38f0952fea7263",
+   "branchPath": "wip/G004/r1/LEAN-PW-DISC-a772fe2de30f615e-G004r1.json",
+   "driveId": "1l7m_eYyR-u6Rl7YRerf99trlznQZVoUy",
+   "receiptSha256": "32a2142aedb1a5e10fec52a509c9de8e9423c6fa113aea091ee49d5f7b9f9ed8",
+   "receiptFile": "wip/G004/r1/LEAN-PW-DISC-a772fe2de30f615e-G004r1-receipt.json"
+  },
+  {
+   "id": "followups-G004",
+   "file": "followups-G004.json",
+   "sha256": "0c2ad07a6e7e455876ac2a75bb2556e536086b7dcddab681c6c7ea1133584682",
+   "branchPath": "wip/G004/r1/followups-G004.json",
+   "driveId": "1cXJ2zfNc_amewUa6AB0eosbFBYGlSumk",
+   "receiptSha256": "60345d907dda7c0aeebdeba6080f65446b4be382da2524a39ea724688849ad07",
+   "receiptFile": "wip/G004/r1/followups-G004-receipt.json"
+  }
+ ],
+ "note": "Both dossiers LEAN_OK and LANE_OK (author checks only). Product cites on KEYFLOWOS main af6bc72d. For the reviewer: all rows shared with the certified anchors keep their ratings; newly rated are 8118 (partial) and 2483, tracing (missing). Debt collection officer is read as an in-house collector; that reading and the legal-file duty are author judgement, since no public page could be opened. Two facts changed on main since the certified 43-3011.00, with no rating change: Collections counts part-credited invoices, and Do Not Contact stops automatic emails. followups-G004.json has one draft, FU-ATLAS-SELLING-UNIT; it was compared with only some earlier drafts, so please look for a duplicate."
+}

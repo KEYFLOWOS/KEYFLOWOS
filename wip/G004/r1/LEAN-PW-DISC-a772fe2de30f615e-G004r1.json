@@ -1,0 +1,543 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G004r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G004",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a772fe2de30f615e",
+ "title": "Debt collection officer",
+ "globalLabel": {
+  "id": "PW-DISC-a772fe2de30f615e",
+  "title": "Debt collection officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4274 (canonicalCandidate 43-3011.00, relation unstated)"
+ },
+ "anchorOnetCodes": [
+  "43-3011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 75.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1484"
+ },
+ "derivedFrom": "certified 43-3011.00 dossier (L034 line, Drive id 1u030LTG4CLuMx7RK4DGho9rI8FhJ4hF7, sha256 2a6949049d2053db89e936610b83376b0f56d2ea9dfd00f3d38715dfc62e4cfb) used as the rating baseline; every product cite re-read on the commit below",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (db_31_0_csv); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:646; the 15 tasks of 43-3011.00 are task_statements.csv:12491-12505",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, checked by script against an expected text when this file was built. Read, not run"
+ },
+ "scopeStatement": "Rated for an officer employed by a business in Trinidad and Tobago to recover that business's own overdue customer accounts: chooses which accounts to pursue, contacts the customer, arranges repayment, posts what is paid, and prepares the file when an account goes to an attorney or agency. An agency collecting many creditors' debts would need a creditor on every account, which is not rated here. This reading of the title is author judgement; job advertisements could not be opened in this session. Medical insurance claims work, part of the anchor occupation, is left out.",
+ "coreDuties": [
+  {
+   "id": "2474",
+   "duty": "Record information about financial status of customers and status of collection efforts.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:12491",
+    "task_ratings.csv:109287"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2475",
+   "duty": "Locate and notify customers of delinquent accounts by mail, telephone, or personal visits to solicit payment.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:12492",
+    "task_ratings.csv:109296"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2473",
+   "duty": "Locate and monitor overdue accounts, using computers and a variety of automated systems.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:12493",
+    "task_ratings.csv:109305"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2481",
+   "duty": "Arrange for debt repayment or establish repayment schedules, based on customers' financial situations.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:12494",
+    "task_ratings.csv:109314"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "18559",
+   "duty": "Answer customer questions regarding problems with their accounts.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12496",
+    "task_ratings.csv:109332"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2478",
+   "duty": "Persuade customers to pay amounts due on credit accounts, damage claims, or nonpayable checks, or to return merchandise.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:12497",
+    "task_ratings.csv:109341"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2476",
+   "duty": "Confer with customers by telephone or in person to determine reasons for overdue payments and to review the terms of sales, service, or credit contracts.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:12498",
+    "task_ratings.csv:109350"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2472",
+   "duty": "Receive payments and post amounts paid to customer accounts.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12499",
+    "task_ratings.csv:109359"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2483",
+   "duty": "Trace delinquent customers to new addresses by inquiring at post offices, telephone companies, credit bureaus, or through the questioning of neighbors.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:12500",
+    "task_ratings.csv:109368"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2484",
+   "duty": "Notify credit departments, order merchandise repossession or service disconnection, and turn over account records to attorneys when customers fail to respond to collection attempts.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:12501",
+    "task_ratings.csv:109377"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2479",
+   "duty": "Sort and file correspondence and perform miscellaneous clerical duties, such as answering correspondence and writing reports.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:12502",
+    "task_ratings.csv:109386"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "2480",
+   "duty": "Perform various administrative functions for assigned accounts, such as recording address changes and purging the records of deceased customers.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:12503",
+    "task_ratings.csv:109395"
+   ],
+   "anchor": "43-3011.00"
+  },
+  {
+   "id": "L-1256",
+   "duty": "Review individual or commercial customer files to identify and select delinquent accounts for collection.",
+   "taskType": "Supplemental",
+   "importance": 3.31,
+   "rows": [
+    "task_statements.csv:1970",
+    "task_ratings.csv:17109"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 13-2041.00 Credit Analysts task 1256, task_statements.csv:1970 (importance task_ratings.csv:17109), copied exactly; the officer chooses which accounts to pursue, a step before the anchor's locating and monitoring task 2473"
+  },
+  {
+   "id": "L-18491",
+   "duty": "Prepare affidavits or other documents, such as legal correspondence, and organize and maintain documents in paper or electronic filing system.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:5836",
+    "task_ratings.csv:50787"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 23-2011.00 Paralegals and Legal Assistants task 18491, task_statements.csv:5836 (importance task_ratings.csv:50787), copied exactly; the officer prepares the papers for an account going to legal recovery; that this belongs to the title is author judgement"
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 12 of the 15 tasks of 43-3011.00, including 2483 (tracing), which the certified anchor dossier does not rate. Left out: 2477 (advising on ways to repay: spoken advice, beside 2476 and 2481), 18560 (medical insurance claims) and 2482 (credit extensions, a Supplemental task belonging to the credit manager here). Label-specific: a Credit Analysts task for choosing accounts and a Paralegals task for the legal file, both copied exactly. No public page on the title could be opened, so no web source is cited.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Collection Data Systems CollectOne-Tiger",
+   "row": "software_skills.csv:26772"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Debt account management and collection software",
+   "row": "software_skills.csv:26778"
+  },
+  {
+   "category": "Document management software",
+   "example": "Document management system software",
+   "row": "software_skills.csv:26780"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:26783"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "LexisNexis",
+   "row": "software_skills.csv:26784"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26791"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26793"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:26795"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Ontario Systems FACS",
+   "row": "software_skills.csv:26797"
+  }
+ ],
+ "toolsNote": "9 of the 40 rows at software_skills.csv:26768-26807; the medical coding rows are left out with the insurance work.",
+ "records": [
+  {
+   "name": "Collection account",
+   "fields": [
+    "customer",
+    "invoices owed and days overdue",
+    "total owed",
+    "status (chasing, promised, disputed, on hold, with attorney)",
+    "reason for non-payment",
+    "next action and date",
+    "officer"
+   ],
+   "basis": "tasks 2474, 1256; no product record: a search of the Prisma schema for promise, dispute, collection and write-off finds no such field; the A/R Aging report (apps/server/src/modules/finance/receivables.service.ts:316) gives the amounts"
+  },
+  {
+   "name": "Contact attempt log",
+   "fields": [
+    "date and time",
+    "channel",
+    "person reached",
+    "what was said",
+    "next step"
+   ],
+   "basis": "tasks 2474, 2475; product: only reminders sent are logged (apps/server/src/modules/commerce/commerce.service.ts:5194)"
+  },
+  {
+   "name": "Repayment arrangement",
+   "fields": [
+    "account",
+    "instalment amounts and dates",
+    "agreed by",
+    "kept or broken"
+   ],
+   "basis": "task 2481; no product record"
+  },
+  {
+   "name": "Payment received",
+   "fields": [
+    "date",
+    "amount",
+    "method",
+    "reference or cheque number",
+    "invoice settled"
+   ],
+   "basis": "task 2472; product: Payment (packages/db/prisma/schema.prisma:3717; packages/db/prisma/schema.prisma:3719), one invoice each (packages/db/prisma/schema.prisma:3730)"
+  },
+  {
+   "name": "Legal recovery file",
+   "fields": [
+    "customer and address",
+    "contract or order",
+    "unpaid invoices",
+    "letters and reminders sent",
+    "statement of the debt",
+    "date handed over and to whom"
+   ],
+   "basis": "tasks 18491, 2484; no product record; the list of papers is trade practice (UNVERIFIED)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the overdue accounts and choose which to pursue",
+   "duty": "L-1256",
+   "decision": {
+    "question": "Which accounts come first?",
+    "branches": [
+     "large or old balances: contact today",
+     "small and recent: leave to the automatic email",
+     "disputed or deceased: set aside for a decision"
+    ]
+   }
+  },
+  {
+   "step": "Open the account and check what is owed and why",
+   "duty": "18559"
+  },
+  {
+   "step": "Contact the customer by email, WhatsApp, letter, phone or visit",
+   "duty": "2475",
+   "decision": {
+    "question": "Was the customer reached?",
+    "branches": [
+     "yes: ask why it is unpaid",
+     "no: trace a new address or number (2483)"
+    ]
+   }
+  },
+  {
+   "step": "Hear the reason and review the terms of the sale",
+   "duty": "2476",
+   "decision": {
+    "question": "Is the debt accepted?",
+    "branches": [
+     "yes: ask for payment",
+     "no: record the dispute and pass it to whoever can settle it"
+    ]
+   }
+  },
+  {
+   "step": "Agree payment in full or a repayment schedule",
+   "duty": "2481",
+   "decision": {
+    "question": "Can the customer pay in full?",
+    "branches": [
+     "yes: send the pay link",
+     "no: agree instalments and a date to check"
+    ]
+   }
+  },
+  {
+   "step": "Record what is paid",
+   "duty": "2472",
+   "decision": {
+    "question": "Did the payment clear?",
+    "branches": [
+     "yes: post it and reduce the balance",
+     "no: reverse it and contact the customer again (2478)"
+    ]
+   }
+  },
+  {
+   "step": "Record the status and the next action",
+   "duty": "2474"
+  },
+  {
+   "step": "Decide the next step on an account that does not respond",
+   "duty": "2484",
+   "decision": {
+    "question": "Is it worth pursuing?",
+    "branches": [
+     "yes: prepare the file for the attorney or agency (L-18491)",
+     "no: ask the owner to write it off"
+    ]
+   }
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: how and when a debtor may be contacted, time limits on suing for a debt, court forms, interest or fees that may be added, recovering goods and handling debtors' personal data were not checked against a primary source, so none is stated. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "2474",
+   "status": "partial",
+   "product": "part of the record is kept: a reminder sent by hand is written to the invoice timeline (apps/server/src/modules/commerce/commerce.service.ts:5194; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:681; apps/server/src/modules/commerce/commerce.controller.ts:1907), and other steps can be a note (apps/server/src/modules/crm/crm.controller.ts:1056) or dated task (apps/server/src/modules/crm/crm.controller.ts:1293) on the contact at crm write. Not held: a status per account (promised, disputed, on hold, with attorney); a call or visit has a server route for contact events (apps/server/src/modules/crm/crm.controller.ts:1717), but the contact page ignores its log action (apps/web/src/components/contacts/contact-detail.tsx:156)",
+   "followUp": "L034 draft FU-ATLAS-COLLECTION-CASE and L005 draft FU-ATLAS-INTERACTION-LOG; referenced."
+  },
+  {
+   "duty": "2475",
+   "status": "partial",
+   "product": "an overdue customer is emailed from the Collections tab's reminder button (apps/web/src/app/app/commerce/page.tsx:79; apps/web/src/app/app/commerce/payments/payments-tab.tsx:538) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1829), for sent, overdue and part-paid invoices (apps/server/src/modules/commerce/commerce.service.ts:5027); the invoice page opens a reminder email to edit (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:453), shares the pay link by WhatsApp (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:612) and prints the invoice for a letter (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:615). Two emails go out by themselves: due soon (apps/server/src/modules/flow/flow.listener.ts:664) and overdue (apps/server/src/modules/flow/flow.listener.ts:210). Not held: later steps on a schedule: Automations (packages/shared/src/v1-modules.ts:820) and Sequences (packages/shared/src/v1-modules.ts:142) are hidden; and a log of phone calls and visits",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; a cadence the business sets: L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "2473",
+   "status": "partial",
+   "product": "overdue accounts are found: a scheduler marks sent invoices past due (apps/server/src/modules/commerce/invoice-overdue.scheduler.ts:56), the Collections tab has an Overdue view (apps/web/src/app/app/commerce/payments/payments-tab.tsx:189) with days overdue (apps/web/src/app/app/commerce/payments/payments-tab.tsx:39) and the amount left, now counting part-credited invoices (apps/web/src/app/app/commerce/payments/payments-tab.tsx:70), and the A/R Aging report covers the whole book per customer (apps/web/src/app/app/reports/components/report-types.ts:22; apps/server/src/modules/reports/reports.controller.ts:309; apps/server/src/modules/finance/receivables.service.ts:316). Not held: the scheduler reads status SENT only (apps/server/src/modules/commerce/invoice-overdue.scheduler.ts:46), so a part-paid invoice stays part paid; and the tab and the Invoices page load only the newest 50 invoices, since the call sends no page (apps/web/src/app/app/commerce/hooks/use-commerce-shell.ts:108; apps/web/src/app/app/commerce/invoices/page.tsx:119; apps/web/src/lib/client/crm-contacts.ts:278; apps/server/src/modules/commerce/commerce.controller.ts:841; apps/server/src/modules/commerce/commerce.service.ts:1257), so an older overdue invoice is missing there",
+   "followUp": "L034 draft FU-ATLAS-INVOICE-LIST-PAGING; a worklist with a next action: L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "2481",
+   "status": "partial",
+   "product": "instalments are recorded as they arrive: part payments at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029) with the amount still due on the invoice page (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:659). Not held: the schedule itself; a promised date can only be a task on the contact (apps/server/src/modules/crm/crm.controller.ts:1293). The payment-plan suggestion (apps/server/src/modules/commerce/commerce-ai.controller.ts:234) is an API whose web panels no page mounts",
+   "followUp": "L002 draft FU-ATLAS-INSTALMENT-PLAN and L014 draft FU-ATLAS-AI-PAYMENT-PLAN-TRUTH; promises kept or broken: L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "18559",
+   "status": "partial",
+   "product": "the account's invoices are on the contact's Money tab (apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:99), and each invoice page shows the amount due (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:659), payments (apps/server/src/modules/commerce/commerce.controller.ts:2019) and timeline (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:681). Not right: that tab's Outstanding Balance (apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:146) adds open invoices at full total, payments not taken off (apps/server/src/modules/crm/crm-revenue.service.ts:276); the correct balance per customer (apps/server/src/modules/finance/finance.controller.ts:396) has no page. Not held: a statement of account to send, and a query or dispute record",
+   "followUp": "L024 draft FU-ATLAS-CONTACT-OWED-TRUTH and L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS (statement of account); referenced."
+  },
+  {
+   "duty": "2478",
+   "status": "partial",
+   "product": "the customer is pressed by the reminder and pay link of row 2475, and a cheque is recorded by method and reference on the invoice page (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:869; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:872). Not held: a returned cheque: taking the payment off is a refund (apps/server/src/modules/commerce/commerce.controller.ts:2233), which says money was paid back; a bank fee; a damage claim; goods taken back from a customer who does not pay",
+   "followUp": "L001 draft FU-ATLAS-CHEQUE-REGISTER, L005 draft FU-ATLAS-RETURN-RESTOCK and L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "2476",
+   "status": "missing",
+   "product": "conferring with the customer and judging the reason is the duty and is spoken work. The terms at hand are only the invoice's due date (packages/db/prisma/schema.prisma:3647) and lines; Contracts are hidden (packages/shared/src/v1-modules.ts:562). The reason given can be typed as a note (apps/server/src/modules/crm/crm.controller.ts:1056) around the conversation, which does no part of it",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; reason and dispute hold: L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "2472",
+   "status": "partial",
+   "product": "a payment is received and posted to an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029) with method and reference (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:869; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:872), from an uploaded proof (apps/server/src/modules/commerce/commerce.controller.ts:2057) or by pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312), and the invoice's status follows. Not held: one payment across several invoices or money on account: a payment names one invoice (packages/db/prisma/schema.prisma:3730)",
+   "followUp": "L034 draft FU-ATLAS-PAYMENT-ON-ACCOUNT; referenced."
+  },
+  {
+   "duty": "2483",
+   "status": "missing",
+   "product": "tracing is asking people and outside bodies, which no page does; a search of the server, web and packages for skip tracing finds nothing. An address found afterwards is an edit of the contact, rated under 2480",
+   "followUp": "Not drafted: outside enquiry work. Keeping where and when each address was checked would sit in L034 draft FU-ATLAS-COLLECTION-CASE, referenced."
+  },
+  {
+   "duty": "2484",
+   "status": "partial",
+   "product": "a debt given up is written off by a credit note with a reason (apps/web/src/lib/nav-config.ts:262; apps/server/src/modules/finance/finance.controller.ts:1599; apps/server/src/modules/finance/finance.controller.ts:1641; packages/db/prisma/schema.prisma:10251), which takes back revenue, or by a manual journal (apps/server/src/modules/finance/finance.controller.ts:155) to a bad-debt account the owner adds (apps/server/src/modules/finance/finance.controller.ts:602), since the starting chart has none (apps/server/src/modules/finance/chart-of-accounts-seeder.service.ts:59). Not held: handing an account to an attorney or agency, beyond a note or tag (packages/db/prisma/schema.prisma:2537); a stop on new credit; an approval of the write-off",
+   "followUp": "L034 draft FU-ATLAS-COLLECTION-CASE (escalation, credit hold, write-off with approval); referenced."
+  },
+  {
+   "duty": "2479",
+   "status": "partial",
+   "product": "correspondence is answered by email through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), and the reports are A/R Aging (apps/web/src/app/app/reports/components/report-types.ts:22) and Revenue & Collections (apps/web/src/app/app/reports/components/report-types.ts:11) on the Reports page. Not held: a letter received, filed with the contact or invoice",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced."
+  },
+  {
+   "duty": "2480",
+   "status": "partial",
+   "product": "an address change is an edit of the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:754; packages/db/prisma/schema.prisma:2548). For a customer who has died, the contact can be marked Do Not Contact (apps/web/src/components/contacts/contact-detail-info.tsx:442), which stops the automatic emails (apps/server/src/modules/notifications/transactional-email.service.ts:412), or removed with Forget (apps/web/src/components/contacts/contact-detail-header.tsx:319). Not held: a deceased mark or a reason, and the date and source of an address. The reminder sent by hand has no Do Not Contact check in the code read (apps/server/src/modules/commerce/commerce.service.ts:5075)",
+   "followUp": "A deceased or other hold that also stops reminders sent by hand: L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "L-1256",
+   "status": "partial",
+   "product": "the officer can read which accounts are overdue, by age per customer on the A/R Aging report (apps/web/src/app/app/reports/components/report-types.ts:22; apps/server/src/modules/finance/receivables.service.ts:316) and by invoice in the Overdue view (apps/web/src/app/app/commerce/payments/payments-tab.tsx:189), and choose from them. Not held: the choice: no mark that an account is selected, by whom, or in what order; the view shares the 50-invoice limit of row 2473",
+   "followUp": "L034 draft FU-ATLAS-COLLECTION-CASE and L034 draft FU-ATLAS-INVOICE-LIST-PAGING; referenced."
+  },
+  {
+   "duty": "L-18491",
+   "status": "partial",
+   "product": "a demand can be written as an email from the invoice page (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:453) and sent through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), and the invoice printed as a supporting paper (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:615). Not held: an affidavit or court form (a search of the server, web and packages for affidavit, demand letter and small claims finds none); a file of the papers for one debtor. The document generator under Business profile (apps/web/src/app/app/profile/page.tsx:74; apps/server/src/modules/documents/documents.controller.ts:72) makes documents about the business, such as Payment Terms (apps/server/src/modules/documents/document-taxonomy.ts:208), not about a debtor; Legal is hidden (packages/shared/src/v1-modules.ts:574)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING and L034 draft FU-ATLAS-COLLECTION-CASE (records sent on escalation); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Debt collection officer",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 2475, 2472: reminders and payments (apps/server/src/modules/commerce/commerce.controller.ts:1829; apps/server/src/modules/commerce/commerce.controller.ts:2029); the same level opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), credit notes (apps/server/src/modules/finance/finance.controller.ts:1599) and manual journals (apps/server/src/modules/finance/finance.controller.ts:155), so an officer could write off a debt alone. The Staff preset gives revenue read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); WORK-LEDGER row FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874) holds this"
+  },
+  {
+   "role": "Debt collection officer",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 2474, 2480: notes, tasks and address changes (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293; apps/server/src/modules/crm/crm.controller.ts:754)"
+  },
+  {
+   "role": "Debt collection officer",
+   "module": "analytics",
+   "access": "read",
+   "why": "tasks 2473, 1256: the Reports page needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Debt collection officer",
+   "module": "expenses",
+   "access": "none",
+   "why": "not part of the role"
+  },
+  {
+   "role": "Debt collection officer",
+   "module": "settings",
+   "access": "none",
+   "why": "not part of the role"
+  },
+  {
+   "role": "Owner or credit manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 2484: write-offs, credit notes and refunds"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Write off a debt",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "a credit note needs revenue write only (apps/server/src/modules/finance/finance.controller.ts:1599; apps/server/src/modules/finance/finance.controller.ts:1641); no approval step"
+  },
+  {
+   "decision": "Accept a repayment schedule or less than the full balance",
+   "approverRole": "Owner or credit manager",
+   "moneyLimit": null,
+   "product": "no schedule or settlement record"
+  },
+  {
+   "decision": "Hand an account to an attorney or agency",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "no record"
+  },
+  {
+   "decision": "Take a returned cheque off an invoice",
+   "approverRole": "Owner or credit manager",
+   "moneyLimit": null,
+   "product": "a refund needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "invoice.payment_reminder_sent",
+  "invoice.overdue"
+ ],
+ "ownedEventsNote": "invoice.payment_reminder_sent is emitted when a reminder is sent (apps/server/src/modules/commerce/commerce.service.ts:5208); invoice.overdue is handled by the Flow listener (apps/server/src/modules/flow/flow.listener.ts:210). The router sends all invoice. events to the accounts receivable role (apps/server/src/modules/flow-signal/flow-router.service.ts:27), so ownership of these two is author judgement.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether a debt collector must be registered or licensed in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 12 partial (2474, 2475, 2473, 2481, 18559, 2478, 2472, 2484, 2479, 2480, L-1256, L-18491); 2 missing (2476, 2483). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty itself or keeps the duty's own record; talking, advising, judging and physical work are missing. The 11 rows shared with certified 43-3011.00 have the same ratings (2476 missing, the other ten partial). Two facts changed on main since that dossier: the Collections tab now counts part-credited invoices (row 2473), and automatic emails now stop for a Do Not Contact customer (row 2480); neither changes a rating. 2483 is not rated in the anchor dossier and is missing here. L-18491 agrees with certified 23-2011.00 (partial).",
+ "timing": {
+  "builtUtc": "2026-12-28T15:56:32Z",
+  "note": "one shared product survey for both G004 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

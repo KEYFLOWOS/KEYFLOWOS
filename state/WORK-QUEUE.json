@@ -10,6 +10,7 @@
    "G001",
    "G002",
    "G003",
+   "G004",
    "G006",
    "G007",
    "G008",
@@ -244,14 +245,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 10,
-    "AUTHOR": 399
+    "REVIEW": 11,
+    "AUTHOR": 398
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 639,
+  "remainingLabels": 637,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6733,6 +6734,38 @@
    "queuePosition": 219
   },
   {
+   "id": "G004-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G004",
+   "ids": [
+    "PW-DISC-a45d49f7c9f64065",
+    "PW-DISC-a772fe2de30f615e"
+   ],
+   "titles": [
+    "Building supplies salesperson",
+    "Debt collection officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G004-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    6,
+    "G004-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 220
+  },
+  {
    "id": "G006-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -6762,7 +6795,7 @@
     8,
     "G006-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G007-LEAN-REVIEW-R1",
@@ -6794,7 +6827,7 @@
     9,
     "G007-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G008-LEAN-REVIEW-R1",
@@ -6826,7 +6859,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -6858,7 +6891,7 @@
     12,
     "G010-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G014-LEAN-REVIEW-R1",
@@ -6890,7 +6923,7 @@
     13,
     "G014-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 224
+   "queuePosition": 225
   },
   {
    "id": "G015-LEAN-REVIEW-R1",
@@ -6921,35 +6954,6 @@
     1,
     14,
     "G015-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 225
-  },
-  {
-   "id": "G004-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G004",
-   "ids": [
-    "PW-DISC-a45d49f7c9f64065",
-    "PW-DISC-a772fe2de30f615e"
-   ],
-   "titles": [
-    "Building supplies salesperson",
-    "Debt collection officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    6,
-    "G004-LEAN-AUTHOR"
    ],
    "queuePosition": 226
   },

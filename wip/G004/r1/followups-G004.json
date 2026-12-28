@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G004",
+ "rows": [
+  {
+   "id": "FU-ATLAS-SELLING-UNIT",
+   "title": "A unit on a product and on its quote and invoice line (each, length, sheet, bag, square metre), with a pack conversion: a price has no unit, so 'price 85, quantity 12' does not say whether that is lengths, bundles or metres; Product (packages/db/prisma/schema.prisma:3490) and QuoteItem (packages/db/prisma/schema.prisma:3612) have no unit field, and the only unit converter a page reaches is a case, box and each demonstration under Settings > Compliance that saves nothing (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:127)",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G004 lean global-label dossier (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G004 (Claude-Gauss), 2026-12-28; draft only, not in WORK-LEDGER; PW-DISC-a45d49f7c9f64065 (Building supplies salesperson) rows 8113 and L-716",
+   "note": "(1) a selling unit per product, shown with the price and on quote and invoice lines; (2) an optional pack conversion (a bundle of 10 lengths, a box covering 1.5 square metres) so a line can be typed in one unit and priced or stocked in another, rounded up to whole stock units. Stock stays in whole units by ruling D-166 (docs/reconstruction/BUILD-MAP-001.md:1173); fractional stock is L004 draft FU-ATLAS-RECIPE-STOCK and is not asked for here. Measured take-off and waste are the L138 amendment of L110 FU-ATLAS-ESTIMATE-BUILDUP; weight labels and scale tickets are the L209 and L137 amendments of other drafts. Checked against WORK-LEDGER and PROGRAMME-PLAN-001 at the pinned commit for unit of measure, UOM and unitOfMeasure (no hit), and the follow-up files on Drive that a full-text search for unit of measure, selling unit and pack size returned on its first page, of which nine were read in part; not every draft was read",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
