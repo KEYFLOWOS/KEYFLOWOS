@@ -35,7 +35,7 @@ export function buildShardTsBuildInfoPath(shardIndex, buildInfoDir = DEFAULT_BUI
 }
 
 const DEFAULT_BATCH_SIZE = 320;
-const DEFAULT_INTEGRATION_BATCH_SIZE = 160;
+const DEFAULT_INTEGRATION_BATCH_SIZE = 80;
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;

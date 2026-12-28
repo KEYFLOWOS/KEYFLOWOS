@@ -465,6 +465,11 @@ export const BUSINESS_ID_MODELS = new Set([
   // ── H1-E3-DISPATCH-SCHEMA (D-414 Rulings #4, #5, #6), 2026-12-21 ──────────
   'LocationProfile', 'DispatchCampaign', 'DispatchJob',
   'CrewAssignment', 'JobProofPhoto', 'WorkerDeviceSession',
+
+  // ── RR-MIGRATION-UNDO-TABLE (D-336), 2026-12-27 ───────────────────────────
+  // Added in the same commit as KeyUndoableAction so the tenant interceptor
+  // never sees the table unscoped.
+  'KeyUndoableAction',
 ]);
 
 /**

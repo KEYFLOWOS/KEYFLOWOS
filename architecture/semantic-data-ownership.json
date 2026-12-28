@@ -3,7 +3,7 @@
   "ownerDecision": "LC-D40 / LC-D41 (EG-027)",
   "rule": "Every Prisma model in packages/db/prisma/schema.prisma MUST have an explicit canonical semantic owner matching an existing server module or core subsystem (0 unassigned).",
   "totals": {
-    "models": 454,
+    "models": 455,
     "unassigned": 0
   },
   "owners": {
@@ -287,6 +287,7 @@
     "KeySelfModelEntity": "key-cortex",
     "KeySelfModelSnapshot": "key-cortex",
     "KeyTuningLog": "key-cortex",
+    "KeyUndoableAction": "ai",
     "KeyUserPreferences": "key-cortex",
     "KeyVoicePreference": "device",
     "KeyflowNote": "keyflow-command",
