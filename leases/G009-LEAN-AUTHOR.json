@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "G009-LEAN-AUTHOR",
- "state": "HELD",
+ "state": "DONE",
  "worker": "Claude-Gauss",
  "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G009",
  "model": "claude-opus-5-6",
@@ -65,7 +65,19 @@
    "endUtc": "2026-12-28T15:58:05Z",
    "end": "RELEASED",
    "note": "Stopped, not done: owner decision needed on School psychologist (alias or own dossier); Assessment moderator finished; see wip/G009/r1/HANDOFF.json"
+  },
+  {
+   "worker": "Claude-Gauss",
+   "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G009",
+   "model": "claude-opus-5-6",
+   "role": "AUTHOR",
+   "token": 2,
+   "sinceUtc": "2026-12-28T17:44:00Z",
+   "endUtc": "2026-12-28T17:46:03Z",
+   "end": "DONE",
+   "note": "LEAN-PW-DISC-a6790d9b14ec5592-G009r1.json 5d3fd4d2e27a201ebf6e34021ed8a986ca0c22ac515ac2d178fe3ac483cabb1b; followups-G009.json d18b13512f9c9a9fb2fab9356c1ca5e3364fc25aea82464ab824e968ff931e67; LEAN-PW-DISC-a4829ae04fe7b2c7-G009r1.json 3e7e614ec0b67b0d5bbfa5e097c0e47154c501fce86dfc625db70e51eba58058"
   }
  ],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
+ "releasedUtc": "2026-12-28T17:46:03Z"
 }
