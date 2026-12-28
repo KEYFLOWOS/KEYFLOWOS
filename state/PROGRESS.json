@@ -8034,7 +8034,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-28T04:20:11Z",
+  "asOf": "2026-12-28T04:32:34Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -8142,9 +8142,9 @@
    }
   },
   "leases": {
-   "open": 31,
+   "open": 4,
    "stale": 0,
-   "done": 6,
+   "done": 33,
    "released": 0,
    "takeovers": 0,
    "openUnits": [
@@ -8168,195 +8168,6 @@
      "role": "RECORD",
      "token": 1,
      "expiresUtc": "2026-12-28T06:02:49Z"
-    },
-    {
-     "unit": "G013-LEAN-REVIEW-R1",
-     "worker": "Claude-Gauss",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-28T06:43:15Z"
-    },
-    {
-     "unit": "IG001-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:45:19Z"
-    },
-    {
-     "unit": "IG002-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:45:24Z"
-    },
-    {
-     "unit": "IG003-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:45:29Z"
-    },
-    {
-     "unit": "IG004-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:45:34Z"
-    },
-    {
-     "unit": "IG005-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:45:39Z"
-    },
-    {
-     "unit": "IG006-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:45:44Z"
-    },
-    {
-     "unit": "IG007-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:20Z"
-    },
-    {
-     "unit": "IG008-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:25Z"
-    },
-    {
-     "unit": "IG009-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:30Z"
-    },
-    {
-     "unit": "IG010-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:35Z"
-    },
-    {
-     "unit": "IG011-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:41Z"
-    },
-    {
-     "unit": "IG012-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:46Z"
-    },
-    {
-     "unit": "IG013-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:51Z"
-    },
-    {
-     "unit": "IG014-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:51:57Z"
-    },
-    {
-     "unit": "IG015-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:02Z"
-    },
-    {
-     "unit": "IG016-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:07Z"
-    },
-    {
-     "unit": "IG017-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:13Z"
-    },
-    {
-     "unit": "IG018-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:18Z"
-    },
-    {
-     "unit": "IG019-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:23Z"
-    },
-    {
-     "unit": "IG020-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:28Z"
-    },
-    {
-     "unit": "IG021-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:34Z"
-    },
-    {
-     "unit": "IG022-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:39Z"
-    },
-    {
-     "unit": "IG023-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:49Z"
-    },
-    {
-     "unit": "IG024-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:52:54Z"
-    },
-    {
-     "unit": "IG025-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:53:00Z"
-    },
-    {
-     "unit": "IG026-INGEST",
-     "worker": "Claude-Gauss",
-     "role": "INGEST",
-     "token": 1,
-     "expiresUtc": "2026-12-28T07:53:05Z"
     },
     {
      "unit": "SEQ-CL",
