@@ -18,9 +18,10 @@ import {
 } from './model-gateway-trace.helper';
 import { FederatedInferenceAdapter } from './federated-inference.adapter';
 import {
-  buildFederatedFabricStatus,
-  dispatchViaFederatedAdapter,
-  isFederatedAdapterConfigured,
+  buildFederatedFabricStatus, buildFederatedFabricStatusLive, callOllamaWithToolsRetry,
+  dispatchViaFederatedAdapter, isFederatedAdapterConfigured, normalizeOllamaV1BaseUrl,
+  promoteOllamaIfPreferred, resolveDefaultOllamaModel, resolveOllamaModelForDispatch,
+  streamOllamaWithToolsRetry, streamViaFederatedAdapter,
 } from './federated-gateway-bridge';
 
 /**
@@ -2178,17 +2179,16 @@ export class ModelGatewayService {
     yield* this.streamOpenAiCompatDirect(client, 'native', messages, model, request);
   }
 
-  private async *streamOllama(
-    messages: GatewayMessage[],
-    model: string,
-    request: GatewayRequest,
-  ): AsyncGenerator<StreamChunk> {
-    const ollamaBase = process.env.OLLAMA_BASE_URL;
-    if (!ollamaBase) {
-      throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
+  private async *streamOllama(messages: GatewayMessage[], model: string, request: GatewayRequest): AsyncGenerator<StreamChunk> {
+    if (isFederatedAdapterConfigured(this.federatedAdapter)) {
+      yield* streamViaFederatedAdapter(this.federatedAdapter, messages, model, request);
+      return;
     }
-    const client = new OpenAI({ apiKey: 'ollama', baseURL: `${ollamaBase}/v1` });
-    yield* this.streamOpenAiCompatDirect(client, 'ollama', messages, model, request);
+    const baseURL = normalizeOllamaV1BaseUrl();
+    if (!baseURL) throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
+    const resolvedModel = resolveOllamaModelForDispatch(model);
+    const client = new OpenAI({ apiKey: 'ollama', baseURL });
+    yield* streamOllamaWithToolsRetry(request, (req) => this.streamOpenAiCompatDirect(client, 'ollama', messages, resolvedModel, req));
   }
 
   private async *streamOpenRouter(
@@ -2473,7 +2473,8 @@ export class ModelGatewayService {
     // An explicit per-request override still wins over everything. It is used by
     // callers that know exactly what they need and is not a user preference.
     const modelOverride =
-      typeof request.modelOverride === 'string' ? request.modelOverride.trim() : '';
+      (typeof request.modelOverride === 'string' ? request.modelOverride.trim() : '') ||
+      (request.providerOverride === 'ollama' ? resolveDefaultOllamaModel() : '');
     if (request.providerOverride && modelOverride) {
       const resolvedOverride = this.resolveOpensourceAlias(request.providerOverride, 'providerOverride');
       return {
@@ -2498,7 +2499,8 @@ export class ModelGatewayService {
     // caller loop already skips unavailable candidates; this only changes the
     // order they are tried in.
     const preferred = preferences.preferredProvider;
-    if (!preferred || preferred === strategy.primary.provider) return strategy;
+    if (!preferred) return promoteOllamaIfPreferred(strategy, this.isProviderAvailable('ollama', preferences));
+    if (preferred === strategy.primary.provider) return strategy;
     if (!this.isProviderAvailable(preferred, preferences)) return strategy;
 
     // Prefer a non-retired model this provider is already trusted with for this
@@ -3542,20 +3544,19 @@ export class ModelGatewayService {
     return buildFederatedFabricStatus(this.federatedAdapter);
   }
 
-  private async callOllama(
-    messages: GatewayMessage[],
-    model: string,
-    request: GatewayRequest,
-  ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
+  getFederatedFabricStatusLive() {
+    return buildFederatedFabricStatusLive(this.federatedAdapter);
+  }
+
+  private async callOllama(messages: GatewayMessage[], model: string, request: GatewayRequest): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
     if (isFederatedAdapterConfigured(this.federatedAdapter)) {
       return dispatchViaFederatedAdapter(this.federatedAdapter, messages, model, request);
     }
-    const ollamaBase = process.env.OLLAMA_BASE_URL;
-    if (!ollamaBase) {
-      throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
-    }
-    const client = new OpenAI({ apiKey: 'ollama', baseURL: `${ollamaBase}/v1` });
-    return this.callOpenAiCompatDirect(client, messages, model, request);
+    const baseURL = normalizeOllamaV1BaseUrl();
+    if (!baseURL) throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
+    const resolvedModel = resolveOllamaModelForDispatch(model);
+    const client = new OpenAI({ apiKey: 'ollama', baseURL });
+    return callOllamaWithToolsRetry(request, (req) => this.callOpenAiCompatDirect(client, messages, resolvedModel, req));
   }
 
   private async callOpenRouter(

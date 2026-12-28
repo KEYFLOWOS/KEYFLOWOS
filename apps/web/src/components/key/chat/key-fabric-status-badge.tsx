@@ -57,12 +57,13 @@ export function KeyFabricStatusBadge() {
   }
 
   if (status.mode === "DIRECT_OLLAMA") {
+    const modelSuffix = status.defaultOllamaModel ? ` (${status.defaultOllamaModel})` : "";
     return (
       <Badge
         color="mint"
         data-testid="key-fabric-status-badge"
-        title="Local Ollama $0 inference configured"
-        aria-label="Local Ollama zero-dollar AI configured"
+        title={`Local Ollama $0 inference configured${modelSuffix}`}
+        aria-label={`Local Ollama zero-dollar AI configured${modelSuffix}`}
         className="inline-flex items-center gap-1.5"
       >
         <Cpu className="h-3 w-3" aria-hidden="true" />

@@ -133,4 +133,48 @@ describe("KEY-HUB-UI-01 — Multi-LLM Switcher & Live Convergence Hub Drawer", (
     fireEvent.click(btn);
     expect(screen.getByText(/Tenant mode active/i)).toBeTruthy();
   });
+
+  it("discovers live installed Ollama models from /ai/fabric/status and upgrades stale llama-3.1-70b selection", async () => {
+    window.localStorage.setItem("kf_business_id", "biz_ollama_1");
+    window.sessionStorage.setItem(
+      "kf:key-hub:selected-model",
+      JSON.stringify({ provider: "ollama", modelId: "llama-3.1-70b", label: "Local Ollama" }),
+    );
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          configured: true,
+          mode: "DIRECT_OLLAMA",
+          activeLocalNodes: 1,
+          totalNodes: 1,
+          overflowPolicy: "DIRECT_SINGLE_NODE",
+          directOllamaConfigured: true,
+          installedModels: ["qwen2.5-coder:7b", "llama3.1:8b"],
+          defaultOllamaModel: "qwen2.5-coder:7b",
+          preferLocalOllama: true,
+          snapshot: null,
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+    ) as unknown as typeof fetch;
+
+    render(
+      <KeyChatProvider>
+        <KeyModelSwitcher />
+        <StoreInspector />
+      </KeyChatProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("selected-model-id").textContent).toBe("qwen2.5-coder:7b");
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Select AI model provider" }));
+    const llamaOption = screen.getByRole("option", { name: /llama3\.1:8b/i });
+    fireEvent.click(llamaOption);
+
+    expect(screen.getByTestId("selected-provider").textContent).toBe("ollama");
+    expect(screen.getByTestId("selected-model-id").textContent).toBe("llama3.1:8b");
+    window.localStorage.removeItem("kf_business_id");
+  });
 });

@@ -194,6 +194,9 @@ describe('Wave 3B: ModelGatewayService <-> FederatedInferenceAdapter & Determini
       totalNodes: 0,
       overflowPolicy: null,
       directOllamaConfigured: false,
+      installedModels: [],
+      defaultOllamaModel: null,
+      preferLocalOllama: false,
       snapshot: null,
     });
   });
