@@ -840,7 +840,7 @@ export class ModelGatewayService {
   /** RR-OPENSOURCE-PROVIDER-SPLIT: warn at most once per gateway instance when deprecated 'opensource' alias is resolved. */
   private opensourceAliasWarned = false;
 
-  private readonly admission: LlmAdmissionController;
+  private admission?: LlmAdmissionController;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -1055,7 +1055,7 @@ export class ModelGatewayService {
           llmJustification: request.llmJustification,
         });
 
-    const admissionSlot = await this.admission.acquire(request.businessId);
+    const admissionSlot = await (this.admission ??= new LlmAdmissionController()).acquire(request.businessId);
     try {
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();
@@ -1457,7 +1457,7 @@ export class ModelGatewayService {
           llmJustification: request.llmJustification,
         });
 
-    const acquired = await this.admission.acquireOrStreamError(request.businessId);
+    const acquired = await (this.admission ??= new LlmAdmissionController()).acquireOrStreamError(request.businessId);
     if (!acquired.ok) { yield acquired.errorChunk; return; }
     const admissionSlot = acquired.slot;
     try {
