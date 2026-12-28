@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "IG256-INGEST-REVIEW-R1",
- "state": "HELD",
+ "state": "DONE",
  "worker": "Claude-Gauss",
  "session": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
  "model": "claude-opus-5-6",
@@ -18,6 +18,19 @@
   "note": "",
   "atUtc": null
  },
- "history": [],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+ "history": [
+  {
+   "worker": "Claude-Gauss",
+   "session": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+   "model": "claude-opus-5-6",
+   "role": "REVIEW",
+   "token": 1,
+   "sinceUtc": "2026-12-28T05:03:19Z",
+   "endUtc": "2026-12-28T05:16:39Z",
+   "end": "DONE",
+   "note": "reviews/INGEST/REVIEW-IG256-r1-claude-opus-5-6.json pushed; PASS"
+  }
+ ],
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
+ "releasedUtc": "2026-12-28T05:16:39Z"
 }
