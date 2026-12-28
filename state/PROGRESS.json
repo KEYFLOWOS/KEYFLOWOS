@@ -8330,10 +8330,10 @@
    "openBatches": 367,
    "next": [
     "G013-LEAN-RECORD",
+    "G004-LEAN-RECORD",
     "G008-LEAN-RECORD",
     "G010-LEAN-RECORD",
-    "G001-LEAN-REVIEW-R2",
-    "G003-LEAN-REVIEW-R1"
+    "G001-LEAN-REVIEW-R2"
    ]
   }
  },

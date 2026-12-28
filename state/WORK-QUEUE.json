@@ -385,8 +385,8 @@
   "doneBatches": 20,
   "byStatusRole": {
    "READY": {
-    "RECORD": 3,
-    "REVIEW": 364,
+    "RECORD": 4,
+    "REVIEW": 363,
     "AUTHOR": 94
    }
   },
@@ -426,6 +426,37 @@
    "queuePosition": 1
   },
   {
+   "id": "G004-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G004",
+   "ids": [
+    "PW-DISC-a45d49f7c9f64065",
+    "PW-DISC-a772fe2de30f615e"
+   ],
+   "titles": [
+    "Building supplies salesperson",
+    "Debt collection officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G004-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    6,
+    "G004-LEAN-RECORD"
+   ],
+   "queuePosition": 2
+  },
+  {
    "id": "G008-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -454,7 +485,7 @@
     10,
     "G008-LEAN-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G010-LEAN-RECORD",
@@ -485,7 +516,7 @@
     12,
     "G010-LEAN-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -517,7 +548,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "G003-LEAN-REVIEW-R1",
@@ -548,38 +579,6 @@
     1,
     5,
     "G003-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 5
-  },
-  {
-   "id": "G004-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G004",
-   "ids": [
-    "PW-DISC-a45d49f7c9f64065",
-    "PW-DISC-a772fe2de30f615e"
-   ],
-   "titles": [
-    "Building supplies salesperson",
-    "Debt collection officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G004-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    6,
-    "G004-LEAN-REVIEW-R1"
    ],
    "queuePosition": 6
   },
