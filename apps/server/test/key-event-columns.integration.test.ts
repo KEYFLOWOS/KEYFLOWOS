@@ -433,7 +433,7 @@ beforeAll(async () => {
     );
     return new M.KeyCortexReasoningService(
       prisma, redis, personality, context, actions, sessions, promptContext, toolLoop, detection,
-      {} /* legacy insight */, {} /* provider selection */, structured, mood, suggestions, genomeContext, systemPrompt,
+      {} /* legacy insight */, structured, mood, suggestions, genomeContext, systemPrompt,
       {} /* interaction */, {} /* command execution */, pipeline,
       undefined, undefined, undefined, // adaptive router, AI memory, semantic memory
       undefined, undefined, undefined, undefined, undefined, // v2: connector, command, executor, context v2, insight
