@@ -21,7 +21,8 @@
   "doneBatches": 14,
   "byStatusRole": {
    "READY": {
-    "REVIEW": 3,
+    "RECORD": 1,
+    "REVIEW": 2,
     "AUTHOR": 103,
     "INGEST": 360
    },
@@ -33,6 +34,37 @@
   "globalsNotOnBranch": 719
  },
  "units": [
+  {
+   "id": "G012-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G012",
+   "ids": [
+    "PW-DISC-9c0dbd8d86f7b386",
+    "PW-DISC-4978726ccd44a4d1"
+   ],
+   "titles": [
+    "Student services adviser",
+    "Dental therapist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G012-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    2,
+    "G012-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "G011-LEAN-REVIEW-R1",
    "class": "lean-global",
@@ -62,38 +94,6 @@
     1,
     1,
     "G011-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 1
-  },
-  {
-   "id": "G012-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G012",
-   "ids": [
-    "PW-DISC-9c0dbd8d86f7b386",
-    "PW-DISC-4978726ccd44a4d1"
-   ],
-   "titles": [
-    "Student services adviser",
-    "Dental therapist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G012-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    2,
-    "G012-LEAN-REVIEW-R1"
    ],
    "queuePosition": 2
   },
