@@ -181,6 +181,8 @@ export const LEDGERS = [
   { name: 'arch.key_cortex_large_file_lines', file: 'apps/server/src/core/config/key-cortex-size-ratchet.spec.ts', constant: 'KEY_CORTEX_LARGE_FILE_CEILINGS', kind: 'record-sum', direction: 'shrink' },
   // RR-WEB-CLIENT-RATCHET (D-261/D-262): shrink-only allow-list of web files importing monolithic lib/client.ts.
   { name: 'web.lib_client_importers', file: 'apps/web/src/__tests__/lib-client-importers.census.test.ts', constant: 'LIB_CLIENT_IMPORTERS_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  // RR-MODEL-SELECTION-ONE-SEAM: shrink-only provider model-id literal allowlist outside canonical gateway seam.
+  { name: 'ai.model_id_literal_allowlist', file: 'apps/server/src/modules/ai/model-id-census.spec.ts', constant: 'MODEL_ID_LITERAL_ALLOWLIST', kind: 'strings', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

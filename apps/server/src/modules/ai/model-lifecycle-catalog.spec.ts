@@ -5,7 +5,6 @@
  *   - PROVIDER_DEFAULT_MODEL (model-gateway.service.ts)
  *   - DEFAULT_ROUTING_TABLE (model-gateway.service.ts)
  *   - TOKEN_COST_PER_1K (llm-cost.service.ts)
- *   - KeyCortexProviderSelectionService (key-cortex-provider-selection.service.ts)
  * must have a valid entry in MODEL_LIFECYCLE_CATALOG, and no default routed
  * model may have status 'retired'.
  *
@@ -116,46 +115,6 @@ function extractDefaultRoutingTableModels(): ProviderModelPair[] {
   return pairs;
 }
 
-function extractProviderSelectionModels(): ProviderModelPair[] {
-  const src = readFileSync(
-    join(__dirname, '../key-cortex/key-cortex-provider-selection.service.ts'),
-    'utf8',
-  );
-  const seen = new Set<string>();
-  const pairs: ProviderModelPair[] = [];
-
-  const mapStart = src.indexOf('const modelMap');
-  if (mapStart !== -1) {
-    const mapEnd = src.indexOf('};', mapStart);
-    const mapBlock = src.slice(mapStart, mapEnd);
-    for (const m of mapBlock.matchAll(/([a-z]+):\s*'([^']+)'/g)) {
-      const key = pairKey(m[1], m[2]);
-      if (!seen.has(key)) {
-        seen.add(key);
-        pairs.push({
-          provider: m[1],
-          modelId: m[2],
-          origin: 'key-cortex-provider-selection.service.ts',
-        });
-      }
-    }
-  }
-
-  for (const m of src.matchAll(/provider:\s*'([^']+)',\s*model:\s*'([^']+)'/g)) {
-    const key = pairKey(m[1], m[2]);
-    if (!seen.has(key)) {
-      seen.add(key);
-      pairs.push({
-        provider: m[1],
-        modelId: m[2],
-        origin: 'key-cortex-provider-selection.service.ts',
-      });
-    }
-  }
-
-  return pairs;
-}
-
 function findMissingFromCatalog(
   pairs: readonly ProviderModelPair[],
   catalog: readonly CatalogEntry[],
@@ -177,14 +136,13 @@ function findRetiredDefaults(
 }
 
 describe('model lifecycle catalog census (RR-MODEL-LIFECYCLE-GUARD)', () => {
-  it('extracts models from all four sources — census is not vacuous', () => {
+  it('extracts models from all three live sources — census is not vacuous', () => {
     expect(extractProviderDefaultModels().length).toBeGreaterThanOrEqual(5);
     expect(extractDefaultRoutingTableModels().length).toBeGreaterThanOrEqual(5);
     expect(Object.keys(TOKEN_COST_PER_1K).length).toBeGreaterThanOrEqual(10);
-    expect(extractProviderSelectionModels().length).toBeGreaterThanOrEqual(6);
   });
 
-  it('every routed model id has a catalog entry across PROVIDER_DEFAULT_MODEL, DEFAULT_ROUTING_TABLE, key-cortex-provider-selection, and TOKEN_COST_PER_1K', async () => {
+  it('every routed model id has a catalog entry across PROVIDER_DEFAULT_MODEL, DEFAULT_ROUTING_TABLE, and TOKEN_COST_PER_1K', async () => {
     const mod = await loadCatalogModule();
     expect(mod, 'apps/server/src/modules/ai/model-lifecycle-catalog.ts must exist').not.toBeNull();
     const catalog = mod!.MODEL_LIFECYCLE_CATALOG;
@@ -192,13 +150,12 @@ describe('model lifecycle catalog census (RR-MODEL-LIFECYCLE-GUARD)', () => {
     const allPairs = [
       ...extractProviderDefaultModels(),
       ...extractDefaultRoutingTableModels(),
-      ...extractProviderSelectionModels(),
     ];
 
     const missingPairs = findMissingFromCatalog(allPairs, catalog);
     expect(
       missingPairs,
-      'every (provider, modelId) in PROVIDER_DEFAULT_MODEL, DEFAULT_ROUTING_TABLE, and key-cortex-provider-selection must be in MODEL_LIFECYCLE_CATALOG',
+      'every (provider, modelId) in PROVIDER_DEFAULT_MODEL and DEFAULT_ROUTING_TABLE must be in MODEL_LIFECYCLE_CATALOG',
     ).toEqual([]);
 
     const catalogModelIds = new Set(catalog.map((e) => e.modelId));
@@ -217,7 +174,6 @@ describe('model lifecycle catalog census (RR-MODEL-LIFECYCLE-GUARD)', () => {
     const allDefaults = [
       ...extractProviderDefaultModels(),
       ...extractDefaultRoutingTableModels(),
-      ...extractProviderSelectionModels(),
     ];
 
     const retiredDefaults = findRetiredDefaults(allDefaults, catalog);
@@ -234,7 +190,6 @@ describe('model lifecycle catalog census (RR-MODEL-LIFECYCLE-GUARD)', () => {
     const allDefaults = [
       ...extractProviderDefaultModels(),
       ...extractDefaultRoutingTableModels(),
-      ...extractProviderSelectionModels(),
     ];
 
     const fixtureCatalog: CatalogEntry[] = mod!.MODEL_LIFECYCLE_CATALOG.map((entry) =>

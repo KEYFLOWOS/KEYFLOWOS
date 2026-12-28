@@ -8,7 +8,6 @@ import {
 } from '@nestjs/common';
 import {
   GatewayMessage,
-  AiPreferences,
   TaskCategory,
 } from '../ai/model-gateway.service';
 import { AiMemoryService } from '../ai/ai-memory.service';
@@ -21,7 +20,6 @@ import {
   CortexStreamChunk,
   CortexSession,
   CortexContextSnapshot,
-  CortexProvider,
   CortexMood,
   CortexInsight,
   CortexProfitOpportunity,
@@ -40,7 +38,6 @@ import { KeyCortexPromptContextService } from './key-cortex-prompt-context.servi
 import { KeyCortexToolLoopService } from './key-cortex-tool-loop.service';
 import { KeyCortexActionDetectionService } from './key-cortex-action-detection.service';
 import { KeyCortexLegacyInsightService } from './key-cortex-legacy-insight.service';
-import { KeyCortexProviderSelectionService } from './key-cortex-provider-selection.service';
 import {
   KeyCortexStructuredOutputService,
   ParsedStructuredCortexResponse,
@@ -107,7 +104,6 @@ export class KeyCortexReasoningService {
     private readonly toolLoopService: KeyCortexToolLoopService,
     private readonly actionDetectionService: KeyCortexActionDetectionService,
     private readonly legacyInsightService: KeyCortexLegacyInsightService,
-    private readonly providerSelectionService: KeyCortexProviderSelectionService,
     private readonly structuredOutputService: KeyCortexStructuredOutputService,
     private readonly moodDetectionService: KeyCortexMoodDetectionService,
     private readonly suggestionService: KeyCortexSuggestionService,
@@ -257,16 +253,6 @@ export class KeyCortexReasoningService {
     businessId: string,
   ): Promise<CortexProfitOpportunity[]> {
     return this.legacyInsightService.findProfitOpportunities(businessId);
-  }
-
-  /**
-   * Select the optimal AI provider based on query characteristics and preferences.
-   */
-  async selectProvider(
-    query: CortexQuery,
-    preferences: AiPreferences,
-  ): Promise<{ provider: CortexProvider; model: string }> {
-    return this.providerSelectionService.selectProvider(query, preferences);
   }
 
   // ==========================================================================
