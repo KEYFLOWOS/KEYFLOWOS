@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G006",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a9b92097dfe568d6-G006r1.json",
+  "sha256": "e8b23d4896b8847e9cba34d8bc779100ee1bae0d4b96e2646dc646ebd642fe8d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: sha256 of the payload; lean_check LEAN_OK on the pinned O*NET 31.0 CSVs and lane_check LANE_OK; a script matched each cited task row (statement, id, type, IM rating) and tool row; every path:line cite exists on main af6bc72db and its cited line was read. Tool rows come from 13-1081.00, 13-1081.02 and 43-5011.01, as toolsNote says. Spot checks: cost-profile web save posts to a path where the commerce controller has only GET and PATCH; customs-tab.tsx is imported by no page; the 22 tasks of 13-1081.00.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "8949 is rated missing where certified 13-1081.00 rates partial; the reason (redesign is analysis under LC-D64, cost reports counted once under 8940) is stated and consistent.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "revenue write for this role also opens payments and refunds; the roleAccess entry says the owner may keep those back, but per-module levels cannot separate them.",
+   "fix": "None for this dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:04:08Z"
+}

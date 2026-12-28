@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G006",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a8507566c58cb8ad-G006r1.json",
+  "sha256": "4bb03f36a14ed43b14af1b8ae7369d370adb3c0d9c57029080c7277f4dd4ed8d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: sha256 of the payload; lean_check LEAN_OK on the pinned O*NET 31.0 CSVs and lane_check LANE_OK; a script matched each cited task row (statement, id, type, IM rating) and tool row; every path:line cite exists on main af6bc72db and its cited line was read. Spot checks: team invite and remove at team write, permission change at team admin, removal deletes the membership, leave request needs operations write, documents writes gated by operations.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "18871 and 8949-type ratings: missing under LC-D64 is consistent with the split rule (no v1 page keeps the scored list, recommendation or decision); it differs from certified 13-1071.00, which the dossier states.",
+   "fix": "None for this dossier."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess grants the HR role revenue write only so the counted email rows work (commerce.controller.ts:1590); this also opens invoices and payments. The dossier says so. It is a product scope gap (no email send without revenue write), not a wrong fact.",
+   "fix": "Consider a follow-up row for sending contact email without revenue write."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:04:08Z"
+}
