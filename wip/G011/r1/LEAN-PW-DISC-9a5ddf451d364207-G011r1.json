@@ -1,0 +1,478 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G011r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G011",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9a5ddf451d364207",
+ "title": "Patient access officer",
+ "globalLabel": {
+  "id": "PW-DISC-9a5ddf451d364207",
+  "title": "Patient access officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3997 (canonicalCandidate 43-4171.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-4171.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 89.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1453"
+ },
+ "derivedFrom": "New dossier. Compared with, and where the task is the same rated as, the certified 43-4111.00 (L019c2, rows 2633 and 2630) and 29-2099.08 (L104c2, rows 17669 and 17667); every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (fetched by the atlas fetch script, which printed ONET31 OK 55033fc6...); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:668; the 18 tasks of 43-4171.00 are task_statements.csv:12905-12922",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1 (committed 2026-12-27T19:19:43Z); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "scopeStatement": "Rated for the officer who registers patients at a private hospital or clinic in Trinidad and Tobago: takes identity, contact and payer details, checks insurance cover before the visit, collects what the patient owes and gets the patient to the right place. It differs from a receptionist (the anchor) by the registration and insurance work, carried by the label-specific duties. By owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). So the hospital's clinical or patient-administration application stays the record of identity, history and admission; KEYFLOW can hold the contact, the appointment, the invoice and the payment. Whether medical sign-ups are held back is open owner question OQ-A2-02 (docs/reconstruction/WORK-LEDGER.json:9457).",
+ "coreDuties": [
+  {
+   "id": "744",
+   "duty": "Operate telephone switchboard to answer, screen, or forward calls, providing information, taking messages, or scheduling appointments.",
+   "taskType": "Core",
+   "importance": 4.74,
+   "rows": [
+    "task_statements.csv:12905",
+    "task_ratings.csv:112968"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "747",
+   "duty": "Greet persons entering establishment, determine nature and purpose of visit, and direct or escort them to specific destinations.",
+   "taskType": "Core",
+   "importance": 4.69,
+   "rows": [
+    "task_statements.csv:12906",
+    "task_ratings.csv:112977"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "745",
+   "duty": "Receive payment and record receipts for services.",
+   "taskType": "Core",
+   "importance": 4.64,
+   "rows": [
+    "task_statements.csv:12907",
+    "task_ratings.csv:112986"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "751",
+   "duty": "Schedule appointments and maintain and update appointment calendars.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12908",
+    "task_ratings.csv:112995"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "750",
+   "duty": "Transmit information or documents to customers, using computer, mail, or facsimile machine.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:12909",
+    "task_ratings.csv:113004"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "748",
+   "duty": "Hear and resolve complaints from customers or the public.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:12910",
+    "task_ratings.csv:113013"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "749",
+   "duty": "File and maintain records.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:12911",
+    "task_ratings.csv:113022"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "753",
+   "duty": "Provide information about establishment, such as location of departments or offices, employees within the organization, or services provided.",
+   "taskType": "Core",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:12912",
+    "task_ratings.csv:113031"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "L-780",
+   "duty": "Interview patients to complete documents, case histories, or forms, such as intake or insurance forms.",
+   "taskType": "Core",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:13201",
+    "task_ratings.csv:115632"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6013.00 Medical Secretaries and Administrative Assistants, task 780, statement copied exactly (task_statements.csv:13201; importance and type are that occupation's). The intake interview is what separates this label from a receptionist."
+  },
+  {
+   "id": "L-2633",
+   "duty": "Ensure payment for services by verifying benefits with the person's insurance provider or working out financing options.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:12788",
+    "task_ratings.csv:111915"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4111.00 Interviewers, Except Eligibility and Loan, task 2633, statement copied exactly (task_statements.csv:12788; importance and type are that occupation's). Insurance verification before the visit is the label's defining duty."
+  },
+  {
+   "id": "L-2630",
+   "duty": "Review data obtained from interview for completeness and accuracy.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12790",
+    "task_ratings.csv:111933"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4111.00 Interviewers, Except Eligibility and Loan, task 2630, statement copied exactly (task_statements.csv:12790; importance and type are that occupation's). A registration is checked for completeness before the patient is admitted."
+  },
+  {
+   "id": "L-788",
+   "duty": "Complete insurance or other claim forms.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:13196",
+    "task_ratings.csv:115587"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6013.00 Medical Secretaries and Administrative Assistants, task 788, statement copied exactly (task_statements.csv:13196; importance and type are that occupation's). The insurer's form is completed from the registration."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: the eight 43-4171.00 Core tasks with importance above 4.0. Left out: Core tasks 746 (3.97, general clerical support), 755 (mail) and 762 (tidying the lobby), and the seven Supplemental tasks. Label-specific: four tasks of two related O*NET occupations, copied exactly; Patient Access Representative and Patient Registrar are job titles O*NET files under 29-2099.08 (job_titles.csv:18068, 18078), whose own tasks do not state registration or insurance checks, so these are the author's choice of source.",
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Appointment scheduling software",
+   "row": "software_skills.csv:27468"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Claim processing system software",
+   "row": "software_skills.csv:27473"
+  },
+  {
+   "category": "Medical software",
+   "example": "Electronic health record EHR software",
+   "row": "software_skills.csv:27478"
+  },
+  {
+   "category": "Medical software",
+   "example": "GE Healthcare Centricity EMR",
+   "row": "software_skills.csv:27482"
+  },
+  {
+   "category": "Billing and invoicing software",
+   "example": "Billing software",
+   "row": "software_skills.csv:27470"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Data entry software",
+   "row": "software_skills.csv:27475"
+  },
+  {
+   "category": "Medical software",
+   "example": "Medical procedure coding software",
+   "row": "software_skills.csv:27493"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:27479"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27497"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27495"
+  }
+ ],
+ "toolsNote": "10 of the 39 rows at software_skills.csv:27466-27504. The EHR and coding rows are the clinical side that D-395 and D-396 (1) keep outside KEYFLOW; scheduling, billing and email are where KEYFLOW overlaps.",
+ "records": [
+  {
+   "name": "Patient registration (non-clinical)",
+   "fields": [
+    "full name and preferred name",
+    "date of birth or age group",
+    "phone, email and address",
+    "next of kin or booking contact",
+    "payer (self, insurer, employer, government scheme)",
+    "identity document seen (yes or no) and by whom",
+    "registered by and date",
+    "complete or items still missing"
+   ],
+   "basis": "tasks 780, 2630; product: Contact (packages/db/prisma/schema.prisma:2525) and typed custom fields (packages/db/prisma/schema.prisma:2708); field list is author judgement"
+  },
+  {
+   "name": "Insurance check",
+   "fields": [
+    "insurer and plan",
+    "member number",
+    "service checked",
+    "cover confirmed, refused or pending",
+    "pre-authorisation reference",
+    "patient share expected",
+    "checked with, by and on"
+   ],
+   "basis": "task 2633; no product record; field list is author judgement"
+  },
+  {
+   "name": "Appointment",
+   "fields": [
+    "patient",
+    "service",
+    "clinician or room",
+    "date and time",
+    "status",
+    "reason in non-clinical words"
+   ],
+   "basis": "task 751; product: Booking (packages/db/prisma/schema.prisma:3890)"
+  },
+  {
+   "name": "Payment and receipt",
+   "fields": [
+    "invoice",
+    "amount and currency",
+    "method and reference",
+    "received by",
+    "receipt sent"
+   ],
+   "basis": "task 745; product: Invoice (packages/db/prisma/schema.prisma:3627) and its payments"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Greet the patient and find out why they have come",
+   "duty": "747",
+   "decision": {
+    "question": "Is the patient expected?",
+    "branches": [
+     "yes: open the appointment",
+     "no: offer the next appointment (751)",
+     "needs urgent care: send them to clinical staff at once and register later"
+    ]
+   }
+  },
+  {
+   "step": "Interview the patient and take registration and payer details",
+   "duty": "L-780"
+  },
+  {
+   "step": "Check the registration for gaps and for an existing record",
+   "duty": "L-2630",
+   "decision": {
+    "question": "Is it complete and not a duplicate?",
+    "branches": [
+     "yes: go on",
+     "items missing: ask again or list what is outstanding",
+     "already registered: update the existing record"
+    ]
+   }
+  },
+  {
+   "step": "Verify cover with the insurer, or agree how the patient will pay",
+   "duty": "L-2633",
+   "decision": {
+    "question": "Is the service covered?",
+    "branches": [
+     "covered: record the reference and the patient share",
+     "partly or not covered: tell the patient the cost before the service",
+     "no answer yet: ask the supervisor whether to proceed"
+    ]
+   }
+  },
+  {
+   "step": "Complete the insurer's form",
+   "duty": "L-788"
+  },
+  {
+   "step": "Take the payment due and give a receipt",
+   "duty": "745"
+  },
+  {
+   "step": "Direct the patient to the department",
+   "duty": "747"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what a private facility must record at registration, any identity-document rule, consent for sharing details with an insurer, how long registrations must be kept and how far data protection law is in force were not checked against a primary source, so nothing is stated. The product's checklist is about the business only, with a generic licence item when the business is flagged regulated (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "744",
+   "status": "partial",
+   "product": "the scheduling part is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207); a message for a colleague can be a contact task with an assignee (apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3314) or a note (apps/server/src/modules/crm/crm.controller.ts:1056) at crm write, and both need a contact. Not held: a message for a caller who is not a contact, and a logged call: the log-communication route exists (apps/server/src/modules/crm/crm.controller.ts:1692) but no web page calls its client function; the AI phone receptionist (packages/shared/src/v1-modules.ts:864) and Call tasks (packages/shared/src/v1-modules.ts:180) are deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted. Operating the switchboard is outside the product",
+   "followUp": "L009 draft FU-ATLAS-PHONE-MESSAGE and L005 draft FU-ATLAS-INTERACTION-LOG; referenced."
+  },
+  {
+   "duty": "747",
+   "status": "missing",
+   "product": "greeting and escorting are done in person. A booking has no arrived state: its statuses are pending, confirmed, cancelled, completed, no-show and unconfirmed (packages/db/prisma/schema.prisma:43), so nothing records that a patient is waiting",
+   "followUp": "L009 draft FU-ATLAS-VISITOR-LOG; referenced. No new draft."
+  },
+  {
+   "duty": "745",
+   "status": "covered",
+   "product": "an invoice is raised at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) and the payment recorded against it at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029) from the Record Payment form (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:607) with cash, bank transfer, cheque, card and other methods (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:869), a reference and notes; the member who recorded it is kept (apps/server/src/modules/commerce/commerce.service.ts:4122); a receipt is sent again by email (apps/server/src/modules/commerce/commerce.controller.ts:1862) or shared as a link (apps/server/src/modules/commerce/commerce.controller.ts:2336). Splitting a charge with an insurer is a different duty (L-2633)"
+  },
+  {
+   "duty": "751",
+   "status": "covered",
+   "product": "appointments are bookings on the v1 Bookings page (apps/web/src/lib/nav-config.ts:232), created (apps/server/src/modules/bookings/bookings.controller.ts:207), rescheduled (apps/server/src/modules/bookings/bookings.controller.ts:161) and given a status (apps/server/src/modules/bookings/bookings.controller.ts:140) at bookings write, against each staff member's availability (apps/server/src/modules/bookings/bookings.controller.ts:597); a booking keeps contact, service, staff member, times and notes (packages/db/prisma/schema.prisma:3890). The waitlist tab is deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted (packages/shared/src/v1-modules.ts:244)"
+  },
+  {
+   "duty": "750",
+   "status": "partial",
+   "product": "an email goes to a contact through the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), carrying to, subject and body only, so no file is attached; an invoice is emailed by its own route (apps/server/src/modules/commerce/commerce.controller.ts:1783). Not held: sending a form or leaflet as an attachment, and a record of what was sent by post or fax. Medical documents stay out by ruling",
+   "followUp": "L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; referenced. Medical documents: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "748",
+   "status": "partial",
+   "product": "a complaint can be written as a note (apps/server/src/modules/crm/crm.controller.ts:1056) and handed to a named member as a task with a due date (apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3314) at crm write. Not held: a complaint with category, status, outcome and response time; Helpdesk is deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG and planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo); referenced."
+  },
+  {
+   "duty": "749",
+   "status": "partial",
+   "product": "the contact (apps/server/src/modules/crm/crm.controller.ts:617), its notes (apps/server/src/modules/crm/crm.controller.ts:1056), bookings, invoices and payments are kept and searchable at crm read (apps/server/src/modules/crm/crm.controller.ts:524) and open on the contact page (apps/web/src/app/app/crm/contacts/[contactId]/page.tsx:40). Not held: filed documents against the patient, which for medical documents is by ruling; in a workspace in non-PHI mode (apps/server/src/core/capabilities/non-phi-boundary.service.ts:70) a contact (apps/server/src/modules/crm/crm.service.ts:867) or note (apps/server/src/modules/crm/crm-timeline.service.ts:404) that carries a listed clinical field or marker (packages/shared/src/capabilities/non-phi-guard.ts:60) is refused",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING for non-medical papers; referenced. Medical records: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "753",
+   "status": "partial",
+   "product": "services with prices and durations are read by any bookings reader (apps/server/src/modules/bookings/bookings.controller.ts:454), and staff are listed on the Bookings page. Not held: departments, their locations and opening hours as something the officer can look up; the org chart is deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted (packages/shared/src/v1-modules.ts:472)",
+   "followUp": "The org chart returns with its module (D-152), not drafted. Policies and leaflets as versioned documents: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo); referenced."
+  },
+  {
+   "duty": "L-780",
+   "status": "partial",
+   "product": "the officer types name, phone, email, address and age group into a contact (apps/server/src/modules/crm/crm.controller.ts:617), and any other non-clinical answer into a typed custom field the business defines (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) and the contact form shows (apps/web/src/components/contacts/contact-custom-fields.tsx:153; packages/db/prisma/schema.prisma:2732), at crm write. Not held: an intake form with ordered questions and a dated, signed set of answers per visit; lead forms sit in Marketing, which is deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted (packages/shared/src/v1-modules.ts:728); case histories are clinical and stay out",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; referenced. Public intake that refuses health detail: planned KP2-HEALTH-INTAKE-BAR-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14213, todo) and KP2-HEALTH-INTAKE-BAR-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:14249, todo). Case histories: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "L-2633",
+   "status": "partial",
+   "product": "a patient share can be worked out, not kept: Settings > Compliance (apps/web/src/lib/nav-config.ts:292) has a split-payer calculator (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:796) that takes a total, a coverage percentage, a deductible and a cap, calls a compute-only route at revenue read (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:265) and shows the two shares; it saves nothing and is linked to no invoice or contact. A split rule can be stored through an owner-only route (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:385) that no web page calls. The patient's own share can then be invoiced and paid (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: the patient's insurer, member number, the check itself with its result, date and pre-authorisation reference; the schema's insurance fields describe the business's own cover (packages/db/prisma/schema.prisma:6538); an invoice names one contact (packages/db/prisma/schema.prisma:3627)",
+   "followUp": "Planned: MD-REV-INSURANCE-CLAIMS-DESIGN (docs/reconstruction/PROGRAMME-PLAN-001.json:17022, todo) (member number, pre-authorisation reference), MD-REV-INSURANCE-CLAIMS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17054, todo), MD-REV-SPLIT-BILLING-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:16992, todo) and MD-PARTY-ROLES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:16748, todo). L019 already proposed the check of benefits before the service to the design packet; paying over time is L002 draft FU-ATLAS-INSTALMENT-PLAN. All referenced, none drafted again."
+  },
+  {
+   "duty": "L-2630",
+   "status": "partial",
+   "product": "the Data quality page (apps/web/src/lib/nav-config.ts:206) lists contacts with a missing required detail, a bad email or a bad phone (apps/web/src/app/app/crm/data-quality/page.tsx:40); the Duplicates page (apps/web/src/lib/nav-config.ts:207) finds the same person entered twice, and a merge is a crm write (apps/server/src/modules/crm/crm.controller.ts:827). A required custom field shows an asterisk on the form (apps/web/src/components/contacts/contact-custom-fields.tsx:153). Not held: a registration marked complete, with who checked it and what is outstanding",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE (completeness check and a reviewed mark per response); referenced."
+  },
+  {
+   "duty": "L-788",
+   "status": "missing",
+   "product": "no insurance or claim form exists: a search of the Prisma schema for insurer, eligibility, member number and policy number finds no field, and the business's own cover (packages/db/prisma/schema.prisma:6538) is unrelated",
+   "followUp": "Planned: MD-REV-INSURANCE-CLAIMS-DESIGN (docs/reconstruction/PROGRAMME-PLAN-001.json:17022, todo) and MD-REV-INSURANCE-CLAIMS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17054, todo), a financial claim with no clinical content; clinical codes come from the clinical application. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Patient access officer",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 751 (apps/server/src/modules/bookings/bookings.controller.ts:207); given by the Front desk preset (apps/web/src/app/app/settings/team/page.tsx:25)"
+  },
+  {
+   "role": "Patient access officer",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 780, 2630, 748: contacts, notes, tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056); the Front desk preset gives crm the Staff level, which is read (apps/web/src/app/app/settings/team/page.tsx:28; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a per-member change"
+  },
+  {
+   "role": "Patient access officer",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 745 (apps/server/src/modules/commerce/commerce.controller.ts:2029) and email (750); it also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the role needs (FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874)); author judgement"
+  },
+  {
+   "role": "Patient access officer",
+   "module": "settings",
+   "access": "none",
+   "why": "the split-payer calculator sits under Settings, so this role would not reach it; giving settings access for one calculator is not advised; author judgement"
+  },
+  {
+   "role": "Patient access officer",
+   "module": "ai",
+   "access": "none",
+   "why": "KEY for a medical business is open owner question OQ-A2-07 (docs/reconstruction/WORK-LEDGER.json:9497)"
+  },
+  {
+   "role": "Patient access supervisor",
+   "module": "crm",
+   "access": "write",
+   "why": "reviews registrations and merges duplicates"
+  },
+  {
+   "role": "Patient access supervisor",
+   "module": "revenue",
+   "access": "write",
+   "why": "refunds and discounts at the desk"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The split between officer and supervisor is author judgement, not an O*NET or product fact.",
+ "approvals": [
+  {
+   "decision": "See a patient before the insurer has confirmed cover",
+   "approverRole": "Patient access supervisor or duty manager",
+   "moneyLimit": null,
+   "product": "none; no insurance check is recorded"
+  },
+  {
+   "decision": "Refund or waive a charge at the desk",
+   "approverRole": "Patient access supervisor or finance manager",
+   "moneyLimit": null,
+   "product": "a refund request can be filed (apps/server/src/modules/approvals/approval-request.service.ts:25) and approved (apps/server/src/modules/approvals/approval.controller.ts:134), but any revenue writer can refund without one (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement. Urgent care is never held for a payment or cover decision in this journey; the legal position is not stated.",
+ "ownedEvents": [
+  "booking.",
+  "contact."
+ ],
+ "ownedEventsNote": "Emitted on main and passed by the emitter bridge: booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953; apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29) and contact.created (apps/server/src/modules/crm/crm.service.ts:1005; apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:31). Ownership is author judgement, shared with the front desk. The router has a medical receptionist and biller hint (apps/server/src/modules/flow-signal/flow-router.service.ts:77) for appointment., claim. and coding., and invoice. goes to accounts receivable (apps/server/src/modules/flow-signal/flow-router.service.ts:27).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether this role needs registration or certification in Trinidad and Tobago."
+ },
+ "productGapsNote": "2 covered (745, 751); 8 partial (744, 750, 748, 749, 753, L-780, L-2633, L-2630); 2 missing (747, L-788). Rating rule: partial only where a page a user can reach does part of the duty itself. Certified siblings followed: 43-4111.00 rows 2633 and 2630 (partial), 29-2099.08 row 17669 (partial).",
+ "timing": {
+  "builtUtc": "2026-12-28T03:32:41Z",
+  "note": "one shared product survey for both G011 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,422 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G011r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G011",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9364b087b54be753",
+ "title": "Hospital pharmacy assistant",
+ "globalLabel": {
+  "id": "PW-DISC-9364b087b54be753",
+  "title": "Hospital pharmacy assistant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3692 (canonicalCandidate 29-2052.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "29-2052.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 65.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1420"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 29-2052.00 (L065c2) and 31-9095.00 (L079c2); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (fetched by the atlas fetch script, which printed ONET31 OK 55033fc6...); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:489; the 21 tasks of 29-2052.00 are task_statements.csv:9663-9683",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1 (committed 2026-12-27T19:19:43Z); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "scopeStatement": "Rated for an assistant in the pharmacy of a private hospital in Trinidad and Tobago, working under a pharmacist: receives and stores stock, tops up ward and theatre stock, carries supplies to the wards, keeps the area clean and prepares packs. Unlike the community pharmacy of the certified technician and aide dossiers there is little counter selling, so till work is left out. By owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); what a pharmacy front office may hold is open owner question OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489). So prescriptions, patient medication and dispensing stay in the hospital's dispensing system and no feature for them is proposed. What KEYFLOW can hold is stock by location, supplier bills and staff messages. A ward needs its own stock location: the Free plan allows one (apps/server/src/modules/subscriptions/plans.ts:364) and the next plan three (apps/server/src/modules/subscriptions/plans.ts:412).",
+ "coreDuties": [
+  {
+   "id": "1939",
+   "duty": "Receive written prescription or refill requests and verify that information is complete and accurate.",
+   "taskType": "Core",
+   "importance": 4.86,
+   "rows": [
+    "task_statements.csv:9663",
+    "task_ratings.csv:84141"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "1940",
+   "duty": "Maintain proper storage and security conditions for drugs.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:9666",
+    "task_ratings.csv:84168"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "18545",
+   "duty": "Receive and store incoming supplies, verify quantities against invoices, check for outdated medications in current inventory, and inform supervisors of stock needs and shortages.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:9667",
+    "task_ratings.csv:84177"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "1941",
+   "duty": "Answer telephones, responding to questions or requests.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:9668",
+    "task_ratings.csv:84186"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "1947",
+   "duty": "Order, label, and count stock of medications, chemicals, or supplies and enter inventory data into computer.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:9673",
+    "task_ratings.csv:84231"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "1945",
+   "duty": "Clean and help maintain equipment or work areas and sterilize glassware, according to prescribed methods.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:9674",
+    "task_ratings.csv:84240"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "18544",
+   "duty": "Prepack bulk medicines, fill bottles with prescribed medications, and type and affix labels.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:9675",
+    "task_ratings.csv:84249"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "1956",
+   "duty": "Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery.",
+   "taskType": "Supplemental",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:9681",
+    "task_ratings.csv:84303"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "1955",
+   "duty": "Compute charges for medication or equipment dispensed to hospital patients and enter data in computer.",
+   "taskType": "Supplemental",
+   "importance": 4.71,
+   "rows": [
+    "task_statements.csv:9676",
+    "task_ratings.csv:84258"
+   ],
+   "anchor": "29-2052.00"
+  },
+  {
+   "id": "L-2053",
+   "duty": "Restock storage areas, replenishing items on shelves.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:10302",
+    "task_ratings.csv:89748"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 31-9095.00 Pharmacy Aides, task 2053, statement copied exactly (task_statements.csv:10302; importance and type are that occupation's). Topping up ward and pharmacy storage is assistant work that the technician anchor does not state."
+  },
+  {
+   "id": "L-2049",
+   "duty": "Unpack, sort, count, and label incoming merchandise, including items requiring special handling or refrigeration.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:10304",
+    "task_ratings.csv:89766"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 31-9095.00 Pharmacy Aides, task 2049, statement copied exactly (task_statements.csv:10304; importance and type are that occupation's). Unpacking and sorting deliveries, including refrigerated items, is assistant work that the technician anchor states only as receiving and storing."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: seven of the 13 Core tasks, plus Supplemental 1956 (delivery to nursing stations, 4.36) and 1955 (charges for hospital patients) because they are the hospital part of the occupation. Left out Core tasks: 23924 and 1946 (prescription entry and medication profiles, same ruling as 1939), 1943 and 1954 (counter customers and tills, community pharmacy), 1944 (pricing filled prescriptions) and 1953 (mixing preparations); the certified 29-2052.00 dossier rates all six. Left out Supplemental: 1952, 1949, 18546, 1951, 1958 and 1957. Label-specific: two 31-9095.00 tasks copied exactly; O*NET files the title Pharmacy Assistant there (job_titles.csv:18623). Its task 2062 (delivery to treatment areas) repeats 1956 and is not counted twice.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Pyxis MedStation software",
+   "row": "software_skills.csv:23898"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Pharmacy management software",
+   "row": "software_skills.csv:23896"
+  },
+  {
+   "category": "Label making software",
+   "example": "Label-making software",
+   "row": "software_skills.csv:23884"
+  },
+  {
+   "category": "Billing and invoicing software",
+   "example": "Billing and reimbursement software",
+   "row": "software_skills.csv:23880"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:23888"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:23890"
+  }
+ ],
+ "toolsNote": "6 of the 20 rows at software_skills.csv:23879-23898. The ward cabinet and pharmacy management rows are dispensing systems, which D-396 (1) leaves outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Stock by location",
+   "fields": [
+    "product, strength and pack size",
+    "location (pharmacy store, fridge, ward, theatre)",
+    "quantity",
+    "level to top up to",
+    "batch number and expiry",
+    "storage condition"
+   ],
+   "basis": "tasks 1940, 1947, 2053; product: InventoryStock (packages/db/prisma/schema.prisma:5889) and Warehouse (packages/db/prisma/schema.prisma:5866), with no batch, expiry or storage-condition field"
+  },
+  {
+   "name": "Ward top-up",
+   "fields": [
+    "ward",
+    "items and quantities asked for",
+    "items and quantities supplied",
+    "supplied by and time",
+    "received by on the ward",
+    "shortages"
+   ],
+   "basis": "tasks 1956, 2053; product: two stock movements (packages/db/prisma/schema.prisma:5911) from a transfer; received-by is not held"
+  },
+  {
+   "name": "Delivery check",
+   "fields": [
+    "supplier and invoice number",
+    "items and quantities received",
+    "short or damaged items",
+    "batch and expiry",
+    "refrigerated items put away by and at"
+   ],
+   "basis": "tasks 18545, 2049; product: supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30) and stock records"
+  },
+  {
+   "name": "Cleaning and fridge check",
+   "fields": [
+    "area or equipment",
+    "date and time",
+    "temperature where it applies",
+    "done by",
+    "checked by"
+   ],
+   "basis": "tasks 1945, 1940; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Unpack the delivery and count it against the supplier's invoice",
+   "duty": "18545",
+   "decision": {
+    "question": "Do the items and quantities agree?",
+    "branches": [
+     "yes: put away",
+     "short or damaged: tell the pharmacist and the supplier",
+     "near or past expiry: set aside for the pharmacist"
+    ]
+   }
+  },
+  {
+   "step": "Put refrigerated items away first, then the rest by location",
+   "duty": "L-2049"
+  },
+  {
+   "step": "Enter the stock received",
+   "duty": "1947"
+  },
+  {
+   "step": "Check ward stock against its level and pick the top-up",
+   "duty": "L-2053",
+   "decision": {
+    "question": "Is there enough in the pharmacy store?",
+    "branches": [
+     "yes: pick and pack",
+     "no: supply part and tell the pharmacist",
+     "controlled item: the pharmacist handles it"
+    ]
+   }
+  },
+  {
+   "step": "Carry the supplies to the ward and hand them over",
+   "duty": "1956"
+  },
+  {
+   "step": "Clean the work area and equipment",
+   "duty": "1945"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an assistant must be registered, what may be done without a pharmacist present, who may carry controlled items to a ward, and which registers a hospital pharmacy must keep were not checked against a primary source, so nothing is stated. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "1939",
+   "status": "missing",
+   "product": "a prescription names a patient's medicine and is kept out by ruling; a search of the Prisma schema for prescri, pharmac and dispens finds nothing. In non-PHI mode (apps/server/src/core/capabilities/non-phi-boundary.service.ts:70) a note with a listed clinical field or marker is refused (apps/server/src/modules/crm/crm-timeline.service.ts:404; packages/shared/src/capabilities/non-phi-guard.ts:60)",
+   "followUp": "Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). What a pharmacy front office may hold is open owner question OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489)."
+  },
+  {
+   "duty": "1940",
+   "status": "partial",
+   "product": "stock is held per named location (apps/server/src/modules/marketplace/marketplace.controller.ts:157; packages/db/prisma/schema.prisma:5866), which can be a fridge or a locked cupboard, and expired or damaged stock is taken out with that reason (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:623) at storefront write; a second location needs a paid plan (apps/server/src/modules/marketplace/marketplace.controller.ts:154; apps/server/src/modules/subscriptions/plans.ts:364). Not held: a storage condition, a temperature log, batch and expiry on stock (packages/db/prisma/schema.prisma:5889), and who holds the key. The lot-expiry tool in Settings > Compliance (apps/web/src/lib/nav-config.ts:292) runs on three sample lots written into the page (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:188; apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:196), not on stock; lots can be stored through an owner-only route (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:311) that no web page calls, as workspace data apart from InventoryStock (apps/server/src/modules/capabilities/workspace-capability-store.service.ts:166)",
+   "followUp": "Batch and expiry: planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo), MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Temperature and storage checks: L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L027 readings amendment. Referenced. A controlled-medicine register is not drafted: what a pharmacy front office may hold is open owner question OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489)."
+  },
+  {
+   "duty": "18545",
+   "status": "partial",
+   "product": "received stock is entered with Add Stock Record (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/server/src/modules/marketplace/marketplace.controller.ts:191) at storefront write and the supplier's invoice as a bill at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30); items at or below their level show as Low Stock (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178) and on the Alerts tab (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:588; apps/server/src/modules/marketplace/marketplace.controller.ts:468), where a supervisor can read them. Not held: a line-by-line check against the invoice, outdated stock (no batch or expiry), and a message to the supervisor: the reorder check that emits the low-stock event is called when an order is routed or shipped (apps/server/src/modules/marketplace/fulfillment-routing.service.ts:488; apps/server/src/modules/marketplace/delegates/marketplace-orders-fulfillment.delegate.ts:1017), not on an adjustment or transfer. Procurement is deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo), MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Purchase orders return with Procurement (D-152), not drafted. Referenced."
+  },
+  {
+   "duty": "1941",
+   "status": "partial",
+   "product": "a ward's stock question is answered from stock per location on the Inventory page (apps/web/src/lib/nav-config.ts:223); a message can be a contact task with an assignee (apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3314) or a note (apps/server/src/modules/crm/crm.controller.ts:1056) at crm write, both needing a contact, which a ward normally is not. Not held: a message log for internal callers. Questions about a patient's medicine are outside KEYFLOW by ruling",
+   "followUp": "L009 draft FU-ATLAS-PHONE-MESSAGE; referenced. Medicine questions: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "1947",
+   "status": "partial",
+   "product": "inventory data is entered as stock records (apps/server/src/modules/marketplace/marketplace.controller.ts:191), adjustments with a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623) or a spreadsheet import (apps/server/src/modules/marketplace/marketplace.controller.ts:665) at storefront write, with a movement history (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Not held: a count with book quantity, counted quantity and variance; labels; an order to a supplier (Procurement is deferred by the v1 gate (V1_HIDDEN_MODULES) and not counted, packages/shared/src/v1-modules.ts:661); on the Free plan 25 products (apps/server/src/modules/subscriptions/plans.ts:348)",
+   "followUp": "L059 draft FU-ATLAS-STOCK-COUNT-SHRINK, L005 draft FU-ATLAS-PRICE-LABELS and L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced."
+  },
+  {
+   "duty": "1945",
+   "status": "missing",
+   "product": "cleaning and sterilising are physical. A calendar event (apps/web/src/app/app/calendar/create-event-dialog.tsx:165; packages/db/prisma/schema.prisma:3047) can sit around the round but holds no checklist, reading or checker, and does no part of it",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "18544",
+   "status": "missing",
+   "product": "filling and labelling to a prescription are dispensing records, kept out by ruling. Prepacking bulk stock has no conversion on a v1 path: stock can only be adjusted out of one product and into another by hand (apps/server/src/modules/marketplace/marketplace.controller.ts:623)",
+   "followUp": "Prepacking as a stock conversion: L046 draft FU-ATLAS-PRODUCTION-ORDER; referenced. Filling to a prescription: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "1956",
+   "status": "missing",
+   "product": "carrying supplies to a ward is physical, and patient-level delivery is a medication record, kept out by ruling. A transfer between two locations (apps/server/src/modules/marketplace/marketplace.controller.ts:636) moves the quantity in the books (rated under L-2053) but records no handover: no received-by, time received or request it answers (packages/db/prisma/schema.prisma:5911)",
+   "followUp": "A ward request with items and quantities, issued from stock and received on the ward, waits on the deferred Procurement module (packages/shared/src/v1-modules.ts:661, D-152) and is not held by a draft: the L345 reviewer searched the follow-up files then on record for requisition and issue from stock and found none (reviews/LEAN/REVIEW-25-9043.00-L345-reviewer-sonnet-L345.json); files added since were not searched. The planned MD-PROC items cover supplier quotes and landed cost, not this. L006 draft FU-ATLAS-ORDER-DELIVERY covers delivery of customer orders, not wards."
+  },
+  {
+   "duty": "1955",
+   "status": "partial",
+   "product": "a charge can be an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) whose lines take a product and its price (apps/server/src/modules/commerce/commerce.controller.ts:386), to the patient as a contact. Not held: a charge raised from stock issued to a ward. A line that names a patient's medicine would put medication data in KEYFLOW, so the usable part is equipment, supplies or a plain pharmacy charge passed from the dispensing system",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK; referenced. Itemised patient medicines: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401); the note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "L-2053",
+   "status": "partial",
+   "product": "with a location per ward, what needs topping up shows as Low Stock once a level is set (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:588), and the top-up is a transfer at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:636) kept in the movement history (apps/server/src/modules/marketplace/marketplace.controller.ts:613); a second location needs a paid plan (apps/server/src/modules/marketplace/marketplace.controller.ts:154; apps/server/src/modules/subscriptions/plans.ts:364). Not held: a level to fill up to (only a level at which to reorder, packages/db/prisma/schema.prisma:5889), a pick list per ward, and use on the ward, which must be adjusted by hand",
+   "followUp": "Shelf or bin position: L031 draft FU-ATLAS-PARTS-CATALOG; referenced. Fill-up level and pick list: as the ward request under 1956, not held by a draft."
+  },
+  {
+   "duty": "L-2049",
+   "status": "partial",
+   "product": "counted items are entered per location (apps/server/src/modules/marketplace/marketplace.controller.ts:191) or by import (apps/server/src/modules/marketplace/marketplace.controller.ts:665) at storefront write, a fridge being its own location. Not held: labels, special-handling marks, batch and expiry (packages/db/prisma/schema.prisma:3488; packages/db/prisma/schema.prisma:5889). Unpacking and sorting are physical",
+   "followUp": "L005 draft FU-ATLAS-PRICE-LABELS; planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo), MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Hospital pharmacy assistant",
+   "module": "storefront",
+   "access": "write",
+   "why": "tasks 1947, 18545, 2053, 2049: stock records, adjustments, transfers (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636); no invite preset gives storefront write short of Admin (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is a per-member change; it also opens warehouses and listings, more than the role needs"
+  },
+  {
+   "role": "Hospital pharmacy assistant",
+   "module": "revenue",
+   "access": "none",
+   "why": "charges (1955) are passed to billing; revenue write also opens refunds; author judgement"
+  },
+  {
+   "role": "Hospital pharmacy assistant",
+   "module": "expenses",
+   "access": "none",
+   "why": "supplier bills are entered by the pharmacist in charge or finance; author judgement"
+  },
+  {
+   "role": "Hospital pharmacy assistant",
+   "module": "ai",
+   "access": "none",
+   "why": "KEY for a medical business is open owner question OQ-A2-07 (docs/reconstruction/WORK-LEDGER.json:9497)"
+  },
+  {
+   "role": "Pharmacist in charge",
+   "module": "storefront",
+   "access": "write",
+   "why": "reviews adjustments and sets levels"
+  },
+  {
+   "role": "Pharmacist in charge",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Write off expired, damaged or missing stock",
+   "approverRole": "Pharmacist in charge",
+   "moneyLimit": null,
+   "product": "any storefront writer adjusts stock with a reason and no approval (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "decision": "Order stock or pay a supplier",
+   "approverRole": "Pharmacist in charge or finance manager",
+   "moneyLimit": null,
+   "product": "a bill needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:30); an approval request can be filed separately (apps/server/src/modules/approvals/approval-request.service.ts:25)"
+  },
+  {
+   "decision": "Release anything prepared for a named patient",
+   "approverRole": "Pharmacist",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW, by ruling; recorded in the dispensing system"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. inventory.low is emitted (apps/server/src/modules/marketplace/fulfillment-po-inventory.delegate.ts:69) only from the order paths named in row 18545, and the router sends inventory. to an inventory manager (apps/server/src/modules/flow-signal/flow-router.service.ts:65); an adjustment or ward transfer emits no such event. product.created (apps/server/src/modules/catalog/catalog.service.ts:485) belongs to whoever keeps the catalogue.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration or certification of pharmacy assistants in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 7 partial (1940, 18545, 1941, 1947, 1955, L-2053, L-2049); 4 missing (1939, 1945, 18544, 1956). Rating rule: partial only where a page a user can reach does part of the duty itself. Differs from certified 29-2052.00 (L065c2) on row 1945, partial there on a calendar event: missing here because cleaning is physical and the event does no part of it, as later corrections under LC-D63 item (2) rate cleaning. Rows 1939, 1940, 18545, 1941, 1947 and 18544 agree with it; L-2053 and L-2049 agree with 31-9095.00 (L079c2).",
+ "timing": {
+  "builtUtc": "2026-12-28T03:32:41Z",
+  "note": "one shared product survey for both G011 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
