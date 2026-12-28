@@ -1256,4 +1256,17 @@ export const MEMORY_STORE_PATHS_PART2: readonly MemoryStorePathEntry[] = [
     dataClass: 'MIXED',
     notes: 'Projects TemporalFlowMemory reads through readerMemoryFilter + semanticHitsVisibleTo (MEM-TEMPORAL-MEMORY-ROUTES-SIGHT).',
   },
+  {
+    file: 'modules/community/community.service.ts',
+    symbol: 'CommunityService.likePost',
+    model: 'AiMemory',
+    op: 'createMany',
+    kind: 'write',
+    via: 'prisma',
+    tenantPredicate: 'yes',
+    surface: 'writer',
+    projection: 'writer-only',
+    dataClass: 'GENERAL',
+    notes: 'FU-COMMUNITY-LIKE-OWN-ACTION (D-216): atomic per-member idempotency marker (skipDuplicates) keyed on (post.businessId, community_post_like, postId:userId).',
+  },
 ];

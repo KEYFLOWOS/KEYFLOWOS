@@ -358,7 +358,7 @@ export class KeyCortexPromptContextService {
         // extractions only for a reader with revenue read (no reader, none); readersOwnPromptMemory keeps that sight.
         const sight = await readersModuleSight(this.prisma, businessId, reader, this.logger, 'buildMemoryContext');
         readerContext = { reader, sight };
-        const fragments = await this.unifiedMemory.retrieveContext(businessId, {
+        const retrievalOptions = {
           query: currentQuery,
           limit: PROMPT_MEMORY_FRAGMENTS + PROMPT_MEMORY_HEADROOM,
           ...(reader ? { userId: reader } : { includeEpisodic: false }),
@@ -367,7 +367,16 @@ export class KeyCortexPromptContextService {
           // MEM-UNIFIED-SEMANTIC-SIGHT (D-257, D-234): the semantic hits of the turn's query pass MEM-SEMANTIC-SIGHT's reader
           // projection before the read's limit (no database client: no sight, so no semantic hit).
           ...(this.prisma ? { semanticSight: readerSearchOptions(this.prisma, businessId, { reader, sight }, this.logger) } : {}),
-        });
+        };
+        let fragments: Awaited<ReturnType<UnifiedMemoryRetrievalService['retrieveContext']>>;
+        let degradedChannels: string[] | undefined;
+        if (typeof (this.unifiedMemory as Partial<UnifiedMemoryRetrievalService>).retrieveContextWithStatus === 'function') {
+          const withStatus = await this.unifiedMemory.retrieveContextWithStatus(businessId, retrievalOptions);
+          fragments = withStatus.fragments;
+          degradedChannels = withStatus.degradedChannels;
+        } else {
+          fragments = await this.unifiedMemory.retrieveContext(businessId, retrievalOptions);
+        }
         const kept = await readersOwnPromptMemory(
           this.prisma,
           businessId,
@@ -379,8 +388,15 @@ export class KeyCortexPromptContextService {
           sight,
         );
 
-        if (kept.length > 0) {
-          memoryContext.aiMemory = this.formatUnifiedMemory(kept);
+        // MEM-HONEST-RETRIEVAL: always emit the status-bearing memory block when channel
+        // status is known (or when fragments exist) so the model distinguishes an empty store
+        // ("Nothing recorded about this") from a degraded retrieval channel ("Semantic search
+        // is unavailable; keyword retrieval still ran"). The status line depends ONLY on
+        // post-authorization `kept.length` and pure infrastructure degradation, NEVER on
+        // pre-filter raw counts, so a STAFF reader's block is byte-identical whether
+        // restricted items were withheld or never existed.
+        if (kept.length > 0 || degradedChannels !== undefined) {
+          memoryContext.aiMemory = this.formatUnifiedMemory(kept, { degradedChannels });
         }
       } catch (err: any) {
         this.logger.warn(
@@ -438,9 +454,29 @@ export class KeyCortexPromptContextService {
     return promptMemoryReader(this.prisma, businessId, userId, this.logger, 'buildMemoryContext');
   }
 
-  formatUnifiedMemory(fragments: any[]): string {
+  formatUnifiedMemory(fragments: any[], meta?: { degradedChannels?: readonly string[] }): string {
+    const degraded = meta?.degradedChannels ?? [];
+    const semanticDegraded = degraded.includes('semanticMemory');
+    let statusLine: string;
+    if (semanticDegraded) {
+      statusLine =
+        fragments.length > 0
+          ? 'Status: Semantic search is unavailable; keyword retrieval still ran.'
+          : 'Status: Semantic search is unavailable; keyword retrieval still ran and found nothing recorded about this. Do not invent facts that are not recorded.';
+    } else if (degraded.length > 0) {
+      statusLine =
+        fragments.length > 0
+          ? 'Status: Some memory channels were temporarily unavailable; partial results returned.'
+          : 'Status: Some memory channels were temporarily unavailable and nothing was recorded from available stores. Do not invent facts that are not recorded.';
+    } else if (fragments.length === 0) {
+      statusLine = 'Status: Nothing recorded about this. Do not invent facts that are not recorded.';
+    } else {
+      statusLine = 'Status: Memory retrieval complete.';
+    }
+
     const lines = [
       '=== RELEVANT MEMORY ===',
+      statusLine,
       ...fragments.map(
         (f, i) =>
           `${i + 1}. [${f.sourceType}] ${(f.title ?? 'memory').replace(/\n/g, ' ')}: ${(f.content ?? '').toString().slice(0, 250)}`,
