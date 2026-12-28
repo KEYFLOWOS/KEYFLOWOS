@@ -246,6 +246,108 @@ def d69_prefix(order, errors):
     return len(pin)
 
 
+# LC-D72 (owner 2026-12-27 live): an open, multi-worker dossier programme. From LC-D72 every ledger must come from
+# registered workers (config/workers/*.json, tools/worker.py): the MANIFEST prefix before LC-D72 (668 entries, up to and
+# including CL-ADMIT-20261225-A643-r1) is pinned like the LC-D69 prefix, so no earlier Claude, ChatGPT or Antigravity
+# ledger is judged by it. Each ledger listed after it must be dated from LC_D72_FROM (LC_D72_NO_TIMESTAMP,
+# LC_D72_BACKDATED); a ChatGPT or Antigravity ledger needs its seeded registry entry (LC_D72_UNREGISTERED_WORKER); a
+# Claude-lane ledger needs every session it names (author, attacker, reviewers, recorder, map sessions) to belong to a
+# registered, active Claude worker at the ledger's time (LC_D72_UNREGISTERED_SESSION, LC_D72_NOT_CLAUDE,
+# LC_D72_NOT_ACTIVE, LC_D72_NO_RECORDER); and its ledger number (prefix + A<n>) is unused by any earlier ledger
+# (LC_D72_SEQ_DUPLICATE: two recorders raced; tools/ledger_seq.py allocates and repairs).
+LC_D72_FROM = "2026-12-27T22:34:00Z"
+LC_D72_DECISION = ("decisions", "CL-OWNER-DECISION-20261227-D72-r1.json")
+LC_D72_PREFIX = ("scope", "LC-D72-MANIFEST-PREFIX.json")
+LC_D72_PREFIX_SHA256 = "d0beb8124e8c3f11e323c18c635f8919942fb78ad4e290eaee189991797457a7"
+LEDGER_SEQ_RX = re.compile(r"^([A-Z]{2})-[A-Z]+-[0-9]{8}-A([0-9]+)-r[0-9]+\.json$")
+
+
+def prefix_doc_d72(pairs):
+    """The LC-D72 prefix pin file for these ordered (file, sha256) pairs (test sandboxes re-pin with it)."""
+    d = prefix_doc(pairs)
+    d.update({"ownerDecision": "LC-D72", "decisionFile": "/".join(LC_D72_DECISION),
+              "rule": "The first entryCount entries of ledgers/MANIFEST.json must be exactly these, in this order; every later "
+                      "entry is judged under LC-D72 (registered workers, ledger numbers unused) and must be dated from it "
+                      "(tools/atlas_state.py d72_prefix). Never edited."})
+    return d
+
+
+def d72_prefix(order, errors):
+    """Index of the first MANIFEST entry judged under LC-D72 (see d69_prefix)."""
+    raw, doc = load_json(P(*LC_D72_PREFIX))
+    if raw is None or sha(raw) != LC_D72_PREFIX_SHA256 or not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
+        errors.append(f"D72_PREFIX_FILE_ALTERED: {'/'.join(LC_D72_PREFIX)} is missing or differs from its pinned sha256")
+        return 0
+    pin = [tuple(x) for x in doc["entries"]]
+    if doc.get("entryCount") != len(pin) or doc.get("prefixSha256") != prefix_pairs_sha(pin):
+        errors.append(f"D72_PREFIX_FILE_ALTERED: {'/'.join(LC_D72_PREFIX)} entryCount or prefixSha256 disagrees with its entries")
+    got = [(e.get("file"), e.get("sha256")) for e in order[:len(pin)]]
+    if got != pin:
+        k = next((n for n, (a, b) in enumerate(zip(got, pin)) if a != b), min(len(got), len(pin)))
+        errors.append(f"D72_PREFIX_MISMATCH: ledgers/MANIFEST.json entry {k} differs from the pinned pre-D72 prefix "
+                      f"({len(pin)} entries, {'/'.join(LC_D72_PREFIX)}): inserted, removed, reordered or re-hashed")
+        return k
+    return len(pin)
+
+
+def ledger_sessions(o, key=None, out=None):
+    """Every session id a ledger names: values of keys 'session', '*Session' and '*Sessions', anywhere in it."""
+    out = [] if out is None else out
+    if isinstance(o, dict):
+        for k, v in o.items():
+            ledger_sessions(v, k, out)
+    elif isinstance(o, list):
+        for v in o:
+            ledger_sessions(v, key, out)
+    elif isinstance(o, str) and key and (key == "session" or key.endswith("Session") or key.endswith("Sessions")) and o.strip():
+        out.append(o)
+    return out
+
+
+def d72_registry():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    try:
+        import worker  # noqa: E402
+    except ImportError:
+        return None, None
+    return worker, worker.load_all(ROOT)
+
+
+def lc_d72_errors(fname, d, seen_seq, reg):
+    """LC-D72 gate for a ledger listed after the pinned pre-D72 prefix (see the note above LC_D72_FROM)."""
+    errs = []
+    ts = d.get("timestampUtc")
+    if not isinstance(ts, str) or not ts.strip():
+        return [f"LC_D72_NO_TIMESTAMP {fname}: a ledger listed after the pinned pre-D72 MANIFEST prefix needs a timestampUtc"]
+    if ts < LC_D72_FROM:
+        errs.append(f"LC_D72_BACKDATED {fname}: listed after the pinned pre-D72 MANIFEST prefix but dated {ts[:25]}, before LC-D72 ({LC_D72_FROM})")
+    m = LEDGER_SEQ_RX.match(fname)
+    if m and (m.group(1), int(m.group(2))) in seen_seq:
+        errs.append(f"LC_D72_SEQ_DUPLICATE {fname}: ledger number {m.group(1)} A{m.group(2)} is already used by "
+                    f"{seen_seq[(m.group(1), int(m.group(2)))]} (two recorders raced: tools/ledger_seq.py renumbers before push)")
+    wmod, workers = reg
+    if wmod is None:
+        return errs + [f"LC_D72_REGISTRY_MISSING {fname}: tools/worker.py is needed to judge a ledger from LC-D72"]
+    wn = d.get("workerName")
+    if wn in ("ChatGPT", "Antigravity"):
+        if not wmod.active_at(workers.get(wn), ts):
+            errs.append(f"LC_D72_UNREGISTERED_WORKER {fname}: {wn} has no active entry in config/workers/ at {ts[:20]}")
+        return errs
+    if wn != "Claude":
+        return errs + [f"LC_D72_UNREGISTERED_WORKER {fname}: workerName {wn!r} is not a registered lane (Claude, ChatGPT, Antigravity)"]
+    if not d.get("recorderSession") and d.get("schema") != FREEZE_SCHEMA:
+        errs.append(f"LC_D72_NO_RECORDER {fname}: a Claude-lane ledger from LC-D72 names its recorderSession")
+    for s in sorted(set(ledger_sessions(d))):
+        e = wmod.whois(s, workers)
+        if not e:
+            errs.append(f"LC_D72_UNREGISTERED_SESSION {fname}: session {s} belongs to no registered worker (tools/worker.py register)")
+        elif not wmod.is_claude(e):
+            errs.append(f"LC_D72_NOT_CLAUDE {fname}: session {s} belongs to {e.get('name')}, not a Claude worker (Claude-lane roles are Claude-only)")
+        elif not wmod.active_at(e, ts):
+            errs.append(f"LC_D72_NOT_ACTIVE {fname}: session {s} belongs to {e.get('name')}, not registered and active at {ts[:20]}")
+    return errs
+
+
 def is_d69(d, post):
     """A ledger is judged under LC-D69 if it is listed after the pinned prefix (post) or dated from LC_D69_FROM."""
     return post or (d.get("timestampUtc") or "") >= LC_D69_FROM
@@ -634,12 +736,50 @@ LC_D69G_QUEUE_SHA256 = "d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59
 GALIAS_MAP_SCHEMA = "peopleworks.atlas.global-label-alias-map.v1"
 
 
+# LC-D72j (owner 2026-12-27 live, "check or ensure you fill the gap"): the 719 global labels not on the branch come in
+# through tools/ingest.py classification records (scope/ingest/IG<nnn>.json) against the pinned ingest queue, never by
+# editing globals.json or the LC-D69 queue. For a ledger dated from LC-D72j, a label of a REVIEWED record (one PASS
+# review on its current sha256 by another session) is a queue entry like an LC-D69 one: ALIAS -> globalAliasCovered
+# (mapFile = the record, apply_galias ingest path), NEEDS_DOSSIER -> a lean dossier; anything else is refused.
+_INGEST_CACHE = {}
+
+
+def ingest_mod():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    try:
+        import ingest  # noqa: E402
+    except ImportError:
+        return None
+    return ingest
+
+
+def ingest_entries():
+    """PW-DISC id -> entry of a REVIEWED LC-D72j classification record (tools/ingest.py), cached per replay."""
+    if ROOT not in _INGEST_CACHE:
+        m = ingest_mod()
+        _INGEST_CACHE[ROOT] = m.entries(ROOT) if m else {}
+    return _INGEST_CACHE[ROOT]
+
+
+def ingest_entry(i, d):
+    """The reviewed ingest entry of label i, only for a ledger dated from LC-D72j; else None."""
+    m = ingest_mod()
+    if m is None or str(d.get("timestampUtc") or "") < m.LC_D72J_FROM:
+        return None
+    return ingest_entries().get(i)
+
+
 def global_queue():
     """PW-DISC id -> queue entry from the pinned LC-D69a/g queue, or None if it is missing or altered."""
     q = _pinned_scope(LC_D69G_QUEUE, LC_D69G_QUEUE_SHA256)
     if not isinstance(q, dict) or not isinstance(q.get("labels"), list):
         return None
     return {x.get("id"): x for x in q["labels"] if isinstance(x, dict)}
+
+
+def global_label(i):
+    """The queue entry of a global label: the pinned LC-D69 queue, else a REVIEWED LC-D72j ingest record; else None."""
+    return (global_queue() or {}).get(i) or ingest_entries().get(i)
 
 
 def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, errors):
@@ -658,12 +798,22 @@ def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, er
     if not isinstance(b, dict):
         errors.append(f"GALIAS_FIELDS_MISSING {fname}: globalAliasCovered must be an object")
         return
-    errs, entries = map_block_errors(fname, d, b, "GALIAS", LC_D69_FROM, GALIAS_MAP_SCHEMA, "LC-D69g", "labels", "globalId")
+    ing = str(b.get("mapFile") or "").startswith("scope/ingest/")  # LC-D72j: the map is a reviewed ingest record
+    if ing:
+        errs, entries = ingest_map_errors(fname, d, b)
+    else:
+        errs, entries = map_block_errors(fname, d, b, "GALIAS", LC_D69_FROM, GALIAS_MAP_SCHEMA, "LC-D69g", "labels", "globalId")
     q = global_queue()
     rvm = str((b.get("review") or {}).get("model") or "") if isinstance(b.get("review"), dict) else ""
     if not errs and (d.get("workerName") != "Claude" or not rvm.startswith("claude-")):
         errs.append(f"GALIAS_LANE {fname}: global aliases are recorded in the Claude lane: workerName Claude and a claude-* reviewer model")
-    if not errs:
+    if not errs and ing:
+        if q is None:
+            errs.append(f"GALIAS_QUEUE_ALTERED {fname}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
+        else:
+            ie = {i: v for i, v in ingest_entries().items() if v.get("recordFile") == b["mapFile"]}
+            q = dict(q, **{i: v for i, v in ie.items() if i not in q})
+    elif not errs:
         _, m = load_json(os.path.realpath(P(b["mapFile"])))
         if q is None:
             errs.append(f"GALIAS_QUEUE_ALTERED {fname}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
@@ -682,8 +832,9 @@ def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, er
         certified = cl in (lean.get(c), depth.get(c), admitted.get(c)) or (cl == "BASELINE" and c in baseline_ids)
         if i in seen:
             errors.append(f"GALIAS_DUPLICATE {fname}: {i} listed twice")
-        elif ql is None:
-            errors.append(f"GALIAS_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)}")
+        elif ql is None or (ing and ql.get("source") != "ingest"):
+            errors.append(f"GALIAS_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)}"
+                          + (f" nor a label of the reviewed record {b['mapFile']}" if ing else ""))
         elif ql.get("needsDossier") is not False:
             errors.append(f"GALIAS_NEEDS_DOSSIER {fname}: {i} is marked needs-dossier ({ql.get('semanticRelation')}); it is never an alias")
         elif ql.get("method") != "ALIAS" or ql.get("recordable") is False:
@@ -694,7 +845,7 @@ def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, er
             errors.append(f"EXCLUDED_V1 {fname}: {i} maps to {c}, excluded for v1 (LC-D69c)")
         elif e is None:
             errors.append(f"GALIAS_NOT_IN_MAP {fname}: {i}")
-        elif e.get("onetCode") != c or e.get("canonicalLedger") != cl:
+        elif e.get("onetCode") != c or (not ing and e.get("canonicalLedger") != cl):
             errors.append(f"GALIAS_CANONICAL_MISMATCH {fname}: {i} map says {e.get('onetCode')} via {e.get('canonicalLedger')}")
         elif not certified:
             errors.append(f"GALIAS_CANONICAL_UNCERTIFIED {fname}: {i} code {c} is not breadth-, lean- or depth-certified by {cl} at this point")
@@ -707,6 +858,48 @@ def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, er
         seen.add(i)
 
 
+def ingest_map_errors(fname, d, b):
+    """LC-D72j: the reviewed-map rule (map_block_errors) for a globalAliasCovered block whose mapFile is an ingest
+    classification record scope/ingest/IG<nnn>.json (tools/ingest.py): ledger dated from LC-D72j; mapSha256 = the record's
+    current sha256; the record valid and REVIEWED; review {file, sha256, session, model, result PASS} = a PASS review file
+    in reviews/INGEST on that sha256; mapAuthorSession = the record's authorSession; author, reviewer and recorder three
+    sessions. Entries: the record's labels with proposedMethod ALIAS -> {onetCode}."""
+    m = ingest_mod()
+    if m is None:
+        return [f"GALIAS_INGEST_TOOL {fname}: tools/ingest.py is needed to record from an ingest record"], {}
+    if str(d.get("timestampUtc") or "") < m.LC_D72J_FROM:
+        return [f"GALIAS_BEFORE_DECISION {fname}: an ingest record is recorded only from LC-D72j ({m.LC_D72J_FROM})"], {}
+    rec, mf, ms, rv = d.get("recorderSession"), b.get("mapFile"), b.get("mapSha256"), b.get("review")
+    if not _str(rec) or not _str(ms) or not isinstance(b.get("labels"), list) or not isinstance(rv, dict) or not _str(b.get("mapAuthorSession")):
+        return [f"GALIAS_FIELDS_MISSING {fname}: needs string recorderSession, mapFile, mapSha256 and mapAuthorSession, a labels list and a review object"], {}
+    batch = os.path.basename(mf)[:-5] if mf.endswith(".json") else ""
+    v = m.view(ROOT).get(batch)
+    if not re.fullmatch(r"scope/ingest/IG\d{3}\.json", mf) or v is None:
+        return [f"GALIAS_MAP_FILE {fname}: {mf} is not a valid ingest classification record (tools/ingest.py --check)"], {}
+    if v["sha256"] != ms:
+        return [f"GALIAS_MAP_HASH {fname}: {mf} sha256 differs from mapSha256"], {}
+    if v["state"] != "REVIEWED":
+        return [f"GALIAS_MAP_DRAFT {fname}: {mf} is {v['state']}; only a record with a PASS review on its current sha256 is recorded"], {}
+    au = v["authorSession"]
+    if rv.get("result") != "PASS" or not _str(rv.get("session")) or not _str(rv.get("model")):
+        return [f"GALIAS_REVIEW {fname}: needs a PASS review with string session and model"], {}
+    errs = []
+    if b["mapAuthorSession"] != au:
+        errs.append(f"GALIAS_MAP_AUTHOR {fname}: mapAuthorSession must be the record's authorSession {au}")
+    if same_session(rv["session"], au):
+        errs.append(f"GALIAS_SELF_REVIEW {fname}: record author {au} reviewed it")
+    if same_session(rec, au):
+        errs.append(f"GALIAS_SELF_RECORDED {fname}: record author {au} recorded it")
+    if same_session(rec, rv["session"]):
+        errs.append(f"GALIAS_RECORDER_IS_REVIEWER {fname}: {rec} reviewed and recorded the record")
+    rf = "/".join(m.REV_DIR + (os.path.basename(str(rv.get("file") or "-")),))
+    hit = [r for r in v["reviews"] if r["file"] == rf and r["sha256"] == rv.get("sha256") and r["session"] == rv["session"]
+           and r["model"] == rv["model"] and r["result"] == "PASS"]
+    if not hit:
+        errs.append(f"GALIAS_REVIEW_MISMATCH {fname}: review must name a PASS review file in reviews/INGEST on {mf} sha256 (file, sha256, session, model)")
+    return errs, {x["id"]: {"onetCode": x["anchorOnetCodes"][0]} for x in v["labels"] if x["method"] == "ALIAS"}
+
+
 def global_lean_errors(fname, d, x):
     """LC-D69a/g (review r1 MAJOR 2): in an LC-D69 ledger a lean certificate for a global label (PW-... id) counts only
     for a label of the pinned queue marked needsDossier, recorded in the Claude lane (ledger workerName Claude)."""
@@ -716,9 +909,10 @@ def global_lean_errors(fname, d, x):
     q = global_queue()
     if q is None:
         return [f"LC_D69G_QUEUE_ALTERED {fname}: {i} {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256"]
-    ql = q.get(i)
+    ql = q.get(i) or ingest_entry(i, d)  # LC-D72j: a label of a reviewed ingest record, for a ledger dated from LC-D72j
     if ql is None:
-        return [f"LC_D69A_GLOBAL_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)}"]
+        return [f"LC_D69A_GLOBAL_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)} nor a label of a reviewed "
+                "LC-D72j ingest record (tools/ingest.py) for a ledger dated from LC-D72j"]
     if ql.get("needsDossier") is not True:
         return [f"LC_D69G_GLOBAL_IS_ALIAS {fname}: {i} has method {ql.get('method')}; only a needs-dossier label gets a dossier"]
     if d.get("workerName") != "Claude":
@@ -740,6 +934,7 @@ def galias_holding(galias, admitted, lean, depth, baseline_ids, excl):
 
 
 def replay(man, alias=None, galias=None):
+    _INGEST_CACHE.clear()  # LC-D72j: ingest records are read afresh for every replay
     alias = {"codes": {}, "own": set()} if alias is None else alias  # LC-D66a, filled in place (see apply_alias)
     galias = {"labels": {}, "own": set()} if galias is None else galias  # LC-D69g, filled in place (see apply_galias)
     base = man["baseline"]
@@ -760,6 +955,9 @@ def replay(man, alias=None, galias=None):
     if excl is None:
         errors.append(f"LC_D69C_EXCLUSIONS_ALTERED: {'/'.join(LC_D69C_EXCLUSIONS)} is missing or differs from its pinned sha256")
     npre = d69_prefix(man["order"], errors)
+    npre72 = d72_prefix(man["order"], errors)  # LC-D72
+    reg72 = d72_registry() if len(man["order"]) > npre72 else (None, None)
+    seen_seq = {}
     for i, ent in enumerate(man["order"]):
         raw = open(P("ledgers", ent["file"]), "rb").read()
         got = sha(raw)
@@ -770,6 +968,11 @@ def replay(man, alias=None, galias=None):
         post = i >= npre
         d69 = is_d69(d, post)
         errors.extend(position_errors(ent["file"], d, post))
+        if i >= npre72:
+            errors.extend(lc_d72_errors(ent["file"], d, seen_seq, reg72))
+        m72 = LEDGER_SEQ_RX.match(ent["file"])
+        if m72:
+            seen_seq.setdefault((m72.group(1), int(m72.group(2))), ent["file"])
         for k in ("aliasCovered", "globalAliasCovered"):
             if k in d and (d.get("schema") == FREEZE_SCHEMA or ent.get("duplicateOf")):
                 errors.append(f"ALIAS_UNSUPPORTED_LEDGER {ent['file']}: {k} is recorded only in an ordinary ledger, not a freeze or duplicate ledger")
@@ -1039,6 +1242,7 @@ def build():
                                   "queueAliasLabels": sum(1 for x in q.values() if x.get("method") == "ALIAS"),
                                   "queueNeedsReviewLabels": sum(1 for x in q.values() if x.get("method") == "NEEDS_REVIEW"),
                                   "queueNeedsDossierLabels": sum(1 for x in q.values() if x.get("needsDossier") is True)},
+        "v1_globalIngest": ingest_summary(galiased, lean),
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],
@@ -1053,6 +1257,23 @@ def build():
         "limits": man["limits"],
     }
     return state
+
+
+def ingest_summary(galiased, lean):
+    """LC-D72j: where the 719 ingest labels stand. Report only; nothing here is a coverage figure."""
+    m = ingest_mod()
+    v = m.view(ROOT) if m else {}
+    labs = [(b, x) for b, r in v.items() for x in r["labels"]]
+    rev = [(b, x) for b, x in labs if v[b]["state"] == "REVIEWED"]
+    ids = {x["id"] for _b, x in labs}
+    return {"standard": "LC-D72j: global labels brought onto the branch by tools/ingest.py classification records against the pinned "
+                        "ingest queue (scope/CL-GLOBAL-INGEST-D72-r1.json); classification and review count nothing: an ALIAS counts "
+                        "in v1_globalAliasCovered once recorded, a NEEDS_DOSSIER label in v1_leanCertified once its lean dossier is recorded",
+            "queueLabels": 719, "classified": len(labs), "reviewed": len(rev),
+            "reviewedByMethod": {k: sum(1 for _b, x in rev if x["method"] == k) for k in ("ALIAS", "NEEDS_DOSSIER", "NEEDS_REVIEW")},
+            "aliasRecorded": len(ids & set(galiased)), "leanCertified": len(ids & set(lean)),
+            "records": sorted(v), "awaitingReview": sorted(b for b, r in v.items() if r["state"] == "CLASSIFIED"),
+            "held": sorted(b for b, r in v.items() if r["state"] in ("HOLD", "OWNER"))}
 
 
 def main():

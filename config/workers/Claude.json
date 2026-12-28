@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.worker.v1",
+ "name": "Claude",
+ "kind": "claude",
+ "legacy": true,
+ "models": [
+  "claude-opus-5-5",
+  "claude-opus-5-6",
+  "claude-sonnet-5-5",
+  "claude-sonnet-5-6",
+  "claude-haiku-5-5",
+  "claude-fable-5-2"
+ ],
+ "sessionPrefixes": [
+  "session_017o9EBhgSujo8htk3tDp9Gr",
+  "session_live"
+ ],
+ "driveFolder": "Claude/",
+ "registeredUtc": "2026-12-27T22:34:00Z",
+ "heartbeatUtc": "2026-12-27T22:34:00Z",
+ "status": "active",
+ "lastWriter": "Claude",
+ "registeredBySession": "session_017o9EBhgSujo8htk3tDp9Gr (LC-D72 seed, live session)",
+ "note": "LC-D72 seed: the coordinator account's sessions (live session and its subagents). New Claude accounts register their own Claude-<handle> entry."
+}

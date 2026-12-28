@@ -37,7 +37,7 @@ Sum of kinds 2,006 (NOT a coverage figure) = any coverage 1,465 + 541 job-kind p
 | Global: needsDossierUncovered | 7 / 1,195 (0.59%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
 | Global: needsReview | 0 / 1,195 (0.00%) | labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed) |
 | Global: otherOnBranchUncovered | 0 / 1,195 (0.00%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
-| Global: notYetOnBranch | 719 / 1,195 (60.17%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json plus covered ids not listed there): their titles are not on the branch yet |
+| Global: notYetOnBranch | 719 / 1,195 (60.17%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet |
 
 The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise).
 
@@ -117,5 +117,19 @@ one point before the first ledger (baseline records only) and one after each led
 LC-D71c (owner, live 2026-12-27: Flag only): every measured limit of the ledger, time, throughput and count ceilings alike, is REPORT-ONLY; a breach is flagged here and in state/BOTTLENECKS for us to fix and never fails prepush, CI or this counter's checks. Definition: metrics of config/DOSSIER-BOTTLENECK-LEDGER.json whose value (recomputed from branch evidence by tools/bottleneck_engine.py) is past its ceiling or floor; batch = the recorded batches past the bound where the metric is per batch.
 
 No breach: every measured workflow metric is within its bound.
+
+## Workforce (LC-D72, any number of Claude workers)
+
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-25T01:56:10Z.
+
+| Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
+|---|---|---|---|---|---|---|---|
+| Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
+| ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 1888 |
+| UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
+
+Leases: 0 open, 0 stale (expired, free to take over), 0 done, 0 released, 0 takeovers.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 211 global labels still to author; 719 global labels not on the branch; WIP cap 2 (0 open batches). Next: G001-LEAN-AUTHOR, G011-LEAN-AUTHOR, G012-LEAN-AUTHOR, G013-LEAN-AUTHOR, G002-LEAN-AUTHOR.
 
 Checks: OK

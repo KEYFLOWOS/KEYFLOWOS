@@ -155,8 +155,9 @@
     "value": 719,
     "denominator": 1195,
     "percent": 60.1674,
-    "definition": "1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json plus covered ids not listed there): their titles are not on the branch yet",
+    "definition": "1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet",
     "globalsJsonLabels": 473,
+    "ingestRecordLabels": 0,
     "coveredIdsNotInGlobalsJson": 3
    }
   },
@@ -8030,6 +8031,102 @@
    "test_hermeticity_fixes_per_week"
   ],
   "breaches": []
+ },
+ "workforce": {
+  "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
+  "asOf": "2026-12-25T01:56:10Z",
+  "workers": [
+   {
+    "name": "Antigravity",
+    "kind": "antigravity",
+    "status": "active",
+    "legacy": true,
+    "models": [],
+    "driveFolder": "Antigravity/"
+   },
+   {
+    "name": "ChatGPT",
+    "kind": "chatgpt",
+    "status": "active",
+    "legacy": true,
+    "models": [],
+    "driveFolder": "Chatgpt/"
+   },
+   {
+    "name": "Claude",
+    "kind": "claude",
+    "status": "active",
+    "legacy": true,
+    "models": [
+     "claude-opus-5-5",
+     "claude-opus-5-6",
+     "claude-sonnet-5-5",
+     "claude-sonnet-5-6",
+     "claude-haiku-5-5",
+     "claude-fable-5-2"
+    ],
+    "driveFolder": "Claude/"
+   }
+  ],
+  "throughput": {
+   "definition": "count of roles each worker played in ledgers on the branch: ledgers recorded (recorderSession), records authored (authorSession), attack audits (auditorSession), reviews (review/key session); last7d = the same within 7 days before asOf (ledger time)",
+   "byWorker": {
+    "Antigravity": {
+     "ledgersRecorded": 15,
+     "recordsAuthored": 7,
+     "attacks": 0,
+     "reviews": 7,
+     "last7d": 0
+    },
+    "ChatGPT": {
+     "ledgersRecorded": 14,
+     "recordsAuthored": 0,
+     "attacks": 0,
+     "reviews": 0,
+     "last7d": 0
+    },
+    "Claude": {
+     "ledgersRecorded": 639,
+     "recordsAuthored": 2076,
+     "attacks": 134,
+     "reviews": 2027,
+     "last7d": 1888
+    },
+    "UNREGISTERED (pre-LC-D72 history)": {
+     "ledgersRecorded": 0,
+     "recordsAuthored": 0,
+     "attacks": 8,
+     "reviews": 3,
+     "last7d": 3
+    }
+   }
+  },
+  "leases": {
+   "open": 0,
+   "stale": 0,
+   "done": 0,
+   "released": 0,
+   "takeovers": 0,
+   "openUnits": [],
+   "staleUnits": []
+  },
+  "queue": {
+   "units": 467,
+   "ready": 466,
+   "waiting": 0,
+   "ownerBlocked": 1,
+   "remainingLabels": 211,
+   "globalsNotOnBranch": 719,
+   "wipCap": 2,
+   "openBatches": 0,
+   "next": [
+    "G001-LEAN-AUTHOR",
+    "G011-LEAN-AUTHOR",
+    "G012-LEAN-AUTHOR",
+    "G013-LEAN-AUTHOR",
+    "G002-LEAN-AUTHOR"
+   ]
+  }
  },
  "checks": {
   "errors": [],

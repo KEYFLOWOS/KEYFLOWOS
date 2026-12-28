@@ -1,0 +1,21 @@
+LEAN DOSSIER - RECORD, batch {{BATCH}} revision r{{REV}}
+You record only: you did not author, repair or review any revision of {{BATCH}} (LEAN_SELF_RECORDED; the queue refuses it).
+Preconditions (refuse to record if any fails): every label has a PASS review on the exact payload sha256 named in
+{{WIP}}/HANDOFF.json; python3 tools/lean_check.py --onet <csv dir> <payload> -> LEAN_OK; payload and review uploaded with receipts.
+ 1. Ledger number - recorder mutex (LC-D72d), never "highest + 1" by hand:
+      python3 tools/lease.py claim SEQ-CL --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}} --ttl-min 60   -> token S
+      python3 tools/ledger_seq.py next CL --worker {{WORKER}} --token S                                         -> A<n>
+ 2. Write ledgers/CL-LEAN-<YYYYMMDD>-A<n>-r1.json (schema peopleworks.atlas.lean-certification-ledger.v1; model:
+    ledgers/CL-LEAN-20261222-A627-r1.json): admissionId, ledgerSequence, program "LC-D52a", workerName "Claude",
+    recorderSession "{{SESSION}}", timestampUtc (now), authority (LC-D52a; LC-D69a; LC-D72), batch "{{BATCH}}",
+    exactIdList, leanCertified [{id, title, program "LC-D52a", authorSession, authorBatch "{{BATCH}}", payload {file, sha256,
+    driveFileId, receiptSha256}, leanCheck "LEAN_OK", review {session, model, result "PASS", file, sha256, branchPath}}],
+    counts, baseline {before, after, denominator 2211}, truthBoundaries. Every session you name must belong to a
+    registered worker (atlas_state LC_D72_UNREGISTERED_SESSION otherwise).
+ 3. Upload the ledger to {{DRIVE}}, read back, receipt; copy byte-exact to ledgers/; append {file, sha256, driveId} to
+    ledgers/MANIFEST.json order (last). python3 tools/atlas_state.py -> errors 0, the labels in leanCertifiedIds.
+ 4. KF_WORKER={{WORKER}} tools/sync_push.sh  (a lost race is renumbered by tools/ledger_seq.py resolve-rebase: then
+    re-upload the renumbered ledger with a new receipt and fix its driveId; RECORD_RACE_NEEDS_REDO = re-record).
+ 5. Release the mutex WITHOUT --done (SEQ-CL is never DONE; every later recorder needs it):
+      python3 tools/lease.py release SEQ-CL --worker {{WORKER}} --token S
+    then this unit WITH --done:  python3 tools/lease.py release {{UNIT}} --worker {{WORKER}} --token N --done --note "<ledger + sha256>"

@@ -1,0 +1,11 @@
+DEPTH DOSSIER - ATTACK ROUND ({{UNIT}}), batch {{BATCH}} r{{REV}} (codes {{IDS}})
+You are the attacker for this round only: you did not author or repair it, have not attacked an earlier round of it,
+and will not review or record it (the queue refuses all of these; atlas_state LC_D36_ATTACKER_REVIEWED).
+Read authoring/ATTACKER_BRIEF.md and authoring/PATTERNS.md. Inputs from {{WIP}}/HANDOFF.json: payload (verify the sha256
+and record it), SRCX extract, pre-attack result, authoring/batch_{{batch}}r{{REV}}.py and its finding->fix header,
+knownLimitations, and every earlier AUDIT-A*-{{BATCH}}-r*.json. Verify every prior finding is really fixed (remap if
+op parameters changed, and say so), then hunt for regressions and new real money / safety / authority / state failures
+across both records. Write controls with tools/replay_controls.py and reviews/attacks/AUDIT-<round>-{{BATCH}}-r{{REV}}.json
+(round = the A<k> of {{UNIT}}) in the format tools/check_audit.py expects; record auditorSession "{{SESSION}}" and
+auditorModel "{{MODEL}}". Run python3 tools/check_audit.py <audit> --payload <payload> and quote AUDIT_FIT or AUDIT_NOT_FIT.
+Flag any CRITICAL plainly (it goes to the owner). Commit the audit and controls, push, release --done.

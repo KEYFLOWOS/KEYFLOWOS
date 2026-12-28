@@ -1,0 +1,6 @@
+DEPTH DOSSIER - DELTA RE-CHECK (key {{KEY}}), batch {{BATCH}} r{{REV}} - only for reviewer session {{REQUIRED_SESSION}}
+LC-D47/LC-D50a: after a non-critical hold the same reviewer re-checks only the change. Review the diff r{{PREV_REV}} -> r{{REV}}
+(authoring/batch_{{batch}}r*.py headers, finding -> fix), replay ALL your earlier controls and every audit control on the new
+payload, confirm each held finding is fixed and nothing regressed. File reviews/LC-D36/REVIEW-{{BATCH}}-r{{REV}}-reviewer-<model>-delta.json
+with delta {priorReview, sha256}; the chain must end at your own full review of an earlier revision. check_review.py ->
+REVIEW_CHECK_OK. From round 3: holds only [REGRESSION], [SWEEP:...] or [CRITICAL]. Commit, push, release --done.

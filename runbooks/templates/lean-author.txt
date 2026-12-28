@@ -1,0 +1,23 @@
+LEAN GLOBAL-LABEL DOSSIER - AUTHOR (or the one REPAIR after a reviewer HOLD), batch {{BATCH}} revision r{{REV}}
+Authority: LC-D52a (authoring/LEAN_BRIEF.md), LC-D69a (global labels, PW-DISC ids, at most 2 per batch), LC-D69g/LC-D70b
+(scope/CL-GLOBAL-TITLES-D69-r5.json, or for an IL<nnn> batch a REVIEWED LC-D72j ingest record scope/ingest/IG<nnn>.json:
+only labels with needsDossier true), LC-D72 (this queue). An O*NET code (LO<nnn>) follows tools/lean_queue.py instead.
+You author only: you never review or record any revision of {{BATCH}} (LEAN_SELF_REVIEW / LEAN_SELF_RECORDED).
+
+Labels: {{IDS}}  ({{TITLES}})
+ 0. python3 -c "import sys;sys.path.insert(0,'tools');import atlas_state as a;print([(lambda q:q and (q['title'],q['method'],q['anchorOnetCodes']))(a.global_label(i)) for i in '{{IDS}}'.split()])"
+    every label must print method NEEDS_DOSSIER; None = queue altered: STOP and report. (Codes of an LO<nnn> batch are
+    O*NET codes, not labels: python3 tools/lean_queue.py --check instead.)
+ 1. Pinned O*NET 31.0 only (tools/fetch_onet31.sh verifies the archive byte for byte). Copy task statements exactly with
+    their Task ID; never type an O*NET fact from memory. Read the product on main (read-only) for every gap row and cite
+    path:line; a capability hidden in v1 (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES) never makes a duty covered.
+ 2. One file per label, schema peopleworks.atlas.lean-dossier.v1, occupationId = the PW-DISC id, globalLabel {id, title,
+    source}, anchorOnetCodes from the queue, every core duty anchored {anchor, id} or labelSpecific with a source
+    (at least one of each), T&T note UNVERIFIED unless a verified source is cited.
+      python3 tools/lean_check.py --onet <pinned csv dir> {{WIP}}/LEAN-<id>-{{BATCH}}r{{REV}}.json      -> LEAN_OK
+      python3 tools/lane_check.py {{WIP}}/LEAN-<id>-{{BATCH}}r{{REV}}.json                               -> lane OK
+ 3. Repair (r2 only): answer every HOLD finding (finding -> fix) in a top-level revision note; the SAME reviewer re-checks.
+    A second HOLD goes to the owner (the queue marks it OWNER_BLOCKED): never a third revision without an owner decision.
+ 4. Upload each payload to your Drive folder {{DRIVE}}, read it back, make the receipt (tools/make_receipt.py), then
+    write {{WIP}}/HANDOFF.json with status READY and payloads [{id, file, sha256, branchPath and/or driveId,
+    receiptSha256}]. Commit {{WIP}}/, run lease.py handoff, push with tools/sync_push.sh, release with --done.

@@ -1,0 +1,5 @@
+GLOBAL ALIAS - {{IDS}} ({{TITLES}}): OWNER_BLOCKED
+This label is method NEEDS_REVIEW (scope/CL-GLOBAL-TITLES-D69-r5.json, or a reviewed LC-D72j ingest record under
+scope/ingest/): its anchor holds only an LC-D66a alias (an alias of an alias needs an owner answer, LC-D69g) or is
+excluded for v1 (LC-D69c). No worker records it or writes a dossier for it. A live session with the owner may put the
+question; until then skip it.

@@ -1,0 +1,25 @@
+DEPTH DOSSIER - AUTHOR, batch {{BATCH}} r{{REV}} (codes {{IDS}})
+Authority: an owner-approved depth scope listing {{BATCH}} (tools/atlas_state.py reopens(); today LC-D68a/LC-D69b, all
+certified: any further depth needs a NEW owner ruling, so this unit only appears once the owner has given one).
+Standard: PROTOCOL 15 (LC-D14 D1-D9, LC-D15), 18 (engine v2, LC-D18a >= 3 negatives per record), 20 (LC-D36 two-key
+all-Claude programme; LC-D38c/D47/D50 repair rules). Model batches: authoring/batch_d117r4.py and the D307-D313 batches.
+You author only: you never attack, review or record any revision of {{BATCH}} (LC_D36_SELF_REVIEW / SELF_RECORDED).
+ 0. Scope check: python3 -c "import sys;sys.path.insert(0,'tools');import atlas_state as a;print([[c['onetCode'] for c in b['codes']] for r in a.reopens() for b in (r['scope'] or {}).get('batches',[]) if b['batch']=='{{BATCH}}'])"
+    must print exactly the two codes; nothing = scope altered or not approved: STOP. Codes in scope/V1-SCOPE-EXCLUSIONS.json never appear.
+ 1. authoring/batch_{{batch}}r{{REV}}.py (kwm_build.py; at most 40 ops per code, LC-D31c). Per record: D1 journey >= 5 steps
+    and >= 2 decisions; D2 states per duty group; D3 O*NET importance+frequency for EVERY task from onet_facts (never typed);
+    D4 operations with actor, controlled verb, object, pre/post, executable guard, evidence, 4-stage automation profile,
+    human attestation for physical/legal acts; D5-D8 sourced; D9 scenarios for every core task and branch; >= 3 negatives
+    (expect REJECT, rejectAt, forbiddenEffects); D11/D13/D14/D15 lints; knownLimitations for every declared gap.
+    Build in the standing lessons from the start (config/bottleneck-countermeasures.json, adopted 2026-12-24): emergency /
+    unsafe-work stop / police request as separate ungated ops for anyone present, never refused, an open emergency blocks
+    routine steps incl. payments; approvals need an active, present, unconflicted, rostered person; a named duty person and
+    named alternate (no deadlock); never hand over to an unqualified person; set-up refuses pre-set state; returns tied to
+    the document; repeated approvals of the same reference refused (case-insensitive); timestamps where windows matter;
+    negatives reject on the guard, not on PARAM.
+ 2. All must pass before any attack round (quote the lines in HANDOFF.json note):
+      python3 -I authoring/batch_{{batch}}r{{REV}}.py $ONET {{WIP}}/CL-ONET-<YYYYMMDD>-{{BATCH}}-r{{REV}}.json
+      python3 -I tools/depth_check.py <payload>   DEPTH_OK      python3 tools/review_lint.py <payload>   REVIEW_LINT_CLEAN
+      python3 tools/pre_attack.py <payload> --out {{WIP}}/pre-attack.json   PRE_ATTACK_OK      rebuild twice: same bytes except timestampUtc
+ 3. Payload + SRCX extract + receipts in {{DRIVE}}; {{WIP}}/HANDOFF.json status READY with payload sha256. Hand off, push, release --done.
+    Stop there: attacks, reviews and the ledger are other workers' units.

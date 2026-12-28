@@ -137,6 +137,16 @@ def check_global_queue():
     return p
 
 
+def ingest_entry(i):
+    """LC-D72j: the queue entry of a label of a REVIEWED ingest classification record (tools/ingest.py), else None."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    try:
+        import ingest  # noqa: E402
+    except ImportError:
+        return None
+    return ingest.entries(ROOT).get(i)
+
+
 def certified_ids():
     s = json.load(open(os.path.join(ROOT, "state", "ATLAS-STATE.json")))
     return set(s.get("leanCertifiedIds") or [])
@@ -311,9 +321,10 @@ def check_payload(a, path, certified=None):
             return [f"ITEM_NOT_CLAUDE_LANE ({m.group(1)})"]
         return []
     if str(d.get("occupationId") or "").startswith("PW-DISC-"):  # LC-D69a: global labels come from the queue file
-        q = global_queue_labels().get(d.get("occupationId"))
+        q = global_queue_labels().get(d.get("occupationId")) or ingest_entry(d.get("occupationId"))
         if q is None:
-            return [f"LANE_GLOBAL_NOT_QUEUED {d.get('occupationId')}: not in {os.path.relpath(GLOBAL_QUEUE, ROOT)}"]
+            return [f"LANE_GLOBAL_NOT_QUEUED {d.get('occupationId')}: not in {os.path.relpath(GLOBAL_QUEUE, ROOT)} "
+                    "nor a label of a reviewed LC-D72j ingest record (tools/ingest.py)"]
         if q.get("needsDossier") is not True:  # LC-D69g: a label that equals or narrows a certified code is an alias
             return [f"LANE_GLOBAL_IS_ALIAS {d.get('occupationId')}: method {q.get('method')}; an alias (LC-D69g) or held for review, no dossier"]
         miss = [c for c in q.get("anchorOnetCodes") or [] if c not in (d.get("anchorOnetCodes") or [])]

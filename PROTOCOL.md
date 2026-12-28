@@ -309,3 +309,36 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
    finish under these rules; after them depth admission of occupation dossiers is closed (`LC_D52_DEPTH_CLOSED`).
    How to author, review and record one: `authoring/LEAN_BRIEF.md`; checker `tools/lean_check.py`; counted in
    `v1_leanCertified` (`LEAN_*`).
+
+## 21. Open multi-worker dossier system (owner decision LC-D72, 2026-12-27)
+
+1. **Any number of Claude workers** - independent Claude accounts and agents of any account alike (owner, live,
+   LC-D72i; independence is judged per session). A Claude account or agent joins by itself: it registers its own entry
+   (`config/workers/Claude-<handle>.json`, `tools/worker.py`), reads `runbooks/JOIN.md`, and takes work from
+   `tools/work_queue.py next`. Nothing depends on one session, the coordinator included.
+2. **Queue.** `state/WORK-QUEUE.json` is derived from the branch: every remaining unit, its priority (finish before
+   start, then the owner's order), dependencies and who may not take it (section 20 independence, per session).
+3. **Leases.** One file per unit in `leases/`; claim, heartbeat, hand off, release with `tools/lease.py`. TTL at most
+   6 hours, expiry means any eligible worker may take over, fencing tokens only grow, and the git push is the
+   compare-and-swap (this supersedes the `CLAIM ... until` ACK of 11.1 for queue units; batch locks stay as they are).
+4. **Recording.** Ledger numbers only through the `SEQ-CL` lease and `tools/ledger_seq.py`; `tools/sync_push.sh`
+   renumbers an unpushed ledger that lost a race; pushed history is never rewritten. `SEQ-CL` is a mutex: it is never
+   DONE and can always be taken again after a release or an expiry.
+5. **Hand-off.** Work in progress is in `wip/<batch>/r<N>/` (with `HANDOFF.json`) or the holder's own Drive folder with
+   receipts, named on the lease. Never only in a private scratch directory. A failed hand-off never deletes the files.
+   Unit ids are stable and never reused; a unit released DONE without its result is re-issued (`-REDO<n>`). Each worker
+   changes only its own registry entry (attributed by the `Atlas-Worker:` commit trailer; a peer's entry needs that
+   worker or a recorded owner decision).
+6a. **Ingest (LC-D72j).** The 719 global labels not yet on the branch are pinned, unclassified, in
+   `scope/CL-GLOBAL-INGEST-D72-r1.json` (source: the B018 hand-off zip). An `IG<nnn>-INGEST` unit (2 labels) writes one
+   classification record `scope/ingest/IG<nnn>.json` (`tools/ingest.py`) proposing ALIAS / NEEDS_DOSSIER / NEEDS_REVIEW
+   under LC-D69g/LC-D70b; it never edits `research/RP-DOSSIER-PURPOSE/globals.json` or the pinned LC-D69 queue. One
+   independent review (`reviews/INGEST/`, never the author; after a HOLD one repair and the same reviewer; a second HOLD
+   goes to the owner). A reviewed ALIAS counts in `v1_globalAliasCovered` only once a recorder (neither author nor
+   reviewer) records it in a ledger whose `globalAliasCovered.mapFile` is the record (ledger dated from LC-D72j); a
+   reviewed NEEDS_DOSSIER label gets a lean dossier (`IL<nnn>` batch). Draft crosswalks are candidates only;
+   denominators are unchanged.
+6. **Gate.** From LC-D72 (MANIFEST prefix pinned in `scope/LC-D72-MANIFEST-PREFIX.json`) every session a ledger names must
+   belong to a registered worker (`LC_D72_*` in `tools/atlas_state.py`); earlier history is not judged by it.
+7. **Unchanged.** Owner-only items (section 7), live-only owner decisions, two-key and round rules (section 20), depth
+   closed beyond owner-approved scopes, 2 occupations per batch.

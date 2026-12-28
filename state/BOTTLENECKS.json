@@ -1,4 +1,100 @@
 {
+ "workforce": {
+  "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
+  "asOf": "2026-12-25T01:56:10Z",
+  "workers": [
+   {
+    "name": "Antigravity",
+    "kind": "antigravity",
+    "status": "active",
+    "legacy": true,
+    "models": [],
+    "driveFolder": "Antigravity/"
+   },
+   {
+    "name": "ChatGPT",
+    "kind": "chatgpt",
+    "status": "active",
+    "legacy": true,
+    "models": [],
+    "driveFolder": "Chatgpt/"
+   },
+   {
+    "name": "Claude",
+    "kind": "claude",
+    "status": "active",
+    "legacy": true,
+    "models": [
+     "claude-opus-5-5",
+     "claude-opus-5-6",
+     "claude-sonnet-5-5",
+     "claude-sonnet-5-6",
+     "claude-haiku-5-5",
+     "claude-fable-5-2"
+    ],
+    "driveFolder": "Claude/"
+   }
+  ],
+  "throughput": {
+   "definition": "count of roles each worker played in ledgers on the branch: ledgers recorded (recorderSession), records authored (authorSession), attack audits (auditorSession), reviews (review/key session); last7d = the same within 7 days before asOf (ledger time)",
+   "byWorker": {
+    "Antigravity": {
+     "ledgersRecorded": 15,
+     "recordsAuthored": 7,
+     "attacks": 0,
+     "reviews": 7,
+     "last7d": 0
+    },
+    "ChatGPT": {
+     "ledgersRecorded": 14,
+     "recordsAuthored": 0,
+     "attacks": 0,
+     "reviews": 0,
+     "last7d": 0
+    },
+    "Claude": {
+     "ledgersRecorded": 639,
+     "recordsAuthored": 2076,
+     "attacks": 134,
+     "reviews": 2027,
+     "last7d": 1888
+    },
+    "UNREGISTERED (pre-LC-D72 history)": {
+     "ledgersRecorded": 0,
+     "recordsAuthored": 0,
+     "attacks": 8,
+     "reviews": 3,
+     "last7d": 3
+    }
+   }
+  },
+  "leases": {
+   "open": 0,
+   "stale": 0,
+   "done": 0,
+   "released": 0,
+   "takeovers": 0,
+   "openUnits": [],
+   "staleUnits": []
+  },
+  "queue": {
+   "units": 467,
+   "ready": 466,
+   "waiting": 0,
+   "ownerBlocked": 1,
+   "remainingLabels": 211,
+   "globalsNotOnBranch": 719,
+   "wipCap": 2,
+   "openBatches": 0,
+   "next": [
+    "G001-LEAN-AUTHOR",
+    "G011-LEAN-AUTHOR",
+    "G012-LEAN-AUTHOR",
+    "G013-LEAN-AUTHOR",
+    "G002-LEAN-AUTHOR"
+   ]
+  }
+ },
  "schema": "peopleworks.atlas.bottlenecks.v1",
  "generatedBy": "tools/bottleneck_engine.py (LC-D71b DOSSIER-BOTTLENECK-OS; deterministic, branch evidence only; recommends, never changes tools or gates)",
  "model": "BOTTLENECK-OS-01 (Antigravity; product main scripts/ci/bottleneck-os-engine.mjs + scripts/ci/otava-change-point.mjs)",
@@ -1985,9 +2081,13 @@
    "authoring/REVIEWER_BRIEF.md",
    "authoring/kwm_build.py",
    "config/DOSSIER-BOTTLENECK-LEDGER.json",
+   "config/WORKERS.json",
    "config/bottleneck-",
    "config/bottleneck-countermeasures.json",
    "config/bottleneck-rules.json",
+   "config/workers/Antigravity.json",
+   "config/workers/ChatGPT.json",
+   "config/workers/Claude.json",
    "corpus/",
    "corpus/CONTROL-CORPUS.json",
    "decisions/",
@@ -1998,9 +2098,11 @@
    "ledgers/",
    "ledgers/MANIFEST.json",
    "library/LC-LIBRARY-v1.json",
+   "runbooks/JOIN.md",
    "runbooks/RUNBOOK-Antigravity.md",
    "runbooks/RUNBOOK-ChatGPT.md",
    "runbooks/RUNBOOK-Claude.md",
+   "runbooks/templates/_common.txt",
    "schemas/",
    "schemas/attack-checklist.json",
    "schemas/depth-freeze.schema.json",
@@ -2012,6 +2114,7 @@
    "scope/CL-CORRECTION-D62-MORE-r1.json",
    "scope/CL-DEPTH-REOPEN-D68-r1.json",
    "scope/CL-DEPTH-REOPEN-D69-r1.json",
+   "scope/CL-GLOBAL-INGEST-D72-r1.json",
    "scope/CL-GLOBAL-TITLES-D69-r5.json",
    "scope/CL-LANE-ALLOCATION-20261214-r1.json",
    "scope/CL-LANE-ALLOCATION-20261223-r3.json",
@@ -2021,6 +2124,7 @@
    "scope/DEPTH-CLAIMS.json",
    "scope/KEYFLOWOS-FORGE-ARCHITECTURE.json",
    "scope/LC-D69-MANIFEST-PREFIX.json",
+   "scope/LC-D72-MANIFEST-PREFIX.json",
    "scope/PILOT-ROLLOUT-AND-CAPABILITIES.json",
    "scope/V1-SCOPE-EXCLUSIONS.json",
    "tests/d69_prefix.py",
@@ -2045,6 +2149,7 @@
    "tests/test_lc_d69.py",
    "tests/test_lc_d69_depth.py",
    "tests/test_lc_d71.py",
+   "tests/test_lc_d72.py",
    "tests/test_lc_living_loop_e2e.py",
    "tests/test_lc_sync.py",
    "tests/test_mutation_check.py",
@@ -2073,11 +2178,14 @@
    "tools/fuzz_dossier.py",
    "tools/gatecheck.py",
    "tools/global_alias_check.py",
+   "tools/ingest.py",
    "tools/lane_check.py",
    "tools/lc_content_sample.py",
    "tools/lc_sync.py",
    "tools/lean_check.py",
    "tools/lean_queue.py",
+   "tools/lease.py",
+   "tools/ledger_seq.py",
    "tools/mechanism_map.py",
    "tools/mutation_check.py",
    "tools/onet_facts.py",
@@ -2096,7 +2204,11 @@
    "tools/ship.py",
    "tools/ship_config.json",
    "tools/switchboard.py",
-   "tools/switchboard_adapters.py"
+   "tools/switchboard_adapters.py",
+   "tools/sync_push.sh",
+   "tools/work_queue.py",
+   "tools/worker.py",
+   "tools/workforce.py"
   ]
  },
  "patterns": {
@@ -3213,10 +3325,10 @@
   ],
   "certificates": 1822,
   "supersedingRevisions": 921,
-  "reviews": 2441,
-  "holdReviews": 337,
-  "passReviews": 2090,
-  "holdsPerCertificate": 0.185,
+  "reviews": 2444,
+  "holdReviews": 339,
+  "passReviews": 2091,
+  "holdsPerCertificate": 0.186,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -3229,7 +3341,7 @@
    "2026-12-22": 129
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1299,
+   "UNCLASSIFIED": 1306,
    "KL_HONESTY": 126,
    "SETUP_PRESTATE": 88,
    "REPEAT_DECISION": 40,

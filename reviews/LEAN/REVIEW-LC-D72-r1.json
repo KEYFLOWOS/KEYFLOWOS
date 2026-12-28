@@ -1,0 +1,50 @@
+{
+ "reviewId": "REVIEW-LC-D72-r1",
+ "reviewer": "claude-sonnet-5-6",
+ "patchSha256": "0800c8bf54efdd0c3bbfd162ce5e149636da4f1f165894bd3c6d0181a411d123",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "CRITICAL",
+   "tag": "SEQ_MUTEX_BRICKED",
+   "text": "templates/depth-record.txt says 'release SEQ-CL and this unit --done' (lean-record.txt is ambiguous the same way) and lease.py accepts --done on SEQ-*. Reproduced: after release --done, every later claim of SEQ-CL gives UNIT_DONE, so no worker can get a ledger number again. Fix: refuse/ignore DONE for SEQ-* in release and claim, fix both templates, add a test."
+  },
+  {
+   "severity": "MAJOR",
+   "tag": "HANDOFF_DATA_LOSS",
+   "text": "lease.py cas_commit removes the uncommitted --path hand-off files and holds them only in memory; they are written back only after a successful fetch and fast-forward. Returns FETCH_FAILED / UNPUSHED_LOCAL_COMMITS (and PUSH_GAVE_UP after reset --hard) lose them. Reproduced: unreachable origin, `lease.py handoff --path wip/G001/r1` deleted HANDOFF.json. Fix: restore on every exit (finally); test."
+  },
+  {
+   "severity": "MAJOR",
+   "tag": "INGEST_STALL",
+   "text": "INGEST-<k> ids are renumbered from the remaining count. After INGEST-01 is released --done and 100 labels land, the next chunk is again INGEST-01, listed READY but its lease is DONE (claim: UNIT_DONE). Ingest never passes chunk 1, so dossiers cannot be finished. LO<nnn> lean-onet ids are positional in the same way (lane empty today). Fix: stable ids; test."
+  },
+  {
+   "severity": "MAJOR",
+   "tag": "KEY_SLOT_DEADLOCK",
+   "text": "depth_batch numbers keys by who filed first, not by the slot claimed. If the KEY2 holder files first, the queue asks only for KEY2 again (lease DONE) and never emits KEY1; next offers it forever. Reproduced with D999 fixture. Also pick() never skips DONE leases, so any READY unit with a DONE lease (e.g. released --done without its evidence) is re-offered and unclaimable."
+  },
+  {
+   "severity": "MINOR",
+   "tag": "PEER_ENTRY_WRITE",
+   "text": "worker.py add-session/retire --name <peer Claude worker or legacy 'Claude'> succeeds and stamps lastWriter as the peer, so WORKER_PEER_EDIT and --check-diff cannot see it; a new account can also use 'session_live/...' sessions and pass as the legacy account. Honour-system only; say so or bind to the caller."
+  },
+  {
+   "severity": "MINOR",
+   "tag": "HANDOFF_PIN_BRITTLE",
+   "text": "HANDOFF_HASH pins files on RELEASED/DONE/taken-over leases too: a later commit to the same wip file (resume in the same r<N>) fails prepush until handoff is re-run, which refuses unpushed commits. handoff also pushes reviews/ files without prepush."
+  }
+ ],
+ "backlog": [
+  "Templates should fix the review file model short name (queue regex rejects hyphens, so e.g. 'opus-5-6' is invisible to it).",
+  "Renumbered ledger is pushed with the old driveId until the recorder re-uploads; track driveReuploadNeeded in a check.",
+  "A claim released without work still counts as a role in that batch."
+ ],
+ "verified": [
+  "668-entry prefix pin equals origin MANIFEST",
+  "atlas_state changes are additive; no existing gate weakened",
+  "register + claim push leave all derived checks clean",
+  "17 LC-D72 tests OK"
+ ],
+ "prepush": "PREPUSH_OK"
+}

@@ -1,0 +1,26 @@
+{
+ "reviewId": "REVIEW-LC-D72-r3",
+ "reviewer": "claude-sonnet-5-6",
+ "patchSha256": "253672fcd5f2c23d6bbeef47dbc681d7c331f62316db42cf216ff8af0547cb2b",
+ "result": "PASS",
+ "delta": {
+  "priorReview": "REVIEW-LC-D72-r2"
+ },
+ "findings": [],
+ "backlog": [
+  "MINOR (reproduced): after a HOLD on ingest revision 1, rewriting the record still marked revision 1 returns it to CLASSIFIED, and a different reviewer's PASS makes it REVIEWED (tools/ingest.py state(); --check reports nothing apart from unregistered probe sessions). This bypasses the one-repair/same-reviewer rule; it needs the author to break the template. Fix: any r1 HOLD requires a later record to be revision 2.",
+  "MINOR (reproduced): record_errors accepts ALIAS to an alias-only 'All Other' code (e.g. 11-9199.00), against the template (NEEDS_REVIEW). After a PASS the queue offers IG-INGEST-RECORD at top rank, but atlas_state would refuse it (GALIAS_CANONICAL_UNCERTIFIED, from code reading). Needs author and reviewer both wrong. Fix: enforce certification in record_errors or withhold the RECORD unit."
+ ],
+ "verified": [
+  "patch sha256 matches; applies to origin 8b22908",
+  "full tools/prepush.sh PREPUSH_OK (includes tests/test_lc_d69.py and tests/test_lc_d72.py)",
+  "tests/test_lc_d72_e2e.py OK (1167 s): IG003 classify, review, record pushed through full prepush in a temp origin; then the other-unit sweep",
+  "r2 defect fixed: ingest writes scope/ingest/IG<nnn>.json; globals.json and D69 queue untouched",
+  "ALIAS counts only after PASS review plus recorder ledger; NEEDS_DOSSIER feeds lean batch IL<nnn>; denominators unchanged (code reading and e2e)",
+  "probe: HOLD -> REPAIR-R2 -> REVIEW-R2 (same reviewer) -> REVIEWED -> RECORD",
+  "r1 fixes: tests pass; lease.py changes since r2 are unit_role and stale hand-off protection only",
+  "no existing gate weakened: atlas_state/lane_check add only the reviewed-ingest path; test_lc_d69* changes only add the D72 sandbox re-pin",
+  "released claim still counting as a role only restricts eligibility; a fresh session id can take the role: safe"
+ ],
+ "prepush": "PREPUSH_OK"
+}

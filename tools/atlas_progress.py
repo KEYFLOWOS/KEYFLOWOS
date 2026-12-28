@@ -116,6 +116,9 @@ def collect():
         onet_universe = sorted({r["code"] for r in csv.DictReader(f) if r.get("universe") == "ONET"})
     with open(P(*GLOBALS), encoding="utf-8") as f:
         globals_on_branch = sorted({x["id"] for x in json.load(f) if isinstance(x, dict) and x.get("id")})
+    ingest = atlas_state.ingest_mod()  # LC-D72j: labels brought onto the branch by classification records (scope/ingest/)
+    ingested = ingest.on_branch_ids(ROOT) if ingest else []
+    ingest_q = {k: {"method": v.get("method"), "needsDossier": v.get("needsDossier")} for k, v in (ingest.entries(ROOT) if ingest else {}).items()}
     with open(P(*TARGET_DECISION), encoding="utf-8") as f:
         dec = json.load(f)
     # the depth ledger of each D69 code, to tell a certificate of its D69 batch from an older one
@@ -131,7 +134,9 @@ def collect():
         "baselineIds": sorted(baseline_ids),
         "exclusions": sorted(excl),
         "onetUniverse": onet_universe,
-        "globalsOnBranch": globals_on_branch,
+        "globalsOnBranch": sorted(set(globals_on_branch) | set(ingested)),
+        "ingestedOnBranch": ingested,
+        "ingestQueue": ingest_q,
         "queue": {k: {"method": v.get("method"), "needsDossier": v.get("needsDossier")} for k, v in (atlas_state.global_queue() or {}).items()},
         "d69Scope": [{"batch": b.get("batch"), "codes": [{"onetCode": c.get("onetCode"), "title": c.get("title"), "sectors": c.get("sectors") or []}
                                                         for c in b.get("codes") or []]} for b in d69.get("batches") or []],
@@ -145,7 +150,14 @@ def collect():
                   "globalAlias": set(atlas_state.galias_holding(galias, admitted, lean, depth, baseline_ids, excl))},
         "replayErrors": list(errors),
         "velocity": velocity_snapshot(),
+        "workforce": workforce_snapshot(),
     }
+
+
+def workforce_snapshot():
+    """LC-D72g: registered workers, per-worker throughput, open/stale leases and queue depth (tools/workforce.py)."""
+    import workforce  # lazy, like the engine block below
+    return workforce.snapshot(ROOT)
 
 
 def velocity_snapshot():
@@ -248,7 +260,8 @@ def compute(data):
     onet_cov = anyc & onet_in
     g_ids = {i for i in anyc if i.startswith("PW-")}
     on_branch = set(data["globalsOnBranch"])
-    q = data["queue"]
+    q_d69 = data["queue"]
+    q = dict(data.get("ingestQueue") or {}, **q_d69)  # LC-D72j: reviewed ingest labels classify like queue labels
     g_unc = sorted(on_branch - g_ids)
     needs_dossier = [i for i in g_unc if (q.get(i) or {}).get("needsDossier") is True]
     needs_review = [i for i in g_unc if (q.get(i) or {}).get("method") == "NEEDS_REVIEW"]
@@ -260,15 +273,16 @@ def compute(data):
         "needsDossierUncovered": fig(len(needs_dossier), "labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth)", global_total),
         "needsReview": fig(len(needs_review), "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)", global_total),
         "otherOnBranchUncovered": fig(len(other_unc), "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)", global_total),
-        "notYetOnBranch": fig(not_on_branch, f"1,195 global labels minus every label on the branch ({'/'.join(GLOBALS)} plus covered ids not listed there): their titles are not on the branch yet", global_total,
-                              globalsJsonLabels=len(on_branch), coveredIdsNotInGlobalsJson=len(g_ids - on_branch)),
+        "notYetOnBranch": fig(not_on_branch, f"1,195 global labels minus every label on the branch ({'/'.join(GLOBALS)}, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet", global_total,
+                              globalsJsonLabels=len(on_branch - set(data.get("ingestedOnBranch") or [])),
+                              ingestRecordLabels=len(data.get("ingestedOnBranch") or []), coveredIdsNotInGlobalsJson=len(g_ids - on_branch)),
     }
     split_sum = sum(split[k]["value"] for k in split)
     if not_on_branch < 0 or split_sum != global_total:
         errors.append(f"PROGRESS_GLOBAL_SPLIT: parts sum to {split_sum}, not {global_total}")
     # The needs-dossier queue, split into mutually exclusive parts that must sum to the queue (no part is a subset of
     # another, so the figure cannot be misread as "only N queued labels lack a dossier").
-    q_nd = sorted(i for i, v in q.items() if (v or {}).get("needsDossier") is True)
+    q_nd = sorted(i for i, v in q_d69.items() if (v or {}).get("needsDossier") is True)  # the pinned LC-D69 queue only
     nd_lean = [i for i in q_nd if i in fin["lean"]]
     nd_breadth = [i for i in q_nd if i not in fin["lean"] and i in fin["breadthV1"]]
     nd_alias = [i for i in q_nd if i not in fin["lean"] and i not in fin["breadthV1"] and i in anyc]
@@ -386,6 +400,7 @@ def compute(data):
             "reportOnlyMetrics": (data.get("velocity") or {}).get("reportOnly") or [],
             "breaches": (data.get("velocity") or {}).get("breaches") or [],
         },
+        "workforce": data.get("workforce"),
         "checks": {"errors": errors, "ok": not errors},
     }
 
@@ -458,6 +473,9 @@ def render_md(r):
         L += [f"| {x['status']} | {x['metric']} | {x['value']} | {('<= ' + str(x['ceiling'])) if x['ceiling'] is not None else ('>= ' + str(x['floor']))} | {x['batch'] or '-'} | {x['enforcement']} |" for x in v["breaches"]]
     else:
         L.append("No breach: every measured workflow metric is within its bound.")
+    if r.get("workforce"):
+        import workforce
+        L += [""] + workforce.md(r["workforce"])
     L += ["", f"Checks: {'OK' if r['checks']['ok'] else 'ERRORS: ' + '; '.join(r['checks']['errors'])}", ""]
     return "\n".join(L)
 

@@ -12,6 +12,8 @@ import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import atlas_state  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import d69_prefix  # noqa: E402  (LC-D72: sandbox prefix pin)
 
 TS = "2026-12-24T12:00:00Z"           # after LC-D69b
 TS_BETWEEN = "2026-12-23T01:00:00Z"   # after LC-D68a, before LC-D69b
@@ -52,6 +54,7 @@ class Box:
         m["order"] = [e for e in m["order"] if not d69_batch_ledger(load(self.p("ledgers", e["file"])))]
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             json.dump(m, f, indent=1)
+        d69_prefix.repin_d72(self.d)  # LC-D72: the rewound sandbox is its own pre-D72 history
         self.n = 900
         rc, out, self.base = self.replay()
         assert rc == 0, out
@@ -77,6 +80,8 @@ class Box:
         m["order"].append({"file": name, "sha256": hashlib.sha256(b).hexdigest(), "driveId": "TEST"})
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             json.dump(m, f, indent=1)
+        if str(json.loads(b).get("timestampUtc") or "") < atlas_state.LC_D72_FROM:
+            d69_prefix.repin_d72(self.d)  # LC-D72: a ledger dated before LC-D72 is pre-D72 history (LC-D69 rules unchanged)
         return self.replay()
 
 

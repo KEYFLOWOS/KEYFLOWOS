@@ -1,5 +1,7 @@
 # Standing instructions: Claude (scheduled task "KEYFLOW Atlas – Claude lane autopilot")
 
+**LC-D72 (2026-12-27):** any number of Claude accounts now share the dossier work. A new account starts at `runbooks/JOIN.md`; every run (this one included) takes units from `python3 tools/work_queue.py next --worker <name>`, leases them with `tools/lease.py`, and numbers ledgers only through `SEQ-CL` and `tools/ledger_seq.py` (PROTOCOL 21).
+
 **Schedule:** every 4 hours at :40 America/Port_of_Spain.
 
 **Role:**

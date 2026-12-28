@@ -1,0 +1,40 @@
+{
+ "reviewId": "REVIEW-LC-D72-r2",
+ "reviewer": "claude-sonnet-5-6",
+ "patchSha256": "1bc7e037d940e7784bef8e6ac8e7067ea60762c2cbe7f503fd92aa7ea447b71e",
+ "result": "HOLD",
+ "delta": {
+  "priorReview": "REVIEW-LC-D72-r1"
+ },
+ "findings": [
+  {
+   "severity": "MAJOR",
+   "tag": "[SWEEP:ingest]",
+   "text": "No IG<nnn>-INGEST unit can be completed. runbooks/templates/ingest-titles.txt step 3 appends the labels to research/RP-DOSSIER-PURPOSE/globals.json, but tests/test_lc_d69.py GlobalQueue.test_queue_pinned_and_complete (run by prepush) requires the pinned global-titles queue ids to equal the globals.json ids. Reproduced on origin 8b22908 + patch: appending just the 2 rows of one unit leaves lane_check LANE_OK but fails that test; with 120 rows, full prepush gives PREPUSH_FAIL tests/test_lc_d69.py. sync_push therefore refuses every ingest push, so the 719 labels of LC-D72j never reach the branch. Fix without weakening the queue gate: e.g. ingested rows go to a separate on-branch file that work_queue and atlas_progress also read, until a reviewed queue revision takes them in. Add a test that applies one ingest unit as the template says and runs the gates."
+  }
+ ],
+ "r1FindingsReverified": {
+  "SEQ_MUTEX_BRICKED": "fixed (CLI: release --done on SEQ-CL ignored, re-claim gets token 2)",
+  "HANDOFF_DATA_LOSS": "fixed (unreachable origin: FETCH_FAILED, file intact)",
+  "INGEST_STALL": "ids fixed (after 120 labels the next units start at IG061; 300 INGEST rows left); ingest still blocked by the new finding",
+  "KEY_SLOT_DEADLOCK": "fixed (D999 cases in tests/test_lc_d72.py, assertions read; they pass)",
+  "PEER_ENTRY_WRITE": "fixed (CLI add-session on peer and retire without KF_WORKER refused)",
+  "HANDOFF_PIN_BRITTLE": "fixed (later commit to a handed-off wip file: LEASES_OK)"
+ },
+ "backlog": [
+  "Decision file timestampUtc 22:34Z is earlier than the 19:41 local (23:41Z) rulings it records.",
+  "ENFORCEMENT note still says 'INGEST-<k> by absolute chunk'; ids are now IG<nnn>-INGEST.",
+  "From code reading, not reproduced: cas_commit writes the hand-off snapshot back over a fast-forward, so a holder using a second, stale clone could revert newer wip content under --path.",
+  "The three r1 backlog items: model-name regex now accepts hyphens; driveReuploadNeeded tracking and released-without-work role counting were not re-checked."
+ ],
+ "verified": [
+  "patch applies to origin 8b22908",
+  "full prepush PREPUSH_OK",
+  "tests/test_lc_d72.py 31 OK",
+  "ingest scope: 719 ids and titles match B018 ASSIGNMENTS.json (zip sha256 d9c5f920 matches); 476 on branch + 719 = 1195, no overlap; adding the scope counts nothing",
+  "INGEST_QUEUE_ALTERED pin test passes; work_queue --check (id rule) passes in prepush",
+  "decision file owner quotes match the relayed messages; recordedBy says live session; ENFORCEMENT entry present",
+  "atlas_state and prepush diffs are additive; test_lc_d69* changes only re-pin sandboxes; no existing gate weakened"
+ ],
+ "prepush": "PREPUSH_OK"
+}

@@ -61,6 +61,18 @@ jobs:
           if [ -n "$BASE" ]; then git fetch -q --depth=1 origin "$BASE" || echo "base $BASE could not be fetched"; fi
           LEDGER_BASE_REF="$BASE" python3 tools/bottleneck_engine.py --verify-ledger
           { echo '### DOSSIER-BOTTLENECK-OS Goldratt constraint summary (LC-D71b)'; echo '```json'; python3 tools/bottleneck_engine.py --summary; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: LC-D72 open multi-worker system - registry, queue, leases, ledger numbers (blocking)
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE=""; fi
+          if [ -n "$BASE" ]; then git fetch -q --depth=1 origin "$BASE" || echo "base $BASE could not be fetched"; fi
+          git fetch -q --unshallow origin 2>/dev/null || true   # --check-diff attributes each commit BASE..HEAD (own entry only)
+          if [ -n "$BASE" ] && git cat-file -e "$BASE" 2>/dev/null; then python3 tools/worker.py --check --check-diff "$BASE"; else python3 tools/worker.py --check; fi
+          python3 tools/lease.py --check
+          python3 tools/ingest.py --check
+          python3 tools/work_queue.py --check
+          python3 tools/ledger_seq.py --check
+          python3 tests/test_lc_d72.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)

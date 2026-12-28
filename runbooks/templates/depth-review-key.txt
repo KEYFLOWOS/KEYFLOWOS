@@ -1,0 +1,15 @@
+DEPTH DOSSIER - REVIEW KEY {{KEY}} of 2, batch {{BATCH}} r{{REV}} (codes {{IDS}})
+Read authoring/REVIEWER_BRIEF.md (LC-D36). Who may hold this key: not the author, repairer or any attacker of ANY revision
+of {{BATCH}}; not the holder of the other key; your model differs from the other key's model (other key: {{OTHER_MODEL}});
+claude-* models only (LC_D36_SELF_REVIEW, LC_D36_ATTACKER_REVIEWED, LC_D36_SAME_MODEL, LC_D68_LANE).
+Commands (quote outputs verbatim in mechanicalChecks): sha256sum <payload> = HANDOFF sha256 exactly, else stop; scope check
+(depth-author step 0); python3 -I tools/depth_check.py (DEPTH_OK); tools/pre_attack.py (PRE_ATTACK_OK); tools/review_lint.py;
+rebuild from authoring/batch_{{batch}}r{{REV}}.py (same bytes except timestampUtc); tools/onet_facts.py SRCX for each code
+(every row matches); every earlier audit verified with tools/check_audit.py and every control replayed on THIS payload
+([REGRESSION] if an earlier refusal is now accepted); >= 3 of your own controls per record on classes the attackers did
+not cover (tools/replay_controls.py); then python3 tools/check_review.py <your review> -> REVIEW_CHECK_OK.
+PASS only if: checks pass; PROTOCOL 11.2 critical-failure checklist all false; every remaining finding minor and declared
+by a knownLimitations entry (or, from round 3, in backlogFindings). From round 3 a hold reason starts with [REGRESSION],
+[SWEEP:<earlier review>] or [CRITICAL]. Output reviews/LC-D36/REVIEW-{{BATCH}}-r{{REV}}-reviewer-<model short name>.json
+(schema peopleworks.atlas.lc-d36-review.v1; reviewerSession "{{SESSION}}", reviewerModel "{{MODEL}}") and
+reviews/LC-D36/CONTROLS-{{BATCH}}-r{{REV}}-<model>.json. Commit, push, release --done. You never record the ledger.

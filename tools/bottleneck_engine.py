@@ -366,7 +366,13 @@ def collect(root=None):
     return {"records": records, "audits": audits, "reviews": reviews, "leanEntries": lean_entries, "leanReviews": lean_reviews,
             "aliasLedgers": alias_ledgers, "aliasMaps": sorted(os.path.basename(f) for f in glob.glob(R("scope", "*ALIASES*-r*.json"))),
             "countermeasures": load(R(*CMS)), "rules": load_rules(root), "ledger": load(R(*LEDGER)) if os.path.exists(R(*LEDGER)) else None,
-            "root": root}
+            "root": root, "workforce": workforce_snapshot(root)}
+
+
+def workforce_snapshot(root):
+    """LC-D72g: per-worker throughput, open/stale leases and queue depth (tools/workforce.py); report-only."""
+    import workforce  # noqa: E402
+    return workforce.snapshot(root)
 
 
 # --------------------------------------------------------------------------------------------- depth analysis
@@ -962,6 +968,7 @@ def compute(data):
         t = "TIER_2_HUMAN_FENCE" if fenced(x, data["rules"]["fence"]) else x.get("tier")
         st_cm.append(dict(x, tier=t, status="PROPOSED", executable=t != "TIER_2_HUMAN_FENCE"))
     return {
+        "workforce": data.get("workforce"),
         "schema": SCHEMA,
         "generatedBy": "tools/bottleneck_engine.py (LC-D71b DOSSIER-BOTTLENECK-OS; deterministic, branch evidence only; recommends, never changes tools or gates)",
         "model": MODEL,
@@ -1098,6 +1105,10 @@ def render_md(r):
           f"Maps on the branch: {', '.join(al['maps'])}. Map reviews: " + ", ".join(f"{m['file']} {m['result']}" for m in al["mapReviews"])
           + f" ({al['mapReviewHolds']} HOLD). Recordings: " + ", ".join(f"{x['ledger']} ({x['entries']})" for x in al["recordings"]) + ".", "",
           "## Limits", ""] + [f"- {x}" for x in r["limits"]] + [""]
+    if r.get("workforce"):
+        import workforce  # noqa: E402
+        L += workforce.md(r["workforce"]) + ["", "Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); "
+                                             "a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.", ""]
     return "\n".join(L)
 
 

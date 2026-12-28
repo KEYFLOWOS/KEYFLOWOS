@@ -1,0 +1,23 @@
+INGEST - RECORD reviewed ALIAS labels, pair {{BATCH}} r{{REV}}: {{IDS}} ({{TITLES}})
+You record only: you neither authored, repaired nor reviewed {{RECORD}} (GALIAS_SELF_RECORDED / GALIAS_RECORDER_IS_REVIEWER).
+Preconditions (refuse to record if any fails): python3 tools/ingest.py show {{BATCH}} says state REVIEWED (a PASS review
+on the record's current sha256); every label you record has proposedMethod ALIAS and its onetCode is breadth-, lean- or
+depth-certified now (atlas_state refuses GALIAS_CANONICAL_UNCERTIFIED). NEEDS_DOSSIER labels are NOT recorded here.
+ 1. Ledger number - recorder mutex (LC-D72d), never "highest + 1" by hand:
+      python3 tools/lease.py claim SEQ-CL --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}} --ttl-min 60   -> token S
+      python3 tools/ledger_seq.py next CL --worker {{WORKER}} --token S                                         -> A<n>
+ 2. Write ledgers/CL-GALIAS-<YYYYMMDD>-A<n>-r1.json (model: ledgers/CL-GALIAS-20261224-A639-r1.json):
+     {schema "peopleworks.atlas.global-alias-coverage-ledger.v1", admissionId, ledgerSequence "A<n>", program "LC-D69g",
+      workerName "Claude", recorderSession "{{SESSION}}", timestampUtc (now), authority "LC-D69g; LC-D70b; LC-D72j ({{RECORD}})",
+      stage "GLOBAL_ALIAS_COVERAGE_LEDGER_OF_RECORD", exactIdCount, exactIdList, admitted [], reversals [],
+      globalAliasCovered {mapFile "{{RECORD}}", mapSha256 <its sha256>, mapAuthorSession <the record's authorSession>,
+        review {file "REVIEW-{{BATCH}}-r{{REV}}-<model>.json", sha256, session, model, result "PASS"},
+        labels [{globalId, onetCode (the record's), canonicalLedger (the ledger certifying onetCode now, or "BASELINE")}]}}
+    Every session you name must belong to a registered, active Claude worker (atlas_state LC_D72_UNREGISTERED_SESSION).
+ 3. Upload the ledger to {{DRIVE}}, read back, receipt (tools/make_receipt.py); append {file, sha256, driveId} to
+    ledgers/MANIFEST.json order (last). python3 tools/atlas_state.py -> errors 0, the labels in globalAliasCoveredIds.
+ 4. KF_WORKER={{WORKER}} tools/sync_push.sh  (a lost race is renumbered by tools/ledger_seq.py resolve-rebase: re-upload
+    the renumbered ledger with a new receipt and fix its driveId; RECORD_RACE_NEEDS_REDO = re-record).
+ 5. Release the mutex WITHOUT --done (SEQ-CL is never DONE; every later recorder needs it):
+      python3 tools/lease.py release SEQ-CL --worker {{WORKER}} --token S
+    then this unit WITH --done:  python3 tools/lease.py release {{UNIT}} --worker {{WORKER}} --token N --done --note "<ledger + sha256>"

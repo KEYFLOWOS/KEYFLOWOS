@@ -12,7 +12,9 @@ RESULTS = []
 
 def sandbox():
     d = tempfile.mkdtemp(prefix="orch-")
-    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions", "reviews", "evals", "library", "constitution", "runbooks", "tests"):
+    # config (the LC-D72 worker registry) and research (relevance.csv for LC-D72j ingest records) are inputs of
+    # tools/atlas_state.py too: without them the sandbox replay of a ledger recorded after LC-D72 differs (LC-D72 r3)
+    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions", "reviews", "evals", "library", "constitution", "runbooks", "tests", "config", "research"):
         if os.path.isdir(os.path.join(ROOT, sub)):
             shutil.copytree(os.path.join(ROOT, sub), os.path.join(d, sub))
     for f in ("PROTOCOL.md", "README.md"):

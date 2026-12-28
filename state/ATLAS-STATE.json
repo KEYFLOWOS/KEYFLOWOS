@@ -977,6 +977,22 @@
   "queueNeedsReviewLabels": 1,
   "queueNeedsDossierLabels": 211
  },
+ "v1_globalIngest": {
+  "standard": "LC-D72j: global labels brought onto the branch by tools/ingest.py classification records against the pinned ingest queue (scope/CL-GLOBAL-INGEST-D72-r1.json); classification and review count nothing: an ALIAS counts in v1_globalAliasCovered once recorded, a NEEDS_DOSSIER label in v1_leanCertified once its lean dossier is recorded",
+  "queueLabels": 719,
+  "classified": 0,
+  "reviewed": 0,
+  "reviewedByMethod": {
+   "ALIAS": 0,
+   "NEEDS_DOSSIER": 0,
+   "NEEDS_REVIEW": 0
+  },
+  "aliasRecorded": 0,
+  "leanCertified": 0,
+  "records": [],
+  "awaitingReview": [],
+  "held": []
+ },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
   "errors": [],

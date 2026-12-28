@@ -1,0 +1,11 @@
+DEPTH DOSSIER - REPAIR to r{{REV}}, batch {{BATCH}} (codes {{IDS}})
+Why: {{WHY}}
+Who: not an attacker, reviewer or recorder of {{BATCH}} (normally the author). Read every finding of the last audit
+(reviews/attacks/AUDIT-A*-{{BATCH}}-r{{PREV_REV}}.json) or HOLD review (reviews/LC-D36/REVIEW-{{BATCH}}-r{{PREV_REV}}-*.json).
+ 1. Repair each finding as a CLASS swept across all ops of both records (LC-D50), add a negative named after each control
+    id (N-R{{REV}}-...), header docstring "finding -> fix" for every finding; a critical finding goes to the owner, not to repair.
+ 2. authoring/batch_{{batch}}r{{REV}}.py; re-run every check of the author brief step 2 (DEPTH_OK, REVIEW_LINT_CLEAN,
+    PRE_ATTACK_OK, rebuild x2); replay every earlier audit's and review's controls (tools/replay_controls.py): no
+    earlier refusal may now be accepted ([REGRESSION]).
+ 3. {{WIP}}/HANDOFF.json status READY (new payload sha256), receipts in {{DRIVE}}, hand off, push, release --done.
+ Rounds: review rounds 3-5 need no owner; round 6+ needs an owner decision file (LC-D50c) - the queue blocks it.

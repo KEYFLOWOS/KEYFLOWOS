@@ -1,0 +1,32 @@
+INGEST GLOBAL LABELS - {{UNIT}} ({{ROLE}}), pair {{BATCH}}: {{IDS}}
+Titles: {{TITLES}}
+Authority: LC-D72j (owner, live 2026-12-27; the ingest queue scope/CL-GLOBAL-INGEST-D72-r1.json, pinned by sha256 in
+tools/ingest.py), LC-D69g and LC-D70b (classification rules), LC-D69a (at most 2 labels per batch).
+Source: Drive PeopleWorks-Two-Worker-Handoff-v1-B018.zip (id 1g6KHO8YDZQj4JLGdlrDUccmp1BRGG45g, sha256 d9c5f920...2dde),
+ASSIGNMENTS.json entries of lane GLOBAL_V1. Denominators never change (1,195 global labels).
+NEVER edit research/RP-DOSSIER-PURPOSE/globals.json or scope/CL-GLOBAL-TITLES-D69-r5.json: both are pinned by
+tests/test_lc_d69.py (LC_D69G_QUEUE_SHA256) and any edit fails prepush. Your output is ONE file: {{RECORD}}.
+ 0. Start from the skeleton (it lists the whole pair from the pinned queue; None/UNKNOWN_BATCH = queue altered: STOP):
+      python3 tools/ingest.py skeleton {{BATCH}} > {{RECORD}}
+    Verify the id rule yourself: PW-DISC- + the first 16 hex of sha256(lower-cased title).
+ 1. Crosswalk each label to ONE O*NET 31.0 code from the pinned O*NET files (tools/fetch_onet31.sh), never from memory;
+    onetTitle = the O*NET title of that code exactly (relevance.csv). candidatesOnly (Antigravity draft crosswalks) are
+    hints only: set candidate.verdict CONFIRMED if your code equals draftCanonicalCandidate, else REJECTED, and say why
+    in evidence (O*NET title, alternate titles and task statements read, with Task IDs).
+    semanticRelation: exact / narrower / broader / related / unstated (as the rows of the LC-D69 queue).
+ 2. proposedMethod under LC-D69g/LC-D70b (tools/ingest.py --check enforces the combinations):
+      ALIAS          exact or narrower, the title has no duties of its own, and the code is breadth-, lean- or
+                     depth-certified now (python3 -c "import json;s=json.load(open('state/ATLAS-STATE.json'));c='<code>';print(c in s['leanCertifiedIds']+s['depthCertifiedIds']+s['admittedIds'])"
+                     or a MANIFEST baseline canonical id)
+      NEEDS_DOSSIER  broader / related / unstated; or exact/narrower with duties of its own (give aliasRefused: the duties)
+      NEEDS_REVIEW   the code holds only an LC-D66a alias, or is excluded for v1: an owner question (give reviewNote)
+    Fill authorWorker {{WORKER}}, authorSession {{SESSION}}, authorModel {{MODEL}}, timestampUtc (now, UTC).
+    Repair (revision 2, only after a HOLD): set revision 2 and repair {reviewFile, findings [finding -> fix]}; the SAME
+    reviewer re-checks; a second HOLD goes to the owner, never a third revision without an owner decision.
+ 3. python3 tools/ingest.py --check -> INGEST_OK; python3 tools/work_queue.py build; python3 tools/atlas_progress.py
+    (notYetOnBranch falls by 2, PROGRESS_GLOBAL_SPLIT still sums to 1,195). Mid-way? Put drafts under {{WIP}}/ with a
+    HANDOFF.json and run lease.py handoff (house rule 3) - never only in a private scratch dir.
+ 4. Nothing is counted by this unit. The queue then offers {{BATCH}}-INGEST-REVIEW-R1 to another session; an ALIAS counts
+    only after that PASS review and an {{BATCH}}-INGEST-RECORD ledger; a NEEDS_DOSSIER label becomes lean batch IL<nnn>.
+ 5. git add {{RECORD}}; commit; KF_WORKER={{WORKER}} tools/sync_push.sh (PREPUSH_OK or no push); release --done only once
+    the record is pushed (a unit released --done short of that is re-issued as {{UNIT}}-REDO2).

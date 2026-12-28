@@ -1,0 +1,15 @@
+{
+ "schema": "peopleworks.atlas.worker.v1",
+ "name": "ChatGPT",
+ "kind": "chatgpt",
+ "legacy": true,
+ "models": [],
+ "sessionPrefixes": [],
+ "driveFolder": "Chatgpt/",
+ "registeredUtc": "2026-12-27T22:34:00Z",
+ "heartbeatUtc": "2026-12-27T22:34:00Z",
+ "status": "active",
+ "lastWriter": "ChatGPT",
+ "registeredBySession": "session_017o9EBhgSujo8htk3tDp9Gr (LC-D72 seed, live session)",
+ "note": "LC-D72 seed so ChatGPT's ledgers stay accepted (peer on call, LC-D38a). Takes no Claude-lane unit."
+}

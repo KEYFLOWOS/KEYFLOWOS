@@ -1,0 +1,63 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D72",
+ "decisionId": "CL-OWNER-DECISION-20261227-D72-r1",
+ "timestampUtc": "2026-12-27T22:34:00Z",
+ "amendedUtc": "2026-12-27T23:41:00Z",
+ "timestampNote": "timestampUtc is the owner's direction of 18:34 America/Port_of_Spain (22:34Z; tools/atlas_state.py LC_D72_FROM). LC-D72i and LC-D72j were ruled live at 19:41 (23:41Z, amendedUtc) and added to this file then; each ownerAnswers entry carries its own timeUtc. Ingest records count only from LC-D72j (tools/ingest.py LC_D72J_FROM = 23:41Z).",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run); the owner gave the direction below live in that session; the design that implements it (registry, queue, leases, recorder mutex, hand-off, onboarding, gate) was chosen by the coordinator under that direction and is listed in designByCoordinator so the owner can change any part",
+ "channel": "live, in the Claude lane conversation",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-27 18:32 America/Port_of_Spain (live)",
+   "question": "(owner message, paraphrased: would telling another independent agent to help with the dossiers cause issues?) Claude answered: depth is Claude-only (LC-D68/LC-D69 gates), ledger-number collisions when two record at once, double work without claims or locks, separate Drive folders, one recorder at a time.",
+   "verbatim": "(question; not quoted here, see the direction below)",
+   "timeUtc": "2026-12-27T22:32:00Z"
+  },
+  {
+   "time": "2026-12-27 18:34 America/Port_of_Spain (live)",
+   "question": "(owner message, after that answer)",
+   "verbatim": "Lets work to a system thatnallows you and another independent claude to finish all dossiers from.now on. Not dependent on uou both but can accept as many claude accounts working on it",
+   "timeUtc": "2026-12-27T22:34:00Z"
+  },
+  {
+   "time": "2026-12-27 19:41 America/Port_of_Spain (live)",
+   "question": "(Claude asked, live: should independence be judged per Claude account, or does a separate agent/session of the same account count as independent?)",
+   "verbatim": "Its just able to qork with independent claude accounys and agents etc",
+   "timeUtc": "2026-12-27T23:41:00Z"
+  },
+  {
+   "time": "2026-12-27 19:41 America/Port_of_Spain (live)",
+   "question": "(Claude asked, live, about the 719 global labels whose titles are not on the branch: leave them until their source is found?)",
+   "verbatim": "No. So check or ensure you fill thenhap",
+   "timeUtc": "2026-12-27T23:41:00Z"
+  }
+ ],
+ "decisions": {
+  "LC-D72a": "Open worker registry: a worker is one independent Claude account or session family, registered by committing its own entry config/workers/Claude-<handle>.json (schema peopleworks.atlas.worker.v1: claude-* models, session-id prefixes, its own Drive folder) with tools/worker.py register/heartbeat/add-session/retire; no coordinator is needed and a worker never edits another worker's entry (lastWriter, append-only prefixes, --check-diff against the git base, commits attributed by their Atlas-Worker trailer; a peer's entry changes only with that worker or a recorded owner decision). config/WORKERS.json is derived (tools/worker.py build; WORKERS_STALE). The legacy entries Claude (the coordinator account's sessions), ChatGPT and Antigravity are seeded by this decision so no earlier history is locked out; non-Claude workers take no Claude-lane unit.",
+  "LC-D72b": "Work queue: tools/work_queue.py derives state/WORK-QUEUE.json from the branch (state, the pinned depth scopes and global-titles queue, wip hand-offs, attack audits, reviews, leases): every remaining unit with type (depth author/attack/repair/review-key/delta/record; lean author/review/repair/record; global alias; ingest titles), status READY/WAITING/OWNER_BLOCKED, priority (finish before start, then the owner's order: depth scope order, the LC-D69 queue's priorityRank with pilot sectors first then reach, the O*NET lean lane, ingest), dependencies and role eligibility (the author never attacks, reviews or records its batch; an attacker never reviews, records or attacks again; a reviewer never holds both keys and the second key runs on another claude-* model; delta and lean re-reviews go to the same reviewer; the recorder is none of them; Claude workers only). `work_queue.py next --worker W` gives the worker its next eligible unit with the exact brief from runbooks/templates/. New authoring pauses while open batches reach 2 x active Claude workers (min 2). --check fails when the file is stale (WORK_QUEUE_STALE) or a template is missing.",
+  "LC-D72c": "Leases: tools/lease.py claim/heartbeat/handoff/release/verify on one file per unit (leases/<UNIT>.json): TTL at most 360 min, automatic expiry and takeover by any eligible worker (history kept, hand-off kept), fencing tokens that only grow, a DONE unit never claimed again (SEQ-* mutexes are never DONE and always re-acquirable; unit ids are stable and a unit released DONE without its result is re-issued as <id>-REDO<n>); the git push is the compare-and-swap (fetch, fast-forward, re-evaluate, commit, push; a lost push undoes only its own commit and re-reads, never force-pushes). tools/batch_lock.py and locks/BATCH-LOCKS.json stay as they are (backward compatible).",
+  "LC-D72d": "Collision-free recording: Claude-lane ledger numbers come from tools/ledger_seq.py next CL under the recorder mutex lease SEQ-CL; tools/sync_push.sh resolves a lost recording race by renumbering only the unpushed ledger (tools/ledger_seq.py resolve-rebase: new number, ids, a renumbered note, appended after upstream, replay re-checked; RECORD_RACE_NEEDS_REDO otherwise) and never rewrites pushed history; tools/atlas_state.py refuses a reused number from LC-D72 (LC_D72_SEQ_DUPLICATE).",
+  "LC-D72e": "Artifact hand-off: work in progress lives where every worker can read it, under wip/<batch>/r<N>/ on the branch with a HANDOFF.json, or in the holder's own Drive folder with receipts named there; tools/lease.py handoff records the files on the lease (sha256AtHandoff, informational; the current hash is derived from the branch) and --check fails when a file named by a lease that is not DONE is missing (HANDOFF_MISSING) or a READY HANDOFF.json payload differs from the sha256 it declares (WIP_PAYLOAD_HASH); a failed hand-off never deletes the uncommitted files (backed up under .git/, always written back). Never only a private scratch directory.",
+  "LC-D72f": "Self-serve onboarding: runbooks/JOIN.md (one page: clone, register, rules, next, claim, work, hand off, sync_push, release) and runbooks/templates/ (generic author, attack, repair, review, delta and record briefs for depth and lean, alias, ingest; brought from the session's working briefs), carrying every standing owner rule: 2 occupations per batch, depth Claude-only and only on an owner-approved scope, never main, own Drive folder only with receipts, owner decisions only live, no force-push, never edit peer files, round 6+ or a critical finding needs an owner decision.",
+  "LC-D72g": "Progress and bottlenecks: state/PROGRESS.* and state/BOTTLENECKS.* gain a workforce section (tools/workforce.py): registered workers, per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases and takeovers, queue depth, WIP cap and the next units; deterministic at the newest branch event, never the wall clock; report-only (LC-D71c unchanged).",
+  "LC-D72h": "Gate from LC-D72 on, by the LC-D69 manifest-prefix pattern: the MANIFEST before LC-D72 (668 entries, up to CL-ADMIT-20261225-A643-r1) is pinned in scope/LC-D72-MANIFEST-PREFIX.json (sha256 in tools/atlas_state.py; D72_PREFIX_MISMATCH); every later ledger must be dated from LC-D72 (LC_D72_BACKDATED, LC_D72_NO_TIMESTAMP), a ChatGPT or Antigravity ledger needs its seeded entry (LC_D72_UNREGISTERED_WORKER), and every session a Claude-lane ledger names (author, attacker, reviewers, recorder, map sessions) must belong to a registered, active Claude worker at the ledger's time (LC_D72_UNREGISTERED_SESSION, LC_D72_NOT_CLAUDE, LC_D72_NOT_ACTIVE, LC_D72_NO_RECORDER). Earlier ledgers are never judged by it.",
+  "LC-D72i": "Owner ruling, live 2026-12-27 19:41 America/Port_of_Spain, verbatim: \"Its just able to qork with independent claude accounys and agents etc\". Recorded interpretation: independence is per distinct worker identity - a separate Claude account OR a separate Claude agent/session (including agents spawned by any account) both count; there is no extra per-account requirement. The per-session independence check stays exactly as tools/atlas_state.py and tools/work_queue.py apply it; the registry (tools/worker.py) and runbooks/JOIN.md support both independent accounts (their own Claude-<handle> entry) and agents of an account (their own entry, or a distinct session id under the account's entry).",
+  "LC-D72j": "Ingest authority (owner, live 2026-12-27 19:41 America/Port_of_Spain, verbatim: \"No. So check or ensure you fill thenhap\"): find and fill the gap of global labels not on the branch. Checked: the full 1,195-label list is the B018 hand-off zip (Drive PeopleWorks-Two-Worker-Handoff-v1-B018.zip, id 1g6KHO8YDZQj4JLGdlrDUccmp1BRGG45g, sha256 d9c5f920d1862c79b79252a8905e4f32256e9022457945eed83d68b1c8d82dde; ASSIGNMENTS.json lane GLOBAL_V1); 473 in globals.json + 3 MANIFEST baseline ids + 719 = 1,195, so no label is missing from the source and denominators do not change. The 719 are pinned, unclassified, in scope/CL-GLOBAL-INGEST-D72-r1.json (sha256 in tools/work_queue.py INGEST_QUEUE_SHA256; id rule PW-DISC- + sha256(lower-cased title)[:16]); the queue offers them as IG<nnn>-INGEST units of 2 labels: a worker brings the titles onto the branch and proposes ALIAS / NEEDS_DOSSIER under the existing LC-D69g/LC-D70b rules. Antigravity draft crosswalks and exact-title candidates are candidates only, never admitted and never counted; a label counts only through a reviewed queue revision and ledger (LC-D69g) or a certified lean dossier (LC-D69a)."
+ },
+ "designByCoordinator": [
+  "Per-worker and per-unit files (not one shared JSON) so concurrent workers rarely touch the same file and git detects every real race",
+  "Eligibility judged per session, exactly as tools/atlas_state.py judges independence (confirmed by the owner live 2026-12-27 19:41: see LC-D72i)",
+  "The gate applies only from LC-D72 (prefix pin) so Claude, ChatGPT and Antigravity history stays valid",
+  "Ingest units take their labels from the pinned LC-D72j queue (source found 2026-12-27; see LC-D72j)"
+ ],
+ "notChanged": [
+  "Every counting rule of tools/atlas_state.py and every LC-D36 two-key, attack, review-round and recording rule",
+  "Depth stays closed beyond the owner-approved scopes (LC-D52d, LC-D68a, LC-D69b): the queue generates no depth unit without a new owner ruling",
+  "One independent review per lean dossier (LC-D52a); at most 2 labels per batch (LC-D69a)",
+  "tools/batch_lock.py and locks/BATCH-LOCKS.json (LC-D20a/LC-D22a)",
+  "LC-D71a/b/c (the counter, the engine, flag-only limits)"
+ ],
+ "workerName": "Claude"
+}
