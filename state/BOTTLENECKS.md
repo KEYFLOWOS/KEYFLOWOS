@@ -60,7 +60,7 @@ None: every measured value is within its bound.
 
 Pinning: boundHistory[0], direction and target of every metric must match LEDGER_BASELINE (sha256-pinned in tools/bottleneck_engine.py); a later step that loosens a bound, flips the direction or loosens the target needs a decision file in decisions/ naming the metric and the new value; --verify-ledger also checks that the base version's boundHistory and countermeasure events (git: $LEDGER_BASE_REF or --base, which must be readable (BASE_REF_UNREADABLE), else origin/atlas-coordination, else HEAD) are a prefix of the current ones (append-only). Baseline sha256 c17c31bdc095aabc28af0c99ee977d662c4222deef80802535876bfe60c9e8de; countermeasure seed sha256 a3999c6ad12be3e43c2dc04b22cd25ad29477ce525701c6d81b0c874bed85621.
 
-TIER_2 human fence (138 paths/prefixes) derived from: tools/prepush.sh; PROTOCOL.md; .github/workflows/*.yml; decisions/ENFORCEMENT.json (enforcedBy); their local imports (transitive); fixed roots: PROTOCOL.md, decisions/, scope/, schemas/, corpus/, ledgers/, .github/workflows/, tools/prepush.sh, config/bottleneck-, config/DOSSIER-BOTTLENECK-LEDGER.json, REVIEWER_BRIEF. Plus every file whose name contains BRIEF (authoring/ATTACKER_BRIEF.md, authoring/LEAN_BRIEF.md, authoring/REVIEWER_BRIEF.md). TIER_2 by WHICH file (fenced path, gate stem, any *BRIEF* file or brief name, PROTOCOL as a whole) or by WHAT it changes (review keys/counts, attack rounds, admission/certification, denominators/universe, decisions, skipping or loosening a gate), matched in target and action. TIER_0 only for: state/BOTTLENECKS.md, state/BOTTLENECKS.json, state/PROGRESS.md, state/PROGRESS.json. Full list in BOTTLENECKS.json (tier2Fence.paths).
+TIER_2 human fence (147 paths/prefixes) derived from: tools/prepush.sh; PROTOCOL.md; .github/workflows/*.yml; decisions/ENFORCEMENT.json (enforcedBy); their local imports (transitive); fixed roots: PROTOCOL.md, decisions/, scope/, schemas/, corpus/, ledgers/, .github/workflows/, tools/prepush.sh, config/bottleneck-, config/DOSSIER-BOTTLENECK-LEDGER.json, REVIEWER_BRIEF. Plus every file whose name contains BRIEF (authoring/ATTACKER_BRIEF.md, authoring/LEAN_BRIEF.md, authoring/REVIEWER_BRIEF.md). TIER_2 by WHICH file (fenced path, gate stem, any *BRIEF* file or brief name, PROTOCOL as a whole) or by WHAT it changes (review keys/counts, attack rounds, admission/certification, denominators/universe, decisions, skipping or loosening a gate), matched in target and action. TIER_0 only for: state/BOTTLENECKS.md, state/BOTTLENECKS.json, state/PROGRESS.md, state/PROGRESS.json. Full list in BOTTLENECKS.json (tier2Fence.paths).
 
 Tightening candidates (anti-loosening: bounds only tighten): depth_batches_per_day 0 -> 1.8; findings_per_batch_critical 3 -> 1.881; findings_per_batch_major 15 -> 12.419; findings_per_batch_moderate 30 -> 24.827; hours_first_review_to_ledger_p50 6 -> 2.607; hours_first_review_to_ledger_p95 48 -> 34.76; lean_dossiers_per_day 0 -> 48.213; recorder_stops_per_batch 1 -> 0.154; review_rounds_per_batch_max 5 -> 4.4; revisions_per_batch_p50 6 -> 4.4; test_hermeticity_fixes_per_week 3 -> 2.365.
 
@@ -139,7 +139,7 @@ Process friction in review notes: STALE_CONTROLS_FIXTURES 5 notes (D307).
 
 ## Lean pipeline (author -> lean_check -> review -> record)
 
-1,822 lean certificates (921 superseding revisions); 2,455 reviews, 341 HOLD (0.187 holds per certificate). Top hold patterns: UNCLASSIFIED 1319, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
+1,822 lean certificates (921 superseding revisions); 2,460 reviews, 343 HOLD (0.188 holds per certificate). Top hold patterns: UNCLASSIFIED 1326, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
 
 ## Alias pipeline (map -> review rounds -> record)
 
@@ -173,6 +173,6 @@ Leases: 0 open, 4 stale (expired, free to take over), 816 done, 1 released, 0 ta
 - STALE G011-LEAN-REVIEW-R1 (last holder Claude-w3, expired 2026-12-28T06:15:28Z)
 - STALE G012-LEAN-RECORD (last holder Claude-w2, expired 2026-12-28T06:45:25Z)
 - STALE SEQ-CL (last holder Claude-w2, expired 2026-12-28T06:45:17Z)
-Queue depth: 625 units (624 ready, 0 waiting, 1 owner-blocked); 635 global labels still to author; 0 global labels not on the branch; WIP cap 10 (227 open batches). Next: G011-LEAN-RECORD, G012-LEAN-RECORD, IG003-INGEST-RECORD, IG004-INGEST-RECORD, IG006-INGEST-RECORD.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 183 global labels still to author; 0 global labels not on the branch; WIP cap 10 (374 open batches). Next: G011-LEAN-RECORD, G012-LEAN-RECORD, G002-LEAN-RECORD, G001-LEAN-REVIEW-R2, G013-LEAN-REVIEW-R2-REDO2.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

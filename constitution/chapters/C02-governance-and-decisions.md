@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D73`, `61` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D74`, `62` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -125,6 +125,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D71` | 2026-12-25 03:46Z | `[LC]` |  | `tools/atlas_progress.py`, `tools/bottleneck_engine.py`, `tools/dossier_change_point.py`, `config/bottleneck-rules.json` (+6) | `decisions/CL-OWNER-DECISION-20261225-D71-r1.json` |
 | `LC-D72` | 2026-12-27 22:34Z | `[LC]` |  | `tools/worker.py`, `config/workers/Claude.json`, `config/workers/ChatGPT.json`, `config/workers/Antigravity.json` (+17) | `decisions/CL-OWNER-DECISION-20261227-D72-r1.json` |
 | `LC-D73` | 2026-12-28 05:42Z | `[LC]` |  | `tools/ingest.py`, `tools/work_queue.py`, `state/WORK-QUEUE.json`, `tests/test_lc_d72.py` | `decisions/CL-OWNER-DECISION-20261228-D73-r1.json` |
+| `LC-D74` | 2026-12-28 05:50Z | `[LC]` | Independence by worker identity: two roles that must be independent come from different session roots and different registered workers; Claude-Gauss's ingest reviews are void for recording and its 360 batches are re-checked by other workers; same-account self-review is blocked. | `tools/worker.py`, `tools/ingest.py`, `tools/work_queue.py`, `tools/lease.py` (+15) | `decisions/CL-OWNER-DECISION-20261228-D74-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

@@ -34,9 +34,9 @@ Sum of kinds 2,006 (NOT a coverage figure) = any coverage 1,465 + 541 job-kind p
 |---|---|---|
 | O*NET in scope | 996 / 996 (100.00%) | in-scope O*NET codes with any coverage |
 | Global: covered | 469 / 1,195 (39.25%) | distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias |
-| Global: needsDossierUncovered | 459 / 1,195 (38.41%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
+| Global: needsDossierUncovered | 7 / 1,195 (0.59%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
 | Global: needsReview | 0 / 1,195 (0.00%) | labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed) |
-| Global: otherOnBranchUncovered | 267 / 1,195 (22.34%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
+| Global: otherOnBranchUncovered | 719 / 1,195 (60.17%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
 | Global: notYetOnBranch | 0 / 1,195 (0.00%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet |
 
 The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise).
@@ -138,6 +138,6 @@ Leases: 0 open, 4 stale (expired, free to take over), 816 done, 1 released, 0 ta
 - STALE G011-LEAN-REVIEW-R1 (last holder Claude-w3, expired 2026-12-28T06:15:28Z)
 - STALE G012-LEAN-RECORD (last holder Claude-w2, expired 2026-12-28T06:45:25Z)
 - STALE SEQ-CL (last holder Claude-w2, expired 2026-12-28T06:45:17Z)
-Queue depth: 625 units (624 ready, 0 waiting, 1 owner-blocked); 635 global labels still to author; 0 global labels not on the branch; WIP cap 10 (227 open batches). Next: G011-LEAN-RECORD, G012-LEAN-RECORD, IG003-INGEST-RECORD, IG004-INGEST-RECORD, IG006-INGEST-RECORD.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 183 global labels still to author; 0 global labels not on the branch; WIP cap 10 (374 open batches). Next: G011-LEAN-RECORD, G012-LEAN-RECORD, G002-LEAN-RECORD, G001-LEAN-REVIEW-R2, G013-LEAN-REVIEW-R2-REDO2.
 
 Checks: OK
