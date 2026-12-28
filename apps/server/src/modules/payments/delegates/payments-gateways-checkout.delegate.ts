@@ -1,6 +1,7 @@
 import { logNonFatalError } from '../../../core/observability/non-fatal-error';
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { LEVEL_RANK, rankOf } from '../../../core/authority/module-vocabulary';
 import { redactSensitiveText } from '../../../core/security/redaction';
 import { appliedCreditsOf, balanceOfStoredRows, creditAwareBalance, isCreditAwareShareableInvoiceStatus, ownTenantPayments } from '../../commerce/invoice-workflow.service';
 import { normalizeCurrency } from '../../finance/posting.service';
@@ -324,11 +325,15 @@ export class PaymentsGatewaysCheckoutDelegate {
     viewer?: BareIdViewer,
   ): Promise<{ type: 'redirect'; redirectUrl: string } | { type: 'paypal_order'; orderId: string }> {
     if (input.payableType === 'invoice') {
-      await this.host.assertBareIdInvoiceOpen(input.payableId, viewer);
+      await this.host.assertBareIdInvoiceWriteOpen(input.payableId, viewer, new NotFoundException('Invoice not found'));
     }
-    if (input.payableType === 'mass_comm' && !(await this.host.commerceService.isBareIdAccessOpen(input.payableId, viewer))) {
-      // The unknown campaign invoice's answer (resolveMassCommInvoiceId).
-      throw new BadRequestException('Mass-communication invoice not found');
+    if (input.payableType === 'mass_comm') {
+      // D-379 unknown-id answer for anon/non-member/revenue:none; D-382 403 for revenue:read.
+      await this.host.assertBareIdInvoiceWriteOpen(
+        input.payableId,
+        viewer,
+        new BadRequestException('Mass-communication invoice not found'),
+      );
     }
     if (input.payableType === 'invoice' || input.payableType === 'mass_comm') {
       const invoiceId =
@@ -386,15 +391,22 @@ export class PaymentsGatewaysCheckoutDelegate {
         where: { id: input.payableId },
         include: { ticketType: true },
       });
-      // D-379: a caller who is not an operator of the attendee's business gets the unknown attendee's answer.
-      if (!attendee || !(await this.host.commerceService.viewerMayReadRevenueOf(attendee.businessId, viewer))) {
+      const attendeeLevel = attendee
+        ? await this.host.commerceService.viewerRevenueLevelOf(attendee.businessId, viewer)
+        : 'none';
+      // D-379: anonymous, non-member, or revenue:none gets the unknown attendee's answer.
+      if (!attendee || rankOf(attendeeLevel) < LEVEL_RANK.read) {
         throw new BadRequestException('Event attendee not found');
+      }
+      // D-382: starting a checkout by id requires revenue:write (403 for revenue:read).
+      if (rankOf(attendeeLevel) < LEVEL_RANK.write) {
+        throw new ForbiddenException(`Insufficient permissions: revenue requires write access (you have ${attendeeLevel})`);
       }
       if (!attendee.paymentId) {
         throw new BadRequestException('Attendee does not have a payable invoice');
       }
-      // The ticket invoice's own tenant must be the viewer's too (no FK ties the two rows).
-      await this.host.assertBareIdInvoiceOpen(attendee.paymentId, viewer);
+      // The ticket invoice's own tenant must allow revenue:write for the viewer too (no FK ties the two rows).
+      await this.host.assertBareIdInvoiceWriteOpen(attendee.paymentId, viewer, new NotFoundException('Invoice not found'));
       return this.host.createInvoiceCheckout(
         attendee.paymentId,
         input.gateway,

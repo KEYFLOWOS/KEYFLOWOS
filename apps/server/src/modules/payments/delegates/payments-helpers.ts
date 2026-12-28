@@ -343,6 +343,7 @@ export interface PaymentsHost {
     providerReference?: string | null,
   ): Promise<boolean>;
   assertBareIdInvoiceOpen(invoiceId: string, viewer: BareIdViewer): Promise<void>;
+  assertBareIdInvoiceWriteOpen(invoiceId: string, viewer: BareIdViewer, unknownError: Error): Promise<void>;
   assertInvoicePayable(status: string, invoiceId: string): void;
   creditAwareBalanceOf(invoice: {
     id: string;
