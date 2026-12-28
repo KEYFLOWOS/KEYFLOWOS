@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "c5a0236cd138628fbf69fe641396c2ba66913696",
-  "main_commit_date": "2026-12-28T11:01:51Z",
+  "main_sha": "71f14c07db8c25e5cb6eff9fb05c9bf888093edd",
+  "main_commit_date": "2026-12-28T18:19:08Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -60,9 +60,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 385,
-    "points": 555,
-    "pct_by_points": 97.3
+    "packets": 390,
+    "points": 560,
+    "pct_by_points": 98.2
    },
    "in-progress": {
     "packets": 0,
@@ -70,9 +70,9 @@
     "pct_by_points": 0
    },
    "todo": {
-    "packets": 11,
-    "points": 15.5,
-    "pct_by_points": 2.7
+    "packets": 6,
+    "points": 10.5,
+    "pct_by_points": 1.8
    }
   },
   "by_step": {
@@ -101,27 +101,27 @@
     "total": 149
    },
    "4": {
-    "done": 52,
+    "done": 53,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 53
    },
    "5": {
-    "done": 91,
+    "done": 92,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 92
    },
    "6": {
-    "done": 39,
+    "done": 40,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 40
    },
    "7": {
-    "done": 32,
+    "done": 34,
     "in-progress": 0,
-    "todo": 2,
+    "todo": 0,
     "total": 34
    },
    "8": {
@@ -139,9 +139,9 @@
     "total": 87
    },
    "launch": {
-    "done": 244,
+    "done": 249,
     "in-progress": 0,
-    "todo": 11,
+    "todo": 6,
     "total": 255
    },
    "follow-on": {
@@ -152,10 +152,10 @@
    }
   },
   "by_derivation": {
-   "prior-status-file": 28,
+   "prior-status-file": 23,
    "prior-status-file+moot": 2,
    "code-commit-subject+verified": 218,
-   "recorded-delivery+verified": 12,
+   "recorded-delivery+verified": 17,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-one-side+verified": 1,
@@ -163,10 +163,10 @@
    "compacted-tests-only": 2
   },
   "uncertain": [],
-  "todo_with_dependencies_met": 4,
-  "todo_with_dependencies_met_launch": 4,
-  "stalled_ready": 2,
-  "stalled_ready_launch": 2,
+  "todo_with_dependencies_met": 3,
+  "todo_with_dependencies_met_launch": 3,
+  "stalled_ready": 1,
+  "stalled_ready_launch": 1,
   "rework": {
    "repair_commits": 21,
    "post_merge_fixes": 7,
@@ -301,19 +301,14 @@
  },
  "critical_path": {
   "plan_recorded_remaining": [
-   "SWEEP-RERUN-S7",
    "GATE-JOURNEY-RUN",
    "GATE-STAGING-RUN",
    "GATE-OWNER-TEST"
   ],
   "plan_recorded_total": 34,
   "longest_remaining_depends_on_chain": {
-   "weight": 9,
+   "weight": 5,
    "chain": [
-    "SWEEP-RERUN-S4",
-    "SWEEP-RERUN-S5",
-    "SWEEP-RERUN-S6",
-    "SWEEP-RERUN-S7",
     "GATE-JOURNEY-RUN",
     "GATE-STAGING-RUN",
     "GATE-OWNER-TEST"
@@ -322,27 +317,15 @@
  },
  "ready": [
   {
-   "id": "SWEEP-RERUN-S4",
-   "step": 4,
-   "priority": "P1",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-06T07:29:46Z",
-   "stalled": true
-  },
-  {
-   "id": "MIGRATION-SET-B",
-   "step": 7,
+   "id": "GATE-JOURNEY-RUN",
+   "step": 8,
    "priority": "P0",
-   "size": "S",
+   "size": "M",
    "lane": "gate",
    "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-12-17T20:29:21Z",
+   "on_critical_path": true,
+   "unblocks": 3,
+   "ready_since": null,
    "stalled": false
   },
   {
@@ -372,27 +355,15 @@
  ],
  "ready_launch": [
   {
-   "id": "SWEEP-RERUN-S4",
-   "step": 4,
-   "priority": "P1",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": "2026-12-06T07:29:46Z",
-   "stalled": true
-  },
-  {
-   "id": "MIGRATION-SET-B",
-   "step": 7,
+   "id": "GATE-JOURNEY-RUN",
+   "step": 8,
    "priority": "P0",
-   "size": "S",
+   "size": "M",
    "lane": "gate",
    "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-12-17T20:29:21Z",
+   "on_critical_path": true,
+   "unblocks": 3,
+   "ready_since": null,
    "stalled": false
   },
   {
@@ -2557,10 +2528,15 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "81c1bba0"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -2601,7 +2577,7 @@
     "SWEEP-RERUN-S3"
    ],
    "title": "Browser sweep checkpoint after step 4",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-RUNWAY-LEDGER-CASH",
@@ -3198,10 +3174,15 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "6449645c"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -3232,7 +3213,7 @@
     "SWEEP-RERUN-S4"
    ],
    "title": "Browser sweep checkpoint after step 5",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SWP-QUOTE-PUBLIC-PAGE",
@@ -3956,10 +3937,15 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "4541af56"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -3991,7 +3977,7 @@
     "SWEEP-RERUN-S5"
    ],
    "title": "Browser sweep checkpoint after step 6",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "NAV-B-LEGACY-SERVER",
@@ -4334,10 +4320,15 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "3836df89"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -4349,7 +4340,7 @@
     "TOF-TIER-PRICING-ROUTES"
    ],
    "title": "Rehearse the v1 hold migration set with deploy.sh against a production-like snapshot and record the single deploy",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWEEP-RERUN-S7",
@@ -4358,10 +4349,15 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ed1a46df"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -4381,7 +4377,7 @@
     "SWEEP-RERUN-S6"
    ],
    "title": "Browser sweep checkpoint after step 7",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "GATE-JOURNEY-RUN",
@@ -4409,7 +4405,7 @@
     "FU-OUTBOUND-ATTACHMENT-URL"
    ],
    "title": "Gate part 1: the launch journeys (A-F, H-J; D-263) green at 375x812 and 1440x900 under AI_DISABLED and KEY_DISABLED against a production build; zero open blocker/major on v1 surfaces; proof:release0 MET",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "GATE-SCHEDULER-RUN",

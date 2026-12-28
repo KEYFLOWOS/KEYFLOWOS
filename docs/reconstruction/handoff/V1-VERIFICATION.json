@@ -1499,11 +1499,20 @@
   {
    "id": "MIGRATION-SET-B",
    "verdict": "VERIFIED",
-   "checked_at_main": "a4e738b52",
-   "checked_on": "2026-12-14",
-   "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
+   "checked_at_main": "4010c3bbd9",
+   "checked_on": "2026-12-28",
+   "batch": "Launch-track MIGRATION-SET-B & SWEEP-RERUN-S4..S7 closure wave",
    "missing": null,
-   "note": "Delivered in PR #606, merge 4fabeb7d2 (2026-12-14): synthetic production-like snapshot rehearsal for Migration Set B recorded in docs/DEPLOY_RUNBOOK.md:748 per owner ruling Option A."
+   "note": "Rehearsed 2026-12-28 on ephemeral PostgreSQL 16.16 + pgvector 0.6.0 (25 -> 57/57 migrations, zero row/decimal/quantity/VAT drift, 360/360 forced-RLS tables, schema-migration-coverage 4/4, 39/39 Release 0 manifests SATISFIED); recorded in docs/DEPLOY_RUNBOOK.md via PR #1208.",
+   "delivered_by": [
+    {
+     "pr": 1208,
+     "merge": "e2a26a9b3b6e3deec42efa799ad6abe2c3ed67c7",
+     "commits": [
+      "3836df89df07e6495f9193487582636e6f9fbca5"
+     ]
+    }
+   ]
   },
   {
    "id": "FU-VITEST-DECORATOR-METADATA",
@@ -2365,6 +2374,78 @@
    "batch": "ORCH-04 Golgi Vesicles 01-10 final V1 code closure wave",
    "missing": null,
    "note": "Merged via PR #1206 (merge 1eb406bebc, commits db9ec5d78b..fa56b14175): per-business Redis/local concurrent LLM admission controller wired into ModelGatewayService chat and streamChat with llm-admission.spec.ts; 39/39 CI green."
+  },
+  {
+   "id": "SWEEP-RERUN-S4",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4010c3bbd9",
+   "checked_on": "2026-12-28",
+   "batch": "Launch-track MIGRATION-SET-B & SWEEP-RERUN-S4..S7 closure wave",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 1211,
+     "merge": "4010c3bbd9c0b394e5493659afa9ed5c9fc78ffb",
+     "commits": [
+      "81c1bba0990409350d07528b711af9fa1b6ac4bf"
+     ]
+    }
+   ],
+   "note": "Live Chromium browser sweep checkpoint docs/reconstruction/sweep-checkpoints/step-4.md merged in PR #1211; BUG-051 invoice print CSS & BUG-004 mobile ComposeModal footer regressions caught and fixed in PR #1209 (live re-verified 20/20 & 2/2 PASS); 0 open blockers/majors on Step 4 surfaces."
+  },
+  {
+   "id": "SWEEP-RERUN-S5",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4010c3bbd9",
+   "checked_on": "2026-12-28",
+   "batch": "Launch-track MIGRATION-SET-B & SWEEP-RERUN-S4..S7 closure wave",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 1211,
+     "merge": "4010c3bbd9c0b394e5493659afa9ed5c9fc78ffb",
+     "commits": [
+      "6449645ca2a296a3a7fcb8ccd7e380584d5faa76"
+     ]
+    }
+   ],
+   "note": "Live Chromium browser sweep checkpoint docs/reconstruction/sweep-checkpoints/step-5.md merged in PR #1211; all Step-5 bugs re-checked closed (incl. BUG-094 absent); 0 open blockers/majors on Step 5 surfaces."
+  },
+  {
+   "id": "SWEEP-RERUN-S6",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4010c3bbd9",
+   "checked_on": "2026-12-28",
+   "batch": "Launch-track MIGRATION-SET-B & SWEEP-RERUN-S4..S7 closure wave",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 1211,
+     "merge": "4010c3bbd9c0b394e5493659afa9ed5c9fc78ffb",
+     "commits": [
+      "4541af561d65e1338b7978b0b59714685890f33d"
+     ]
+    }
+   ],
+   "note": "Live Chromium browser sweep checkpoint docs/reconstruction/sweep-checkpoints/step-6.md merged in PR #1211; all Step-6 bugs & customer/quick-sale/plan surfaces re-checked (incl. BUG-119 KF Store absent); 0 open blockers/majors on Step 6 surfaces."
+  },
+  {
+   "id": "SWEEP-RERUN-S7",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4010c3bbd9",
+   "checked_on": "2026-12-28",
+   "batch": "Launch-track MIGRATION-SET-B & SWEEP-RERUN-S4..S7 closure wave",
+   "missing": null,
+   "delivered_by": [
+    {
+     "pr": 1211,
+     "merge": "4010c3bbd9c0b394e5493659afa9ed5c9fc78ffb",
+     "commits": [
+      "ed1a46dfb8a68dc7642b98f923bff4bb5704ea9f"
+     ]
+    }
+   ],
+   "note": "Live Chromium browser sweep checkpoint docs/reconstruction/sweep-checkpoints/step-7.md merged in PR #1211; HIDE-DEV-WEBHOOKS, NAV-B-HIDE/2, KEY-TOOL-DOMAIN-HIDE, paging total order & MIGRATION-SET-B verified; all 9 fixed-by-removal bugs absent; 0 open blockers/majors."
   }
  ],
  "g_alias_5_acknowledged": []
