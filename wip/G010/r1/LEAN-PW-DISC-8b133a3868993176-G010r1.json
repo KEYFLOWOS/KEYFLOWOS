@@ -1,0 +1,474 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G010r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G010",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8b133a3868993176",
+ "title": "Miner",
+ "globalLabel": {
+  "id": "PW-DISC-8b133a3868993176",
+  "title": "Miner",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3479 (canonicalCandidate 47-5041.00, broader)"
+ },
+ "anchorOnetCodes": [
+  "47-5041.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 22.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1397 (inherited from 47-5041.00)"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified anchor 47-5041.00 (L434) and, for the label-specific rows, with certified 47-5043.00 (L449), 47-5044.00 (L169c2) and 47-5032.00 (L158c2), each payload matched by sha256. Every product cite was read again on the main named in sources. The follow-up drafts and amendments named by batch (L003, L186 and so on) are quoted from those certified dossiers; the draft files themselves were not reopened.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; anchor description occupation_data.csv:768; the 15 anchor tasks are task_statements.csv:14680-14694",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48+00:00); every product cite is path:line on that commit, found by text pattern when this file was built and read by the author. The searches named in this dossier are case-insensitive over .ts, .tsx and .prisma files of apps and packages on that commit, tests left out."
+ },
+ "scopeStatement": "The title is broader than its anchor. O*NET lists the bare title Miner under five codes: blasters, continuous mining machine operators, roof bolters, loading and moving machine operators, and other underground machine operators (job_titles.csv:30669, job_titles.csv:30746, job_titles.csv:30758, job_titles.csv:30791, job_titles.csv:30849). So this dossier rates a general underground miner who, besides taking a turn on a cutting machine, scales loose rock, bolts the roof, helps drill and blast, hauls the broken material out and keeps the shift's tally. Frame, as in the certified anchor: a small contract mining crew in Trinidad and Tobago working in a mine owner's mine, paid per shift or per tonne. Whether such crews operate in Trinidad and Tobago or use KEYFLOW is UNVERIFIED; open-pit and quarry work is only touched where the tasks are the same. The work at the face is done with the mine's and the crew's machines, not in KEYFLOW. What KEYFLOW can hold is the shift as a booking, its notes, parts as stock, and the invoice.",
+ "coreDuties": [
+  {
+   "id": "20912",
+   "duty": "Hang ventilation tubing and ventilation curtains to ensure that the mining face area is kept properly ventilated.",
+   "taskType": "Core",
+   "importance": 4.77,
+   "rows": [
+    "task_statements.csv:14680",
+    "task_ratings.csv:128817"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "20913",
+   "duty": "Conduct methane gas checks to ensure breathing quality of air.",
+   "taskType": "Core",
+   "importance": 4.74,
+   "rows": [
+    "task_statements.csv:14681",
+    "task_ratings.csv:128826"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "20914",
+   "duty": "Check the stability of roof and rib support systems before mining face areas.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:14682",
+    "task_ratings.csv:128835"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "14956",
+   "duty": "Operate mining machines to gather coal and convey it to floors or shuttle cars.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:14683",
+    "task_ratings.csv:128844"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "14961",
+   "duty": "Observe and listen to equipment operation to detect binding or stoppage of tools or other equipment malfunctions.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:14688",
+    "task_ratings.csv:128889"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "14962",
+   "duty": "Repair, oil, and adjust machines, and change cutting teeth, using wrenches.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:14689",
+    "task_ratings.csv:128898"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "14965",
+   "duty": "Guide and assist crews laying track and resetting supports and blocking.",
+   "taskType": "Supplemental",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:14694",
+    "task_ratings.csv:128943"
+   ],
+   "anchor": "47-5041.00"
+  },
+  {
+   "id": "L-21017",
+   "duty": "Pull down loose rock that cannot be supported.",
+   "taskType": "Core",
+   "importance": 4.91,
+   "rows": [
+    "task_statements.csv:14696",
+    "task_ratings.csv:128961"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-5043.00 Roof Bolters, Mining, task 21017, statement copied exactly (task_statements.csv:14696; importance and type are that occupation's). Miner is listed under that code. Scaling down loose rock is a general miner's work that the machine operator anchor does not state."
+  },
+  {
+   "id": "L-21022",
+   "duty": "Install various types of bolts, including truss, glue, and resin bolts, traversing entire ceiling spans.",
+   "taskType": "Core",
+   "importance": 4.84,
+   "rows": [
+    "task_statements.csv:14703",
+    "task_ratings.csv:129024"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-5043.00 Roof Bolters, Mining, task 21022, statement copied exactly (task_statements.csv:14703; importance and type are that occupation's). Miner is listed under that code. The anchor checks roof support (20914) but does not install it."
+  },
+  {
+   "id": "L-9907",
+   "duty": "Place explosive charges in holes or other spots; then detonate explosives to demolish structures or to loosen, remove, or displace earth, rock, or other materials.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:14656",
+    "task_ratings.csv:128646"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-5032.00 Explosives Workers, Ordnance Handling Experts, and Blasters, task 9907, statement copied exactly (task_statements.csv:14656; importance and type are that occupation's). Miner is listed under that code. Drill-and-blast is how a face is broken where no cutting machine is used; the anchor states no blasting. Who may handle or fire explosives was not checked (ttNote)."
+  },
+  {
+   "id": "L-23498",
+   "duty": "Drive loaded shuttle cars to ramps and move controls to discharge loads into mine cars or onto conveyors.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:14710",
+    "task_ratings.csv:129087"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-5044.00 Loading and Moving Machine Operators, Underground Mining, task 23498, statement copied exactly (task_statements.csv:14710; importance and type are that occupation's). Miner is listed under that code. Hauling the broken material away is outside the anchor, which stops at loading it."
+  },
+  {
+   "id": "L-23502",
+   "duty": "Maintain records of materials moved.",
+   "taskType": "Supplemental",
+   "importance": 3.58,
+   "rows": [
+    "task_statements.csv:14731",
+    "task_ratings.csv:129276"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-5044.00 Loading and Moving Machine Operators, Underground Mining, task 23502, statement copied exactly (task_statements.csv:14731; importance and type are that occupation's). Miner is listed under that code. The shift tally is the one written record among these duties; no anchor task names a record."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: seven of the 15 anchor tasks, those a miner does whatever the machine: ventilation, gas and roof checks, a turn on the mining machine, watching and servicing equipment, and helping crews with track and supports (14965, Supplemental). Task 14956 names coal because the anchor does; for this title the material may be other rock or ore. Left out: 14959, 14960, 14958, 14957 and 14963 (positioning and controls of the continuous miner, the operator's specialism), 14964 (casings), 19876 (belt washing) and 19875 (coal-specific methods); the certified anchor rates all eight as missing. Label-specific: five tasks from three sibling codes that carry the title Miner, copied exactly. Left out of the siblings: explosives records and stock (47-5032.00 tasks 9910 and 9920), which belong to the blaster in charge; that certified dossier rates them partial.",
+ "tools": [
+  {
+   "category": "Mobile location based services software",
+   "example": "Fleet monitoring system software",
+   "row": "software_skills.csv:29311"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29314"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Maintenance management software",
+   "row": "software_skills.csv:29323"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Mine maintenance software",
+   "row": "software_skills.csv:29328"
+  },
+  {
+   "category": "Time accounting software",
+   "example": "Work time accounting software",
+   "row": "software_skills.csv:29329"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Caterpillar Command",
+   "row": "software_skills.csv:29320"
+  }
+ ],
+ "toolsNote": "Rows chosen for shift, machine and maintenance work: software_skills.csv:29311 and 29314 are the anchor's (rows 29311-29318), 29323, 29328 and 29329 are 47-5044.00's, 29320 is 47-5043.00's. A miner mostly works with machines, drills, bars, bolts and gas detectors, which this software table does not list.",
+ "records": [
+  {
+   "name": "Shift at the mine",
+   "fields": [
+    "mine owner (client)",
+    "date, start and end",
+    "section or heading worked",
+    "miner on the booking",
+    "notes"
+   ],
+   "basis": "context of tasks 14956 and 23502; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) with contact, staff member, location and notes (packages/db/prisma/schema.prisma:3900; packages/db/prisma/schema.prisma:3904; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917). One staff member per booking, so a crew needs one booking each"
+  },
+  {
+   "name": "Material moved per shift",
+   "fields": [
+    "shift and loading point",
+    "car or load number",
+    "material",
+    "tonnes or loads",
+    "where it was tipped",
+    "recorded by"
+   ],
+   "basis": "task 23502; product: free text in the booking notes only"
+  },
+  {
+   "name": "Face check before work",
+   "fields": [
+    "place and time",
+    "gas reading and instrument",
+    "roof and rib condition",
+    "ventilation in place",
+    "checked by",
+    "action taken"
+   ],
+   "basis": "tasks 20912, 20913, 20914 and 21017; field list is trade practice (UNVERIFIED); no product record"
+  },
+  {
+   "name": "Machine fault or repair",
+   "fields": [
+    "machine",
+    "fault seen",
+    "time taken out of use",
+    "repair done and parts used",
+    "back in use by and at"
+   ],
+   "basis": "tasks 14961 and 14962; product: the owner can register the machine with a next maintenance date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260); faults and repairs are not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Go to the heading with the crew and help move track, supports and blocking up for the shift",
+   "duty": "14965"
+  },
+  {
+   "step": "Check gas, ventilation and the roof before anyone works at the face",
+   "duty": "20913",
+   "decision": {
+    "question": "Is the air and the roof safe by the mine's own limits?",
+    "branches": [
+     "yes: go on to scale and support",
+     "gas or poor air: stay out and tell the supervisor",
+     "loose or moving roof: bar down and support first"
+    ]
+   }
+  },
+  {
+   "step": "Bar down loose rock and hang ventilation up to the face",
+   "duty": "L-21017"
+  },
+  {
+   "step": "Bolt the roof",
+   "duty": "L-21022"
+  },
+  {
+   "step": "Break the face",
+   "duty": "14956",
+   "decision": {
+    "question": "Is the face cut by machine or drilled and blasted?",
+    "branches": [
+     "machine: take a turn on the mining machine",
+     "drill and blast: help charge the holes under the blaster in charge, clear the area, then check the face again"
+    ]
+   }
+  },
+  {
+   "step": "Haul the broken material to the tip or conveyor",
+   "duty": "L-23498"
+  },
+  {
+   "step": "Write up the loads moved for the shift",
+   "duty": "L-23502",
+   "decision": {
+    "question": "Does the tally agree with the mine owner's count?",
+    "branches": [
+     "yes: the supervisor bills from it",
+     "no: the supervisor settles it with the mine owner before billing"
+    ]
+   }
+  },
+  {
+   "step": "Report faults, oil the machine and change worn teeth for the next shift",
+   "duty": "14962"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether underground mines operate, who may handle or fire explosives, what gas, ventilation and roof support rules apply, and which shift, gas or load records must be kept were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only tells a business flagged as regulated to verify its own licensing (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:62)."
+ },
+ "productGaps": [
+  {
+   "duty": "20912",
+   "status": "missing",
+   "product": "hanging tubing and curtains is physical. The work is done at the face and no v1 page does or records it; a search for ventilat finds nothing (as in certified 47-5041.00 (L434) row 20912)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement)."
+  },
+  {
+   "duty": "20913",
+   "status": "missing",
+   "product": "taking gas readings is measuring. The work is done at the face and no v1 page does or records it; a search for methane finds nothing. A reading could be typed into the shift's booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172), but the task names no record (as in certified 47-5041.00 (L434) row 20913)",
+   "followUp": "Not drafted for the act. The L319 amendment of L097 draft FU-ATLAS-PERMIT-TO-WORK holds air readings for a confined-space permit, not a routine face check, as the certified anchor notes; referenced, not amended."
+  },
+  {
+   "duty": "20914",
+   "status": "missing",
+   "product": "checking roof and rib support is an inspection. The work is done at the face and no v1 page does or records it; a search for roof bolt finds nothing (as in certified 47-5041.00 (L434) row 20914)",
+   "followUp": "Not drafted for the act. A repeated pre-shift check would be L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "14956",
+   "status": "missing",
+   "product": "operating the machine is physical. The work is done at the face and no v1 page does or records it. The shift itself can be booked to the mine owner with one named miner (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/components/booking-form.tsx:245), which records the shift, not the cutting (as in certified 47-5041.00 (L434) row 14956)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement). The loads are rated on L-23502."
+  },
+  {
+   "duty": "14961",
+   "status": "missing",
+   "product": "watching and listening for faults is monitoring at the machine. The work is done at the face and no v1 page does or records it (as in certified 47-5041.00 (L434) row 14961)",
+   "followUp": "A fault raised against a machine: service log of L003 draft FU-ATLAS-EQUIPMENT-REGISTER; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) covers status and maintenance due. Referenced."
+  },
+  {
+   "duty": "14962",
+   "status": "missing",
+   "product": "oiling, adjusting and changing teeth is hands-on repair, not oversight of maintenance. Around it only: teeth and hoses can be stock lowered by an adjustment at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623), and the owner alone can register a machine with a next maintenance date in Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431). No repair entry is held (as in certified 47-5041.00 (L434) row 14962)",
+   "followUp": "Service log per machine: L003 draft FU-ATLAS-EQUIPMENT-REGISTER; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "14965",
+   "status": "missing",
+   "product": "guiding and helping crews who lay track and reset supports is physical and directing work, not scheduling staff (LC-D64(1)) (as in certified 47-5041.00 (L434) row 14965)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement)."
+  },
+  {
+   "duty": "L-21017",
+   "status": "missing",
+   "product": "pulling down loose rock is physical. The work is done at the face and no v1 page does or records it (as in certified 47-5043.00 (L449) row 21017)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement)."
+  },
+  {
+   "duty": "L-21022",
+   "status": "missing",
+   "product": "installing bolts is physical. Bolts and resin can be stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191), which does not record what was installed or where (as in certified 47-5043.00 (L449) row 21022)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement). The task names no tally of bolts."
+  },
+  {
+   "duty": "L-9907",
+   "status": "missing",
+   "product": "placing and firing charges is physical. The work is done at the face and no v1 page does or records it; a search for explosive finds nothing (as in certified 47-5032.00 (L158c2) row 9907)",
+   "followUp": "The act is not proposed. The shot record (pattern, holes, charge, delays, result) is the L158 amendment of research draft FU-ATLAS-WORK-ORDER, and the blast clearance the L158 amendment of L097 draft FU-ATLAS-PERMIT-TO-WORK; referenced."
+  },
+  {
+   "duty": "L-23498",
+   "status": "missing",
+   "product": "driving and tipping loaded cars is operating a machine. The work is done at the face and no v1 page does or records it (as in certified 47-5044.00 (L169c2) row 23498)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement). The loads are rated on L-23502."
+  },
+  {
+   "duty": "L-23502",
+   "status": "partial",
+   "product": "the record is the duty, and a reachable page keeps part of it as free text: the shift is a booking for the mine owner, and the miner can type loads and tonnes into its notes at bookings write, which the Staff preset holds (apps/web/src/lib/nav-config.ts:232; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/web/src/app/app/bookings/page.tsx:599; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). The supervisor can then bill the tonnes on an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: each load as an entry with number, material, tonnes and tipping point, or a total per shift, heading or client; searches for tonnage, tonne, load tally and shift report find nothing. As in certified 47-5044.00 (L169c2) row 23502",
+   "followUp": "A load tally per shift and loading point with totals: the L169 amendment of L061 draft FU-ATLAS-SITE-DIARY; referenced."
+  }
+ ],
+ "productGapsNote": "0 covered; 1 partial (L-23502); 11 missing (20912, 20913, 20914, 14956, 14961, 14962, 14965, L-21017, L-21022, L-9907, L-23498). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty itself or keeps the duty's own record; physical, measuring, advising, supervising and judging acts are missing, and a booking, note or stock line around them is context. The seven anchored rows carry the same status as in the certified 47-5041.00 (L434), and the five label-specific rows the same status as in their own certified dossiers (47-5043.00 L449, 47-5032.00 L158c2, 47-5044.00 L169c2); no rating differs. The totals differ from the anchor's 0 partial only because this title adds the record of materials moved. The certified 47-5044.00 row 23502 also counted paid-invoice reports, contact notes and calendar events; they are left out here because the booking notes alone carry the partial and the miner's role cannot write contact notes.",
+ "roleAccess": [
+  {
+   "role": "Miner",
+   "module": "bookings",
+   "access": "write",
+   "why": "shift notes with the loads moved (apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff preset gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Miner",
+   "module": "crm",
+   "access": "none",
+   "why": "needs no client records; the Staff preset gives read, so this is a per-member change; author judgement"
+  },
+  {
+   "role": "Miner",
+   "module": "revenue",
+   "access": "none",
+   "why": "tonnes are billed by the supervisor or owner; the Staff preset gives read, so this is a per-member change; author judgement"
+  },
+  {
+   "role": "Miner",
+   "module": "storefront",
+   "access": "none",
+   "why": "asks the supervisor for parts: the Inventory door sits in the Sales hub, which needs revenue read (apps/web/src/lib/nav-config.ts:223); author judgement"
+  },
+  {
+   "role": "Shift supervisor or owner",
+   "module": "bookings",
+   "access": "write",
+   "why": "books each miner to the shift (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Shift supervisor or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoices the mine owner (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Shift supervisor or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "parts and consumables as stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Shift supervisor or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "buys parts and records repairs paid for (apps/server/src/modules/expenses/expenses.controller.ts:168)"
+  },
+  {
+   "role": "Owner",
+   "module": "operations",
+   "access": "write",
+   "why": "registers machines; the save refuses anyone but the business owner (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts. Whether a miner has a phone or signal underground is not assumed: the notes can be typed at the surface after the shift.",
+ "approvals": [
+  {
+   "decision": "Let the crew start or go back to a face after a gas, roof or blast check",
+   "approverRole": "Shift supervisor or the mine's responsible person",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; decided underground"
+  },
+  {
+   "decision": "Accept the shift's load tally for billing",
+   "approverRole": "Shift supervisor",
+   "moneyLimit": null,
+   "product": "no approval step on booking notes; the invoice is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "decision": "Buy parts, bolts or teeth",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "an expense needs expenses write only (apps/server/src/modules/expenses/expenses.controller.ts:168); an approval request can be filed separately (apps/server/src/modules/approvals/approval-request.service.ts:25) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) and booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) belong to whoever books and closes the shift. A search of the server for events starting mine, shift, gas or load finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether miners, or those who handle explosives, need a certificate or licence in Trinidad and Tobago; no body is named."
+ },
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:04Z",
+  "note": "one shared product survey for both G010 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

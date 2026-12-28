@@ -1,0 +1,500 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G010r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G010",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a87b5062a10415e3",
+ "title": "Industrial hygienist",
+ "globalLabel": {
+  "id": "PW-DISC-a87b5062a10415e3",
+  "title": "Industrial hygienist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4306 (canonicalCandidate 19-5011.00, semantic relation not stated)"
+ },
+ "anchorOnetCodes": [
+  "19-5011.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 19.7,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1488 (inherited from 19-5011.00)"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified anchor 19-5011.00 (L457) and, for the label-specific rows, with certified 19-5012.00 (L440r2) and 17-2111.00 (L450), each payload matched by sha256. Every product cite was read again on the main named in sources. The follow-up drafts and amendments named by batch (L003, L186 and so on) are quoted from those certified dossiers; the draft files themselves were not reopened.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; anchor description occupation_data.csv:272; the 22 anchor tasks are task_statements.csv:5398-5419",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48+00:00); every product cite is path:line on that commit, found by text pattern when this file was built and read by the author. The searches named in this dossier are case-insensitive over .ts, .tsx and .prisma files of apps and packages on that commit, tests left out."
+ },
+ "scopeStatement": "O*NET lists the title Industrial Hygienist under three codes: specialists, technicians and health and safety engineers (job_titles.csv:9897, job_titles.csv:9958, job_titles.csv:6394). The job is the exposure side of occupational health: finding, measuring and controlling chemical, dust, noise, heat and similar hazards in the workplace air and surroundings. General safety, fire, first aid, accident and emergency duties of the anchor are left out. Frame, as in the certified anchor: a small private consultancy in Trinidad and Tobago selling surveys and reports to employers; whether such firms use KEYFLOW is UNVERIFIED, and a government inspector's work is not rated. Data rule, taken from the certified anchor: results about a workplace (an area, a machine, a room) may be written in KEYFLOW, but no result tied to a named worker. This is author caution: D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) limits health data for healthcare businesses, and whether a hygiene consultancy counts as one is not ruled. It matters more here than for the anchor, because personal sampling of named workers is central to this title; those results stay in the consultancy's own system and no feature for them is proposed.",
+ "coreDuties": [
+  {
+   "id": "11063",
+   "duty": "Recommend measures to help protect workers from potentially hazardous work methods, processes, or materials.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5398",
+    "task_ratings.csv:46845"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11066",
+   "duty": "Develop or maintain hygiene programs, such as noise surveys, continuous atmosphere monitoring, ventilation surveys, or asbestos management plans.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:5399",
+    "task_ratings.csv:46854"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11067",
+   "duty": "Inspect or evaluate workplace environments, equipment, or practices to ensure compliance with safety standards and government regulations.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:5402",
+    "task_ratings.csv:46881"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11071",
+   "duty": "Collect samples of dust, gases, vapors, or other potentially toxic materials for analysis.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:5403",
+    "task_ratings.csv:46890"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11068",
+   "duty": "Collaborate with engineers or physicians to institute control or remedial measures for hazardous or potentially hazardous conditions or equipment.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:5404",
+    "task_ratings.csv:46899"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11065",
+   "duty": "Investigate the adequacy of ventilation, exhaust equipment, lighting, or other conditions that could affect employee health, comfort, or performance.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5405",
+    "task_ratings.csv:46908"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11069",
+   "duty": "Conduct safety training or education programs and demonstrate the use of safety equipment.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:5406",
+    "task_ratings.csv:46917"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "23989",
+   "duty": "Write reports.",
+   "taskType": "Core",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:5408",
+    "task_ratings.csv:46935"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11073",
+   "duty": "Coordinate \"right-to-know\" programs regarding hazardous chemicals or other substances.",
+   "taskType": "Core",
+   "importance": 3.6,
+   "rows": [
+    "task_statements.csv:5413",
+    "task_ratings.csv:46980"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "11075",
+   "duty": "Develop or maintain medical monitoring programs for employees.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:5415",
+    "task_ratings.csv:46998"
+   ],
+   "anchor": "19-5011.00"
+  },
+  {
+   "id": "L-11087",
+   "duty": "Test workplaces for environmental hazards, such as exposure to radiation, chemical or biological hazards, or excessive noise.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5423",
+    "task_ratings.csv:47070"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-5012.00 Occupational Health and Safety Technicians, task 11087, statement copied exactly (task_statements.csv:5423; importance and type are that occupation's). Industrial Hygienist is listed under that code. Measuring exposure is the core of this title; the anchor states collecting samples and running programmes but not the testing itself."
+  },
+  {
+   "id": "L-11085",
+   "duty": "Prepare or calibrate equipment used to collect or analyze samples.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:5430",
+    "task_ratings.csv:47133"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-5012.00 Occupational Health and Safety Technicians, task 11085, statement copied exactly (task_statements.csv:5430; importance and type are that occupation's). Industrial Hygienist is listed under that code. A pump or sound meter is checked and calibrated around a survey; the anchor does not state it."
+  },
+  {
+   "id": "L-11082",
+   "duty": "Maintain all required environmental records and documentation.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5424",
+    "task_ratings.csv:47079"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-5012.00 Occupational Health and Safety Technicians, task 11082, statement copied exactly (task_statements.csv:5424; importance and type are that occupation's). Industrial Hygienist is listed under that code. The anchor names reports but not the standing file of monitoring results."
+  },
+  {
+   "id": "L-21879",
+   "duty": "Plan and conduct industrial hygiene research.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:3342",
+    "task_ratings.csv:28791"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2111.00 Health and Safety Engineers, Except Mining Safety Engineers and Inspectors, task 21879, statement copied exactly (task_statements.csv:3342; importance and type are that occupation's). Industrial Hygienist is listed under that code. It is the only O*NET task among these three codes that names industrial hygiene, and the anchor does not state it."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: ten of the 22 anchor tasks, the ones about exposure: recommending controls, hygiene programmes, inspecting, sampling, working with engineers and physicians, ventilation, training, reports, chemical information for workers and medical monitoring programmes. Left out, all rated in the certified anchor: 11062 (ordering work stopped, an enforcement power), 11064 and 21142 (accidents and incident trends), 11072 (public health complaints), 11076 (fire and first-aid equipment), 11070 (new-employee orientation, close to 11069), 11074 (emergency plans), 11077, 11078, 11079 and 11080 (hazardous waste sites, samples and inventories) and 11081 (laboratory analysis, done by the laboratory). Two of these, 11074 and 11079, are partial there. Label-specific: four tasks from two sibling codes that carry this title, copied exactly.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "EcoLogic ADAM Indoor Air Quality and Analytical Data Management",
+   "row": "software_skills.csv:18160"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "ImageWave MSDSFinder",
+   "row": "software_skills.csv:18162"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "RAE Systems HazRAE",
+   "row": "software_skills.csv:18177"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18167"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18174"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "QuestSuite Professional",
+   "row": "software_skills.csv:18193"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Statistical analysis software",
+   "row": "software_skills.csv:18196"
+  }
+ ],
+ "toolsNote": "Five of the anchor's 23 rows (software_skills.csv:18158-18180) and two of 19-5012.00's (18193, 18196). Sampling pumps, sound level meters and gas monitors are instruments, which this software table does not list.",
+ "records": [
+  {
+   "name": "Hygiene survey visit",
+   "fields": [
+    "client and site",
+    "date",
+    "hygienist",
+    "areas and tasks surveyed",
+    "notes without workers' names"
+   ],
+   "basis": "context of tasks 11066, 11067, 11071 and 11087; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) with contact, staff member, location and notes (packages/db/prisma/schema.prisma:3900; packages/db/prisma/schema.prisma:3904; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917)"
+  },
+  {
+   "name": "Area monitoring result",
+   "fields": [
+    "site and sampling point",
+    "agent (dust, solvent, noise, heat)",
+    "method and instrument",
+    "start, end and volume or duration",
+    "result and unit",
+    "limit the client works to and its source",
+    "laboratory reference"
+   ],
+   "basis": "tasks 11071, 11087 and 11082; field list is trade practice (UNVERIFIED); product: free text only"
+  },
+  {
+   "name": "Instrument calibration",
+   "fields": [
+    "instrument and serial number",
+    "date and check before and after use",
+    "reference used",
+    "done by",
+    "next due"
+   ],
+   "basis": "task 11085; product: label, serial and one next date in the owner's register (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260); no history"
+  },
+  {
+   "name": "Hygiene report",
+   "fields": [
+    "client",
+    "areas and agents covered",
+    "findings and results by area",
+    "recommended controls",
+    "author, date and revision"
+   ],
+   "basis": "task 23989; product: email text (apps/server/src/modules/commerce/commerce.controller.ts:1591) and a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Walk the site and list the agents, tasks and areas to measure",
+   "duty": "11067"
+  },
+  {
+   "step": "Plan the survey and book the visit",
+   "duty": "11066"
+  },
+  {
+   "step": "Check and calibrate the pumps and meters",
+   "duty": "L-11085",
+   "decision": {
+    "question": "Does the instrument hold its calibration?",
+    "branches": [
+     "yes: take it to site",
+     "no: take it out of use and use another",
+     "drifted during the survey: void or repeat those samples"
+    ]
+   }
+  },
+  {
+   "step": "Measure noise and other hazards and collect air and dust samples",
+   "duty": "L-11087"
+  },
+  {
+   "step": "File the area results and compare them with the limits the client works to",
+   "duty": "L-11082",
+   "decision": {
+    "question": "Is the exposure acceptable?",
+    "branches": [
+     "yes: report and set the next survey",
+     "near the limit: resample or improve controls",
+     "over the limit: tell the client at once and recommend controls"
+    ]
+   }
+  },
+  {
+   "step": "Work out controls with the client's engineers",
+   "duty": "11068"
+  },
+  {
+   "step": "Write and send the report",
+   "duty": "23989"
+  },
+  {
+   "step": "Survey again after the controls are in to see whether they work",
+   "duty": "11065"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an industrial hygienist must be registered or certified, which exposure limits apply, who may order work stopped, and which monitoring records an employer must keep and for how long were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only tells a business flagged as regulated to verify its own licensing (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:62)."
+ },
+ "productGaps": [
+  {
+   "duty": "11063",
+   "status": "missing",
+   "product": "recommending protective measures is advice; the written form is rated on 23989 (as in certified 19-5011.00 (L457) row 11063)",
+   "followUp": "Not drafted: advice has no record of its own. Findings followed to closure: the L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "11066",
+   "status": "missing",
+   "product": "the programme is surveys and monitoring, not a document. The visit can be booked (apps/server/src/modules/bookings/bookings.controller.ts:207) and findings typed in its notes (apps/server/src/modules/bookings/bookings.controller.ts:172), which is text around the act; searches for industrial hygien, noise survey, exposure limit and air sampling find nothing (as in certified 19-5011.00 (L457) row 11066)",
+   "followUp": "Area results per site, point and visit against a limit: the L186 amendment of L183 draft FU-ATLAS-SITE-REMEDIATION-FILE; referenced."
+  },
+  {
+   "duty": "11067",
+   "status": "missing",
+   "product": "inspecting is a judgement made on site. The visit can be booked (apps/server/src/modules/bookings/bookings.controller.ts:207) and findings typed in its notes (apps/server/src/modules/bookings/bookings.controller.ts:172), which is text around the act (as in certified 19-5011.00 (L457) row 11067)",
+   "followUp": "An inspection with findings and follow-up: the L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "11071",
+   "status": "missing",
+   "product": "collecting samples is physical work with instruments. The visit can be booked (apps/server/src/modules/bookings/bookings.controller.ts:207) and findings typed in its notes (apps/server/src/modules/bookings/bookings.controller.ts:172), which is text around the act; a search for chain of custody finds nothing (as in certified 19-5011.00 (L457) row 11071). No worker's exposure, test or health result goes into KEYFLOW under this dossier's data rule (scopeStatement)",
+   "followUp": "Area samples and results: the L186 amendment of L183 draft FU-ATLAS-SITE-REMEDIATION-FILE; referenced. Personal samples are not proposed."
+  },
+  {
+   "duty": "11068",
+   "status": "missing",
+   "product": "working out controls with engineers or physicians is conferring; an email (apps/server/src/modules/commerce/commerce.controller.ts:1591) keeps the message, not the work (as in certified 19-5011.00 (L457) row 11068)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement)."
+  },
+  {
+   "duty": "11065",
+   "status": "missing",
+   "product": "judging ventilation, exhaust and lighting is investigating and measuring on site. The visit can be booked (apps/server/src/modules/bookings/bookings.controller.ts:207) and findings typed in its notes (apps/server/src/modules/bookings/bookings.controller.ts:172), which is text around the act; a search for ventilat finds nothing (as in certified 19-5011.00 (L457) row 11065)",
+   "followUp": "Area results: the L186 amendment of L183 draft FU-ATLAS-SITE-REMEDIATION-FILE; referenced."
+  },
+  {
+   "duty": "11069",
+   "status": "missing",
+   "product": "teaching and demonstrating is missing under LC-D64(2). A session can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450), which does no part of the teaching (as in certified 19-5011.00 (L457) row 11069)",
+   "followUp": "A client's training group with attendance: the L189 amendment of L068 draft FU-ATLAS-STUDENT-RECORD; referenced."
+  },
+  {
+   "duty": "23989",
+   "status": "partial",
+   "product": "the report text is the duty's own record, and v1 pages keep part of it: it can be written as rich text and sent from the business's Gmail at revenue write, in a composer a contact page opens (for example from the Alt email button, shown when the contact has a second address) (apps/web/src/components/contacts/contact-detail-info.tsx:314; apps/web/src/components/email/compose-modal.tsx:405; apps/server/src/modules/commerce/commerce.controller.ts:1591) and kept as a dated note of up to 10,000 characters with its author at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:35; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6; packages/db/prisma/schema.prisma:3303). Not held: tables of results, attachments (the send takes a recipient, subject and body, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), or a report issued as a numbered revision. The document generator is not relied on: it calls an AI model (apps/server/src/modules/documents/documents.service.ts:235), and whether the AI-off rule for healthcare businesses (D-381, docs/reconstruction/BUILD-MAP-001.md:1386) reaches this business is not ruled. No worker's exposure, test or health result goes into KEYFLOW under this dossier's data rule (scopeStatement). As in certified 19-5011.00 (L457) row 23989",
+   "followUp": "An issued report built from the inspection record: the L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST; revisions: L036 draft FU-ATLAS-DELIVERABLE-REVISION; files on a client: L011 draft FU-ATLAS-RECORD-FILING; writing without AI: L247 draft FU-ATLAS-DOCUMENT-WITHOUT-AI. Referenced."
+  },
+  {
+   "duty": "11073",
+   "status": "missing",
+   "product": "running a programme that tells workers about chemicals is coordinating at the client's site, not scheduling staff (LC-D64(1)); a search for safety data sheet finds nothing (as in certified 19-5011.00 (L457) row 11073)",
+   "followUp": "Not drafted for the act; the client's chemical list is the client's record. Data sheets on the business's own stock: L207 draft FU-ATLAS-HAZARDOUS-STOCK; referenced."
+  },
+  {
+   "duty": "11075",
+   "status": "missing",
+   "product": "the programme's content is named workers' medical tests, kept out by this dossier's data rule; KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401) (as in certified 19-5011.00 (L457) row 11075)",
+   "followUp": "Not drafted: workers' medical monitoring data are not proposed for KEYFLOW."
+  },
+  {
+   "duty": "L-11087",
+   "status": "missing",
+   "product": "testing for noise, chemical, biological or radiation hazards is measuring on site. The visit can be booked (apps/server/src/modules/bookings/bookings.controller.ts:207) and findings typed in its notes (apps/server/src/modules/bookings/bookings.controller.ts:172), which is text around the act, with no value, unit, point or limit; searches for noise level, exposure and dosimet find no such field (as in certified 19-5012.00 (L440r2) row 11087). No worker's exposure, test or health result goes into KEYFLOW under this dossier's data rule (scopeStatement)",
+   "followUp": "Area results against a limit: the L186 amendment of L183 draft FU-ATLAS-SITE-REMEDIATION-FILE; readings per point: L055 draft FU-ATLAS-METER-READINGS. Referenced."
+  },
+  {
+   "duty": "L-11085",
+   "status": "missing",
+   "product": "calibrating is hands-on work and the task names no record. Around it only: the business owner can enter an instrument with a serial number and one next maintenance or calibration date in Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/page.tsx:135; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125), saved for the owner alone (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431); the panel lists the last four entries by label and serial (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:278) and keeps no calibration result or history (as in certified 19-5012.00 (L440r2) row 11085)",
+   "followUp": "Planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) holds calibration due and refuses check-out of overdue equipment (docs/reconstruction/PROGRAMME-PLAN-001.json:17691); calibration history per instrument: the L087 amendment of L003 draft FU-ATLAS-EQUIPMENT-REGISTER. Referenced."
+  },
+  {
+   "duty": "L-11082",
+   "status": "partial",
+   "product": "keeping the file is the duty, and v1 pages keep part of it as free text: area results and site findings in the visit's booking notes at bookings write (apps/web/src/lib/nav-config.ts:232; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/web/src/app/app/bookings/page.tsx:599; apps/server/src/modules/bookings/bookings.controller.ts:172) and dated notes on the client at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:35; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6); single facts in a contact custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47), one value per contact and field, so a new result replaces the old (packages/db/prisma/schema.prisma:2746). Not held: a result as a value with unit, point, time, method and instrument, a trend per point, or a laboratory report filed on the client. No worker's exposure, test or health result goes into KEYFLOW under this dossier's data rule (scopeStatement). As in certified 19-5012.00 (L440r2) row 11082",
+   "followUp": "Results per site, point and visit: the L186 amendment of L183 draft FU-ATLAS-SITE-REMEDIATION-FILE; files on a client: L011 draft FU-ATLAS-RECORD-FILING. Referenced. Workers' exposure records are not proposed."
+  },
+  {
+   "duty": "L-21879",
+   "status": "missing",
+   "product": "planning and doing research is a skilled act; Projects, where a study could be planned, is deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:515) (as in certified 17-2111.00 (L450) row 21879)",
+   "followUp": "Not drafted: an act with no record of its own (rating rule; author judgement)."
+  }
+ ],
+ "productGapsNote": "0 covered; 2 partial (23989, L-11082); 12 missing (11063, 11066, 11067, 11071, 11068, 11065, 11069, 11073, 11075, L-11087, L-11085, L-21879). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty itself or keeps the duty's own record; physical, measuring, advising, supervising and judging acts are missing, and a booking, note or stock line around them is context. The ten anchored rows carry the same status as in the certified 19-5011.00 (L457), and the four label-specific rows the same status as in their own certified dossiers (19-5012.00 L440r2, 17-2111.00 L450); no rating differs. The anchor's other two partial rows, 11074 and 11079, are not duties of this title and are left out. L-11085 adds the planned MD-INV-EQUIPMENT items, which the certified 19-5012.00 row does not name.",
+ "roleAccess": [
+  {
+   "role": "Industrial hygienist (runs the consultancy)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients and dated notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Industrial hygienist (runs the consultancy)",
+   "module": "bookings",
+   "access": "write",
+   "why": "survey visits and their notes (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172)"
+  },
+  {
+   "role": "Industrial hygienist (runs the consultancy)",
+   "module": "revenue",
+   "access": "write",
+   "why": "sends reports from the business Gmail (apps/server/src/modules/commerce/commerce.controller.ts:1591) and invoices surveys (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Industrial hygienist (runs the consultancy)",
+   "module": "expenses",
+   "access": "write",
+   "why": "laboratory and equipment bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Industrial hygienist (runs the consultancy)",
+   "module": "operations",
+   "access": "write",
+   "why": "the instrument register, whose save needs the business owner (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  },
+  {
+   "role": "Industrial hygienist (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visit notes; the Staff preset gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Industrial hygienist (employee)",
+   "module": "crm",
+   "access": "write",
+   "why": "dated notes on the client; the Staff preset gives read, so this is a per-member change; author judgement"
+  },
+  {
+   "role": "Industrial hygienist (employee)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Staff preset level; revenue write would also open invoices and refunds, so the principal sends the report; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Issue a hygiene report to a client",
+   "approverRole": "Principal hygienist",
+   "moneyLimit": null,
+   "product": "no approval step before the Gmail send at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "decision": "Advise a client to stop a job because of exposure",
+   "approverRole": "Principal hygienist",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; whether a consultant may order it is not checked (ttNote)"
+  },
+  {
+   "decision": "Buy laboratory analysis or instruments",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "a bill needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:30); an approval request can be filed separately (apps/server/src/modules/approvals/approval-request.service.ts:25) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) and booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) belong to whoever books and closes the visit. A search of the server for events starting exposure, sample, calibrat, hazard or inspection finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "O*NET lists the alternate title Certified Industrial Hygienist (job_titles.csv:9874), which is a title, not proof of a requirement. No source was checked on registration or certification in Trinidad and Tobago; no body is named."
+ },
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:04Z",
+  "note": "one shared product survey for both G010 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

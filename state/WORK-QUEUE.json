@@ -10,6 +10,7 @@
    "G001",
    "G002",
    "G008",
+   "G010",
    "G011",
    "G012",
    "G013",
@@ -239,14 +240,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 5,
-    "AUTHOR": 404
+    "REVIEW": 6,
+    "AUTHOR": 403
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 649,
+  "remainingLabels": 647,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6728,6 +6729,38 @@
    "queuePosition": 219
   },
   {
+   "id": "G010-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G010",
+   "ids": [
+    "PW-DISC-8b133a3868993176",
+    "PW-DISC-a87b5062a10415e3"
+   ],
+   "titles": [
+    "Miner",
+    "Industrial hygienist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G010-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    12,
+    "G010-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 220
+  },
+  {
    "id": "G015-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -6757,7 +6790,7 @@
     14,
     "G015-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G003-LEAN-AUTHOR",
@@ -6786,7 +6819,7 @@
     5,
     "G003-LEAN-AUTHOR"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G004-LEAN-AUTHOR",
@@ -6815,7 +6848,7 @@
     6,
     "G004-LEAN-AUTHOR"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G005-LEAN-AUTHOR",
@@ -6844,7 +6877,7 @@
     7,
     "G005-LEAN-AUTHOR"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G006-LEAN-AUTHOR",
@@ -6873,7 +6906,7 @@
     8,
     "G006-LEAN-AUTHOR"
    ],
-   "queuePosition": 224
+   "queuePosition": 225
   },
   {
    "id": "G007-LEAN-AUTHOR",
@@ -6902,7 +6935,7 @@
     9,
     "G007-LEAN-AUTHOR"
    ],
-   "queuePosition": 225
+   "queuePosition": 226
   },
   {
    "id": "G009-LEAN-AUTHOR",
@@ -6930,35 +6963,6 @@
     1,
     11,
     "G009-LEAN-AUTHOR"
-   ],
-   "queuePosition": 226
-  },
-  {
-   "id": "G010-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G010",
-   "ids": [
-    "PW-DISC-8b133a3868993176",
-    "PW-DISC-a87b5062a10415e3"
-   ],
-   "titles": [
-    "Miner",
-    "Industrial hygienist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    12,
-    "G010-LEAN-AUTHOR"
    ],
    "queuePosition": 227
   },
