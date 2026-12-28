@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "batch": "G001",
+ "revision": "r1",
+ "unit": "G001-LEAN-REVIEW-R1",
+ "reviewerWorker": "Claude-w1",
+ "reviewerSession": "w1-s1/review-G001",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "w2-s1",
+ "authorModel": "claude-sonnet-5-6",
+ "timestampUtc": "2026-12-28T04:09:05Z",
+ "checksRun": {
+  "sha256": "payload sha256 equals wip/G001/r1/HANDOFF.json",
+  "leanCheck": "LEAN_OK (tools/lean_check.py --onet pinned O*NET 31.0, archive sha256 55033fc6...)",
+  "laneCheck": "LANE_OK",
+  "onet": "every anchored task text, Task Type, task_statements.csv row, task_ratings.csv IM row and software_skills.csv row checked by script against the pinned CSVs: all match",
+  "product": "every path:line read on KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1 (lines exist and say what the row claims)",
+  "labelSources": "National Careers Service pages fetched 2026-12-28: label-duty wording matches the listed day-to-day tasks"
+ },
+ "rule": "LC-D64 (decisions/CL-OWNER-DECISION-20261217-D64-r1.json): a row is partial only where a v1 page keeps the actual record or schedule the task produces; LC-D64(1) supervising, directing, training or evaluating staff only is missing; D-381 (docs/reconstruction/BUILD-MAP-001.md:1386) healthcare businesses live with AI off, and the document generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237).",
+ "labelId": "PW-DISC-a3812d9ec69a1aa4",
+ "title": "Pharmacy counter assistant",
+ "payload": {
+  "file": "LEAN-PW-DISC-a3812d9ec69a1aa4-G001r1.json",
+  "sha256": "20028d91f979f93b7b0677863633e3a0d13ee6785466c802972c0fd32e3a61de",
+  "branchPath": "wip/G001/r1/LEAN-PW-DISC-a3812d9ec69a1aa4-G001r1.json",
+  "driveId": "16SZCdOxdMA2bfRYnpZ5t6ZVrmgucQ0IK"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "row": "2048",
+   "text": "Greeting customers and helping them locate merchandise produces no record, so LC-D64 read strictly suggests missing; kept as a note because the certified anchor dossier LEAN-31-9095.00-L079c2 (ledgers/CL-LEAN-20261217-A300-r1.json, payload sha256 52a37fe4...) rates the same task 2048 partial on the same basis (product list and Inventory page).",
+   "fix": "none required (note)"
+  },
+  {
+   "severity": "note",
+   "row": "2053",
+   "text": "Restocking as a transfer between locations needs two locations; the Free plan allows one (plans.ts:364), as the row says. Consistent with L079c2 row 2053 (partial).",
+   "fix": "none required (note)"
+  },
+  {
+   "severity": "note",
+   "row": "18704",
+   "text": "InventoryStock holds reorderAt (schema.prisma:5900), so a reorder level is held; 'not held: a message to the pharmacist when stock is low' is fair, but the records table could mention the reorder level is kept.",
+   "fix": "none required (note)"
+  },
+  {
+   "severity": "note",
+   "row": "general",
+   "text": "All other statuses (2046, 2045, 2052, 2049, L1, L2) match the cited code on main and the certified sibling; D-395 limits applied correctly; licensing UNVERIFIED and not invented; approvals and roleAccess plausible and marked author judgement.",
+   "fix": "none required (note)"
+  }
+ ]
+}

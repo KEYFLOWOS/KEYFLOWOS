@@ -1,0 +1,92 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "batch": "G001",
+ "revision": "r1",
+ "unit": "G001-LEAN-REVIEW-R1",
+ "reviewerWorker": "Claude-w1",
+ "reviewerSession": "w1-s1/review-G001",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "w2-s1",
+ "authorModel": "claude-sonnet-5-6",
+ "timestampUtc": "2026-12-28T04:09:05Z",
+ "checksRun": {
+  "sha256": "payload sha256 equals wip/G001/r1/HANDOFF.json",
+  "leanCheck": "LEAN_OK (tools/lean_check.py --onet pinned O*NET 31.0, archive sha256 55033fc6...)",
+  "laneCheck": "LANE_OK",
+  "onet": "every anchored task text, Task Type, task_statements.csv row, task_ratings.csv IM row and software_skills.csv row checked by script against the pinned CSVs: all match",
+  "product": "every path:line read on KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1 (lines exist and say what the row claims)",
+  "labelSources": "National Careers Service pages fetched 2026-12-28: label-duty wording matches the listed day-to-day tasks"
+ },
+ "rule": "LC-D64 (decisions/CL-OWNER-DECISION-20261217-D64-r1.json): a row is partial only where a v1 page keeps the actual record or schedule the task produces; LC-D64(1) supervising, directing, training or evaluating staff only is missing; D-381 (docs/reconstruction/BUILD-MAP-001.md:1386) healthcare businesses live with AI off, and the document generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237).",
+ "labelId": "PW-DISC-a85191a9620a015f",
+ "title": "Residential care manager",
+ "payload": {
+  "file": "LEAN-PW-DISC-a85191a9620a015f-G001r1.json",
+  "sha256": "cfb33f8f06663ba9ae89ab48b15d6763d1e2d9a62553352fc5039c0acfc45633",
+  "branchPath": "wip/G001/r1/LEAN-PW-DISC-a85191a9620a015f-G001r1.json",
+  "driveId": "1CAgKusAqgJRTLLG71EoOVHo5BuvANLd7"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "HOLD",
+   "row": "46",
+   "text": "Wrong gap status. Task 46 (direct, supervise and evaluate work activities of personnel) names supervising, directing and evaluating staff only; LC-D64(1) rates that missing. The cited invite, bookings staff member and contact tasks exist around the act but keep no supervision or evaluation record (the row itself says supervision/appraisal is not held).",
+   "fix": "Rate 46 missing; keep the cites as context and the FU-ATLAS-STAFF-RECORD draft as its followUp."
+  },
+  {
+   "severity": "HOLD",
+   "row": "50",
+   "text": "Wrong gap status. Partial rests on the document generator (documents.controller.ts:72-75, profile documents tab). The generator always calls an AI model (documents.service.ts:237, feature 'document-generate') and D-381 puts healthcare businesses live with AI off (BUILD-MAP-001.md:1386); LC-D64(2) keeps D-381 for healthcare roles. This dossier treats the home as a healthcare business throughout (D-395/D-396 on records, L2, L3), so the generator does not count and no other v1 page keeps a policy.",
+   "fix": "Rate 50 missing (followUp FU-ATLAS-POLICY-REGISTER), or state and source why a residential care home is not a healthcare business under D-381 and then reconsider the D-395 basis used elsewhere in the dossier."
+  },
+  {
+   "severity": "HOLD",
+   "row": "57",
+   "text": "Wrong gap status. The record task 57 produces is an activity report on the status of programmes, services and quality initiatives. The cited reports (reports.controller.ts:221-222 generate, 237-238 P&L) are financial; the row itself says an activity or quality report is not held. Under LC-D64 no v1 page keeps the record the task produces.",
+   "fix": "Rate 57 missing; keep FU-ATLAS-CARE-ACTIVITY-REPORT as followUp."
+  },
+  {
+   "severity": "HOLD",
+   "row": "60",
+   "text": "Wrong gap status. Inspecting facilities and recommending modifications is a physical and judging act; the product keeps only a calendar event with a status and no findings or recommendations (schema.prisma:3047-3070, as the row says), and checklists are deferred (v1-modules.ts:588-600). A schedule entry around the inspection is not the record the task produces (LC-D64).",
+   "fix": "Rate 60 missing, referencing FU-ATLAS-ROUTINE-CHECKLIST."
+  },
+  {
+   "severity": "HOLD",
+   "row": "L1",
+   "text": "Wrong gap status. Providing advice and support to residents and families is an advising act that produces no record; contacts, notes and tasks exist around it but do not do or keep the advice (LC-D64). The certified pattern rates advising missing (e.g. LEAN-25-1072.00-L291 row 6132 advise students: missing).",
+   "fix": "Rate L1 missing; the next-of-kin link (FU-ATLAS-CONTACT-GUARDIAN) may stay as followUp context."
+  },
+  {
+   "severity": "HOLD",
+   "row": "L4",
+   "text": "Wrong gap status. Negotiating contracts produces a contract; Contracts is deferred by the v1 gate (v1-modules.ts:562-571), as the row says, and a contact with notes or a supplier bill is not the contract. No v1 page keeps the record the task produces.",
+   "fix": "Rate L4 missing (Contracts returns after v1)."
+  },
+  {
+   "severity": "note",
+   "row": "48",
+   "text": "Partial is thin: the credential evaluator does not save its rows (as the row says) and the invite creates a login, not a hiring or training record; training is missing under LC-D64(1). Consider missing, or rate on the hire (member invite) explicitly. Not a HOLD: hiring a member is arguably kept as the membership.",
+   "fix": "none required (note)"
+  },
+  {
+   "severity": "note",
+   "row": "46/48 cite",
+   "text": "apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:110-119 is a comment describing the invite presets, not the invite call; cite the invite route or form instead.",
+   "fix": "none required (note)"
+  },
+  {
+   "severity": "note",
+   "row": "ownedEvents",
+   "text": "Claiming 'booking.' and 'invoice.' for the manager is author judgement shared with the owner; plausible, stated as judgement, not invented as fact.",
+   "fix": "none required (note)"
+  },
+  {
+   "severity": "note",
+   "row": "globalLabel.source",
+   "text": "No line number for the label in scope/CL-GLOBAL-TITLES-D69-r5.json; optional.",
+   "fix": "none required (note)"
+  }
+ ]
+}
