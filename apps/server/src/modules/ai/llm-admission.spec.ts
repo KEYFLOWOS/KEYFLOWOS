@@ -301,15 +301,15 @@ describe('RR-LLM-ADMISSION-CONTROL — per-business concurrent LLM admission', (
     vi.spyOn(
       gateway as unknown as { callProviderStream: (...args: unknown[]) => AsyncGenerator<StreamChunk> },
       'callProviderStream',
-    ).mockImplementation(async function* () {
-      yield { type: 'delta', content: 'chunk-1' };
+    ).mockImplementation(async function* (): AsyncGenerator<StreamChunk> {
+      yield { type: 'content_delta', content: 'chunk-1' };
       await new Promise((r) => setTimeout(r, 500));
       yield { type: 'done', content: 'chunk-1', usage: { promptTokens: 1, completionTokens: 1, totalTokens: 2, estimatedCost: 0 } };
     });
 
     const stream = gateway.streamComplete(makeRequest({ businessId: 'biz-release' }));
     const first = await stream.next();
-    expect(first.value?.type).toBe('delta');
+    expect(first.value?.type).toBe('content_delta');
     await stream.return(undefined);
 
     // Immediately after early cancellation, a new complete() call must be admitted.
