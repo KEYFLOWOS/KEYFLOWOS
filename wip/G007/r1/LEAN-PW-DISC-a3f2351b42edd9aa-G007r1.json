@@ -1,0 +1,527 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G007r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G007",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a3f2351b42edd9aa",
+ "title": "Real estate valuer",
+ "globalLabel": {
+  "id": "PW-DISC-a3f2351b42edd9aa",
+  "title": "Real estate valuer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4226 (canonicalCandidate 13-2023.00, relation not stated)"
+ },
+ "anchorOnetCodes": [
+  "13-2023.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 59.0,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1478"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-2023.00 (L085c3), and with certified 13-2022.00 (L240r2) for the two label-specific tasks and for testifying; differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:96; the 28 tasks of 13-2023.00 are task_statements.csv:1920-1947. No public page was opened for this dossier.",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, read from the file, not from a running app"
+ },
+ "scopeStatement": "Rated for a valuer in a small private valuation practice in Trinidad and Tobago: homes, land and commercial buildings valued for a named client and a stated purpose such as a loan, a sale, insurance or an estate. Assessing property for taxation is public work and is left out, as is the assessor's own set of tasks. Valuer is largely another English-speaking name for the anchor's appraiser, so most duties are the same. What the label adds is the choice of the basis of value for the purpose, and valuing the same property again when it changes. The setting and that difference are author judgement. What KEYFLOW can hold is the instruction as a quote, the fee, the visit as a booking, the contacts and a report made with the document generator. It holds no property: a search of packages/db/prisma/schema.prisma for parcel, zoning, legalDescription, comparable, apprais and valuation finds only comments on exchange rates and authority (packages/db/prisma/schema.prisma:10323; packages/db/prisma/schema.prisma:10736).",
+ "coreDuties": [
+  {
+   "id": "21549",
+   "duty": "Compute final estimation of property values, taking into account such factors as depreciation, replacement costs, value comparisons of similar properties, and income potential.",
+   "taskType": "Core",
+   "importance": 4.74,
+   "rows": [
+    "task_statements.csv:1920",
+    "task_ratings.csv:16659"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21550",
+   "duty": "Prepare written reports that estimate property values, outline methods by which the estimations were made, and meet appraisal standards.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:1921",
+    "task_ratings.csv:16668"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21569",
+   "duty": "Photograph interiors and exteriors of properties to assist in estimating property value, substantiate findings, and complete appraisal reports.",
+   "taskType": "Core",
+   "importance": 4.67,
+   "rows": [
+    "task_statements.csv:1922",
+    "task_ratings.csv:16677"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21565",
+   "duty": "Search public records for transactions such as sales, leases, and assessments.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:1923",
+    "task_ratings.csv:16686"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21570",
+   "duty": "Obtain county land values and sales information about nearby properties to aid in establishment of property values.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:1924",
+    "task_ratings.csv:16695"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21556",
+   "duty": "Inspect properties, considering factors such as market value, location, and building or replacement costs to determine appraisal value.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:1926",
+    "task_ratings.csv:16713"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21551",
+   "duty": "Inspect new construction and major improvements to existing structures to determine values.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:1930",
+    "task_ratings.csv:16749"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21568",
+   "duty": "Interview persons familiar with properties and immediate surroundings, such as contractors, home owners, and realtors, to obtain pertinent information.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:1932",
+    "task_ratings.csv:16767"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21567",
+   "duty": "Verify legal descriptions of properties by comparing them to county records.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1933",
+    "task_ratings.csv:16776"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21562",
+   "duty": "Examine income records and operating costs of income properties.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:1936",
+    "task_ratings.csv:16803"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21572",
+   "duty": "Estimate building replacement costs, using building valuation manuals and professional cost estimators.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:1937",
+    "task_ratings.csv:16812"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21573",
+   "duty": "Draw land diagrams to be used in appraisal reports to support findings.",
+   "taskType": "Core",
+   "importance": 3.29,
+   "rows": [
+    "task_statements.csv:1938",
+    "task_ratings.csv:16821"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "21574",
+   "duty": "Testify in court as to the value of a piece of real estate property.",
+   "taskType": "Core",
+   "importance": 3.21,
+   "rows": [
+    "task_statements.csv:1940",
+    "task_ratings.csv:16839"
+   ],
+   "anchor": "13-2023.00"
+  },
+  {
+   "id": "L-21537",
+   "duty": "Determine the appropriate type of valuation to make, such as fair market, replacement, or liquidation, based on the needs of the property owner.",
+   "taskType": "Core",
+   "importance": 4.91,
+   "rows": [
+    "task_statements.csv:1907",
+    "task_ratings.csv:16542"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2022.00 Appraisers of Personal and Business Property, task 21537, statement copied exactly (task_statements.csv:1907; importance and type are that occupation's). A valuer is instructed for a purpose, and the basis of value follows from it. The anchor computes one property value and has no task for choosing the basis. Read here for land and buildings; author judgement."
+  },
+  {
+   "id": "L-21545",
+   "duty": "Update appraisals when property has been improved, damaged, or has otherwise changed.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:1916",
+    "task_ratings.csv:16623"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2022.00 Appraisers of Personal and Business Property, task 21545, statement copied exactly (task_statements.csv:1916; importance and type are that occupation's). Clients come back for a new valuation after building work, damage or time. The anchor's only task on changed property, 21560, is a public assessor's review of a jurisdiction. Read here for land and buildings; author judgement."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: the same 13 of the 21 Core tasks that the certified 13-2023.00 dossier rates. Left out Core: 21564, 21552, 21577, 21563 and 21571 (market and neighbourhood study that feeds 21549), 21566 (zoning and building codes, checked in outside sources like 21567), and 21558 and 21560 (transfer checks and jurisdiction reviews, assessor work). Left out: all 7 Supplemental tasks, public assessor work (task_statements.csv:1941-1947). Label-specific: two tasks of 13-2022.00 copied exactly. O*NET's job titles hold no \"valuer\", and no public page on valuers was opened, because the pages tried were outside this session's network access.",
+ "tools": [
+  {
+   "category": "Analytical or scientific software",
+   "example": "a la mode WinTOTAL",
+   "row": "software_skills.csv:5116"
+  },
+  {
+   "category": "Map creation software",
+   "example": "Apex IV Fee Appraiser",
+   "row": "software_skills.csv:5119"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Cost estimating software",
+   "row": "software_skills.csv:5130"
+  },
+  {
+   "category": "Geographic information system",
+   "example": "Geographic information system GIS systems",
+   "row": "software_skills.csv:5138"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "Online title search and property report software",
+   "row": "software_skills.csv:5164"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Multiple listing service software",
+   "row": "software_skills.csv:5163"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:5155"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:5160"
+  }
+ ],
+ "toolsNote": "8 of the 66 rows at software_skills.csv:5115-5180. Several are United States products; whether valuers in Trinidad and Tobago use them is UNVERIFIED.",
+ "records": [
+  {
+   "name": "Instruction",
+   "fields": [
+    "client and intended user of the report",
+    "property",
+    "purpose and basis of value",
+    "fee and date due"
+   ],
+   "basis": "task 21550, and 21537 of 13-2022.00; product: a quote with notes and an acceptance time (packages/db/prisma/schema.prisma:3576; packages/db/prisma/schema.prisma:3585); no field for purpose, basis or property"
+  },
+  {
+   "name": "Property",
+   "fields": [
+    "address",
+    "title reference and legal description",
+    "land and building area",
+    "year built and condition"
+   ],
+   "basis": "tasks 21567, 21556; product: none"
+  },
+  {
+   "name": "Inspection notes and photos",
+   "fields": [
+    "date and who inspected",
+    "condition by room and outside",
+    "photos",
+    "sketch"
+   ],
+   "basis": "tasks 21556, 21569, 21573; product: a booking with free-text notes (packages/db/prisma/schema.prisma:3917); no photos or sketch"
+  },
+  {
+   "name": "Comparable sale",
+   "fields": [
+    "address",
+    "sale date and price",
+    "areas",
+    "source and how checked",
+    "adjustments"
+   ],
+   "basis": "tasks 21565, 21570; product: none"
+  },
+  {
+   "name": "Valuation report",
+   "fields": [
+    "report number",
+    "property and basis",
+    "method and workings",
+    "value and valuation date",
+    "who signed"
+   ],
+   "basis": "tasks 21549, 21550; product: a generated document with text sections (packages/db/prisma/schema.prisma:7063; packages/db/prisma/schema.prisma:7134), linked to no contact or property"
+  },
+  {
+   "name": "Revaluation",
+   "fields": [
+    "earlier report",
+    "what changed",
+    "new value and date"
+   ],
+   "basis": "task 21545 of 13-2022.00; product: the edited document with its change log (apps/server/src/modules/documents/documents.service.ts:488)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the instruction and settle the purpose, the client and the intended user",
+   "duty": "L-21537",
+   "decision": {
+    "question": "Which basis of value fits the purpose?",
+    "branches": [
+     "sale or loan: market value",
+     "insurance: replacement cost",
+     "forced sale: liquidation value",
+     "unclear or a conflict of interest: go back to the client before accepting"
+    ]
+   }
+  },
+  {
+   "step": "Check the property's description against the registry",
+   "duty": "21567",
+   "decision": {
+    "question": "Do the title and the property agree?",
+    "branches": [
+     "yes: book the inspection",
+     "no: tell the client and hold the report"
+    ]
+   }
+  },
+  {
+   "step": "Inspect the property",
+   "duty": "21556"
+  },
+  {
+   "step": "Photograph inside and outside",
+   "duty": "21569"
+  },
+  {
+   "step": "Gather nearby sales and land values",
+   "duty": "21570"
+  },
+  {
+   "step": "Work out replacement cost where the method needs it",
+   "duty": "21572"
+  },
+  {
+   "step": "Reach the final value",
+   "duty": "21549"
+  },
+  {
+   "step": "Write, sign and send the report",
+   "duty": "21550"
+  },
+  {
+   "step": "Value again when the property has changed",
+   "duty": "L-21545"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a valuer must be registered, which valuation standard a report must follow, which lenders accept whose reports, and how title and sales records are searched were not checked against a primary source, so nothing is stated. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "21549",
+   "status": "missing",
+   "product": "working out a value is the valuer's judgement and no page does any of it; there is no field for a value or for the workings behind it, and the product has no property record (scopeStatement)",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property). Referenced, not amended."
+  },
+  {
+   "duty": "21550",
+   "status": "partial",
+   "product": "a report can be drafted in the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72), its sections edited by hand (apps/server/src/modules/documents/documents.service.ts:459), its status moved to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523; apps/server/src/modules/documents/documents.service.ts:524), then printed or downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:792; apps/web/src/app/app/documents/[instanceId]/page.tsx:783). Missing: no valuation report type (a search of apps/server/src/modules/documents/document-taxonomy.ts for valuation and apprais finds only two evaluation forms, lines 242 and 277), no photos, no report number, no link to the client or property, no signature, and email goes only to yourself (apps/web/src/app/app/documents/[instanceId]/page.tsx:776). Drafting needs operations write, which hidden Legal adds (apps/server/src/modules/documents/documents.controller.ts:21), and settings read to open the page (apps/web/src/lib/nav-config.ts:279). Nothing checks a report against a standard",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property); L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; draft FU-ATLAS-ESIGN. Referenced, not amended."
+  },
+  {
+   "duty": "21569",
+   "status": "missing",
+   "product": "taking photographs is a physical act, and no page keeps them with a property, booking or report: the only writer of contact images is an import (apps/server/src/modules/crm/crm-import.service.ts:706) that no page was found to call, and a report's sections hold text (packages/db/prisma/schema.prisma:7134)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property). Referenced, not amended."
+  },
+  {
+   "duty": "21565",
+   "status": "missing",
+   "product": "the search is done in outside registries and listing services; the product has no property record (scopeStatement), and no page keeps the sales found",
+   "followUp": "L008 draft FU-ATLAS-PROPERTY-LISTING with its L085 amendment (one property record and a comparable-sales register). Referenced, not amended."
+  },
+  {
+   "duty": "21570",
+   "status": "missing",
+   "product": "land values and nearby sales come from outside and have no place to be kept and used again; the product has no property record (scopeStatement)",
+   "followUp": "L008 draft FU-ATLAS-PROPERTY-LISTING with its L085 amendment (one property record and a comparable-sales register). Referenced, not amended."
+  },
+  {
+   "duty": "21556",
+   "status": "missing",
+   "product": "inspecting a property is a physical act and a judgement, missing under LC-D66b. The visit can be a booking with an address and notes (apps/web/src/app/app/bookings/components/booking-form.tsx:254; apps/web/src/app/app/bookings/components/booking-form.tsx:257; apps/server/src/modules/bookings/bookings.controller.ts:172), and the client can book it on the public page (apps/web/src/app/book/[slug]/page.tsx:969); that schedules the visit and does not inspect",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property); L036 draft FU-ATLAS-REBOOK-INTERVAL (a reminder is raised 42 days after every completed visit, apps/server/src/modules/bookings/bookings.service.ts:93). Referenced, not amended."
+  },
+  {
+   "duty": "21551",
+   "status": "missing",
+   "product": "as 21556: inspecting building work is a physical act and a judgement. One booking per visit can be made (apps/server/src/modules/bookings/bookings.controller.ts:207), with no stage of completion per visit",
+   "followUp": "L008 draft FU-ATLAS-PROPERTY-LISTING with its L085 amendment (one property record and a comparable-sales register), point (3) (stage of completion per visit). Referenced, not amended."
+  },
+  {
+   "duty": "21568",
+   "status": "partial",
+   "product": "questions can be put to an owner, contractor or agent by email from the contact's page (apps/web/src/components/contacts/contact-detail-info.tsx:314; apps/server/src/modules/commerce/commerce.controller.ts:1591), and what they said kept as a dated contact note (apps/server/src/modules/crm/crm.controller.ts:1056), with a follow-up task (apps/server/src/modules/crm/crm.controller.ts:1293). Missing: the conversation itself, a call log a page can write (the route exists, apps/server/src/modules/crm/crm.controller.ts:1692, and no page was found to call it), and any link from the answer to the property valued",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L055 amendment. Referenced, not amended."
+  },
+  {
+   "duty": "21567",
+   "status": "missing",
+   "product": "the comparison is made against outside registry records, and there is no field for a title reference or legal description; typed as contact custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) it keeps one value per contact and field (packages/db/prisma/schema.prisma:2746), so a client's second property overwrites the first",
+   "followUp": "L008 draft FU-ATLAS-PROPERTY-LISTING with its L085 amendment (one property record and a comparable-sales register), point (1); L011 draft FU-ATLAS-RECORD-FILING. Referenced, not amended."
+  },
+  {
+   "duty": "21562",
+   "status": "missing",
+   "product": "a client's rent roll and running costs cannot be filed or examined on any page; KEYFLOW's own expenses (packages/db/prisma/schema.prisma:4971) are the practice's costs, not the property's",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property), point (3) (income approach); L011 draft FU-ATLAS-RECORD-FILING. Referenced, not amended."
+  },
+  {
+   "duty": "21572",
+   "status": "missing",
+   "product": "the estimate is made with outside cost manuals and estimators; no page holds a cost workup. A quote's lines (packages/db/prisma/schema.prisma:3612) are the practice's own offer to its client, so a building cost typed there would read as a sale",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property), point (3) (cost approach). Referenced, not amended."
+  },
+  {
+   "duty": "21573",
+   "status": "missing",
+   "product": "no page draws or keeps a diagram; a report's sections hold text (packages/db/prisma/schema.prisma:7134)",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property), point (4) (sketch); L011 draft FU-ATLAS-RECORD-FILING. Referenced, not amended."
+  },
+  {
+   "duty": "21574",
+   "status": "missing",
+   "product": "giving evidence in court is a human act and no page does part of it. The hearing can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) and the fee an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922); both sit around it",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L055 amendment, for the case behind the appearance. The testimony: none proposed."
+  },
+  {
+   "duty": "L-21537",
+   "status": "missing",
+   "product": "choosing the basis of value is the valuer's judgement. The choice can only be written as free text in a quote's notes (packages/db/prisma/schema.prisma:3576); no field holds the purpose or the basis",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property), point (2) (purpose, intended user, interest and effective date). Referenced, not amended."
+  },
+  {
+   "duty": "L-21545",
+   "status": "partial",
+   "product": "the report half is done in part: a generated report's section can be edited by hand and the old and new text go to a change log (apps/server/src/modules/documents/documents.service.ts:459; apps/server/src/modules/documents/documents.service.ts:488), and the report approved again (apps/web/src/app/app/documents/[instanceId]/page.tsx:575). Missing: the valuing again, which is judgement; the earlier value kept beside the new one with the reason; a hand edit makes no new version; and nothing says a property is due, since the only reminder is 42 days after a completed booking (apps/server/src/modules/bookings/bookings.service.ts:541)",
+   "followUp": "L057 draft FU-ATLAS-ITEM-VALUATION with its L085 amendment (real property), point (6) (value before and after), and the L094 amendment of the same draft (a revaluation kept beside the earlier one); L036 draft FU-ATLAS-REBOOK-INTERVAL. Referenced, not amended."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Real estate valuer",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 21556: the visit and its notes (apps/server/src/modules/bookings/bookings.controller.ts:171; apps/server/src/modules/bookings/bookings.controller.ts:205)"
+  },
+  {
+   "role": "Real estate valuer",
+   "module": "crm",
+   "access": "write",
+   "why": "task 21568: contacts, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:1054; apps/server/src/modules/crm/crm.controller.ts:1291); the Staff preset gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Real estate valuer",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 21568 and the instruction: quotes and email from the contact page both need it (apps/server/src/modules/commerce/commerce.controller.ts:1590; apps/server/src/modules/commerce/commerce.controller.ts:1623); it also opens invoices, so a practice may keep it with the principal; author judgement"
+  },
+  {
+   "role": "Real estate valuer",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 21550 and L-21545: generating and editing a document (apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Real estate valuer",
+   "module": "settings",
+   "access": "read",
+   "why": "task 21550: the generator is reached through Settings (apps/web/src/lib/nav-config.ts:279); the Staff preset gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  },
+  {
+   "role": "Real estate valuer",
+   "module": "expenses",
+   "access": "none",
+   "why": "practice costs are kept by the principal or bookkeeper; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts. No Staff or Front desk preset lets a valuer write a report; FU-ATLAS-PRESET-SCOPES holds preset scopes (docs/reconstruction/WORK-LEDGER.json:6874).",
+ "approvals": [
+  {
+   "decision": "Accept an instruction and its fee",
+   "approverRole": "Principal valuer",
+   "moneyLimit": null,
+   "product": "a quote made with revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) and accepted by the client at its public link (apps/server/src/modules/commerce/commerce.controller.ts:1261); no internal sign-off before it is sent"
+  },
+  {
+   "decision": "Sign and issue a valuation report",
+   "approverRole": "Principal valuer",
+   "moneyLimit": null,
+   "product": "the document status Approved records who and when (apps/server/src/modules/documents/documents.service.ts:523; apps/server/src/modules/documents/documents.service.ts:524); any member with operations write can set it"
+  },
+  {
+   "decision": "Change a value after the report is issued",
+   "approverRole": "Principal valuer",
+   "moneyLimit": null,
+   "product": "none: an edit is logged (apps/server/src/modules/documents/documents.service.ts:488) and not approved"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) and quote.sent (apps/server/src/modules/commerce/commerce.service.ts:1452) belong to whoever runs bookings and sales; no event is raised for a valuation.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration or qualification of valuers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (21550, 21568, L-21545); 12 missing (21549, 21569, 21565, 21570, 21556, 21551, 21567, 21562, 21572, 21573, 21574, L-21537). Rating rule LC-D64: partial only where a page a user can reach does part of the duty itself or keeps the duty's own record; judging, inspecting and testifying are missing. Differs from certified 13-2023.00 (L085c3) on one row: 21574 is partial there on a calendar event and an invoice and missing here, as certified 13-2022.00 (L240r2) rates its own testifying task 21544. The other 12 anchored rows agree. L-21537 (missing) and L-21545 (partial) agree with 13-2022.00.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:55:45Z",
+  "note": "one shared product survey for both G007 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

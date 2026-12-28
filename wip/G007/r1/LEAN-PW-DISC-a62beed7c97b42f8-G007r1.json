@@ -1,0 +1,463 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G007r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G007",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a62beed7c97b42f8",
+ "title": "Sewer maintenance worker",
+ "globalLabel": {
+  "id": "PW-DISC-a62beed7c97b42f8",
+  "title": "Sewer maintenance worker",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4258 (canonicalCandidate 47-4071.00, relation not stated)"
+ },
+ "anchorOnetCodes": [
+  "47-4071.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 59.2,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1482"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 47-4071.00 (L083c2) and with the certified rows of the two label-specific tasks in 47-4051.00 (L165c2) and 47-2152.00 (L161 series); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:758; the 22 tasks of 47-4071.00 are task_statements.csv:14499-14520. No public page was opened for this dossier.",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, read from the file, not from a running app"
+ },
+ "scopeStatement": "Rated for a crew member of a private contractor in Trinidad and Tobago that keeps a sewer network working for its clients: estates, developments, industrial sites, or a public owner that hires it. The work is on mains, manholes and pumping points, much of it in the road and as a crew. It is not the household septic pump-out round that the certified anchor is mostly about, so tank pumping and waste haulage are not rated. A public utility's or municipality's own crew is a different customer: whether KEYFLOW serves such bodies is left to the drafts L033 FU-ATLAS-PUBLIC-BODY-SCOPE and L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE. What KEYFLOW can hold for the contractor is the job as a booking, its notes, the invoice and the purchases. Projects, Operations and Evidence are hidden in v1 (packages/shared/src/v1-modules.ts:515; packages/shared/src/v1-modules.ts:552; packages/shared/src/v1-modules.ts:588). The data model now has dispatch job, crew assignment and proof photo tables (packages/db/prisma/schema.prisma:13203; packages/db/prisma/schema.prisma:13248; packages/db/prisma/schema.prisma:13268), but no route or page that uses them was found, and the plan items for them are todo (docs/reconstruction/PROGRAMME-PLAN-001.json:1820; docs/reconstruction/PROGRAMME-PLAN-001.json:1960; docs/reconstruction/PROGRAMME-PLAN-001.json:2137), so they count for nothing here. The setting is author judgement.",
+ "coreDuties": [
+  {
+   "id": "11602",
+   "duty": "Communicate with supervisors and other workers, using equipment such as wireless phones, pagers, or radio telephones.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:14499",
+    "task_ratings.csv:127242"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11601",
+   "duty": "Drive trucks to transport crews, materials, and equipment.",
+   "taskType": "Core",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:14500",
+    "task_ratings.csv:127251"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11613",
+   "duty": "Inspect manholes to locate sewer line stoppages.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:14501",
+    "task_ratings.csv:127260"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11604",
+   "duty": "Operate sewer cleaning equipment, including power rodders, high-velocity water jets, sewer flushers, bucket machines, wayne balls, and vac-alls.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:14502",
+    "task_ratings.csv:127269"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11603",
+   "duty": "Prepare and keep records of actions taken, including maintenance and repair work.",
+   "taskType": "Core",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:14503",
+    "task_ratings.csv:127278"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11610",
+   "duty": "Clean and repair septic tanks, sewer lines, or related structures such as manholes, culverts, and catch basins.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:14504",
+    "task_ratings.csv:127287"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11612",
+   "duty": "Service, adjust, and make minor repairs to equipment, machines, and attachments.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:14506",
+    "task_ratings.csv:127305"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11609",
+   "duty": "Locate problems, using specially designed equipment, and mark where digging must occur to reach damaged tanks or pipes.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:14507",
+    "task_ratings.csv:127314"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11620",
+   "duty": "Clean and disinfect domestic basements and other areas flooded by sewer stoppages.",
+   "taskType": "Supplemental",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:14509",
+    "task_ratings.csv:127332"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11622",
+   "duty": "Update sewer maps and manhole charts.",
+   "taskType": "Supplemental",
+   "importance": 3.39,
+   "rows": [
+    "task_statements.csv:14515",
+    "task_ratings.csv:127386"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "11618",
+   "duty": "Requisition or order tools and equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.33,
+   "rows": [
+    "task_statements.csv:14518",
+    "task_ratings.csv:127413"
+   ],
+   "anchor": "47-4071.00"
+  },
+  {
+   "id": "L-4872",
+   "duty": "Set out signs and cones around work areas to divert traffic.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:14454",
+    "task_ratings.csv:126837"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-4051.00 Highway Maintenance Workers, task 4872, statement copied exactly (task_statements.csv:14454; importance and type are that occupation's). A sewer main is usually reached through a manhole in the road, so the crew protects itself and the traffic first. The anchor has no such task."
+  },
+  {
+   "id": "L-23486",
+   "duty": "Operate motorized pumps to remove water from flooded manholes, basements, or facility floors.",
+   "taskType": "Supplemental",
+   "importance": 2.86,
+   "rows": [
+    "task_statements.csv:14116",
+    "task_ratings.csv:123795"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2152.00 Plumbers, Pipefitters, and Steamfitters, task 23486, statement copied exactly (task_statements.csv:14116; importance and type are that occupation's). Bypassing or emptying a surcharged manhole comes before cleaning or repair on a network. The anchor names flooded areas only for cleaning and disinfecting."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: eight of the 10 Core tasks, and Supplemental 11620 (sewer floods), 11622 (sewer maps and manhole charts) and 11618 (ordering tools), which belong to network work. Left out Core: 11608 (measuring excavation) and 11615 (digging), steps of the repair in 11610 and the locating in 11609. Left out Supplemental: 11606, 11605, 11619, 11607, 11611, 11617, 11614, 11616 and 11621, hands-on steps of the same repair or installation work. The certified 47-4071.00 dossier states its own choice. Label-specific: 4872 and 23486, copied exactly from other occupations. That they are part of this job is author judgement; no job advert or utility page was opened, because the pages tried were outside this session's network access.",
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:29233"
+  },
+  {
+   "category": "Route navigation software",
+   "example": "Route mapping software",
+   "row": "software_skills.csv:29231"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29229"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:29230"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:29228"
+  }
+ ],
+ "toolsNote": "5 of the 6 rows at software_skills.csv:29228-29233 (web browser left out). O*NET lists no pipe-inspection camera software for this occupation; none is claimed.",
+ "records": [
+  {
+   "name": "Job sheet",
+   "fields": [
+    "client and site address",
+    "manhole or line section worked on",
+    "crew on the job",
+    "work done and stoppage found",
+    "start and finish"
+   ],
+   "basis": "tasks 11603, 11602, 11610; product: Booking with one staff member, notes and location (packages/db/prisma/schema.prisma:3904; packages/db/prisma/schema.prisma:3917; packages/db/prisma/schema.prisma:3918); the manhole, the line section and the crew have no field"
+  },
+  {
+   "name": "Manhole inspection",
+   "fields": [
+    "manhole number",
+    "date",
+    "condition and level found",
+    "stoppage direction",
+    "action needed"
+   ],
+   "basis": "tasks 11613, 11609; product: none, only free text in the booking notes"
+  },
+  {
+   "name": "Sewer map change",
+   "fields": [
+    "line or manhole",
+    "what was found different",
+    "date and who found it"
+   ],
+   "basis": "task 11622; product: none"
+  },
+  {
+   "name": "Road set-up",
+   "fields": [
+    "location in the road",
+    "signs and cones used",
+    "time set out and removed"
+   ],
+   "basis": "task 4872 of 47-4051.00; product: none"
+  },
+  {
+   "name": "Tool and equipment request",
+   "fields": [
+    "item and quantity",
+    "needed by",
+    "who approved",
+    "supplier and cost"
+   ],
+   "basis": "task 11618; product: an approval request of type Purchase Order (apps/web/src/app/app/approvals/page.tsx:415) and a supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the job for the day: site, client, reported trouble",
+   "duty": "11602"
+  },
+  {
+   "step": "Drive the crew and the cleaning unit to the site",
+   "duty": "11601"
+  },
+  {
+   "step": "Set out signs and cones before opening the manhole",
+   "duty": "L-4872"
+  },
+  {
+   "step": "Inspect the manholes above and below the trouble to find the stoppage",
+   "duty": "11613",
+   "decision": {
+    "question": "What do the manholes show?",
+    "branches": [
+     "one full, next one dry: the stoppage is between them, clean that section",
+     "manhole flooded: pump it down first",
+     "damage suspected: locate it and mark where to dig",
+     "entry judged unsafe: stop and call the supervisor"
+    ]
+   }
+  },
+  {
+   "step": "Pump down the flooded manhole where needed",
+   "duty": "L-23486"
+  },
+  {
+   "step": "Clean the line with the rodder or water jet",
+   "duty": "11604",
+   "decision": {
+    "question": "Is the line flowing?",
+    "branches": [
+     "yes: flush and close up",
+     "no: locate the fault and report that a repair is needed"
+    ]
+   }
+  },
+  {
+   "step": "Write what was found and done, and mark the job complete",
+   "duty": "11603"
+  },
+  {
+   "step": "Report anything that differs from the sewer map",
+   "duty": "11622"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who owns and maintains public sewers, what permission is needed to work in a road or open a public manhole, and what the law asks for confined-space entry were not checked against a primary source, so nothing is stated. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60; apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:69)."
+ },
+ "productGaps": [
+  {
+   "duty": "11602",
+   "status": "partial",
+   "product": "part of the message passes in the product: supervisor and worker share the job's booking, which both can open with bookings access. The supervisor writes the instruction in its notes and the worker writes back there (apps/server/src/modules/bookings/bookings.controller.ts:172; packages/db/prisma/schema.prisma:3917), and the worker sets the job's status (apps/server/src/modules/bookings/bookings.controller.ts:140). Missing: there is no two-way message or call between staff on a job, no crew (one staff member per booking, packages/db/prisma/schema.prisma:3904), and the owner's team is not told of a new note. The dispatch scheduler in Bookings > Setup (apps/web/src/app/app/bookings/components/catalog-capacity-tab.tsx:505) works on sample or typed jobs held in the browser (apps/web/src/app/app/bookings/components/dispatch-scheduler-panel.tsx:58) and is tied to no booking, so it is not counted",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a crew of several on one job); planned H1-E3-CREW-MOBILE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:2137, todo) and H1-E3-DISPATCH-BOARD-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:2068, todo). Referenced, not amended."
+  },
+  {
+   "duty": "11601",
+   "status": "missing",
+   "product": "driving is hands-on work that no page does any part of. Around it, the site address and map point are on the booking (packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3920) and fuel can be an expense (apps/server/src/modules/expenses/expenses.controller.ts:168); neither is the driving",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L041 amendment (vehicles as units with an assigned driver). The driving itself: none proposed."
+  },
+  {
+   "duty": "11613",
+   "status": "missing",
+   "product": "inspecting a manhole is a physical act, missing under LC-D66b. A finding can only be typed into the booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172); no manhole has a record: a search of packages/db/prisma/schema.prisma for manhole, sewer, septic and drain finds nothing",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L083 amendment (sewer systems with their access points and typed findings per point). Referenced, not amended."
+  },
+  {
+   "duty": "11604",
+   "status": "missing",
+   "product": "running rodders, jets and vacuum units is hands-on work that no page does any part of; no hours or settings of a machine are kept",
+   "followUp": "None proposed for the operating. Machines as units: L003 draft FU-ATLAS-EQUIPMENT-REGISTER."
+  },
+  {
+   "duty": "11603",
+   "status": "partial",
+   "product": "the job is a booking naming one staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:254; packages/db/prisma/schema.prisma:3904); what was done can be typed in its notes during or after the job (apps/server/src/modules/bookings/bookings.controller.ts:172), completion is marked (apps/server/src/modules/bookings/bookings.controller.ts:140), and the notes show on the client's Bookings tab (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137), so a dated history per client builds up. Missing: the manhole or line section, typed findings, a list of repairs per asset, several crew names, and photos: the proof photo table (packages/db/prisma/schema.prisma:13268) has no page",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L083 amendment; planned H1-E3-PROOF-PHOTO-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1960, todo); L011 draft FU-ATLAS-RECORD-FILING; L061 draft FU-ATLAS-SITE-DIARY. Referenced, not amended."
+  },
+  {
+   "duty": "11610",
+   "status": "missing",
+   "product": "cleaning and repairing sewer lines and manholes is hands-on work that no page does any part of. The job around it is a booking, and completing it raises a draft invoice when the service has a price (apps/server/src/modules/bookings/bookings.service.ts:742; apps/server/src/modules/bookings/bookings.service.ts:998); that is billing, not this duty. A rebook reminder is raised 42 days after completion whatever the service (apps/server/src/modules/bookings/bookings.service.ts:93; apps/server/src/modules/bookings/bookings.service.ts:541)",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L083 amendment; L036 draft FU-ATLAS-REBOOK-INTERVAL; L083 draft FU-ATLAS-WASTE-LOAD-DISPOSAL for what is taken away. The cleaning itself: none proposed."
+  },
+  {
+   "duty": "11612",
+   "status": "missing",
+   "product": "servicing and repairing the crew's machines is hands-on work that no page does any part of. Two lists sit around it. Settings > Compliance registers equipment with a serial number, a site and one next service date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:230; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260), saved by the business owner only (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431). Settings > Business profile lists equipment with one expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38). Neither records a service, a fault or a repair, so the duty's work has no log",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L017 amendment (fault log and out-of-service status); planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) and MD-INV-EQUIPMENT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17698, todo). Referenced, not amended."
+  },
+  {
+   "duty": "11609",
+   "status": "missing",
+   "product": "finding the fault with a camera or locator and marking the ground is hands-on work that no page does any part of; the location found can only be typed in the booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172), whose one map point is the job's address (packages/db/prisma/schema.prisma:3920)",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L083 amendment (distance from the access point and cause). Buried services before digging: the L131 amendment of L097 draft FU-ATLAS-PERMIT-TO-WORK. Referenced, not amended."
+  },
+  {
+   "duty": "11620",
+   "status": "missing",
+   "product": "cleaning and disinfecting a flooded area is hands-on work that no page does any part of. The call-out can be a booking; that is not the cleaning",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER. The cleaning itself: none proposed."
+  },
+  {
+   "duty": "11622",
+   "status": "missing",
+   "product": "no page holds a map, chart or drawing of a sewer: a search of packages/db/prisma/schema.prisma for manhole, sewer and drain finds nothing, and a booking or contact takes no drawing. The booking's one map point is the job's address (packages/db/prisma/schema.prisma:3920)",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L083 amendment (site chart with dated versions); L408 draft FU-ATLAS-GEODATA-REGISTER; L011 draft FU-ATLAS-RECORD-FILING. Referenced, not amended."
+  },
+  {
+   "duty": "11618",
+   "status": "partial",
+   "product": "a request to buy can be filed as an approval request of type Purchase Order (apps/web/src/app/app/approvals/page.tsx:415), which needs expenses write to create (apps/server/src/modules/approvals/approval-request.service.ts:27) and asks for approvers by typed ID (apps/web/src/app/app/approvals/page.tsx:423). The purchase is then a supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30) or an expense (apps/server/src/modules/expenses/expenses.controller.ts:168). Missing: item lines with quantities, a purchase order sent to the supplier (Procurement is hidden, packages/shared/src/v1-modules.ts:661), and receipt against the order. The Staff preset only reads expenses (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so a worker asks the supervisor",
+   "followUp": "Purchase orders return with Procurement (D-152, docs/reconstruction/BUILD-MAP-001.md:1159), not drafted again; FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874)."
+  },
+  {
+   "duty": "L-4872",
+   "status": "missing",
+   "product": "setting out signs and cones is hands-on work that no page does any part of. No record of the set-up exists: a search of packages/db/prisma/schema.prisma for traffic finds nothing",
+   "followUp": "The road permission and traffic management: point (4) of the L111 amendment of L097 draft FU-ATLAS-PERMIT-TO-WORK. Signs and cones as a counted pool: the L035 amendment of L003 draft FU-ATLAS-EQUIPMENT-REGISTER. Referenced, not amended."
+  },
+  {
+   "duty": "L-23486",
+   "status": "missing",
+   "product": "pumping down a flooded manhole is hands-on work that no page does any part of; that it was done can only be typed in the booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172)",
+   "followUp": "None proposed for the pumping. Confined-space entry that may follow: L097 draft FU-ATLAS-PERMIT-TO-WORK."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Sewer maintenance worker",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 11602, 11603: job notes and status (apps/server/src/modules/bookings/bookings.controller.ts:139; apps/server/src/modules/bookings/bookings.controller.ts:171). The Staff and Front desk presets give this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:116)"
+  },
+  {
+   "role": "Sewer maintenance worker",
+   "module": "crm",
+   "access": "read",
+   "why": "task 11603: earlier jobs at the same client; author judgement"
+  },
+  {
+   "role": "Sewer maintenance worker",
+   "module": "revenue",
+   "access": "none",
+   "why": "invoices are the office's; the Staff preset gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), Front desk gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:116); author judgement"
+  },
+  {
+   "role": "Sewer maintenance worker",
+   "module": "expenses",
+   "access": "none",
+   "why": "task 11618: asks the supervisor, who files the request; author judgement"
+  },
+  {
+   "role": "Crew supervisor",
+   "module": "expenses",
+   "access": "write",
+   "why": "task 11618: purchase requests, bills and expenses (apps/server/src/modules/approvals/approval-request.service.ts:27; apps/server/src/modules/expenses/bills.controller.ts:27)"
+  },
+  {
+   "role": "Crew supervisor",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:135)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Enter a manhole or start digging",
+   "approverRole": "Crew supervisor",
+   "moneyLimit": null,
+   "product": "none: no permit or sign-off on a job; L097 draft FU-ATLAS-PERMIT-TO-WORK"
+  },
+  {
+   "decision": "Buy or hire tools and equipment",
+   "approverRole": "Crew supervisor or owner",
+   "moneyLimit": null,
+   "product": "an approval request of type Purchase Order (apps/web/src/app/app/approvals/page.tsx:415); a bill can still be entered with expenses write alone (apps/server/src/modules/expenses/bills.controller.ts:27)"
+  },
+  {
+   "decision": "Extra repair work beyond the job as booked",
+   "approverRole": "Client, through the supervisor",
+   "moneyLimit": null,
+   "product": "a quote accepted at its public link (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. Marking a job complete emits booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728), which belongs to whoever runs the bookings. The router already has field_service, dispatch and technician prefixes (apps/server/src/modules/flow-signal/flow-router.service.ts:80).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licences or certificates for sewer workers, their drivers or confined-space entry in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (11602, 11603, 11618); 10 missing (11601, 11613, 11604, 11610, 11612, 11609, 11620, 11622, L-4872, L-23486). Rating rule LC-D64: partial only where a page a user can reach does part of the duty itself or keeps the duty's own record; physical acts are missing whatever record sits around them. Differs from certified 47-4071.00 (L083c2) on four rows, partial there and missing here: 11601 (driving; the later certified 47-4051.00 rates its own truck-driving task 4875 missing), 11610 and 11620 (cleaning and repairing; scope/CL-CORRECTION-D66B-r2.json lists both as open questions under the same rule), and 11612 (servicing machines; certified 47-4051.00 rates 18783 missing). Rows 11602, 11603, 11618, 11613 and 11622 agree with it. L-4872 agrees with 47-4051.00 and L-23486 with 47-2152.00, both missing there.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:55:45Z",
+  "note": "one shared product survey for both G007 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

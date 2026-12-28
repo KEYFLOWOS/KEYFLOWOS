@@ -10,6 +10,7 @@
    "G001",
    "G002",
    "G006",
+   "G007",
    "G008",
    "G010",
    "G011",
@@ -242,14 +243,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 8,
-    "AUTHOR": 401
+    "REVIEW": 9,
+    "AUTHOR": 400
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 643,
+  "remainingLabels": 641,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6731,6 +6732,38 @@
    "queuePosition": 219
   },
   {
+   "id": "G007-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G007",
+   "ids": [
+    "PW-DISC-a62beed7c97b42f8",
+    "PW-DISC-a3f2351b42edd9aa"
+   ],
+   "titles": [
+    "Sewer maintenance worker",
+    "Real estate valuer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G007-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    9,
+    "G007-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 220
+  },
+  {
    "id": "G008-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -6760,7 +6793,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -6792,7 +6825,7 @@
     12,
     "G010-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G014-LEAN-REVIEW-R1",
@@ -6824,7 +6857,7 @@
     13,
     "G014-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G015-LEAN-REVIEW-R1",
@@ -6856,7 +6889,7 @@
     14,
     "G015-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G003-LEAN-AUTHOR",
@@ -6885,7 +6918,7 @@
     5,
     "G003-LEAN-AUTHOR"
    ],
-   "queuePosition": 224
+   "queuePosition": 225
   },
   {
    "id": "G004-LEAN-AUTHOR",
@@ -6914,7 +6947,7 @@
     6,
     "G004-LEAN-AUTHOR"
    ],
-   "queuePosition": 225
+   "queuePosition": 226
   },
   {
    "id": "G005-LEAN-AUTHOR",
@@ -6942,35 +6975,6 @@
     1,
     7,
     "G005-LEAN-AUTHOR"
-   ],
-   "queuePosition": 226
-  },
-  {
-   "id": "G007-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G007",
-   "ids": [
-    "PW-DISC-a62beed7c97b42f8",
-    "PW-DISC-a3f2351b42edd9aa"
-   ],
-   "titles": [
-    "Sewer maintenance worker",
-    "Real estate valuer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    9,
-    "G007-LEAN-AUTHOR"
    ],
    "queuePosition": 227
   },
