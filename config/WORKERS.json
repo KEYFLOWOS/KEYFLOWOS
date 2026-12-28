@@ -39,11 +39,25 @@
    "driveFolder": "Claude/",
    "registeredUtc": "2026-12-27T22:34:00Z",
    "status": "active"
+  },
+  "Claude-w2": {
+   "kind": "claude",
+   "legacy": false,
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "sessionPrefixes": [
+    "w2-s1"
+   ],
+   "driveFolder": "Claude/w2/",
+   "registeredUtc": "2026-12-28T03:23:54Z",
+   "status": "active"
   }
  },
  "entrySha256": {
   "Antigravity": "a63eb7687c073d9fb3a1982ba1c5fcf72e3ac6974c7ac76c98b0344236142f78",
   "ChatGPT": "92bbe653f5b1930042a339461aca7450b6880e05a986e5dc776472de8f5cc1ed",
-  "Claude": "f84a66d3643ac4d239fa727b6957a7a3e343e8a408ef71778571a7c23dee6ee8"
+  "Claude": "f84a66d3643ac4d239fa727b6957a7a3e343e8a408ef71778571a7c23dee6ee8",
+  "Claude-w2": "91dbe86c1a63805f9574e183159325f42f92bf68a1355873579a928cf856dedd"
  }
 }

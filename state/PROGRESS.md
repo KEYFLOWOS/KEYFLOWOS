@@ -127,9 +127,10 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
 | Claude | claude | active | 639 | 2076 | 134 | 2027 | 1888 |
+| Claude-w2 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 0 open, 0 stale (expired, free to take over), 0 done, 0 released, 0 takeovers.
-Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 211 global labels still to author; 719 global labels not on the branch; WIP cap 2 (0 open batches). Next: G001-LEAN-AUTHOR, G011-LEAN-AUTHOR, G012-LEAN-AUTHOR, G013-LEAN-AUTHOR, G002-LEAN-AUTHOR.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 211 global labels still to author; 719 global labels not on the branch; WIP cap 4 (0 open batches). Next: G001-LEAN-AUTHOR, G011-LEAN-AUTHOR, G012-LEAN-AUTHOR, G013-LEAN-AUTHOR, G002-LEAN-AUTHOR.
 
 Checks: OK

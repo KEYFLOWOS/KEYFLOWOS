@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.worker.v1",
+ "name": "Claude-w2",
+ "kind": "claude",
+ "legacy": false,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "sessionPrefixes": [
+  "w2-s1"
+ ],
+ "driveFolder": "Claude/w2/",
+ "registeredUtc": "2026-12-28T03:23:54Z",
+ "heartbeatUtc": "2026-12-28T03:23:54Z",
+ "status": "active",
+ "lastWriter": "Claude-w2",
+ "registeredBySession": "w2-s1",
+ "note": ""
+}
