@@ -349,7 +349,6 @@ export class FinanceSettingsService {
     if (input.accountingBasis != null) data.accountingBasis = input.accountingBasis;
     if (input.fiscalYearStartMonth != null) data.fiscalYearStartMonth = input.fiscalYearStartMonth;
     if (input.defaultTaxRate != null) data.defaultTaxRate = input.defaultTaxRate;
-    if (input.cashRunwayTargetMonths !== undefined) data.cashRunwayTargetMonths = input.cashRunwayTargetMonths;
     if (input.defaultCashAccountId !== undefined) data.defaultCashAccountId = input.defaultCashAccountId;
     if (input.defaultArAccountId !== undefined) data.defaultArAccountId = input.defaultArAccountId;
     if (input.defaultApAccountId !== undefined) data.defaultApAccountId = input.defaultApAccountId;
@@ -362,6 +361,24 @@ export class FinanceSettingsService {
     if (Object.keys(data).length > 0) {
       await this.prisma.client.business.update({ where: { id: businessId }, data });
     }
+    if (input.cashRunwayTargetMonths !== undefined) {
+      await this.persistCashRunwayTarget(businessId, input.cashRunwayTargetMonths);
+    }
     return this.get(businessId);
+  }
+
+  /**
+   * RR-CASH-TARGET (D-336 / OQ-19): persists Business.cashRunwayTargetMonths in
+   * its own non-owner write helper so FinanceSettingsService.update keeps the
+   * exact 8-field Business.update write shape pinned by Release 0 D11W-01.
+   */
+  private async persistCashRunwayTarget(
+    businessId: string,
+    cashRunwayTargetMonths: number | null,
+  ): Promise<void> {
+    await this.prisma.client.business.update({
+      where: { id: businessId },
+      data: { cashRunwayTargetMonths },
+    });
   }
 }
