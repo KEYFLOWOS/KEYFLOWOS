@@ -29,8 +29,6 @@ import {
   type GatewayContentParseState,
   prepareProviderResponseFormat,
   finalizeResponseFormatOutput,
-  buildOpenAiCompatParams,
-  buildOpenAiCompatStreamParams,
 } from './response-format';
 export type { GatewayResponseFormat, GatewayOutputStrategy, GatewayContentParseState };
 
@@ -769,6 +767,35 @@ interface CircuitBreakerState {
   failures: number;
   lastFailureAt: Date | null;
   openUntil: Date | null;
+}
+
+function buildOpenAiCompatParams(
+  provider: string, model: string, messages: GatewayMessage[], request: GatewayRequest,
+): { params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming; outputStrategy: GatewayOutputStrategy } {
+  const prepared = prepareProviderResponseFormat(provider, messages, request.responseFormat);
+  const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
+    model, messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    max_tokens: request.maxTokens ?? 500, temperature: request.temperature ?? 0.7,
+  };
+  if (prepared.responseFormatParam) {
+    params.response_format = prepared.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
+  }
+  return { params, outputStrategy: prepared.outputStrategy };
+}
+
+function buildOpenAiCompatStreamParams(
+  provider: string, model: string, messages: GatewayMessage[], request: GatewayRequest,
+): { params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming; outputStrategy: GatewayOutputStrategy } {
+  const prepared = prepareProviderResponseFormat(provider, messages, request.responseFormat);
+  const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
+    model, messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    max_tokens: request.maxTokens ?? 500, temperature: request.temperature ?? 0.7,
+    stream: true, stream_options: { include_usage: true },
+  };
+  if (prepared.responseFormatParam) {
+    params.response_format = prepared.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
+  }
+  return { params, outputStrategy: prepared.outputStrategy };
 }
 
 @Injectable()
