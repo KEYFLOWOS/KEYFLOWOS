@@ -8199,10 +8199,10 @@
    "ready": 624,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 637,
+   "remainingLabels": 635,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 226,
+   "openBatches": 227,
    "next": [
     "G011-LEAN-RECORD",
     "G012-LEAN-RECORD",

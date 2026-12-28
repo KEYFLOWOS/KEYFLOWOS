@@ -11,6 +11,7 @@
    "G002",
    "G003",
    "G004",
+   "G005",
    "G006",
    "G007",
    "G008",
@@ -245,14 +246,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 11,
-    "AUTHOR": 398
+    "REVIEW": 12,
+    "AUTHOR": 397
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 637,
+  "remainingLabels": 635,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6766,6 +6767,38 @@
    "queuePosition": 220
   },
   {
+   "id": "G005-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G005",
+   "ids": [
+    "PW-DISC-a96d82f392b1c037",
+    "PW-DISC-6ce7b172203a3a5b"
+   ],
+   "titles": [
+    "Fresh produce buyer",
+    "Patent agent"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G005-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    7,
+    "G005-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 221
+  },
+  {
    "id": "G006-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -6795,7 +6828,7 @@
     8,
     "G006-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G007-LEAN-REVIEW-R1",
@@ -6827,7 +6860,7 @@
     9,
     "G007-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G008-LEAN-REVIEW-R1",
@@ -6859,7 +6892,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -6891,7 +6924,7 @@
     12,
     "G010-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 224
+   "queuePosition": 225
   },
   {
    "id": "G014-LEAN-REVIEW-R1",
@@ -6923,7 +6956,7 @@
     13,
     "G014-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 225
+   "queuePosition": 226
   },
   {
    "id": "G015-LEAN-REVIEW-R1",
@@ -6954,35 +6987,6 @@
     1,
     14,
     "G015-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 226
-  },
-  {
-   "id": "G005-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G005",
-   "ids": [
-    "PW-DISC-a96d82f392b1c037",
-    "PW-DISC-6ce7b172203a3a5b"
-   ],
-   "titles": [
-    "Fresh produce buyer",
-    "Patent agent"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    7,
-    "G005-LEAN-AUTHOR"
    ],
    "queuePosition": 227
   },

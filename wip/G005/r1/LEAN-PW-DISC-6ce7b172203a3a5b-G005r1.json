@@ -1,0 +1,421 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G005r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G005",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6ce7b172203a3a5b",
+ "title": "Patent agent",
+ "globalLabel": {
+  "id": "PW-DISC-6ce7b172203a3a5b",
+  "title": "Patent agent",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2126 (canonicalCandidate 23-1011.00, related)"
+ },
+ "anchorOnetCodes": [
+  "23-1011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 71.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1250"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 23-1011.00 dossier (L043); differences are named in productGapsNote. The queue relation is related: a patent agent is not a lawyer. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:292; the 22 tasks of 23-1011.00 are task_statements.csv:5741-5762; O*NET files \"Patent Attorney\" there (job_titles.csv:10991) and \"Patent Searcher\" under 23-2099.00 (job_titles.csv:11208), and no title \"Patent Agent\" was found in job_titles.csv",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, matched by text pattern and printed for reading when this file was built"
+ },
+ "scopeStatement": "Rated for a patent agent in a small practice serving inventors and businesses from Trinidad and Tobago: studies the invention, searches what is already known, drafts the specification and claims, files the application, answers the patent office, watches its dates and bills the client. The agent is not a lawyer: court work, disputes, contracts, wills and general legal advice are left out and referred to an attorney. The work needs technical understanding of the invention, which the lawyer anchor does not state. What an agent may do before any patent office is not verified (ttNote).",
+ "coreDuties": [
+  {
+   "id": "20877",
+   "duty": "Prepare, draft, and review legal documents, such as wills, deeds, patent applications, mortgages, leases, and contracts.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:5748",
+    "task_ratings.csv:49995"
+   ],
+   "anchor": "23-1011.00"
+  },
+  {
+   "id": "3779",
+   "duty": "Represent clients in court or before government agencies.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:5744",
+    "task_ratings.csv:49959"
+   ],
+   "anchor": "23-1011.00"
+  },
+  {
+   "id": "3788",
+   "duty": "Search for and examine public and other legal records to write opinions or establish ownership.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:5754",
+    "task_ratings.csv:50049"
+   ],
+   "anchor": "23-1011.00"
+  },
+  {
+   "id": "3789",
+   "duty": "Supervise legal assistants.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:5751",
+    "task_ratings.csv:50022"
+   ],
+   "anchor": "23-1011.00"
+  },
+  {
+   "id": "3790",
+   "duty": "Perform administrative and management functions related to the practice of law.",
+   "taskType": "Core",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:5755",
+    "task_ratings.csv:50058"
+   ],
+   "anchor": "23-1011.00"
+  },
+  {
+   "id": "L-7216",
+   "duty": "Advise or assist in obtaining patents or meeting other legal requirements.",
+   "taskType": "Supplemental",
+   "importance": 3.05,
+   "rows": [
+    "task_statements.csv:877",
+    "task_ratings.csv:7326"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9121.00 Natural Sciences Managers, task 7216, statement copied exactly (task_statements.csv:877; importance and type are that occupation's). This is the core of the agent's service to a client, and it stands in for the lawyer's general advice task 3773, which is left out."
+  },
+  {
+   "id": "L-3972",
+   "duty": "Study drawings, specifications, mockups, and product samples to integrate and delineate technology, operating procedure, and production sequence and detail.",
+   "taskType": "Supplemental",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:8074",
+    "task_ratings.csv:70731"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3042.00 Technical Writers, task 3972, statement copied exactly (task_statements.csv:8074; importance and type are that occupation's). Learning how an invention works from its drawings and samples comes before drafting the specification; O*NET states it for technical writers, and no lawyer task does. In that occupation it serves manuals, here a patent specification."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: five of the 22 lawyer tasks, read narrowly. 20877 only for patent applications, not wills, deeds, mortgages, leases or contracts; 3779 only before a patent office, not in court; 3788 only for the search of published patents and records of ownership. 3789 and 3790 apply to any small practice. Left out as lawyers' work: 3774 (interpreting laws for clients), 3773 (advice on lawsuits, transactions and rights), 3778 (evidence for a legal action), 3786 and 23992 (settlements and contracts), 3775, 3777, 3780, 3783 and 3787 (case strategy and legal proceedings), and the seven Supplemental tasks (trials, appeals, probate, trusteeship, legislation). Label-specific: two tasks copied exactly from other occupations. O*NET has a narrower drafting task under 17-2199.09 (16538, task_statements.csv:3790) that covers nanotechnology only, so it is named here and not used. No public page could be opened in this session, so no duty rests on one.",
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Compugov DocketView",
+   "row": "software_skills.csv:18562"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Levare Center Court",
+   "row": "software_skills.csv:18608"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "Thomson Reuters Westlaw",
+   "row": "software_skills.csv:18652"
+  },
+  {
+   "category": "Time accounting software",
+   "example": "Sage Timeslips",
+   "row": "software_skills.csv:18639"
+  },
+  {
+   "category": "Document management software",
+   "example": "NetDocuments",
+   "row": "software_skills.csv:18629"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18628"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18623"
+  }
+ ],
+ "toolsNote": "7 of the 126 software rows O*NET lists for 23-1011.00 (software_skills.csv:18542-18667): docketing, legal search, time billing, document management and office. Patent databases and drawing tools are used in this work by author judgement; none is claimed as an O*NET row here.",
+ "records": [
+  {
+   "name": "Invention disclosure",
+   "fields": [
+    "client and inventors",
+    "what it does and how",
+    "drawings, photographs or samples received",
+    "first shown, sold or published, and when",
+    "date received"
+   ],
+   "basis": "tasks L-3972, L-7216; product: none for a client; a contact note only"
+  },
+  {
+   "name": "Prior-art search",
+   "fields": [
+    "application or enquiry",
+    "databases and terms searched",
+    "date",
+    "documents found with number and date",
+    "closest documents and why",
+    "opinion given"
+   ],
+   "basis": "task 3788; L406 draft FU-ATLAS-RESEARCH-SOURCE-LOG"
+  },
+  {
+   "name": "Application file and docket",
+   "fields": [
+    "client",
+    "patent office and application number",
+    "filing and priority dates",
+    "status",
+    "next action and its last date",
+    "fee due and paid",
+    "granted number and renewal dates"
+   ],
+   "basis": "tasks 3779, 3790; L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE items (1) and (2); product: none"
+  },
+  {
+   "name": "Specification and claims",
+   "fields": [
+    "application",
+    "version and date",
+    "description, claims, abstract and drawings",
+    "who changed it",
+    "client approval",
+    "filed version"
+   ],
+   "basis": "task 20877; product: a generated document has versions but no client (packages/db/prisma/schema.prisma:7063)"
+  },
+  {
+   "name": "Office letter and reply",
+   "fields": [
+    "application",
+    "letter received and its date",
+    "objections raised",
+    "reply due",
+    "client's instruction",
+    "reply filed"
+   ],
+   "basis": "task 3779; product: none"
+  },
+  {
+   "name": "Fee bill",
+   "fields": [
+    "client and application",
+    "work done with hours or a fixed fee",
+    "official fees paid for the client",
+    "balance and payments"
+   ],
+   "basis": "task 3790; product: Invoice lines with quantity (packages/db/prisma/schema.prisma:3697) and an expense that can name the client (packages/db/prisma/schema.prisma:5007)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Study the invention from the client's drawings, samples and explanation",
+   "duty": "L-3972"
+  },
+  {
+   "step": "Search published patents and other records for what is already known",
+   "duty": "3788"
+  },
+  {
+   "step": "Advise the client whether and where to apply",
+   "duty": "L-7216",
+   "decision": {
+    "question": "Is there enough that is new to apply?",
+    "branches": [
+     "yes: agree the claims to seek, the countries and the fee",
+     "partly: narrow the claims or develop the invention first",
+     "no: advise against filing",
+     "a dispute or contract question: refer to an attorney"
+    ]
+   }
+  },
+  {
+   "step": "Draft the specification and claims and have the client approve them",
+   "duty": "20877"
+  },
+  {
+   "step": "File, and answer the patent office's letters",
+   "duty": "3779",
+   "decision": {
+    "question": "What does the office say?",
+    "branches": [
+     "allowed: pay the fee and record the grant",
+     "objection: argue or amend in time",
+     "final refusal: advise on another filing or refer to an attorney"
+    ]
+   }
+  },
+  {
+   "step": "Check the assistant's formalities and docket entries",
+   "duty": "3789"
+  },
+  {
+   "step": "Bill the work and official fees, and watch renewal dates",
+   "duty": "3790"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may act for an applicant before the patent office, any register or examination of patent agents, filing and reply periods, official fees, renewal dates and any requirement for a local agent were not checked. The pages of the US and world patent offices and a law library were tried in this session and could not be reached, so nothing is stated for any country. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "20877",
+   "status": "missing",
+   "product": "no client's patent application can be drafted: the document generator under Settings > Business profile (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/outputs-tab.tsx:213) drafts the business's own papers from its own context (apps/server/src/modules/documents/documents.service.ts:127), and its catalogue has a Trademark Register and an IP Assignment Agreement (apps/server/src/modules/documents/document-taxonomy.ts:288; apps/server/src/modules/documents/document-taxonomy.ts:290) but no patent application, specification or claims; types are added only by the seed (apps/server/src/core/seed/seed.service.ts:224); a generated document has no client or application link (packages/db/prisma/schema.prisma:7063). A search of apps and packages for prior art, claims chart and office action finds nothing",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE item (3), client documents, with its L043 amendment for the firm's own precedents; disclosure text by version is in L401 draft FU-ATLAS-INVENTION-REGISTER, written for the business's own inventions, not a client's. Referenced."
+  },
+  {
+   "duty": "3779",
+   "status": "missing",
+   "product": "acting for a client before a patent office is representation, and no page does part of it. Around it, not counted: a date can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) whose form has no client or application (apps/web/src/app/app/calendar/create-event-dialog.tsx:166), and no event type is a filing or reply date (apps/web/src/app/app/calendar/calendar-utils.ts:34); the contact Tasks page adds a title only, with no due date (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64); the office's letter can be a contact note (apps/server/src/modules/crm/crm.controller.ts:1056). Nothing works out a reply date from a letter's date",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE item (2), filing deadlines per matter, and its L081 amendment, a filing and service log; L401 draft FU-ATLAS-INVENTION-REGISTER has action dates with reminders for the business's own applications only. If those are built, a client's application needs the same dates. Referenced, no new row."
+  },
+  {
+   "duty": "3788",
+   "status": "missing",
+   "product": "searching published patents and judging what they show is done in outside databases, and no page keeps the search: the only patent field is the business's own free list (packages/db/prisma/schema.prisma:6731; apps/web/src/app/app/profile/components/business-builder-constants.ts:162), filled for the business profile. A search result can only be typed as a contact note (apps/server/src/modules/crm/crm.controller.ts:1056), which is not counted",
+   "followUp": "L406 draft FU-ATLAS-RESEARCH-SOURCE-LOG (sources consulted for a client's commission, with reference, date and finding). Ownership searches: L179 draft FU-ATLAS-TITLE-SEARCH is about land and does not fit patents. Referenced."
+  },
+  {
+   "duty": "3789",
+   "status": "missing",
+   "product": "supervising is the duty and the task names no assigning or scheduling (LC-D64(1)). Around it, not counted: an assistant can be invited with module levels (apps/server/src/modules/identity/identity.controller.ts:1338; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); a contact task takes an assignee on the server (apps/server/src/modules/crm/crm.controller.ts:1308) but the Tasks page sends none; no draft can be marked checked by the agent",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE. Referenced."
+  },
+  {
+   "duty": "3790",
+   "status": "partial",
+   "product": "fee bills are invoices on the Sales page (apps/web/src/lib/nav-config.ts:219; apps/server/src/modules/commerce/commerce.controller.ts:922) with payments (apps/server/src/modules/commerce/commerce.controller.ts:2029), reminders (apps/server/src/modules/commerce/commerce.controller.ts:1829) and pay links (apps/server/src/modules/commerce/commerce.controller.ts:2312) at revenue write; office bills and official fees paid for a client are expenses at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30) and can name the client (packages/db/prisma/schema.prisma:5007); the agreed fee can be a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298). Not held: time worked, since Time tracking is deferred and not counted (packages/shared/src/v1-modules.ts:235); a bill or expense grouped by application; renewal dates of granted patents; official fees recharged from the expense to the invoice",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE item (5), time and disbursements, and item (6), client money, which is open owner question OQ-ALA-R9 (docs/reconstruction/WORK-LEDGER.json:9537). Time tracking returns by release decision (D-152). Referenced."
+  },
+  {
+   "duty": "L-7216",
+   "status": "missing",
+   "product": "advising is the duty. Around it, not counted: a consultation can be a booking for a service (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3902), the advice a contact note (apps/server/src/modules/crm/crm.controller.ts:1056) and a letter an email with to, subject and body only (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). No page holds an invention, an application or its status for a client; the profile's intellectual property section is about the business itself (packages/db/prisma/schema.prisma:6727)",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE item (1), matter file; L401 draft FU-ATLAS-INVENTION-REGISTER for the shape of an application record; filing the advice letter: L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-3972",
+   "status": "missing",
+   "product": "studying drawings and samples to understand how a thing works is technical judgement, and no page keeps the material: a client's drawing or photograph cannot be filed against the contact, whose record has notes, tasks and one value per custom field (packages/db/prisma/schema.prisma:2746); in v1 a file is kept on an expense as its receipt (packages/db/prisma/schema.prisma:4985)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE item (3), client documents. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Patent agent (owner or partner)",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks L-7216, 3788: clients, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Patent agent (owner or partner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks L-7216, 3779: consultations and dates in the calendar (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Patent agent (owner or partner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 3790: fee quotes, bills and payments (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); it also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Patent agent (owner or partner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "task 3790: official fees and office bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Patent agent (owner or partner)",
+   "module": "team",
+   "access": "write",
+   "why": "task 3789: inviting assistants (apps/server/src/modules/identity/identity.controller.ts:1338)"
+  },
+  {
+   "role": "Patent agent (owner or partner)",
+   "module": "operations",
+   "access": "write",
+   "why": "the practice's own papers in the document generator (apps/server/src/modules/documents/documents.controller.ts:21); not client applications (row 20877)"
+  },
+  {
+   "role": "Patent assistant",
+   "module": "crm",
+   "access": "write",
+   "why": "notes and tasks for the clients they help with; an unpublished invention is confidential, so the owner may limit them to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)"
+  },
+  {
+   "role": "Patent assistant",
+   "module": "revenue",
+   "access": "read",
+   "why": "sees whether a bill is paid; the agent sends bills, author judgement"
+  },
+  {
+   "role": "Patent assistant",
+   "module": "settings",
+   "access": "none",
+   "why": "not needed; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Limits are set per contact, not per application. Narrower presets are FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "File an application in its final wording",
+   "approverRole": "Client, on the patent agent's advice",
+   "moneyLimit": null,
+   "product": "no record of the client's approval of a draft (row 20877)"
+  },
+  {
+   "decision": "Amend claims, abandon an application or let a patent lapse",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "no application record (row 3779)"
+  },
+  {
+   "decision": "Take on a client after checking for a conflict with another client's invention",
+   "approverRole": "Patent agent (owner or partner)",
+   "moneyLimit": null,
+   "product": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE as amended by L043 (conflict check)"
+  },
+  {
+   "decision": "Release an assistant's draft or filing",
+   "approverRole": "Patent agent (owner or partner)",
+   "moneyLimit": null,
+   "product": "no review mark (row 3789)"
+  },
+  {
+   "decision": "Pay an official fee for a client before the client has paid",
+   "approverRole": "Patent agent (owner or partner)",
+   "moneyLimit": null,
+   "product": "paying a bill needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:55); L001 draft FU-ATLAS-BILL-PAY-APPROVAL"
+  }
+ ],
+ "approvalsNote": "Money limits are null: neither O*NET nor the product sets a number; the practice sets them. That filing, amending and abandoning are the client's decisions is the usual shape of the work by author judgement, not a stated rule of any country.",
+ "ownedEvents": [
+  "contact.",
+  "invoice."
+ ],
+ "ownedEventsNote": "Ownership is author judgement and shared with every office role. contact.created (apps/server/src/modules/crm/crm.service.ts:1005) and invoice.created (apps/server/src/modules/commerce/commerce.service.ts:1214) are emitted. legal. has a routing rule to a contract analyst (apps/server/src/modules/flow-signal/flow-router.service.ts:75) and is not owned here; no application or deadline event exists.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether a patent agent must be registered in Trinidad and Tobago or before a foreign patent office; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 1 partial (3790); 6 missing (20877, 3779, 3788, 3789, L-7216, L-3972). Rating rule LC-D64: partial only where a page a v1 user can reach does part of the duty itself or keeps the duty's own record. Compared with the certified 23-1011.00 dossier: 20877, 3779 and 3789 are missing and 3790 is partial in both. It does not rate 3788, which it lists as legal work outside the product; rated missing here because the prior-art search is central to a patent agent. It rates 3773 (advising clients) partial on a consultation booking and a note; this dossier leaves 3773 out and rates its own advising row L-7216 missing, because under LC-D64 advising is missing and the booking and note only sit around it. The certified partial rows 3778, 3786 and 23992 are left out as lawyers' work.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:57:01Z",
+  "note": "one shared product survey for both G005 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

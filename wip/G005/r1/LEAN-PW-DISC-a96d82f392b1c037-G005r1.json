@@ -1,0 +1,471 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G005r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G005",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a96d82f392b1c037",
+ "title": "Fresh produce buyer",
+ "globalLabel": {
+  "id": "PW-DISC-a96d82f392b1c037",
+  "title": "Fresh produce buyer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4314 (canonicalCandidate 13-1021.00, relation not stated)"
+ },
+ "anchorOnetCodes": [
+  "13-1021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 73.0,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1489"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1021.00 dossier (L040); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:62; the nine tasks of 13-1021.00 are task_statements.csv:1229-1237; O*NET files \"Fruit Buyer\" and \"Produce Buyer\" under it (job_titles.csv:2269, 2289)",
+  "product": "KEYFLOWOS origin/main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, matched by text pattern and printed for reading when this file was built"
+ },
+ "scopeStatement": "Rated for a buyer of fresh fruit and vegetables at a small wholesaler, packhouse, grocery or caterer supplier in Trinidad and Tobago: compares prices from farmers, markets and importers, buys often and in small lots, checks quality at receiving, and must sell each lot before it spoils. Short life is what sets the job apart from the grain, milk and tree buying the anchor also covers: price moves with the season, stock loses value by the day, and rejected or spoiled goods are claimed back from the supplier. The farm survey and mill work of the anchor are left out. A business that sells products only has no Schedule in its menu, so no calendar workaround is counted (apps/web/src/lib/nav-config.ts:468).",
+ "coreDuties": [
+  {
+   "id": "12878",
+   "duty": "Purchase, for further processing or for resale, farm products, such as milk, grains, or Christmas trees.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:1229",
+    "task_ratings.csv:10494"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "12879",
+   "duty": "Negotiate contracts with farmers for the production or purchase of farm products.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:1230",
+    "task_ratings.csv:10503"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "12883",
+   "duty": "Maintain records of business transactions and product inventories, reporting data to companies or government agencies as necessary.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:1231",
+    "task_ratings.csv:10512"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "12882",
+   "duty": "Review orders to determine product types and quantities required to meet demand.",
+   "taskType": "Core",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:1232",
+    "task_ratings.csv:10521"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "12881",
+   "duty": "Arrange for transportation or storage of purchased products.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:1233",
+    "task_ratings.csv:10530"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "12880",
+   "duty": "Arrange for processing or resale of purchased products.",
+   "taskType": "Supplemental",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:1235",
+    "task_ratings.csv:10548"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "12884",
+   "duty": "Examine or test crops or products to estimate their value, determine their grade, or locate any evidence of disease or insect damage.",
+   "taskType": "Supplemental",
+   "importance": 3.2,
+   "rows": [
+    "task_statements.csv:1236",
+    "task_ratings.csv:10557"
+   ],
+   "anchor": "13-1021.00"
+  },
+  {
+   "id": "L-20713",
+   "duty": "Recommend mark-up rates, mark-down rates, or merchandise selling prices.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:1240",
+    "task_ratings.csv:10593"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 20713, statement copied exactly (task_statements.csv:1240; importance and type are that occupation's). Setting the resale price and marking down produce before it spoils is part of a produce buyer's day; no 13-1021.00 task states pricing."
+  },
+  {
+   "id": "L-68",
+   "duty": "Authorize payment of invoices or return of merchandise.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:1244",
+    "task_ratings.csv:10629"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 68, statement copied exactly (task_statements.csv:1244; importance and type are that occupation's). Passing the supplier's bill for payment, or sending goods back, is where short and spoiled deliveries are settled; no 13-1021.00 task states it."
+  },
+  {
+   "id": "L-15696",
+   "duty": "Analyze inventories to determine how to increase inventory turns, reduce waste, or optimize customer service.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:505",
+    "task_ratings.csv:4068"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3071.04 Supply Chain Managers, task 15696, statement copied exactly (task_statements.csv:505; importance and type are that occupation's). For produce this is the watch on stock age and spoilage; the anchor speaks only of keeping inventory records."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: seven of the nine tasks. Left out 12885 (Core, 3.49: directing workers who cut, transport, store or mill products, which is packhouse, forestry or mill supervision and not the buyer) and 12888 (Supplemental, 2.22: surveying land and soil, which is agronomy); the certified 13-1021.00 dossier rates both. Task 12878 is kept with its wording although its examples (milk, grains, Christmas trees) are not produce. Label-specific: three tasks copied exactly, two from 13-1022.00 (retail and wholesale buyers) and one from 11-3071.04 (supply chain managers). Task 20716 of 13-1022.00 (inspect merchandise) repeats 12884 and is not counted twice. No public page could be opened in this session, so no duty rests on one.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Product producer databases",
+   "row": "software_skills.csv:3062"
+  },
+  {
+   "category": "Procurement software",
+   "example": "Purchasing software",
+   "row": "software_skills.csv:3063"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:3052"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Enterprise resource planning ERP system",
+   "row": "software_skills.csv:3049"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3055"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3057"
+  }
+ ],
+ "toolsNote": "6 of the 21 software rows O*NET lists for 13-1021.00 (software_skills.csv:3046-3066). Scales, a probe thermometer and WhatsApp messages with growers are usual in this work by author judgement; they are not O*NET rows.",
+ "records": [
+  {
+   "name": "Daily price sheet",
+   "fields": [
+    "date",
+    "product, size and grade",
+    "supplier or market",
+    "price per kg, crate or bunch",
+    "quantity offered",
+    "chosen or not, and why"
+   ],
+   "basis": "task 12879; product: none, a price asked can only be a note on the supplier's contact; planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo)"
+  },
+  {
+   "name": "Receiving ticket",
+   "fields": [
+    "supplier and date",
+    "product, variety and origin",
+    "crates and net weight",
+    "temperature on arrival",
+    "quality found (ripeness, bruising, rot, insects)",
+    "grade given",
+    "accepted, marked down or rejected",
+    "lot number"
+   ],
+   "basis": "tasks 12878, 12884; L040 draft FU-ATLAS-PRODUCE-INTAKE; product: a stock record has quantity and cost, no grade or lot (packages/db/prisma/schema.prisma:5900)"
+  },
+  {
+   "name": "Lot in cold store",
+   "fields": [
+    "lot",
+    "store or chiller",
+    "received date",
+    "sell-by date",
+    "quantity left",
+    "marked down or dumped, with reason"
+   ],
+   "basis": "tasks 12881, L-15696; product: a stock adjustment with the reason Damaged/Expired (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646)"
+  },
+  {
+   "name": "Supplier bill and claim",
+   "fields": [
+    "supplier",
+    "bill lines with weight and unit price",
+    "short, rejected or spoiled quantity",
+    "credit asked and received",
+    "approved by",
+    "paid on"
+   ],
+   "basis": "tasks 12878, L-68; product: a bill (apps/server/src/modules/expenses/dto/expenses.dto.ts:3), no quantity or claim"
+  },
+  {
+   "name": "Selling price list",
+   "fields": [
+    "product",
+    "landed cost",
+    "selling price",
+    "margin",
+    "markdown price and from when"
+   ],
+   "basis": "task L-20713; product: the product's price and cost profile (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:555)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read customers' orders and what is left in store to decide what to buy today",
+   "duty": "12882"
+  },
+  {
+   "step": "Compare prices and agree quantity and grade with growers or importers",
+   "duty": "12879",
+   "decision": {
+    "question": "Is the price right for the quality offered?",
+    "branches": [
+     "yes: agree quantity, grade and delivery",
+     "too high: try another grower, the market or an importer",
+     "short supply: buy part and tell customers"
+    ]
+   }
+  },
+  {
+   "step": "Arrange collection and cold storage",
+   "duty": "12881"
+  },
+  {
+   "step": "Check the delivery and grade it",
+   "duty": "12884",
+   "decision": {
+    "question": "Is the produce fit at the agreed grade?",
+    "branches": [
+     "yes: accept",
+     "below grade: accept at a lower price or for quick sale",
+     "rot or insects: reject and return"
+    ]
+   }
+  },
+  {
+   "step": "Record the purchase and put the lot into stock",
+   "duty": "12878"
+  },
+  {
+   "step": "Set the selling price",
+   "duty": "L-20713"
+  },
+  {
+   "step": "Sell on or send for processing",
+   "duty": "12880"
+  },
+  {
+   "step": "Walk the store for ageing stock",
+   "duty": "L-15696",
+   "decision": {
+    "question": "Will the lot sell before it spoils?",
+    "branches": [
+     "yes: keep the price and sell the oldest first",
+     "doubtful: mark down or offer to a processor",
+     "no: write it off with the reason"
+    ]
+   }
+  },
+  {
+   "step": "Pass the bill for payment or claim for bad goods",
+   "duty": "L-68"
+  },
+  {
+   "step": "Keep the purchase and stock records",
+   "duty": "12883"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: any registration or permit to trade, import or export fresh produce, plant health and residue rules, food safety rules for a produce store, grading standards and rules for scales were not checked against a primary source, so none is stated. The product's T&T checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "12878",
+   "status": "partial",
+   "product": "a purchase is kept as a supplier bill on the Expenses page (apps/web/src/lib/nav-config.ts:243; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:602; apps/server/src/modules/expenses/bills.controller.ts:30) at expenses write, and the produce enters stock on the Inventory page (apps/web/src/lib/nav-config.ts:223) with Add Stock Record (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117) at storefront write. Not held: a weight, crate count, grade or unit price on the bill, whose lines are amount, category, description and tax (apps/server/src/modules/expenses/dto/expenses.dto.ts:3); a link from bill to stock; a part unit, since stock is whole numbers (packages/db/prisma/schema.prisma:5900; packages/db/prisma/schema.prisma:5921) and the Adjust box cuts a typed decimal to a whole number (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:678), so 12.5 kg becomes 12; a unit of measure on the product (packages/db/prisma/schema.prisma:3490). Purchase orders are deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; part units: L004 draft FU-ATLAS-RECIPE-STOCK and V1-DECIMALS-SERVER (docs/reconstruction/WORK-LEDGER.json:1510). Referenced."
+  },
+  {
+   "duty": "12879",
+   "status": "partial",
+   "product": "the grower is a contact marked Supplier (apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:6) and the price, quantity and grade agreed can be a note (apps/server/src/modules/crm/crm.controller.ts:1056) at crm write; the document generator under Settings > Business profile (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/components/outputs-tab.tsx:213) drafts a Vendor Agreement or a Supplier Quality Agreement (apps/server/src/modules/documents/document-taxonomy.ts:274; apps/server/src/modules/documents/document-taxonomy.ts:304) at operations write (apps/server/src/modules/documents/documents.controller.ts:21). Not held: prices from several suppliers side by side for one day, a contracted quantity counted down by deliveries, or a link from the generated paper to the grower (packages/db/prisma/schema.prisma:7063). Contracts are deferred and not counted (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "Supplier prices side by side: planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Contracted quantity against deliveries: point (3) of L040 draft FU-ATLAS-PRODUCE-INTAKE. Contracts return with their module (D-152). Referenced."
+  },
+  {
+   "duty": "12883",
+   "status": "partial",
+   "product": "bills and expenses are listed and exported as CSV (apps/web/src/app/app/expenses/page.tsx:377); stock on hand and every movement with its reason and note are on the Inventory page (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:349; apps/server/src/modules/marketplace/marketplace.controller.ts:613). Not held: quantity bought by supplier, product and grade, because the bill has no quantity and the stock has no supplier or lot (packages/db/prisma/schema.prisma:5900); so no purchase register or return can be made from it",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE (register by grower, grade and lot); L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; L032 draft FU-ATLAS-STOCK-LEDGER-TIE. Referenced."
+  },
+  {
+   "duty": "12882",
+   "status": "missing",
+   "product": "no page reads open quotes or unpaid invoices and totals what they need by product; Reports counts paid invoices only (apps/web/src/lib/nav-config.ts:250; apps/server/src/modules/commerce/revenue-reporting.service.ts:667). The Inventory page has a reorder calculator that works from monthly demand figures the user types (apps/web/src/app/app/inventory/components/inventory-risk-replenishment-panel.tsx:362; apps/web/src/app/app/inventory/components/inventory-risk-replenishment-panel.tsx:153), saves nothing and reads no order, and a list of low and empty stock (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178); both are inputs around the duty. A monthly calculator with a yearly holding cost also does not fit goods bought every day or two",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK; L006 draft FU-ATLAS-ORDER-DELIVERY (an order between acceptance and invoice); L025 draft FU-ATLAS-ITEM-SALES-MIX; L203 draft FU-ATLAS-DEMAND-SUPPLY-PLAN. Referenced."
+  },
+  {
+   "duty": "12881",
+   "status": "partial",
+   "product": "stores and chillers can be set up as warehouses (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:120; apps/server/src/modules/marketplace/marketplace.controller.ts:157) by name only (apps/web/src/app/app/inventory/page.tsx:119; the server's type and capacity fields are not on the page) and stock moved between them (apps/server/src/modules/marketplace/marketplace.controller.ts:636) at storefront write; the Free plan allows one and the next plan three (apps/server/src/modules/subscriptions/plans.ts:364; apps/server/src/modules/subscriptions/plans.ts:412); a haulier's charge is a bill (apps/server/src/modules/expenses/bills.controller.ts:30). Not held: a collection from the farm, a delivery note, or a store's temperature or kind. Delivery notes and goods receipts are in a deferred module and not counted (packages/shared/src/v1-modules.ts:342)",
+   "followUp": "Collection from the farm: point (1) of L040 draft FU-ATLAS-PRODUCE-INTAKE; deliveries out: L006 draft FU-ATLAS-ORDER-DELIVERY; temperature checks: L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L027 readings amendment. Referenced."
+  },
+  {
+   "duty": "12880",
+   "status": "partial",
+   "product": "a resale is a quote or an invoice made on the Sales page (apps/web/src/lib/nav-config.ts:219; apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922) at revenue write, and produce sent to a processor can be moved to a store named for it (apps/server/src/modules/marketplace/marketplace.controller.ts:636). Not held: raw produce turned into a packed, cut or juiced product with its yield and loss; an invoice line does not name the lot sold (packages/db/prisma/schema.prisma:3694)",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK; L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  },
+  {
+   "duty": "12884",
+   "status": "missing",
+   "product": "examining and grading produce is physical and a judgement, and no page keeps its result: a search of schema.prisma for grade, lotNumber, batchNumber, bestBefore, perish and countryOfOrigin finds no field on stock or product. Around it, not counted: a note on a stock adjustment (apps/server/src/modules/marketplace/marketplace.controller.ts:630) or on the supplier's contact (apps/server/src/modules/crm/crm.controller.ts:1056), and a blank Quality Control Checklist from the document generator (apps/server/src/modules/documents/document-taxonomy.ts:302)",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE (tests, grade, price by grade, rejection). Referenced."
+  },
+  {
+   "duty": "L-20713",
+   "status": "partial",
+   "product": "the product page keeps the selling price (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:401; apps/server/src/modules/commerce/commerce.controller.ts:386), a wholesale price (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479) and a cost profile (source, shipping, duties, packaging and transaction cost) from which it works out the landed cost and gross margin (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:555; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:498; apps/server/src/modules/commerce/commerce.controller.ts:540) at revenue write, so the price and its mark-up are set and kept there. Not held: a price per kg or crate apart from the product name, a markdown with a start date or tied to a lot's age, and who recommended or agreed it",
+   "followUp": "L005 draft FU-ATLAS-PRICE-LABELS; markdown by age needs a date on the lot: planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Landed cost from the purchase: planned MD-PROC-LANDED-COST-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17759, todo). Referenced."
+  },
+  {
+   "duty": "L-68",
+   "status": "partial",
+   "product": "a supplier's bill is paid from its own page under Expenses at expenses write (apps/web/src/app/app/expenses/[id]/page.tsx:725; apps/server/src/modules/expenses/bills.controller.ts:55), which is the payment part. Not held: an approval apart from paying, a return of goods, or a claim and credit for short, rejected or spoiled produce; the refund the product has is money back to a customer (apps/server/src/modules/commerce/commerce.controller.ts:2233); returned stock goes out as an adjustment with a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623)",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL; L215 draft FU-ATLAS-SUPPLIER-CLAIM; L361 draft FU-ATLAS-SUPPLIER-QUALITY. Referenced."
+  },
+  {
+   "duty": "L-15696",
+   "status": "missing",
+   "product": "analysing stock to cut waste is judgement, and a stock record is one running total with no lot or sell-by date, so no page can say which lot is oldest (packages/db/prisma/schema.prisma:5900; search named on row 12884). Around it, not counted: spoiled stock is written off with the reason Damaged/Expired (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646) and listed line by line (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:349), with no total by product, reason or value; the lot-expiry tool in Settings > Compliance (apps/web/src/lib/nav-config.ts:292) runs on three sample lots written into the page (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:196), not on the business's stock",
+   "followUp": "Planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo), with MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607, todo); losses by product: L059 draft FU-ATLAS-STOCK-COUNT-SHRINK; days of cover and slow movers: L191 draft FU-ATLAS-REORDER-SUGGESTION-BASIS. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Fresh produce buyer",
+   "module": "storefront",
+   "access": "write",
+   "why": "tasks 12878, 12881, L-15696: stock in, stores, transfers and write-offs (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636); no invite preset gives storefront write short of Admin (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:101), so it is a per-member change"
+  },
+  {
+   "role": "Fresh produce buyer",
+   "module": "expenses",
+   "access": "write",
+   "why": "task 12878: supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30); it also lets the buyer pay them (apps/server/src/modules/expenses/bills.controller.ts:55), and the two cannot be split in v1"
+  },
+  {
+   "role": "Fresh produce buyer",
+   "module": "crm",
+   "access": "write",
+   "why": "task 12879: suppliers as contacts, with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Fresh produce buyer",
+   "module": "revenue",
+   "access": "read",
+   "why": "tasks 12882, L-20713: reads quotes, invoices and prices; the Inventory page also sits under Sales, which needs revenue (apps/web/src/lib/nav-config.ts:223); the buyer recommends a price and the owner or sales saves it (revenue write), author judgement"
+  },
+  {
+   "role": "Fresh produce buyer",
+   "module": "analytics",
+   "access": "read",
+   "why": "task 12882: Reports needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Fresh produce buyer",
+   "module": "settings",
+   "access": "none",
+   "why": "not needed for buying; author judgement"
+  },
+  {
+   "role": "Owner or purchasing manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "sets selling prices (task L-20713)"
+  },
+  {
+   "role": "Owner or purchasing manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "pays supplier bills (task L-68)"
+  },
+  {
+   "role": "Owner or purchasing manager",
+   "module": "operations",
+   "access": "write",
+   "why": "task 12879: drafts a vendor agreement (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff default is read on most modules with bookings write (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); narrower presets are FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Buy above the usual price or quantity",
+   "approverRole": "Owner or purchasing manager",
+   "moneyLimit": null,
+   "product": "no purchase approval in v1; Procurement is deferred (packages/shared/src/v1-modules.ts:661)"
+  },
+  {
+   "decision": "Reject a delivery or accept it below grade",
+   "approverRole": "Fresh produce buyer",
+   "moneyLimit": null,
+   "product": "no intake or grade record (row 12884)"
+  },
+  {
+   "decision": "Pay a supplier's bill",
+   "approverRole": "Owner or purchasing manager",
+   "moneyLimit": null,
+   "product": "paying needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:55); L001 draft FU-ATLAS-BILL-PAY-APPROVAL"
+  },
+  {
+   "decision": "Mark down or write off ageing stock",
+   "approverRole": "Owner or purchasing manager",
+   "moneyLimit": null,
+   "product": "an adjustment needs storefront write and a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623); no approval step"
+  }
+ ],
+ "approvalsNote": "Money limits are null: neither O*NET nor the product sets a number; the owner sets them. Approver roles are author judgement.",
+ "ownedEvents": [
+  "bill."
+ ],
+ "ownedEventsNote": "Ownership is author judgement and shared with whoever enters bills. bill.created is emitted (apps/server/src/modules/expenses/expenses.service.ts:708), as is bill.paid (apps/server/src/modules/expenses/expenses.service.ts:910), and both are forwarded (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:42). inventory. is routed to an inventory manager (apps/server/src/modules/flow-signal/flow-router.service.ts:65) and is not owned here.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether a produce buyer or the employing business needs a licence in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 7 partial (12878, 12879, 12883, 12881, 12880, L-20713, L-68); 3 missing (12882, 12884, L-15696). Rating rule LC-D64: partial only where a page a v1 user can reach does part of the duty itself or keeps the duty's own record. Differs from the certified 13-1021.00 dossier only in the duties kept: 12885 (partial there) and 12888 (missing there) are left out as not produce buying. The seven anchored rows carry its ratings. Row 12882 was judged again because main now has a reorder calculator on the Inventory page that the certified dossier does not name; it stays missing because the calculator reads no orders and keeps nothing, which a reviewer may argue. L-20713 and L-68 come from 13-1022.00, and L-15696 from 11-3071.04, whose certified dossiers were not opened for this file, so no agreement with them is claimed.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:57:01Z",
+  "note": "one shared product survey for both G005 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
