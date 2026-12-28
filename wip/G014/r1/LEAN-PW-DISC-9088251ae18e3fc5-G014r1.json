@@ -1,0 +1,433 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G014r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G014",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9088251ae18e3fc5",
+ "title": "Telecommunications provisioning specialist",
+ "globalLabel": {
+  "id": "PW-DISC-9088251ae18e3fc5",
+  "title": "Telecommunications provisioning specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3589 (canonicalCandidate 49-9052.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "49-9052.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 55.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1409"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; the 20 tasks of 49-9052.00 are task_statements.csv:15517-15536; label-specific tasks come from 49-2022.00 and 43-4151.00",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "derivedFrom": "New dossier. The queue entry (LC-D69g aliasRefused) says why it is not an alias: the job activates and configures services in network and OSS systems from a back office, while the anchor installs and repairs lines in the field. Compared row by row with the certified 49-9052.00 (L111c2), 49-2022.00 (L200c2) and 43-4151.00 (L013); differences are named in productGapsNote.",
+ "scopeStatement": "Rated for a provisioning specialist in the back office of a small Trinidad and Tobago internet or business-telephone provider, reseller or telecom contractor: takes the service order, checks that the line and equipment can carry it, sets the service up in the network systems, tests it remotely, updates the service records and tells the customer and the field crew when it is live. No source was checked for which local businesses employ this title (UNVERIFIED). Field installation stays with the anchor. Switches, routers, number databases and operations support systems (OSS) are the carrier's own and stay outside KEYFLOW; whether a carrier itself is in v1's audience is the unruled question of L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience). v1 is for a service business getting paid (docs/reconstruction/BUILD-MAP-001.md:1270). What KEYFLOW can hold for such a firm is the customer, the quote for the service, the visit, notes, emails and the invoice. A search of the .ts, .tsx and .prisma files under apps and packages (tests left out) for telecom and number port finds no line, for modem only parts of other names (modeMap, modeMenuRef), and for provision only unrelated text, such as contract provisions, Google consent and a store domain certificate. In onboarding a name containing telecommunications matches the pet template through the letters cat (apps/server/src/modules/onboarding-concierge/industry-templates.ts:246; apps/server/src/modules/onboarding-concierge/industry-templates.ts:296; L031 draft FU-ATLAS-INDUSTRY-MATCH-SUBSTRING).",
+ "coreDuties": [
+  {
+   "id": "24058",
+   "duty": "Set up service for customers, installing, connecting, testing, or adjusting equipment, such as digital subscriber line modems.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15520",
+    "task_ratings.csv:136269"
+   ],
+   "anchor": "49-9052.00"
+  },
+  {
+   "id": "11847",
+   "duty": "Inspect or test lines or cables, recording and analyzing test results, to assess transmission characteristics and locate faults or malfunctions.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:15518",
+    "task_ratings.csv:136251"
+   ],
+   "anchor": "49-9052.00"
+  },
+  {
+   "id": "L-2675",
+   "duty": "Review orders for completeness according to reporting procedures and forward incomplete orders for further processing.",
+   "taskType": "Core",
+   "importance": 4.49,
+   "rows": [
+    "task_statements.csv:12867",
+    "task_ratings.csv:112626"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2675, statement copied exactly (task_statements.csv:12867; importance and type are that occupation's). The job starts from a service order that must be complete before anything is configured; the anchor works from an order someone else has checked."
+  },
+  {
+   "id": "L-11679",
+   "duty": "Examine telephone transmission facilities to determine requirements for new or additional telephone services.",
+   "taskType": "Core",
+   "importance": 3.35,
+   "rows": [
+    "task_statements.csv:14876",
+    "task_ratings.csv:130473"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2022.00 Telecommunications Equipment Installers and Repairers, Except Line Installers, task 11679, statement copied exactly (task_statements.csv:14876; importance and type are that occupation's). Checking whether existing facilities can carry the requested service, done here from records and system readings before a crew is sent; the anchor has no such task."
+  },
+  {
+   "id": "L-11672",
+   "duty": "Program computerized switches and switchboards to provide requested features.",
+   "taskType": "Supplemental",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:14882",
+    "task_ratings.csv:130527"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2022.00 Telecommunications Equipment Installers and Repairers, Except Line Installers, task 11672, statement copied exactly (task_statements.csv:14882; importance and type are that occupation's). The centre of this job: programming switching systems to turn on the features the customer ordered. The anchor connects and tests equipment on site."
+  },
+  {
+   "id": "L-11677",
+   "duty": "Perform database verifications, using computers.",
+   "taskType": "Supplemental",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:14881",
+    "task_ratings.csv:130518"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2022.00 Telecommunications Equipment Installers and Repairers, Except Line Installers, task 11677, statement copied exactly (task_statements.csv:14881; importance and type are that occupation's). Checking that the service, port and number records in the system match the order; the anchor has no database task."
+  },
+  {
+   "id": "L-11674",
+   "duty": "Maintain computer and manual records pertaining to facilities and equipment.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:14857",
+    "task_ratings.csv:130302"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2022.00 Telecommunications Equipment Installers and Repairers, Except Line Installers, task 11674, statement copied exactly (task_statements.csv:14857; importance and type are that occupation's). Keeping the record of which facilities and equipment each service uses; the anchor records test results only."
+  },
+  {
+   "id": "L-11673",
+   "duty": "Diagnose and correct problems from remote locations, using special switchboards to find the sources of problems.",
+   "taskType": "Core",
+   "importance": 3.54,
+   "rows": [
+    "task_statements.csv:14866",
+    "task_ratings.csv:130383"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2022.00 Telecommunications Equipment Installers and Repairers, Except Line Installers, task 11673, statement copied exactly (task_statements.csv:14866; importance and type are that occupation's). Orders that fail are diagnosed and corrected remotely, not on the line."
+  },
+  {
+   "id": "L-2670",
+   "duty": "Inform customers by mail or telephone of order information, such as unit prices, shipping dates, and any anticipated delays.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:12875",
+    "task_ratings.csv:112698"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2670, statement copied exactly (task_statements.csv:12875; importance and type are that occupation's). Telling the customer the activation date and any delay; the anchor explains the service after installation."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 2 of the 8 Core tasks. 24058 (setting up service for customers) is done here from the system side, with any work at the premises left to the crew; 11847 (testing lines and recording results) is done with remote tests. Left out as field work this title does not do: Core 11848 (splicing), 11857 (cleaning tools), 11852 (climbing and access), 11855, 20807 and 20806 (laying and pulling cable), and all 12 Supplemental tasks, among them 11858 (explaining service on site and collecting fees), which stays with the installer. Label-specific: seven tasks of 49-2022.00 and 43-4151.00 copied exactly. O*NET has no provisioning title for this work: the only provisioning title in job_titles.csv is Provisioning Analyst under Logistics Analysts (job_titles.csv:2965), a different job. Public job advertisements could not be opened in this session, so none is cited. Activating a circuit, assigning addresses and ports, and moving a number between carriers have no O*NET task of their own; they are inside 11672 and 11677 as rated here (author judgement).",
+ "tools": [
+  {
+   "category": "Procurement software",
+   "example": "Order management software",
+   "row": "software_skills.csv:27424",
+   "note": "43-4151.00 row"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Workforce management system software",
+   "row": "software_skills.csv:29875"
+  },
+  {
+   "category": "Internet protocol IP multimedia subsystem software",
+   "example": "Voice over internet protocol VoIP system software",
+   "row": "software_skills.csv:29470",
+   "note": "49-2022.00 row"
+  },
+  {
+   "category": "Operating system software",
+   "example": "Cisco IOS",
+   "row": "software_skills.csv:29864"
+  },
+  {
+   "category": "Transaction security and virus protection software",
+   "example": "Ping tools",
+   "row": "software_skills.csv:29871"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29867"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:29869"
+  }
+ ],
+ "toolsNote": "Five from the anchor's 13 rows (software_skills.csv:29863-29875) and the rest from 49-2022.00 and 43-4151.00. O*NET names no provisioning, activation or OSS product for these occupations; such systems are the job's main tool in practice (author knowledge, UNVERIFIED) and stay outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Service order",
+   "fields": [
+    "customer and service address",
+    "service and features ordered",
+    "order type (new, change, move, cancel)",
+    "missing details and who must supply them",
+    "target activation date",
+    "status"
+   ],
+   "basis": "tasks 2675, 2670; product: a quote (packages/db/prisma/schema.prisma:3567) with free-text notes (packages/db/prisma/schema.prisma:3576) and an expiry date but no activation date or on-hold state"
+  },
+  {
+   "name": "Service configuration",
+   "fields": [
+    "service or circuit number",
+    "port, address or telephone number assigned",
+    "features turned on",
+    "equipment serial number",
+    "set up by and when",
+    "previous setting"
+   ],
+   "basis": "tasks 11672, 24058, 11677; product: none; kept in the network systems"
+  },
+  {
+   "name": "Activation test",
+   "fields": [
+    "service tested",
+    "test made",
+    "result against the ordered service",
+    "pass or fail",
+    "tested by and when",
+    "fault found and correction"
+   ],
+   "basis": "tasks 11847, 11673; product: free text in a booking note (apps/server/src/modules/bookings/bookings.controller.ts:172) or contact note (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Customer update log",
+   "fields": [
+    "order",
+    "what the customer was told",
+    "date given for activation",
+    "reason for a delay",
+    "sent by and when"
+   ],
+   "basis": "task 2670; product: Gmail send (apps/server/src/modules/commerce/commerce.controller.ts:1591); no update record on the order"
+  }
+ ],
+ "recordsNote": "Field lists are trade practice, not taken from a source (UNVERIFIED).",
+ "journey": [
+  {
+   "step": "Receive the service order and check it is complete",
+   "duty": "L-2675",
+   "decision": {
+    "question": "Is everything needed to provision on the order?",
+    "branches": [
+     "yes: accept it",
+     "no: hold it and send it back with what is missing"
+    ]
+   }
+  },
+  {
+   "step": "Check that the existing line and equipment can carry the service",
+   "duty": "L-11679",
+   "decision": {
+    "question": "Can it be set up without a site visit?",
+    "branches": [
+     "yes: set it up remotely",
+     "no: ask for a crew and agree a date",
+     "not available at the address: tell sales and the customer"
+    ]
+   }
+  },
+  {
+   "step": "Tell the customer the planned activation date",
+   "duty": "L-2670"
+  },
+  {
+   "step": "Program the ordered service and features",
+   "duty": "L-11672"
+  },
+  {
+   "step": "Set the customer's equipment to the service, with the crew on site if one is needed",
+   "duty": "24058"
+  },
+  {
+   "step": "Test the service and record the result",
+   "duty": "11847",
+   "decision": {
+    "question": "Does the service pass?",
+    "branches": [
+     "yes: mark it active and release it for billing",
+     "no: find the fault remotely and correct it",
+     "fault on the line: send it to the field crew"
+    ]
+   }
+  },
+  {
+   "step": "Diagnose and correct a failed activation",
+   "duty": "L-11673"
+  },
+  {
+   "step": "Check that the system databases match the order",
+   "duty": "L-11677"
+  },
+  {
+   "step": "Update the facilities and equipment record",
+   "duty": "L-11674"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may provide telecommunications service, how numbers are assigned or moved between carriers, and what subscriber records must be kept or kept private were not checked against a primary source, so nothing is stated. The product's checklist is about the business only and adds a general licence item when the business is marked as regulated (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "24058",
+   "status": "missing",
+   "product": "setting up service is done in the carrier's or provider's network systems, which KEYFLOW does not connect to; the hands-on part is field work. Around it only: the visit is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) with free-text notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/server/src/modules/bookings/bookings.controller.ts:172). Not held: the service set up, the equipment and its serial number, and the settings",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L080 point (unit with serial, software and settings changed) for equipment at the customer; L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience) for the provider's own systems. Referenced."
+  },
+  {
+   "duty": "11847",
+   "status": "partial",
+   "product": "recording test results is part of the duty and can be done as free text: a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that keeps its author (packages/db/prisma/schema.prisma:3303), or the booking's notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/server/src/modules/bookings/bookings.controller.ts:172); a customer's past visits are listed on the contact (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:48). Not held: typed readings with a limit and pass or fail, the test run itself, and a test file kept with the customer. Running and analysing the test is done in the carrier's or provider's network systems, which KEYFLOW does not connect to",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L057 (typed results) and L111 (test results per line) amendments; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-2675",
+   "status": "partial",
+   "product": "an order can wait as a draft quote (packages/db/prisma/schema.prisma:3567) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298); the server refuses a stock-tracked line that is not in whole units (apps/server/src/modules/commerce/commerce.service.ts:872); and what is missing can be a contact task (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293) at crm write. Not held: a list of details a service order must have, an on-hold state with its reason, and handing the task to a named person: the server takes an assignee (apps/server/src/modules/crm/crm.controller.ts:1308) but the contact task page sends only a title (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64). Judging whether the order can be provisioned is the specialist's",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (order status with on hold: incomplete, the missing detail and who it was passed to); L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "L-11679",
+   "status": "missing",
+   "product": "deciding what the existing facilities can carry is inspection and judgement on plant records KEYFLOW does not hold. Around it only: the finding can be typed in a contact note (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: any line, port or coverage record",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L200 amendment (a customer's cabling with each pair or port and its status); a provider's own network records wait on L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience). Referenced."
+  },
+  {
+   "duty": "L-11672",
+   "status": "missing",
+   "product": "programming a switch is done in the carrier's or provider's network systems, which KEYFLOW does not connect to. Around it only: the feature ordered can be a quote line (apps/server/src/modules/commerce/commerce.controller.ts:1298) and what was changed a contact note (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: the features on each customer's service, dated and by whom",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L080 (software and settings) and L071 (settings per device) points; L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience). Not proposed: control of network equipment from KEYFLOW."
+  },
+  {
+   "duty": "L-11677",
+   "status": "missing",
+   "product": "the databases checked are the provider's own service, port and number records, outside KEYFLOW, so no page does any part of the check",
+   "followUp": "L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience); research draft FU-ATLAS-WORK-ORDER with its L200 amendment for a customer's own cabling. Referenced."
+  },
+  {
+   "duty": "L-11674",
+   "status": "partial",
+   "product": "keeping records is the duty itself and part can be kept as text on the customer: a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that keeps its author (packages/db/prisma/schema.prisma:3303), and business-defined contact fields (set up at apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; filled in on the contact form, apps/web/src/components/contacts/contact-form.tsx:859), one value per contact and field (packages/db/prisma/schema.prisma:2746), so a new value replaces the old one, for example a service number or equipment serial. The firm's own test sets can be entries in the Asset Registry (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; packages/db/prisma/schema.prisma:852) at content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19). Not held: a record per service or circuit with its port, number, equipment, status and history; a customer with two services has one value per field",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L200 and L080 amendments; a record per subscribed service is held by no draft opened for this batch and is not drafted, because it waits on L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience)."
+  },
+  {
+   "duty": "L-11673",
+   "status": "missing",
+   "product": "remote diagnosis and correction is done in the carrier's or provider's network systems, which KEYFLOW does not connect to. Around it only: the fault and the fix can be typed in a contact note (apps/server/src/modules/crm/crm.controller.ts:1056). Helpdesk tickets are deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment (requests raised by a client's users); L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (owner ruling first: whether a carrier's own plant and systems are in v1's audience). The diagnosis itself is not drafted (rating rule)."
+  },
+  {
+   "duty": "L-2670",
+   "status": "partial",
+   "product": "the customer can be told a date or a delay by an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; to, subject and body only, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117) opened from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:923); on the contact page the same window opens for a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:314) or a suggested email (apps/web/src/components/contacts/contact-insight-card.tsx:181), while the main email link goes to the deferred Message intake inbox (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Not held: a planned activation date on the order (a quote has an issue date, an expiry date and notes, packages/db/prisma/schema.prisma:3576), a notice sent when that date moves, and a call logged from a page: the server route exists (apps/server/src/modules/crm/crm.controller.ts:1692) and its web function (apps/web/src/lib/client/crm-contacts.ts:632) is called by no page",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (promised date and a delay notice); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Provisioning specialist",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 11847, 2675, 11674: contact notes, tasks and fields (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff default gives crm read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a per-member change"
+  },
+  {
+   "role": "Provisioning specialist",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 24058, 2670: sees and notes the crew's visit (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff default gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Provisioning specialist",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 2675, 2670: draft quotes and Gmail (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens invoices and refunds, more than the role needs, so a firm may keep the role at read and have the office send; FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874)"
+  },
+  {
+   "role": "Provisioning specialist",
+   "module": "content",
+   "access": "none",
+   "why": "the Asset Registry is kept by the manager; author judgement"
+  },
+  {
+   "role": "Provisioning specialist",
+   "module": "ai",
+   "access": "none",
+   "why": "author judgement: no duty rated here needs it"
+  },
+  {
+   "role": "Operations manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Operations manager",
+   "module": "content",
+   "access": "write",
+   "why": "the Asset Registry of test sets (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Operations manager",
+   "module": "team",
+   "access": "write",
+   "why": "sets members' access; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Accept an order that needs building work or a special price",
+   "approverRole": "Operations manager",
+   "moneyLimit": null,
+   "product": "a quote is sent at revenue write with no required approval (apps/server/src/modules/commerce/commerce.controller.ts:1298); a General approval request can be filed separately (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:49) at operations write (apps/server/src/modules/approvals/approval-request.service.ts:34)"
+  },
+  {
+   "decision": "Change or stop a live service",
+   "approverRole": "Operations manager, on the customer's request",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; done and recorded in the network systems"
+  },
+  {
+   "decision": "Release an activated service for billing",
+   "approverRole": "Operations manager or accounts",
+   "moneyLimit": null,
+   "product": "an accepted quote is converted to an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1362); nothing ties it to a passed test"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. contact_task.created (apps/server/src/modules/crm/crm.service.ts:1694) and booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) are emitted from work this role shares with the office. No event exists for a service activated, changed or failed; none is proposed until the scope question is ruled.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certificate for this title or for the provider in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 4 partial (11847, L-2675, L-11674, L-2670); 5 missing (24058, L-11679, L-11672, L-11677, L-11673). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty itself or keeps the record the duty produces; physical, advising, supervising and judging acts are missing. Agrees with the certified 49-9052.00 on 24058 and 11847, with 49-2022.00 on 11679, 11672, 11677, 11674 and 11673, and with 43-4151.00 on 2675 and 2670; there 2670 rests on emailing priced quotes and invoices, here on telling the customer an activation date. The anchor has 2 partial and 7 missing; this label has more partial rows because more of its duties are records and messages, not because the product does more. No owner question is decided here.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:57Z",
+  "note": "one shared product survey for both G014 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

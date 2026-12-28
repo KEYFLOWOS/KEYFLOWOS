@@ -13,10 +13,34 @@
  "expiresUtc": "2026-12-28T21:47:34Z",
  "ttlMin": 360,
  "handoff": {
-  "branchPaths": [],
+  "branchPaths": [
+   {
+    "path": "wip/G014/r1/HANDOFF.json",
+    "sha256AtHandoff": "0f18dd3b7b3f9b4dc2dad60baea61ecd5850783cdd34df99766223d5e73138ef"
+   },
+   {
+    "path": "wip/G014/r1/LEAN-PW-DISC-613c1ab10b04010d-G014r1-receipt.json",
+    "sha256AtHandoff": "00a7ff6d1884b4db24e763733085b9905dd2af86697e67d53c2e376df2c2b147"
+   },
+   {
+    "path": "wip/G014/r1/LEAN-PW-DISC-613c1ab10b04010d-G014r1.json",
+    "sha256AtHandoff": "c26a3ca16251fe3488361ed9d26b402b0e02448e6b929e7ac2d40c767eb60c81"
+   },
+   {
+    "path": "wip/G014/r1/LEAN-PW-DISC-9088251ae18e3fc5-G014r1-receipt.json",
+    "sha256AtHandoff": "df018b821b1854db71a29849943e34de1fdcff37c3101e2604ff0dd97c09f01d"
+   },
+   {
+    "path": "wip/G014/r1/LEAN-PW-DISC-9088251ae18e3fc5-G014r1.json",
+    "sha256AtHandoff": "32a379aeedde14f0105803148b5a8b3f770a2a5652d300c2230e771cd0fbc80d"
+   }
+  ],
   "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "driveFolder": "Claude/Claude-Gauss/",
+  "note": "READY for review by another worker",
+  "atUtc": "2026-12-28T15:55:57Z",
+  "by": "Claude-Gauss",
+  "token": 1
  },
  "history": [],
  "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."

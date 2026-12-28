@@ -1,0 +1,480 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G014r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G014",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-613c1ab10b04010d",
+ "title": "Legal aid officer",
+ "globalLabel": {
+  "id": "PW-DISC-613c1ab10b04010d",
+  "title": "Legal aid officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1594 (canonicalCandidate 23-2011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "23-2011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 60.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1192"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; the 12 tasks of 23-2011.00 are task_statements.csv:5836-5847; label-specific tasks come from 43-4061.00",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "derivedFrom": "New dossier. The queue entry (LC-D69g aliasRefused) calls the title borderline: it may be intake, eligibility or lawyer work. This dossier rates the intake and eligibility reading (coreDutiesSelectionNote). Compared row by row with the certified 23-2011.00 (L081c3) and 43-4061.00 (L108c1); differences are named in productGapsNote.",
+ "scopeStatement": "Rated for an officer who is not a lawyer at a legal aid clinic or non-profit in Trinidad and Tobago: interviews people who ask for free or low-cost legal help, records their means and the facts of the matter, checks what they say, puts the application up for a decision, refers those who do not qualify, and keeps the case file for the lawyer who takes it on. A post with the same title in a public body does the same work, but whether public bodies are in v1's audience is unruled (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE with its L108 amendment (owner ruling first: public assistance programmes, and who may hold an applicant's income, assets and identity documents)), and so is what a law practice may keep beyond its front office (L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE with its L043 amendment (owner ruling first)); this dossier does not rule on either, and which bodies give legal aid here is UNVERIFIED. The partial rows rest on general tools (contacts, notes, fields, bookings, Gmail) and do not say that applicants' financial or legal details should be kept in KEYFLOW: that is the open question named above. A search of the .ts, .tsx, .prisma files under apps and packages (tests left out) for legal aid, means test, affidavit, subpoena and caseworker finds no line. In onboarding a name with legal in it matches the consulting template (apps/server/src/modules/onboarding-concierge/industry-templates.ts:121).",
+ "coreDuties": [
+  {
+   "id": "18493",
+   "duty": "Meet with clients and other professionals to discuss details of cases.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:5840",
+    "task_ratings.csv:50823"
+   ],
+   "anchor": "23-2011.00"
+  },
+  {
+   "id": "18491",
+   "duty": "Prepare affidavits or other documents, such as legal correspondence, and organize and maintain documents in paper or electronic filing system.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:5836",
+    "task_ratings.csv:50787"
+   ],
+   "anchor": "23-2011.00"
+  },
+  {
+   "id": "21062",
+   "duty": "Investigate facts and law of cases and search pertinent sources, such as public records and internet sources, to determine causes of action and to prepare cases.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:5838",
+    "task_ratings.csv:50805"
+   ],
+   "anchor": "23-2011.00"
+  },
+  {
+   "id": "L-9737",
+   "duty": "Interview and investigate applicants for public assistance to gather information pertinent to their applications.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:12733",
+    "task_ratings.csv:111420"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9737, statement copied exactly (task_statements.csv:12733; importance and type are that occupation's). The first act of the job: interviewing the applicant for the application itself. The anchor meets clients the firm has already taken on."
+  },
+  {
+   "id": "L-9736",
+   "duty": "Compile, record, and evaluate personal and financial data to verify completeness and accuracy, and to determine eligibility status.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:12732",
+    "task_ratings.csv:111411"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9736, statement copied exactly (task_statements.csv:12732; importance and type are that occupation's). The means and eligibility check is what makes this a legal aid post; no paralegal task covers it."
+  },
+  {
+   "id": "L-9738",
+   "duty": "Check with employers or other references to verify answers and obtain further information.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:12737",
+    "task_ratings.csv:111456"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9738, statement copied exactly (task_statements.csv:12737; importance and type are that occupation's). Statements about income and circumstances are confirmed with others; the anchor investigates the facts of the case, not the applicant's means."
+  },
+  {
+   "id": "L-9735",
+   "duty": "Initiate procedures to grant, modify, deny, or terminate assistance, or refer applicants to other agencies for assistance.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:12736",
+    "task_ratings.csv:111447"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9735, statement copied exactly (task_statements.csv:12736; importance and type are that occupation's). Puts the application forward for a grant or refusal, or sends the person to another agency; the anchor has no such decision path."
+  },
+  {
+   "id": "L-9746",
+   "duty": "Provide applicants with assistance in completing application forms, such as those for job referrals or unemployment compensation claims.",
+   "taskType": "Supplemental",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:12742",
+    "task_ratings.csv:111501"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9746, statement copied exactly (task_statements.csv:12742; importance and type are that occupation's). Helps applicants complete the application form; the anchor drafts legal documents for a lawyer."
+  },
+  {
+   "id": "L-9734",
+   "duty": "Interpret and explain information such as eligibility requirements, application details, payment methods, and applicants' legal rights.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:12735",
+    "task_ratings.csv:111438"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9734, statement copied exactly (task_statements.csv:12735; importance and type are that occupation's). Explains who qualifies, how to apply and what rights the applicant has."
+  },
+  {
+   "id": "L-9739",
+   "duty": "Keep records of assigned cases, and prepare required reports.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:12731",
+    "task_ratings.csv:111402"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9739, statement copied exactly (task_statements.csv:12731; importance and type are that occupation's). Keeps a caseload and reports on it, which the anchor does not state."
+  }
+ ],
+ "coreDutiesSelectionNote": "Reading chosen: intake, eligibility and case support by a person who is not a lawyer (author judgement). If the owner means a lawyer who represents legal aid clients, the anchor should be 23-1011.00 and this dossier does not fit. Anchored: three of the six Core tasks. Left out Core tasks: 23994 (preparing and reviewing pleadings, wills and contracts), 18492 (trial preparation) and 1636 (legal research), which belong to the assigned lawyer or that lawyer's staff. Left out Supplemental: 18494 (filing pleadings), 1639 (subpoenas and office direction), 1638 (calling witnesses), 18496 (arbitration and closings), 1642 (estate inventory) and 1641 (law library). The certified 23-2011.00 rates all of these except 1636 and 1641. Label-specific: seven 43-4061.00 tasks copied exactly; where they say public assistance, benefits or claims, read legal aid. Its task 9744 (computing and authorising amounts) is left out: legal aid is a service, and any contribution a client must pay is part of 9736 and 9735. O*NET files no legal aid officer title; Legal Aide under 23-2011.00 (job_titles.csv:11145) is a paralegal title.",
+ "tools": [
+  {
+   "category": "Analytical or scientific software",
+   "example": "Client assessment software",
+   "row": "software_skills.csv:27278",
+   "note": "43-4061.00 row"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Practice management software PMS",
+   "row": "software_skills.csv:18817"
+  },
+  {
+   "category": "Document management software",
+   "example": "Document management system software",
+   "row": "software_skills.csv:18763"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Legal document software",
+   "row": "software_skills.csv:18782"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "Online public records search software",
+   "row": "software_skills.csv:18811"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18805"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18797"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18799"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Zoom",
+   "row": "software_skills.csv:18840"
+  }
+ ],
+ "toolsNote": "Eight of the 97 anchor rows (software_skills.csv:18745-18841) and one 43-4061.00 row. Litigation, discovery and case-law research rows are left out because the assigned lawyer uses them.",
+ "records": [
+  {
+   "name": "Application for legal aid",
+   "fields": [
+    "applicant and contact details",
+    "kind of matter",
+    "other party",
+    "date received and how",
+    "urgent date, if any",
+    "status",
+    "officer"
+   ],
+   "basis": "tasks 9737, 9746, 9739; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) with notes and fields; no application record"
+  },
+  {
+   "name": "Means and eligibility assessment",
+   "fields": [
+    "household",
+    "income and assets declared",
+    "proof seen and date",
+    "result against the rules",
+    "contribution, if any",
+    "assessed by and date",
+    "review date"
+   ],
+   "basis": "tasks 9736, 9738; product: none; who may hold these details is an open owner question"
+  },
+  {
+   "name": "Decision and referral",
+   "fields": [
+    "decision (granted, refused, referred)",
+    "reason",
+    "decided by and date",
+    "agency referred to",
+    "applicant's consent to share",
+    "outcome"
+   ],
+   "basis": "task 9735; product: a General approval request (apps/server/src/modules/approvals/approval.controller.ts:49), not tied to an applicant record"
+  },
+  {
+   "name": "Case file",
+   "fields": [
+    "matter",
+    "assigned lawyer",
+    "facts and sources",
+    "letters sent and received",
+    "next date",
+    "closing date and result"
+   ],
+   "basis": "tasks 18491, 21062, 9739; product: contact notes (apps/server/src/modules/crm/crm.controller.ts:1056); no matter record"
+  }
+ ],
+ "recordsNote": "Field lists are author judgement, not taken from a source (UNVERIFIED).",
+ "journey": [
+  {
+   "step": "Interview the applicant",
+   "duty": "L-9737",
+   "decision": {
+    "question": "Is there an urgent date, such as a hearing or a deadline?",
+    "branches": [
+     "yes: tell the supervising lawyer at once and carry on with the application",
+     "no: follow the normal order"
+    ]
+   }
+  },
+  {
+   "step": "Explain who qualifies and what happens next",
+   "duty": "L-9734"
+  },
+  {
+   "step": "Help the applicant complete the form",
+   "duty": "L-9746"
+  },
+  {
+   "step": "Record and check the applicant's means",
+   "duty": "L-9736",
+   "decision": {
+    "question": "Is the information complete and proved?",
+    "branches": [
+     "yes: prepare the assessment",
+     "no: ask for the missing proof",
+     "unclear: check with an employer or other person, with the applicant's consent"
+    ]
+   }
+  },
+  {
+   "step": "Confirm answers with others",
+   "duty": "L-9738"
+  },
+  {
+   "step": "Put the application up for a decision, or refer it",
+   "duty": "L-9735",
+   "decision": {
+    "question": "What is decided?",
+    "branches": [
+     "granted: open the case and pass it to a lawyer",
+     "refused: tell the applicant why and how to ask for a review, if there is one",
+     "outside the service: refer to another agency"
+    ]
+   }
+  },
+  {
+   "step": "Gather the facts and records for the lawyer",
+   "duty": "21062"
+  },
+  {
+   "step": "Meet the client and the lawyer about the case",
+   "duty": "18493"
+  },
+  {
+   "step": "Prepare letters and keep the file in order",
+   "duty": "18491"
+  },
+  {
+   "step": "Update the case record and report on the caseload",
+   "duty": "L-9739"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which body gives legal aid, who qualifies, the means test and any contribution, how a refusal is reviewed, what an officer who is not an attorney may tell an applicant, and how applicants' records must be kept were not checked. A web search returned pages on these points, but none could be opened in this session, so no body, law, limit or procedure is stated. The product's checklist is about the business only (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:60)."
+ },
+ "productGaps": [
+  {
+   "duty": "18493",
+   "status": "missing",
+   "product": "meeting and discussing a case is a spoken act; keeping a record is not the duty. Around it only: the meeting can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) with one contact (packages/db/prisma/schema.prisma:3900) and one staff member (packages/db/prisma/schema.prisma:3904), and what was said a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE (attendees); L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE with its L043 amendment (owner ruling first) item (1), the matter file. Referenced."
+  },
+  {
+   "duty": "18491",
+   "status": "partial",
+   "product": "a letter can be typed and sent as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; to, subject and body only, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117) opened from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:923); on the contact page the same window opens for a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:314) or a suggested email (apps/web/src/components/contacts/contact-insight-card.tsx:181), while the main email link goes to the deferred Message intake inbox (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Not held: an affidavit or court form, a file per matter, and a document kept with the applicant: the only file choosers on the contact, booking and calendar screens are contact import and card scan. The document generator (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21) drafts the business's own papers, which carry no contact (packages/db/prisma/schema.prisma:7063). Projects, which could group a matter, are deferred and not counted (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING with its L013 amendment (attach to an email); L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE with its L043 amendment (owner ruling first) items (1) and (3). Referenced."
+  },
+  {
+   "duty": "21062",
+   "status": "partial",
+   "product": "facts found can be kept on the applicant: a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that keeps its author (packages/db/prisma/schema.prisma:3303); another person in the matter can be added as a contact (apps/server/src/modules/crm/crm.controller.ts:617) and grouped by a tag (apps/web/src/components/contacts/contact-form.tsx:509); records can be asked for by an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; to, subject and body only, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117) opened from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:923). Not held: a matter to keep the facts, sources and records against, and each person's part in it. Searching registers and the law is done outside KEYFLOW",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE with its L043 amendment (owner ruling first) items (1), (4) and (8); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-9737",
+   "status": "partial",
+   "product": "gathering the information is the duty, and it can be kept as the interview's booking notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/server/src/modules/bookings/bookings.controller.ts:172) or a dated contact note of up to 10,000 characters at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that keeps its author (packages/db/prisma/schema.prisma:3303); the interview itself is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207). Not held: interview questions with their answers as fields, and the application the interview belongs to. Whether applicants' financial details may be kept in a v1 business is unruled, so this is what the tools can hold, not advice to keep it there",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment part (2); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE with its L108 amendment (owner ruling first: public assistance programmes, and who may hold an applicant's income, assets and identity documents). Referenced."
+  },
+  {
+   "duty": "L-9736",
+   "status": "partial",
+   "product": "personal details are contact fields at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and other details can be typed into business-defined contact fields (set up at apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; filled in on the contact form, apps/web/src/components/contacts/contact-form.tsx:859), one value per contact and field (packages/db/prisma/schema.prisma:2746), so a new value replaces the old one. Not held: the rules for who qualifies, a check of the details against them, the proof seen, and a dated assessment kept beside an earlier one. The eligibility judgement is the officer's. Whether applicants' financial details may be kept in a v1 business is unruled, so this is what the tools can hold, not advice to keep it there",
+   "followUp": "L104 draft FU-ATLAS-SLIDING-FEE-SCALE part (2) (a dated means assessment), which proposes storing no income figures or documents unless the owner rules otherwise; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment part (2); L011 draft FU-ATLAS-RECORD-FILING; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE with its L108 amendment (owner ruling first: public assistance programmes, and who may hold an applicant's income, assets and identity documents). Referenced."
+  },
+  {
+   "duty": "L-9738",
+   "status": "partial",
+   "product": "an employer or other person can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) and be asked by an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; to, subject and body only, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117) opened from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:923), with the answer kept as a contact note on the applicant (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056). Not held: a call logged from a page (the server route, apps/server/src/modules/crm/crm.controller.ts:1692, has a web function, apps/web/src/lib/client/crm-contacts.ts:632, that no page calls), the result for each item checked, and the applicant's consent before others are asked: consent types cover marketing, messaging and call recording (packages/db/prisma/schema.prisma:11502). A link between two contacts is held by the server (apps/server/src/modules/crm/crm.controller.ts:328) but its page, Contact network, is deferred and not counted (packages/shared/src/v1-modules.ts:161)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment part (3) (consent to share), on planned S3-E7-CONSENT-LEDGER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:5302, todo); planned MD-PARTY-ROLES-DESIGN and H1-E8-RELATIONSHIP-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:16716; docs/reconstruction/PROGRAMME-PLAN-001.json:2739, todo) for who a contact is to the applicant; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE with its L108 amendment (owner ruling first: public assistance programmes, and who may hold an applicant's income, assets and identity documents). Referenced."
+  },
+  {
+   "duty": "L-9735",
+   "status": "partial",
+   "product": "the application can be sent for a decision as a General approval request (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:49), on the Approvals page (apps/web/src/lib/nav-config.ts:339) with operations write (apps/server/src/modules/approvals/approval-request.service.ts:34), and a referral can go to the other agency by an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; to, subject and body only, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117) opened from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:923). Not held: the decision with its reason on the applicant, who made it and when, and a referral with consent and outcome. An application status can only be carried in the contact's general status (apps/web/src/components/contacts/contact-form.tsx:554) or a tag (apps/web/src/components/contacts/contact-form.tsx:509). Granting or refusing is the decision-maker's act, not the product's",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment parts (2) and (3); planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo) for a case with a status; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE with its L108 amendment (owner ruling first: public assistance programmes, and who may hold an applicant's income, assets and identity documents). Referenced."
+  },
+  {
+   "duty": "L-9746",
+   "status": "missing",
+   "product": "helping a person complete a form is done with them, and KEYFLOW has no application form to complete: the booking page asks for a booking, and the generator's Client Onboarding Form is a blank paper of the business's own (apps/server/src/modules/documents/document-taxonomy.ts:210)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE (a form with its answers kept); referenced. The help itself is not drafted (rating rule)."
+  },
+  {
+   "duty": "L-9734",
+   "status": "missing",
+   "product": "explaining rules and rights to an applicant is advice given in person, missing under the rating rule. Around it only: a follow-up email (apps/server/src/modules/commerce/commerce.controller.ts:1591) and an information sheet drafted as the business's own paper (apps/server/src/modules/documents/documents.controller.ts:72). Not held: the service's rules as a record, and what was explained to whom",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment part (1) (programmes with their eligibility rules); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced. The advice itself is not drafted (rating rule)."
+  },
+  {
+   "duty": "L-9739",
+   "status": "partial",
+   "product": "the case record can be kept on the applicant as dated notes (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056) and a contact task (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/server/src/modules/crm/crm.controller.ts:1293) for the next step, and applicants can be listed by tag (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:267) if tagged by officer or stage; a member can be limited to the contacts they own (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284). Not held: a case with its own number, status and closing result, so a second application by the same person mixes with the first; a caseload per officer; and a count of applications, grants and refusals per period. Projects are deferred and not counted (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment parts (2) and (4); planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo); L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE with its L043 amendment (owner ruling first) item (1); whether Projects return is R23-HIDDEN-DOMAINS-RULING (docs/reconstruction/PROGRAMME-PLAN-001.json:15793, todo). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Legal aid officer",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 9737, 9736, 21062, 9739: applicants, notes, fields and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); crm read otherwise opens every contact, so Only their book (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284) fits this role; author judgement"
+  },
+  {
+   "role": "Legal aid officer",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 9737, 18493: interviews (apps/server/src/modules/bookings/bookings.controller.ts:207); the Staff default gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Legal aid officer",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 18491, 9738, 9735: every Gmail send needs it (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens quotes, invoices and refunds, more than the role needs, so a clinic may keep the role at none and have the office send; FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874)"
+  },
+  {
+   "role": "Legal aid officer",
+   "module": "operations",
+   "access": "write",
+   "why": "task 9735: files the General approval request (apps/server/src/modules/approvals/approval-request.service.ts:34); it also lets the member decide requests, so a clinic may leave this with the supervisor"
+  },
+  {
+   "role": "Legal aid officer",
+   "module": "expenses",
+   "access": "none",
+   "why": "no duty rated here needs it; author judgement"
+  },
+  {
+   "role": "Legal aid officer",
+   "module": "ai",
+   "access": "none",
+   "why": "author judgement: applicants' details are sensitive and no duty rated here needs it"
+  },
+  {
+   "role": "Supervising lawyer or clinic manager",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Supervising lawyer or clinic manager",
+   "module": "crm",
+   "access": "write",
+   "why": "reads and corrects any case; author judgement"
+  },
+  {
+   "role": "Supervising lawyer or clinic manager",
+   "module": "team",
+   "access": "write",
+   "why": "sets members' access; author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Grant or refuse legal aid",
+   "approverRole": "Supervising lawyer, clinic manager or the body that decides (UNVERIFIED for Trinidad and Tobago)",
+   "moneyLimit": null,
+   "product": "a General approval request can carry it (apps/server/src/modules/approvals/approval.controller.ts:49); no applicant or reason field ties it to the case"
+  },
+  {
+   "decision": "Set or waive a contribution from the client",
+   "approverRole": "Clinic manager",
+   "moneyLimit": null,
+   "product": "a contribution can be an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) with no approval step; money held for a client is open owner question OQ-ALA-R9 (docs/reconstruction/WORK-LEDGER.json:9537)"
+  },
+  {
+   "decision": "Send a legal document or letter prepared by the officer",
+   "approverRole": "Supervising lawyer",
+   "moneyLimit": null,
+   "product": "an email is sent at revenue write with no review step (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "decision": "Share an applicant's details with another agency",
+   "approverRole": "The applicant, by consent; then the clinic manager",
+   "moneyLimit": null,
+   "product": "no consent-to-share type (packages/db/prisma/schema.prisma:11502)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "contact_task."
+ ],
+ "ownedEventsNote": "contact_task.created is emitted when a follow-up task is added on an applicant (apps/server/src/modules/crm/crm.service.ts:1694); ownership is author judgement. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) belongs to whoever books the interview. The legal. prefix has a routing rule (apps/server/src/modules/flow-signal/flow-router.service.ts:75) but was found with no emitter in the certified 23-2011.00; it is not claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any registration for a legal aid officer in Trinidad and Tobago. If the post is a lawyer's, admission to practise would be a separate question; nothing is stated."
+ },
+ "productGapsNote": "0 covered (none); 7 partial (18491, 21062, L-9737, L-9736, L-9738, L-9735, L-9739); 3 missing (18493, L-9746, L-9734). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty itself or keeps the record the duty produces; physical, advising, supervising and judging acts are missing. Agrees with the certified 23-2011.00 on 18493, 18491 and 21062, and with 43-4061.00 on 9737, 9736, 9738, 9735 and 9739. Differs from 43-4061.00 (L108c1) on 9734, partial there on an email and an information sheet: missing here because explaining rules and rights is advice (LC-D64, ruled after that dossier was written). Task 9746 is not rated in L108c1. No partial row settles the open questions on public bodies, law practices or applicants' financial details.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:54:57Z",
+  "note": "one shared product survey for both G014 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
