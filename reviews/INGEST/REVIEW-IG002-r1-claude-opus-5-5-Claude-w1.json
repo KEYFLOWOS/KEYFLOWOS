@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG002-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG002",
+ "record": {
+  "file": "scope/ingest/IG002.json",
+  "sha256": "0144cb4a4a76f826f1b4374998fdd35ee1dfe5a21e76ec981ef936a61eeaef6c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-w1",
+ "reviewerSession": "w1-s1",
+ "reviewerModel": "claude-opus-5-5",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-00a1ba310a353863",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Re-read on pinned O*NET 31.0 (db_31_0_csv.zip sha256 55033fc6...): 'Industrial Painter' is listed under 47-2141.00 (job_titles.csv:29365) and 51-9124.00 (job_titles.csv:45768); in sample_of_reported_titles it appears under both, shown (Y) only for 47-2141.00 (line 5923) vs N for 51-9124.00 (line 7590). All five cited task lines match text and ID. Narrower relation and NEEDS_DOSSIER are right: two exact-title codes make it ambiguous, consistent with the LC-D69 label Painter (labels[135] of CL-GLOBAL-TITLES-D69-r5, NEEDS_DOSSIER on 47-2141.00). 47-2141.00 is not in V1-SCOPE-EXCLUSIONS. Rejecting the Antigravity draft 51-9124.00 is explained and honest."
+  },
+  {
+   "id": "PW-DISC-00a566df4ea5a2e0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Re-read: job_titles.csv:6300 (17-2072.00), :6242 (17-2071.00), :6318 (17-2072.01 'RF Engineer (Radio Frequency Engineer)') all match; sample_of_reported_titles lists the title only under 17-2072.00 (line 1306). 17-2072.00 has 20 task statements and none mentions spectrum, coverage, interference, antenna, propagation, radio or wireless (grep checked), so the duties-of-its-own reason for NEEDS_DOSSIER holds. Four cited tasks match. Narrower is right; draft 17-2072.00 CONFIRMED is honest. Not excluded for v1."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Industrial painter's queue family is 'Heavy industry and materials', which leans toward shop and production coating work where 51-9124.00 (including hand spraying, Task 12522) is closer than construction painting. The anchor 47-2141.00 is defensible (exact title, shown in O*NET for this code) and the record already says the dossier must settle the spray-line duties, so this is not a wrong code.",
+   "fix": "None in the record; the lean dossier author should weigh 51-9124.00 tasks given the family."
+  },
+  {
+   "severity": "note",
+   "text": "The queue marks Radio frequency engineer NO_EXACT_LABEL_MATCH at B018, while O*NET 31.0 has 'Radio Frequency Engineer (RF Engineer)' (only a parenthetical differs). The record's evidence is correct; the B018 crosswalk status is merely strict.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Prior file reviews/INGEST/REVIEW-IG002-r1-claude-opus-5-6.json is from the author's worker (void under LC-D74); left untouched as history.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T21:17:42Z"
+}
