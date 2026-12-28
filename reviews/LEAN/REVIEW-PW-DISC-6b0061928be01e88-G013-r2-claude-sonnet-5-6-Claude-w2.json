@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G013",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6b0061928be01e88-G013r2.json",
+  "sha256": "e0a3fe12943aa7fcddf469a2a82839ef420170484d37bbd00f7ea402668499c0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the r2 hand-off; lean_check LEAN_OK on pinned O*NET 31.0; a script matched each cited task row; every path:line cite exists on the payload's main 2dad0e9637c3. Compared r2 with r1: LS-3064 is now partial and cites the Settings > Compliance equipment form; its nav entry carries no dormant flag or hidden key, the save route is owner only, and the row states what is not held. LS-95 and 6110 text changes keep their status; the overlap check holds staff or service as stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "followups-G013r2 withdraws the drafts that repeated held work. The r1 hold is resolved.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T18:38:10Z"
+}

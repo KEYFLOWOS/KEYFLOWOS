@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1/review-G013",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5a8cd4e2daa52e61-G013r1.json",
+  "sha256": "7e80a18d808661f15c5c4cf989f8605681d3527f99a4698014acd37bcb304670"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the r2 hand-off; lean_check LEAN_OK on pinned O*NET 31.0; a script matched each cited task row; every path:line cite exists on the payload's main 2dad0e9637c3. Payload unchanged since r1 (Claude-w1, author); the earlier PASS was by a worker that later repaired the batch, so this is a full independent check.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Tool entries name file and element but no line; the rows are software_skills.csv:19531, 19536 and 19533.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Rows LS-20237 and LS-9216 still name a draft that followups-G013r2 withdraws; read them with that file.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T18:38:10Z"
+}

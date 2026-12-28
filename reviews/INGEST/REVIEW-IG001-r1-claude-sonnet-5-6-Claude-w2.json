@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG001-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG001",
+ "record": {
+  "file": "scope/ingest/IG001.json",
+  "sha256": "d04b9cfb68520830b2d072a2205f027c695a4bcb1390ec77c01e2b5d540debb2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-w2",
+ "reviewerSession": "w2-s1/review-IG001",
+ "reviewerModel": "claude-sonnet-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-006058a7e017ba14",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Checked job_titles.csv rows 13032, 13065, 11235 and 12901: business teacher titles sit at middle, secondary and postsecondary level and the label names no level. 25-2032.00 with relation narrower is a sound anchor; no exact title exists."
+  },
+  {
+   "id": "PW-DISC-007acb70620ebdbb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Network Engineer' is in job_titles.csv under 15-1241.01, 15-1244.00, 15-1299.05 and 15-1299.08; 15-1244.00 also has it as a shown reported title (sample_of_reported_titles.csv:988). Design tasks sit in 15-1241.00, so broader with its own dossier is right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-28T18:38:10Z"
+}
