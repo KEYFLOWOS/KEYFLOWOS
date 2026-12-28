@@ -101,17 +101,17 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 0,
+     "recordsAuthored": 2,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 4
+     "last7d": 6
     },
     "Claude-w1": {
-     "ledgersRecorded": 0,
+     "ledgersRecorded": 1,
      "recordsAuthored": 2,
      "attacks": 0,
      "reviews": 0,
-     "last7d": 2
+     "last7d": 3
     },
     "Claude-w2": {
      "ledgersRecorded": 1,
@@ -124,8 +124,8 @@
      "ledgersRecorded": 1,
      "recordsAuthored": 2,
      "attacks": 0,
-     "reviews": 0,
-     "last7d": 3
+     "reviews": 2,
+     "last7d": 5
     },
     "UNREGISTERED (pre-LC-D72 history)": {
      "ledgersRecorded": 0,
@@ -182,20 +182,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 465,
-   "ready": 464,
+   "units": 464,
+   "ready": 463,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 183,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 372,
+   "openBatches": 371,
    "next": [
-    "G011-LEAN-RECORD",
     "G006-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
     "G013-LEAN-REVIEW-R2-REDO2",
-    "G003-LEAN-REVIEW-R1"
+    "G003-LEAN-REVIEW-R1",
+    "G004-LEAN-REVIEW-R1"
    ]
   }
  },
@@ -3436,7 +3436,7 @@
    "review",
    "record"
   ],
-  "certificates": 1826,
+  "certificates": 1828,
   "supersedingRevisions": 921,
   "reviews": 2462,
   "holdReviews": 343,
@@ -3452,7 +3452,7 @@
    "2026-12-18": 158,
    "2026-12-21": 239,
    "2026-12-22": 129,
-   "2026-12-28": 4
+   "2026-12-28": 6
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1326,
