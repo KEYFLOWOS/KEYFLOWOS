@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "G001-LEAN-AUTHOR",
- "state": "HELD",
+ "state": "DONE",
  "worker": "Claude-w2",
  "session": "w2-s1",
  "model": "claude-sonnet-5-6",
@@ -42,6 +42,19 @@
   "by": "Claude-w2",
   "token": 1
  },
- "history": [],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+ "history": [
+  {
+   "worker": "Claude-w2",
+   "session": "w2-s1",
+   "model": "claude-sonnet-5-6",
+   "role": "AUTHOR",
+   "token": 1,
+   "sinceUtc": "2026-12-28T03:24:06Z",
+   "endUtc": "2026-12-28T04:02:28Z",
+   "end": "DONE",
+   "note": "wip/G001/r1: a85191a9 sha256 cfb33f8f06663ba9ae89ab48b15d6763d1e2d9a62553352fc5039c0acfc45633; a3812d9e sha256 20028d91f979f93b7b0677863633e3a0d13ee6785466c802972c0fd32e3a61de"
+  }
+ ],
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
+ "releasedUtc": "2026-12-28T04:02:28Z"
 }
