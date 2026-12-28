@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6b0061928be01e88-G013r2.json",
+  "sha256": "e0a3fe12943aa7fcddf469a2a82839ef420170484d37bbd00f7ea402668499c0"
+ },
+ "result": "PASS",
+ "checked": "Re-check of the r1 HOLD by the same reviewer session. sha256 of every r2 payload equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; r1 to r2 diff read whole: only the fields its revision note names changed. New or changed product cites printed from KEYFLOWOS 2dad0e9637c3 and read (equipment form, PUT assets and owner check, saved asset fields, maintenance dates coming due, booking overlap check, one contact per booking, hidden 'assets' module on the Asset Registry controller, MD-INV-EQUIPMENT-SERVER). software_skills.csv lines 19498, 19514 and 19529 read. The Nurse educator payload is byte-identical to the r1 file already passed (same sha256).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "LS-3064 is now partial with the right form, route and owner-only limit, and says what is not held. The hold is resolved. The repair is right that my r1 example of the Asset Registry should not be relied on: its server controller is grouped under the hidden 'assets' module.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T05:42:05Z"
+}
