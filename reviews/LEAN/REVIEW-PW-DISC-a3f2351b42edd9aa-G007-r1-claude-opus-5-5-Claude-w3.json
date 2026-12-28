@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerWorker": "Claude-w3",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-a3f2351b42edd9aa-G007r1.json",
+  "sha256": "b81a19ab14324bfac1780e7fd626f3e0bd518e1e8183280192ffbcd2b1fced6e"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals wip/G007/r1/HANDOFF.json and the Drive copy (downloaded, byte-equal); lean_check --onet (pinned O*NET 31.0) LEAN_OK; lane_check LANE_OK; every coreDuties statement, task type, IM importance and cited CSV line, and every tools row, compared by script with the pinned CSVs (all equal), including the anchor task list and the left-out tasks named in coreDutiesSelectionNote; every product path:line cite printed from KEYFLOWOS af6bc72dbf1e and read, with the v1 gate (packages/shared/src/v1-modules.ts); checked that the only contact-image writer (crm-import.service.ts:706, createContactFromOcr) is called by no page (its web client function has no caller), that log-communication is called only from e2e tests, that the document taxonomy has no valuation type (lines 242 and 277 are the two evaluation forms), and that the schema search for parcel, zoning, legalDescription, comparable, apprais and valuation finds only the two comments named; the 13-2023.00 task range holds 21 Core tasks and the 8 left out are as named; row statuses compared with the certified LEAN-13-2023.00-L085c3 and LEAN-13-2022.00-L240r2 (downloaded from Drive, sha256 equal to ledgers A579 and A263): the one difference named (21574 partial there, missing here, as L240r2 rates 21544) and the two label-specific rows agree with L240r2; licensing and T&T standards are UNVERIFIED and no legal fact is stated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The decision branch 'insurance: replacement cost' and 'forced sale: liquidation value' in the first journey step are general valuation practice stated without a source; they are not legal claims and do not change a status.",
+   "fix": "On a later revision, mark the basis-of-value branches as author judgement, as the scopeStatement does for the setting."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:16:38Z"
+}

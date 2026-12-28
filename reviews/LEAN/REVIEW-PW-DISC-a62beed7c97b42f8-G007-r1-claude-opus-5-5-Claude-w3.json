@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerWorker": "Claude-w3",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-a62beed7c97b42f8-G007r1.json",
+  "sha256": "bb057edf1e44b60cb9e6cca94d7d32bbae74b45a6296341ef679c288bfdf8363"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals wip/G007/r1/HANDOFF.json and the Drive copy (downloaded, byte-equal); lean_check --onet (pinned O*NET 31.0) LEAN_OK; lane_check LANE_OK; every coreDuties statement, task type, IM importance and cited CSV line, and every tools row, compared by script with the pinned CSVs (all equal), including the anchor task list and the left-out tasks named in coreDutiesSelectionNote; every product path:line cite printed from KEYFLOWOS af6bc72dbf1e and read, with the v1 gate (packages/shared/src/v1-modules.ts); the claim that the dispatch job, crew assignment and proof photo tables have no route or page was checked: the only app callers are DispatchSchemaService (no controller) and the separate continental-ops dispatch-qr store, whose module is defer-v1plus and hidden with no dispatch page; the schema search for manhole, sewer, septic, drain and traffic finds nothing; the six plan items cited are todo; row statuses compared with the certified LEAN-47-4071.00-L083c2 (downloaded from Drive, sha256 equal to ledger A590): exactly the four differences named in productGapsNote (11601, 11610, 11612, 11620 partial there, missing here), each explained under LC-D64; label-specific tasks 4872 and 23486 are copied exactly; licensing and T&T law are UNVERIFIED and no legal fact is stated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "11612 is rated missing although Settings > Compliance keeps a registered machine with one next service date (workspace-assets-and-state-panel.tsx:230, :260) and the certified anchor L083c2 rated it partial. The payload names the register and argues it keeps no service, fault or repair, citing certified 47-4051.00 task 18783 as missing; that is a defensible reading of LC-D64, so no status change.",
+   "fix": "None needed; if a later rule counts a next-service date as part of the duty's own record, revisit 11612 together with 47-4071.00."
+  },
+  {
+   "severity": "note",
+   "text": "The Crew supervisor decides approval requests with operations write (approval.controller.ts:135), while Operations is defer-v1plus in v1 (v1-modules.ts:552). The scope can still be granted, but a reader may take the role row as a visible Operations page.",
+   "fix": "On a later revision, say in roleAccessNote that operations write is used here only for the approvals route."
+  }
+ ],
+ "timestampUtc": "2026-12-28T17:16:38Z"
+}
