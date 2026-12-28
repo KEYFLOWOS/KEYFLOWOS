@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "generator": "scripts/ci/anti-monolith-dag.mjs",
   "liveGraphSnapshot": {
-    "moduleCount": 112,
+    "moduleCount": 113,
     "totalModuleEdges": 321,
     "maxSccSize": 39,
     "cyclicModuleCount": 39,
     "bidirectionalPairCount": 22,
     "forwardRefCount": 160,
-    "lakosCcd": 4494,
+    "lakosCcd": 4495,
     "circularityIndex": 0.5016
   },
   "mfasPlan": {
@@ -436,7 +436,7 @@
         "step": 47,
         "from": "crm",
         "to": "commerce",
-        "fileEdgeWeight": 6,
+        "fileEdgeWeight": 8,
         "modulesFreed": 0,
         "remainingCyclicModules": 3,
         "recommendedPattern": "SHARED_LEAF_EXTRACTION"
@@ -445,7 +445,7 @@
         "step": 48,
         "from": "crm",
         "to": "ai",
-        "fileEdgeWeight": 7,
+        "fileEdgeWeight": 9,
         "modulesFreed": 1,
         "remainingCyclicModules": 2,
         "recommendedPattern": "SHARED_LEAF_EXTRACTION"
