@@ -778,13 +778,24 @@ Rehearsed on **2026-12-13** against an ephemeral `pgvector/pgvector:pg16` databa
    - **Idempotency:** Second `prisma migrate deploy` exited 0 with `No pending migrations to apply.`
    - **Coverage spec:** `apps/server/src/schema-migration-coverage.spec.ts` passed (`4/4`).
 
+### Final V1 Rehearsal Refresh (`2026-12-28`, `origin/main@af6bc72dbf`, 57/57 Migrations + `proof:release0` MET)
+
+Re-rehearsed on **2026-12-28** at `origin/main@af6bc72dbf` (after all remaining V1 schema migrations landed, including `20261217010000_force_tenant_rls_and_strict_mode`, `20261227010000_rr_key_undoable_actions`, and `20261227020000_rr_business_cash_runway_target`) against a fresh ephemeral PostgreSQL 16.16 + `pgvector 0.6.0` database (`mig_set_b_20261228`; zero production hosts touched):
+
+1. **Pre-hold baseline & synthetic snapshot:** Applied all 25 pre-hold migrations (`0_baseline` through `20261101000000_contact_partial_identity_uniques`), then seeded the exact TTD snapshot (`users=2, businesses=2, contacts=5, products=4, invoices=3, invoice_items=3, expenses=3, warehouses=1, inventory_stocks=2`; `SUM(invoices.total) = 2153.53`, `SUM(expenses.amount) = 1635.62`, `SUM(inventory_stocks.quantity) = 200`).
+2. **Single-pass `prisma migrate deploy` (exact `scripts/deploy.sh` command):** Applied all **32 V1 hold-set + post-hold migrations** (`20261120000000_v1_hold_set` through `20261227020000_rr_business_cash_runway_target`) in one clean pass (`prisma migrate status`: **57/57 migrations applied**, `Database schema is up to date!`; second `prisma migrate deploy`: idempotent `No pending migrations to apply.`).
+3. **Zero drift & V1 column verification:**
+   - All 9 table row counts, decimal sums (`2153.53`, `1635.62`), stock quantity (`200`), and all 5 contact emails 100% identical post-migration.
+   - `invoices.total`, `expenses.amount`, and `products.price` verified `NUMERIC(18,4)`; `businesses.vat_number` (`text`) and `businesses.cash_runway_target_months` (`double precision`) verified via round-trip update/read (`123456-TT`, `6`); `key_undoable_actions` table live; `contacts.search_vector` populated `5/5`; PostgreSQL Row-Level Security **enabled AND forced (`FORCE ROW LEVEL SECURITY`) on 360/360** public tenant tables.
+4. **Server migration coverage & Release 0 exit proof on the migrated snapshot (`mig_set_b_20261228`):**
+   - `apps/server/src/schema-migration-coverage.spec.ts`: **4/4 PASS**.
+   - `apps/server/src/core/config/release0-proof-coverage.spec.ts`: **19/19 PASS**.
+   - `proof:release0` / `run-manifests.mjs` at exact head `af6bc72dbf`: **39/39 Release 0 manifests SATISFIED**, `vitest exit 0`, `0` unexplained skips, `0` missing suites (31/39 in the full single-pass run + 8/8 (`530/530` tests) immediately re-verified for the 8 manifests whose 900s report-age window elapsed on the 2-core devbox; CI `Proof Manifests & Release 0` job on `af6bc72dbf` also passed `MET` in 6m51s).
+
 ### Single Production Migration Deploy Procedure (Step 8 — Owner Approval Only)
 
 When the owner authorizes production deploy via **GitHub Actions → Deploy production → Approve and deploy** (D-239/D-240):
 
 1. `scripts/deploy.sh` takes and verifies a pre-migration `pg_dump` backup automatically.
-2. `scripts/deploy.sh` runs `prisma migrate deploy` inside the new API container before routing traffic, applying the exact rehearsed 22-migration V1 hold set in one pass.
+2. `scripts/deploy.sh` runs `prisma migrate deploy` inside the new API container before routing traffic, applying the exact rehearsed 32-migration V1 hold + post-hold set (up to 57/57 applied) in one pass.
 3. No manual SQL or separate migration step is required on the production VPS.
-
-
-
