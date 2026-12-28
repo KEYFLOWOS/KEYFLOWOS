@@ -392,6 +392,8 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(@edge-runtime/vm@3.2.0)(@opentelemetry/api@1.9.1)(@types/node@25.9.3)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@6.4.6(@types/node@25.9.3)(jiti@2.6.1)(terser@5.51.4)(tsx@4.21.0))
 
+  apps/stream-hub: {}
+
   apps/voice-agent:
     dependencies:
       '@keyflow/db':

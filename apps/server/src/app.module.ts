@@ -12,6 +12,7 @@ import { BusinessEventInterceptor } from './modules/business-events/business-eve
 import { EvidenceModule } from './modules/evidence/evidence.module';
 import { TaskAssignmentModule } from './modules/task-assignments/task-assignment.module';
 import { EventStreamModule } from './modules/event-stream/event-stream.module';
+import { StreamHubBridgeModule } from './modules/stream-hub-bridge/stream-hub-bridge.module';
 import { ApprovalModule } from './modules/approvals/approval.module';
 import { ContentOpsModule } from './modules/content-ops/content-ops.module';
 import { ContentModule } from './modules/content/content.module';
@@ -145,6 +146,7 @@ import { McpGovernanceModule } from './modules/mcp-governance/mcp-governance.mod
     EvidenceModule,
     TaskAssignmentModule,
     EventStreamModule,
+    StreamHubBridgeModule,
     ApprovalModule,
     ContentOpsModule,
     ContentModule,

@@ -213,6 +213,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/social",
   "/app/social/oauth/[platform]/callback",
   "/app/store",
+  "/app/streams",
   "/app/structure",
   "/app/templates",
   "/app/temporal-flow",

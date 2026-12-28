@@ -296,6 +296,7 @@ const MODULE_TABLE: Record<string, { modules: string[]; cite: string[] }> = {
   "/app/settings/compliance": { modules: ["settings"], cite: ["unscoped:modules/communications/omnichannel.controller.ts#GET consent", "hub:settings"] },
   "/app/settings/developers": { modules: ["settings"], cite: [SRV("api-keys/api-keys.controller.ts", "GET ")] },
   "/app/key-connect": { modules: ["settings"], cite: ["unscoped:core/connectors/connector.controller.ts#GET businesses/:businessId/dashboard", "hub:settings"] },
+  "/app/streams": { modules: ["settings"], cite: [SRV("stream-hub-bridge/stream-hub-bridge.controller.ts", "GET businesses/:businessId/status")] },
   "/app/templates": { modules: ["settings"], cite: ["unscoped:modules/templates/templates.controller.ts#GET templates", "hub:settings"] },
   "/app/trash": { modules: ["settings"], cite: ["hub:settings", "service-check:modules/trash/trash.controller.ts#GET "] },
   // KEY

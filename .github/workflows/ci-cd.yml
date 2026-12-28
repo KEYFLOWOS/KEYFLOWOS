@@ -1181,6 +1181,11 @@ jobs:
       - name: Run packages/db tests
         run: pnpm --filter @keyflow/db test:unit
 
+      - name: Run apps/stream-hub tests
+        run: |
+          pnpm --filter @keyflow/stream-hub build
+          pnpm --filter @keyflow/stream-hub test:unit
+
       - name: Upload web shard report
         uses: actions/upload-artifact@v7
         with:
