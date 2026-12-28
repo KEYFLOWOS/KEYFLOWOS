@@ -402,23 +402,23 @@
  },
  "units": [
   {
-   "id": "G014-LEAN-RECORD",
+   "id": "G007-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
    "role": "RECORD",
-   "batch": "G014",
+   "batch": "G007",
    "ids": [
-    "PW-DISC-9088251ae18e3fc5",
-    "PW-DISC-613c1ab10b04010d"
+    "PW-DISC-a62beed7c97b42f8",
+    "PW-DISC-a3f2351b42edd9aa"
    ],
    "titles": [
-    "Telecommunications provisioning specialist",
-    "Legal aid officer"
+    "Sewer maintenance worker",
+    "Real estate valuer"
    ],
    "revision": 1,
    "status": "READY",
    "dependsOn": [
-    "G014-LEAN-REVIEW-R1"
+    "G007-LEAN-REVIEW-R1"
    ],
    "why": "every label PASS on the current payload (LC-D52a one independent review)",
    "eligibility": {
@@ -427,8 +427,8 @@
    "rank": [
     0,
     1,
-    13,
-    "G014-LEAN-RECORD"
+    9,
+    "G007-LEAN-RECORD"
    ],
    "queuePosition": 1
   },
@@ -594,38 +594,6 @@
    "queuePosition": 6
   },
   {
-   "id": "G007-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G007",
-   "ids": [
-    "PW-DISC-a62beed7c97b42f8",
-    "PW-DISC-a3f2351b42edd9aa"
-   ],
-   "titles": [
-    "Sewer maintenance worker",
-    "Real estate valuer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G007-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    9,
-    "G007-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 7
-  },
-  {
    "id": "G008-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -655,7 +623,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 7
   },
   {
    "id": "G009-LEAN-REVIEW-R1",
@@ -687,7 +655,7 @@
     11,
     "G009-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 8
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -718,6 +686,38 @@
     1,
     12,
     "G010-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 9
+  },
+  {
+   "id": "G014-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G014",
+   "ids": [
+    "PW-DISC-9088251ae18e3fc5",
+    "PW-DISC-613c1ab10b04010d"
+   ],
+   "titles": [
+    "Telecommunications provisioning specialist",
+    "Legal aid officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G014-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    13,
+    "G014-LEAN-REVIEW-R1"
    ],
    "queuePosition": 10
   },
