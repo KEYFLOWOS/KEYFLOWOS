@@ -1,0 +1,328 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G001",
+ "authorBatch": "G001",
+ "authorSession": "w2-s1",
+ "occupationId": "PW-DISC-a3812d9ec69a1aa4",
+ "title": "Pharmacy counter assistant",
+ "globalLabel": {
+  "id": "PW-DISC-a3812d9ec69a1aa4",
+  "title": "Pharmacy counter assistant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); first admitted ledgers/CL-ADMIT-20261207-A003-r1.json"
+ },
+ "anchorOnetCodes": [
+  "31-9095.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 61.2,
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json relevanceTier and relevanceScore"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (tools/fetch_onet31.sh, archive sha256 55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd); row numbers are file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1, read-only; every line number below is from that commit"
+ },
+ "scopeStatement": "The front-of-shop counter role in a retail pharmacy, working under a pharmacist. It shares many tasks with O*NET Pharmacy Aides (31-9095.00, certified separately as LEAN 31-9095.00) and differs in centring on over-the-counter sales and advice. Claims (task 2058) are left to that dossier. No prescription, dispensing or medicine record is proposed (D-395).",
+ "coreDuties": [
+  {
+   "anchor": "31-9095.00",
+   "id": "2046",
+   "duty": "Answer telephone inquiries, referring callers to pharmacist when necessary.",
+   "taskType": "Core",
+   "importance": 4.75,
+   "rows": [
+    "task_statements.csv:10293",
+    "task_ratings.csv:89667"
+   ]
+  },
+  {
+   "anchor": "31-9095.00",
+   "id": "2045",
+   "duty": "Accept prescriptions for filling, gathering and processing necessary information.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:10298",
+    "task_ratings.csv:89712"
+   ]
+  },
+  {
+   "anchor": "31-9095.00",
+   "id": "2052",
+   "duty": "Operate cash register to process cash or credit sales.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:10295",
+    "task_ratings.csv:89685"
+   ]
+  },
+  {
+   "anchor": "31-9095.00",
+   "id": "18704",
+   "duty": "Receive, store, and inventory pharmaceutical supplies or medications, check for out-of-date medications, and notify pharmacist when inventory levels are low.",
+   "taskType": "Core",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:10297",
+    "task_ratings.csv:89703"
+   ]
+  },
+  {
+   "anchor": "31-9095.00",
+   "id": "2053",
+   "duty": "Restock storage areas, replenishing items on shelves.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:10302",
+    "task_ratings.csv:89748"
+   ]
+  },
+  {
+   "anchor": "31-9095.00",
+   "id": "2048",
+   "duty": "Greet customers and help them locate merchandise.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:10303",
+    "task_ratings.csv:89757"
+   ]
+  },
+  {
+   "anchor": "31-9095.00",
+   "id": "2049",
+   "duty": "Unpack, sort, count, and label incoming merchandise, including items requiring special handling or refrigeration.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:10304",
+    "task_ratings.csv:89766"
+   ]
+  },
+  {
+   "id": "L1",
+   "labelSpecific": true,
+   "duty": "Sell over-the-counter medicines and give customers information on symptoms and products, under the supervision of a pharmacist.",
+   "source": "nidirect (Northern Ireland government), Careers in pharmacy, pharmacy/dispensing assistants (https://www.nidirect.gov.uk/articles/careers-pharmacy), read 2026-12-27",
+   "rows": [
+    "https://www.nidirect.gov.uk/articles/careers-pharmacy"
+   ]
+  },
+  {
+   "id": "L2",
+   "labelSpecific": true,
+   "duty": "Check that patients understand dosage instructions.",
+   "source": "UK National Careers Service, pharmacy assistant profile, day-to-day tasks (https://nationalcareers.service.gov.uk/job-profiles/pharmacy-assistant), read 2026-12-27",
+   "rows": [
+    "https://nationalcareers.service.gov.uk/job-profiles/pharmacy-assistant"
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:24634"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:24635"
+  },
+  {
+   "category": "Office suite software",
+   "example": "Microsoft Office software",
+   "row": "software_skills.csv:24636"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:24637"
+  }
+ ],
+ "records": [
+  {
+   "name": "Counter sale",
+   "fields": [
+    "items, quantities and prices",
+    "payment method and reference",
+    "cashier",
+    "date and time",
+    "amount tendered and change"
+   ],
+   "basis": "task 2052, L1; product: Invoice and payments, Payment.recordedBy (packages/db/prisma/schema.prisma:3719); no tendered or change field"
+  },
+  {
+   "name": "Product and stock record",
+   "fields": [
+    "name, price and SKU",
+    "stock per location",
+    "reorder level",
+    "batch and expiry",
+    "pharmacist-only sale flag"
+   ],
+   "basis": "tasks 18704, 2053, 2048, 2049; product: Product (packages/db/prisma/schema.prisma:3488-3497) and InventoryStock (packages/db/prisma/schema.prisma:5889-5901) hold no batch, expiry or sale restriction"
+  },
+  {
+   "name": "Message for the pharmacist",
+   "fields": [
+    "caller or customer",
+    "time",
+    "question referred",
+    "returned yes or no"
+   ],
+   "basis": "task 2046, L1; medicine details are not recorded (D-395)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Greet the customer and find the item",
+   "duty": "2048"
+  },
+  {
+   "step": "Answer a product question or refer it",
+   "duty": "L1",
+   "decision": {
+    "question": "Does the request need the pharmacist (a medicine question beyond product information, or a prescription item)?",
+    "branches": [
+     "Yes: call the pharmacist; the assistant does not advise",
+     "No: give product information and continue the sale"
+    ]
+   }
+  },
+  {
+   "step": "Accept a prescription and pass it to the pharmacist",
+   "duty": "2045"
+  },
+  {
+   "step": "At hand-over, confirm the customer understands the dosage instructions, referring questions",
+   "duty": "L2"
+  },
+  {
+   "step": "Take payment and record the sale",
+   "duty": "2052"
+  },
+  {
+   "step": "Between customers, receive deliveries, check dates and restock",
+   "duty": "18704",
+   "decision": {
+    "question": "Is an item out of date or below its reorder level?",
+    "branches": [
+     "Yes: set it aside or note it and tell the pharmacist",
+     "No: put it on the shelf"
+    ]
+   }
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago rules on who may sell which medicines, supervision by a pharmacist, and any registration of counter staff were not checked against a primary source in this session, so nothing is stated. The UK and Northern Ireland sources describe the job there, not T&T law."
+ },
+ "productGaps": [
+  {
+   "duty": "2046",
+   "status": "partial",
+   "product": "the caller can be looked up in contacts (apps/server/src/modules/crm/crm.controller.ts:521-524) and a message left as a contact task (apps/server/src/modules/crm/crm.controller.ts:1289-1293) or note (apps/server/src/modules/crm/crm.controller.ts:1053-1056). Not held: a message for a caller who is not a contact; the AI phone receptionist is deferred by the v1 gate (packages/shared/src/v1-modules.ts:864-873)",
+   "followUp": "L009 draft FU-ATLAS-PHONE-MESSAGE, referenced. Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, BUILD-MAP-001.md:1401)"
+  },
+  {
+   "duty": "2045",
+   "status": "missing",
+   "product": "no object for a prescription or a dispensing queue exists, by ruling",
+   "followUp": "Not drafted: what a pharmacy front office may hold is open owner question OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489). No prescription or dispensing feature is proposed. Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, BUILD-MAP-001.md:1401)"
+  },
+  {
+   "duty": "2052",
+   "status": "partial",
+   "product": "a counter sale can be an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922) with its payment recorded (apps/server/src/modules/commerce/commerce.controller.ts:2027-2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:864). Not held: a one-step till (quick sale and store checkout are not offered to a new business, packages/shared/src/v1-modules.ts:356-372, D-263), cash tendered and change, and a drawer count",
+   "followUp": "L001 drafts FU-ATLAS-COUNTER-CHECKOUT and FU-ATLAS-CASH-UP, referenced"
+  },
+  {
+   "duty": "18704",
+   "status": "partial",
+   "product": "stock is entered with Add Stock Record (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/server/src/modules/marketplace/marketplace.controller.ts:189-191) and expired stock removed with the reason Damaged/Expired (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:621-623). Not held: batch and expiry on stock (packages/db/prisma/schema.prisma:5889-5901), or a message to the pharmacist when stock is low",
+   "followUp": "Planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576), referenced. Controlled-drug register: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, BUILD-MAP-001.md:1401)"
+  },
+  {
+   "duty": "2053",
+   "status": "partial",
+   "product": "stock moves between locations by transfer (apps/server/src/modules/marketplace/marketplace.controller.ts:634-636) with a movement history (apps/server/src/modules/marketplace/marketplace.controller.ts:613); the Free plan allows one location (apps/server/src/modules/subscriptions/plans.ts:364). Not held: shelf or bin position (Warehouse, packages/db/prisma/schema.prisma:5866-5876)",
+   "followUp": "L031 draft FU-ATLAS-PARTS-CATALOG (bin location), referenced"
+  },
+  {
+   "duty": "2048",
+   "status": "partial",
+   "product": "product names and prices are readable at revenue read (apps/server/src/modules/commerce/commerce.controller.ts:344-346) and stock on the Inventory page (apps/web/src/lib/nav-config.ts:223). Not held: where an item sits in the shop",
+   "followUp": "L031 draft FU-ATLAS-PARTS-CATALOG, referenced"
+  },
+  {
+   "duty": "2049",
+   "status": "partial",
+   "product": "counted stock is entered singly or by spreadsheet import (apps/server/src/modules/marketplace/marketplace.controller.ts:189-191, 663-665). Not held: label printing, a storage condition such as refrigerate, and batch and expiry at receipt (packages/db/prisma/schema.prisma:3488-3497, 5889-5901)",
+   "followUp": "L005 draft FU-ATLAS-PRICE-LABELS and planned MD-INV-BATCH-EXPIRY-SERVER, referenced"
+  },
+  {
+   "duty": "L1",
+   "status": "partial",
+   "product": "the sale and the product list are held as for 2052 and 2048 (apps/server/src/modules/commerce/commerce.controller.ts:344-346, 915-922). Not held: a flag that an item may be sold only with the pharmacist, or a record that a question was referred (Product, packages/db/prisma/schema.prisma:3488-3497)",
+   "followUp": "Draft FU-ATLAS-SALE-RESTRICTION: a product flag that prompts a supervisor check at sale, holding no medicine history"
+  },
+  {
+   "duty": "L2",
+   "status": "missing",
+   "product": "nothing in the product holds dosage instructions or a confirmation that they were explained, by ruling",
+   "followUp": "Not drafted: the instructions live in the dispensing system. Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, BUILD-MAP-001.md:1401)"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Pharmacy counter assistant",
+   "module": "revenue",
+   "access": "write",
+   "why": "counter invoices and payments (task 2052); revenue write also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2231-2233), more than the role needs"
+  },
+  {
+   "role": "Pharmacy counter assistant",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock receipt, adjustments and transfers (tasks 18704, 2053, 2049; apps/server/src/modules/marketplace/marketplace.controller.ts:189-191, 621-623, 634-636)"
+  },
+  {
+   "role": "Pharmacy counter assistant",
+   "module": "crm",
+   "access": "write",
+   "why": "messages for the pharmacist (task 2046), service notes only (D-395)"
+  },
+  {
+   "role": "Pharmacy counter assistant",
+   "module": "ai",
+   "access": "none",
+   "why": "keeps KEY chat away from customer content while the D-395 note rule is open; author judgement"
+  }
+ ],
+ "approvals": [
+  {
+   "decision": "Sell a medicine that needs the pharmacist, or answer a question about a medicine",
+   "approverRole": "Pharmacist",
+   "moneyLimit": null
+  },
+  {
+   "decision": "Refund a counter sale",
+   "approverRole": "Pharmacist in charge or owner",
+   "moneyLimit": null
+  }
+ ],
+ "approvalsNote": "Author judgement. The product has no approval step on a refund (apps/server/src/modules/commerce/commerce.controller.ts:2231-2233).",
+ "ownedEvents": [
+  "invoice."
+ ],
+ "ownedEventsNote": "invoice.created is emitted on main (apps/server/src/modules/commerce/commerce.service.ts:1214); ownership is author judgement, shared with the pharmacist.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No T&T source checked (see ttNote)."
+ }
+}

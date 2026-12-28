@@ -8197,10 +8197,10 @@
    "openBatches": 365,
    "next": [
     "G012-LEAN-RECORD",
+    "G001-LEAN-REVIEW-R2",
     "G011-LEAN-REVIEW-R1",
     "G002-LEAN-REVIEW-R1-REDO2",
-    "IG001-INGEST-REVIEW-R1",
-    "IG002-INGEST-REVIEW-R1"
+    "IG001-INGEST-REVIEW-R1"
    ]
   }
  },
