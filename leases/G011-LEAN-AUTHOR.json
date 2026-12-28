@@ -13,10 +13,26 @@
  "expiresUtc": "2026-12-28T07:24:34Z",
  "ttlMin": 240,
  "handoff": {
-  "branchPaths": [],
+  "branchPaths": [
+   {
+    "path": "wip/G011/r1/HANDOFF.json",
+    "sha256AtHandoff": "053e8074a1971b801354962c4e0e5ec3a556118d4dd13e65edb4853656dec89c"
+   },
+   {
+    "path": "wip/G011/r1/LEAN-PW-DISC-9364b087b54be753-G011r1.json",
+    "sha256AtHandoff": "f5a04241837e265e66f9d9e369b994352c8e830448d4ee86db96b6bbcc21465d"
+   },
+   {
+    "path": "wip/G011/r1/LEAN-PW-DISC-9a5ddf451d364207-G011r1.json",
+    "sha256AtHandoff": "95c6458f5e8831ad03b25540b7c4890b6134be7d96a533d737a3601888acf534"
+   }
+  ],
   "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "driveFolder": "Claude/Claude-Gauss/",
+  "note": "READY for review",
+  "atUtc": "2026-12-28T03:41:17Z",
+  "by": "Claude-Gauss",
+  "token": 1
  },
  "history": [],
  "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
