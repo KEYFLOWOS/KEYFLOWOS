@@ -1,14 +1,18 @@
 LEAN GLOBAL-LABEL DOSSIER - INDEPENDENT REVIEW, batch {{BATCH}} revision r{{REV}}  (required reviewer session: {{REQUIRED_SESSION}})
 Authority: LC-D52a one independent review (authoring/LEAN_BRIEF.md, Reviewer), LC-D69a, LC-D72.
-Who may hold it: not the author or repairer of any revision of {{BATCH}}; a different model from the author where possible;
-for r2 only the reviewer session that reviewed r1 (the queue enforces both; atlas_state refuses LEAN_SELF_REVIEW).
+Who may hold it: not the WORKER (LC-D74: session root or registry entry) of the author or repairer of any revision of
+{{BATCH}}; a different model from the author where possible; for r2 only the reviewer session that reviewed r1, unless
+that reviewer also repaired the batch (then any other independent worker). The queue enforces both; a review by the
+author's or repairer's worker never counts, and atlas_state refuses LEAN_SELF_REVIEW / LC_D74_SAME_WORKER.
 Inputs: {{WIP}}/HANDOFF.json (payload files and sha256; Drive copies with receipts). Verify every sha256 first; stop on a mismatch.
 Check, and only this: (a) every O*NET fact against the pinned 31.0 CSVs; (b) duties, journey and records true to the work
 of THIS global label (not only its anchor code); (c) every product-gap row against the cited code on main (status right,
 no gap missed for a core duty; v1 visibility gate); (d) role access, approvals, owned events, licensing plausible and
 not invented as fact. Run python3 tools/lean_check.py --onet <csv dir> <payload> (LEAN_OK) and tools/lane_check.py.
 HOLD only for a wrong O*NET fact, a wrong gap status, a missed gap for a core duty, or an invented legal/licensing claim;
-anything else is a note. Write reviews/LEAN/REVIEW-<id>-{{BATCH}}-{{MODEL}}.json per label:
+anything else is a note. Write reviews/LEAN/REVIEW-<id>-{{BATCH}}-r{{REV}}-{{MODEL}}-{{WORKER}}.json per label - NEW files
+named for your worker and this round (LC-D74 r2); never edit, replace or delete another review file (void and round-1
+reviews stay as history; tools/review_history.py --check refuses REVIEW_HISTORY_ALTERED / REVIEW_NAME):
  {schema "peopleworks.atlas.lean-review.v1", reviewerSession "{{SESSION}}", reviewerModel "{{MODEL}}", payload {file, sha256},
   result PASS|HOLD, findings [{severity, text, fix}], timestampUtc}
 Commit the review files, push with tools/sync_push.sh, release --done. You never record the ledger.

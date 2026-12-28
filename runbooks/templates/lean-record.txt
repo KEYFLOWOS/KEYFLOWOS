@@ -10,8 +10,13 @@ Preconditions (refuse to record if any fails): every label has a PASS review on 
     recorderSession "{{SESSION}}", timestampUtc (now), authority (LC-D52a; LC-D69a; LC-D72), batch "{{BATCH}}",
     exactIdList, leanCertified [{id, title, program "LC-D52a", authorSession, authorBatch "{{BATCH}}", payload {file, sha256,
     driveFileId, receiptSha256}, leanCheck "LEAN_OK", review {session, model, result "PASS", file, sha256, branchPath}}],
-    counts, baseline {before, after, denominator 2211}, truthBoundaries. Every session you name must belong to a
-    registered worker (atlas_state LC_D72_UNREGISTERED_SESSION otherwise).
+    counts, baseline {before {leanCertified}, after {leanCertified}, denominator 2211}, truthBoundaries. A lean-only ledger
+    declares NO "combined" (unlike the A627 model): combined is the breadth count, which a lean ledger never changes, and
+    test sandboxes that rewind history would replay it to a different number (COUNT_DISAGREES). Every session you name
+    must belong to a registered worker (atlas_state LC_D72_UNREGISTERED_SESSION otherwise), and LC-D74: recorder,
+    author and reviewer are three different WORKERS (different session roots and registry entries; LC_D74_SAME_WORKER).
+    The author and the repairer of every revision count as authors: atlas_state reads them from the batch's hand-offs
+    (wip/{{BATCH}}/r*/HANDOFF.json), so a reviewer or recorder who repaired the batch fails LC_D74_SAME_WORKER (LC-D74 r2).
  3. Upload the ledger to {{DRIVE}}, read back, receipt; copy byte-exact to ledgers/; append {file, sha256, driveId} to
     ledgers/MANIFEST.json order (last). python3 tools/atlas_state.py -> errors 0, the labels in leanCertifiedIds.
  4. KF_WORKER={{WORKER}} tools/sync_push.sh  (a lost race is renumbered by tools/ledger_seq.py resolve-rebase: then

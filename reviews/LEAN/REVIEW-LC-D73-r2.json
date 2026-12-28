@@ -1,0 +1,36 @@
+{
+ "reviewId": "REVIEW-LC-D73-r2",
+ "reviewer": "independent review agent (not the builder)",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "c4c66dbe1bff26c5407dfd7d5daab6e0cae2e8d5cb9caa8f23394f5ba7b64bcb",
+ "base": "origin/atlas-coordination af0ad60 (unmoved; applied cleanly)",
+ "result": "HOLD",
+ "delta": {"priorReview": "REVIEW-LC-D73-r1", "r1Findings": {
+   "live-branch-tests-break-on-first-recheck": "PASS case fixed; the same failure class remains after HOLD + repair (finding 1)",
+   "same-model-rereview-overwrites-void-review": "fixed",
+   "sync-push-destroys-uncommitted-edits": "fixed (tests fail on r1 sync_push.py, pass on r2)",
+   "ledger-gate-blind-to-repairer": "fixed (G013 repairer-as-reviewer gives LC_D73_SAME_WORKER)",
+   "merge-commit-linearised-as-revert": "fixed (test fails on r1, passes on r2)"
+  }},
+ "findings": [
+  {"severity": "CRITICAL", "tag": "[CRITICAL]",
+   "text": "A normal HOLD-and-repair flow breaks prepush for every worker. On a copy of the branch: Claude-w2 HOLDs IG001 r1, Claude-w3 files revision 2 with revision1Author* set; ingest --check and review_history --check pass, derived files regenerated, then tests/test_lc_d73.py fails 2 of 36: test_audit_file_lists_every_affected_unit (ingestRepairsByAuthor 39 != 38) and test_overwrite_removal_and_foreign_names_refused (builds a revision-1 review against the now revision-2 record: INGEST_REVIEW_SHAPE). Cause 1: tools/independence_audit.py sets repairByAuthor = revision == 2, so the audit also reports w3's repair as the author's. Fix: derive repairByAuthor from the repairer's worker; make the ReviewHistory test independent of live records (pinned revision or synthetic data); add a HOLD+repair-by-another-worker branch-level test. A HOLD alone or a PASS alone is fine."},
+  {"severity": "HIGH", "tag": "[REGRESSION]",
+   "text": "tools/review_history.py requires every new file in reviews/LEAN to match REVIEW-<id>-<batch>-r<k>-<model>-<Claude-handle>.json. Reproduced: REVIEW-LC-D73-r1.json (patch review) and REVIEW-GALIAS-r6.json (alias-map review; atlas_state requires it under reviews/LEAN) both fail REVIEW_NAME. LC-D72's patch reviews landed there with the patch, so committing this patch's own reviews, any later patch/correction review or a new GALIAS map review blocks prepush and CI. repin-review-history does not solve later files. Fix: apply the naming rule only to dossier/ingest reviews, or explicitly allow the patch, correction and GALIAS forms (no overwrite), and test them."}
+ ],
+ "backlog": [
+  "revision-1 author of a repaired ingest record is declared, not checked against git history: acceptable backlog (needs a false declaration in a committed record; the r2 re-check is still limited to the round-1 reviewer)",
+  "review_history globs skip dotfiles and subdirectories; a ledger could name reviews/LEAN/.x.json unchecked",
+  "only pre-LC-D73 reviews are immutable; a later review file can still be rewritten under its own name (not sha-pinned)",
+  "repin-review-history pins whatever is on disk, including altered or misnamed files; have it refuse changes to already pinned entries",
+  "sync_push: a commit made locally while prepush runs would be pushed unchecked; compare HEAD before and after prepush"
+ ],
+ "verified": [
+  "r1 failure cases reproduced or exercised as listed in delta",
+  "backlog items: critical depth finding judged before the independence filter; repair keeps the revision-1 author as an author; builder's full e2e log present (not rerun by reviewer)",
+  "Claude-w2 PASS re-review of IG001: REVIEWED, test_lc_d73 36/36; overwriting a pinned review gives REVIEW_HISTORY_ALTERED",
+  "sync_push: reset --keep only, linear rebase, no force push; dirty and merge checks",
+  "no existing gate removed from prepush"
+ ],
+ "prepush": "PREPUSH_OK (full, patched tree as delivered, includes tests/test_lc_d73.py)"
+}

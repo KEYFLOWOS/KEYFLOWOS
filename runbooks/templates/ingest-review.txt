@@ -1,7 +1,10 @@
 INGEST CLASSIFICATION - INDEPENDENT REVIEW, pair {{BATCH}} revision r{{REV}}  (required reviewer session: {{REQUIRED_SESSION}})
-Authority: LC-D72j, LC-D69g (one independent map review: author, reviewer and recorder are three sessions), LC-D70b.
-Who may hold it: never the author or repairer of {{RECORD}}; for r2 only the reviewer session of r1 (the queue enforces
-both; tools/ingest.py --check refuses INGEST_SELF_REVIEW and INGEST_SAME_REVIEWER).
+Authority: LC-D72j, LC-D69g (one independent map review: author, reviewer and recorder are three WORKERS), LC-D70b, LC-D74.
+Who may hold it: never the author's or repairer's WORKER (LC-D74: no session root and no registry entry of theirs, whatever
+the sub-session label); for r2 only the reviewer session of an independent r1 review (a void r1 review fixes nobody).
+A revision 2 may come from the author or from another worker (repair.revision1AuthorSession keeps the original author):
+the re-check reviewer is independent of BOTH, and the audit names the repairer's worker (LC-D74 r3).
+The queue enforces both; tools/ingest.py counts no other review and --check refuses INGEST_SELF_REVIEW / INGEST_SAME_REVIEWER.
 Labels: {{IDS}} ({{TITLES}})
  1. sha256sum {{RECORD}}: you review exactly that sha256. python3 tools/ingest.py --check -> INGEST_OK.
  2. Check, and only this, against the pinned O*NET 31.0 files (tools/fetch_onet31.sh), never from memory: (a) each onetCode
@@ -9,7 +12,9 @@ Labels: {{IDS}} ({{TITLES}})
     proposedMethod follows LC-D69g/LC-D70b: ALIAS only for exact/narrower with no duties of its own and a certified
     code; NEEDS_DOSSIER otherwise; NEEDS_REVIEW for an LC-D66a-alias-only or v1-excluded code; (d) the draft candidate
     verdict is honest. HOLD for a wrong code, relation or method; anything else is a note.
- 3. Write {{INGEST_REVIEW_DIR}}/REVIEW-{{BATCH}}-r{{REV}}-{{MODEL}}.json:
+ 3. Write {{INGEST_REVIEW_DIR}}/REVIEW-{{BATCH}}-r{{REV}}-{{MODEL}}-{{WORKER}}.json - a NEW file named for your worker and this
+    round (LC-D74 r2). Never edit, replace or delete another review file, even one of the same model: void reviews stay
+    on the branch as history (tools/review_history.py --check refuses REVIEW_HISTORY_ALTERED / REVIEW_NAME):
      {schema "peopleworks.atlas.ingest-review.v1", unit "{{UNIT}}", ingestBatch "{{BATCH}}",
       record {file "{{RECORD}}", sha256 "<step 1>", revision {{REV}}}, reviewerWorker "{{WORKER}}",
       reviewerSession "{{SESSION}}", reviewerModel "{{MODEL}}", result PASS|HOLD,

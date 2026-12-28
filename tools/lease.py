@@ -39,6 +39,11 @@ Rules
     shows the current hash of each file derived from the branch, and --check only requires the files of a lease that is
     not DONE to exist, plus the payload hashes that a READY wip/<batch>/r<N>/HANDOFF.json itself declares.
   - A DONE unit is never claimed again.
+  - LC-D74: a live lease whose holder is no longer eligible for the unit (two incompatible roles in its batch by worker
+    identity) does not block: an eligible worker's claim takes it over (INELIGIBLE_TAKEN_OVER, history kept) and the
+    holder cannot renew it (HOLDER_INELIGIBLE). heartbeat works while your own commits wait for tools/sync_push.sh: it
+    is committed and pushed from a temporary worktree of origin (your checkout is untouched). handoff folds unpushed
+    commits that touch only the hand-off paths back in (the unit brief used to say "commit wip/, then handoff").
 Env: KF_ROOT (repository root), KF_NOW (fixed UTC time, tests), KF_BRANCH (default atlas-coordination), KF_REGEN=0
 (skip regenerating derived state after a change; tests)."""
 import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
@@ -171,6 +176,18 @@ def _eligible(root, unit, worker, session, model):
     return work_queue.eligibility(unit, worker, session, model, root=root)
 
 
+def _holder_ineligible(root, unit):
+    """LC-D74: (True, reason) when the live holder of unit is no longer eligible for it (work_queue rules)."""
+    try:
+        import work_queue  # noqa: E402
+    except ImportError:
+        return False, ""
+    try:
+        return work_queue.lease_holder_ineligible(unit, root=root)
+    except Exception:  # noqa: BLE001  (a partial sandbox without the queue inputs: never a takeover)
+        return False, ""
+
+
 def claim(unit, worker, session, model=None, ttl=DEFAULT_TTL, root=None, at=None, check_eligible=True):
     """(ok, msg, token). Pure file operation on root; cas_commit wraps it for the branch."""
     at = at or now()
@@ -188,12 +205,18 @@ def claim(unit, worker, session, model=None, ttl=DEFAULT_TTL, root=None, at=None
             return False, f"UNIT_DONE {unit}: finished by {cur.get('worker')} (token {cur.get('token')})", None
         cur = dict(cur, state="RELEASED")  # a mutex is never DONE: an old `release --done` must not brick recording
         repaired = " (repaired a mutex left DONE: SEQ-* is never DONE)"
+    taken_inelig = ""
     if live(cur, at):
+        bad, why_bad = _holder_ineligible(root, unit) if check_eligible and not special(unit) else (False, "")
         if cur.get("worker") == worker and cur.get("session") == session:
+            if bad:
+                return False, f"HOLDER_INELIGIBLE {unit}: you may no longer hold it ({why_bad}); release it", None
             cur["heartbeatUtc"], cur["expiresUtc"], cur["ttlMin"] = at, plus(at, ttl), int(ttl)
             save(cur, root)
             return True, f"RENEWED {unit} {worker} until {cur['expiresUtc']} token {cur['token']}", cur["token"]
-        return False, f"LEASE_HELD {unit} by {cur.get('worker')} session {cur.get('session')} until {cur.get('expiresUtc')}", None
+        if not bad:
+            return False, f"LEASE_HELD {unit} by {cur.get('worker')} session {cur.get('session')} until {cur.get('expiresUtc')}", None
+        taken_inelig = why_bad  # LC-D74: the holder now holds incompatible roles in this batch; an eligible worker takes over
     if check_eligible:
         ok, why = _eligible(root, unit, worker, session, model)
         if not ok:
@@ -201,7 +224,9 @@ def claim(unit, worker, session, model=None, ttl=DEFAULT_TTL, root=None, at=None
     hist = list((cur or {}).get("history") or [])
     if cur and cur.get("state") == "HELD":
         hist.append({"worker": cur.get("worker"), "session": cur.get("session"), "model": cur.get("model"), "role": cur.get("role"),
-                     "token": cur.get("token"), "sinceUtc": cur.get("sinceUtc"), "endUtc": at, "end": "EXPIRED_TAKEN_OVER"})
+                     "token": cur.get("token"), "sinceUtc": cur.get("sinceUtc"), "endUtc": at,
+                     "end": "INELIGIBLE_TAKEN_OVER" if taken_inelig else "EXPIRED_TAKEN_OVER",
+                     **({"why": taken_inelig} if taken_inelig else {})})
     token = max(int((cur or {}).get("fencing") or 0), int((cur or {}).get("token") or 0)) + 1
     role = unit_role(unit)
     d = {"schema": SCHEMA, "unit": unit, "state": "HELD", "worker": worker, "session": session, "model": model, "role": role,
@@ -209,7 +234,8 @@ def claim(unit, worker, session, model=None, ttl=DEFAULT_TTL, root=None, at=None
          "handoff": (cur or {}).get("handoff") or {"branchPaths": [], "driveFiles": [], "note": "", "atUtc": None},
          "history": hist, "rule": RULE}
     save(d, root)
-    took = " (took over an expired lease; resume from its handoff)" if cur and cur.get("state") == "HELD" else ""
+    took = ((f" (took over a lease whose holder is no longer eligible under LC-D74: {taken_inelig})" if taken_inelig else
+             " (took over an expired lease; resume from its handoff)") if cur and cur.get("state") == "HELD" else "")
     return True, f"CLAIMED {unit} {worker} until {d['expiresUtc']} token {token}{took}{repaired}", token
 
 
@@ -511,11 +537,13 @@ def cas_commit(root, apply_fn, msg, paths=(), tries=5, hook=None, keep=(), worke
     return ok, out
 
 
-def _cas_loop(root, apply_fn, msg, paths, tries, hook, snap, branch):
+def _cas_loop(root, apply_fn, msg, paths, tries, hook, snap, branch, detached=False):
     last = ""
     for n in range(1, tries + 1):
         if git(root, "fetch", "-q", "origin", branch, check=False).returncode != 0:
             return False, f"FETCH_FAILED origin {branch}"
+        if detached:  # a private worktree (cas_commit_isolated): always start from the newest origin
+            git(root, "reset", "-q", "--hard", f"origin/{branch}")
         head, up = git(root, "rev-parse", "HEAD").stdout.strip(), git(root, "rev-parse", f"origin/{branch}").stdout.strip()
         if head != up and git(root, "merge-base", "--is-ancestor", "HEAD", f"origin/{branch}", check=False).returncode != 0:
             return False, "UNPUSHED_LOCAL_COMMITS: push your own commits first (tools/sync_push.sh), then retry"
@@ -553,10 +581,69 @@ def _cas_loop(root, apply_fn, msg, paths, tries, hook, snap, branch):
     return False, f"PUSH_GAVE_UP after {tries} tries: {last}"
 
 
+def _branch():
+    return os.environ.get("KF_BRANCH", "atlas-coordination")
+
+
+def _local_work_waiting(root):
+    """True when the checkout has commits not on origin or tracked changes (a review waiting for its push)."""
+    b = _branch()
+    git(root, "fetch", "-q", "origin", b, check=False)
+    ahead = git(root, "rev-list", "--count", f"origin/{b}..HEAD", check=False).stdout.strip()
+    dirty = git(root, "status", "--porcelain", "--untracked-files=no", check=False).stdout.strip()
+    return (ahead not in ("", "0")) or bool(dirty)
+
+
+def cas_commit_isolated(root, make_apply, msg, paths=(), worker=None, tries=5):
+    """cas_commit in a temporary detached worktree of origin/<branch> (LC-D74): the caller's checkout, its unpushed
+    commits and its working tree are never touched. make_apply(worktree_root) returns the apply function."""
+    b = _branch()
+    if git(root, "fetch", "-q", "origin", b, check=False).returncode != 0:
+        return False, f"FETCH_FAILED origin {b}"
+    gd = git(root, "rev-parse", "--absolute-git-dir", check=False).stdout.strip()
+    wt = os.path.join(gd, f"kf-lease-wt-{os.getpid()}")
+    shutil.rmtree(wt, ignore_errors=True)
+    git(root, "worktree", "prune", check=False)
+    r = git(root, "worktree", "add", "-q", "--detach", wt, f"origin/{b}", check=False)
+    if r.returncode != 0:
+        return False, f"WORKTREE_FAILED: {r.stderr.strip()[:200]}"
+    try:
+        trailer = f"\n\nAtlas-Worker: {worker or os.environ.get('KF_WORKER') or 'unknown'}"
+        ok, out = _cas_loop(wt, make_apply(wt), msg + "\n\nLC-D72 lease change from a temporary worktree (LC-D74: your "
+                            "unpushed commits stay as they are)" + trailer, paths, tries, None, {}, b, detached=True)
+    finally:
+        git(root, "worktree", "remove", "--force", wt, check=False)
+        shutil.rmtree(wt, ignore_errors=True)
+        git(root, "worktree", "prune", check=False)
+    return ok, out + (" (from a temporary worktree; your checkout and unpushed commits are untouched)" if ok else "")
+
+
+def absorb_wip_commits(root, wip):
+    """The unit brief used to say 'commit wip/, then lease.py handoff', but cas_commit refuses unpushed commits
+    (UNPUSHED_LOCAL_COMMITS). LC-D74: when every unpushed commit touches only the hand-off paths, they are undone with
+    git reset --soft (the files stay, staged, in the working tree) and handoff commits them itself. Returns a note."""
+    b = _branch()
+    if git(root, "fetch", "-q", "origin", b, check=False).returncode != 0:
+        return ""
+    base = git(root, "merge-base", "HEAD", f"origin/{b}", check=False).stdout.strip()
+    head = git(root, "rev-parse", "HEAD").stdout.strip()
+    if not base or base == head:
+        return ""
+    files = [f for f in git(root, "diff", "--name-only", base, "HEAD").stdout.split() if f]
+    if not files or not all(any(f == w or f.startswith(w + "/") for w in wip) for f in files):
+        return ""
+    n = git(root, "rev-list", "--count", f"{base}..HEAD").stdout.strip()
+    git(root, "reset", "-q", "--soft", base)
+    return f" (absorbed {n} unpushed commit(s) of your hand-off files: handoff commits wip/ itself)"
+
+
 def main(argv):
     def opt(k, many=False, default=None):
         vals = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == k]
         return vals if many else (vals[-1] if vals else default)
+    if "--help" in argv or "-h" in argv:
+        print(__doc__)
+        return 0
     if "--check" in argv:
         errs = check()
         print("LEASES_PROBLEMS\n" + "\n".join(errs) if errs else f"LEASES_OK {len(load_all())} lease file(s)")
@@ -601,10 +688,17 @@ def main(argv):
     if "--no-push" in argv:
         ok, msg = actions[cmd]()
         msg += " (LOCAL ONLY: not in force until pushed)"
+    elif cmd == "heartbeat" and _local_work_waiting(ROOT):
+        # LC-D74: a reviewer whose review commit is still waiting to win a push race keeps its lease alive: the heartbeat
+        # is committed and pushed from a temporary worktree on origin, leaving the checkout and its commits untouched
+        ok, msg = cas_commit_isolated(ROOT, lambda r: (lambda: heartbeat(unit, wk, tok, ttl, root=r)),
+                                      f"LC-D72c lease {cmd} {unit} by {wk}", paths=[f"leases/{unit}.json"], worker=wk)
     else:
         wip = [p.rstrip("/") for p in (opt("--path", True) if cmd == "handoff" else []) if p.startswith("wip/")]
+        absorbed = absorb_wip_commits(ROOT, wip) if wip else ""
         ok, msg = cas_commit(ROOT, actions[cmd], f"LC-D72c lease {cmd} {unit} by {wk}", paths=[f"leases/{unit}.json"] + wip,
                              keep=wip, worker=wk)
+        msg += absorbed
     print(msg)
     return 0 if ok else 1
 

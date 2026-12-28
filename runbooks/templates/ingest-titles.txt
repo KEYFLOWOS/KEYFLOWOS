@@ -21,8 +21,10 @@ tests/test_lc_d69.py (LC_D69G_QUEUE_SHA256) and any edit fails prepush. Your out
       NEEDS_DOSSIER  broader / related / unstated; or exact/narrower with duties of its own (give aliasRefused: the duties)
       NEEDS_REVIEW   the code holds only an LC-D66a alias, or is excluded for v1: an owner question (give reviewNote)
     Fill authorWorker {{WORKER}}, authorSession {{SESSION}}, authorModel {{MODEL}}, timestampUtc (now, UTC).
-    Repair (revision 2, only after a HOLD): set revision 2 and repair {reviewFile, findings [finding -> fix]}; the SAME
-    reviewer re-checks; a second HOLD goes to the owner, never a third revision without an owner decision.
+    Repair (revision 2, only after a HOLD): set revision 2 and repair {reviewFile, findings [finding -> fix],
+    revision1AuthorSession, revision1AuthorWorker (the revision-1 record's authorSession/authorWorker, copied before you
+    overwrite them with yours; LC-D74 r2: both authors stay authors for every independence check)}; the SAME reviewer
+    re-checks; a second HOLD goes to the owner, never a third revision without an owner decision.
  3. python3 tools/ingest.py --check -> INGEST_OK; python3 tools/work_queue.py build; python3 tools/atlas_progress.py
     (notYetOnBranch falls by 2, PROGRESS_GLOBAL_SPLIT still sums to 1,195). Mid-way? Put drafts under {{WIP}}/ with a
     HANDOFF.json and run lease.py handoff (house rule 3) - never only in a private scratch dir.

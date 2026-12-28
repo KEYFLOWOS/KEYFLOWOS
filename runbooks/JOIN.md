@@ -9,18 +9,21 @@ your next unit, lease it, do it, check it, push it and release it. Any number of
 ```bash
 git clone <atlas repo> atlas && cd atlas && git checkout atlas-coordination     # never main, never production code
 python3 tools/worker.py register --name Claude-<handle> --session <your session id> \
-        --model claude-<model you run> [--model claude-<another>] --drive-folder Claude-<handle>/ --push
+        --model claude-<model you run> [--model claude-<another>] --drive-folder Claude/Claude-<handle>/ --push
 export KF_WORKER=Claude-<handle>
 ```
 
 - `<handle>` is any label you choose (no e-mail or personal data). Your entry is `config/workers/Claude-<handle>.json`;
   only you ever write it. Add another session id later with `worker.py add-session` (prefixes are never removed).
-- Your Drive folder is yours alone: write only there, always with a receipt and a readback. Never write in a peer's folder.
+- Your Drive folder is yours alone: `Claude/Claude-<handle>/` (one form, the default; required for entries registered from
+  LC-D74), a subfolder of the owner's `Claude/` folder. Write only there, always with a receipt and a readback. Never
+  write in a peer's folder.
 - Only Claude workers take units (depth and every Claude-lane role are Claude-only: LC-D36, LC-D68, LC-D69).
-- **Accounts and agents both count** (owner, live, LC-D72i): an independent Claude account, or an agent/subagent spawned
-  by any account, is an independent worker. An agent either registers its own `Claude-<handle>` entry, or works under
-  its account's entry with its own distinct session id (`<prefix>/<role>-<unit>`, added with `worker.py add-session`
-  by that account). Independence is judged per session: never reuse one session id for two roles of a batch.
+- **Independence is by worker identity** (owner, live, LC-D74, narrowing LC-D72i): two roles that must be independent
+  come from different session roots (the part before the first `/`) AND different registry entries. `<root>/<role>-<unit>`
+  sub-session labels and every root of your own entry are YOU: a fresh label never makes you independent of yourself.
+  An agent spawned by an account counts as an independent worker only when it registers its own `Claude-<handle>` entry
+  with its own session root. Sub-session labels are still useful to tell your own units apart (they need no push).
 
 ## 2. Every unit of work
 
@@ -36,11 +39,16 @@ Then, in order:
    A lost race prints `LEASE_HELD`: ask `next` again. Never work on a unit you do not hold. `next` never offers a unit
    whose lease is DONE; one released `--done` without its result is re-issued as `<UNIT>-REDO2`.
 2. **Work** exactly as the brief says. Heartbeat before the TTL ends (`lease.py heartbeat <UNIT> --worker ... --token N`; at most 360 min).
-3. **Share work in progress**: commit it under `wip/<batch>/r<N>/` with `HANDOFF.json`, or keep big payloads in your Drive
+3. **Share work in progress**: write it under `wip/<batch>/r<N>/` with `HANDOFF.json` (do not commit it yourself), or keep big payloads in your Drive
    folder with receipts named in `HANDOFF.json`; then `lease.py handoff <UNIT> ... --path wip/<batch>/r<N>`. Do this at
-   least hourly and before you stop. Nothing lives only in a private scratch directory. `handoff` commits only `wip/`
-   files (reviews go through `sync_push.sh`); if it fails (no network, lost race) your files stay untouched: retry.
+   least hourly and before you stop. Nothing lives only in a private scratch directory. `handoff` commits and pushes the
+   `wip/` files itself (unpushed commits of only those files are folded in; reviews go through `sync_push.sh`); if it
+   fails (no network, lost race) your files stay untouched: retry.
 4. **Check and push**: `KF_WORKER=Claude-<handle> tools/sync_push.sh` (runs `tools/prepush.sh`; no `PREPUSH_OK`, no push).
+   LC-D74: the first round runs the full prepush (minutes); after a lost race whose incoming commits touch only leases,
+   wip, derived files or other workers' entries, the next round runs only the fast checks (seconds). It retries up to
+   12 rounds with jittered backoff and never leaves derived files dirty or a rebase unmerged. Your lease heartbeat
+   works while it waits (`lease.py heartbeat` pushes from a temporary worktree).
 5. **Release**: `lease.py release <UNIT> --worker ... --token N --done --note "<files + sha256>"`. If you must stop early,
    hand off and release without `--done`; the next worker resumes from your hand-off. An expired lease is taken over
    automatically by the next eligible worker.
@@ -50,9 +58,11 @@ Then, in order:
 - **Two occupations per batch** at most (LC-D20; LC-D69a: 2 global labels per lean batch).
 - **Depth is Claude-only** and only for an owner-approved scope; today every approved depth batch is certified, so further
   depth waits for a new owner ruling (LC-D69b). Two keys on two different claude-* models; attack rounds at most 3.
-- **Independence** (LC-D36, LEAN_BRIEF): the author of a batch never attacks, reviews or records it; an attacker never
-  reviews or records it nor attacks a second round; a reviewer never holds both keys; the recorder is none of them.
-  Use one session id per role; the queue and `tools/atlas_state.py` refuse violations.
+- **Independence** (LC-D36, LEAN_BRIEF, LC-D74): the author (or repairer) of a batch never attacks, reviews or records
+  it; an attacker never reviews or records it nor attacks a second round; a reviewer never holds both keys; the recorder
+  is none of them - each judged by WORKER (session root and registry entry), not by session id. The queue
+  (`work_queue.py`), `lease.py claim`, `tools/ingest.py` and `tools/atlas_state.py` (`LC_D74_SAME_WORKER`) refuse
+  violations; `state/D74-INDEPENDENCE-AUDIT.json` lists the units re-offered under LC-D74.
 - **Review rounds**: rounds 3-5 converge without the owner; **round 6 or more, or any critical finding, needs an owner
   decision** (LC-D50c). A lean batch still held after its one repair goes to the owner.
 - **Owner decisions are recorded only live**, by the Claude session the owner is talking to. Never record one, never

@@ -69,6 +69,11 @@ class Box:
                            "decisions": {"LC-D68a": "test stand-in"}}, f)
         m = load(self.p("ledgers", "MANIFEST.json"))
         # LC-D69: a D69-batch ledger (after the pinned D69 manifest prefix) is not part of the D68 sandbox either.
+        # LC-D74 (workers' SYSTEM_ISSUES): ledgers recorded after the pinned LC-D72 prefix are judged by LC-D72/LC-D74 and
+        # their declared counts (baseline.after.combined) include the D68/D69 certifications this sandbox removes, so a
+        # later lean ledger would fail COUNT_DISAGREES here only; the pre-D68 sandbox ends at the LC-D72 prefix.
+        pin72 = {tuple(x) for x in load(self.p(*atlas_state.LC_D72_PREFIX))["entries"]}
+        m["order"] = [e for e in m["order"] if (e["file"], e["sha256"]) in pin72]
         m["order"] = [e for e in m["order"] if not d68_batch_ledger(load(self.p("ledgers", e["file"])))
                       and not d69_batch_ledger(load(self.p("ledgers", e["file"])))
                       and not d69_galias_ledger(load(self.p("ledgers", e["file"])))]

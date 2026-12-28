@@ -559,6 +559,12 @@ def cmd_sync(args):
             "C00:CURRENCY-TELEMETRY": sha256_bytes(render_c00_live_block().encode("utf-8")),
         },
     }
+    try:  # LC-D74: keep updatedUtc when nothing else changed, so the derived files converge (prepush) and two workers'
+        prev = json.load(open(STATE_PATH, encoding="utf-8"))  # identical regenerations never conflict on this file
+        if {k: v for k, v in prev.items() if k != "updatedUtc"} == {k: v for k, v in st.items() if k != "updatedUtc"}:
+            st["updatedUtc"] = prev.get("updatedUtc") or st["updatedUtc"]
+    except (OSError, ValueError):
+        pass
     open(STATE_PATH, "w", encoding="utf-8").write(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
     print(f"LC SYNC OK: updated C02={ch_c02}, C07={ch_c07}, C00={ch_c00}; latestDecision={st['watermarks']['latestOwnerDecision']}; pendingDeltas={st['watermarks']['deltaQueuePending']}")
     return 0

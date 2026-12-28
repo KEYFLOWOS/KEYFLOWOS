@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.review-rename-note.v1",
+ "fromAlias": "LC-D73",
+ "toAlias": "LC-D74",
+ "status": "RENAME_NOTE (no verdict of its own: the mapped reviews carry theirs; r3 PASS)",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261228-D74-r1.json",
+ "note": "this patch was renamed LC-D74 at rebase because LC-D73 was taken by a live owner decision recorded by Claude-Gauss",
+ "detail": "The independence + push-contention patch was reviewed as LC-D73 (REVIEW-LC-D73-r1 HOLD, r2 HOLD, r3 PASS on d73-r3.patch, base af0ad60). While it was in review, Claude-Gauss recorded a genuine live owner decision as decisions/CL-OWNER-DECISION-20261228-D73-r1.json (LC-D73, LC-D73a: 11 alias-of-an-alias titles get their own lean dossiers), which stands unchanged. At the rebase onto a90468b the patch's decision became CL-OWNER-DECISION-20261228-D74-r1 (LC-D74, LC-D74a-d) with the same verbatim owner answer and timestamp. The three review files below are kept byte for byte under their original names; in them, LC-D73 and LC-D73a-d mean this patch's LC-D74 and LC-D74a-d, never Claude-Gauss's LC-D73a.",
+ "reviews": [
+  {
+   "file": "reviews/LEAN/REVIEW-LC-D73-r1.json",
+   "sha256": "089a5b5bf5df6a7b67fdb849f684ef419d97af37f614c42f652b7b2c2f93523b",
+   "result": "HOLD"
+  },
+  {
+   "file": "reviews/LEAN/REVIEW-LC-D73-r2.json",
+   "sha256": "97a67b5e8691aaefdf140f757e2db0b6f2001926ffe568910beb57937ae93cbf",
+   "result": "HOLD"
+  },
+  {
+   "file": "reviews/LEAN/REVIEW-LC-D73-r3.json",
+   "sha256": "1d428442a9aca64ac501c6a4a5cbeac69c010c4b229dc1038ada09c853830230",
+   "result": "PASS"
+  }
+ ]
+}

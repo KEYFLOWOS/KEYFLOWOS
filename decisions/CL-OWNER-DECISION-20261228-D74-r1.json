@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D74",
+ "decisionId": "CL-OWNER-DECISION-20261228-D74-r1",
+ "timestampUtc": "2026-12-28T05:50:00Z",
+ "timestampNote": "timestampUtc is the owner's choice of about 01:50 America/Port_of_Spain on 2026-12-28 (05:50Z; tools/atlas_state.py and tools/ingest.py LC_D74_FROM).",
+ "recordedBy": "Claude (the coordinator account), from a live session with the owner: the owner chose the answer below live on a choice card in that session (not an unattended run); the LC-D74 build agent of that live session wrote this file from the coordinator's verbatim record",
+ "renameNote": "Reviewed as LC-D73 (reviews/LEAN/REVIEW-LC-D73-r1/r2/r3.json, mapped by reviews/LEAN/REVIEW-LC-D74-RENAME-NOTE.json). Renumbered LC-D74 at rebase because LC-D73 was taken meanwhile by a genuine live owner decision recorded by Claude-Gauss (decisions/CL-OWNER-DECISION-20261228-D73-r1.json, LC-D73a: 11 alias-of-an-alias titles get their own lean dossiers), which stands unchanged. The owner's question, verbatim answer and timestamp below are unchanged.",
+ "channel": "live, in the Claude lane conversation (choice card)",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-28 ~01:50 America/Port_of_Spain (live, choice card)",
+   "timeUtc": "2026-12-28T05:50:00Z",
+   "question": "Your other Claude account (Claude-Gauss) sorted all 719 missing titles, then checked its own sorting under different labels in the same session. Nothing is counted yet. How should the independent check work from now on?",
+   "verbatim": "Different worker must check (Recommended)",
+   "answerDescription": "Re-check Gauss's 360 sorted batches with other workers; block same-account self-review."
+  }
+ ],
+ "facts": "Claude-Gauss (config/workers/Claude-Gauss.json: one session prefix session_017o9EBfcDqyJSyU383iT3Ka, one model claude-opus-5-6) authored all 360 scope/ingest/IG*.json records, wrote all 398 reviews/INGEST/* reviews (r1 and r2) and the 38 repairs, each under '<prefix>/<role>-<unit>' sub-session labels. The LC-D72 checks judged independence per full session id, so they allowed it. Nothing from it was recorded or counted (no ledger after the LC-D72 MANIFEST prefix).",
+ "decision": "Independence by worker identity: two roles that must be independent come from different session roots and different registered workers; Claude-Gauss's ingest reviews are void for recording and its 360 batches are re-checked by other workers; same-account self-review is blocked.",
+ "decisions": {
+  "LC-D74a": "Independence by WORKER IDENTITY (narrows LC-D72i). For every pair of roles that must be independent - author (and repairer) vs attacker, reviewers, recorder and repair re-review; reviewer key 1 vs key 2; attacker vs reviewers and recorder; recorder vs all; ingest author vs ingest reviewer vs recorder; lean author vs reviewer vs recorder; map author vs map reviewer vs recorder - the two sessions must have DIFFERENT session roots (the part before the first '/'), and if both roots belong to the same registered worker entry (config/workers/<name>.json) the pair is refused. '<root>/<role>-<unit>' sub-session labels of one root are one worker; two roots of one entry are one worker. An agent spawned by an account counts as independent only when it is registered under its own Claude-<handle> entry with its own session root.",
+  "LC-D74b": "The existing Claude-Gauss ingest reviews (398 files in reviews/INGEST, r1 and r2) are invalid for recording: tools/ingest.py counts a review only from a worker independent of the record's author, whatever its date, so all 360 pairs are CLASSIFIED again and tools/work_queue.py re-offers IG<nnn>-INGEST-REVIEW-R1/-R2 units (re-issued as -REDO<n> where Gauss's review lease is DONE) to workers other than Claude-Gauss. Gauss's 360 authored records stay authored. The 38 repairs made by the author after its own HOLD (revision 2) are re-reviewed by a different worker; a void round-1 review fixes no re-check reviewer. A review dated from LC-D74 by the author's worker fails tools/ingest.py --check (INGEST_SELF_REVIEW).",
+  "LC-D74c": "Lean G batches (G001-G013 checked, state/D74-INDEPENDENCE-AUDIT.json): a review counts only from a worker independent of every author and repair session of the batch; where the round-1 reviewer also repaired the batch (G013: Claude-Gauss reviewed round 1, repaired it, then claimed its round-2 review) the re-check goes to another independent worker, and a live lease held by a worker who is no longer eligible under these rules does not block an eligible worker (tools/lease.py claim takes it over, INELIGIBLE_TAKEN_OVER, history kept).",
+  "LC-D74d": "Gate from LC-D74 on, by the manifest-prefix pattern: the MANIFEST before LC-D74 is pinned in scope/LC-D74-MANIFEST-PREFIX.json (sha256 in tools/atlas_state.py; D74_PREFIX_MISMATCH, D74_PREFIX_FILE_ALTERED); every later ledger must be dated from LC-D74 (LC_D74_BACKDATED) and every two different roles of one entry or map block must come from independent workers (LC_D74_SAME_WORKER). No earlier ledger or record is invalidated."
+ },
+ "designByCoordinator": [
+  "The rule lives in one function, tools/worker.py independent(); tools/work_queue.py (eligibility), tools/lease.py (claim, takeover), tools/ingest.py (review counting, --check) and tools/atlas_state.py (ledger gate) all call it",
+  "Ingest reviews are judged by worker identity whatever their date, because no ingest record was ever recorded (the LC-D72j path has no ledger), so nothing counted is invalidated",
+  "Push contention (workers' SYSTEM_ISSUES, same build): tools/sync_push.sh drops its own regenerate-only commits and strips derived files from its local commits before each pull, never leaves derived files dirty or unmerged, re-runs only the fast checks after a lost race when the incoming commits touch only leases/, wip/, derived files or other workers' registry entries (cached prepush keyed on the tree of every other file), retries more rounds with jittered backoff; lease heartbeat works from a temporary worktree while a review commit waits; prepush runs the slow test files in parallel (at most nproc); tools/lc_sync.py keeps updatedUtc when nothing else changed so the derived files converge",
+  "work_queue next rotates among the top eligible units of the best stage per worker (fewer LEASE_HELD races)"
+ ],
+ "notChanged": [
+  "Every counting rule of tools/atlas_state.py and every LC-D36 two-key, attack, review-round and recording rule; one independent review per lean dossier (LC-D52a); one map review per ingest pair (LC-D69g)",
+  "Ledgers, records and reviews before LC-D74 that were judged valid stay valid (prefix pin); the ingest reviews are not deleted (git keeps them as history), they count for nothing",
+  "Depth stays closed beyond the owner-approved scopes; denominators unchanged (1,195 global labels)"
+ ],
+ "workerName": "Claude"
+}

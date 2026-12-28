@@ -313,11 +313,11 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
 ## 21. Open multi-worker dossier system (owner decision LC-D72, 2026-12-27)
 
 1. **Any number of Claude workers** - independent Claude accounts and agents of any account alike (owner, live,
-   LC-D72i; independence is judged per session). A Claude account or agent joins by itself: it registers its own entry
+   LC-D72i, narrowed by LC-D74: independence is judged by worker identity, see 21.8). A Claude account or agent joins by itself: it registers its own entry
    (`config/workers/Claude-<handle>.json`, `tools/worker.py`), reads `runbooks/JOIN.md`, and takes work from
    `tools/work_queue.py next`. Nothing depends on one session, the coordinator included.
 2. **Queue.** `state/WORK-QUEUE.json` is derived from the branch: every remaining unit, its priority (finish before
-   start, then the owner's order), dependencies and who may not take it (section 20 independence, per session).
+   start, then the owner's order), dependencies and who may not take it (section 20 independence, by worker, 21.8).
 3. **Leases.** One file per unit in `leases/`; claim, heartbeat, hand off, release with `tools/lease.py`. TTL at most
    6 hours, expiry means any eligible worker may take over, fencing tokens only grow, and the git push is the
    compare-and-swap (this supersedes the `CLAIM ... until` ACK of 11.1 for queue units; batch locks stay as they are).
@@ -342,3 +342,13 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
    belong to a registered worker (`LC_D72_*` in `tools/atlas_state.py`); earlier history is not judged by it.
 7. **Unchanged.** Owner-only items (section 7), live-only owner decisions, two-key and round rules (section 20), depth
    closed beyond owner-approved scopes, 2 occupations per batch.
+8. **Independence by worker identity (owner decision LC-D74, 2026-12-28 live).** Every two roles that must be independent
+   (author/repairer vs attacker, reviewers, recorder; reviewer key 1 vs key 2; attacker vs reviewers and recorder; ingest
+   and map author vs reviewer vs recorder) come from different session roots (the part before the first `/`) and, when
+   both roots are registered, different registry entries (`tools/worker.py independent`). Sub-session labels of one
+   root, and two roots of one entry, are one worker; an agent is independent of its account only under its own
+   `Claude-<handle>` entry and session root. Enforced by `tools/work_queue.py` (eligibility, re-offers), `tools/lease.py`
+   (claim; a lease held by a worker no longer eligible may be taken over), `tools/ingest.py` (a review by the author's
+   worker never counts; the Claude-Gauss ingest reviews are void and re-offered) and `tools/atlas_state.py`
+   (`LC_D74_*`, MANIFEST prefix pinned in `scope/LC-D74-MANIFEST-PREFIX.json`; earlier ledgers and records stay valid).
+   `state/D74-INDEPENDENCE-AUDIT.json` lists every affected unit.

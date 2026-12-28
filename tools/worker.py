@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """worker.py - LC-D72a: the open worker registry for the dossier programme (any number of independent Claude accounts).
 
-A worker is one independent Claude account, or an agent/session family of any account (owner, live, LC-D72i: accounts
-and agents both count; independence is judged per session): a name `Claude-<handle>`, the claude-* models it runs,
+A worker is one independent Claude account, or an agent of any account registered under its own entry (owner, live,
+LC-D72i, narrowed by LC-D74: independence is judged by worker identity - session root and registry entry - not per
+session id; see independent()): a name `Claude-<handle>`, the claude-* models it runs,
 the session-id prefixes its sessions use, and its own Drive folder. Registration needs no coordinator: a worker commits
 its OWN entry file and pushes it. A worker never edits another worker's entry.
 
@@ -12,7 +13,7 @@ Files
 
 usage
   python3 tools/worker.py register --name Claude-<handle> --session <your session id> --model claude-<model> \
-         [--model ...] [--drive-folder Claude-<handle>/] [--note TEXT] [--push]
+         [--model ...] [--drive-folder Claude/Claude-<handle>/] [--note TEXT] [--push]   (default and only form from LC-D74)
   python3 tools/worker.py heartbeat --name NAME [--session S] [--push]          (KF_WORKER must equal NAME)
   python3 tools/worker.py add-session --name NAME --session S [--push]       append-only: prefixes are never removed
   python3 tools/worker.py retire --name NAME [--push]
@@ -22,6 +23,7 @@ usage
   python3 tools/worker.py whois SESSION                                       the worker a session id belongs to
   python3 tools/worker.py build                                               rewrite config/WORKERS.json
   python3 tools/worker.py --check [--check-diff BASE]                         WORKERS_OK or the problems (CI, prepush)
+  python3 tools/worker.py --help | -h                                         this text (also after any command)
 
 Rules (checked by --check and, for ledgers from LC-D72, by tools/atlas_state.py LC_D72_*)
   - name: Claude-<handle> (2-40 of A-Z a-z 0-9 _ -). The legacy entries Claude (the coordinator account's sessions),
@@ -39,6 +41,13 @@ Rules (checked by --check and, for ledgers from LC-D72, by tools/atlas_state.py 
     every account with push access the same powers. These checks make a peer edit visible and refused by prepush/CI
     unless someone deliberately mislabels it; the owner, not the tooling, is the final authority.
   - no e-mail addresses or other personal data: a handle is any label the worker chooses.
+  - driveFolder: one form, Claude/Claude-<handle>/ (the worker's own subfolder of the owner's Claude/ Drive folder);
+    required for entries registered from LC-D74 (WORKER_DRIVE_FOLDER); earlier entries keep what they registered.
+  - LC-D74 (owner, live 2026-12-28): independence is by WORKER IDENTITY (independent()): roles that must be independent
+    come from different session roots (the part before the first '/') and different entries. Sub-session labels of one
+    root ('<root>/<role>-<unit>') and two roots of one entry are the same worker, so a fresh session id of your own is
+    never independent of you. An agent you spawn is independent of you only when it registers its own Claude-<handle>
+    entry with its own session root.
 Env: KF_ROOT (repository root, tests), KF_NOW (fixed UTC time, tests)."""
 import datetime, glob, hashlib, json, os, re, subprocess, sys
 
@@ -65,6 +74,13 @@ NAME_RX = re.compile(r"^Claude-[A-Za-z0-9][A-Za-z0-9_-]{1,39}$")
 LEGACY = {"Claude": "claude", "ChatGPT": "chatgpt", "Antigravity": "antigravity"}
 KINDS = ("claude", "chatgpt", "antigravity")
 EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+LC_D74_FROM = "2026-12-28T05:50:00Z"   # LC-D74: one Drive folder form for entries registered from it
+
+
+def drive_form(name):
+    return f"Claude/{name}/"
+
+
 FIELDS = ("schema", "name", "kind", "legacy", "models", "sessionPrefixes", "driveFolder", "registeredUtc", "heartbeatUtc",
           "status", "lastWriter")
 
@@ -125,6 +141,37 @@ def whois(session, workers=None, root=None):
     return best[1] if best else None
 
 
+def session_root(session):
+    """The root of a session id: the part before the first '/' (LC-D74). 'S/review-G001' and 'S/author-G002' share root S."""
+    return str(session or "").strip().split("/", 1)[0].casefold()
+
+
+def independent(a, b, workers=None, root=None):
+    """LC-D74 (owner, live 2026-12-28): two roles that must be independent come from DIFFERENT session roots AND, when
+    both roots belong to registered worker entries, from DIFFERENT entries. Sub-session labels ('<root>/<role>-<unit>')
+    of one root, and two roots of one entry (one account), are the same worker. An agent counts as independent only
+    under its own Claude-<handle> entry with its own session root. Returns (ok, reason); reason is '' when ok.
+    Empty sessions are not judged here (the callers require them)."""
+    if not (isinstance(a, str) and a.strip() and isinstance(b, str) and b.strip()):
+        return True, ""
+    ra, rb = session_root(a), session_root(b)
+    if ra == rb:
+        return False, f"SAME_SESSION_ROOT {ra}"
+    ws = workers if workers is not None else load_all(root)
+    ea, eb = whois(a.strip().split("/", 1)[0], ws), whois(b.strip().split("/", 1)[0], ws)
+    if ea and eb and ea.get("name") == eb.get("name"):
+        return False, f"SAME_WORKER {ea.get('name')} ({ra}, {rb})"
+    return True, ""
+
+
+def worker_of(session, workers=None, root=None):
+    """The registered worker name of a session (by its root), else 'root:<root>' so unregistered roots stay distinct."""
+    if not isinstance(session, str) or not session.strip():
+        return None
+    e = whois(session.strip().split("/", 1)[0], workers if workers is not None else load_all(root))
+    return e.get("name") if e else "root:" + session_root(session)
+
+
 def is_claude(e):
     return bool(e) and e.get("kind") == "claude" and all(str(m).startswith("claude-") for m in e.get("models") or [])
 
@@ -170,6 +217,8 @@ def entry_errors(fname, e, all_entries):
             datetime.datetime.strptime(str(e.get(k)), FMT)
         except ValueError:
             errs.append(f"WORKER_TIME {fname}: {k} must be UTC {FMT}")
+    if not legacy and str(e.get("registeredUtc") or "") >= LC_D74_FROM and e.get("driveFolder") != drive_form(name):
+        errs.append(f"WORKER_DRIVE_FOLDER {fname}: driveFolder must be {drive_form(name)} (one form from LC-D74)")
     if EMAIL_RX.search(json.dumps(e)):
         errs.append(f"WORKER_PERSONAL_DATA {fname}: no e-mail addresses in the registry")
     if not isinstance(e.get("sessionPrefixes"), list) or not all(isinstance(p, str) and p and "/" not in p for p in e.get("sessionPrefixes") or []):
@@ -316,7 +365,7 @@ def register(name, session, models, drive=None, note=None, root=None, caller=Non
         return False, "WORKER_PREFIXES: give the bare session id (no '/'); role sessions are '<session>/<role>-<unit>'"
     t = now()
     e = {"schema": SCHEMA, "name": name, "kind": "claude", "legacy": False, "models": models, "sessionPrefixes": ps,
-         "driveFolder": drive or f"{name}/", "registeredUtc": t, "heartbeatUtc": t, "status": "active", "lastWriter": name,
+         "driveFolder": drive or drive_form(name), "registeredUtc": t, "heartbeatUtc": t, "status": "active", "lastWriter": name,
          "registeredBySession": session or name, "note": note or ""}
     errs = entry_errors(f"config/workers/{name}.json", e, dict(entries, **{name: e}))
     if errs:
@@ -365,6 +414,9 @@ def main(argv):
     def opt(k, many=False):
         vals = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == k]
         return vals if many else (vals[-1] if vals else None)
+    if "--help" in argv or "-h" in argv:
+        print(__doc__)
+        return 0
     if "--check" in argv or "--check-diff" in argv:
         errs = check()
         base = opt("--check-diff")

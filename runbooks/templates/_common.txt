@@ -8,13 +8,15 @@ LC-D72 house rules for this unit (runbooks/JOIN.md has the full list; PROTOCOL.m
       python3 tools/lease.py claim {{UNIT}} --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}} --ttl-min 120
     It prints "token N": keep N. LEASE_HELD / ROLE_CONFLICT / SAME_MODEL = not yours: run work_queue.py next again.
  2. Heartbeat before the TTL runs out (at most 360 min):  python3 tools/lease.py heartbeat {{UNIT}} --worker {{WORKER}} --token N
- 3. Work in progress is shared, never only in a private scratch dir: commit it under {{WIP}}/ with a HANDOFF.json
+    (it works while your own commit still waits for tools/sync_push.sh: it pushes from a temporary worktree)
+ 3. Work in progress is shared, never only in a private scratch dir: write it under {{WIP}}/ with a HANDOFF.json
     (schema peopleworks.atlas.wip-handoff.v1: unit, batch, revision, role, worker, session, model, status IN_PROGRESS or
     READY, payloads [{id, file, sha256, branchPath or driveId + receiptSha256}], note) and record it on the lease:
       python3 tools/lease.py handoff {{UNIT}} --worker {{WORKER}} --token N --path {{WIP}} [--drive NAME:DRIVEID:RECEIPTSHA256] --note "where I am"
     Hand off at least every hour and before you stop for any reason, so any worker can resume from the lease. handoff
-    commits only wip/ files; review files go through tools/sync_push.sh. If handoff fails (FETCH_FAILED, a lost race)
-    your files stay untouched in your working tree: fix the cause and run it again.
+    commits and pushes the wip/ files itself (do not commit them first; unpushed commits of only those files are folded
+    in); review files go through tools/sync_push.sh. If handoff fails (FETCH_FAILED, a lost race) your files stay
+    untouched in your working tree: fix the cause and run it again.
     Big payloads may live in your own Drive folder {{DRIVE}} with a receipt and readback; name them in HANDOFF.json.
  4. Owner decisions are recorded only in a live session with the owner. You never record one, never decide for the
     owner, and send DECISION_NEEDED (PROTOCOL 2, 17) for anything only the owner can decide.
@@ -24,4 +26,8 @@ LC-D72 house rules for this unit (runbooks/JOIN.md has the full list; PROTOCOL.m
  7. Finish: python3 tools/lease.py release {{UNIT}} --worker {{WORKER}} --token N --done --note "<files + sha256>"
     Stopping early: release WITHOUT --done after a hand-off, so the next worker resumes. --done only after the result
     is pushed. The ledger-number mutex SEQ-CL is never released with --done.
+ 8. LC-D74 independence is by WORKER IDENTITY: a role you may not hold in {{BATCH}} (author/repair vs attack/review/
+    record, attacker vs review/record, reviewer vs record, both review keys) stays refused under ANY session id of yours:
+    '<your root>/<role>-<unit>' labels and your other registered roots are you. Never take such a unit under another
+    label; an agent you spawn counts as independent only with its own Claude-<handle> entry and its own session root.
 ---------------------------------------------------------------------------------------------------------------

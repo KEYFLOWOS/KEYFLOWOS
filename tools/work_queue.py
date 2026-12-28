@@ -42,6 +42,10 @@ tools/atlas_state.py judges them): the author (author or repair session) of a ba
 it; an attacker never reviews or records it, nor attacks it again in a later round; a reviewer never holds both keys and
 the second key runs on a different claude-* model; a delta re-check and a lean re-review go to the same reviewer
 session; the recorder is none of author, attacker, reviewer. Only registered, active Claude workers take units.
+LC-D74 (owner, live 2026-12-28): every role above is judged by WORKER IDENTITY (tools/worker.py independent: session
+root and registry entry), not by session id; a lean or ingest review counts only from a worker independent of every
+author/repair session; a live lease held by a worker no longer eligible does not block an eligible one. `next` rotates
+among the top eligible units of the best stage per worker (rotation_key), so workers asking together get different units.
 New authoring stops while open batches >= 2 x active Claude workers (at least 2; never idle, LC-D21)."""
 import glob, hashlib, json, os, re, sys
 
@@ -137,6 +141,8 @@ def collect(root=None):
             "scopes": scopes, "onetLane": onet_lane, "globalsOnBranch": len({i for i in on_branch if i}),
             "globalIdsOnBranch": sorted(i for i in on_branch if i), "ingestQueue": iq, "ingestProblems": iqp,
             "ingest": iview, "galias": sorted(set(st.get("globalAliasCoveredIds") or [])),
+            "certifiedCodes": sorted(set(st.get("admittedIds") or []) | set(st.get("leanCertifiedIds") or [])
+                                     | set(st.get("depthCertifiedIds") or []) | set(((man.get("baseline") or {}).get("ids") or {}).get("canonical") or [])),
             "evidence": evidence(root), "leases": L.load_all(root), "workers": W.load_all(root),
             "latestLedger": ((man.get("order") or [{}])[-1]).get("file")}
 
@@ -214,7 +220,7 @@ def reissue(u, leases):
     lz = leases.get(prev) or {}
     u["id"], u["reissueOf"] = f"{base}-REDO{n}", base
     u["why"] += (f" (re-issued: {prev} was released --done by {lz.get('worker')} at {lz.get('releasedUtc')} but its result is "
-                 f"not on the branch; resume from its hand-off)")
+                 f"not on the branch, or is void under LC-D74; resume from its hand-off)")
     return u
 
 
@@ -258,10 +264,22 @@ def lean_batch(b, labels, data, cls, order):
         return [unit(f"{b}-LEAN-AUTHOR", role="AUTHOR", status="READY", prio=pr, rev=1, why="next needs-dossier labels of the LC-D69 queue (2 per batch)", **base)], False
     h = hos[-1]
     shas = {x["sha256"] for x in h["payloads"] if x.get("sha256")}
-    revs = [r for r in ev["leanReviews"] if r["sha256"] in shas]
+    # LC-D74: a review counts only from a worker independent of every author/repair session of the batch (different
+    # session root, different registered entry); a reviewer who also repaired the batch is void as its reviewer
+    authors = [x.get("session") for x in hos if x.get("session")]
+    ws = data.get("workers") or {}
+    indep = lambda r: all(W.independent(r.get("session"), a, ws)[0] for a in authors)  # noqa: E731
+    revs = [r for r in ev["leanReviews"] if r["sha256"] in shas and indep(r)]
     first = [r for r in ev["leanReviews"] if r["sha256"] in {x["sha256"] for x in hos[0]["payloads"] if x.get("sha256")}]
     req = first[0]["session"] if first and h["rev"] > 1 else None
-    if revs and all(any(r["sha256"] == x["sha256"] and r["result"] == "PASS" for r in revs) for x in h["payloads"]):
+    reset = ""
+    if req and not indep(first[0]):
+        req, reset = None, (f" (LC-D74: the round-1 reviewer {first[0]['session']} also authored or repaired this batch, so the "
+                            "re-check goes to another independent worker)")
+    # LC-D74 r4 (G002, reported by Claude-Gauss): only the dossier payloads of the batch labels take a review; a hand-off
+    # may also carry followups-<batch> (no review is ever written for it), which kept a fully PASSed batch re-offered for review
+    dossiers = [x for x in h["payloads"] if x.get("id") in set(ids)] or h["payloads"]
+    if revs and all(any(r["sha256"] == x["sha256"] and r["result"] == "PASS" for r in revs) for x in dossiers):
         return [unit(f"{b}-LEAN-RECORD", role="RECORD", status="READY", prio=pr, rev=h["rev"], deps=[f"{b}-LEAN-REVIEW-R{h['rev']}"],
                      why="every label PASS on the current payload (LC-D52a one independent review)", **base)], False
     if any(r["result"] == "HOLD" for r in revs):
@@ -272,7 +290,7 @@ def lean_batch(b, labels, data, cls, order):
                      why="reviewer HOLD: one repair, then the same reviewer re-checks", **base)], False
     return [unit(f"{b}-LEAN-REVIEW-R{h['rev']}", role="REVIEW", status="READY", prio=pr, rev=h["rev"],
                  deps=[f"{b}-LEAN-{'AUTHOR' if h['rev'] == 1 else 'REPAIR-R2'}"], requiredSession=req,
-                 why="READY hand-off waiting for its independent review" + (" (same reviewer as round 1)" if req else ""), **base)], False
+                 why="READY hand-off waiting for its independent review" + (" (same reviewer as round 1)" if req else "") + reset, **base)], False
 
 
 def depth_batch(b, codes, titles, data, order):
@@ -287,8 +305,14 @@ def depth_batch(b, codes, titles, data, order):
     n = hos[-1]["rev"]
     audits = sorted([a for a in ev["audits"] if a["batch"] == b], key=lambda a: a["k"])
     revs = sorted([r for r in ev["depthReviews"] if r["batch"] == b], key=lambda r: (r["rev"], r["path"]))
+    # a critical finding goes to the owner whoever filed it (LC-D74 r2 backlog: judged before the independence filter, so
+    # a critical flagged by a reviewer who is not independent is never lost)
     if any(a["critical"] for a in audits) or any(r["critical"] for r in revs):
         return [unit(f"{b}-DEPTH-OWNER", role="REVIEW", status="OWNER_BLOCKED", prio=pr, rev=n, why="critical finding: goes to the owner (LC-D38c/LC-D50c)", **base)], False
+    # LC-D74: a review key counts only from a worker independent of every author/repair and attack session of the batch
+    ws = data.get("workers") or {}
+    others = [h.get("session") for h in hos if h.get("session")] + [a.get("session") for a in audits if a.get("session")]
+    revs = [r for r in revs if all(W.independent(r.get("session"), o, ws)[0] for o in others)]
     review_stage = False
     if not audits:
         return [unit(f"{b}-DEPTH-ATTACK-A1", role="ATTACK", status="READY", prio=pr, rev=n, deps=[f"{b}-DEPTH-AUTHOR"], why="attack round 1 (LC-D19, at most 3)", **base)], False
@@ -384,6 +408,13 @@ def ingest_record_units(b, v, galias, prio, data):
                      why="still held after its one repair: goes to the owner (DECISION_NEEDED)", **base)]
     out = []
     alias = [x for x in v["labels"] if x["method"] == "ALIAS" and x["id"] not in galias]
+    cert = (data or {}).get("certifiedCodes")
+    if cert is not None:  # LC-D72 r3 backlog: an ALIAS whose anchor is not certified (e.g. an LC-D66a alias-only 'All Other'
+        for x in [x for x in alias if (x.get("anchorOnetCodes") or [None])[0] not in cert]:   # code) is never recordable
+            out.append(unit(f"GALIAS-{x['id'][-16:].upper()}", "alias", "alias", "ALIAS", x["id"], [x["id"]], [x["title"]], "OWNER_BLOCKED", (0,),
+                            why=f"ALIAS in {v['file']} to {x.get('anchorOnetCodes')}, which is not breadth-, lean- or depth-certified "
+                                "(atlas_state would refuse it: GALIAS_CANONICAL_UNCERTIFIED; an alias of an alias is NEEDS_REVIEW, an owner question)"))
+        alias = [x for x in alias if (x.get("anchorOnetCodes") or [None])[0] in cert]
     if alias:
         out.append(unit(f"{b}-INGEST-RECORD", role="RECORD", status="READY", prio=prio, rev=rev, deps=[f"{b}-INGEST-REVIEW-R{rev}"],
                         why="reviewed ALIAS label(s): record them in a globalAliasCovered ledger (mapFile = the record; LC-D69g)",
@@ -502,6 +533,7 @@ def roles_in_batch(batch, data):
     v = (data.get("ingest") or {}).get(batch)
     if v:  # LC-D72j: the classification record's author and every reviewer of the pair
         out.append(("AUTHOR", v.get("authorSession"), v.get("authorModel"), None, v.get("authorWorker")))
+        out += [("AUTHOR", s, None, None, None) for s in v.get("authorSessions") or [] if s != v.get("authorSession")]  # LC-D74 r2
         out += [("REVIEW", r.get("session"), r.get("model"), None, None) for r in v.get("allReviews") or []]
     ev = data["evidence"]
     for h in ev["handoffs"]:
@@ -512,6 +544,10 @@ def roles_in_batch(batch, data):
             out.append(("ATTACK", a.get("session"), None, None, None))
     for r in ev["depthReviews"]:
         if r["batch"] == batch:
+            out.append(("REVIEW", r.get("session"), r.get("model"), None, None))
+    shas = {x.get("sha256") for h in ev["handoffs"] if h["batch"] == batch for x in h.get("payloads") or [] if x.get("sha256")}
+    for r in ev.get("leanReviews") or []:  # LC-D74: a lean reviewer is known by its review file too, not only by its lease
+        if r.get("sha256") in shas:
             out.append(("REVIEW", r.get("session"), r.get("model"), None, None))
     return [x for x in out if x[1]]
 
@@ -528,7 +564,11 @@ def check_eligible(u, worker, session, model, data):
     if model and not str(model).startswith("claude-"):
         return False, f"NOT_CLAUDE_MODEL {model}"
     roles = roles_in_batch(u["batch"], data)
-    mine = {r[0] for r in roles if r[1] == session}
+    ws = data.get("workers") or {}
+    # LC-D74 (owner, live 2026-12-28): roles are judged by WORKER IDENTITY, not by full session id: every role held in the
+    # batch by the same session root or by another root of the same registered worker entry is this actor's role too
+    same = lambda s2: not W.independent(session, s2, ws)[0]  # noqa: E731
+    mine = {r[0] for r in roles if same(r[1])}
     el = u["eligibility"]
     if el.get("requiredSession") and session != el["requiredSession"]:
         return False, f"SAME_REVIEWER_ONLY {u['id']}: the re-check goes to the reviewer session {el['requiredSession']} (LC-D47/LC-D50a, LEAN_BRIEF)"
@@ -536,22 +576,22 @@ def check_eligible(u, worker, session, model, data):
     if role in ("AUTHOR", "REPAIR"):
         bad = mine & {"ATTACK", "REVIEW", "DELTA", "RECORD"}
         if bad:
-            return False, f"ROLE_CONFLICT {u['id']}: session {session} was {sorted(bad)} of {u['batch']}"
+            return False, f"ROLE_CONFLICT {u['id']}: worker {W.worker_of(session, ws)} (session {session}, LC-D74 by worker identity) was {sorted(bad)} of {u['batch']}"
     elif role == "ATTACK":
         bad = mine & {"AUTHOR", "REPAIR", "REVIEW", "DELTA", "RECORD", "ATTACK"}
         if bad:
-            return False, f"ROLE_CONFLICT {u['id']}: session {session} was {sorted(bad)} of {u['batch']} (an attacker attacks one round only and never authors, reviews or records)"
+            return False, f"ROLE_CONFLICT {u['id']}: worker {W.worker_of(session, ws)} (session {session}, LC-D74 by worker identity) was {sorted(bad)} of {u['batch']} (an attacker attacks one round only and never authors, reviews or records)"
     elif role in ("REVIEW", "DELTA"):
         bad = mine & {"AUTHOR", "REPAIR", "ATTACK", "RECORD"}
         if bad:
-            return False, f"ROLE_CONFLICT {u['id']}: session {session} was {sorted(bad)} of {u['batch']} (LC_D36_SELF_REVIEW / ATTACKER_REVIEWED)"
+            return False, f"ROLE_CONFLICT {u['id']}: worker {W.worker_of(session, ws)} (session {session}, LC-D74 by worker identity) was {sorted(bad)} of {u['batch']} (LC_D36_SELF_REVIEW / ATTACKER_REVIEWED)"
         slot = el.get("keySlot")
         if slot:
             other = [r for r in roles if r[0] in ("REVIEW", "DELTA") and r[3] not in (None, slot)]
             # a fresh key goes to a session that holds no other key: neither a lease on the other slot nor a review filed
             # in this batch (reviews carry no slot), whichever key was filed first
-            if not el.get("requiredSession") and any(r[0] in ("REVIEW", "DELTA") and r[1] == session and r[3] != slot for r in roles):
-                return False, f"BOTH_KEYS {u['id']}: session {session} holds the other key (LC-D36: two reviewer sessions)"
+            if not el.get("requiredSession") and any(r[0] in ("REVIEW", "DELTA") and same(r[1]) and r[3] != slot for r in roles):
+                return False, f"BOTH_KEYS {u['id']}: {W.worker_of(session, ws)} ({session}) holds the other key (LC-D36 two reviewers; LC-D74 two workers)"
             models = {r[2] for r in other if r[2]} | ({el["modelMustDiffer"]} if el.get("modelMustDiffer") else set())
             if model and model in models and not el.get("requiredSession"):
                 return False, f"SAME_MODEL {u['id']}: the other key runs on {model}; the two keys need different claude-* models (LC_D36_SAME_MODEL)"
@@ -560,7 +600,7 @@ def check_eligible(u, worker, session, model, data):
     elif role == "RECORD":
         bad = mine & {"AUTHOR", "REPAIR", "ATTACK", "REVIEW", "DELTA"}
         if bad:
-            return False, f"ROLE_CONFLICT {u['id']}: session {session} was {sorted(bad)} of {u['batch']} (LC_D36_SELF_RECORDED)"
+            return False, f"ROLE_CONFLICT {u['id']}: worker {W.worker_of(session, ws)} (session {session}, LC-D74 by worker identity) was {sorted(bad)} of {u['batch']} (LC_D36_SELF_RECORDED)"
     return True, "ELIGIBLE"
 
 
@@ -604,11 +644,24 @@ def brief(u, worker, session, model, data, root=None):
     return "\n".join(parts) if parts else f"(no template for {kind}/{u['role']})"
 
 
-def pick(worker, session, model, data, n=1, at=None):
+ROTATE_POOL = 4  # LC-D74: rotate among this many top eligible units of the same stage (at least the number of workers)
+
+
+def rotation_key(worker, session, uid):
+    """A per-worker order among equally urgent units: workers asking at the same moment get different first units,
+    so they stop racing for the same lease (LEASE_HELD). Deterministic, so `next` and `claim` agree."""
+    return hashlib.sha256(f"{worker}|{str(session or '').split('/', 1)[0]}|{uid}".encode()).hexdigest()
+
+
+def pick(worker, session, model, data, n=1, at=None, rotate=True):
+    """The next eligible units for this worker. LC-D74: among the top eligible units of the best stage (finish before
+    start still wins: a RECORD is never displaced by a REVIEW), the order is rotated per worker (rotation_key), pool size
+    max(ROTATE_POOL, active Claude workers), so N workers asking together get N different units."""
     units, _d, _p = derive(data)
     at = at or L.now()
     cap = wip_cap(data["workers"])
     opened = sorted(set(open_batches(units)) | {u["batch"] for u in units if u["role"] == "AUTHOR" and L.live(data["leases"].get(u["id"]), at)})
+    pool_n = max(ROTATE_POOL, len(active_claude(data["workers"])))
     out, skipped = [], []
     for u in units:
         if u["status"] != "READY":
@@ -618,8 +671,9 @@ def pick(worker, session, model, data, n=1, at=None):
             skipped.append(f"{u['id']}: lease DONE")
             continue
         if L.live(lz, at) and not (lz.get("worker") == worker and lz.get("session") == session):
-            skipped.append(f"{u['id']}: leased by {lz.get('worker')} until {lz.get('expiresUtc')}")
-            continue
+            if not holder_ineligible(u, lz, data):
+                skipped.append(f"{u['id']}: leased by {lz.get('worker')} until {lz.get('expiresUtc')}")
+                continue
         if u["role"] == "AUTHOR" and len(opened) >= cap and u["batch"] not in opened:
             skipped.append(f"{u['id']}: WIP cap {cap} reached ({len(opened)} open batches): finish open work first")
             continue
@@ -628,15 +682,77 @@ def pick(worker, session, model, data, n=1, at=None):
             skipped.append(why)
             continue
         out.append(u)
-        if len(out) >= n:
+        if not rotate and len(out) >= n:
             break
-    return out, skipped
+        if rotate and len(out) >= max(n, pool_n) and u["rank"][0] != out[0]["rank"][0]:
+            break
+    if rotate and out:
+        top = [u for u in out if u["rank"][0] == out[0]["rank"][0]][:max(n, pool_n)]
+        rest = [u for u in out if u not in top]
+        out = sorted(top, key=lambda u: rotation_key(worker, session, u["id"])) + rest
+    return out[:n], skipped
+
+
+def block_summary(worker, session, model, data, skipped, at=None):
+    """LC-D74 r4: why `next` offers nothing, in a few lines: the WIP cap (open batches count whoever may clear them) and
+    how many of the open batches this worker can never clear (it held a role in them: other workers must review or
+    record them), then the refusals grouped by code."""
+    units, _d, _p = derive(data)
+    at = at or L.now()
+    cap = wip_cap(data["workers"])
+    opened = sorted(set(open_batches(units)) | {u["batch"] for u in units if u["role"] == "AUTHOR" and L.live(data["leases"].get(u["id"]), at)})
+    lines = []
+    if len(opened) >= cap:
+        ready = {}
+        for u in units:
+            if u["status"] == "READY" and u["batch"] in set(opened):
+                ready.setdefault(u["batch"], []).append(u)
+        mine = [b for b in opened if ready.get(b) and not any(check_eligible(u, worker, session, model, data)[0] for u in ready[b])]
+        ing = [b for b in opened if b.startswith("IG")]
+        lines.append(f"WIP_CAP {len(opened)} open batches >= cap {cap} (2 x {len(active_claude(data['workers']))} active Claude workers): "
+                     f"no new AUTHOR unit is offered to anyone until open batches drop below {cap}. Open: {len(ing)} ingest pair(s), "
+                     f"{len(opened) - len(ing)} lean/depth batch(es). {len(mine)} of them {worker} may not clear (it held a role in "
+                     "them, LC-D74, or their re-check belongs to another reviewer): only other workers can review or record those, so ask the coordinator to bring an independent "
+                     "worker online rather than authoring past the cap.")
+    codes = {}
+    for x in skipped:
+        k = "WIP cap" if "WIP cap" in x else ("leased" if ": leased by " in x else ("lease DONE" if x.endswith(": lease DONE") else x.split()[0]))
+        codes[k] = codes.get(k, 0) + 1
+    if codes:
+        lines.append("REFUSED " + ", ".join(f"{k} {n}" for k, n in sorted(codes.items(), key=lambda kv: (-kv[1], kv[0]))))
+    return lines
+
+
+def lease_holder_ineligible(uid, root=None, data=None):
+    """(True, reason) when the live holder of unit uid may no longer hold it under the current rules (LC-D74)."""
+    data = data or collect(root)
+    lz = data["leases"].get(uid)
+    u = next((x for x in derive(data)[0] if x["id"] == uid), None)
+    if not u or not lz:
+        return False, ""
+    ok, why = check_eligible(u, lz.get("worker"), lz.get("session"), lz.get("model"), dict(data, leases={
+        k: v for k, v in data["leases"].items() if k != uid}))
+    return (not ok), why
+
+
+def holder_ineligible(u, lz, data):
+    """LC-D74 transition: a live lease whose holder may no longer hold this unit under the current rules (e.g. it now
+    holds two incompatible roles in the batch by worker identity) does not block an eligible worker; tools/lease.py
+    claim takes it over (INELIGIBLE_TAKEN_OVER, history kept)."""
+    if not lz or not lz.get("worker"):
+        return False
+    ok, _why = check_eligible(u, lz.get("worker"), lz.get("session"), lz.get("model"), dict(data, leases={
+        k: v for k, v in data["leases"].items() if k != u["id"]}))
+    return not ok
 
 
 def main(argv):
     def opt(k, default=None):
         vals = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == k]
         return vals[-1] if vals else default
+    if "--help" in argv or "-h" in argv:
+        print(__doc__)
+        return 0
     if "--check" in argv:
         want = json.dumps(doc(collect()), indent=1, ensure_ascii=False) + "\n"
         p = P(*OUT)
@@ -683,6 +799,8 @@ def main(argv):
         got, skipped = pick(wk, session, model, data, int(opt("--n", 1)))
         if not got:
             print("NOTHING_ELIGIBLE for " + wk + " (" + session + ", " + str(model) + ")")
+            for s in block_summary(wk, session, model, data, skipped):
+                print("  " + s)
             for s in skipped[:15]:
                 print("  - " + s)
             print("Wait for a lease to expire or a dependency to finish, or take a role in another batch; never take a unit the rules refuse.")

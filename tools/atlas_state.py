@@ -27,7 +27,7 @@ Ledger kinds, told apart by their "schema" field:
   paired names (LC-D68b)         a register name counts in v2 when breadth-admitted (old rule), else when its code is in
       leanCertifiedIds, else in aliasCoveredIds; pairedNamesCoveredBy shows which rule counted it. Each name counts once.
 """
-import hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -288,6 +288,146 @@ def d72_prefix(order, errors):
                       f"({len(pin)} entries, {'/'.join(LC_D72_PREFIX)}): inserted, removed, reordered or re-hashed")
         return k
     return len(pin)
+
+
+# LC-D74 (owner 2026-12-28 01:50 America/Port_of_Spain, live): independence by WORKER IDENTITY. LC-D72 judged
+# independence per full session id, so one account (Claude-Gauss) authored, reviewed and repaired under different
+# "<root>/<role>-<unit>" sub-session labels. From LC-D74 every pair of roles that must be independent comes from
+# DIFFERENT session roots (the part before the first '/') AND, when both roots are registered, from DIFFERENT worker
+# entries (tools/worker.py independent): author (and repairer) vs attacker, reviewers and recorder; reviewer key 1 vs key
+# 2; attacker vs reviewers and recorder; map/record author vs map reviewer vs recorder. The MANIFEST prefix before LC-D74
+# is pinned like the LC-D69/LC-D72 prefixes (scope/LC-D74-MANIFEST-PREFIX.json), so no earlier ledger is judged by it;
+# every ledger listed after it is (LC_D74_SAME_WORKER, LC_D74_BACKDATED).
+LC_D74_FROM = "2026-12-28T05:50:00Z"
+LC_D74_DECISION = ("decisions", "CL-OWNER-DECISION-20261228-D74-r1.json")
+LC_D74_PREFIX = ("scope", "LC-D74-MANIFEST-PREFIX.json")
+LC_D74_PREFIX_SHA256 = "4fb747f0a4ee9e336f66f7dd31005808a10710e8189d7de3d2884b214c4b6134"
+
+
+def prefix_doc_d74(pairs):
+    """The LC-D74 prefix pin file for these ordered (file, sha256) pairs (test sandboxes re-pin with it)."""
+    d = prefix_doc(pairs)
+    d.update({"ownerDecision": "LC-D74", "decisionFile": "/".join(LC_D74_DECISION),
+              "rule": "The first entryCount entries of ledgers/MANIFEST.json must be exactly these, in this order; every later "
+                      "entry is judged under LC-D74 (independent roles come from different session roots and different "
+                      "registered workers) and must be dated from it (tools/atlas_state.py d74_prefix). Never edited."})
+    return d
+
+
+def d74_prefix(order, errors):
+    """Index of the first MANIFEST entry judged under LC-D74 (see d69_prefix)."""
+    raw, doc = load_json(P(*LC_D74_PREFIX))
+    if raw is None or sha(raw) != LC_D74_PREFIX_SHA256 or not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
+        errors.append(f"D74_PREFIX_FILE_ALTERED: {'/'.join(LC_D74_PREFIX)} is missing or differs from its pinned sha256")
+        return 0
+    pin = [tuple(x) for x in doc["entries"]]
+    if doc.get("entryCount") != len(pin) or doc.get("prefixSha256") != prefix_pairs_sha(pin):
+        errors.append(f"D74_PREFIX_FILE_ALTERED: {'/'.join(LC_D74_PREFIX)} entryCount or prefixSha256 disagrees with its entries")
+    got = [(e.get("file"), e.get("sha256")) for e in order[:len(pin)]]
+    if got != pin:
+        k = next((n for n, (a, b) in enumerate(zip(got, pin)) if a != b), min(len(got), len(pin)))
+        errors.append(f"D74_PREFIX_MISMATCH: ledgers/MANIFEST.json entry {k} differs from the pinned pre-D74 prefix "
+                      f"({len(pin)} entries, {'/'.join(LC_D74_PREFIX)}): inserted, removed, reordered or re-hashed")
+        return k
+    return len(pin)
+
+
+HANDOFF_BATCH_RX = re.compile(r"^[A-Z]{1,3}\d{3}$")
+
+
+def batch_author_sessions(batch):
+    """LC-D74 r2: every author and repair session of a batch, from its hand-offs on the branch
+    (wip/<batch>/r<n>/HANDOFF.json, role AUTHOR or REPAIR). A ledger names only the round-1 author; a repairer is known
+    from its hand-off, so a reviewer or recorder who repaired the batch (the G013 pattern) is caught by the gate."""
+    if not isinstance(batch, str) or not HANDOFF_BATCH_RX.match(batch):
+        return []
+    out = []
+    for p in sorted(glob.glob(P("wip", batch, "r*", "HANDOFF.json"))):
+        _r, h = load_json(p)
+        if isinstance(h, dict) and h.get("role") in (None, "AUTHOR", "REPAIR") and isinstance(h.get("session"), str) \
+                and h["session"].strip() and h["session"] not in out:
+            out.append(h["session"])
+    return out
+
+
+def role_sessions(d):
+    """[(scope, role, session)] of every role a ledger names, per entry (scope = entry id or the map block): author,
+    repair (named in the entry, or any AUTHOR/REPAIR hand-off of its batch on the branch, LC-D74 r2), attacker, reviewer
+    key k / reviewer, recorder; map author (and a repaired map's revision-1 author), map reviewer. Used by the LC-D74 gate."""
+    out, rec = [], d.get("recorderSession")
+    for k in ("admitted", "depthCertified", "leanCertified"):
+        for x in d.get(k) or []:
+            if not isinstance(x, dict):
+                continue
+            sc = f"{k}:{x.get('id')}"
+            for kk in ("authorSession", "repairSession"):
+                if isinstance(x.get(kk), str):
+                    out.append((sc, "author", x[kk]))
+            for s in x.get("repairSessions") or []:
+                if isinstance(s, str):
+                    out.append((sc, "author", s))
+            for s in batch_author_sessions(x.get("authorBatch") or d.get("batch")):
+                out.append((sc, "author", s))
+            atk = x.get("attackAudit") if isinstance(x.get("attackAudit"), dict) else {}
+            if isinstance(atk.get("auditorSession"), str):
+                out.append((sc, "attacker", atk["auditorSession"]))
+            for j, r in enumerate(((x.get("keys") or {}).get("depthReviews") or []) if isinstance(x.get("keys"), dict) else [], 1):
+                if isinstance(r, dict) and isinstance(r.get("session"), str):
+                    out.append((sc, f"reviewer key {j}", r["session"]))
+            rv = x.get("review") if isinstance(x.get("review"), dict) else {}
+            if isinstance(rv.get("session"), str):
+                out.append((sc, "reviewer", rv["session"]))
+            if isinstance(rec, str) and any(o[0] == sc for o in out):
+                out.append((sc, "recorder", rec))
+    for k in ("aliasCovered", "globalAliasCovered"):
+        b = d.get(k)
+        if not isinstance(b, dict):
+            continue
+        sc = k
+        au = b.get("mapAuthorSession")
+        if not isinstance(au, str) and isinstance(b.get("mapFile"), str):
+            _r, m = load_json(os.path.realpath(P(b["mapFile"])))
+            au = (m or {}).get("authorSession") if isinstance(m, dict) else None
+        if isinstance(au, str):
+            out.append((sc, "map author", au))
+        if isinstance(b.get("mapFile"), str):  # LC-D74 r2: a repaired record keeps its revision-1 author
+            _r, m = load_json(os.path.realpath(P(b["mapFile"])))
+            rp = (m or {}).get("repair") if isinstance(m, dict) else None
+            if isinstance(rp, dict) and isinstance(rp.get("revision1AuthorSession"), str):
+                out.append((sc, "map author", rp["revision1AuthorSession"]))
+        rv = b.get("review") if isinstance(b.get("review"), dict) else {}
+        if isinstance(rv.get("session"), str):
+            out.append((sc, "map reviewer", rv["session"]))
+        if isinstance(rec, str):
+            out.append((sc, "recorder", rec))
+    return out
+
+
+def lc_d74_errors(fname, d, reg):
+    """LC-D74 gate for a ledger listed after the pinned pre-D74 prefix: dated from LC-D74, and every two different roles
+    of one entry (or map block) come from independent workers (tools/worker.py independent)."""
+    ts = d.get("timestampUtc")
+    errs = []
+    if isinstance(ts, str) and ts.strip() and ts < LC_D74_FROM:
+        errs.append(f"LC_D74_BACKDATED {fname}: listed after the pinned pre-D74 MANIFEST prefix but dated {ts[:25]}, before LC-D74 ({LC_D74_FROM})")
+    wmod, workers = reg
+    if wmod is None:
+        return errs + [f"LC_D74_REGISTRY_MISSING {fname}: tools/worker.py is needed to judge a ledger from LC-D74"]
+    by = {}
+    for sc, role, s in role_sessions(d):
+        by.setdefault(sc, []).append((role, s))
+    seen = set()
+    for sc, rs in by.items():
+        for i, (ra, sa) in enumerate(rs):
+            for rb, sb in rs[i + 1:]:
+                if ra == rb or (ra, rb, sa, sb) in seen:
+                    continue
+                seen.add((ra, rb, sa, sb))
+                ok, why = wmod.independent(sa, sb, workers)
+                if not ok:
+                    errs.append(f"LC_D74_SAME_WORKER {fname}: {sc} {ra} {sa} and {rb} {sb} are one worker ({why}); "
+                                "LC-D74: independent roles need different session roots and different registered workers")
+    return errs
 
 
 def ledger_sessions(o, key=None, out=None):
@@ -958,7 +1098,8 @@ def replay(man, alias=None, galias=None):
         errors.append(f"LC_D69C_EXCLUSIONS_ALTERED: {'/'.join(LC_D69C_EXCLUSIONS)} is missing or differs from its pinned sha256")
     npre = d69_prefix(man["order"], errors)
     npre72 = d72_prefix(man["order"], errors)  # LC-D72
-    reg72 = d72_registry() if len(man["order"]) > npre72 else (None, None)
+    npre73 = d74_prefix(man["order"], errors)  # LC-D74
+    reg72 = d72_registry() if len(man["order"]) > min(npre72, npre73) else (None, None)
     seen_seq = {}
     for i, ent in enumerate(man["order"]):
         raw = open(P("ledgers", ent["file"]), "rb").read()
@@ -972,6 +1113,8 @@ def replay(man, alias=None, galias=None):
         errors.extend(position_errors(ent["file"], d, post))
         if i >= npre72:
             errors.extend(lc_d72_errors(ent["file"], d, seen_seq, reg72))
+        if i >= npre73:
+            errors.extend(lc_d74_errors(ent["file"], d, reg72))
         m72 = LEDGER_SEQ_RX.match(ent["file"])
         if m72:
             seen_seq.setdefault((m72.group(1), int(m72.group(2))), ent["file"])

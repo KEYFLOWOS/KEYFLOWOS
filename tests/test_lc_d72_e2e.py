@@ -12,7 +12,9 @@ pushing it with tools/sync_push.sh (which runs the full tools/prepush.sh, tests/
                    The ALIAS counts in v1_globalAliasCovered, the NEEDS_DOSSIER label becomes lean batch IL003, the
                    D69 queue and globals.json are byte-identical, notYetOnBranch falls by 2.
   Sweep            every other unit type, from the documented outputs of its template:
-                   lean author/review/record of IL003 (the ingest NEEDS_DOSSIER label, recorded in a CL-LEAN ledger);
+                   lean author, review (HOLD), repair, same-reviewer re-check and record of IL003 (the ingest NEEDS_DOSSIER label,
+                   recorded in a CL-LEAN ledger); LC-D74 r2: an independent re-review of two Claude-Gauss pairs (IG001 r1,
+                   IG045 r2, on Gauss's own model) pushed through the FULL prepush;
                    depth author/attack/repair/review-key/delta outputs (wip HANDOFF, AUDIT, LC-D36 reviews, -delta);
                    depth record (the template's model ledger re-recorded after LC-D72 by a registered recorder, in a
                    rewound sandbox: no owner-approved depth scope is open on the branch, LC-D69b); global alias
@@ -35,11 +37,14 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "lc-d72-e2e", "GIT_AUTHOR_EMAIL": "e2e@invalid", "
            "GIT_COMMITTER_EMAIL": "e2e@invalid", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 FAST_GATES = ["tools/atlas_state.py --check", "tools/ingest.py --check", "tools/work_queue.py --check", "tools/lane_check.py --check",
               "tools/atlas_progress.py --check", "tools/bottleneck_engine.py --check", "tools/worker.py --check", "tools/lease.py --check",
-              "tools/ledger_seq.py --check", "tools/orphan_check.py --check", "tools/check_review.py", "tools/enforcement_audit.py --check"]
-REBUILD = ["tools/atlas_state.py", "tools/worker.py build", "tools/work_queue.py build", "tools/bottleneck_engine.py --update-measured",
+              "tools/ledger_seq.py --check", "tools/orphan_check.py --check", "tools/check_review.py", "tools/enforcement_audit.py --check",
+              "tools/review_history.py --check", "tools/independence_audit.py --check"]
+REBUILD = ["tools/atlas_state.py", "tools/worker.py build", "tools/work_queue.py build", "tools/independence_audit.py build",
+           "tools/bottleneck_engine.py --update-measured",
            "tools/atlas_progress.py", "tools/bottleneck_engine.py"]
 A, B, C = "Claude-e2ea", "Claude-e2eb", "Claude-e2ec"
-MODEL = {A: "claude-opus-5-6", B: "claude-sonnet-5-6", C: "claude-opus-5-6"}
+D, E = "Claude-e2ed", "Claude-e2ee"   # LC-D74: depth needs five independent workers (author, attacker x2 here, two keys)
+MODEL = {A: "claude-opus-5-6", B: "claude-sonnet-5-6", C: "claude-opus-5-6", D: "claude-opus-5-6", E: "claude-sonnet-5-6"}
 PAIR = "IG003"
 BUTCHER, AIT = "PW-DISC-" + hashlib.sha256(b"butcher").hexdigest()[:16], "PW-DISC-" + hashlib.sha256(b"artificial insemination technician").hexdigest()[:16]
 
@@ -64,9 +69,12 @@ class Repo:
             src = os.path.join(ROOT, rel)
             if not os.path.isfile(src) or rel.startswith(("wip/", "leases/")):  # no stray local work or leases in the seed
                 continue
+            if rel == f"scope/ingest/{PAIR}.json" or rel.startswith(f"reviews/INGEST/REVIEW-{PAIR}-"):
+                continue  # LC-D74: the branch now holds Claude-Gauss's record of this pair; the e2e classifies it afresh
             dst = os.path.join(seed, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
+        d69_prefix.repin_review_history(seed, drop=lambda f: f.startswith(f"reviews/INGEST/REVIEW-{PAIR}-"))   # LC-D74 r2: the seed deliberately drops the IG003 review history files
         self.git(seed, "init", "-q", "-b", "atlas-coordination")
         self.git(seed, "add", "-A")
         self.git(seed, "commit", "-q", "-m", "e2e seed")
@@ -130,6 +138,12 @@ class Repo:
         if self.git(self.w, "diff", "--cached", "--quiet", check=False).returncode:
             self.git(self.w, "commit", "-q", "-m", f"{msg}\n\nAtlas-Worker: {worker}")
         if full and not FAST:
+            if not self.git(self.w, "rev-list", "origin/atlas-coordination..HEAD").stdout.strip():
+                # nothing left to push (every output already went up): run the full prepush over the tree as it is
+                r = self.run(["tools/prepush.sh"], worker, check=False)
+                out = r.stdout + r.stderr
+                assert r.returncode == 0 and "PREPUSH_OK" in out, out[-4000:]
+                return out
             r = self.run(["tools/sync_push.sh"], worker, check=False)
             out = r.stdout + r.stderr
             assert r.returncode == 0 and "PREPUSH_OK" in out and "SYNC_PUSH_OK" in out, out[-4000:]
@@ -186,7 +200,7 @@ class IngestEndToEnd(unittest.TestCase):
         cls.r = Repo()
         cls.pinned = {p: sha(Repo.rb(os.path.join(cls.r.w, p)))
                       for p in ("research/RP-DOSSIER-PURPOSE/globals.json", "scope/CL-GLOBAL-TITLES-D69-r5.json", "scope/CL-GLOBAL-INGEST-D72-r1.json")}
-        for w in (A, B, C):
+        for w in (A, B, C, D, E):
             cls.r.py(f"tools/worker.py register --name {w} --session {w} --model {MODEL[w]} --push", w)
         cls.base_state = cls.r.state()
         cls.base_progress = rj(cls.r.p("state", "PROGRESS.json"))
@@ -204,6 +218,7 @@ class IngestEndToEnd(unittest.TestCase):
         self.ingest_classify(r)
         self.ingest_review(r)
         self.ingest_record(r)
+        self.ingest_rereview_gauss(r)
         for p, h in self.pinned.items():   # the LC-D69 queue and globals.json are never touched
             self.assertEqual(sha(Repo.rb(r.p(p))), h, p)
         self.sweep_lean(r)
@@ -244,14 +259,17 @@ class IngestEndToEnd(unittest.TestCase):
         prog = rj(r.p("state", "PROGRESS.json"))
         g0 = self.base_progress["bySource"]["global"]["notYetOnBranch"]["value"]
         self.assertEqual(prog["bySource"]["global"]["notYetOnBranch"]["value"], g0 - 2)
-        self.assertEqual(r.state()["v1_globalIngest"]["classified"], 2)
+        gi = r.state()["v1_globalIngest"]   # LC-D74: the branch holds Claude-Gauss's other 359 records, so every pair is classified
+        self.assertEqual(gi["classified"], gi["queueLabels"])
+        self.assertEqual(gi["reviewed"], 0)   # and none of them is reviewed (Gauss's self-reviews are void)
 
     def ingest_review(self, r):
         self.assertIn("ROLE_CONFLICT", r.refused(f"{PAIR}-INGEST-REVIEW-R1", A, session(A, "ingest")))
+        self.assertIn("ROLE_CONFLICT", r.refused(f"{PAIR}-INGEST-REVIEW-R1", A, session(A, "fresh-review-label")))  # LC-D74
         tok = r.claim(f"{PAIR}-INGEST-REVIEW-R1", B, session(B, "review"))
         rec_sha = sha(Repo.rb(r.p("scope", "ingest", f"{PAIR}.json")))
         rec = rj(r.p("scope", "ingest", f"{PAIR}.json"))
-        r.write(f"reviews/INGEST/REVIEW-{PAIR}-r1-{MODEL[B]}.json", {
+        r.write(f"reviews/INGEST/REVIEW-{PAIR}-r1-{MODEL[B]}-{B}.json", {
             "schema": "peopleworks.atlas.ingest-review.v1", "unit": f"{PAIR}-INGEST-REVIEW-R1", "ingestBatch": PAIR,
             "record": {"file": f"scope/ingest/{PAIR}.json", "sha256": rec_sha, "revision": 1},
             "reviewerWorker": B, "reviewerSession": session(B, "review"), "reviewerModel": MODEL[B], "result": "PASS",
@@ -277,7 +295,7 @@ class IngestEndToEnd(unittest.TestCase):
         ts = r.now()
         name = f"CL-GALIAS-{ts[:10].replace('-', '')}-{n}-r1.json"
         rec_rel = f"scope/ingest/{PAIR}.json"
-        rv_name = f"REVIEW-{PAIR}-r1-{MODEL[B]}.json"
+        rv_name = f"REVIEW-{PAIR}-r1-{MODEL[B]}-{B}.json"
         rec_sha = sha(Repo.rb(r.p(rec_rel)))
         rv_sha = sha(Repo.rb(r.p("reviews", "INGEST", rv_name)))
         cl = r.canonical_ledger("51-3021.00")
@@ -302,8 +320,54 @@ class IngestEndToEnd(unittest.TestCase):
         q = r.queue()
         self.assertFalse([u for u in q if u.startswith(f"{PAIR}-INGEST")], [u for u in q if u.startswith(PAIR)])
         gi = r.state()["v1_globalIngest"]
-        self.assertEqual((gi["classified"], gi["reviewed"], gi["aliasRecorded"]), (2, 2, 1))
+        self.assertEqual((gi["classified"], gi["reviewed"], gi["aliasRecorded"]), (gi["queueLabels"], 2, 1))
         self.assertEqual(gi["reviewedByMethod"], {"ALIAS": 1, "NEEDS_DOSSIER": 1, "NEEDS_REVIEW": 0})
+
+    def ingest_rereview_gauss(self, r):
+        """LC-D74 r2: the re-check the owner asked for, as ingest-review.txt says: an independent worker on Gauss's own
+        model (claude-opus-5-6) re-reviews a revision-1 and a revision-2 (author-repaired) Gauss pair, then a FULL
+        prepush + push - the step that broke tests/test_lc_d74.py in review r1 (and overwrote Gauss's review file)."""
+        q = r.queue()
+        for b, rev in (("IG001", 1), ("IG045", 2)):
+            rec_rel = f"scope/ingest/{b}.json"
+            rec = rj(r.p(rec_rel))
+            self.assertEqual((rec["authorWorker"], rec["revision"]), ("Claude-Gauss", rev))
+            uid = next(u for u in q if q[u]["batch"] == b and q[u]["role"] == "REVIEW")
+            self.assertIsNone(q[uid]["eligibility"].get("requiredSession"))        # a void r1 review fixes nobody
+            self.assertIn("ROLE_CONFLICT", r.py(f"tools/work_queue.py eligible {uid} --worker Claude-Gauss --session "
+                                                "session_017o9EBfcDqyJSyU383iT3Ka/any-new-label", check=False).stdout)
+            void = {f: sha(Repo.rb(r.p("reviews", "INGEST", f))) for f in os.listdir(r.p("reviews", "INGEST")) if f.startswith(f"REVIEW-{b}-")}
+            self.assertTrue(void)
+            tok = r.claim(uid, D, session(D, f"review-{b}"))
+            name = r.py(f"tools/review_history.py name INGEST {b} - {rev} {MODEL[D]} {D}").stdout.strip()
+            self.assertEqual(name, f"REVIEW-{b}-r{rev}-claude-opus-5-6-{D}.json")
+            self.assertNotIn(name, void)
+            r.write(f"reviews/INGEST/{name}", {
+                "schema": "peopleworks.atlas.ingest-review.v1", "unit": uid, "ingestBatch": b,
+                "record": {"file": rec_rel, "sha256": sha(Repo.rb(r.p(rec_rel))), "revision": rev},
+                "reviewerWorker": D, "reviewerSession": session(D, f"review-{b}"), "reviewerModel": MODEL[D], "result": "PASS",
+                "labels": [{"id": x["id"], "method": x["proposedMethod"], "agree": True, "note": "E2E FIXTURE"} for x in rec["labels"]],
+                "findings": [], "timestampUtc": r.now()})
+            self.assertIn("INGEST_OK", r.py("tools/ingest.py --check").stdout)
+            self.assertIn("REVIEW_HISTORY_OK", r.py("tools/review_history.py --check").stdout)
+            for f, h in void.items():                                               # Gauss's void reviews stay, unchanged
+                self.assertEqual(sha(Repo.rb(r.p("reviews", "INGEST", f))), h, f)
+            self.rr_tokens = getattr(self, "rr_tokens", []) + [(uid, tok)]
+        r.push(D, "IG001/IG045 independent re-review (LC-D74)", full=True)
+        for uid, tok in self.rr_tokens:
+            r.lease(f"release {uid} --worker {D} --token {tok} --done", D)
+        st = r.py(["-c", "import sys,json;sys.path.insert(0,'tools');import ingest as I;v=I.view();"
+                         "print(json.dumps({b:[v[b]['state'],len(v[b]['voidReviews'])] for b in ('IG001','IG045')}))"]).stdout
+        got = json.loads(st)
+        self.assertEqual(got["IG001"][0], "REVIEWED")
+        self.assertEqual(got["IG045"][0], "REVIEWED")
+        self.assertTrue(got["IG001"][1] and got["IG045"][1])
+        audit = rj(r.p("state", "D74-INDEPENDENCE-AUDIT.json"))
+        listed = {x["batch"]: x for x in audit["ingest"]}
+        self.assertEqual(listed["IG001"]["stateNow"], "REVIEWED")                  # still listed, with its void reviews
+        q = r.queue()
+        self.assertFalse([u for u in q if u.startswith(("IG001-INGEST-REVIEW", "IG045-INGEST-REVIEW"))])
+        self.assertTrue([u for u in q if u.startswith("IL001-LEAN-AUTHOR")])       # IG001's NEEDS_DOSSIER labels go on
 
     # ------------------------------------------------------------------------------------------- sweep
 
@@ -344,14 +408,42 @@ class IngestEndToEnd(unittest.TestCase):
         # review
         self.assertIn("ROLE_CONFLICT", r.refused(f"{b}-LEAN-REVIEW-R1", A, session(A, "lean-author")))
         tok = r.claim(f"{b}-LEAN-REVIEW-R1", B, session(B, "lean-review"))
-        rv = f"reviews/LEAN/REVIEW-{AIT}-{b}-{MODEL[B]}.json"
+        rv1 = f"reviews/LEAN/REVIEW-{AIT}-{b}-r1-{MODEL[B]}-{B}.json"      # lean-review.txt: per worker and round (LC-D74 r2)
+        r.write(rv1, {"schema": "peopleworks.atlas.lean-review.v1", "reviewerSession": session(B, "lean-review"), "reviewerModel": MODEL[B],
+                      "payload": {"file": os.path.basename(pfile), "sha256": psha}, "result": "HOLD",
+                      "findings": [{"severity": "MAJOR", "text": "E2E FIXTURE finding", "fix": "E2E FIXTURE fix"}], "timestampUtc": r.now()})
+        r.push(B, f"{b}-LEAN-REVIEW-R1 HOLD", full=False)
+        r.lease(f"release {b}-LEAN-REVIEW-R1 --worker {B} --token {tok} --done", B)
+        # repair (lean-author.txt, revision 2) by the author; the same reviewer re-checks
+        q = r.queue()
+        self.assertIn(f"{b}-LEAN-REPAIR-R2", q)
+        self.assertIn("ROLE_CONFLICT", r.refused(f"{b}-LEAN-REPAIR-R2", B, session(B, "lean-repair")))   # the reviewer never repairs
+        tok = r.claim(f"{b}-LEAN-REPAIR-R2", A, session(A, "lean-repair"))
+        wip2 = "wip/IL003/r2"
+        pl["note"] += " (revision 2: E2E FIXTURE repair)"
+        pfile = f"{wip2}/LEAN-{AIT}-{b}r2.json"
+        psha = r.write(pfile, pl)
+        self.assertIn("LEAN_OK", r.py(f"tools/lean_check.py {pfile}").stdout)
+        r.write(f"{wip2}/HANDOFF.json", {"schema": "peopleworks.atlas.wip-handoff.v1", "unit": f"{b}-LEAN-REPAIR-R2", "batch": b, "revision": 2,
+                                         "role": "REPAIR", "worker": A, "session": session(A, "lean-repair"), "model": MODEL[A], "status": "READY",
+                                         "payloads": [{"id": AIT, "file": os.path.basename(pfile), "sha256": psha, "branchPath": pfile}],
+                                         "note": "E2E dry run repair"})
+        r.lease(f"handoff {b}-LEAN-REPAIR-R2 --worker {A} --token {tok} --path {wip2} --note e2e", A)
+        r.lease(f"release {b}-LEAN-REPAIR-R2 --worker {A} --token {tok} --done --note {pfile}", A)
+        q = r.queue()
+        self.assertEqual(q[f"{b}-LEAN-REVIEW-R2"]["eligibility"].get("requiredSession"), session(B, "lean-review"))
+        tok = r.claim(f"{b}-LEAN-REVIEW-R2", B, session(B, "lean-review"))
+        rv = f"reviews/LEAN/REVIEW-{AIT}-{b}-r2-{MODEL[B]}-{B}.json"
         rvsha = r.write(rv, {"schema": "peopleworks.atlas.lean-review.v1", "reviewerSession": session(B, "lean-review"), "reviewerModel": MODEL[B],
                              "payload": {"file": os.path.basename(pfile), "sha256": psha}, "result": "PASS", "findings": [], "timestampUtc": r.now()})
-        r.push(B, f"{b}-LEAN-REVIEW-R1 PASS", full=False)
-        r.lease(f"release {b}-LEAN-REVIEW-R1 --worker {B} --token {tok} --done", B)
+        self.assertTrue(os.path.exists(r.p(rv1)))                               # the round-1 review stays
+        self.assertIn("REVIEW_HISTORY_OK", r.py("tools/review_history.py --check").stdout)
+        r.push(B, f"{b}-LEAN-REVIEW-R2 PASS", full=False)
+        r.lease(f"release {b}-LEAN-REVIEW-R2 --worker {B} --token {tok} --done", B)
         self.assertIn(f"{b}-LEAN-RECORD", r.queue())
         # record
         self.assertIn("ROLE_CONFLICT", r.refused(f"{b}-LEAN-RECORD", B, session(B, "lean-review")))
+        self.assertIn("ROLE_CONFLICT", r.refused(f"{b}-LEAN-RECORD", A, session(A, "lean-record")))   # the author/repairer neither
         tok = r.claim(f"{b}-LEAN-RECORD", C, session(C, "lean-record"))
         s = r.claim("SEQ-CL", C, session(C, "lean-record"), ttl=60)
         n = r.py(f"tools/ledger_seq.py next CL --worker {C} --token {s}", C).stdout.strip()
@@ -404,7 +496,7 @@ class IngestEndToEnd(unittest.TestCase):
         for key, (w, model) in enumerate([("e2e-x", "claude-opus-5-6"), ("e2e-y", "claude-sonnet-5-6")], 1):
             r.write(f"reviews/LC-D36/REVIEW-{b}-r2-reviewer-{model}.json", {
                 "schema": "peopleworks.atlas.lc-d36-review.v1", "batch": f"CL-ONET-20261228-{b}-r2", "reviewRound": 1,
-                "reviewerSession": session(B if key == 1 else C, f"review-{b}"), "reviewerModel": model, "result": "HOLD" if key == 1 else "PASS",
+                "reviewerSession": session(D if key == 1 else E, f"review-{b}"), "reviewerModel": model, "result": "HOLD" if key == 1 else "PASS",
                 "holdReasons": ["fixture hold"] if key == 1 else [], "payload": {"sha256": psha2}, "timestampUtc": r.now(), "note": "E2E DRY-RUN FIXTURE"})
         stages.append(self.depth_units(r, b))
         psha3 = r.write(f"wip/{b}/r3/CL-ONET-20261228-{b}-r3.json", {"note": "E2E DRY-RUN FIXTURE payload r3"})
@@ -416,7 +508,7 @@ class IngestEndToEnd(unittest.TestCase):
         for key, model in ((1, "claude-opus-5-6"), (2, "claude-sonnet-5-6")):
             r.write(f"reviews/LC-D36/REVIEW-{b}-r3-reviewer-{model}-delta.json", {
                 "schema": "peopleworks.atlas.lc-d36-review.v1", "batch": f"CL-ONET-20261228-{b}-r3", "reviewRound": 2,
-                "reviewerSession": session(B if key == 1 else C, f"review-{b}"), "reviewerModel": model, "result": "PASS", "holdReasons": [],
+                "reviewerSession": session(D if key == 1 else E, f"review-{b}"), "reviewerModel": model, "result": "PASS", "holdReasons": [],
                 "delta": {"priorReview": f"REVIEW-{b}-r2-reviewer-{model}.json", "sha256": "0" * 64}, "payload": {"sha256": psha3},
                 "timestampUtc": r.now(), "note": "E2E DRY-RUN FIXTURE"})
         stages.append(self.depth_units(r, b))
@@ -457,6 +549,11 @@ class IngestEndToEnd(unittest.TestCase):
             man["order"].append({"file": name, "sha256": sha(body), "driveId": "E2E"})
             with open(os.path.join(sb, "ledgers", "MANIFEST.json"), "w") as f:
                 json.dump(man, f, indent=1)
+            out = subprocess.run([sys.executable, "tools/atlas_state.py"], cwd=sb, capture_output=True, text=True)
+            # LC-D74: the model ledger's author, attackers and reviewers are all the coordinator account's sessions (one
+            # worker), so re-recorded after the pinned pre-D74 prefix it is refused; as pre-D74 history it stays valid
+            self.assertIn("LC_D74_SAME_WORKER", out.stdout + out.stderr)
+            d69_prefix.repin_d74(sb)
             out = subprocess.run([sys.executable, "tools/atlas_state.py"], cwd=sb, capture_output=True, text=True)
             st = rj(os.path.join(sb, "state", "ATLAS-STATE.json"))
             self.assertEqual((out.returncode, st["checks"]["errors"]), (0, []), out.stdout[-2000:])

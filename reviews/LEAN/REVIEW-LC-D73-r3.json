@@ -1,0 +1,32 @@
+{
+ "reviewId": "REVIEW-LC-D73-r3",
+ "reviewer": "independent review agent (not the builder)",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "b05f071089d3f7dc418080d2e39a72a3d9449697c99658994885763e771c9312",
+ "base": "origin/atlas-coordination af0ad60 (unmoved; applied cleanly)",
+ "result": "PASS",
+ "delta": {
+  "priorReview": "REVIEW-LC-D73-r2",
+  "r2Findings": {
+   "[CRITICAL] HOLD + repair by another worker": "fixed: w2 HOLD IG001, w3 repair, derived regenerated: every prepush tools/ check and test_lc_d71/d72/d73 pass; audit repairWorker Claude-w3, repairByAuthor false. Also pass after a second HOLD (unit goes to OWNER) and after a mass re-review of 358 further pairs",
+   "[REGRESSION] review_history refused patch/GALIAS reviews": "fixed: real REVIEW-LC-D73-r1/r2 plus an r3 stub in reviews/LEAN give REVIEW_HISTORY_OK with --check-diff; per-kind cases in ReviewKinds and the sweep"
+  },
+  "sweepMeaningful": "yes: with r2's review_history.py and independence_audit.py put back, the sweep (fast) fails with 6 failures and 2 errors"
+ },
+ "findings": [],
+ "backlog": [
+  "revision-1 author of a repaired ingest record is declared, not checked against git history: acceptable backlog (needs a false declaration in a committed, attributable record)",
+  "review_history --check-diff compares origin to the working tree (two-dot): a peer review on origin that the checkout does not have yet reads as 'removed' (reproduced on a behind clone). Inside sync_push this needs a fetch (e.g. lease heartbeat) during regeneration and a rerun clears it; compare from the merge-base instead",
+  "authoring/LEAN_BRIEF.md line 29 still gives the old name REVIEW-<occupation>-<batch>-<you>.json, which is now REVIEW_NAME",
+  "a dossier review whose payload.file does not start with LEAN- can take a coordinator name (naming rule only; independence checks unaffected)",
+  "tests/test_lc_d73_sweep.py is manual (not in prepush or CI)"
+ ],
+ "verified": [
+  "full prepush on the patched tree: PREPUSH_OK; tests/test_lc_d73.py 47/47",
+  "r1 cases remain covered by test_lc_d73.py (all pass); sync_push change since r2 only adds the HEAD_MOVED stop; no force push, merge or destructive reset added",
+  "no gate removed from prepush (one added: review_history --check-diff)",
+  "pin: overwrite/removal refused; repin helper only adds; unknown names and dossier payload under a coordinator name refused",
+  "builder's e2e FULL and sweep FULL logs not rerun by reviewer (sweep run in fast mode on the mutation only, plus my own scenario on the sweep harness)"
+ ],
+ "prepush": "PREPUSH_OK (full, patched tree as delivered, includes tests/test_lc_d73.py)"
+}

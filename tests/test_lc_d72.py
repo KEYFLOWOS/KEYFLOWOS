@@ -230,6 +230,10 @@ class Eligibility(unittest.TestCase):
         cls.d = scratch()
         reg(cls.d, "Claude-alice", "sess-alice")
         reg(cls.d, "Claude-bob", "sess-bob", ("claude-sonnet-5-6", "claude-opus-5-6"))
+        # LC-D74: independence is by worker identity, so every independent role below comes from its own worker
+        reg(cls.d, "Claude-carol", "sess-carol", ("claude-opus-5-6",))
+        reg(cls.d, "Claude-dave", "sess-dave", ("claude-sonnet-5-6", "claude-opus-5-6"))
+        reg(cls.d, "Claude-erin", "sess-erin", ("claude-opus-5-6",))
         cls.workers = W.load_all(cls.d)
 
     @classmethod
@@ -250,34 +254,38 @@ class Eligibility(unittest.TestCase):
         return Q.check_eligible(self.units(data)[uid], worker, session, model, data)
 
     def test_depth_pipeline_and_roles(self):
-        aud = {"batch": "D900", "k": 1, "rev": 1, "verdict": "FIT", "session": "sess-bob/attack", "critical": False, "path": "a"}
+        # LC-D74: author alice, attacker carol, review keys bob and dave, recorder erin (five workers)
+        aud = {"batch": "D900", "k": 1, "rev": 1, "verdict": "FIT", "session": "sess-carol/attack", "critical": False, "path": "a"}
         self.assertIn("D900-DEPTH-AUTHOR", self.units(self.depth(revs=())))
         self.assertIn("D900-DEPTH-ATTACK-A1", self.units(self.depth()))
         data = self.depth([aud])
         self.assertEqual(sorted(self.units(data)), ["D900-DEPTH-REVIEW-KEY1", "D900-DEPTH-REVIEW-KEY2"])
         self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-REVIEW-KEY1", "sess-alice/author")[1])   # author never reviews
-        self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-REVIEW-KEY1", "sess-bob/attack")[1])     # attacker never reviews
+        self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-REVIEW-KEY1", "sess-carol/attack")[1])   # attacker never reviews
+        self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-REVIEW-KEY1", "sess-carol/review1", worker="Claude-carol")[1])  # LC-D74: nor under a new label
         self.assertTrue(self.elig(data, "D900-DEPTH-REVIEW-KEY1", "sess-bob/review1")[0])
         r1 = {"batch": "D900", "rev": 1, "result": "PASS", "session": "sess-bob/review1", "model": "claude-opus-5-6", "delta": False, "critical": False, "path": "r1"}
         data = self.depth([aud], [r1])
         self.assertEqual(sorted(self.units(data)), ["D900-DEPTH-REVIEW-KEY2"])
-        self.assertIn("SAME_MODEL", self.elig(data, "D900-DEPTH-REVIEW-KEY2", "sess-alice/review2", "claude-opus-5-6", "Claude-alice")[1])
-        self.assertTrue(self.elig(data, "D900-DEPTH-REVIEW-KEY2", "sess-bob/review2", "claude-sonnet-5-6")[0])
+        self.assertIn("SAME_MODEL", self.elig(data, "D900-DEPTH-REVIEW-KEY2", "sess-dave/review2", "claude-opus-5-6", "Claude-dave")[1])
+        self.assertTrue(self.elig(data, "D900-DEPTH-REVIEW-KEY2", "sess-dave/review2", "claude-sonnet-5-6", "Claude-dave")[0])
+        self.assertIn("BOTH_KEYS", self.elig(data, "D900-DEPTH-REVIEW-KEY2", "sess-bob/review2", "claude-sonnet-5-6")[1])   # LC-D74: same worker
         data["leases"] = {"D900-DEPTH-REVIEW-KEY1": {"state": "DONE", "history": [{"session": "sess-bob/review1", "model": "claude-opus-5-6", "token": 1, "end": "DONE"}]}}
         self.assertIn("BOTH_KEYS", self.elig(data, "D900-DEPTH-REVIEW-KEY2", "sess-bob/review1", "claude-sonnet-5-6")[1])
-        r2 = dict(r1, session="sess-bob/review2", model="claude-sonnet-5-6", path="r2")
+        r2 = dict(r1, session="sess-dave/review2", model="claude-sonnet-5-6", path="r2")
         data = self.depth([aud], [r1, r2])
         self.assertEqual(sorted(self.units(data)), ["D900-DEPTH-RECORD"])
-        for s in ("sess-alice/author", "sess-bob/attack", "sess-bob/review1"):
-            self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-RECORD", s)[1], s)
-        self.assertTrue(self.elig(data, "D900-DEPTH-RECORD", "sess-bob/recorder")[0])
+        for s, w in (("sess-alice/author", "Claude-alice"), ("sess-carol/attack", "Claude-carol"), ("sess-bob/review1", "Claude-bob"),
+                     ("sess-bob/recorder", "Claude-bob"), ("sess-dave/recorder", "Claude-dave")):
+            self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-RECORD", s, worker=w)[1], s)
+        self.assertTrue(self.elig(data, "D900-DEPTH-RECORD", "sess-erin/recorder", worker="Claude-erin")[0])
         held = dict(r2, result="HOLD")
         self.assertEqual(sorted(self.units(self.depth([aud], [r1, held]))), ["D900-DEPTH-REPAIR-R2"])
         data = self.depth([aud], [r1, held], revs=(1, 2))
         us = self.units(data)
         self.assertEqual(sorted(us), ["D900-DEPTH-DELTA-KEY1-R2", "D900-DEPTH-DELTA-KEY2-R2"])
-        self.assertIn("SAME_REVIEWER_ONLY", self.elig(data, "D900-DEPTH-DELTA-KEY2-R2", "sess-bob/review9", "claude-sonnet-5-6")[1])
-        self.assertTrue(self.elig(data, "D900-DEPTH-DELTA-KEY2-R2", "sess-bob/review2", "claude-sonnet-5-6")[0])
+        self.assertIn("SAME_REVIEWER_ONLY", self.elig(data, "D900-DEPTH-DELTA-KEY2-R2", "sess-dave/review9", "claude-sonnet-5-6", "Claude-dave")[1])
+        self.assertTrue(self.elig(data, "D900-DEPTH-DELTA-KEY2-R2", "sess-dave/review2", "claude-sonnet-5-6", "Claude-dave")[0])
         five = [dict(held, rev=r, path=f"h{r}") for r in range(1, 6)]
         self.assertEqual(self.units(self.depth([aud], five, revs=(1, 2, 3, 4, 5)))["D900-DEPTH-OWNER"]["status"], "OWNER_BLOCKED")
         crit = dict(aud, critical=True)
@@ -286,7 +294,7 @@ class Eligibility(unittest.TestCase):
         self.assertIn("D900-DEPTH-REPAIR-R2", self.units(self.depth([nf])))
         data = self.depth([nf], revs=(1, 2))
         self.assertIn("D900-DEPTH-ATTACK-A2", self.units(data))
-        self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-ATTACK-A2", "sess-bob/attack")[1])  # one round per attacker
+        self.assertIn("ROLE_CONFLICT", self.elig(data, "D900-DEPTH-ATTACK-A2", "sess-carol/attack", worker="Claude-carol")[1])  # one round per attacker
 
     def test_lean_and_worker_kinds(self):
         q = [{"id": "PW-DISC-" + c * 16, "title": c, "method": "NEEDS_DOSSIER", "needsDossier": True, "priorityRank": i,
@@ -660,6 +668,7 @@ class StableIdsAndKeySlots(unittest.TestCase):
         reg(cls.d, "Claude-alice", "sess-alice")
         reg(cls.d, "Claude-bob", "sess-bob", ("claude-sonnet-5-6", "claude-opus-5-6"))
         reg(cls.d, "Claude-carol", "sess-carol", ("claude-opus-5-6",))
+        reg(cls.d, "Claude-dave", "sess-dave", ("claude-sonnet-5-6",))
         cls.workers = W.load_all(cls.d)
 
     @classmethod
@@ -670,7 +679,7 @@ class StableIdsAndKeySlots(unittest.TestCase):
         return [u["id"] for u in Q.derive(data)[0] if u["id"].startswith(prefix)]
 
     def never_done(self, data, worker="Claude-carol", session="sess-carol/x", model="claude-opus-5-6"):
-        got, _sk = Q.pick(worker, session, model, data, n=50, at=T0)
+        got, _sk = Q.pick(worker, session, model, data, n=50, at=T0, rotate=False)  # strict priority order (LC-D74 rotation off)
         for u in got:
             self.assertNotEqual((data["leases"].get(u["id"]) or {}).get("state"), "DONE", u["id"])
         return got
@@ -734,7 +743,8 @@ class StableIdsAndKeySlots(unittest.TestCase):
         got = self.never_done(data, "Claude-carol", "sess-carol/review1", "claude-opus-5-6")
         self.assertEqual([u["id"] for u in got], ["D999-DEPTH-REVIEW-KEY1"])
         self.assertIn("BOTH_KEYS", Q.check_eligible(us["D999-DEPTH-REVIEW-KEY1"], "Claude-bob", "sess-bob/review2", "claude-opus-5-6", data)[1])
-        self.assertIn("SAME_MODEL", Q.check_eligible(us["D999-DEPTH-REVIEW-KEY1"], "Claude-bob", "sess-bob/review9", "claude-sonnet-5-6", data)[1])
+        self.assertIn("BOTH_KEYS", Q.check_eligible(us["D999-DEPTH-REVIEW-KEY1"], "Claude-bob", "sess-bob/review9", "claude-sonnet-5-6", data)[1])  # LC-D74: same worker
+        self.assertIn("SAME_MODEL", Q.check_eligible(us["D999-DEPTH-REVIEW-KEY1"], "Claude-dave", "sess-dave/review9", "claude-sonnet-5-6", data)[1])
         k1 = dict(k2, session="sess-carol/review1", model="claude-opus-5-6", path="r1")
         leases["D999-DEPTH-REVIEW-KEY1"] = {"state": "DONE", "worker": "Claude-carol", "token": 1,
                                             "history": [{"worker": "Claude-carol", "session": "sess-carol/review1", "model": "claude-opus-5-6", "token": 1, "end": "DONE"}]}
@@ -873,7 +883,8 @@ def put(d, rel, obj):
 
 def ingest_review(d, rec_sha, rev=1, session="sess-ib/review", result="PASS", agree=True, model="claude-sonnet-5-6", rec=None):
     rec = rec or ingest_record()
-    return put(d, f"reviews/INGEST/REVIEW-IG003-r{rev}-{model}.json", {
+    # LC-D74 r2: a review file is named per reviewer worker and round (tools/review_history.py, tools/ingest.py)
+    return put(d, f"reviews/INGEST/REVIEW-IG003-r{rev}-{model}-Claude-{session[5:7]}.json", {
         "schema": I.REVIEW_SCHEMA, "unit": f"IG003-INGEST-REVIEW-R{rev}", "ingestBatch": "IG003",
         "record": {"file": "scope/ingest/IG003.json", "sha256": rec_sha, "revision": rev}, "reviewerWorker": "Claude-" + session[5:7],
         "reviewerSession": session, "reviewerModel": model, "result": result,
@@ -943,13 +954,14 @@ class IngestRecords(unittest.TestCase):
         ingest_review(self.d, sh, result="HOLD")
         self.assertEqual(I.check(self.d), [])
         self.assertEqual(I.view(self.d)["IG003"]["state"], "HOLD")
-        rec2 = ingest_record(revision=2, repair={"reviewFile": "REVIEW-IG003-r1-claude-sonnet-5-6.json", "findings": ["x -> y"]})
+        rec2 = ingest_record(revision=2, repair={"reviewFile": "REVIEW-IG003-r1-claude-sonnet-5-6-Claude-ib.json", "findings": ["x -> y"],
+                                                 "revision1AuthorSession": "sess-ia/ingest", "revision1AuthorWorker": "Claude-ia"})
         sh2 = put(self.d, "scope/ingest/IG003.json", rec2)
         self.assertEqual(I.view(self.d)["IG003"]["state"], "CLASSIFIED")
         self.assertEqual(I.view(self.d)["IG003"]["requiredReviewer"], "sess-ib/review")
         ingest_review(self.d, sh2, rev=2, session="sess-ic/other", model="claude-opus-5-6", rec=rec2)
         self.assertIn("INGEST_SAME_REVIEWER", self.codes())
-        os.remove(os.path.join(self.d, "reviews", "INGEST", "REVIEW-IG003-r2-claude-opus-5-6.json"))
+        os.remove(os.path.join(self.d, "reviews", "INGEST", "REVIEW-IG003-r2-claude-opus-5-6-Claude-ic.json"))
         ingest_review(self.d, sh2, rev=2, result="HOLD", rec=rec2)
         self.assertEqual(I.view(self.d)["IG003"]["state"], "OWNER")    # a second HOLD goes to the owner
 
@@ -1021,7 +1033,7 @@ class AtlasStateIngestPath(unittest.TestCase):
 
     def ledger(self, **over):
         b = {"mapFile": "scope/ingest/IG003.json", "mapSha256": self.sh, "mapAuthorSession": "sess-ia/ingest",
-             "review": {"file": "REVIEW-IG003-r1-claude-sonnet-5-6.json", "sha256": self.rv, "session": "sess-ib/review",
+             "review": {"file": "REVIEW-IG003-r1-claude-sonnet-5-6-Claude-ib.json", "sha256": self.rv, "session": "sess-ib/review",
                         "model": "claude-sonnet-5-6", "result": "PASS"},
              "labels": [{"globalId": BUTCHER, "onetCode": "51-3021.00", "canonicalLedger": "L.json"}]}
         b.update(over)
@@ -1050,7 +1062,7 @@ class AtlasStateIngestPath(unittest.TestCase):
         self.assertIn("GALIAS_NEEDS_DOSSIER", self.apply(self.ledger(labels=[{"globalId": AIT, "onetCode": "45-2021.00", "canonicalLedger": "L.json"}]),
                                                         {"45-2021.00": "L.json"})[1])
         self.assertIn("GALIAS_CANONICAL_UNCERTIFIED", self.apply(self.ledger(), admitted={})[1])
-        os.remove(os.path.join(self.d, "reviews", "INGEST", "REVIEW-IG003-r1-claude-sonnet-5-6.json"))
+        os.remove(os.path.join(self.d, "reviews", "INGEST", "REVIEW-IG003-r1-claude-sonnet-5-6-Claude-ib.json"))
         atlas_state._INGEST_CACHE.clear()
         self.assertIn("GALIAS_MAP_DRAFT", self.apply(self.ledger())[1])  # no PASS review: nothing is recorded
 
@@ -1060,7 +1072,7 @@ class AtlasStateIngestPath(unittest.TestCase):
         self.assertTrue(atlas_state.global_lean_errors("X.json", d, {"id": BUTCHER})[0].startswith("LC_D69G_GLOBAL_IS_ALIAS"))
         self.assertTrue(atlas_state.global_lean_errors("X.json", dict(d, timestampUtc="2026-12-27T23:00:00Z"), {"id": AIT})[0]
                         .startswith("LC_D69A_GLOBAL_NOT_QUEUED"))
-        os.remove(os.path.join(self.d, "reviews", "INGEST", "REVIEW-IG003-r1-claude-sonnet-5-6.json"))
+        os.remove(os.path.join(self.d, "reviews", "INGEST", "REVIEW-IG003-r1-claude-sonnet-5-6-Claude-ib.json"))
         atlas_state._INGEST_CACHE.clear()
         self.assertTrue(atlas_state.global_lean_errors("X.json", d, {"id": AIT})[0].startswith("LC_D69A_GLOBAL_NOT_QUEUED"))
 
@@ -1081,12 +1093,18 @@ class TestOwnerDossierD73(unittest.TestCase):
         self.assertEqual(I.method({"id": "PW-DISC-9d2884d68a5db49c", "proposedMethod": "NEEDS_REVIEW"}), "NEEDS_REVIEW")
 
     def test_branch_queue_offers_dossiers_not_owner_questions(self):
-        ent = I.entries(ROOT)
+        # LC-D74 (merged at the LC-D74 rebase): the labels read as NEEDS_DOSSIER whatever the pair's state, but the queue
+        # offers their dossier only once the record is REVIEWED by a worker independent of its author; until then (the
+        # author's own reviews are void) the pair is offered for that review. tests/test_lc_d74.py MergeWithLCD73a.
+        ent = I.entries(ROOT, reviewed_only=False)
         units, _done, _problems = Q.derive(Q.collect())
         for i in I.OWNER_DOSSIER:
             self.assertTrue(ent[i]["needsDossier"])
             self.assertFalse(ent[i]["recordable"])
             self.assertFalse([u for u in units if i in u["ids"] and u["class"] == "alias"])
+            if ent[i]["state"] != "REVIEWED":
+                self.assertFalse([u for u in units if i in u["ids"] and u["kind"] == "lean"], i)
+                self.assertTrue([u for u in units if i in u["ids"] and u["id"].startswith(ent[i]["batch"] + "-INGEST-REVIEW")], i)
         self.assertTrue([u for u in units if u["id"] == "GALIAS-9D2884D68A5DB49C" and u["status"] == "OWNER_BLOCKED"])
 
     def test_decision_file_must_match(self):

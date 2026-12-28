@@ -73,6 +73,11 @@ jobs:
           python3 tools/work_queue.py --check
           python3 tools/ledger_seq.py --check
           python3 tests/test_lc_d72.py
+      - name: LC-D74 independence by worker identity, push contention (blocking)
+        run: |
+          python3 tools/independence_audit.py --check
+          python3 tools/review_history.py --check
+          python3 tests/test_lc_d74.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)

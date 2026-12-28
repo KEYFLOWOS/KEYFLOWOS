@@ -9,7 +9,8 @@ reviewRound 6+ cites an owner decision; breadth entries only as the scope allows
     ledgers, e.g. ledgers/CL-ADMIT-20261225-A643-r1.json): program LC-D36, workerName Claude, recorderSession "{{SESSION}}",
     per entry authorSession, authorBatch, authorPayloadSha256, attackAudit {file, sha256, auditorSession, auditorModel,
     round, verdict}, keys.depthReviews [two keys], reviewRound, priorHold, ownerDecision (round 6+), baselineStatus;
-    baseline.after equal to the replay. Every session must belong to a registered worker (LC_D72_*).
+    baseline.after equal to the replay. Every session must belong to a registered worker (LC_D72_*); author, attacker,
+    both reviewers and you are five different WORKERS (LC-D74 session roots and registry entries; LC_D74_SAME_WORKER).
  3. Upload, read back, receipt; copy to ledgers/, append to MANIFEST; python3 tools/atlas_state.py -> errors 0;
     scope/DEPTH-CLAIMS.json status CERTIFIED; KF_WORKER={{WORKER}} tools/sync_push.sh.
  4. Release the mutex WITHOUT --done (SEQ-CL is never DONE; every later recorder needs it):

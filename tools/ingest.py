@@ -11,11 +11,16 @@ Files
   scope/CL-GLOBAL-INGEST-D72-r1.json       the pinned ingest queue (QUEUE_SHA256): 719 labels in fixed pairs (ingestBatch)
   scope/ingest/IG<nnn>.json                the classification record of one pair (schema RECORD_SCHEMA), written by the
                                            IG<nnn>-INGEST author; a repair (revision 2) rewrites it, git keeps history
-  reviews/INGEST/REVIEW-IG<nnn>-r<k>-<model>.json   the independent review of revision k (schema REVIEW_SCHEMA)
+  reviews/INGEST/REVIEW-IG<nnn>-r<k>-<model>-<Claude-handle>.json   the independent review of revision k (schema
+                                           REVIEW_SCHEMA); LC-D74 r2: the reviewer's worker is part of the name, so no
+                                           review ever overwrites another worker's (a void review stays as history;
+                                           tools/review_history.py pins every earlier review file). Files from before
+                                           LC-D74 are named REVIEW-IG<nnn>-r<k>-<model>.json.
 
 Life of a pair (tools/work_queue.py derives the units; every step is pushed with tools/sync_push.sh -> prepush):
   IG<nnn>-INGEST            classify: one O*NET 31.0 code per label, semanticRelation, proposedMethod (LC-D69g/LC-D70b)
-  IG<nnn>-INGEST-REVIEW-R1  one independent review (LC-D69g: map review), never by the author; PASS or HOLD
+  IG<nnn>-INGEST-REVIEW-R1  one independent review (LC-D69g: map review), never by the author's WORKER (LC-D74: no
+                            session root and no registry entry of the author's); PASS or HOLD
   IG<nnn>-INGEST-REPAIR-R2  after a HOLD: one repair, then the SAME reviewer re-checks (IG<nnn>-INGEST-REVIEW-R2);
                             a second HOLD goes to the owner (IG<nnn>-INGEST-OWNER)
   IG<nnn>-INGEST-RECORD     only for reviewed ALIAS labels: a ledger globalAliasCovered block whose mapFile is the record
@@ -25,8 +30,15 @@ Life of a pair (tools/work_queue.py derives the units; every step is pushed with
                             except the labels of OWNER_DOSSIER, which the owner gave their own dossiers (LC-D73a)
 Counting (tools/atlas_state.py): nothing counts by classification or review. A label with a valid record is "on the
 branch" (its title is) for tools/atlas_progress.py; an ALIAS counts in v1_globalAliasCovered only once recorded from a
-PASS review (author, reviewer and recorder three sessions, ledger dated from LC-D72j); a NEEDS_DOSSIER label counts
+PASS review (author, reviewer and recorder three WORKERS from LC-D74, ledger dated from LC-D72j); a NEEDS_DOSSIER label counts
 only by its own lean dossier. Denominators never change (1,195 global labels).
+LC-D74 (owner, live 2026-12-28): a review counts (PASS, HOLD, or as the re-check reviewer) only from a worker independent
+of the record's author, whatever its date (state(); view() lists the others as voidReviews), so the Claude-Gauss
+self-reviews of its own 360 records count for nothing and the pairs are re-offered to other workers; a review dated from
+LC-D74 by the author's worker fails --check (INGEST_SELF_REVIEW). After an independent HOLD on revision 1 the next record
+is revision 2 (INGEST_REVISION_AFTER_HOLD). LC-D74 r2: a revision-2 record dated from LC-D74 keeps the revision-1 author
+in repair {revision1AuthorSession, revision1AuthorWorker}; both authors count as authors for every independence check
+(a repair by another worker never erases the original author).
 
 usage
   python3 tools/ingest.py --check            INGEST_OK, or INGEST_PROBLEMS (prepush, CI)
@@ -45,6 +57,7 @@ RECORD_SCHEMA = "peopleworks.atlas.ingest-classification.v1"
 REVIEW_SCHEMA = "peopleworks.atlas.ingest-review.v1"
 DECISION = "LC-D72j"
 LC_D72J_FROM = "2026-12-27T23:41:00Z"   # the owner's live LC-D72j ruling (19:41 America/Port_of_Spain)
+LC_D74_FROM = "2026-12-28T05:50:00Z"    # the owner's live LC-D74 ruling (01:50 America/Port_of_Spain): independence by worker
 RELATIONS = ("exact", "narrower", "broader", "related", "unstated")
 METHODS = ("ALIAS", "NEEDS_DOSSIER", "NEEDS_REVIEW")
 # LC-D73a (owner, live 2026-12-28): these reviewed NEEDS_REVIEW labels get their own lean dossier; the records stay as reviewed.
@@ -64,12 +77,51 @@ OWNER_DOSSIER = frozenset((
 ))
 MAX_REVISION = 2                        # one repair; a second HOLD goes to the owner
 BATCH_RX = re.compile(r"^IG\d{3}$")
-REV_RX = re.compile(r"^REVIEW-(IG\d{3})-r(\d+)-(claude-[a-z0-9.-]+)\.json$")
+REV_RX = re.compile(r"^REVIEW-(IG\d{3})-r(\d+)-(claude-[a-z0-9.-]+?)(?:-(Claude(?:-[A-Za-z0-9][A-Za-z0-9_-]{1,39})?))?\.json$")
 ONET_RX = re.compile(r"^\d{2}-\d{4}\.\d{2}$")
 
 
 def P(*a, root=None):
     return os.path.join(root or ROOT, *a)
+
+
+def _workers(root=None):
+    """The registry (tools/worker.py), or (None, {}) when the tool is missing (partial sandboxes)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import worker as W  # noqa: E402
+        return W, W.load_all(root)
+    except Exception:  # noqa: BLE001
+        return None, {}
+
+
+def independent(a, b, reg):
+    """LC-D74: reviewer and author are independent only from different session roots AND different registered worker
+    entries (tools/worker.py independent). Without the registry: different session roots."""
+    W, ws = reg
+    if W is None:
+        ra, rb = str(a or "").split("/", 1)[0].casefold(), str(b or "").split("/", 1)[0].casefold()
+        return (ra != rb), ("" if ra != rb else f"SAME_SESSION_ROOT {ra}")
+    return W.independent(a, b, ws)
+
+
+def authors(doc):
+    """LC-D74 r2: every author session of a record: its authorSession and, for a repair, the revision-1 author
+    (repair.revision1AuthorSession). An independence check judges a reviewer or recorder against all of them."""
+    d = doc or {}
+    out = [d.get("authorSession")]
+    rp = d.get("repair") if isinstance(d.get("repair"), dict) else {}
+    out.append(rp.get("revision1AuthorSession"))
+    return [s for i, s in enumerate(out) if _s(s) and s not in out[:i]]
+
+
+def independent_of_authors(session, doc, reg):
+    """(ok, why) for a session against every author of a record (authors())."""
+    for a in authors(doc):
+        ok, why = independent(session, a, reg)
+        if not ok:
+            return False, why
+    return True, ""
 
 
 def _rb(p):
@@ -150,6 +202,7 @@ def reviews(root=None):
         out.append({"file": "/".join(REV_DIR + (os.path.basename(p),)), "name": os.path.basename(p),
                     "sha256": sha(raw) if raw is not None else None, "batch": m.group(1) if m else None,
                     "rev": int(m.group(2)) if m else None, "model": m.group(3) if m else None,
+                    "worker": m.group(4) if m else None,
                     "doc": d if isinstance(d, dict) else None})
     return out
 
@@ -181,6 +234,10 @@ def record_errors(batch, rec, qbatch, onet, excl):
     if d.get("revision") == 2 and not (isinstance(d.get("repair"), dict) and isinstance(d["repair"].get("findings"), list)
                                        and d["repair"]["findings"] and _s(d["repair"].get("reviewFile"))):
         e.append(f"INGEST_RECORD_REPAIR {f}: revision 2 needs repair {{reviewFile, findings [finding -> fix]}}")
+    elif d.get("revision") == 2 and _s(d.get("timestampUtc")) and d["timestampUtc"] >= LC_D74_FROM and not (
+            _s(d["repair"].get("revision1AuthorSession")) and _s(d["repair"].get("revision1AuthorWorker"))):
+        e.append(f"INGEST_RECORD_REPAIR {f}: a revision 2 from LC-D74 keeps the revision-1 author in repair "
+                 "{revision1AuthorSession, revision1AuthorWorker} (a repair never erases the original author; LC-D74)")
     labels = d.get("labels") if isinstance(d.get("labels"), list) else []
     q = {x["id"]: x for x in qbatch.get(batch) or []}
     got = [x.get("id") for x in labels if isinstance(x, dict)]
@@ -222,14 +279,22 @@ def record_errors(batch, rec, qbatch, onet, excl):
     return e
 
 
-def review_errors(rv, recs):
-    """Problems of one review file (codes INGEST_REVIEW_*). The record it names may be an earlier revision."""
+def review_errors(rv, recs, reg=(None, {})):
+    """Problems of one review file (codes INGEST_REVIEW_*). The record it names may be an earlier revision. A review
+    dated from LC-D74 by the author's worker (same session root or same registered entry) is INGEST_SELF_REVIEW; an
+    earlier one is not an error in the file, but it never counts (state(), LC-D74: invalid for recording)."""
     f, d = rv["file"], rv["doc"]
     if rv["batch"] is None:
-        return [f"INGEST_REVIEW_NAME {f}: name must be REVIEW-IG<nnn>-r<k>-<claude-model>.json"]
+        return [f"INGEST_REVIEW_NAME {f}: name must be REVIEW-IG<nnn>-r<k>-<claude-model>-<Claude-handle>.json"]
     if d is None:
         return [f"INGEST_REVIEW_JSON {f}: not JSON"]
     e, b = [], rv["batch"]
+    if rv.get("worker") and rv["worker"] != d.get("reviewerWorker"):
+        e.append(f"INGEST_REVIEW_NAME {f}: the name says {rv['worker']}, reviewerWorker is {d.get('reviewerWorker')!r} "
+                 "(LC-D74 r2: a review file carries its own reviewer's worker; never write another worker's file)")
+    elif not rv.get("worker") and _s(d.get("timestampUtc")) and d["timestampUtc"] >= LC_D74_FROM:
+        e.append(f"INGEST_REVIEW_NAME {f}: a review from LC-D74 is named REVIEW-{b}-r{rv['rev']}-{rv['model']}-<reviewerWorker>.json "
+                 "(unique per reviewer worker and round; earlier review files stay as history)")
     rec = recs.get(b)
     want = {"schema": REVIEW_SCHEMA, "ingestBatch": b, "reviewerModel": rv["model"]}
     for k, v in want.items():
@@ -248,8 +313,12 @@ def review_errors(rv, recs):
         e.append(f"INGEST_REVIEW_RESULT {f}: a HOLD names its findings [{{severity, text, fix}}]")
     if rec is None or rec["doc"] is None:
         return e + [f"INGEST_REVIEW_NO_RECORD {f}: scope/ingest/{b}.json is not on the branch"]
-    if same_session(d.get("reviewerSession"), rec["doc"].get("authorSession")):
+    if any(same_session(d.get("reviewerSession"), a) for a in authors(rec["doc"])):
         e.append(f"INGEST_SELF_REVIEW {f}: the author session reviewed its own classification")
+    elif _s(d.get("timestampUtc")) and d["timestampUtc"] >= LC_D74_FROM:
+        ok, why = independent_of_authors(d.get("reviewerSession"), rec["doc"], reg)
+        if not ok:
+            e.append(f"INGEST_SELF_REVIEW {f}: reviewer and author are one worker ({why}; LC-D74: a different worker reviews)")
     if r.get("sha256") == rec["sha256"]:
         labs = d.get("labels") if isinstance(d.get("labels"), list) else []
         want_m = {x.get("id"): x.get("proposedMethod") for x in rec["doc"].get("labels") or [] if isinstance(x, dict)}
@@ -265,14 +334,18 @@ def same_session(a, b):
     return _s(a) and _s(b) and (a == b or a.startswith(b + "/") or b.startswith(a + "/"))
 
 
-def state(batch, rec, revs):
-    """CLASSIFIED / REVIEWED / HOLD / OWNER for the current revision of a valid record, with the reviews on it."""
-    cur = [r for r in revs if r["batch"] == batch and r["doc"] and (r["doc"].get("record") or {}).get("sha256") == rec["sha256"]]
-    first = sorted([r for r in revs if r["batch"] == batch and r["doc"] and r["rev"] == 1], key=lambda r: r["name"])
-    author = rec["doc"].get("authorSession")
+def state(batch, rec, revs, reg=(None, {})):
+    """CLASSIFIED / REVIEWED / HOLD / OWNER for the current revision of a valid record, with the reviews on it.
+    LC-D74: only a review by a worker independent of the record's author counts (different session root and different
+    registered entry), whatever its date; a non-independent review (e.g. the author's own account under another
+    sub-session label) is void: it neither passes, nor holds, nor fixes the re-check reviewer."""
+    ok = [r for r in revs if r["batch"] == batch and r["doc"]
+          and independent_of_authors(r["doc"].get("reviewerSession"), rec["doc"], reg)[0]]
+    cur = [r for r in ok if (r["doc"].get("record") or {}).get("sha256") == rec["sha256"]]
+    first = sorted([r for r in ok if r["rev"] == 1], key=lambda r: r["name"])
     rev = rec["doc"].get("revision")
     holds = [r for r in cur if r["doc"].get("result") == "HOLD"]
-    passes = [r for r in cur if r["doc"].get("result") == "PASS" and not same_session(r["doc"].get("reviewerSession"), author)]
+    passes = [r for r in cur if r["doc"].get("result") == "PASS"]
     req = first[0]["doc"].get("reviewerSession") if rev and rev > 1 and first else None
     if req:  # a re-check counts only from the reviewer of round 1
         passes = [r for r in passes if r["doc"].get("reviewerSession") == req]
@@ -289,6 +362,26 @@ def method(x):
     return "NEEDS_DOSSIER" if m == "NEEDS_REVIEW" and x["id"] in OWNER_DOSSIER else m
 
 
+def void_reviews(batch, rec, revs, reg):
+    """LC-D74: the reviews of this pair that never count because reviewer and author are one worker."""
+    out = []
+    for r in revs:
+        if r["batch"] == batch and r["doc"]:
+            ok, why = independent_of_authors(r["doc"].get("reviewerSession"), rec["doc"], reg)
+            if not ok:
+                out.append({"file": r["file"], "session": r["doc"].get("reviewerSession"), "result": r["doc"].get("result"),
+                            "rev": r["rev"], "why": why})
+    return out
+
+
+def held_rev1(batch, rec, revs, reg):
+    """LC-D72 r3 backlog: an independent HOLD on revision 1 means the next record is revision 2 (one repair, same
+    reviewer); rewriting revision 1 would reset the pair to CLASSIFIED and bypass the rule (INGEST_REVISION_AFTER_HOLD)."""
+    return [r for r in revs if r["batch"] == batch and r["doc"] and r["rev"] == 1 and r["doc"].get("result") == "HOLD"
+            and (r["doc"].get("record") or {}).get("sha256") != rec["sha256"]
+            and independent_of_authors(r["doc"].get("reviewerSession"), rec["doc"], reg)[0]]
+
+
 def view(root=None):
     """{batch: {...}} for every VALID record: state, reviews, and its labels as queue entries (method, anchor).
     Reads nothing else when there is no record (sandboxes that copy only part of the tree stay unaffected)."""
@@ -299,19 +392,23 @@ def view(root=None):
         return {}
     onet, excl = onet_titles(root), exclusions(root)
     recs, revs = records(root), reviews(root)
+    reg = _workers(root)
     out = {}
     for b, rec in recs.items():
         if record_errors(b, rec, qbatch, onet, excl):
             continue
-        rv_ok = [r for r in revs if r["batch"] == b and not review_errors(r, recs)]
-        st, on, req = state(b, rec, rv_ok)
+        rv_ok = [r for r in revs if r["batch"] == b and not review_errors(r, recs, reg)]
+        if rec["doc"].get("revision") == 1 and held_rev1(b, rec, rv_ok, reg):
+            continue  # INGEST_REVISION_AFTER_HOLD (check() reports it)
+        st, on, req = state(b, rec, rv_ok, reg)
         out[b] = {"batch": b, "file": rec["file"], "sha256": rec["sha256"], "revision": rec["doc"]["revision"],
                   "authorSession": rec["doc"]["authorSession"], "authorModel": rec["doc"]["authorModel"],
-                  "authorWorker": rec["doc"]["authorWorker"], "state": st, "requiredReviewer": req,
+                  "authorWorker": rec["doc"]["authorWorker"], "authorSessions": authors(rec["doc"]), "state": st, "requiredReviewer": req,
                   "reviews": [{"file": r["file"], "sha256": r["sha256"], "session": r["doc"].get("reviewerSession"),
                                "model": r["doc"].get("reviewerModel"), "result": r["doc"].get("result"), "rev": r["rev"]} for r in on],
                   "allReviews": [{"file": r["file"], "session": r["doc"].get("reviewerSession"), "model": r["doc"].get("reviewerModel"),
                                   "result": r["doc"].get("result"), "rev": r["rev"]} for r in rv_ok],
+                  "voidReviews": void_reviews(b, rec, rv_ok, reg),
                   "labels": [{"id": x["id"], "title": x["title"], "anchorOnetCodes": [x["onetCode"]], "onetTitle": x["onetTitle"],
                               "semanticRelation": x["semanticRelation"], "method": method(x),
                               "needsDossier": method(x) == "NEEDS_DOSSIER"} for x in rec["doc"]["labels"]]}
@@ -348,23 +445,30 @@ def check(root=None):
         errs.append(f"INGEST_OWNER_DOSSIER {'/'.join(D73_FILE)}: missing, or its ownerDossierLabels differ from OWNER_DOSSIER (LC-D73a)")
     if recs and not onet:
         errs.append("INGEST_ONET_MISSING: research/RP-DOSSIER-PURPOSE/relevance.csv is needed to judge the O*NET codes of the records")
+    reg = _workers(root)
     for b, rec in sorted(recs.items()):
         errs += record_errors(b, rec, qbatch, onet, excl)
     for r in revs:
-        errs += review_errors(r, recs)
+        errs += review_errors(r, recs, reg)
+    for b, rec in sorted(recs.items()):
+        if rec["doc"] and rec["doc"].get("revision") == 1:
+            hs = held_rev1(b, rec, [r for r in revs if not review_errors(r, recs, reg)], reg)
+            if hs:
+                errs.append(f"INGEST_REVISION_AFTER_HOLD {rec['file']}: {hs[0]['file']} held revision 1; the repaired record is "
+                            "revision 2 with repair {reviewFile, findings} (one repair, the same reviewer re-checks)")
     for p in glob.glob(P(*REC_DIR, "*", root=root)):
         if not p.endswith(".json"):
             errs.append(f"INGEST_STRAY_FILE {os.path.relpath(p, root or ROOT)}: only IG<nnn>.json records live in scope/ingest/")
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import worker as W  # noqa: E402
-        workers = W.load_all(root)
-    except Exception:  # noqa: BLE001
+    W, workers = reg
+    if W is None:
         return errs + ["INGEST_REGISTRY_MISSING: tools/worker.py is needed to judge ingest authors and reviewers"]
     who = [(rec["file"], (rec["doc"] or {}).get("authorSession"), (rec["doc"] or {}).get("authorWorker"), (rec["doc"] or {}).get("timestampUtc"))
            for rec in recs.values() if rec["doc"]]
     who += [(r["file"], (r["doc"] or {}).get("reviewerSession"), (r["doc"] or {}).get("reviewerWorker"), (r["doc"] or {}).get("timestampUtc"))
             for r in revs if r["doc"]]
+    who += [(rec["file"], rec["doc"]["repair"].get("revision1AuthorSession"), rec["doc"]["repair"].get("revision1AuthorWorker"), None)
+            for rec in recs.values() if rec["doc"] and isinstance(rec["doc"].get("repair"), dict)
+            and _s(rec["doc"]["repair"].get("revision1AuthorSession"))]
     for f, s, wn, ts in who:
         if not _s(s):
             continue

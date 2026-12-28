@@ -11,6 +11,9 @@ Labels: {{IDS}}  ({{TITLES}})
  1. Pinned O*NET 31.0 only (tools/fetch_onet31.sh verifies the archive byte for byte). Copy task statements exactly with
     their Task ID; never type an O*NET fact from memory. Read the product on main (read-only) for every gap row and cite
     path:line; a capability hidden in v1 (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES) never makes a duty covered.
+    Anchor path:line drift: rows copied from a certified anchor dossier cite older product pins, and lines move (e.g.
+    crm.controller.ts and team/page.tsx moved on main 2dad0e96). Re-open every cited file on the CURRENT product main
+    and re-cite path:line (record the main commit you read); tools/lean_check.py does not check line content.
  2. One file per label, schema peopleworks.atlas.lean-dossier.v1, occupationId = the PW-DISC id, globalLabel {id, title,
     source}, anchorOnetCodes from the queue, every core duty anchored {anchor, id} or labelSpecific with a source
     (at least one of each), T&T note UNVERIFIED unless a verified source is cited.
@@ -20,4 +23,7 @@ Labels: {{IDS}}  ({{TITLES}})
     A second HOLD goes to the owner (the queue marks it OWNER_BLOCKED): never a third revision without an owner decision.
  4. Upload each payload to your Drive folder {{DRIVE}}, read it back, make the receipt (tools/make_receipt.py), then
     write {{WIP}}/HANDOFF.json with status READY and payloads [{id, file, sha256, branchPath and/or driveId,
-    receiptSha256}]. Commit {{WIP}}/, run lease.py handoff, push with tools/sync_push.sh, release with --done.
+    receiptSha256}]. Do NOT commit {{WIP}}/ yourself: python3 tools/lease.py handoff {{UNIT}} --worker {{WORKER}} --token N
+    --path {{WIP}} commits AND pushes the wip/ files (if you already committed only {{WIP}}/ files, handoff folds those
+    unpushed commits back in; any other unpushed commit must go through tools/sync_push.sh first). Nothing else to push
+    for this unit; then release with --done.

@@ -1,0 +1,46 @@
+{
+ "reviewId": "REVIEW-LC-D73-r1",
+ "reviewer": "independent review agent (not the builder)",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "4dde2f25d9612de3f92be4a58d0a746deed6b1bfe16bcb4ae2eee11570755eb0",
+ "base": "origin/atlas-coordination af0ad60 (patch applied cleanly)",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "CRITICAL",
+   "tag": "live-branch-tests-break-on-first-recheck",
+   "text": "tests/test_lc_d73.py IngestRecheck copies LIVE reviews of the first Gauss rev1 (IG001) and rev2 (IG045) records and asserts CLASSIFIED / no required reviewer. Simulated: one independent PASS on IG001 (the unit offered first to Claude-w2) by Claude-w2, derived files regenerated: test_gauss_self_reviews_are_void_and_reoffered and test_new_self_review_fails_check FAIL. prepush would then fail for every worker, so the re-check cannot land. Fix: build fixtures from Gauss-session reviews only (or synthetic data)."
+  },
+  {
+   "severity": "CRITICAL",
+   "tag": "same-model-rereview-overwrites-void-review",
+   "text": "Review name REVIEW-IG<nnn>-r<k>-<model>.json has no worker/unit part: a claude-opus-5-6 re-reviewer overwrites Gauss's review file (history file replaced; template says nothing). Simulated on IG002: ingest --check OK but test_audit_file_lists_every_affected_unit FAILS (pair drops out of the audit, gauss <= listed), blocking prepush. Fix: allow a unique suffix (REV_RX, template) or refuse overwrite, and fix the test invariant."
+  },
+  {
+   "severity": "HIGH",
+   "tag": "sync-push-destroys-uncommitted-edits",
+   "text": "sync_push.py checks for dirty files only once, before round 1. From round 2 normalize_stack runs git reset --hard. Reproduced: a tracked file edited while the first prepush/backoff ran was silently reverted, then SYNC_PUSH_OK. The old pull --rebase refused instead. Fix: re-check dirtiness every round, or use reset --keep."
+  },
+  {
+   "severity": "HIGH",
+   "tag": "ledger-gate-blind-to-repairer",
+   "text": "atlas_state lc_d73_errors reads only sessions named in the ledger entry; lean/depth entries and templates carry no repairSession. A G013 ledger with authorSession=w1 and review.session=Claude-Gauss (who repaired r2) returns no errors. LC-D73a names 'author (and repairer)'; only queue/lease enforce it, and check_review/lean_errors were not changed. Fix: derive author/repair sessions from wip/<batch>/r*/HANDOFF.json (or require and verify repairSessions) for post-prefix ledgers; add a test."
+  },
+  {
+   "severity": "MEDIUM",
+   "tag": "merge-commit-linearised-as-revert",
+   "text": "normalize_stack assumes a linear stack. With a local merge commit, the rewritten own commit DELETES the peer's ledger and the next commit re-adds it; both were pushed. Tip content was correct in the simulation, but pushed history contains a revert of another worker's file. Fix: detect merges (rev-list --merges) and rebase/flatten first, or stop."
+  }
+ ],
+ "backlog": [
+  "depth_batch drops non-independent reviews before the critical-finding check, so a critical flagged by a same-worker reviewer no longer goes to the owner",
+  "ingest repair by a different worker rewrites authorSession, so the original author is no longer recorded for later independence checks",
+  "run tests/test_lc_d72_e2e.py non-fast once"
+ ],
+ "verified": [
+  "owner decision: question, answer and description match BRIEF verbatim; recordedBy names live session; ENFORCEMENT entry present",
+  "360 ingest pairs CLASSIFIED, 398 void reviews, no scope/ingest, reviews or ledgers files changed by the patch; G013 AFFECTED, G001/2/11/12 independent",
+  "run-parallel returns 1 on non-zero exit and on SIGKILL; previous test/gate list retained"
+ ],
+ "prepush": "PREPUSH_OK (full, 3m12s, includes tests/test_lc_d73.py) on the patched tree as delivered"
+}
