@@ -23,7 +23,16 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SERVER_DIR = path.join(ROOT, 'apps', 'server');
 const BASE_TSCONFIG = path.join(SERVER_DIR, 'tsconfig.test.json');
+const DEFAULT_BUILDINFO_DIR = path.join(SERVER_DIR, '.tsbuildinfo-tests');
 const TSC_BIN = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
+
+export function buildShardConfigPath(shardIndex, buildInfoDir = DEFAULT_BUILDINFO_DIR) {
+  return path.join(buildInfoDir, `tsconfig.shard-${shardIndex + 1}.json`);
+}
+
+export function buildShardTsBuildInfoPath(shardIndex, buildInfoDir = DEFAULT_BUILDINFO_DIR) {
+  return path.join(buildInfoDir, `tsconfig.shard-${shardIndex + 1}.tsbuildinfo`);
+}
 
 const DEFAULT_BATCH_SIZE = 320;
 const DEFAULT_INTEGRATION_BATCH_SIZE = 160;
@@ -179,9 +188,14 @@ async function main() {
     process.exit(1);
   }
 
-  const cacheRoot = path.join(SERVER_DIR, 'node_modules', '.cache');
-  fs.mkdirSync(cacheRoot, { recursive: true });
-  const tmpDir = fs.mkdtempSync(path.join(cacheRoot, 'tsc-test-shards-'));
+  fs.mkdirSync(DEFAULT_BUILDINFO_DIR, { recursive: true });
+  // Prune stale shard config/.tsbuildinfo files if shard count shrank
+  for (const ent of fs.readdirSync(DEFAULT_BUILDINFO_DIR)) {
+    const m = ent.match(/^tsconfig\.shard-(\d+)\.(?:json|tsbuildinfo)$/);
+    if (m && Number(m[1]) > shards.length) {
+      fs.rmSync(path.join(DEFAULT_BUILDINFO_DIR, ent), { force: true });
+    }
+  }
   const activeChildren = new Set();
 
   const cleanup = () => {
@@ -191,11 +205,6 @@ async function main() {
       } catch {
         // ignore
       }
-    }
-    try {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    } catch {
-      // ignore
     }
   };
   process.on('SIGINT', () => {
@@ -222,7 +231,7 @@ async function main() {
       while (cursor < indices.length) {
         const idx = indices[cursor++];
         const shard = shards[idx];
-        const shardConfigPath = path.join(tmpDir, `tsconfig.shard-${idx + 1}.json`);
+        const shardConfigPath = buildShardConfigPath(idx, DEFAULT_BUILDINFO_DIR);
         const shardConfig = {
           extends: BASE_TSCONFIG,
           include: [],

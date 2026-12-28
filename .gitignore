@@ -51,6 +51,7 @@ screenshot-home.png
 # Agent worktrees — transient, never part of the repo
 .claude/worktrees/
 *.tsbuildinfo
+apps/server/.tsbuildinfo-tests/
 
 # Cross-session guard runtime state (machine-local; see .claude/hooks/README.md)
 .claude/coordination/
