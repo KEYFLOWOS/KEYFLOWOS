@@ -256,7 +256,7 @@ export default function AuthSignup() {
         }
         fireSensory("confirm");
         navigating = true;
-        const destination = bootstrap.data?.isNewBusiness ? "/app/onboarding" : "/app/command-center";
+        const destination = bootstrap.data?.isNewBusiness ? "/app/onboarding" : "/app/key/void";
         if (typeof window !== "undefined" && typeof navigator !== "undefined" && !/jsdom/i.test(navigator.userAgent)) {
           window.location.assign(destination);
         } else {

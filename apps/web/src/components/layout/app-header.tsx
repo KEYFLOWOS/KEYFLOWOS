@@ -197,8 +197,8 @@ export function AppHeader({
           <span className="hidden sm:block text-sm font-bold tracking-[0.12em] truncate">KEYFLOWOS</span>
         </div>
 
-        {/* KEY Dynamic Command Pill (Ask KEY — opens chat drawer, ⌘J) */}
-        {showKeyDoor && (
+        {/* KEY Dynamic Command Pill (Ask KEY — opens chat drawer, ⌘J; hidden when already inside KEY Void center) */}
+        {showKeyDoor && !isOnVoid && (
           <motion.button
             type="button"
             aria-label="Ask KEY"

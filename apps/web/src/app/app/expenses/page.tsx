@@ -675,16 +675,16 @@ export default function ExpensesInboxPage() {
             value={summaryOk ? formatCurrency(stats.spentInPeriod, undefined, d.businessId) : blockState(d.summaryRead)}
             sub={summaryOk && d.summary ? `${d.summary.count} expense${d.summary.count !== 1 ? "s" : ""}` : ""}
             icon={TrendingUp}
-            iconColor="text-blue-600"
-            iconBg="bg-blue-50"
+            iconColor="text-blue-600 dark:text-sky-400"
+            iconBg="bg-blue-50 dark:bg-sky-500/15"
           />
           <StatCard
             label="Pending approval"
             value={formatCurrency(stats.pendingApproval, undefined, d.businessId)}
             sub={`${tabCounts.pending_approval} bill${tabCounts.pending_approval !== 1 ? "s" : ""} on this page`}
             icon={Clock}
-            iconColor="text-amber-600"
-            iconBg="bg-amber-50"
+            iconColor="text-amber-600 dark:text-amber-400"
+            iconBg="bg-amber-50 dark:bg-amber-500/15"
             onClick={() => setActiveTab("pending_approval")}
           />
           <StatCard
@@ -692,8 +692,8 @@ export default function ExpensesInboxPage() {
             value={summaryOk ? String(stats.missingReceipts) : blockState(d.summaryRead)}
             sub={!summaryOk ? "" : "All statuses, bills and voided included"}
             icon={Receipt}
-            iconColor="text-orange-600"
-            iconBg="bg-orange-50"
+            iconColor="text-orange-600 dark:text-orange-400"
+            iconBg="bg-orange-50 dark:bg-orange-500/15"
             // R2-4: the server's count has no status filter; it opens no narrower list (it opened Approved).
           />
           <StatCard
@@ -701,8 +701,8 @@ export default function ExpensesInboxPage() {
             value={budgetsOk ? `${stats.overBudget} ${stats.overBudget === 1 ? "category" : "categories"}` : blockState(d.budgetsRead)}
             sub={!budgetsOk ? "" : stats.overBudget > 0 ? "Over this month's budget" : "All on track"}
             icon={AlertTriangle}
-            iconColor="text-rose-600"
-            iconBg="bg-rose-50"
+            iconColor="text-rose-600 dark:text-rose-400"
+            iconBg="bg-rose-50 dark:bg-rose-500/15"
           />
         </div>
 
