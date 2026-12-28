@@ -6,6 +6,8 @@ on:
       - 'scripts/orchestration/autonomous-merge-train.mjs'
       - 'scripts/agent-memory/tests/orch-03-autonomous-train.spec.mjs'
       - '.github/workflows/orch-03-autonomous-train.yml'
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       apply:
@@ -49,7 +51,7 @@ jobs:
 
   autonomous-train-dispatch:
     name: ORCH-03 Live Merge-Train Audit / Enqueue
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     needs: autonomous-train-proofs
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -70,8 +72,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.MERGE_TRAIN_TOKEN || secrets.GITHUB_TOKEN }}
           HAS_MERGE_TRAIN_TOKEN: ${{ secrets.MERGE_TRAIN_TOKEN != '' && 'true' || 'false' }}
-          APPLY_FLAG: ${{ inputs.apply == 'true' && '--apply' || '--dry-run' }}
-          MAX_ENQUEUE: ${{ inputs.max_enqueue }}
+          APPLY_FLAG: ${{ (github.event_name == 'schedule' || inputs.apply == 'true') && '--apply' || '--dry-run' }}
+          MAX_ENQUEUE: ${{ inputs.max_enqueue || '4' }}
         run: |
           if [ "$APPLY_FLAG" = "--apply" ] && [ "$HAS_MERGE_TRAIN_TOKEN" != "true" ]; then
             echo "::notice title=ORCH-03 Token Note::MERGE_TRAIN_TOKEN secret is not configured; falling back to GITHUB_TOKEN. If enqueuePullRequest fails with 'Resource not accessible by integration', add repository secret MERGE_TRAIN_TOKEN (fine-grained PAT with Contents: Read/Write + Pull requests: Read/Write)."

@@ -11,6 +11,7 @@ import { keyDisabledRefusal } from '../ai/model-gateway.service';
 import { AiUsageService, directOpenAiKey, directOpenAiNotConfigured } from '../ai/ai-usage.service';
 import { priceFor } from '../ai/llm-cost.service';
 import { keyDisabled } from '../../core/config/env';
+import { buildDirectOpenAiClientOptions } from '../../core/ai/local-ai-compat';
 import {
   authorizeModelInvocation,
   bindTrustedOperation,
@@ -160,7 +161,7 @@ export class KeyCortexDocumentService {
         'Neither AI_INTEGRATIONS_OPENAI_API_KEY nor OPENAI_API_KEY is set. Document embeddings answer 503 provider_not_configured.',
       );
     }
-    if (apiKey && !keyDisabled()) this.openai = new OpenAI({ apiKey });
+    if (apiKey && !keyDisabled()) this.openai = new OpenAI(buildDirectOpenAiClientOptions(apiKey));
   }
 
   /**
@@ -173,7 +174,7 @@ export class KeyCortexDocumentService {
     if (!this.openai) {
       const apiKey = directOpenAiKey();
       if (!apiKey) throw directOpenAiNotConfigured();
-      this.openai = new OpenAI({ apiKey });
+      this.openai = new OpenAI(buildDirectOpenAiClientOptions(apiKey));
     }
     return this.openai;
   }

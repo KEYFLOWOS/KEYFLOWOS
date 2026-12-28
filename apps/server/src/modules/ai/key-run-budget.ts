@@ -48,3 +48,46 @@ export function createKeyRunBudget(overrides?: Partial<KeyRunBudget>): KeyRunBud
 export function toolCallBudgetExceededMessage(limit: number): string {
   return `not run: this turn's limit is ${limit} actions; ask again for the rest`;
 }
+
+export interface OwnerBuilderBudgetContext {
+  readonly actorRole?: string | null;
+  readonly hasBoundMcp?: boolean;
+  readonly env?: Readonly<Record<string, string | undefined>>;
+}
+
+/** Upper ceiling for opt-in local owner builder multi-round tool loops. */
+export const MAX_LOCAL_OWNER_BUILDER_MODEL_CALLS = 6;
+
+/**
+ * Resolve per-turn KEY run budget with a fail-closed opt-in ceiling for local
+ * non-production owner Builder Cockpit sessions.
+ *
+ * Production invariant (V1/V2 `RR-KEY-RUN-BUDGET`, `D-352`, `D-336`):
+ *  - Whenever `NODE_ENV === 'production'`, ALWAYS returns `DEFAULT_KEY_RUN_BUDGET` (`maxModelCallsPerTurn: 2`).
+ *  - Whenever `actorRole !== 'OWNER'`, `!hasBoundMcp`, or `KEY_OWNER_BUILDER_MAX_MODEL_CALLS`
+ *    is unset/invalid, ALWAYS returns `DEFAULT_KEY_RUN_BUDGET`.
+ */
+export function resolveKeyRunBudgetForContext(
+  ctx?: OwnerBuilderBudgetContext,
+): KeyRunBudget {
+  const env = ctx?.env ?? process.env;
+  if (env.NODE_ENV === 'production') {
+    return DEFAULT_KEY_RUN_BUDGET;
+  }
+  if (ctx?.actorRole !== 'OWNER' || ctx?.hasBoundMcp !== true) {
+    return DEFAULT_KEY_RUN_BUDGET;
+  }
+  const raw = env.KEY_OWNER_BUILDER_MAX_MODEL_CALLS?.trim();
+  if (!raw) {
+    return DEFAULT_KEY_RUN_BUDGET;
+  }
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed <= DEFAULT_KEY_RUN_BUDGET.maxModelCallsPerTurn) {
+    return DEFAULT_KEY_RUN_BUDGET;
+  }
+  const clamped = Math.min(parsed, MAX_LOCAL_OWNER_BUILDER_MODEL_CALLS);
+  return createKeyRunBudget({
+    maxToolCallsPerResponse: DEFAULT_KEY_RUN_BUDGET.maxToolCallsPerResponse,
+    maxModelCallsPerTurn: clamped,
+  });
+}

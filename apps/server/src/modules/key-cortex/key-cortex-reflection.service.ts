@@ -550,6 +550,28 @@ export class KeyCortexReflectionService {
         );
       }
 
+      /* 7. Close mature Business Genome recommendation observation windows (Wave D4) */
+      let outcomeWindowSummary: { ran: boolean; checked: number; closed: number; failed: number } = {
+        ran: false,
+        checked: 0,
+        closed: 0,
+        failed: 0,
+      };
+      if (typeof this.genomeBridge?.sweepDueRecommendationOutcomes === 'function') {
+        try {
+          outcomeWindowSummary = await this.genomeBridge.sweepDueRecommendationOutcomes(businessId);
+          if (outcomeWindowSummary.ran && outcomeWindowSummary.checked > 0) {
+            actionsTaken.push(
+              `Outcome learning sweep: checked=${outcomeWindowSummary.checked}, closed=${outcomeWindowSummary.closed}, failed=${outcomeWindowSummary.failed}`,
+            );
+          }
+        } catch (err) {
+          this.logger.warn(
+            `[Maintenance:${sessionId}] Outcome learning sweep skipped for ${businessId}: ${(err as Error).message}`,
+          );
+        }
+      }
+
       const session: ReflectionSession = {
         id: sessionId,
         type: 'maintenance',
@@ -566,6 +588,7 @@ export class KeyCortexReflectionService {
           integrityIssuesFound: integrityResult.ran ? integrityResult.issues.length : null,
           compactedRecords,
           shadowReplaySummary,
+          outcomeWindowSummary,
         },
       };
 

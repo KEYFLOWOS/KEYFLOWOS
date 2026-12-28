@@ -9,6 +9,11 @@ import {
   projectEpisodicLogRowsForReader,
   type MemoryReaderContext,
 } from '../key-cortex/memory-class-read-projection';
+import {
+  isLocalOwnerMcpAdmitted,
+  isMcpToolName,
+  type LocalOwnerMcpContext,
+} from '../mcp/mcp.types';
 
 export type BusinessRole = 'sales' | 'finance' | 'support' | 'operations' | 'marketing' | 'general' | 'operator' | 'executive';
 
@@ -798,6 +803,23 @@ export class RoleEngineService {
     // cannot drift per role. Still subject to blockedTools above, so a role can
     // deliberately opt out.
     return ROLE_BASELINE_TOOLS.has(toolName);
+  }
+
+  /**
+   * Context-aware wrapper over `isToolAllowed` that preserves `ROLE_DEFINITIONS`
+   * unchanged in production while admitting `mcp__*` tools ONLY under the 4-guard
+   * fail-closed local Owner Builder Cockpit gate (`isLocalOwnerMcpAdmitted`).
+   */
+  isToolAllowedWithContext(
+    role: BusinessRole,
+    toolName: string,
+    ctx?: LocalOwnerMcpContext,
+  ): boolean {
+    if (this.isToolAllowed(role, toolName)) return true;
+    if (isMcpToolName(toolName) && isLocalOwnerMcpAdmitted(ctx)) {
+      return true;
+    }
+    return false;
   }
 
   getSystemPromptForRole(role: BusinessRole, businessContext: string, onboardingDirective = ''): string {
