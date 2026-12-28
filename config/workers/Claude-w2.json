@@ -7,7 +7,8 @@
   "claude-sonnet-5-6"
  ],
  "sessionPrefixes": [
-  "w2-s1"
+  "w2-s1",
+  "w2-s2"
  ],
  "driveFolder": "Claude/w2/",
  "registeredUtc": "2026-12-28T03:23:54Z",
