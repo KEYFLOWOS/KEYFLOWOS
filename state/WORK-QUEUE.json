@@ -382,21 +382,18 @@
  },
  "counts": {
   "units": 463,
-  "ready": 462,
+  "ready": 463,
   "waiting": 0,
-  "ownerBlocked": 1,
+  "ownerBlocked": 0,
   "doneBatches": 18,
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
     "REVIEW": 365,
-    "AUTHOR": 92
-   },
-   "OWNER_BLOCKED": {
-    "ALIAS": 1
+    "AUTHOR": 93
    }
   },
-  "remainingLabels": 183,
+  "remainingLabels": 184,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -15230,6 +15227,34 @@
    "queuePosition": 461
   },
   {
+   "id": "G107-LEAN-AUTHOR",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "AUTHOR",
+   "batch": "G107",
+   "ids": [
+    "PW-DISC-9d2884d68a5db49c"
+   ],
+   "titles": [
+    "Plastic surgeon"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [],
+   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch) (LC-D75a: the owner gave this queue label its own dossier; never an alias)",
+   "eligibility": {
+    "ownerDecision": "LC-D75a",
+    "claudeOnly": true
+   },
+   "rank": [
+    4,
+    1,
+    106,
+    "G107-LEAN-AUTHOR"
+   ],
+   "queuePosition": 462
+  },
+  {
    "id": "IL001-LEAN-AUTHOR",
    "class": "lean-ingest",
    "kind": "lean",
@@ -15255,31 +15280,6 @@
     3,
     0,
     "IL001-LEAN-AUTHOR"
-   ],
-   "queuePosition": 462
-  },
-  {
-   "id": "GALIAS-9D2884D68A5DB49C",
-   "class": "alias",
-   "kind": "alias",
-   "role": "ALIAS",
-   "batch": "PW-DISC-9d2884d68a5db49c",
-   "ids": [
-    "PW-DISC-9d2884d68a5db49c"
-   ],
-   "titles": [
-    "Plastic surgeon"
-   ],
-   "revision": null,
-   "status": "OWNER_BLOCKED",
-   "dependsOn": [],
-   "why": "NEEDS_REVIEW: its anchor is only an LC-D66a alias; an alias of an alias needs an owner answer (LC-D69g)",
-   "eligibility": {},
-   "rank": [
-    6,
-    5,
-    0,
-    "GALIAS-9D2884D68A5DB49C"
    ],
    "queuePosition": 463
   }

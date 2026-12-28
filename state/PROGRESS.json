@@ -164,36 +164,36 @@
   "globalNote": "The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise)",
   "needsDossierQueue": {
    "queued": {
-    "value": 211,
+    "value": 212,
     "definition": "labels the pinned LC-D69 global-titles queue marks needsDossier (each still needs its own lean dossier unless leanDossier below)"
    },
    "parts": {
     "leanDossier": {
      "value": 8,
-     "denominator": 211,
-     "percent": 3.7915,
+     "denominator": 212,
+     "percent": 3.7736,
      "definition": "queued needs-dossier labels that now have their own lean dossier (queue item done)"
     },
     "breadthCoveredNoLeanDossier": {
-     "value": 197,
-     "denominator": 211,
-     "percent": 93.3649,
+     "value": 198,
+     "denominator": 212,
+     "percent": 93.3962,
      "definition": "queued needs-dossier labels already counted in any coverage through breadth v1 (baseline or admitted record), still without their own lean dossier: counted as covered, still queued"
     },
     "otherCoverageNoDossier": {
      "value": 0,
-     "denominator": 211,
+     "denominator": 212,
      "percent": 0.0,
      "definition": "queued needs-dossier labels covered only by another kind (e.g. an alias), without breadth or lean"
     },
     "uncovered": {
      "value": 6,
-     "denominator": 211,
-     "percent": 2.8436,
+     "denominator": 212,
+     "percent": 2.8302,
      "definition": "queued needs-dossier labels with no coverage of any kind (equals Global: needsDossierUncovered when every queued label is on the branch)"
     }
    },
-   "reading": "queued 211 = 8 with a lean dossier + 197 already counted via breadth (no lean dossier yet) + 0 covered by another kind + 6 uncovered; the parts are mutually exclusive and sum to the queue"
+   "reading": "queued 212 = 8 with a lean dossier + 198 already counted via breadth (no lean dossier yet) + 0 covered by another kind + 6 uncovered; the parts are mutually exclusive and sum to the queue"
   }
  },
  "target": {
@@ -8235,10 +8235,10 @@
   },
   "queue": {
    "units": 463,
-   "ready": 462,
+   "ready": 463,
    "waiting": 0,
-   "ownerBlocked": 1,
-   "remainingLabels": 183,
+   "ownerBlocked": 0,
+   "remainingLabels": 184,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
    "openBatches": 370,

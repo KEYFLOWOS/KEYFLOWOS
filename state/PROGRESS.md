@@ -41,15 +41,15 @@ Sum of kinds 2,014 (NOT a coverage figure) = any coverage 1,466 + 548 job-kind p
 
 The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise).
 
-Needs-dossier queue: queued 211 = 8 with a lean dossier + 197 already counted via breadth (no lean dossier yet) + 0 covered by another kind + 6 uncovered; the parts are mutually exclusive and sum to the queue.
+Needs-dossier queue: queued 212 = 8 with a lean dossier + 198 already counted via breadth (no lean dossier yet) + 0 covered by another kind + 6 uncovered; the parts are mutually exclusive and sum to the queue.
 
 | Queue part | Value | Definition |
 |---|---|---|
-| Queued needs-dossier (all) | 211 | labels the pinned LC-D69 global-titles queue marks needsDossier (each still needs its own lean dossier unless leanDossier below) |
-| Queue: leanDossier | 8 / 211 (3.79%) | queued needs-dossier labels that now have their own lean dossier (queue item done) |
-| Queue: breadthCoveredNoLeanDossier | 197 / 211 (93.36%) | queued needs-dossier labels already counted in any coverage through breadth v1 (baseline or admitted record), still without their own lean dossier: counted as covered, still queued |
-| Queue: otherCoverageNoDossier | 0 / 211 (0.00%) | queued needs-dossier labels covered only by another kind (e.g. an alias), without breadth or lean |
-| Queue: uncovered | 6 / 211 (2.84%) | queued needs-dossier labels with no coverage of any kind (equals Global: needsDossierUncovered when every queued label is on the branch) |
+| Queued needs-dossier (all) | 212 | labels the pinned LC-D69 global-titles queue marks needsDossier (each still needs its own lean dossier unless leanDossier below) |
+| Queue: leanDossier | 8 / 212 (3.77%) | queued needs-dossier labels that now have their own lean dossier (queue item done) |
+| Queue: breadthCoveredNoLeanDossier | 198 / 212 (93.40%) | queued needs-dossier labels already counted in any coverage through breadth v1 (baseline or admitted record), still without their own lean dossier: counted as covered, still queued |
+| Queue: otherCoverageNoDossier | 0 / 212 (0.00%) | queued needs-dossier labels covered only by another kind (e.g. an alias), without breadth or lean |
+| Queue: uncovered | 6 / 212 (2.83%) | queued needs-dossier labels with no coverage of any kind (equals Global: needsDossierUncovered when every queued label is on the branch) |
 
 ## D69 depth programme by sector (NOT additive)
 
@@ -135,6 +135,6 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 0 open, 0 stale (expired, free to take over), 830 done, 2 released, 2 takeovers.
-Queue depth: 463 units (462 ready, 0 waiting, 1 owner-blocked); 183 global labels still to author; 0 global labels not on the branch; WIP cap 10 (370 open batches). Next: G013-LEAN-RECORD, G007-LEAN-RECORD, G008-LEAN-RECORD, G009-LEAN-RECORD, G010-LEAN-RECORD.
+Queue depth: 463 units (463 ready, 0 waiting, 0 owner-blocked); 184 global labels still to author; 0 global labels not on the branch; WIP cap 10 (370 open batches). Next: G013-LEAN-RECORD, G007-LEAN-RECORD, G008-LEAN-RECORD, G009-LEAN-RECORD, G010-LEAN-RECORD.
 
 Checks: OK
