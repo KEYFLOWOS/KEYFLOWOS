@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG001-INGEST",
+ "ingestBatch": "IG001",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG001",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:47:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-006058a7e017ba14",
+   "title": "Business studies teacher",
+   "onetCode": "25-2032.00",
+   "onetTitle": "Career/Technical Education Teachers, Secondary School",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET 31.0 has no title 'Business Studies Teacher'. The nearest titles sit at three levels: 'Business Teacher' (job_titles.csv:13032) and 'High School Business Teacher' (job_titles.csv:13065) under 25-2032.00; 'Business Teacher' (job_titles.csv:11235) under 25-1011.00 Business Teachers, Postsecondary; 'Business Education Teacher' (job_titles.csv:12901) under 25-2023.00 (middle school). Tasks read: Task 6673 'Instruct students individually and in groups, using various teaching methods, such as lectures, discussions, and demonstrations' (task_statements.csv:6933); Task 6678 'Prepare, administer, and grade tests and assignments to evaluate students' progress' (task_statements.csv:6944); Task 6681 'Instruct students in the knowledge and skills required in a specific occupation or occupational field, using a systematic plan of lectures, discussions, audio-visual presentations, and laboratory, shop, and field studies' (task_statements.csv:6937). Draft 25-2031.00 rejected: its O*NET title excludes career/technical education and it lists no business teacher title. Narrower: one subject within the anchor.",
+   "candidate": {
+    "draftCanonicalCandidate": "25-2031.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "The title names no level, and O*NET lists business teachers at middle, secondary and postsecondary level (same case as the LC-D69 labels Accounting teacher, Art teacher and Social studies teacher, aliasRefused). The dossier settles the level and the subject's own duties (business syllabus and examination preparation)."
+  },
+  {
+   "id": "PW-DISC-007acb70620ebdbb",
+   "title": "Network engineer",
+   "onetCode": "15-1244.00",
+   "onetTitle": "Network and Computer Systems Administrators",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Network Engineer' word for word under four codes: 15-1244.00 (job_titles.csv:4837, also an incumbent-reported title, sample_of_reported_titles.csv:988), 15-1241.01 (job_titles.csv:4682), 15-1299.05 (5394) and 15-1299.08 (5464). Tasks read: Task 1318 'Maintain and administer computer networks and related computing environments, including computer hardware, systems software, applications software, and all configurations' (task_statements.csv:2433); Task 15205 'Diagnose, troubleshoot, and resolve hardware, software, or other network and system problems, and replace defective components when necessary' (task_statements.csv:2432); Task 1322 'Design, configure, and test computer hardware, networking software and operating system software' (task_statements.csv:2439); and in 15-1241.00 Task 18967 'Develop conceptual, logical, or physical network designs' (task_statements.csv:2323); Task 18982 'Prepare detailed network specifications, including diagrams, charts, equipment configurations, or recommended technologies' (task_statements.csv:2329). Draft 15-1241.00 rejected: it carries only qualified forms such as 'Computer Network Engineer' (job_titles.csv:4631), not the bare title. Broader: the title covers designing networks as well as administering them, so it is wider than any one of these codes.",
+   "candidate": {
+    "draftCanonicalCandidate": "15-1241.00",
+    "verdict": "REJECTED"
+   }
+  }
+ ]
+}

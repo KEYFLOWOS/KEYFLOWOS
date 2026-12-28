@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG002-INGEST",
+ "ingestBatch": "IG002",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG002",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:47:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-00a1ba310a353863",
+   "title": "Industrial painter",
+   "onetCode": "47-2141.00",
+   "onetTitle": "Painters, Construction and Maintenance",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Industrial Painter' word for word under 47-2141.00 (job_titles.csv:29365; sample_of_reported_titles.csv:5923) and 51-9124.00 (job_titles.csv:45768; sample_of_reported_titles.csv:7590). Tasks read: Task 11514 'Apply paint, stain, varnish, enamel, or other finishes to equipment, buildings, bridges, or other structures, using brushes, spray guns, or rollers' (task_statements.csv:14039); Task 11521 'Remove old finishes by stripping, sanding, wire brushing, burning, or using water or abrasive blasting' (task_statements.csv:14046); Task 11517 'Erect scaffolding or swing gates, or set up ladders, to work above ground level' (task_statements.csv:14042); and in 51-9124.00 Task 12522 'Hold or position spray guns to direct spray onto articles' (task_statements.csv:17592); Task 12508 'Turn dials, handwheels, valves, or switches to regulate conveyor speeds, machine temperature, air pressure and circulation, and the flow or spray of coatings or paints' (task_statements.csv:17602). Draft 51-9124.00 rejected: it is centred on setting up and tending coating machines, while the label names no machine and 47-2141.00 covers painting equipment, buildings, bridges and other structures. Narrower: industrial sites only.",
+   "candidate": {
+    "draftCanonicalCandidate": "51-9124.00",
+    "verdict": "REJECTED"
+   },
+   "aliasRefused": "Ambiguous between painting plant and structures (47-2141.00) and spraying products on a line (51-9124.00); O*NET lists the exact title under both (same reason as the LC-D69 label Painter, aliasRefused). The dossier must settle which duties apply, including spray-line work the anchor does not hold (Task 12508 of 51-9124.00)."
+  },
+  {
+   "id": "PW-DISC-00a566df4ea5a2e0",
+   "title": "Radio frequency engineer",
+   "onetCode": "17-2072.00",
+   "onetTitle": "Electronics Engineers, Except Computer",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET title 'Radio Frequency Engineer (RF Engineer)' (job_titles.csv:6300), reported by incumbents under this code only (sample_of_reported_titles.csv:1306); also listed under 17-2071.00 (job_titles.csv:6242), and under 17-2072.01 as 'RF Engineer (Radio Frequency Engineer)' (job_titles.csv:6318). Tasks read: Task 5339 'Design electronic components, software, products, or systems for commercial, industrial, medical, military, or scientific applications' (task_statements.csv:3253); Task 20494 'Evaluate project work to ensure effectiveness, technical adequacy, or compatibility in the resolution of complex electronics engineering problems' (task_statements.csv:3255); Task 5350 'Develop or perform operational, maintenance, or testing procedures for electronic products, components, equipment, or systems' (task_statements.csv:3261); Task 5346 'Inspect electronic equipment, instruments, products, or systems to ensure conformance to specifications, safety standards, or applicable codes or regulations' (task_statements.csv:3264). Draft confirmed. Narrower: radio systems only, within electronics engineering.",
+   "candidate": {
+    "draftCanonicalCandidate": "17-2072.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "The queue places the label in 'Telecommunications and utilities', where radio frequency work includes planning coverage and spectrum for a radio network. No task statement of 17-2072.00 covers coverage planning, spectrum or interference (all 20 read); O*NET also spreads the title over 17-2071.00 and 17-2072.01."
+  }
+ ]
+}

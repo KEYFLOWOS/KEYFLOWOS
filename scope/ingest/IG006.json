@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG006-INGEST",
+ "ingestBatch": "IG006",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG006",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:47:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-02a51e9e856119e7",
+   "title": "Ceiling installer",
+   "onetCode": "47-2081.00",
+   "onetTitle": "Drywall and Ceiling Tile Installers",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Ceiling Installer' (job_titles.csv:29103) under this code, where it is a reported title (sample_of_reported_titles.csv:5861). It is also listed under 47-2211.00 Sheet Metal Workers (job_titles.csv:29632), beside metal ceiling titles. Tasks read: Task 13512 'Cut and screw together metal channels to make floor or ceiling frames, according to plans for the location of rooms or hallways' (task_statements.csv:13932); Task 13508 'Hang drywall panels on metal frameworks of walls and ceilings in offices, schools, or other large buildings, using lifts or hoists to adjust panel heights, when necessary' (task_statements.csv:13933); Task 13506 'Hang dry lines to wall moldings to guide positioning of main runners' (task_statements.csv:13945); Task 13527 'Apply or mount acoustical tile or blocks, strips, or sheets of shock-absorbing materials to ceilings or walls of buildings to reduce reflection of sound or to decorate rooms' (task_statements.csv:13946); Task 13519 'Suspend angle iron grids or channel irons from ceilings, using wire' (task_statements.csv:13948). They cover ceiling grids, panels and acoustical tiles. Draft confirmed. Narrower: ceilings without interior walls; no duties of its own.",
+   "candidate": {
+    "draftCanonicalCandidate": "47-2081.00",
+    "verdict": "CONFIRMED"
+   }
+  },
+  {
+   "id": "PW-DISC-02ab93bd21d271a2",
+   "title": "Seasonal harvest worker",
+   "onetCode": "45-2092.00",
+   "onetTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET has no such title; the nearest under this code are 'Berry and Nut Harvester' (job_titles.csv:26937) and 'Apple Picker' (job_titles.csv:26928). Tasks read: Task 23374 'Harvest fruits and vegetables by hand' (task_statements.csv:13505); Task 23370 'Harvest plants, and transplant or pot and label them' (task_statements.csv:13503); Task 23392 'Participate in the inspection, grading, sorting, storage, and post-harvest treatment of crops' (task_statements.csv:13502); Task 23397 'Load agricultural products into trucks, and drive trucks to market or storage facilities' (task_statements.csv:13510). Task 23379 of the same code names 'casual and seasonal help during planting and harvesting'. Draft confirmed. Narrower: the harvest part of the farmworker's year; being seasonal is a term of employment, not a duty of its own.",
+   "candidate": {
+    "draftCanonicalCandidate": "45-2092.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

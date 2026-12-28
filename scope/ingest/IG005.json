@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG005-INGEST",
+ "ingestBatch": "IG005",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG005",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:47:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-0280832f1ad42e5d",
+   "title": "Recruitment coordinator",
+   "onetCode": "13-1071.00",
+   "onetTitle": "Human Resources Specialists",
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no 'Recruitment Coordinator'; it lists 'Recruiting Coordinator' under 13-1071.00 (job_titles.csv:2824), 43-4161.00 Human Resources Assistants (job_titles.csv:24748) and 27-2022.00 Coaches and Scouts (job_titles.csv:14907, athletics). Tasks read: Task 18868 'Review employment applications and job orders to match applicants with job requirements' (task_statements.csv:1474); Task 18857 'Contact job applicants to inform them of the status of their applications' (task_statements.csv:1480); Task 18865 'Perform searches for qualified job candidates, using sources such as computer databases, networking, Internet recruiting resources, media advertisements, job fairs, recruiting firms, or employee referrals' (task_statements.csv:1483); Task 18859 'Hire employees and process hiring-related paperwork' (task_statements.csv:1470); and in 43-4161.00 Task 2690 'Process and review employment applications to evaluate qualifications or eligibility of applicants' (task_statements.csv:12897); Task 2698 'Inform job applicants of their acceptance or rejection of employment' (task_statements.csv:12898); Task 2701 'Arrange for advertising or posting of job vacancies and notify eligible workers of position availability' (task_statements.csv:12900). Draft confirmed. Narrower: recruitment only.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-1071.00",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "Ambiguous between the specialist (13-1071.00) and the assistant (43-4161.00), both of which list the title. Coordinating recruitment also means arranging interviews between candidates and managers, which no task statement of 13-1071.00 names (all 26 read)."
+  },
+  {
+   "id": "PW-DISC-029d6ed123ad1cd0",
+   "title": "External examiner",
+   "onetCode": "11-9033.00",
+   "onetTitle": "Education Administrators, Postsecondary",
+   "semanticRelation": "related",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET has no such title. The only 'Examiner' titles in education are 'GED Examiner (General Educational Development Examiner)' (job_titles.csv:14002) and its long form, a test administrator. An external examiner is taken here to be an academic or practitioner from outside an institution who checks the standard of its assessments and awards (author's reading of the title, not an O*NET fact). Tasks read: all 27 of 11-9033.00; the nearest are Task 21041 'Design or use assessments to monitor student learning outcomes' (task_statements.csv:692); Task 5237 'Represent institutions at community and campus events, in meetings with other institution personnel, and during accreditation processes' (task_statements.csv:700); Task 5246 'Consult with government regulatory and licensing agencies to ensure the institution's conformance with applicable standards' (task_statements.csv:707). Draft confirmed as the nearest certified code only. Related, not narrower: the anchor runs an institution, the label reviews one from outside.",
+   "candidate": {
+    "draftCanonicalCandidate": "11-9033.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}

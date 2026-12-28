@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.ingest-classification.v1",
+ "unit": "IG004-INGEST",
+ "ingestBatch": "IG004",
+ "revision": 1,
+ "ownerDecision": "LC-D72j",
+ "authority": [
+  "LC-D72j",
+  "LC-D69g",
+  "LC-D70b",
+  "LC-D69a"
+ ],
+ "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
+ "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
+ "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
+ "authorWorker": "Claude-Gauss",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG004",
+ "authorModel": "claude-opus-5-6",
+ "timestampUtc": "2026-12-28T03:47:29Z",
+ "labels": [
+  {
+   "id": "PW-DISC-019ac0f3d184ca1e",
+   "title": "Financial crime investigator",
+   "onetCode": "13-2099.04",
+   "onetTitle": "Fraud Examiners, Investigators and Analysts",
+   "semanticRelation": "exact",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Financial Crimes Investigator' under 13-2099.04 (job_titles.csv:4222; incumbent-reported, sample_of_reported_titles.csv:885), 13-2061.00 Financial Examiners (job_titles.csv:3949) and 33-3021.00 Detectives and Criminal Investigators (job_titles.csv:19098). Tasks read: Task 16056 'Conduct in-depth investigations of suspicious financial activity, such as suspected money-laundering efforts' (task_statements.csv:2193); Task 16045 'Review reports of suspected fraud to determine need for further investigation' (task_statements.csv:2186); Task 16046 'Prepare written reports of investigation findings' (task_statements.csv:2182); Task 16051 'Gather financial documents related to investigations' (task_statements.csv:2184); Task 16057 'Analyze financial data to detect irregularities in areas such as billing trends, financial relationships, and regulatory compliance procedures' (task_statements.csv:2185). Draft confirmed: the only code where incumbents reported the title.",
+   "candidate": {
+    "draftCanonicalCandidate": "13-2099.04",
+    "verdict": "CONFIRMED"
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual (13-2061.00, 33-3021.00), the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). In the label's sector (Banking, pensions and payments) it also reaches sanctions and suspicious-transaction reporting, which no task statement of 13-2099.04 names (all 23 read)."
+  },
+  {
+   "id": "PW-DISC-021d22c2c857e8bf",
+   "title": "Historical researcher",
+   "onetCode": "19-3093.00",
+   "onetTitle": "Historians",
+   "semanticRelation": "narrower",
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists 'Research Historian' (job_titles.csv:9050) and 'Researcher' (job_titles.csv:9051) under this code. Tasks read: Task 3718 'Gather historical data from sources such as archives, court records, diaries, news files, and photographs, as well as from books, pamphlets, and periodicals' (task_statements.csv:5026); Task 3717 'Organize data, and analyze and interpret its authenticity and relative significance' (task_statements.csv:5027); Task 3722 'Conduct historical research, and publish or present findings and theories' (task_statements.csv:5034); Task 3725 'Research the history of a particular country or region, or of a specific time period' (task_statements.csv:5033); Task 3727 'Determine which topics to research, or pursue research topics specified by clients or employers' (task_statements.csv:5035). They are the whole of historical research, including topics set by clients or employers, so the title has no duties of its own. The near title 'Historian Research Assistant' is 19-4061.00 (job_titles.csv:9651), an assistant post the label does not name. Draft confirmed. Narrower: research without the teaching and exhibition duties.",
+   "candidate": {
+    "draftCanonicalCandidate": "19-3093.00",
+    "verdict": "CONFIRMED"
+   }
+  }
+ ]
+}
