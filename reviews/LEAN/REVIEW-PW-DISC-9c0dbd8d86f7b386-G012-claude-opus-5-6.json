@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G012",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9c0dbd8d86f7b386-G012r1.json",
+  "sha256": "e9cc6a801d6718326058e002051dc40a40baf2dd8fe22465a4f949d0200adacb"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; every task statement, type and importance and every tools row compared by script with the pinned O*NET 31.0 CSVs (all equal); every product path:line printed from KEYFLOWOS 2dad0e9637c3 and read (each lands on the route, model field, preset or hidden-module key the text names); the five shared rows have the same status as certified LEAN-21-1012.00-L179c2.json (downloaded from Drive, compared by script); SA-L4 agrees with the certified correction of row 20287 (coordinate conferences and events, missing) and SA-L3 with that of row 11021 (serve as liaisons, missing). Not verified: the HSU job description itself, because the review session's network does not reach hsu.ac.uk.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The label duties SA-L1 to SA-L4 rest on the HSU job description, which this reviewer could not open. A web search confirmed the document, January 2025, the first-point-of-contact purpose and the reception duty (SA-L1). It did not confirm the hardship-fund (SA-L2), accommodation-advert (SA-L3) or events (SA-L4) duties.",
+   "fix": "None required; a session with access can confirm main duties 2, 3 and 6."
+  },
+  {
+   "severity": "note",
+   "text": "SA-L3 says liaison can go by email from the contact page and is still rated missing, while rows 23991 and 5625 are partial on the same pages. The status is right, but the row gives only the checking as its reason.",
+   "fix": "If revised, add that liaising is itself rated missing, as certified row 11021."
+  },
+  {
+   "severity": "note",
+   "text": "SA-L4 does not name the calendar event, which v1 has (apps/server/src/modules/calendar/calendar.controller.ts:448-450, bookings write) and which holds a title, times and a description but no attendees. It is context only and does not change the status.",
+   "fix": "If revised, name it as context."
+  }
+ ],
+ "timestampUtc": "2026-12-28T03:43:05Z"
+}

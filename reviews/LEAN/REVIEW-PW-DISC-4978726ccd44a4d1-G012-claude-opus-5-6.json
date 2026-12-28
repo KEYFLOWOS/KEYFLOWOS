@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G012",
+ "reviewerWorker": "Claude-Gauss",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4978726ccd44a4d1-G012r1.json",
+  "sha256": "599ea1c5d992b1991a1b8329b673c4f6ef8391d297b2e678ee0e754bbc022730"
+ },
+ "result": "PASS",
+ "checked": "payload sha256 equals HANDOFF.json; lean_check --onet LEAN_OK; lane_check LANE_OK; every task statement, type and importance and every tools row compared by script with the pinned O*NET 31.0 CSVs (all equal); every product path:line printed from KEYFLOWOS 2dad0e9637c3 and read (each lands on the route, model field, preset or hidden-module key the text names); the six shared rows have the same status as certified LEAN-29-1021.00-L212c1.json (downloaded from Drive, compared by script); D-395 and D-396 read. Not verified: the GDC PDF itself, because the review session's network does not reach www.gdc-uk.org.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The label duties DT-L1 to DT-L4 rest on the GDC PDF, which this reviewer could not open. A web search confirmed the document, its effective date of 1 November 2025, that section 2.5 is 'Dental therapists', and from an article quoting an earlier version that adult pulp procedures are outside scope. The detailed list (direct restorations, extraction of primary teeth, pulpotomies, pre-formed crowns) was not confirmed in the text.",
+   "fix": "None required; a session with access can confirm the list against section 2.5."
+  },
+  {
+   "severity": "note",
+   "text": "Duty text DT-L4 is the author's composite of treating and referring; the selection note says so. The four label duties carry no O*NET importance, which is correct for a non-O*NET source.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T03:43:05Z"
+}
