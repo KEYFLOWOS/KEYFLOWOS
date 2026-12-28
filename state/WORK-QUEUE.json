@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G002",
+   "G003",
    "G006",
    "G007",
    "G008",
@@ -243,14 +244,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 215,
-    "REVIEW": 9,
-    "AUTHOR": 400
+    "REVIEW": 10,
+    "AUTHOR": 399
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 641,
+  "remainingLabels": 639,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -6700,6 +6701,38 @@
    "queuePosition": 218
   },
   {
+   "id": "G003-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G003",
+   "ids": [
+    "PW-DISC-a1ad39746c00bf20",
+    "PW-DISC-a34b5830cbd48c4b"
+   ],
+   "titles": [
+    "Vehicle sales consultant",
+    "Agricultural supplies salesperson"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G003-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    5,
+    "G003-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 219
+  },
+  {
    "id": "G006-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -6729,7 +6762,7 @@
     8,
     "G006-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 219
+   "queuePosition": 220
   },
   {
    "id": "G007-LEAN-REVIEW-R1",
@@ -6761,7 +6794,7 @@
     9,
     "G007-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 220
+   "queuePosition": 221
   },
   {
    "id": "G008-LEAN-REVIEW-R1",
@@ -6793,7 +6826,7 @@
     10,
     "G008-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 221
+   "queuePosition": 222
   },
   {
    "id": "G010-LEAN-REVIEW-R1",
@@ -6825,7 +6858,7 @@
     12,
     "G010-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 222
+   "queuePosition": 223
   },
   {
    "id": "G014-LEAN-REVIEW-R1",
@@ -6857,7 +6890,7 @@
     13,
     "G014-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 223
+   "queuePosition": 224
   },
   {
    "id": "G015-LEAN-REVIEW-R1",
@@ -6888,35 +6921,6 @@
     1,
     14,
     "G015-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 224
-  },
-  {
-   "id": "G003-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G003",
-   "ids": [
-    "PW-DISC-a1ad39746c00bf20",
-    "PW-DISC-a34b5830cbd48c4b"
-   ],
-   "titles": [
-    "Vehicle sales consultant",
-    "Agricultural supplies salesperson"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    5,
-    "G003-LEAN-AUTHOR"
    ],
    "queuePosition": 225
   },

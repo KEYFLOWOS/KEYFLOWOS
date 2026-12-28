@@ -1,0 +1,591 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G003r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G003",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a34b5830cbd48c4b",
+ "title": "Agricultural supplies salesperson",
+ "globalLabel": {
+  "id": "PW-DISC-a34b5830cbd48c4b",
+  "title": "Agricultural supplies salesperson",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4210 (canonicalCandidate 41-4012.00)"
+ },
+ "anchorOnetCodes": [
+  "41-4012.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 91.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1476"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 41-4012.00 (L006c1); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:633; the tasks of 41-4012.00 are task_statements.csv:12280-12297",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit",
+  "web": "No public web page was opened: the career sites tried could not be reached from this session. Label-specific duties therefore come from O*NET tasks of other occupations only."
+ },
+ "scopeStatement": "Rated for a salesperson of a farm-supply business in Trinidad and Tobago who sells seed, fertiliser, animal feed, crop-protection chemicals and hand tools to farmers and small agro-shops, from the counter and on farm visits. What differs from the general wholesale representative: buyers are growers whose needs follow the crop, advice on use is part of the sale, goods expire or are hazardous, and many regulars buy on account until harvest. Technical agronomy research, spraying for hire and buying farmers' produce are outside it. O*NET files Agricultural Sales Representative under 41-4011.00 (job_titles.csv:22770), whose usage-advice tasks are used here as label-specific duties.",
+ "coreDuties": [
+  {
+   "id": "8113",
+   "duty": "Answer customers' questions about products, prices, availability, product uses, and credit terms.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:12280",
+    "task_ratings.csv:107388"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8116",
+   "duty": "Estimate or quote prices, credit or contract terms, warranties, and delivery dates.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:12282",
+    "task_ratings.csv:107406"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8117",
+   "duty": "Consult with clients after sales or contract signings to resolve problems and to provide ongoing support.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12283",
+    "task_ratings.csv:107415"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20267",
+   "duty": "Prepare sales contracts and order forms.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12284",
+    "task_ratings.csv:107424"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8119",
+   "duty": "Provide customers with product samples and catalogs.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:12285",
+    "task_ratings.csv:107433"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8122",
+   "duty": "Monitor market conditions, product innovations, and competitors' products, prices, and sales.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:12286",
+    "task_ratings.csv:107442"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8124",
+   "duty": "Perform administrative duties, such as preparing sales budgets and reports, keeping sales records, and filing expense account reports.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:12287",
+    "task_ratings.csv:107451"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8115",
+   "duty": "Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:12288",
+    "task_ratings.csv:107460"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8120",
+   "duty": "Identify prospective customers by using business directories, following leads from existing clients, participating in organizations and clubs, and attending trade shows and conferences.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:12289",
+    "task_ratings.csv:107469"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8127",
+   "duty": "Check stock levels and reorder merchandise as necessary.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12291",
+    "task_ratings.csv:107487"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20268",
+   "duty": "Negotiate details of contracts and payments.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12293",
+    "task_ratings.csv:107505"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8125",
+   "duty": "Obtain credit information about prospective customers.",
+   "taskType": "Supplemental",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:12295",
+    "task_ratings.csv:107523"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8121",
+   "duty": "Arrange and direct delivery and installation of products and equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:12297",
+    "task_ratings.csv:107541"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "L-20613",
+   "duty": "Advise customers on product usage to improve production.",
+   "taskType": "Core",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:12251",
+    "task_ratings.csv:107127"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 20613 of 41-4011.00 (Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products), task_statements.csv:12251, copied exactly; type and importance are that occupation's, not this title's. Here: rate, timing and method of use on the crop or animal."
+  },
+  {
+   "id": "L-10981",
+   "duty": "Schedule and make regular visits to farmers.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:7387",
+    "task_ratings.csv:64746"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 10981 of 25-9021.00 (Farm and Home Management Educators), task_statements.csv:7387, copied exactly; type and importance are that occupation's, not this title's. Here: the farm visit round."
+  },
+  {
+   "id": "L-10984",
+   "duty": "Conduct field demonstrations of new products, techniques, or services.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:7384",
+    "task_ratings.csv:64719"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 10984 of 25-9021.00 (Farm and Home Management Educators), task_statements.csv:7384, copied exactly; type and importance are that occupation's, not this title's. Here: a trial plot or field day for a product."
+  },
+  {
+   "id": "L-19825",
+   "duty": "Inform customers about issues related to responsible use and disposal of products, such as waste reduction or product or byproduct recycling or disposal.",
+   "taskType": "Supplemental",
+   "importance": 2.89,
+   "rows": [
+    "task_statements.csv:12266",
+    "task_ratings.csv:107262"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 19825 of 41-4011.00 (Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products), task_statements.csv:12266, copied exactly; type and importance are that occupation's, not this title's. Here: safe use, storage and empty containers."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: nine of the ten Core tasks and four Supplemental ones (8127, 20268, 8125, 8121) that fit selling to farms on account. Left out Core: 8114 (recommending products: rated as advice on use, L-20613). Left out Supplemental: 8129 and 8128 (shelf space and displays in retail stores), 8118 (drawings and bids) and 8126 (forwarding orders to manufacturers: buying is the owner's, and stock reordering is rated under 8127). Label-specific: four tasks of other occupations that make this job differ: advice on use, the farm visit round, field demonstrations, and safe use and disposal.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Contact management systems",
+   "row": "software_skills.csv:26281"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Computerized call calendars",
+   "row": "software_skills.csv:26279"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26332"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26337"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:26318"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Sales force automation software",
+   "row": "software_skills.csv:26370"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "NetSuite ERP",
+   "row": "software_skills.csv:26350"
+  }
+ ],
+ "toolsNote": "7 of the 138 rows at software_skills.csv:26257-26394. No farm-specific program is listed for this occupation.",
+ "records": [
+  {
+   "name": "Farm customer",
+   "fields": [
+    "farmer or shop name",
+    "farm location and size",
+    "crops or animals",
+    "season and planting dates",
+    "price tier",
+    "account terms"
+   ],
+   "basis": "tasks 8113, 8115; product: Contact (packages/db/prisma/schema.prisma:2527) with price tier; crops and size need custom fields (apps/web/src/app/app/settings/custom-fields/page.tsx:26); account terms are not held"
+  },
+  {
+   "name": "Product and batch",
+   "fields": [
+    "product and pack size",
+    "price per tier",
+    "batch number and expiry",
+    "hazard class and storage",
+    "quantity by location"
+   ],
+   "basis": "tasks 8113, 8127, L-19825; product: Product (packages/db/prisma/schema.prisma:3490) and InventoryStock (packages/db/prisma/schema.prisma:5891); no batch, expiry or hazard field"
+  },
+  {
+   "name": "Farm visit",
+   "fields": [
+    "farmer",
+    "date",
+    "what was seen",
+    "advice given",
+    "products recommended",
+    "next visit"
+   ],
+   "basis": "tasks L-10981, L-20613; product: note (packages/db/prisma/schema.prisma:3299), dated task (packages/db/prisma/schema.prisma:3316) or Booking (packages/db/prisma/schema.prisma:3892)"
+  },
+  {
+   "name": "Quote and order",
+   "fields": [
+    "farmer",
+    "items and quantities",
+    "tier price and discount",
+    "valid until",
+    "delivery promised",
+    "accepted on"
+   ],
+   "basis": "tasks 8116, 20267; product: Quote (packages/db/prisma/schema.prisma:3564); no promised-delivery field"
+  },
+  {
+   "name": "Account and collection",
+   "fields": [
+    "credit limit",
+    "due date",
+    "balance and age",
+    "promise to pay"
+   ],
+   "basis": "tasks 20268, 8125; product: Invoice due date and the AR aging report (apps/server/src/modules/reports/reports.controller.ts:309); no limit"
+  },
+  {
+   "name": "Demonstration or trial",
+   "fields": [
+    "farm",
+    "product and rate",
+    "plot",
+    "dates",
+    "result"
+   ],
+   "basis": "task L-10984; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Plan the week's farm visits from the season and overdue follow-ups",
+   "duty": "L-10981"
+  },
+  {
+   "step": "Visit, see the crop or animals and hear the problem",
+   "duty": "L-10981",
+   "decision": {
+    "question": "Is it something a product on sale can help?",
+    "branches": [
+     "yes: advise on product and use",
+     "unsure: refer to an extension officer or specialist",
+     "no: say so and note it"
+    ]
+   }
+  },
+  {
+   "step": "Advise on rate, timing and safe use",
+   "duty": "L-20613"
+  },
+  {
+   "step": "Check price and stock",
+   "duty": "8113",
+   "decision": {
+    "question": "Is it in stock and in date?",
+    "branches": [
+     "yes: quote",
+     "short: offer an alternative or a date",
+     "expired or damaged: set aside, do not sell"
+    ]
+   }
+  },
+  {
+   "step": "Quote at the customer's price tier",
+   "duty": "8116"
+  },
+  {
+   "step": "Settle how it is paid",
+   "duty": "20268",
+   "decision": {
+    "question": "Cash or on account?",
+    "branches": [
+     "cash or transfer: invoice and take payment",
+     "on account, nothing overdue: invoice with a due date",
+     "overdue or a new account: ask the owner"
+    ]
+   }
+  },
+  {
+   "step": "Arrange delivery or collection",
+   "duty": "8121"
+  },
+  {
+   "step": "Follow up on results and the next order",
+   "duty": "8117"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which crop-protection products may be sold, whether a seller or shop must be registered or trained, storage and disposal rules, and tax treatment of farm supplies were not checked against a primary source, so nothing is stated. The product's own checklist only says to verify industry-specific licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8113",
+   "status": "partial",
+   "product": "Price and availability are answered from the product list (apps/server/src/modules/commerce/commerce.controller.ts:346), the customer's price tier (apps/web/src/components/contacts/contact-detail-info.tsx:490; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479) and stock per location on the Inventory page (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178). Not held: credit terms per customer (a B2B profile exists only as an API no web page calls, apps/server/src/modules/governance/relationship-crm.controller.ts:148), or a product's crops, rates and expiry as fields. Explaining uses is the salesperson's own knowledge.",
+   "followUp": "Referenced: L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; expiry planned in MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576)."
+  },
+  {
+   "duty": "8116",
+   "status": "partial",
+   "product": "A quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) carries lines, discount, expiry and notes (apps/server/src/modules/commerce/dto/create-quote.dto.ts:68; packages/db/prisma/schema.prisma:3578), and the customer can accept it by link (apps/server/src/modules/commerce/commerce.controller.ts:1261). Not held as fields: delivery date, credit terms or warranty, only free text (packages/db/prisma/schema.prisma:3576).",
+   "followUp": "Referenced: L006 drafts FU-ATLAS-CUSTOMER-CREDIT-TERMS and FU-ATLAS-ORDER-DELIVERY."
+  },
+  {
+   "duty": "8117",
+   "status": "missing",
+   "product": "Working out why a product failed on a farm is spoken and practical work. A note or task (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293) sits around it, and a credit note (apps/server/src/modules/finance/finance.controller.ts:1599) pays money back afterwards; none does part of the duty. Helpdesk, the case record, is hidden in v1 (packages/shared/src/v1-modules.ts:189).",
+   "followUp": "Referenced: L004 draft FU-ATLAS-COMPLAINT-LOG and L005 draft FU-ATLAS-RETURN-RESTOCK; planned: MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033)."
+  },
+  {
+   "duty": "20267",
+   "status": "partial",
+   "product": "An accepted quote becomes an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1362). There is no order form between the two: store orders are only for a business that already sold online (packages/shared/src/v1-modules.ts:357; D-263, docs/reconstruction/BUILD-MAP-001.md:1270) and Contracts are hidden (packages/shared/src/v1-modules.ts:562).",
+   "followUp": "Referenced: L006 draft FU-ATLAS-ORDER-DELIVERY."
+  },
+  {
+   "duty": "8119",
+   "status": "partial",
+   "product": "The product list with prices (apps/server/src/modules/commerce/commerce.controller.ts:346) is the catalogue on screen, and each product can carry an https image link, not a file (apps/web/src/app/app/commerce/hooks/use-products.ts:247). Not held: a price list to print or send at the customer's tier, or a sample given to a named farmer; a sample leaves stock only as a manual adjustment (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649; apps/server/src/modules/marketplace/marketplace.controller.ts:623).",
+   "followUp": "Referenced: L006 draft FU-ATLAS-CATALOG-SAMPLES."
+  },
+  {
+   "duty": "8122",
+   "status": "missing",
+   "product": "Competitors are kept only in Market strategy, hidden in v1 (packages/shared/src/v1-modules.ts:615); no reachable page records a competitor's product or price.",
+   "followUp": "Not drafted: Market strategy returns by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159)."
+  },
+  {
+   "duty": "8124",
+   "status": "partial",
+   "product": "Quotes and invoices are the sales record, with revenue by customer, product or source (apps/server/src/modules/reports/reports.controller.ts:352) and AR aging (apps/server/src/modules/reports/reports.controller.ts:309). An existing invoice can be credited to a salesperson, but only by typing a staff ID in its attribution panel (apps/web/src/app/app/commerce/components/attribution-editor.tsx:167; apps/web/src/app/app/commerce/components/billing-detail-modal.tsx:686; apps/server/src/modules/commerce/leverage.controller.ts:59); a quote cannot. An expense is recorded at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:168). Not held: a sales budget or target (Sales team is hidden, packages/shared/src/v1-modules.ts:170), or a claim with who paid and whether it was reimbursed (packages/db/prisma/schema.prisma:4971).",
+   "followUp": "Referenced: L006 drafts FU-ATLAS-SALES-REP-ATTRIBUTION and FU-ATLAS-EXPENSE-CLAIM."
+  },
+  {
+   "duty": "8115",
+   "status": "partial",
+   "product": "Customers are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:94; apps/server/src/modules/crm/crm.controller.ts:1056); a next-contact date on the contact (apps/web/src/components/contacts/contact-form.tsx:628) becomes a task due that day in one click (apps/web/src/components/contacts/contact-detail-info.tsx:236); a quote solicits the order (apps/server/src/modules/commerce/commerce.controller.ts:1624). Not held: a call or visit log (Call tasks are hidden, packages/shared/src/v1-modules.ts:180) or a repeating call cycle (a task has one due date, packages/db/prisma/schema.prisma:3322). The Deals board needs Advanced CRM turned on (packages/shared/src/v1-modules.ts:124; apps/web/src/app/app/profile/components/my-business-section.tsx:298). Demonstrating is rated under L-10984.",
+   "followUp": "Referenced: L005 draft FU-ATLAS-INTERACTION-LOG and L006 draft FU-ATLAS-CALL-CYCLE."
+  },
+  {
+   "duty": "8120",
+   "status": "covered",
+   "product": "The record side is whole: a prospect is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), a lead by default (packages/db/prisma/schema.prisma:2535), and a list from a farmers' group or show imports from a file (apps/server/src/modules/crm/crm.controller.ts:1506). Finding prospects is field work.",
+   "followUp": null
+  },
+  {
+   "duty": "8127",
+   "status": "partial",
+   "product": "Stock and a reorder level per product and location (packages/db/prisma/schema.prisma:5891; packages/db/prisma/schema.prisma:5902) show on the Inventory page with a low-stock filter (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178), and expired stock is taken out with that reason (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:623). Not held: batch and expiry date, so nothing warns before seed or chemicals expire. Purchase orders are hidden (packages/shared/src/v1-modules.ts:661) and an invoice does not reduce stock.",
+   "followUp": "Planned: MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576) and MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607); referenced: L002 draft FU-ATLAS-INVOICE-STOCK."
+  },
+  {
+   "duty": "20268",
+   "status": "partial",
+   "product": "The agreed deal is kept by editing the quote (apps/server/src/modules/commerce/commerce.controller.ts:1332) with a discount, and the invoice due date is set by hand or by a Net-days button (apps/web/src/app/app/commerce/invoices/new/page.tsx:276; apps/web/src/app/app/commerce/invoices/new/page.tsx:291); part payments are recorded (apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: terms per customer, or an agreed schedule such as payment after harvest.",
+   "followUp": "Referenced: L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS and L002 draft FU-ATLAS-INSTALMENT-PLAN."
+  },
+  {
+   "duty": "8125",
+   "status": "missing",
+   "product": "No page takes a credit application, a reference or a limit; a search of the Prisma schema and web app for a credit limit finds none, and the B2B profile API (apps/server/src/modules/governance/relationship-crm.controller.ts:148) has no web caller. AR aging (apps/server/src/modules/reports/reports.controller.ts:309) shows how existing customers pay, not a prospect's credit.",
+   "followUp": "Referenced: L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS."
+  },
+  {
+   "duty": "8121",
+   "status": "missing",
+   "product": "Delivery notes are in Continental operations, hidden in v1 (packages/shared/src/v1-modules.ts:342); an invoice (packages/db/prisma/schema.prisma:3629) has no delivery date or status. A date can be typed in the notes, which arranges nothing.",
+   "followUp": "Referenced: L006 draft FU-ATLAS-ORDER-DELIVERY."
+  },
+  {
+   "duty": "L-20613",
+   "status": "missing",
+   "product": "Advising on use is the salesperson's own act. What was advised can be typed as a note (apps/server/src/modules/crm/crm.controller.ts:1056), kept around the visit; no field holds product, rate, crop or result, and no page gives use instructions per product.",
+   "followUp": "Referenced: L117 draft FU-ATLAS-ADVICE-OUTCOME."
+  },
+  {
+   "duty": "L-10981",
+   "status": "partial",
+   "product": "A visit can be booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) for a contact, date and staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:480; apps/web/src/app/app/bookings/components/booking-form.tsx:245) as a service named Farm visit (apps/server/src/modules/bookings/bookings.controller.ts:466), or set as a dated follow-up from the contact (apps/web/src/components/contacts/contact-detail-info.tsx:236). Not held: a repeating round, or visits grouped by area. Making the visit is field work.",
+   "followUp": "Referenced: L006 draft FU-ATLAS-CALL-CYCLE and L050 draft FU-ATLAS-REPEAT-BOOKING; planned: MD-FIELD-TERRITORY-TRAVEL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17209)."
+  },
+  {
+   "duty": "L-10984",
+   "status": "missing",
+   "product": "A field demonstration is physical and spoken; no page holds a trial plot, the product rate used or its result. A search of the web app, server and schema for farm, fertiliser, pesticide and agricultural terms finds only an Agriculture industry option.",
+   "followUp": "Referenced: L117 draft FU-ATLAS-ADVICE-OUTCOME (what was shown and its effect); a trial plot as such is not drafted (author judgement: low use for a small seller)."
+  },
+  {
+   "duty": "L-19825",
+   "status": "missing",
+   "product": "Telling a farmer about safe use, storage and empty containers is advice, and no product field holds a hazard class, a safety sheet or disposal instructions (packages/db/prisma/schema.prisma:3490).",
+   "followUp": "Referenced: L207 draft FU-ATLAS-HAZARDOUS-STOCK."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Agricultural supplies salesperson",
+   "module": "crm",
+   "access": "write",
+   "why": "farm customers, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a member can be limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:279)"
+  },
+  {
+   "role": "Agricultural supplies salesperson",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); the same access also allows refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the role needs"
+  },
+  {
+   "role": "Agricultural supplies salesperson",
+   "module": "storefront",
+   "access": "read",
+   "why": "checks stock; corrections need storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623) and stay with the shop manager"
+  },
+  {
+   "role": "Agricultural supplies salesperson",
+   "module": "bookings",
+   "access": "write",
+   "why": "farm visits (apps/server/src/modules/bookings/bookings.controller.ts:207); this is the staff default (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Agricultural supplies salesperson",
+   "module": "expenses",
+   "access": "none",
+   "why": "expenses write also opens supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30); receipts go to the owner until a claim record exists"
+  },
+  {
+   "role": "Shop manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "terms, credit notes and refunds (apps/server/src/modules/finance/finance.controller.ts:1599; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Shop manager or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock, expiry write-offs and transfers (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636)"
+  },
+  {
+   "role": "Shop manager or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills and travel costs (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/expenses.controller.ts:168)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Open an account or raise a farmer's credit",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "no record of a limit (L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS)"
+  },
+  {
+   "decision": "Sell on account to a customer who is overdue",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "AR aging shows it (apps/server/src/modules/reports/reports.controller.ts:309); nothing stops the invoice"
+  },
+  {
+   "decision": "Discount below the customer's price tier",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "any member with revenue write sets it (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95); no approval step"
+  },
+  {
+   "decision": "Write off expired or damaged stock",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "storefront write and a reason only (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "contact."
+ ],
+ "ownedEventsNote": "Proposed prefixes, author judgement. quote.created, quote.sent and quote.accepted (apps/server/src/modules/commerce/commerce.service.ts:3468; apps/server/src/modules/commerce/commerce.service.ts:2493; apps/server/src/modules/commerce/commerce.service.ts:2496) and contact.created (apps/server/src/modules/crm/crm.service.ts:1005) are emitted; no router role hint names quote. or contact. for a salesperson. The certified anchor also proposes deal. and lead.; they are left out because deals need Advanced CRM. invoice. belongs to accounts receivable (apps/server/src/modules/flow-signal/flow-router.service.ts:27).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether selling crop-protection chemicals, seed or feed needs a licence, registration or training in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "1 covered (8120); 9 partial (8113, 8116, 20267, 8119, 8124, 8115, 8127, 20268, L-10981); 7 missing (8117, 8122, 8125, 8121, L-20613, L-10984, L-19825). Rating rule: partial only where a page a user can reach does part of the duty itself. All 13 anchored rows have the same status as the certified 41-4012.00 (L006c1). Facts that moved or were missed there: an invoice can now be credited to a staff member by a typed ID (8124), a dated follow-up can be made from the contact (8115), and Net-days buttons set the due date (20268). Role access differs: expenses is none here, write there. L-10981 is partial and L-10984 missing, as in the certified 25-9021.00 family (L117).",
+ "timing": {
+  "builtUtc": "2026-12-28T15:56:28Z",
+  "note": "one shared product survey for both G003 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G003",
+ "rows": [
+  {
+   "id": "FU-ATLAS-TRADE-IN-RECORD",
+   "title": "Trade-in on a sale: no reachable v1 page records goods taken from the buyer in part payment; an allowance can only be typed as a quote or invoice discount (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95), which hides the real price and what was taken in",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G003 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G003 (Claude-Gauss), 2026-12-28; draft only, not in WORK-LEDGER; PW-DISC-a1ad39746c00bf20 (Vehicle sales consultant) row 714, 697, 704",
+   "note": "item described (for a vehicle: make, model, year, chassis number, mileage, condition), owner, money still owed on it, allowance with valid-until date and who agreed it; shown on the quote and invoice as a separate line from discount; on completion it can enter stock at that cost. Accounting and tax treatment needs an accountant first. Near neighbours, both different: L094 FU-ATLAS-PURCHASE-FROM-PUBLIC (goods bought outright from the public) and L057 FU-ATLAS-ITEM-VALUATION; build with the first if both are taken. Not found in WORK-LEDGER, PROGRAMME-PLAN-001 or BUILD-MAP-001 by search for trade-in and part exchange",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-FINANCE-APPLICATION-TRACK",
+   "title": "Tracking a buyer's finance application to an outside lender: no reachable v1 page holds the lender, amount asked for, documents outstanding or the answer against a quote (packages/db/prisma/schema.prisma:3564)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P3",
+   "source": "G003 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G003 (Claude-Gauss), 2026-12-28; draft only, not in WORK-LEDGER; PW-DISC-a1ad39746c00bf20 (Vehicle sales consultant) row L-11292, 713, 697",
+   "note": "lender as a contact, amount, deposit, term, sent date, status (preparing, sent, approved, declined), documents outstanding as a checklist by name only, link to the quote and the expected payment. Tracking only: KEYFLOW does not lend, score, decide or submit. Income papers and identity documents stay out unless the owner rules otherwise. Different from L014 FU-ATLAS-LOAN-ACCOUNT (the business as lender) and L006 FU-ATLAS-CUSTOMER-CREDIT-TERMS (the business's own credit). Not found in WORK-LEDGER, PROGRAMME-PLAN-001 or BUILD-MAP-001 by search for lender and finance application",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

@@ -1,0 +1,537 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G003r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G003",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-a1ad39746c00bf20",
+ "title": "Vehicle sales consultant",
+ "globalLabel": {
+  "id": "PW-DISC-a1ad39746c00bf20",
+  "title": "Vehicle sales consultant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4194 (canonicalCandidate 41-2031.00)"
+ },
+ "anchorOnetCodes": [
+  "41-2031.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 92.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1474"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 41-2031.00 (L005c1); differences are named in productGapsNote. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; occupation description occupation_data.csv:625; the tasks of 41-2031.00 are task_statements.csv:12118-12141",
+  "product": "KEYFLOWOS main af6bc72dbf1e23308651f0ffbf694a03d742c2db (committed 2026-12-28T11:30:48Z); every product cite is path:line on that commit",
+  "web": "No public web page was opened: the career sites tried could not be reached from this session. Label-specific duties therefore come from O*NET tasks of other occupations only."
+ },
+ "scopeStatement": "Rated for a sales consultant at a car or light commercial vehicle dealer in Trinidad and Tobago (new or used stock): meets a buyer, shows vehicles, arranges a test drive, values the trade-in, helps with a finance application, writes up the sale and hands the vehicle over. O*NET files motor vehicles under retail sales (occupation_data.csv:625) and lists the reported title Car Salesman there (sample_of_reported_titles.csv:4995). Unlike the general shop salesperson, each unit is one of a kind, sales are few and large, the buyer is always named, and another lender often pays. Selling fleets by contract to businesses is a different job (O*NET files Motor Vehicle Sales Representative under 41-4012.00, job_titles.csv:22950) and is not rated.",
+ "coreDuties": [
+  {
+   "id": "700",
+   "duty": "Recommend, select, and help locate or obtain merchandise based on customer needs and desires.",
+   "taskType": "Core",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:12119",
+    "task_ratings.csv:105975"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "697",
+   "duty": "Compute sales prices, total purchases, and receive and process cash or credit payment.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:12120",
+    "task_ratings.csv:105984"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "711",
+   "duty": "Inventory stock and requisition new stock.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:12127",
+    "task_ratings.csv:106047"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "706",
+   "duty": "Demonstrate use or operation of merchandise.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:12124",
+    "task_ratings.csv:106020"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "705",
+   "duty": "Place special orders or call other stores to find desired items.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:12130",
+    "task_ratings.csv:106074"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "696",
+   "duty": "Maintain knowledge of current sales and promotions, policies regarding payment and exchanges, and security practices.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:12123",
+    "task_ratings.csv:106011"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "698",
+   "duty": "Maintain records related to sales.",
+   "taskType": "Supplemental",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:12132",
+    "task_ratings.csv:106092"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "714",
+   "duty": "Estimate and quote trade-in allowances.",
+   "taskType": "Supplemental",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:12135",
+    "task_ratings.csv:106119"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "704",
+   "duty": "Prepare sales slips or sales contracts.",
+   "taskType": "Supplemental",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:12134",
+    "task_ratings.csv:106110"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "713",
+   "duty": "Sell or arrange for delivery, insurance, financing, or service contracts for merchandise.",
+   "taskType": "Supplemental",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:12138",
+    "task_ratings.csv:106146"
+   ],
+   "anchor": "41-2031.00"
+  },
+  {
+   "id": "L-4628",
+   "duty": "Schedule appointments for sales representatives to meet with prospective customers or for customers to attend sales presentations.",
+   "taskType": "Supplemental",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:12416",
+    "task_ratings.csv:108612"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 4628 of 41-9041.00 (Telemarketers), task_statements.csv:12416, copied exactly; type and importance are that occupation's, not this title's. Here: the viewing or test-drive appointment."
+  },
+  {
+   "id": "L-11292",
+   "duty": "Interview loan applicants to obtain personal and financial data and to assist in completing applications.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:12834",
+    "task_ratings.csv:112329"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 11292 of 43-4131.00 (Loan Interviewers and Clerks), task_statements.csv:12834, copied exactly; type and importance are that occupation's, not this title's. Here: helping the buyer complete a lender's finance application; the lender decides."
+  },
+  {
+   "id": "L-20802",
+   "duty": "Explain proper operation of vehicle systems to customers.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:15283",
+    "task_ratings.csv:134136"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 task 20802 of 49-3092.00 (Recreational Vehicle Service Technicians), task_statements.csv:15283, copied exactly; type and importance are that occupation's, not this title's. Written for recreational vehicles; here: explaining the controls at handover."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: six of the 14 Core tasks (700, 697, 711, 706, 705, 696) and four Supplemental ones (698, 714, 704, 713) that are central when the goods are vehicles. Left out Core: 694, 701 and 702 (greeting, answering, describing: spoken, and part of 700 and 706 here), 712 (valeting and preparation, usually done by others: author judgement), 703 (price tickets and display), 708 (exchanges and returns: a trade-in, 714, is the usual exchange here), 699 (theft) and 707 (cleaning shelves). Left out Supplemental: 695 (cash drawer), 709, 710, 716, 717 and 715. Label-specific: three tasks of other occupations that make this job differ from shop selling: the appointment, the finance application and the handover. O*NET has no test-drive task; the drive itself is rated under 706.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Microsoft Dynamics",
+   "row": "software_skills.csv:25943"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:25961"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:25934"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:25945"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:25947"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Social media sites",
+   "row": "software_skills.csv:25966"
+  },
+  {
+   "category": "Document management software",
+   "example": "Adobe Acrobat",
+   "row": "software_skills.csv:25898"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:25933"
+  }
+ ],
+ "toolsNote": "8 of the 80 rows at software_skills.csv:25898-25977, chosen as plausible for a dealer. O*NET lists no dealer management system for this occupation, though dealers commonly use one (author judgement, UNVERIFIED).",
+ "records": [
+  {
+   "name": "Vehicle in stock",
+   "fields": [
+    "make, model, year, colour",
+    "chassis and engine number",
+    "registration number or unregistered",
+    "mileage and condition",
+    "asking price",
+    "location",
+    "status: available, held, sold"
+   ],
+   "basis": "tasks 700, 711; product: Product (packages/db/prisma/schema.prisma:3490) with name, price and SKU (packages/db/prisma/schema.prisma:3499) and InventoryStock (packages/db/prisma/schema.prisma:5891); no unit, chassis, mileage or condition field"
+  },
+  {
+   "name": "Buyer enquiry",
+   "fields": [
+    "buyer and contact details",
+    "vehicles of interest",
+    "budget",
+    "cash or finance",
+    "trade-in offered",
+    "next action and date"
+   ],
+   "basis": "tasks 700, L-4628; product: Contact (packages/db/prisma/schema.prisma:2527), notes (packages/db/prisma/schema.prisma:3299) and tasks (packages/db/prisma/schema.prisma:3316)"
+  },
+  {
+   "name": "Test drive",
+   "fields": [
+    "buyer",
+    "vehicle",
+    "date and time",
+    "driving permit seen",
+    "consultant",
+    "remarks"
+   ],
+   "basis": "tasks 706, L-4628; trade practice, UNVERIFIED; product: Booking (packages/db/prisma/schema.prisma:3892) with no vehicle field"
+  },
+  {
+   "name": "Trade-in assessment",
+   "fields": [
+    "owner",
+    "make, model, year, chassis number",
+    "mileage and condition",
+    "money still owed on it",
+    "allowance offered",
+    "valid until",
+    "agreed by"
+   ],
+   "basis": "task 714; no product record"
+  },
+  {
+   "name": "Finance application",
+   "fields": [
+    "buyer",
+    "lender",
+    "amount, deposit and term asked for",
+    "documents outstanding",
+    "sent on",
+    "answer and date"
+   ],
+   "basis": "tasks L-11292, 713; no product record"
+  },
+  {
+   "name": "Sale and handover",
+   "fields": [
+    "vehicle and price",
+    "deposit, allowance and balance",
+    "quote and invoice numbers",
+    "warranty given",
+    "handover date",
+    "items handed over and signed for"
+   ],
+   "basis": "tasks 697, 704, L-20802; product: Quote (packages/db/prisma/schema.prisma:3564), Invoice (packages/db/prisma/schema.prisma:3629), Payment (packages/db/prisma/schema.prisma:3711); warranty and handover are not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Record the buyer, what they need and how they will pay",
+   "duty": "700"
+  },
+  {
+   "step": "Match vehicles in stock",
+   "duty": "700",
+   "decision": {
+    "question": "Is a suitable vehicle in stock?",
+    "branches": [
+     "yes: arrange a viewing",
+     "at another branch: arrange a transfer",
+     "no: offer to order or source one"
+    ]
+   }
+  },
+  {
+   "step": "Book the viewing or test drive",
+   "duty": "L-4628"
+  },
+  {
+   "step": "Show the vehicle and go on the test drive",
+   "duty": "706"
+  },
+  {
+   "step": "Inspect the trade-in and quote an allowance",
+   "duty": "714",
+   "decision": {
+    "question": "Is there a trade-in?",
+    "branches": [
+     "none: quote the full price",
+     "yes, allowance within what the manager allows: quote it",
+     "yes, unclear value or money still owed: ask the sales manager"
+    ]
+   }
+  },
+  {
+   "step": "Quote the vehicle, extras and deposit",
+   "duty": "704"
+  },
+  {
+   "step": "Settle how the balance is paid",
+   "duty": "L-11292",
+   "decision": {
+    "question": "Cash or finance?",
+    "branches": [
+     "cash or transfer: take the deposit",
+     "finance: complete the lender's application and wait for the answer",
+     "declined: rework the deposit or the vehicle, or close the enquiry"
+    ]
+   }
+  },
+  {
+   "step": "Invoice, receive the money and mark the vehicle sold",
+   "duty": "697"
+  },
+  {
+   "step": "Hand over the vehicle and explain its controls",
+   "duty": "L-20802"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: vehicle registration and transfer, inspection, insurance before driving away, taxes on vehicles, rules on dealers, on hire purchase and on helping with credit applications were not checked against a primary source, so nothing is stated. The product's own checklist only says to verify industry-specific licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "700",
+   "status": "partial",
+   "product": "Finding a vehicle is helped in part: vehicles can be kept as products with a name, description and price (apps/server/src/modules/commerce/commerce.controller.ts:364; packages/db/prisma/schema.prisma:3490), listed to a member with revenue read (apps/server/src/modules/commerce/commerce.controller.ts:346), with stock per location on the Inventory page (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178; packages/db/prisma/schema.prisma:5891). Not held: year, mileage, chassis number, registration or condition as fields, so stock cannot be filtered by them, and a photo is an https link only, not a file (apps/web/src/app/app/commerce/hooks/use-products.ts:247). The Free plan holds 25 products (apps/server/src/modules/subscriptions/plans.ts:348). Recommending is the consultant's own advice.",
+   "followUp": "Planned: H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525) and H1-E2-SERIAL-INVENTORY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1558) give each unit a serial; mileage, year and condition are not in their scope."
+  },
+  {
+   "duty": "697",
+   "status": "partial",
+   "product": "The sale is invoiced to a named contact at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; packages/db/prisma/schema.prisma:3653), with a due date (apps/web/src/app/app/commerce/invoices/new/page.tsx:276); a deposit and later payments are recorded against it (apps/server/src/modules/commerce/commerce.controller.ts:2029) by method (packages/db/prisma/schema.prisma:3717), and a payment link can be made (apps/server/src/modules/commerce/commerce.controller.ts:2312). Not held: a trade-in as part of the price (only a discount typed by hand), or money expected from a lender; and an invoice does not reduce stock.",
+   "followUp": "Draft FU-ATLAS-TRADE-IN-RECORD (followups-G003.json); draft FU-ATLAS-FINANCE-APPLICATION-TRACK (followups-G003.json); referenced: L002 draft FU-ATLAS-INVOICE-STOCK."
+  },
+  {
+   "duty": "711",
+   "status": "partial",
+   "product": "Stock is counted per product and location with a reorder level (packages/db/prisma/schema.prisma:5891; packages/db/prisma/schema.prisma:5902), added (apps/server/src/modules/marketplace/marketplace.controller.ts:191) and corrected with a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:644) at storefront write. A used vehicle must be its own product with a quantity of one, because no single unit is held. Requisition: purchase orders are hidden in v1 (packages/shared/src/v1-modules.ts:661; the Inventory page reads that gate, apps/web/src/app/app/inventory/page.tsx:64).",
+   "followUp": "Planned: H1-E2-SERIAL-INVENTORY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1558). Purchase orders return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159)."
+  },
+  {
+   "duty": "706",
+   "status": "missing",
+   "product": "Showing the vehicle and going on the test drive are physical and spoken acts, and no page keeps what was driven or by whom. The appointment around it is rated under L-4628.",
+   "followUp": "Not drafted: the act is the consultant's; the vehicle on the appointment is in L002 draft FU-ATLAS-SLOT-CAPACITY."
+  },
+  {
+   "duty": "705",
+   "status": "partial",
+   "product": "A vehicle at another location is visible on the Inventory page and can be moved at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:636). Ordering one in for a named buyer has a server record with deposit and expected date (packages/db/prisma/schema.prisma:6072; apps/server/src/modules/marketplace/marketplace.controller.ts:344) that no v1 page reaches: its tab (apps/web/src/app/app/marketplace/components/pre-orders-tab.tsx:25) is imported by no page.",
+   "followUp": "Referenced: L005 draft FU-ATLAS-SPECIAL-ORDER."
+  },
+  {
+   "duty": "696",
+   "status": "partial",
+   "product": "The product list shows staff the current price and any offer typed in the description (apps/server/src/modules/commerce/commerce.controller.ts:346; apps/server/src/modules/commerce/commerce.controller.ts:364), and a discount is typed on the quote (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95). The compare-at price field (packages/db/prisma/schema.prisma:3510) is set only on the marketplace page, which is hidden in v1 (packages/shared/src/v1-modules.ts:772). Not held: an offer with dates and terms, or the dealer's policy on deposits, returns and warranty for staff to read.",
+   "followUp": "Referenced: L001 draft FU-ATLAS-COUNTER-CHECKOUT with its L005 amendment (promotions); a written policy is not drafted, as in the certified anchor."
+  },
+  {
+   "duty": "698",
+   "status": "covered",
+   "product": "Invoices (apps/server/src/modules/commerce/commerce.controller.ts:830) and payments (apps/server/src/modules/commerce/commerce.controller.ts:2207), each with its method (packages/db/prisma/schema.prisma:3717), are listed at revenue read, and the vehicle's chassis number can be typed in the line text. The salesperson can be named on an existing invoice by a typed staff ID (apps/web/src/app/app/commerce/components/attribution-editor.tsx:167; apps/web/src/app/app/commerce/components/billing-detail-modal.tsx:686).",
+   "followUp": null
+  },
+  {
+   "duty": "714",
+   "status": "missing",
+   "product": "No record of a customer's vehicle, its condition or an allowance: a search of apps/web/src, apps/server/src, packages/shared/src and the Prisma schema for trade-in, chassis and test drive found nothing of the kind. The figure can only be typed as a discount or a note (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95; packages/db/prisma/schema.prisma:3576), which does not say what was taken in, and valuing it is the consultant's judgement.",
+   "followUp": "Draft FU-ATLAS-TRADE-IN-RECORD (followups-G003.json)."
+  },
+  {
+   "duty": "704",
+   "status": "partial",
+   "product": "A quote to a named contact at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) with lines, discount, expiry and notes (apps/server/src/modules/commerce/dto/create-quote.dto.ts:68; packages/db/prisma/schema.prisma:3578) can be emailed (apps/server/src/modules/commerce/commerce.controller.ts:1624), accepted by the buyer by link (apps/server/src/modules/commerce/commerce.controller.ts:1261) and turned into an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362); a receipt link follows payment (apps/server/src/modules/commerce/commerce.controller.ts:2336). Not held: a signed vehicle sales agreement with chassis number, warranty and trade-in (Contracts are hidden in v1, packages/shared/src/v1-modules.ts:562). The invoice line picker offers only the first 50 products (apps/web/src/app/app/commerce/invoices/new/page.tsx:108; apps/web/src/app/app/commerce/invoices/new/page.tsx:317), so a dealer with more must type some.",
+   "followUp": "Referenced: L031 draft FU-ATLAS-LINE-PICKER-PAGING. Contracts return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Trade-in: draft FU-ATLAS-TRADE-IN-RECORD (followups-G003.json)."
+  },
+  {
+   "duty": "713",
+   "status": "partial",
+   "product": "Extras such as insurance or a service plan can be added as priced lines on the quote (apps/server/src/modules/commerce/commerce.controller.ts:1298), and part payments are taken on the invoice (apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: a finance arrangement, a policy, a warranty or service contract, or a delivery (delivery notes are in Continental operations, hidden in v1, packages/shared/src/v1-modules.ts:342).",
+   "followUp": "Draft FU-ATLAS-FINANCE-APPLICATION-TRACK (followups-G003.json); planned: H1-E2-WARRANTY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1592); referenced: L002 draft FU-ATLAS-INSTALMENT-PLAN and L006 draft FU-ATLAS-ORDER-DELIVERY."
+  },
+  {
+   "duty": "L-4628",
+   "status": "partial",
+   "product": "A service named Test drive, with a length, can be set up on the Bookings page (apps/web/src/app/app/bookings/components/catalog-capacity-tab.tsx:11; apps/server/src/modules/bookings/bookings.controller.ts:466, storefront write or bookings admin), and the appointment booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) for a contact, a date and a staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:480; apps/web/src/app/app/bookings/components/booking-form.tsx:245), with a note for the vehicle (apps/web/src/app/app/bookings/components/booking-form.tsx:510). Not held: the vehicle itself. The clash check is per staff member (apps/server/src/modules/bookings/bookings.service.ts:1388), so two consultants can promise the same car at the same time.",
+   "followUp": "Referenced: L002 draft FU-ATLAS-SLOT-CAPACITY (named resources on a bookable service)."
+  },
+  {
+   "duty": "L-11292",
+   "status": "missing",
+   "product": "Interviewing the buyer and filling in a lender's form is done with the buyer on the lender's own form or site. No record keeps which lender, what was asked for, which documents are outstanding or the answer: a search of the web app, server and schema for lender and finance application found none. A dated note (apps/server/src/modules/crm/crm.controller.ts:1056) can mention it, which is not an application.",
+   "followUp": "Draft FU-ATLAS-FINANCE-APPLICATION-TRACK (followups-G003.json); it tracks an application to someone else and is not lending."
+  },
+  {
+   "duty": "L-20802",
+   "status": "missing",
+   "product": "Explaining the controls at handover is spoken. No page keeps a handover checklist or what was signed for.",
+   "followUp": "Not drafted: the explanation is the consultant's; a signed delivery is in L006 draft FU-ATLAS-ORDER-DELIVERY."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Vehicle sales consultant",
+   "module": "crm",
+   "access": "write",
+   "why": "buyers, notes and follow-ups (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a member can be limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:279)"
+  },
+  {
+   "role": "Vehicle sales consultant",
+   "module": "bookings",
+   "access": "write",
+   "why": "viewing and test-drive appointments (apps/server/src/modules/bookings/bookings.controller.ts:207); this is the staff default (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Vehicle sales consultant",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); the same access also allows refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the role needs"
+  },
+  {
+   "role": "Vehicle sales consultant",
+   "module": "storefront",
+   "access": "read",
+   "why": "sees stock; adding, moving and correcting units is left to the manager"
+  },
+  {
+   "role": "Vehicle sales consultant",
+   "module": "expenses",
+   "access": "none",
+   "why": "buying stock is not the consultant's work"
+  },
+  {
+   "role": "Sales manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "discounts, refunds and credit notes (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:1599)"
+  },
+  {
+   "role": "Sales manager",
+   "module": "storefront",
+   "access": "write",
+   "why": "vehicle stock and transfers (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636) and services for booking (apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "Sales manager",
+   "module": "crm",
+   "access": "write",
+   "why": "moves buyers between consultants (apps/server/src/modules/crm/crm.controller.ts:773)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Discount below the asking price",
+   "approverRole": "Sales manager",
+   "moneyLimit": null,
+   "product": "any member with revenue write sets it (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95); no approval step"
+  },
+  {
+   "decision": "Trade-in allowance",
+   "approverRole": "Sales manager",
+   "moneyLimit": null,
+   "product": "no record (draft FU-ATLAS-TRADE-IN-RECORD (followups-G003.json))"
+  },
+  {
+   "decision": "Release a vehicle before the money has cleared",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "nothing links release to payment"
+  },
+  {
+   "decision": "Refund a deposit",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "contact."
+ ],
+ "ownedEventsNote": "Proposed prefixes, author judgement. quote.created, quote.sent and quote.accepted (apps/server/src/modules/commerce/commerce.service.ts:3468; apps/server/src/modules/commerce/commerce.service.ts:2493; apps/server/src/modules/commerce/commerce.service.ts:2496) and contact.created (apps/server/src/modules/crm/crm.service.ts:1005) are emitted; no router role hint names quote. or contact. for a salesperson. invoice. belongs to accounts receivable (apps/server/src/modules/flow-signal/flow-router.service.ts:27).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether a vehicle salesperson or dealer needs a licence or registration in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "1 covered (698); 8 partial (700, 697, 711, 705, 696, 704, 713, L-4628); 4 missing (706, 714, L-11292, L-20802). Rating rule: partial only where a page a user can reach does part of the duty itself. Differs from the certified 41-2031.00 (L005c1) on row 700: covered there for shop goods, partial here because a vehicle is found by year, mileage and condition, which no field holds. Rows 697, 711, 705, 696, 698, 704 and 713 agree with it; 706 and 714 are not rated there. On 696 the anchor counted the compare-at price, which this dossier does not, because no reachable page sets it. One fact has moved since: an existing invoice can now name a staff member through its attribution panel. L-20802 agrees with the certified 49-3092.00, where the same task is missing.",
+ "timing": {
+  "builtUtc": "2026-12-28T15:56:28Z",
+  "note": "one shared product survey for both G003 dossiers; not split per dossier"
+ },
+ "workerName": "Claude-Gauss"
+}
