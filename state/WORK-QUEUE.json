@@ -389,8 +389,8 @@
   "doneBatches": 18,
   "byStatusRole": {
    "READY": {
-    "RECORD": 3,
-    "REVIEW": 368,
+    "RECORD": 4,
+    "REVIEW": 367,
     "AUTHOR": 91
    },
    "OWNER_BLOCKED": {
@@ -464,6 +464,37 @@
    "queuePosition": 2
   },
   {
+   "id": "G009-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G009",
+   "ids": [
+    "PW-DISC-a6790d9b14ec5592",
+    "PW-DISC-a4829ae04fe7b2c7"
+   ],
+   "titles": [
+    "Assessment moderator",
+    "School psychologist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G009-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    11,
+    "G009-LEAN-RECORD"
+   ],
+   "queuePosition": 3
+  },
+  {
    "id": "G010-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -492,7 +523,7 @@
     12,
     "G010-LEAN-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -524,7 +555,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "G013-LEAN-REVIEW-R2-REDO2",
@@ -557,7 +588,7 @@
     3,
     "G013-LEAN-REVIEW-R2-REDO2"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "G003-LEAN-REVIEW-R1",
@@ -589,7 +620,7 @@
     5,
     "G003-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G004-LEAN-REVIEW-R1",
@@ -621,7 +652,7 @@
     6,
     "G004-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G005-LEAN-REVIEW-R1",
@@ -652,38 +683,6 @@
     1,
     7,
     "G005-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G009-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G009",
-   "ids": [
-    "PW-DISC-a6790d9b14ec5592",
-    "PW-DISC-a4829ae04fe7b2c7"
-   ],
-   "titles": [
-    "Assessment moderator",
-    "School psychologist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G009-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    11,
-    "G009-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },
