@@ -57,7 +57,7 @@ import { CrmDuplicateDetectionService } from '../crm/crm-duplicate-detection.ser
 import { contactVisibilityFilter, resolveCrmAccess, visibilityClause, type CrmAccess } from '../crm/crm-permissions.helper';
 import { SocialAnalyticsService } from '../social/social-analytics.service';
 import { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
-// P160 (RR-LEGACY-FALLBACK-REMOVE): compact imports preserve existing executeTool case line numbers
+import { buildLiveStreamHubPerceptionBlock } from '../stream-hub-bridge/stream-hub-ai-context'; // P160 compact import
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
@@ -1720,7 +1720,8 @@ export class FlowOrchestratorService implements OnModuleInit {
         degradedChannels.length > 0
           ? `\n\n[MEMORY DEGRADED: ${degradedChannels.join(', ')} unavailable — do not assume absence of records]`
           : '';
-      if (!fragments || fragments.length === 0) return degradedLine;
+      const streamHubBlock = userId ? await buildLiveStreamHubPerceptionBlock(query) : '';
+      if (!fragments || fragments.length === 0) return `${degradedLine}${streamHubBlock}`;
 
       const lines = fragments.map(
         (f) => `- [${f.sourceType}] ${f.title}: ${f.content.slice(0, 240)}`,
@@ -1733,7 +1734,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         `\n\nWHAT YOU HAVE OBSERVED — recorded by your own watchers, connectors and\n` +
         `organs, not stated by the user in this conversation. Treat these as things\n` +
         `you noticed. Cite them when they bear on the answer, and do not repeat one\n` +
-        `back as fact if the user contradicts it:\n${lines.join('\n')}`
+        `back as fact if the user contradicts it:\n${lines.join('\n')}${streamHubBlock}`
       );
     } catch (err: unknown) {
       this.logger.warn(

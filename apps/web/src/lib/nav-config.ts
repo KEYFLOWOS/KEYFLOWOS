@@ -292,6 +292,7 @@ export const hubNav: HubNavItem[] = [
       { label: "Compliance", href: "/app/settings/compliance", icon: ShieldCheck },
       { label: "Developers", href: "/app/settings/developers", icon: Code, dormantFlag: "api_keys", hiddenModule: "api_keys" },
       { label: "Integrations", href: "/app/key-connect", icon: Activity },
+      { label: "Streams", href: "/app/streams", icon: Activity, module: "settings" },
       { label: "Templates", href: "/app/templates", icon: GraduationCap },
       // Soft-deleted records, restorable.
       { label: "Trash", href: "/app/trash", icon: Trash2 },

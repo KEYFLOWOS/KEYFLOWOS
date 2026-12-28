@@ -94,6 +94,10 @@
         "vitest"
       ]
     },
+    "apps/stream-hub/package.json": {
+      "dependencies": [],
+      "devDependencies": []
+    },
     "apps/voice-agent/package.json": {
       "dependencies": [
         "@livekit/agents",

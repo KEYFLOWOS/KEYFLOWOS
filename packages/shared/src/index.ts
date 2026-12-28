@@ -19,3 +19,4 @@ export * from "./living-memory";
 export * from "./harness";
 export * from "./governance";
 export * from "./agent-harness";
+export * from "./streams";
