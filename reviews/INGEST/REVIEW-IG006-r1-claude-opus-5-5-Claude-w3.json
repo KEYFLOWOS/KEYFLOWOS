@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG006-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG006",
+ "record": {
+  "file": "scope/ingest/IG006.json",
+  "sha256": "bac18f83f652c8831e1009f638b9b2bd961e91dd8b0210a615f733b7a6d73896",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-w3",
+ "reviewerSession": "w3-s1",
+ "reviewerModel": "claude-opus-5-5",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-02a51e9e856119e7",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Every cited row read in pinned O*NET 31.0: job_titles.csv:29103 and sample_of_reported_titles.csv:5861 put 'Ceiling Installer' under 47-2081.00; job_titles.csv:29632 also lists it under 47-2211.00 Sheet Metal Workers, but the ceiling grid, panel and acoustical tile tasks (task_statements.csv:13932, 13933, 13945, 13946, 13948, statements and Task IDs as quoted) sit in 47-2081.00. Narrower with no duties of its own; 47-2081.00 is in leanCertifiedIds and not in V1-SCOPE-EXCLUSIONS, so ALIAS is right."
+  },
+  {
+   "id": "PW-DISC-02ab93bd21d271a2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "45-2092.00 is the right code: cited rows job_titles.csv:26937, 26928 and task_statements.csv:13505, 13503, 13502, 13510 read as quoted. Narrower (the harvest season of the crop farmworker), no duties of its own; 45-2092.00 is in leanCertifiedIds and not excluded for v1, so ALIAS is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Seasonal harvest worker evidence says the nearest O*NET titles are 'Berry and Nut Harvester' and 'Apple Picker'; closer titles exist under the same code: 'Harvest Worker' (job_titles.csv:27051), 'Field Crop Harvest Worker' (27001), 'Fruit Harvest Worker' (27018) and 'Vegetable Harvest Worker' (27160). They strengthen the same code and relation; no change to code, relation or method.",
+   "fix": "None needed; a later revision could cite job_titles.csv:27051."
+  },
+  {
+   "severity": "note",
+   "text": "Task 23379 (task_statements.csv:13501) is a supervisory task ('Direct and monitor the work of casual and seasonal help'); the evidence uses it only to show seasonal help is named under the code, which is accurate, but it is not a duty of the harvest worker.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-28T22:31:13Z"
+}
