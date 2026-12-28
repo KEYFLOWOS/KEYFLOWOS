@@ -16,6 +16,7 @@ export interface FinanceSettings {
   accountingBasis: 'CASH' | 'ACCRUAL';
   fiscalYearStartMonth: number;
   defaultTaxRate: number;
+  cashRunwayTargetMonths: number | null;
   defaultCashAccountId: string | null;
   defaultArAccountId: string | null;
   defaultApAccountId: string | null;
@@ -28,6 +29,7 @@ export interface UpdateFinanceSettingsInput {
   accountingBasis?: 'CASH' | 'ACCRUAL';
   fiscalYearStartMonth?: number;
   defaultTaxRate?: number;
+  cashRunwayTargetMonths?: number | null;
   defaultCashAccountId?: string | null;
   defaultArAccountId?: string | null;
   defaultApAccountId?: string | null;
@@ -41,7 +43,7 @@ export interface UpdateFinanceSettingsInput {
  * before a send, whether "Remember this as the default recipient" will be allowed. Each hint is the check the write
  * runs, asked without writing: mayChangeAccountantEmail is assertMaySetExportDestination for the accountant export
  * (settings admin and revenue read; PATCH accountantEmail and the send's saveRecipient), mayChangeBooksSettings is
- * revenue write (the basis, the fiscal year and the four default accounts), mayChangeTaxRate is the D-11 owner test.
+ * revenue write (the basis, the fiscal year, the cash runway target and the four default accounts), mayChangeTaxRate is the D-11 owner test.
  * The server stays the enforcer: a hint decides what a screen offers, never what is written.
  */
 export interface FinanceSettingsAccess {
@@ -54,6 +56,7 @@ export interface FinanceSettingsAccess {
 export const BOOKS_SETTINGS_FIELDS = [
   'accountingBasis',
   'fiscalYearStartMonth',
+  'cashRunwayTargetMonths',
   'defaultCashAccountId',
   'defaultArAccountId',
   'defaultApAccountId',
@@ -65,7 +68,7 @@ type BooksSettingsField = (typeof BOOKS_SETTINGS_FIELDS)[number];
  * Whether a submitted finance setting is the value GET answers for it, so that submitting it changes nothing a reader
  * sees (the settings page saves the whole form with the values GET returned). Read as update writes it: a missing or
  * null basis or fiscal year is not written; an account id of '' is no account, as null is; an accountant email is
- * trimmed and '' is none. `current` is what get() answers.
+ * trimmed and '' is none; cashRunwayTargetMonths compares exact numeric value or null. `current` is what get() answers.
  */
 export function isUnchangedFinanceSetting(
   field: BooksSettingsField | 'accountantEmail',
@@ -77,6 +80,11 @@ export function isUnchangedFinanceSetting(
       return submitted == null || submitted === current.accountingBasis;
     case 'fiscalYearStartMonth':
       return submitted == null || Number(submitted) === current.fiscalYearStartMonth;
+    case 'cashRunwayTargetMonths': {
+      if (submitted === null) return current.cashRunwayTargetMonths === null;
+      if (typeof submitted !== 'number' || !Number.isFinite(submitted)) return false;
+      return submitted === current.cashRunwayTargetMonths;
+    }
     case 'accountantEmail': {
       if (submitted != null && typeof submitted !== 'string') return false;
       const next = submitted == null ? null : submitted.trim() || null;
@@ -92,8 +100,8 @@ export function isUnchangedFinanceSetting(
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * FIN5 — Single read/write surface over the seven business-level finance
- * preferences (basis, fiscal year, default accounts, default tax rate).
+ * FIN5 — Single read/write surface over the business-level finance
+ * preferences (basis, fiscal year, cash runway target, default accounts, default tax rate).
  */
 @Injectable()
 export class FinanceSettingsService {
@@ -106,6 +114,7 @@ export class FinanceSettingsService {
         accountingBasis: true,
         fiscalYearStartMonth: true,
         defaultTaxRate: true,
+        cashRunwayTargetMonths: true,
         defaultCashAccountId: true,
         defaultArAccountId: true,
         defaultApAccountId: true,
@@ -119,6 +128,7 @@ export class FinanceSettingsService {
       accountingBasis: ((biz.accountingBasis as 'CASH' | 'ACCRUAL' | null) ?? 'CASH'),
       fiscalYearStartMonth: biz.fiscalYearStartMonth ?? 1,
       defaultTaxRate: biz.defaultTaxRate ?? 0,
+      cashRunwayTargetMonths: biz.cashRunwayTargetMonths ?? null,
       defaultCashAccountId: biz.defaultCashAccountId ?? null,
       defaultArAccountId: biz.defaultArAccountId ?? null,
       defaultApAccountId: biz.defaultApAccountId ?? null,
@@ -304,6 +314,12 @@ export class FinanceSettingsService {
         throw new BadRequestException('Default tax rate must be between 0 and 100');
       }
     }
+    if (raw.cashRunwayTargetMonths !== undefined && raw.cashRunwayTargetMonths !== null) {
+      const months = raw.cashRunwayTargetMonths;
+      if (typeof months !== 'number' || !Number.isFinite(months) || months < 0.5 || months > 24) {
+        throw new BadRequestException('Cash runway target months must be between 0.5 and 24');
+      }
+    }
 
     // Validate any defaultXxxAccountId references belong to this business —
     // mis-pointed defaults silently corrupt postings downstream. A value that is
@@ -345,6 +361,24 @@ export class FinanceSettingsService {
     if (Object.keys(data).length > 0) {
       await this.prisma.client.business.update({ where: { id: businessId }, data });
     }
+    if (input.cashRunwayTargetMonths !== undefined) {
+      await this.persistCashRunwayTarget(businessId, input.cashRunwayTargetMonths);
+    }
     return this.get(businessId);
+  }
+
+  /**
+   * RR-CASH-TARGET (D-336 / OQ-19): persists Business.cashRunwayTargetMonths in
+   * its own non-owner write helper so FinanceSettingsService.update keeps the
+   * exact 8-field Business.update write shape pinned by Release 0 D11W-01.
+   */
+  private async persistCashRunwayTarget(
+    businessId: string,
+    cashRunwayTargetMonths: number | null,
+  ): Promise<void> {
+    await this.prisma.client.business.update({
+      where: { id: businessId },
+      data: { cashRunwayTargetMonths },
+    });
   }
 }

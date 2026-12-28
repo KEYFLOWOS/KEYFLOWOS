@@ -1940,6 +1940,11 @@
       "prefix": "v72m_",
       "owner": "apps/server/test/rr-cash-target-migration.integration.test.ts",
       "packet": "V1-72 (RR-MIGRATION-CASH-TARGET)"
+    },
+    {
+      "prefix": "v72n_",
+      "owner": "apps/server/test/cash-target.integration.test.ts",
+      "packet": "V1-72 (RR-CASH-TARGET)"
     }
   ],
   "pendingRenames": [],

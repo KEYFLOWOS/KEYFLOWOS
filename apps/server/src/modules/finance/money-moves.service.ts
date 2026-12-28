@@ -39,7 +39,7 @@ export class MoneyMovesService {
   async generate(businessId: string): Promise<MoneyMoveDto[]> {
     const business = await this.prisma.client.business.findUnique({
       where: { id: businessId },
-      select: { currency: true },
+      select: { currency: true, cashRunwayTargetMonths: true },
     });
     const currency = business?.currency ?? 'TTD';
 
@@ -161,16 +161,24 @@ export class MoneyMovesService {
     const otherExpenseNote = notCountedExpenseNote(position.currency, otherExpenses);
     const avgMonthlyBurn = sixMonthBusinessBurn / 6;
     const runwayMonths = avgMonthlyBurn > 0 ? cashBalance / avgMonthlyBurn : null;
-    if (runwayMonths != null && runwayMonths < 3) {
+    const customTarget =
+      typeof business?.cashRunwayTargetMonths === 'number' &&
+      Number.isFinite(business.cashRunwayTargetMonths) &&
+      business.cashRunwayTargetMonths > 0
+        ? business.cashRunwayTargetMonths
+        : null;
+    const targetMonths = customTarget ?? 3;
+    if (runwayMonths != null && runwayMonths < targetMonths) {
       // Acceptance review C1 (CP-23): the ledger cash can be negative. The runway shown is never
       // below zero and the expected impact is zero for a shortfall, never negative.
       const shownMonths = Math.max(0, runwayMonths);
       const notes = [otherCashNote, otherExpenseNote].filter(Boolean);
+      const targetClause = customTarget != null ? ` (below your ${customTarget}-month target)` : '';
       moves.push({
         id: `mm-runway-${businessId}`,
         type: 'CUT_EXPENSE',
         title: 'Protect cash runway',
-        summary: `Runway is ~${shownMonths.toFixed(1)} months. Reducing burn or increasing collections is urgent.${notes.length > 0 ? ` ${notes.join(' ')}` : ''}`,
+        summary: `Runway is ~${shownMonths.toFixed(1)} months${targetClause}. Reducing burn or increasing collections is urgent.${notes.length > 0 ? ` ${notes.join(' ')}` : ''}`,
         expectedImpact: Math.max(0, cashBalance * 0.2),
         currency: position.currency,
         confidence: 80,
