@@ -8111,7 +8111,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-28T22:08:40Z",
+  "asOf": "2026-12-28T22:29:06Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -8207,7 +8207,7 @@
      "recordsAuthored": 2076,
      "attacks": 134,
      "reviews": 2027,
-     "last7d": 735
+     "last7d": 704
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
@@ -8247,9 +8247,9 @@
    }
   },
   "leases": {
-   "open": 9,
+   "open": 8,
    "stale": 0,
-   "done": 833,
+   "done": 834,
    "released": 1,
    "takeovers": 2,
    "openUnits": [
@@ -8259,13 +8259,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-28T23:31:05Z"
-    },
-    {
-     "unit": "G004-LEAN-REVIEW-R1",
-     "worker": "Claude-w3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-28T23:38:34Z"
     },
     {
      "unit": "G008-LEAN-RECORD",
