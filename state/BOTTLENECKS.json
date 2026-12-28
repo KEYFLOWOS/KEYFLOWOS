@@ -101,10 +101,10 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 4,
+     "recordsAuthored": 8,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 8
+     "last7d": 12
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
@@ -114,18 +114,18 @@
      "last7d": 4
     },
     "Claude-w2": {
-     "ledgersRecorded": 1,
+     "ledgersRecorded": 3,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 2,
-     "last7d": 3
+     "last7d": 5
     },
     "Claude-w3": {
      "ledgersRecorded": 1,
      "recordsAuthored": 2,
      "attacks": 0,
-     "reviews": 2,
-     "last7d": 5
+     "reviews": 6,
+     "last7d": 9
     },
     "UNREGISTERED (pre-LC-D72 history)": {
      "ledgersRecorded": 0,
@@ -203,20 +203,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 463,
-   "ready": 463,
+   "units": 461,
+   "ready": 461,
    "waiting": 0,
    "ownerBlocked": 0,
    "remainingLabels": 184,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 370,
+   "openBatches": 368,
    "next": [
     "G013-LEAN-RECORD",
-    "G007-LEAN-RECORD",
     "G008-LEAN-RECORD",
-    "G009-LEAN-RECORD",
-    "G010-LEAN-RECORD"
+    "G010-LEAN-RECORD",
+    "G001-LEAN-REVIEW-R2",
+    "G003-LEAN-REVIEW-R1"
    ]
   }
  },
@@ -1988,7 +1988,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 14.71,
+    "measured": 8.14,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -2028,7 +2028,7 @@
     "direction": "max",
     "bound": 3,
     "target": 0,
-    "measured": 1.68,
+    "measured": 1.67,
     "ownerWave": "W4: hermetic prepush (TIER_2, owner)",
     "enforcement": "REPORT_ONLY"
    }
@@ -2079,8 +2079,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 13.239,
-    "measured": 14.71,
+    "suggested": 7.326,
+    "measured": 8.14,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -2107,8 +2107,8 @@
    {
     "metric": "test_hermeticity_fixes_per_week",
     "current": 3,
-    "suggested": 1.848,
-    "measured": 1.68,
+    "suggested": 1.837,
+    "measured": 1.67,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    }
   ],
@@ -3458,12 +3458,12 @@
    "review",
    "record"
   ],
-  "certificates": 1830,
+  "certificates": 1834,
   "supersedingRevisions": 921,
   "reviews": 2475,
   "holdReviews": 345,
   "passReviews": 2115,
-  "holdsPerCertificate": 0.189,
+  "holdsPerCertificate": 0.188,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -3474,7 +3474,7 @@
    "2026-12-18": 158,
    "2026-12-21": 239,
    "2026-12-22": 129,
-   "2026-12-28": 8
+   "2026-12-28": 12
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1328,

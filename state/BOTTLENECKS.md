@@ -46,11 +46,11 @@ Little's law: 14 batches over 50.78 h, throughput 6.617 batches/day, lead time m
 | findings_per_batch_moderate | findings_mean | <= 30 | 10 | 22.57 | REPORT_ONLY | W1+W2 |
 | hours_first_review_to_ledger_p50 | hours_p50 | <= 6 | 1 | 2.37 | REPORT_ONLY | W3: recorder ready when both keys pass |
 | hours_first_review_to_ledger_p95 | hours_p95 | <= 48 | 4 | 31.6 | REPORT_ONLY | W3 |
-| lean_dossiers_per_day | new_lean_certificates_per_day | >= 0 | 60 | 14.71 | REPORT_ONLY | LC-D65 continue until 100% |
+| lean_dossiers_per_day | new_lean_certificates_per_day | >= 0 | 60 | 8.14 | REPORT_ONLY | LC-D65 continue until 100% |
 | recorder_stops_per_batch | reopens_after_both_keys_mean | <= 1 | 0 | 0.14 | REPORT_ONLY | W3 |
 | review_rounds_per_batch_max | rounds_max_without_owner_decision | <= 5 | 3 | 4 | REPORT_ONLY | W1: D311 lessons in the author brief |
 | revisions_per_batch_p50 | revisions_p50 | <= 6 | 3 | 4 | REPORT_ONLY | W1+W2 |
-| test_hermeticity_fixes_per_week | review_files_per_week | <= 3 | 0 | 1.68 | REPORT_ONLY | W4: hermetic prepush (TIER_2, owner) |
+| test_hermeticity_fixes_per_week | review_files_per_week | <= 3 | 0 | 1.67 | REPORT_ONLY | W4: hermetic prepush (TIER_2, owner) |
 
 Enforcement: LC-D71c (owner, live 2026-12-27: Flag only; it covers every measured metric ceiling or floor in this ledger, not only time): time and throughput limits (waits, per-day and per-week rates) and count ceilings (findings, revisions, attack and review rounds per batch, recorder stops, agents lost) are all FLAG-ONLY: a breach is listed here and in state/PROGRESS (status BREACH) and never fails --verify-ledger, prepush or CI. Real gates stay where they already are and are untouched (e.g. the LC-D50c review-round limit, enforced by tools/atlas_state.py). Structural ledger checks stay blocking: ledger integrity (pinned baseline, schema, required metrics), append-only history, any loosening or direction flip without a decision file, the fence derivation, latestMeasured and --check staleness.
 
@@ -62,7 +62,7 @@ Pinning: boundHistory[0], direction and target of every metric must match LEDGER
 
 TIER_2 human fence (148 paths/prefixes) derived from: tools/prepush.sh; PROTOCOL.md; .github/workflows/*.yml; decisions/ENFORCEMENT.json (enforcedBy); their local imports (transitive); fixed roots: PROTOCOL.md, decisions/, scope/, schemas/, corpus/, ledgers/, .github/workflows/, tools/prepush.sh, config/bottleneck-, config/DOSSIER-BOTTLENECK-LEDGER.json, REVIEWER_BRIEF. Plus every file whose name contains BRIEF (authoring/ATTACKER_BRIEF.md, authoring/LEAN_BRIEF.md, authoring/REVIEWER_BRIEF.md). TIER_2 by WHICH file (fenced path, gate stem, any *BRIEF* file or brief name, PROTOCOL as a whole) or by WHAT it changes (review keys/counts, attack rounds, admission/certification, denominators/universe, decisions, skipping or loosening a gate), matched in target and action. TIER_0 only for: state/BOTTLENECKS.md, state/BOTTLENECKS.json, state/PROGRESS.md, state/PROGRESS.json. Full list in BOTTLENECKS.json (tier2Fence.paths).
 
-Tightening candidates (anti-loosening: bounds only tighten): depth_batches_per_day 0 -> 1.8; findings_per_batch_critical 3 -> 1.881; findings_per_batch_major 15 -> 12.419; findings_per_batch_moderate 30 -> 24.827; hours_first_review_to_ledger_p50 6 -> 2.607; hours_first_review_to_ledger_p95 48 -> 34.76; lean_dossiers_per_day 0 -> 13.239; recorder_stops_per_batch 1 -> 0.154; review_rounds_per_batch_max 5 -> 4.4; revisions_per_batch_p50 6 -> 4.4; test_hermeticity_fixes_per_week 3 -> 1.848.
+Tightening candidates (anti-loosening: bounds only tighten): depth_batches_per_day 0 -> 1.8; findings_per_batch_critical 3 -> 1.881; findings_per_batch_major 15 -> 12.419; findings_per_batch_moderate 30 -> 24.827; hours_first_review_to_ledger_p50 6 -> 2.607; hours_first_review_to_ledger_p95 48 -> 34.76; lean_dossiers_per_day 0 -> 7.326; recorder_stops_per_batch 1 -> 0.154; review_rounds_per_batch_max 5 -> 4.4; revisions_per_batch_p50 6 -> 4.4; test_hermeticity_fixes_per_week 3 -> 1.837.
 
 ## Top 5 recurring defect patterns
 
@@ -139,7 +139,7 @@ Process friction in review notes: STALE_CONTROLS_FIXTURES 5 notes (D307).
 
 ## Lean pipeline (author -> lean_check -> review -> record)
 
-1,830 lean certificates (921 superseding revisions); 2,475 reviews, 345 HOLD (0.189 holds per certificate). Top hold patterns: UNCLASSIFIED 1328, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
+1,834 lean certificates (921 superseding revisions); 2,475 reviews, 345 HOLD (0.188 holds per certificate). Top hold patterns: UNCLASSIFIED 1328, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
 
 ## Alias pipeline (map -> review rounds -> record)
 
@@ -162,13 +162,13 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
 | Claude | claude | active | 639 | 2076 | 134 | 2027 | 763 |
-| Claude-Gauss | claude | active | 0 | 4 | 0 | 4 | 8 |
+| Claude-Gauss | claude | active | 0 | 8 | 0 | 4 | 12 |
 | Claude-w1 | claude | active | 2 | 2 | 0 | 0 | 4 |
-| Claude-w2 | claude | active | 1 | 0 | 0 | 2 | 3 |
-| Claude-w3 | claude | active | 1 | 2 | 0 | 2 | 5 |
+| Claude-w2 | claude | active | 3 | 0 | 0 | 2 | 5 |
+| Claude-w3 | claude | active | 1 | 2 | 0 | 6 | 9 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 8 open, 0 stale (expired, free to take over), 830 done, 1 released, 2 takeovers.
-Queue depth: 463 units (463 ready, 0 waiting, 0 owner-blocked); 184 global labels still to author; 0 global labels not on the branch; WIP cap 10 (370 open batches). Next: G013-LEAN-RECORD, G007-LEAN-RECORD, G008-LEAN-RECORD, G009-LEAN-RECORD, G010-LEAN-RECORD.
+Queue depth: 461 units (461 ready, 0 waiting, 0 owner-blocked); 184 global labels still to author; 0 global labels not on the branch; WIP cap 10 (368 open batches). Next: G013-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, G001-LEAN-REVIEW-R2, G003-LEAN-REVIEW-R1.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.
