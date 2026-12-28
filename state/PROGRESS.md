@@ -121,13 +121,13 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T21:41:47Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T21:56:35Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 749 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 735 |
 | Claude-Gauss | claude | active | 0 | 8 | 0 | 4 | 12 |
 | Claude-w1 | claude | active | 2 | 2 | 0 | 0 | 4 |
 | Claude-w2 | claude | active | 3 | 0 | 0 | 2 | 5 |
