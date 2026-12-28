@@ -12,7 +12,7 @@
     "wiredRuntimeAppOrPkg": 312,
     "ciOrScriptEnforced": 36,
     "paperGreenViolations": 0,
-    "tenantScopedModels": 346,
+    "tenantScopedModels": 352,
     "ccaEnginesProven": 15
   },
   "v1Programme": {
@@ -117,8 +117,8 @@
       "priority": "P1",
       "domain": "Routes & Billing",
       "metric": "routes.parity_absent",
-      "liveValue": 6,
-      "ceiling": 6,
+      "liveValue": 0,
+      "ceiling": 0,
       "target": 0,
       "note": "Client routes lacking backend parity"
     },
@@ -162,10 +162,10 @@
       "priority": "P1",
       "domain": "Monoliths",
       "metric": "monoliths.server_over_1000L",
-      "liveValue": 61,
-      "ceiling": 61,
+      "liveValue": 60,
+      "ceiling": 60,
       "target": 0,
-      "note": "Server prod files >1,000L (17 >2,000L; 303 >500L)"
+      "note": "Server prod files >1,000L (17 >2,000L; 311 >500L)"
     },
     {
       "priority": "P1",
@@ -174,7 +174,7 @@
       "liveValue": 20,
       "ceiling": 20,
       "target": 0,
-      "note": "Web prod files >1,000L (197 >500L)"
+      "note": "Web prod files >1,000L (219 >500L)"
     },
     {
       "priority": "P1",
@@ -207,8 +207,8 @@
       "priority": "P2",
       "domain": "Typing & Lint",
       "metric": "lint.server_max_warnings",
-      "liveValue": 3343,
-      "ceiling": 3343,
+      "liveValue": 2068,
+      "ceiling": 2068,
       "target": 0,
       "note": "Server prod ESLint warning ceiling (0 errors)"
     },
@@ -252,9 +252,9 @@
   "nextActions": [
     "Merge green CLEAN PRs waiting on human approval (D-239/D-240), starting with Self-Governing Code Engines (SE-01..SE-09), Executable Constitution (#960), and Ultimate Harness (UH-01..UH-09).",
     "Seal un-ratcheted DAG & lint slack immediately (live SCC=39 vs ceiling 48; live forwardRefs=160 vs ceiling 217).",
-    "Burn down P1 trpc.broken_ctx_business (10 -> 0) and routes.parity_absent (6 -> 0).",
-    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (39 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (61 server / 20 web).",
+    "Burn down P1 trpc.broken_ctx_business (10 -> 0) and routes.parity_absent (0 -> 0).",
+    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (39 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (60 server / 20 web).",
     "Replace fixed E2E waitForTimeout (27) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "26797bf29b64ff5aeca17007afd319aa2a9e4f8390fc625800a6e7174ba6a051"
+  "contentSha256": "15eeb76e99eb666099b64499af6d2b039dfb26e948a53f5ccb1770226f8daec0"
 }
