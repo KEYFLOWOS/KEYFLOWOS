@@ -1955,6 +1955,11 @@
       "prefix": "v72j_",
       "owner": "apps/server/test/key-undo-durable.integration.test.ts",
       "packet": "V1-72 (RR-UNDO-DURABLE)"
+    },
+    {
+      "prefix": "v72o_",
+      "owner": "apps/server/test/integrity-watch.integration.test.ts",
+      "packet": "V1-72 (RR-INTEGRITY-WATCH)"
     }
   ],
   "pendingRenames": [],
@@ -1982,6 +1987,10 @@
     {
       "file": "apps/server/test/keyflow-dev-auth.integration.test.ts",
       "reason": "Spawns main.ts with KEYFLOW_DEV_AUTH_BYPASS set and asserts the boot guard exits; touches no rows."
+    },
+    {
+      "file": "apps/server/test/llm-admission.integration.test.ts",
+      "reason": "Exercises LlmAdmissionController and ModelGatewayService against real Redis keys (cleaned up via DEL); touches no Postgres database rows."
     },
     {
       "file": "apps/server/test/schema-sync-path.integration.test.ts",

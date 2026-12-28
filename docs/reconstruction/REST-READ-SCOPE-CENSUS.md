@@ -656,7 +656,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `DeviceController.listIntakes` | GET | `/api/device/businesses/:businessId/intakes` | open | follow-up: `operations:read` (membership-only read; no enforced module scope) |
 | `DeviceController.listVoiceSessions` | GET | `/api/device/businesses/:businessId/voice-sessions` | open | follow-up: `operations:read` (membership-only read; no enforced module scope) |
 
-### `modules/diagnostics/diagnostics.controller.ts` (7)
+### `modules/diagnostics/diagnostics.controller.ts` (8)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -666,6 +666,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `DiagnosticsController.getSecuritySignals` | GET | `/api/diagnostics/security-signals` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `DiagnosticsController.infrastructure` | GET | `/api/diagnostics/infrastructure` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `DiagnosticsController.integrations` | GET | `/api/diagnostics/integrations` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+| `DiagnosticsController.integrity` | GET | `/api/diagnostics/integrity` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `DiagnosticsController.modules` | GET | `/api/diagnostics/modules` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 
 ### `modules/diagnostics/system-map.controller.ts` (4)

@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Param, Query, ForbiddenException, Req, Inject, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Param, Query, ForbiddenException, Req, Inject, Optional, ServiceUnavailableException, UseGuards } from '@nestjs/common';
 import { errorRegistry } from '../../core/observability/error-registry';
 import { securitySignals } from '../../core/observability/security-signals';
 import { DiagnosticsService } from './diagnostics.service';
+import { IntegrityWatchService } from './integrity-watch.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { AdminGuard, isAdminSignIn, type AdminRequestLike } from '../../core/auth/admin.guard';
 import { Request } from 'express';
@@ -15,7 +16,10 @@ import { Request } from 'express';
 @Controller('api/diagnostics')
 @UseGuards(AuthGuard, AdminGuard)
 export class DiagnosticsController {
-  constructor(@Inject(DiagnosticsService) private readonly diagnosticsService: DiagnosticsService) {}
+  constructor(
+    @Inject(DiagnosticsService) private readonly diagnosticsService: DiagnosticsService,
+    @Optional() @Inject(IntegrityWatchService) private readonly integrityWatch?: IntegrityWatchService,
+  ) {}
 
   private assertSuperAdmin(req: Request) {
     const r = req as unknown as AdminRequestLike;
@@ -94,5 +98,14 @@ export class DiagnosticsController {
       };
     }
     return result;
+  }
+
+  @Get('integrity')
+  integrity(@Req() req: Request) {
+    this.assertSuperAdmin(req);
+    if (!this.integrityWatch) {
+      throw new ServiceUnavailableException('Integrity watch service unavailable');
+    }
+    return this.integrityWatch.runIntegrityWatch();
   }
 }
