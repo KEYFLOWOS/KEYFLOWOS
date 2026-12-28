@@ -341,15 +341,15 @@
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 201,
-   "globalsNotOnBranch": 719,
+   "globalsNotOnBranch": 667,
    "wipCap": 10,
-   "openBatches": 5,
+   "openBatches": 31,
    "next": [
     "G012-LEAN-RECORD",
     "G011-LEAN-REVIEW-R1",
-    "G013-LEAN-REVIEW-R1",
     "G002-LEAN-REVIEW-R1",
-    "G001-LEAN-REPAIR-R2"
+    "IG001-INGEST-REVIEW-R1",
+    "IG002-INGEST-REVIEW-R1"
    ]
   }
  },
@@ -3583,9 +3583,9 @@
   ],
   "certificates": 1822,
   "supersedingRevisions": 921,
-  "reviews": 2448,
-  "holdReviews": 340,
-  "passReviews": 2094,
+  "reviews": 2450,
+  "holdReviews": 341,
+  "passReviews": 2095,
   "holdsPerCertificate": 0.187,
   "certificatesPerDay": {
    "2026-12-12": 306,
@@ -3599,7 +3599,7 @@
    "2026-12-22": 129
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1315,
+   "UNCLASSIFIED": 1319,
    "KL_HONESTY": 126,
    "SETUP_PRESTATE": 89,
    "REPEAT_DECISION": 40,

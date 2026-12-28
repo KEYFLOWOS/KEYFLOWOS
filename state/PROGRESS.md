@@ -36,8 +36,8 @@ Sum of kinds 2,006 (NOT a coverage figure) = any coverage 1,465 + 541 job-kind p
 | Global: covered | 469 / 1,195 (39.25%) | distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias |
 | Global: needsDossierUncovered | 7 / 1,195 (0.59%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
 | Global: needsReview | 0 / 1,195 (0.00%) | labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed) |
-| Global: otherOnBranchUncovered | 0 / 1,195 (0.00%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
-| Global: notYetOnBranch | 719 / 1,195 (60.17%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet |
+| Global: otherOnBranchUncovered | 52 / 1,195 (4.35%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
+| Global: notYetOnBranch | 667 / 1,195 (55.82%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet |
 
 The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise).
 
@@ -134,6 +134,6 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 31 open, 0 stale (expired, free to take over), 6 done, 0 released, 0 takeovers.
-Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 201 global labels still to author; 719 global labels not on the branch; WIP cap 10 (5 open batches). Next: G012-LEAN-RECORD, G011-LEAN-REVIEW-R1, G013-LEAN-REVIEW-R1, G002-LEAN-REVIEW-R1, G001-LEAN-REPAIR-R2.
+Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 201 global labels still to author; 667 global labels not on the branch; WIP cap 10 (31 open batches). Next: G012-LEAN-RECORD, G011-LEAN-REVIEW-R1, G002-LEAN-REVIEW-R1, IG001-INGEST-REVIEW-R1, IG002-INGEST-REVIEW-R1.
 
 Checks: OK

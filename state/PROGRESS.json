@@ -146,18 +146,18 @@
     "definition": "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)"
    },
    "otherOnBranchUncovered": {
-    "value": 0,
+    "value": 52,
     "denominator": 1195,
-    "percent": 0.0,
+    "percent": 4.3515,
     "definition": "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)"
    },
    "notYetOnBranch": {
-    "value": 719,
+    "value": 667,
     "denominator": 1195,
-    "percent": 60.1674,
+    "percent": 55.8159,
     "definition": "1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet",
     "globalsJsonLabels": 473,
-    "ingestRecordLabels": 0,
+    "ingestRecordLabels": 52,
     "coveredIdsNotInGlobalsJson": 3
    }
   },
@@ -8374,15 +8374,15 @@
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 201,
-   "globalsNotOnBranch": 719,
+   "globalsNotOnBranch": 667,
    "wipCap": 10,
-   "openBatches": 5,
+   "openBatches": 31,
    "next": [
     "G012-LEAN-RECORD",
     "G011-LEAN-REVIEW-R1",
-    "G013-LEAN-REVIEW-R1",
     "G002-LEAN-REVIEW-R1",
-    "G001-LEAN-REPAIR-R2"
+    "IG001-INGEST-REVIEW-R1",
+    "IG002-INGEST-REVIEW-R1"
    ]
   }
  },
