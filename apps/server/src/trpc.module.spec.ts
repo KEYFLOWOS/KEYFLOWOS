@@ -250,7 +250,7 @@ describe('tRPC ctx.business middleware — fail-closed Membership resolution (tr
   it('leaves req.business undefined when the authenticated caller holds no Membership row', async () => {
     const { resolveTrpcBusinessContext } = await import('./trpc.module');
     const findFirst = vi.fn(async () => null);
-    const req = {
+    const req: { user: { id: string }; headers: Record<string, string>; business?: { id: string; role: string } } = {
       user: { id: 'outsider_1' },
       headers: { 'x-business-id': 'biz_target', 'x-business-role': 'OWNER' },
     };
@@ -275,7 +275,7 @@ describe('tRPC ctx.business middleware — fail-closed Membership resolution (tr
         findFirst: vi.fn(async () => ({ id: 'biz_42', members: [{ role: 'ADMIN' }] })),
       },
     };
-    const reqOk = {
+    const reqOk: { user: { id: string }; headers: Record<string, string>; business?: { id: string; role: string } } = {
       user: { id: 'user_admin' },
       headers: { 'x-business-id': 'biz_42', 'x-business-role': 'OWNER' },
     };
