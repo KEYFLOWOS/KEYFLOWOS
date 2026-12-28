@@ -120,7 +120,7 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T03:27:27Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T03:41:23Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -133,7 +133,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
-Leases: 4 open, 0 stale (expired, free to take over), 0 done, 0 released, 0 takeovers.
+Leases: 3 open, 0 stale (expired, free to take over), 1 done, 0 released, 0 takeovers.
 Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 205 global labels still to author; 719 global labels not on the branch; WIP cap 10 (3 open batches). Next: G011-LEAN-REVIEW-R1, G012-LEAN-REVIEW-R1, G013-LEAN-REVIEW-R1, G001-LEAN-AUTHOR, G002-LEAN-AUTHOR.
 
 Checks: OK
