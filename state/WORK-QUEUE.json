@@ -6629,7 +6629,7 @@
    "queuePosition": 216
   },
   {
-   "id": "G013-LEAN-REVIEW-R2",
+   "id": "G013-LEAN-REVIEW-R2-REDO2",
    "class": "lean-global",
    "kind": "lean",
    "role": "REVIEW",
@@ -6647,16 +6647,17 @@
    "dependsOn": [
     "G013-LEAN-REPAIR-R2"
    ],
-   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
+   "why": "READY hand-off waiting for its independent review (same reviewer as round 1) (re-issued: G013-LEAN-REVIEW-R2 was released --done by Claude-Gauss at 2026-12-28T05:51:06Z but its result is not on the branch; resume from its hand-off)",
    "eligibility": {
     "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
     "claudeOnly": true
    },
+   "reissueOf": "G013-LEAN-REVIEW-R2",
    "rank": [
     1,
     1,
     3,
-    "G013-LEAN-REVIEW-R2"
+    "G013-LEAN-REVIEW-R2-REDO2"
    ],
    "queuePosition": 217
   },
