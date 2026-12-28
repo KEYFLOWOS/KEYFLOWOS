@@ -9399,9 +9399,7 @@
   {
    "batch": "G002",
    "status": "independent",
-   "unitsNow": [
-    "G002-LEAN-RECORD"
-   ],
+   "unitsNow": [],
    "voidReviews": [],
    "voidLeaseHolds": []
   },
