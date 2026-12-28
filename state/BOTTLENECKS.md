@@ -155,7 +155,7 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T16:48:17Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T16:48:34Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -168,8 +168,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
-Leases: 0 open, 3 stale (expired, free to take over), 817 done, 1 released, 0 takeovers.
-- STALE G002-LEAN-AUTHOR (last holder Claude-w1, expired 2026-12-28T08:20:11Z)
+Leases: 0 open, 2 stale (expired, free to take over), 818 done, 1 released, 0 takeovers.
 - STALE G012-LEAN-RECORD (last holder Claude-w2, expired 2026-12-28T06:45:25Z)
 - STALE SEQ-CL (last holder Claude-w2, expired 2026-12-28T06:45:17Z)
 Queue depth: 467 units (466 ready, 0 waiting, 1 owner-blocked); 183 global labels still to author; 0 global labels not on the branch; WIP cap 10 (374 open batches). Next: G011-LEAN-RECORD, G012-LEAN-RECORD, G002-LEAN-RECORD, G001-LEAN-REVIEW-R2, G013-LEAN-REVIEW-R2-REDO2.
