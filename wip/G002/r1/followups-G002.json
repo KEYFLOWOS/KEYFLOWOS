@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G002",
+ "rows": [
+  {
+   "id": "FU-ATLAS-INSOLVENCY-CASE",
+   "title": "Insolvency case file: no reachable v1 page holds a case (estate) with its debtor, creditors, claims (claimed and admitted amounts, priority), an asset schedule and an agreed payment plan; the estate's own money is client money and waits on OQ-ALA-R9 (docs/reconstruction/WORK-LEDGER.json:9536-9540)",
+   "lane": "server",
+   "size": "L",
+   "priority": "P3",
+   "source": "G002 lean global-label dossiers (LC-D52a, LC-D69a), author session w1-s1/author-G002 (Claude-w1, claude-opus-5-5), 2026-12-28; draft only, not in WORK-LEDGER; PW-DISC-55874adc561dbc71 (Bankruptcy administrator) rows 3788, LS-12918, LS-18941",
+   "note": "case, creditor claims, dividends; the estate account only after an owner ruling on OQ-ALA-R9; may belong inside L037 FU-ATLAS-LEGAL-PRACTICE-SCOPE as a matter type",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

@@ -13,10 +13,53 @@
  "expiresUtc": "2026-12-28T08:20:11Z",
  "ttlMin": 240,
  "handoff": {
-  "branchPaths": [],
-  "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "branchPaths": [
+   {
+    "path": "wip/G002/r1/HANDOFF.json",
+    "sha256AtHandoff": "3d060110e47e40e528328d043a2c54a67561659fa2863700b4144f9bcfc209df"
+   },
+   {
+    "path": "wip/G002/r1/LEAN-PW-DISC-55874adc561dbc71-G002r1-receipt.json",
+    "sha256AtHandoff": "fe4ef4c7f0cf041e8192299554734afcf8c028d7f99c7bc7755aa2e2f7adf921"
+   },
+   {
+    "path": "wip/G002/r1/LEAN-PW-DISC-55874adc561dbc71-G002r1.json",
+    "sha256AtHandoff": "12692d4ab392bb4dab198650afc334fe0f0294b967a71644f6f8354dabae6d49"
+   },
+   {
+    "path": "wip/G002/r1/LEAN-PW-DISC-a1dc033551e335b8-G002r1-receipt.json",
+    "sha256AtHandoff": "bd9c77819dbaaf8525163ea71f42bfdfad605208f1ec3a44759e50d715ddb440"
+   },
+   {
+    "path": "wip/G002/r1/LEAN-PW-DISC-a1dc033551e335b8-G002r1.json",
+    "sha256AtHandoff": "e55d044d4a7200d1610af548a08db1417797d2c5da85d0728cc111015232226e"
+   },
+   {
+    "path": "wip/G002/r1/followups-G002-receipt.json",
+    "sha256AtHandoff": "c0b33cd992bfaf2d7a8dace1a39203dc8c60f9ed2fa3a77e4cf9cd22722f30d0"
+   },
+   {
+    "path": "wip/G002/r1/followups-G002.json",
+    "sha256AtHandoff": "cef7dd0a50156835f02dd81c06796dcd10748343b42c0c3b8766564aae5af868"
+   }
+  ],
+  "driveFiles": [
+   {
+    "name": "LEAN-PW-DISC-a1dc033551e335b8-G002r1.json",
+    "driveId": "1CsO9Jl8KOcflFrKubjqPAOWqxcCKEAOe",
+    "receiptSha256": "bd9c77819dbaaf8525163ea71f42bfdfad605208f1ec3a44759e50d715ddb440"
+   },
+   {
+    "name": "LEAN-PW-DISC-55874adc561dbc71-G002r1.json",
+    "driveId": "1L57ZYLJtX9lmsbW5gfymIirRvZXcvKeI",
+    "receiptSha256": "fe4ef4c7f0cf041e8192299554734afcf8c028d7f99c7bc7755aa2e2f7adf921"
+   }
+  ],
+  "driveFolder": "Claude/w1/",
+  "note": "READY: 2 LEAN_OK dossiers + followups",
+  "atUtc": "2026-12-28T04:25:50Z",
+  "by": "Claude-w1",
+  "token": 1
  },
  "history": [],
  "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."

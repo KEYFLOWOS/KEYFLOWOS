@@ -8,6 +8,7 @@
   "value": 10,
   "openBatches": [
    "G001",
+   "G002",
    "G011",
    "G012",
    "G013"
@@ -23,16 +24,16 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 1,
-    "REVIEW": 2,
+    "REVIEW": 3,
     "REPAIR": 1,
-    "AUTHOR": 102,
+    "AUTHOR": 101,
     "INGEST": 360
    },
    "OWNER_BLOCKED": {
     "ALIAS": 1
    }
   },
-  "remainingLabels": 203,
+  "remainingLabels": 201,
   "globalsNotOnBranch": 719
  },
  "units": [
@@ -132,6 +133,38 @@
    "queuePosition": 3
   },
   {
+   "id": "G002-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G002",
+   "ids": [
+    "PW-DISC-a1dc033551e335b8",
+    "PW-DISC-55874adc561dbc71"
+   ],
+   "titles": [
+    "General insurance agent",
+    "Bankruptcy administrator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G002-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    4,
+    "G002-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 4
+  },
+  {
    "id": "G001-LEAN-REPAIR-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -159,35 +192,6 @@
     1,
     0,
     "G001-LEAN-REPAIR-R2"
-   ],
-   "queuePosition": 4
-  },
-  {
-   "id": "G002-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G002",
-   "ids": [
-    "PW-DISC-a1dc033551e335b8",
-    "PW-DISC-55874adc561dbc71"
-   ],
-   "titles": [
-    "General insurance agent",
-    "Bankruptcy administrator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    4,
-    "G002-LEAN-AUTHOR"
    ],
    "queuePosition": 5
   },
