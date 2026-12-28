@@ -1,0 +1,310 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G013",
+ "revisionNo": "r1",
+ "authorSession": "w1-s1/author-G013",
+ "authorWorker": "Claude-w1",
+ "authorModel": "claude-opus-5-5",
+ "decision": "LC-D52a (authoring/LEAN_BRIEF.md); LC-D69a/LC-D69g global labels (scope/CL-GLOBAL-TITLES-D69-r5.json); LC-D72 work queue unit G013-LEAN-AUTHOR",
+ "occupationId": "PW-DISC-5a8cd4e2daa52e61",
+ "title": "Nurse educator",
+ "globalLabel": {
+  "id": "PW-DISC-5a8cd4e2daa52e61",
+  "title": "Nurse educator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:172 (sha256 d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa), method NEEDS_DOSSIER, aliasRefused LC-D69g R2_PATTERN_RULE"
+ },
+ "anchorOnetCodes": [
+  "25-1072.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 33.5,
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:172 (relevanceTier C, relevanceScore 33.5, sector 'Medicine, doctor and dental offices')"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (db_31_0_csv.zip sha256 55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd, verified by tools/fetch_onet31.sh); row numbers are 1-based file lines including the header",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1, read only; every path:line below is on that commit"
+ },
+ "scopeStatement": "The label names no education level or setting. O*NET reports 'Nurse Educator' as a title of the anchor 25-1072.00 Nursing Instructors and Teachers, Postsecondary (job_titles.csv:12111; sample_of_reported_titles.csv:2544) and also of 21-1091.00 Health Education Specialists ('Nurse Educator', 'Clinical Nurse Educator', job_titles.csv:10542, 10515). In the label's sector (doctor and dental offices, clinics) the educator also trains the employer's own nursing staff, so two label-specific duties are taken verbatim from 21-1091.00, the occupation under which O*NET lists the clinical nurse educator title.",
+ "coreDuties": [
+  {
+   "id": "6127",
+   "anchor": "25-1072.00",
+   "duty": "Evaluate and grade students' class work, laboratory and clinic work, assignments, and papers.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:6357",
+    "task_ratings.csv:55476"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6130",
+   "anchor": "25-1072.00",
+   "duty": "Assess clinical education needs and patient and client teaching needs using a variety of methods.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:6360",
+    "task_ratings.csv:55503"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6145",
+   "anchor": "25-1072.00",
+   "duty": "Demonstrate patient care in clinical units of hospitals.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:6364",
+    "task_ratings.csv:55539"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6129",
+   "anchor": "25-1072.00",
+   "duty": "Plan, evaluate, and revise curricula, course content, course materials, and methods of instruction.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:6366",
+    "task_ratings.csv:55557"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "6133",
+   "anchor": "25-1072.00",
+   "duty": "Maintain student attendance records, grades, and other required records.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:6367",
+    "task_ratings.csv:55566"
+   ],
+   "mechanism": "M01"
+  },
+  {
+   "id": "LS-20237",
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1091.00 Health Education Specialists, Task ID 20237 (task_statements.csv:5630, IM 3.38 task_ratings.csv:48933); O*NET lists 'Clinical Nurse Educator' and 'Nurse Educator' as titles of 21-1091.00 (job_titles.csv:10515, 10542)",
+   "duty": "Design and administer training programs for new employees and continuing education for existing employees.",
+   "taskType": "Core",
+   "importance": 3.38,
+   "rows": [
+    "task_statements.csv:5630",
+    "task_ratings.csv:48933",
+    "job_titles.csv:10515"
+   ],
+   "mechanism": "M12"
+  },
+  {
+   "id": "LS-9216",
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1091.00 Health Education Specialists, Task ID 9216 (task_statements.csv:5619, IM 4.04 task_ratings.csv:48834); titles as for LS-20237 (job_titles.csv:10515, 10542)",
+   "duty": "Document activities and record information, such as the numbers of applications completed, presentations conducted, and persons assisted.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:5619",
+    "task_ratings.csv:48834",
+    "job_titles.csv:10542"
+   ],
+   "mechanism": "M01"
+  }
+ ],
+ "coreDutiesSelectionNote": "Five anchored tasks: the five highest-importance Core tasks of 25-1072.00 that are not generic to every postsecondary teacher (6127, 6130, 6145, 6129) plus the record-keeping task 6133, the one a reachable page touches; two label-specific tasks from 21-1091.00 for staff training and activity records. Statements copied byte for byte (lean_check --onet). Mechanisms M12 (human skilled act) and M01 (record keeping) are author judgement.",
+ "tools": [
+  {
+   "category": "Computer based training software",
+   "example": "Blackboard Learn",
+   "row": "software_skills.csv (25-1072.00, Element 2.E.8.b)"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Desire2Learn LMS software",
+   "row": "software_skills.csv (25-1072.00, Element 2.E.8.b)"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Collaborative editing software",
+   "row": "software_skills.csv (25-1072.00, Element 2.E.4.d)"
+  }
+ ],
+ "records": [
+  {
+   "name": "Learner (student or staff nurse in training) held as a contact",
+   "fields": [
+    "name, phone, email",
+    "programme or orientation cohort (Select custom field)",
+    "course grade or competency sign-off (Number/Text/Select custom field, one current value)",
+    "dated notes of progress and absences"
+   ],
+   "basis": "tasks 6133, 6127, LS-20237; held in CRM: a learner can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) with dated contact notes of up to 10,000 characters at crm write (crm.controller.ts:1054-1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that record their author (ContactNote.authorId, packages/db/prisma/schema.prisma:3301), and business-defined custom fields of nine types incl. Text, Number, Date and Select (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3-13) defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, schema.prisma:2744)"
+  },
+  {
+   "name": "Teaching session or in-service class",
+   "fields": [
+    "title",
+    "date and time",
+    "description (topic, register typed in)",
+    "status"
+   ],
+   "basis": "tasks LS-9216, LS-20237; a session can be a calendar event created at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:448-450; CalendarEvent title, description, start and end, status, schema.prisma:3047-3070)"
+  },
+  {
+   "name": "Training activity tally",
+   "fields": [
+    "period",
+    "sessions held",
+    "persons trained"
+   ],
+   "basis": "task LS-9216; not held as a record of its own (author judgement of the fields)"
+  }
+ ],
+ "journey": [
+  {
+   "step": 1,
+   "duty": "6130",
+   "text": "Assess what the clinic's nurses (or the students) need to learn."
+  },
+  {
+   "step": 2,
+   "duty": "LS-20237",
+   "text": "Design an orientation or continuing-education programme for new and existing staff.",
+   "decision": {
+    "question": "Is the learner a new hire or existing staff?",
+    "branches": [
+     "new hire: orientation programme",
+     "existing staff: continuing-education session"
+    ]
+   }
+  },
+  {
+   "step": 3,
+   "duty": "6129",
+   "text": "Plan and revise the course content and methods."
+  },
+  {
+   "step": 4,
+   "duty": "6145",
+   "text": "Demonstrate patient care on the unit (clinical; nothing recorded in KEYFLOW)."
+  },
+  {
+   "step": 5,
+   "duty": "6127",
+   "text": "Evaluate the learner's work.",
+   "decision": {
+    "question": "Does the learner meet the standard?",
+    "branches": [
+     "yes: record the sign-off",
+     "no: schedule remediation and reassess"
+    ]
+   }
+  },
+  {
+   "step": 6,
+   "duty": "6133",
+   "text": "Keep attendance and grades."
+  },
+  {
+   "step": 7,
+   "duty": "LS-9216",
+   "text": "Record sessions held and persons trained."
+  }
+ ],
+ "journeyNote": "Order and decisions are author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a nurse educator must hold current nursing registration (and with which body) and whether a training programme must be approved was not checked against a primary instrument in this session; nothing is stated as fact."
+ },
+ "productGaps": [
+  {
+   "duty": "6127",
+   "status": "missing",
+   "product": "Evaluating and grading is assessing, missing under the rating rule; a grade can be typed into a custom field (rated on 6133). Same status as the certified anchor row 6127 in LEAN-25-1072.00-L291.",
+   "followUp": "Referenced, not drafted: results per learner and course are part of FU-ATLAS-STUDENT-RECORD (lean-L068 follow-ups, amended in L239 and L291)."
+  },
+  {
+   "duty": "6130",
+   "status": "missing",
+   "product": "Assessing clinical education and patient-teaching needs is a judging act; no page assesses needs. Same status as anchor row 6130 (L291).",
+   "followUp": "Not drafted: a needs-assessment survey per staff group would be a new capability (author judgement); the hidden Team performance module (v1-modules.ts:535-549) does not count."
+  },
+  {
+   "duty": "6145",
+   "status": "missing",
+   "product": "Demonstrating patient care is a clinical act and nothing clinical enters KEYFLOW. No clinical datum goes into a KEYFLOW record: by owner ruling D-395 a healthcare business keeps contact details and relevant notes only (docs/reconstruction/BUILD-MAP-001.md:1400), KEYFLOWOS never becomes a second medical record (D-396, BUILD-MAP-001.md:1401), and service names that leave the business stay neutral until OQ-ALB-01 is ruled (docs/reconstruction/WORK-LEDGER.json:9545-9549).",
+   "followUp": "None: out of product scope by D-395/D-396."
+  },
+  {
+   "duty": "6129",
+   "status": "missing",
+   "product": "Planning and revising curricula is a judging and writing act; the document generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237, feature 'document-generate') and D-381 puts healthcare businesses live with AI off (docs/reconstruction/BUILD-MAP-001.md:1386), so it does not count for a healthcare role. Same status as anchor row 6129 (L291).",
+   "followUp": "Referenced: a course and curriculum record is part of FU-ATLAS-STUDENT-RECORD."
+  },
+  {
+   "duty": "6133",
+   "status": "partial",
+   "product": "Keeping attendance and grades is record keeping a reachable page does in part: a learner can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) with dated contact notes of up to 10,000 characters at crm write (crm.controller.ts:1054-1056; apps/server/src/modules/crm/dto/create-note.dto.ts:6) that record their author (ContactNote.authorId, packages/db/prisma/schema.prisma:3301), and business-defined custom fields of nine types incl. Text, Number, Date and Select (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3-13) defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, schema.prisma:2744); the day's register can be typed into the description of a session held as a calendar event (calendar.controller.ts:448-450). Not held: a class list per course and a register with present/absent per learner and session. Same status as anchor row 6133 (L291). No clinical datum goes into a KEYFLOW record: by owner ruling D-395 a healthcare business keeps contact details and relevant notes only (docs/reconstruction/BUILD-MAP-001.md:1400), KEYFLOWOS never becomes a second medical record (D-396, BUILD-MAP-001.md:1401), and service names that leave the business stay neutral until OQ-ALB-01 is ruled (docs/reconstruction/WORK-LEDGER.json:9545-9549).",
+   "followUp": "Referenced: class list and per-session register are part of FU-ATLAS-STUDENT-RECORD."
+  },
+  {
+   "duty": "LS-20237",
+   "status": "missing",
+   "product": "Designing and administering staff orientation and continuing education is designing and directing training; no page holds a training programme, an enrolment of staff in it, or a completion per staff member. Around it only: a session can be a calendar event created at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:448-450; CalendarEvent title, description, start and end, status, schema.prisma:3047-3070); the educator can be a StaffMember created at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:540-542; maxHoursPerWeek, skills, schema.prisma:3790-3815) with weekly availability windows (day of week, start and end time, schema.prisma:3861-3872) set at bookings write (bookings.controller.ts:596-597). The Team performance module is hidden (v1-modules.ts:535-549) and Learn is deferred (v1-modules.ts:768-772); neither counts.",
+   "followUp": "DRAFT FU-ATLAS-STAFF-TRAINING-RECORD (wip/G013/r1/followups-G013.json): a training course with required staff roles, and a completion date and expiry per staff member, with a reminder before expiry."
+  },
+  {
+   "duty": "LS-9216",
+   "status": "partial",
+   "product": "Documenting activities and recording counts is record keeping a reachable page does in part: each session held can be a calendar event with its description and status (calendar.controller.ts:448-450; CalendarEvent status, schema.prisma:3047-3070) and each person assisted a contact with a dated note (crm.controller.ts:612-617, 1054-1056). Not held: a count of sessions held and persons trained per period.",
+   "followUp": "Covered by the draft FU-ATLAS-STAFF-TRAINING-RECORD (completions per period)."
+  }
+ ],
+ "productGapsNote": "7 rows: 0 covered, 2 partial (6133, LS-9216), 5 missing. Rating rule (as in the certified anchor dossiers LEAN-25-1072.00-L291 and LEAN-25-1071.00-L364r2): teaching, demonstrating, supervising, assessing, grading, planning curricula and keeping current are skilled or judging acts, missing unless keeping a record, schedule or purchase is itself the duty; a note or event that merely exists around the act does not make a row partial; written teaching text is partial only where a page drafts and keeps it without AI, and the document generator does not count for a healthcare role (the document generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237, feature 'document-generate') and D-381 puts healthcare businesses live with AI off (docs/reconstruction/BUILD-MAP-001.md:1386), so it does not count for a healthcare role). 'covered' means a reachable v1 page does the whole duty. v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES): Events and tickets (v1-modules.ts:222-232), Team performance (:535-549), Fixed assets (:306-312), Procurement and purchase orders (:661-664) and Community, Learn, Marketplace and Keystore (:768-772) are deferred and none makes a row covered or partial.",
+ "roleAccess": [
+  {
+   "role": "Nurse educator (staff)",
+   "module": "crm",
+   "access": "write",
+   "why": "learners as contacts, notes and custom-field grades (crm.controller.ts:612-617, 1054-1056)"
+  },
+  {
+   "role": "Nurse educator (staff)",
+   "module": "bookings",
+   "access": "write",
+   "why": "teaching sessions as calendar events and own availability (calendar.controller.ts:448-450; bookings.controller.ts:596-597)"
+  },
+  {
+   "role": "Nurse educator (staff)",
+   "module": "expenses",
+   "access": "none",
+   "why": "author judgement: purchases go through the practice manager"
+  },
+  {
+   "role": "Nurse educator (staff)",
+   "module": "revenue",
+   "access": "none",
+   "why": "author judgement: no billing duty"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys: apps/server/src/core/authority/module-vocabulary.ts:46-61 (canonical modules) and :72 (levels none|read|write|admin; this schema's 'approve' is not used). Access levels are author judgement.",
+ "approvals": [],
+ "approvalsNote": "No money decision in the selected duties; buying training materials is the practice manager's (author judgement). Purchase approval requests are decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134-135).",
+ "ownedEvents": [],
+ "ownedEventsNote": "No event prefix is claimed: the records used belong to the crm and calendar modules, whose events those modules own.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No primary source cited in this session on whether a Trinidad and Tobago nurse educator must hold nursing registration; none is stated."
+ },
+ "notes": {
+  "siblings": "Anchor 25-1072.00 is certified as LEAN-25-1072.00-L291.json (ledgers/CL-LEAN-20261218-A343-r1.json, payload sha256 8aa8289bd31d6bc79185619ddf4ba808aeed8a763550b71d578a7babee7414a3); its rows 6127, 6130, 6145, 6129, 6133 carry the same statuses as here, re-cited on the current main commit.",
+  "v1Gate": "v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES): Events and tickets (v1-modules.ts:222-232), Team performance (:535-549), Fixed assets (:306-312), Procurement and purchase orders (:661-664) and Community, Learn, Marketplace and Keystore (:768-772) are deferred and none makes a row covered or partial"
+ }
+}

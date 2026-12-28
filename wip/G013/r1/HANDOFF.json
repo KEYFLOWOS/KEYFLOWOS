@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G013-LEAN-AUTHOR",
+ "batch": "G013",
+ "revision": "r1",
+ "role": "AUTHOR",
+ "worker": "Claude-w1",
+ "session": "w1-s1/author-G013",
+ "model": "claude-opus-5-5",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-5a8cd4e2daa52e61",
+   "file": "LEAN-PW-DISC-5a8cd4e2daa52e61-G013r1.json",
+   "sha256": "7e80a18d808661f15c5c4cf989f8605681d3527f99a4698014acd37bcb304670",
+   "branchPath": "wip/G013/r1/LEAN-PW-DISC-5a8cd4e2daa52e61-G013r1.json",
+   "driveId": "1mxtpIKeMzC7gmCUzZUWejdQQTGyOpGWw",
+   "receiptSha256": "4e2c4cc1ef0b3754abd178af24c7cea2ba54a6c03d28d79e5cb5f0684b8501a4",
+   "receiptFile": "wip/G013/r1/LEAN-PW-DISC-5a8cd4e2daa52e61-G013r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-6b0061928be01e88",
+   "file": "LEAN-PW-DISC-6b0061928be01e88-G013r1.json",
+   "sha256": "f163769e02d59db960c6d45121590c5dd97ed2c35b31f008425d0b545eb112a2",
+   "branchPath": "wip/G013/r1/LEAN-PW-DISC-6b0061928be01e88-G013r1.json",
+   "driveId": "1iL3-fLeBWGq448GslIl2LyazGETwbJaZ",
+   "receiptSha256": "f8f6640937916e8cb5e4741e3359deecadcfa00ec9ee888665ec7fa6c2c18d80",
+   "receiptFile": "wip/G013/r1/LEAN-PW-DISC-6b0061928be01e88-G013r1-receipt.json"
+  },
+  {
+   "id": "followups-G013",
+   "file": "followups-G013.json",
+   "sha256": "5ad236fd01a4e24fb0618a3a79929959ded0dd4a2825dcc7591bf92a21d6abcb",
+   "branchPath": "wip/G013/r1/followups-G013.json",
+   "driveId": "1-pNh6clMnAg_u8_u35T7SKzhSgIGhMrf",
+   "receiptSha256": "20abd10ccb6fad11910d59e19c24e3f0b257b30bad6f833d8d8247129d64342f",
+   "receiptFile": "wip/G013/r1/followups-G013-receipt.json"
+  }
+ ],
+ "note": "Both dossiers LEAN_OK (lean_check --onet pinned O*NET 31.0) and LANE_OK. Product cites on KEYFLOWOS origin/main 2dad0e96. Drive folder Claude/w1 (1JPFItrN4TbtIvNl0D9-FjKLRrfvGTlbx), readback byte-exact. Ready for an independent reviewer (not w1-s1/author-G013)."
+}
