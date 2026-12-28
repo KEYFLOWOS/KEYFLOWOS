@@ -1351,8 +1351,7 @@
    "IG359",
    "IG360"
   ],
-  "awaitingReview": [],
-  "held": [
+  "awaitingReview": [
    "IG045",
    "IG069",
    "IG078",
@@ -1391,7 +1390,8 @@
    "IG350",
    "IG352",
    "IG359"
-  ]
+  ],
+  "held": []
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {

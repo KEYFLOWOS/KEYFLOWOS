@@ -261,8 +261,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 200,
-    "REVIEW": 3,
-    "REPAIR": 39,
+    "REVIEW": 41,
+    "REPAIR": 1,
     "AUTHOR": 368
    },
    "OWNER_BLOCKED": {
@@ -6275,6 +6275,1222 @@
    "queuePosition": 203
   },
   {
+   "id": "IG045-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG045",
+   "ids": [
+    "PW-DISC-159b1c6927fa9e1b",
+    "PW-DISC-15d73f5b58690130"
+   ],
+   "titles": [
+    "Marine engine fitter",
+    "Gallery attendant"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG045-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a1",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    44,
+    "IG045-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 204
+  },
+  {
+   "id": "IG069-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG069",
+   "ids": [
+    "PW-DISC-20f2bb468d9b8c53",
+    "PW-DISC-20fc1ff7aa4fd588"
+   ],
+   "titles": [
+    "Consular officer",
+    "Piercing practitioner"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG069-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    68,
+    "IG069-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 205
+  },
+  {
+   "id": "IG078-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG078",
+   "ids": [
+    "PW-DISC-25341065df3117d8",
+    "PW-DISC-2553b476dc17ce8b"
+   ],
+   "titles": [
+    "Well testing technician",
+    "Medical records officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG078-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    77,
+    "IG078-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 206
+  },
+  {
+   "id": "IG093-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG093",
+   "ids": [
+    "PW-DISC-2b92a98aca62e5fa",
+    "PW-DISC-2bbbb6809098d748"
+   ],
+   "titles": [
+    "Cricket groundskeeper",
+    "Quarry operator"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG093-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    92,
+    "IG093-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 207
+  },
+  {
+   "id": "IG113-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG113",
+   "ids": [
+    "PW-DISC-3466721e48846e99",
+    "PW-DISC-34a2d665f2fe9eb8"
+   ],
+   "titles": [
+    "Satellite operations technician",
+    "Insurance policy wording specialist"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG113-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    112,
+    "IG113-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 208
+  },
+  {
+   "id": "IG115-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG115",
+   "ids": [
+    "PW-DISC-3523c25f06643a30",
+    "PW-DISC-35378798300f57ba"
+   ],
+   "titles": [
+    "Board secretary",
+    "Port health control officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG115-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    114,
+    "IG115-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 209
+  },
+  {
+   "id": "IG119-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG119",
+   "ids": [
+    "PW-DISC-372c74ea8827080c",
+    "PW-DISC-3733f7562a293e8b"
+   ],
+   "titles": [
+    "Diplomat",
+    "Grain inspector"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG119-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a2",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    118,
+    "IG119-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 210
+  },
+  {
+   "id": "IG121-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG121",
+   "ids": [
+    "PW-DISC-380738a21c3d8984",
+    "PW-DISC-389bf0ec04903032"
+   ],
+   "titles": [
+    "Safeguarding lead",
+    "Digital accessibility specialist"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG121-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    120,
+    "IG121-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 211
+  },
+  {
+   "id": "IG126-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG126",
+   "ids": [
+    "PW-DISC-3995def37eec9d84",
+    "PW-DISC-3998f8e3d43a1c10"
+   ],
+   "titles": [
+    "Landfill gas technician",
+    "Personal lines broker"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG126-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    125,
+    "IG126-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 212
+  },
+  {
+   "id": "IG140-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG140",
+   "ids": [
+    "PW-DISC-9d6ae646a452dcd4",
+    "PW-DISC-9d72e455cc909850"
+   ],
+   "titles": [
+    "Elevator technician",
+    "Insurance billing specialist"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG140-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    139,
+    "IG140-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 213
+  },
+  {
+   "id": "IG143-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG143",
+   "ids": [
+    "PW-DISC-9e0a9740ba319a75",
+    "PW-DISC-9e1f31ae30ec5504"
+   ],
+   "titles": [
+    "Carbon accounting specialist",
+    "Computational chemist"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG143-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    142,
+    "IG143-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 214
+  },
+  {
+   "id": "IG173-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG173",
+   "ids": [
+    "PW-DISC-af8e65a10138083a",
+    "PW-DISC-b01510af5f34e18a"
+   ],
+   "titles": [
+    "Rocket propulsion engineer",
+    "Solutions architect"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG173-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a3",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    172,
+    "IG173-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 215
+  },
+  {
+   "id": "IG182-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG182",
+   "ids": [
+    "PW-DISC-b54cd284ac537734",
+    "PW-DISC-b5920a3cc11a272e"
+   ],
+   "titles": [
+    "Building acoustics consultant",
+    "Catastrophe modeller"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG182-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    181,
+    "IG182-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 216
+  },
+  {
+   "id": "IG189-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG189",
+   "ids": [
+    "PW-DISC-b9071c11d5c5a030",
+    "PW-DISC-b9b967ad36db03f4"
+   ],
+   "titles": [
+    "Site reliability engineer",
+    "Informal waste picker"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG189-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    188,
+    "IG189-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 217
+  },
+  {
+   "id": "IG190-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG190",
+   "ids": [
+    "PW-DISC-b9fe069decb095de",
+    "PW-DISC-ba049940750031e9"
+   ],
+   "titles": [
+    "Scholarship administrator",
+    "House cleaning supervisor"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG190-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    189,
+    "IG190-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 218
+  },
+  {
+   "id": "IG191-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG191",
+   "ids": [
+    "PW-DISC-ba0ea59617b8a19c",
+    "PW-DISC-ba12e2cd624d227a"
+   ],
+   "titles": [
+    "Firmware developer",
+    "Exam marker"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG191-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    190,
+    "IG191-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 219
+  },
+  {
+   "id": "IG209-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG209",
+   "ids": [
+    "PW-DISC-c1828087d6635a2e",
+    "PW-DISC-c1bebb7b802bea4f"
+   ],
+   "titles": [
+    "Recycling plant operator",
+    "Baggage handler"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG209-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    208,
+    "IG209-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 220
+  },
+  {
+   "id": "IG223-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG223",
+   "ids": [
+    "PW-DISC-c70d32470d106ef0",
+    "PW-DISC-c71885fcd012e23d"
+   ],
+   "titles": [
+    "Quality inspector",
+    "Fixed income trader"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG223-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    222,
+    "IG223-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 221
+  },
+  {
+   "id": "IG225-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG225",
+   "ids": [
+    "PW-DISC-c7fe2a8dbb041ecf",
+    "PW-DISC-c818e18ff0462c2d"
+   ],
+   "titles": [
+    "Platform marketplace trust specialist",
+    "Tax adviser"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG225-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    224,
+    "IG225-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 222
+  },
+  {
+   "id": "IG230-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG230",
+   "ids": [
+    "PW-DISC-ca3cd2d34f1fabd7",
+    "PW-DISC-ca3e888a2e777279"
+   ],
+   "titles": [
+    "Maxi-taxi driver",
+    "Reliability engineer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG230-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a4",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    229,
+    "IG230-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 223
+  },
+  {
+   "id": "IG250-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG250",
+   "ids": [
+    "PW-DISC-d37aafcb40977c74",
+    "PW-DISC-d38eecba405122cf"
+   ],
+   "titles": [
+    "Enterprise resource planning consultant",
+    "Health promotion officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG250-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    249,
+    "IG250-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 224
+  },
+  {
+   "id": "IG255-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG255",
+   "ids": [
+    "PW-DISC-d5700719bae40b0e",
+    "PW-DISC-d5901b3542c0896e"
+   ],
+   "titles": [
+    "University research technician",
+    "Pension actuary"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG255-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    254,
+    "IG255-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 225
+  },
+  {
+   "id": "IG266-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG266",
+   "ids": [
+    "PW-DISC-da38927b6823b7ef",
+    "PW-DISC-da5e056e1dfd83ed"
+   ],
+   "titles": [
+    "Pulmonologist",
+    "Plastics extrusion operator"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG266-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    265,
+    "IG266-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 226
+  },
+  {
+   "id": "IG270-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG270",
+   "ids": [
+    "PW-DISC-db325234331c221b",
+    "PW-DISC-db46c585c45d00e3"
+   ],
+   "titles": [
+    "Pension administrator",
+    "University grants officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG270-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    269,
+    "IG270-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 227
+  },
+  {
+   "id": "IG277-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG277",
+   "ids": [
+    "PW-DISC-dd5564d9bcf7a527",
+    "PW-DISC-ddb05dd96e7071d5"
+   ],
+   "titles": [
+    "Market vendor",
+    "Child protection caseworker"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG277-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    276,
+    "IG277-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 228
+  },
+  {
+   "id": "IG279-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG279",
+   "ids": [
+    "PW-DISC-ddeb717cc849d300",
+    "PW-DISC-de54e0f3d48407d7"
+   ],
+   "titles": [
+    "Mobile developer",
+    "Learning support assistant"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG279-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    278,
+    "IG279-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 229
+  },
+  {
+   "id": "IG282-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG282",
+   "ids": [
+    "PW-DISC-deed445a15dd9588",
+    "PW-DISC-deff6b3b7571fcc5"
+   ],
+   "titles": [
+    "Know-your-customer analyst",
+    "Water treatment laboratory analyst"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG282-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    281,
+    "IG282-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 230
+  },
+  {
+   "id": "IG285-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG285",
+   "ids": [
+    "PW-DISC-dfc18e4492bf6352",
+    "PW-DISC-e074914fbe62f965"
+   ],
+   "titles": [
+    "Derivatives trader",
+    "Warehouse shift supervisor"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG285-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    284,
+    "IG285-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 231
+  },
+  {
+   "id": "IG286-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG286",
+   "ids": [
+    "PW-DISC-e085d5de7640e10d",
+    "PW-DISC-e08bb5eb2f30138e"
+   ],
+   "titles": [
+    "Polling station officer",
+    "Inventory controller"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG286-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    285,
+    "IG286-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 232
+  },
+  {
+   "id": "IG291-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG291",
+   "ids": [
+    "PW-DISC-e1b5f11b3b54f2d3",
+    "PW-DISC-e1d35e547376a84c"
+   ],
+   "titles": [
+    "Ramp agent",
+    "Translation project manager"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG291-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    290,
+    "IG291-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 233
+  },
+  {
+   "id": "IG297-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG297",
+   "ids": [
+    "PW-DISC-e561fbfa2e8b6d8a",
+    "PW-DISC-e589f027b8f74cc7"
+   ],
+   "titles": [
+    "Container terminal planner",
+    "Environmental restoration worker"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG297-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    296,
+    "IG297-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 234
+  },
+  {
+   "id": "IG299-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG299",
+   "ids": [
+    "PW-DISC-e5e32e63ff609e18",
+    "PW-DISC-e657af0d8663338f"
+   ],
+   "titles": [
+    "Community rehabilitation worker",
+    "Clinical instructor"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG299-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a5",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    298,
+    "IG299-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 235
+  },
+  {
+   "id": "IG331-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG331",
+   "ids": [
+    "PW-DISC-f55b6bf8b00dfdc9",
+    "PW-DISC-f5868271c4107271"
+   ],
+   "titles": [
+    "Aviation dispatcher",
+    "Music tutor"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG331-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    330,
+    "IG331-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 236
+  },
+  {
+   "id": "IG333-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG333",
+   "ids": [
+    "PW-DISC-f678b6d215c96528",
+    "PW-DISC-f6b11fb5acdf4776"
+   ],
+   "titles": [
+    "Mas band leader",
+    "Petrochemical plant technician"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG333-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    332,
+    "IG333-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 237
+  },
+  {
+   "id": "IG343-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG343",
+   "ids": [
+    "PW-DISC-f9fde3fed7b8b39b",
+    "PW-DISC-fa0580625e272fbd"
+   ],
+   "titles": [
+    "Medical physicist",
+    "Privacy engineer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG343-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    342,
+    "IG343-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 238
+  },
+  {
+   "id": "IG350-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG350",
+   "ids": [
+    "PW-DISC-fc4963c1aaf33f4a",
+    "PW-DISC-fc5b10778f14a873"
+   ],
+   "titles": [
+    "Environmental remediation technician",
+    "Desalination plant operator"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG350-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    349,
+    "IG350-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 239
+  },
+  {
+   "id": "IG352-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG352",
+   "ids": [
+    "PW-DISC-fce89f77d74a5e88",
+    "PW-DISC-fd6e249d141d3697"
+   ],
+   "titles": [
+    "Seed quality inspector",
+    "Wig maker"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG352-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    351,
+    "IG352-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 240
+  },
+  {
+   "id": "IG359-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG359",
+   "ids": [
+    "PW-DISC-ff98e94493bfda3b",
+    "PW-DISC-ffbbabb7d254c79b"
+   ],
+   "titles": [
+    "Instrument technician",
+    "School finance administrator"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG359-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-review-a6",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    358,
+    "IG359-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 241
+  },
+  {
    "id": "G013-LEAN-REPAIR-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -6302,1184 +7518,6 @@
     1,
     3,
     "G013-LEAN-REPAIR-R2"
-   ],
-   "queuePosition": 204
-  },
-  {
-   "id": "IG045-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG045",
-   "ids": [
-    "PW-DISC-159b1c6927fa9e1b",
-    "PW-DISC-15d73f5b58690130"
-   ],
-   "titles": [
-    "Marine engine fitter",
-    "Gallery attendant"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG045-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    44,
-    "IG045-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 205
-  },
-  {
-   "id": "IG069-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG069",
-   "ids": [
-    "PW-DISC-20f2bb468d9b8c53",
-    "PW-DISC-20fc1ff7aa4fd588"
-   ],
-   "titles": [
-    "Consular officer",
-    "Piercing practitioner"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG069-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    68,
-    "IG069-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 206
-  },
-  {
-   "id": "IG078-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG078",
-   "ids": [
-    "PW-DISC-25341065df3117d8",
-    "PW-DISC-2553b476dc17ce8b"
-   ],
-   "titles": [
-    "Well testing technician",
-    "Medical records officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG078-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    77,
-    "IG078-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 207
-  },
-  {
-   "id": "IG093-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG093",
-   "ids": [
-    "PW-DISC-2b92a98aca62e5fa",
-    "PW-DISC-2bbbb6809098d748"
-   ],
-   "titles": [
-    "Cricket groundskeeper",
-    "Quarry operator"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG093-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    92,
-    "IG093-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 208
-  },
-  {
-   "id": "IG113-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG113",
-   "ids": [
-    "PW-DISC-3466721e48846e99",
-    "PW-DISC-34a2d665f2fe9eb8"
-   ],
-   "titles": [
-    "Satellite operations technician",
-    "Insurance policy wording specialist"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG113-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    112,
-    "IG113-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 209
-  },
-  {
-   "id": "IG115-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG115",
-   "ids": [
-    "PW-DISC-3523c25f06643a30",
-    "PW-DISC-35378798300f57ba"
-   ],
-   "titles": [
-    "Board secretary",
-    "Port health control officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG115-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    114,
-    "IG115-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 210
-  },
-  {
-   "id": "IG119-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG119",
-   "ids": [
-    "PW-DISC-372c74ea8827080c",
-    "PW-DISC-3733f7562a293e8b"
-   ],
-   "titles": [
-    "Diplomat",
-    "Grain inspector"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG119-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    118,
-    "IG119-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 211
-  },
-  {
-   "id": "IG121-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG121",
-   "ids": [
-    "PW-DISC-380738a21c3d8984",
-    "PW-DISC-389bf0ec04903032"
-   ],
-   "titles": [
-    "Safeguarding lead",
-    "Digital accessibility specialist"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG121-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    120,
-    "IG121-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 212
-  },
-  {
-   "id": "IG126-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG126",
-   "ids": [
-    "PW-DISC-3995def37eec9d84",
-    "PW-DISC-3998f8e3d43a1c10"
-   ],
-   "titles": [
-    "Landfill gas technician",
-    "Personal lines broker"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG126-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    125,
-    "IG126-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 213
-  },
-  {
-   "id": "IG140-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG140",
-   "ids": [
-    "PW-DISC-9d6ae646a452dcd4",
-    "PW-DISC-9d72e455cc909850"
-   ],
-   "titles": [
-    "Elevator technician",
-    "Insurance billing specialist"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG140-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    139,
-    "IG140-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 214
-  },
-  {
-   "id": "IG143-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG143",
-   "ids": [
-    "PW-DISC-9e0a9740ba319a75",
-    "PW-DISC-9e1f31ae30ec5504"
-   ],
-   "titles": [
-    "Carbon accounting specialist",
-    "Computational chemist"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG143-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    142,
-    "IG143-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 215
-  },
-  {
-   "id": "IG173-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG173",
-   "ids": [
-    "PW-DISC-af8e65a10138083a",
-    "PW-DISC-b01510af5f34e18a"
-   ],
-   "titles": [
-    "Rocket propulsion engineer",
-    "Solutions architect"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG173-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    172,
-    "IG173-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 216
-  },
-  {
-   "id": "IG182-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG182",
-   "ids": [
-    "PW-DISC-b54cd284ac537734",
-    "PW-DISC-b5920a3cc11a272e"
-   ],
-   "titles": [
-    "Building acoustics consultant",
-    "Catastrophe modeller"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG182-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    181,
-    "IG182-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 217
-  },
-  {
-   "id": "IG189-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG189",
-   "ids": [
-    "PW-DISC-b9071c11d5c5a030",
-    "PW-DISC-b9b967ad36db03f4"
-   ],
-   "titles": [
-    "Site reliability engineer",
-    "Informal waste picker"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG189-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    188,
-    "IG189-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 218
-  },
-  {
-   "id": "IG190-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG190",
-   "ids": [
-    "PW-DISC-b9fe069decb095de",
-    "PW-DISC-ba049940750031e9"
-   ],
-   "titles": [
-    "Scholarship administrator",
-    "House cleaning supervisor"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG190-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    189,
-    "IG190-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 219
-  },
-  {
-   "id": "IG191-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG191",
-   "ids": [
-    "PW-DISC-ba0ea59617b8a19c",
-    "PW-DISC-ba12e2cd624d227a"
-   ],
-   "titles": [
-    "Firmware developer",
-    "Exam marker"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG191-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    190,
-    "IG191-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 220
-  },
-  {
-   "id": "IG209-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG209",
-   "ids": [
-    "PW-DISC-c1828087d6635a2e",
-    "PW-DISC-c1bebb7b802bea4f"
-   ],
-   "titles": [
-    "Recycling plant operator",
-    "Baggage handler"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG209-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    208,
-    "IG209-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 221
-  },
-  {
-   "id": "IG223-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG223",
-   "ids": [
-    "PW-DISC-c70d32470d106ef0",
-    "PW-DISC-c71885fcd012e23d"
-   ],
-   "titles": [
-    "Quality inspector",
-    "Fixed income trader"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG223-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    222,
-    "IG223-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 222
-  },
-  {
-   "id": "IG225-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG225",
-   "ids": [
-    "PW-DISC-c7fe2a8dbb041ecf",
-    "PW-DISC-c818e18ff0462c2d"
-   ],
-   "titles": [
-    "Platform marketplace trust specialist",
-    "Tax adviser"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG225-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    224,
-    "IG225-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 223
-  },
-  {
-   "id": "IG230-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG230",
-   "ids": [
-    "PW-DISC-ca3cd2d34f1fabd7",
-    "PW-DISC-ca3e888a2e777279"
-   ],
-   "titles": [
-    "Maxi-taxi driver",
-    "Reliability engineer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG230-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    229,
-    "IG230-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 224
-  },
-  {
-   "id": "IG250-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG250",
-   "ids": [
-    "PW-DISC-d37aafcb40977c74",
-    "PW-DISC-d38eecba405122cf"
-   ],
-   "titles": [
-    "Enterprise resource planning consultant",
-    "Health promotion officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG250-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    249,
-    "IG250-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 225
-  },
-  {
-   "id": "IG255-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG255",
-   "ids": [
-    "PW-DISC-d5700719bae40b0e",
-    "PW-DISC-d5901b3542c0896e"
-   ],
-   "titles": [
-    "University research technician",
-    "Pension actuary"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG255-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    254,
-    "IG255-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 226
-  },
-  {
-   "id": "IG266-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG266",
-   "ids": [
-    "PW-DISC-da38927b6823b7ef",
-    "PW-DISC-da5e056e1dfd83ed"
-   ],
-   "titles": [
-    "Pulmonologist",
-    "Plastics extrusion operator"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG266-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    265,
-    "IG266-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 227
-  },
-  {
-   "id": "IG270-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG270",
-   "ids": [
-    "PW-DISC-db325234331c221b",
-    "PW-DISC-db46c585c45d00e3"
-   ],
-   "titles": [
-    "Pension administrator",
-    "University grants officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG270-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    269,
-    "IG270-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 228
-  },
-  {
-   "id": "IG277-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG277",
-   "ids": [
-    "PW-DISC-dd5564d9bcf7a527",
-    "PW-DISC-ddb05dd96e7071d5"
-   ],
-   "titles": [
-    "Market vendor",
-    "Child protection caseworker"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG277-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    276,
-    "IG277-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 229
-  },
-  {
-   "id": "IG279-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG279",
-   "ids": [
-    "PW-DISC-ddeb717cc849d300",
-    "PW-DISC-de54e0f3d48407d7"
-   ],
-   "titles": [
-    "Mobile developer",
-    "Learning support assistant"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG279-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    278,
-    "IG279-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 230
-  },
-  {
-   "id": "IG282-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG282",
-   "ids": [
-    "PW-DISC-deed445a15dd9588",
-    "PW-DISC-deff6b3b7571fcc5"
-   ],
-   "titles": [
-    "Know-your-customer analyst",
-    "Water treatment laboratory analyst"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG282-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    281,
-    "IG282-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 231
-  },
-  {
-   "id": "IG285-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG285",
-   "ids": [
-    "PW-DISC-dfc18e4492bf6352",
-    "PW-DISC-e074914fbe62f965"
-   ],
-   "titles": [
-    "Derivatives trader",
-    "Warehouse shift supervisor"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG285-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    284,
-    "IG285-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 232
-  },
-  {
-   "id": "IG286-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG286",
-   "ids": [
-    "PW-DISC-e085d5de7640e10d",
-    "PW-DISC-e08bb5eb2f30138e"
-   ],
-   "titles": [
-    "Polling station officer",
-    "Inventory controller"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG286-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    285,
-    "IG286-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 233
-  },
-  {
-   "id": "IG291-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG291",
-   "ids": [
-    "PW-DISC-e1b5f11b3b54f2d3",
-    "PW-DISC-e1d35e547376a84c"
-   ],
-   "titles": [
-    "Ramp agent",
-    "Translation project manager"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG291-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    290,
-    "IG291-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 234
-  },
-  {
-   "id": "IG297-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG297",
-   "ids": [
-    "PW-DISC-e561fbfa2e8b6d8a",
-    "PW-DISC-e589f027b8f74cc7"
-   ],
-   "titles": [
-    "Container terminal planner",
-    "Environmental restoration worker"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG297-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    296,
-    "IG297-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 235
-  },
-  {
-   "id": "IG299-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG299",
-   "ids": [
-    "PW-DISC-e5e32e63ff609e18",
-    "PW-DISC-e657af0d8663338f"
-   ],
-   "titles": [
-    "Community rehabilitation worker",
-    "Clinical instructor"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG299-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    298,
-    "IG299-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 236
-  },
-  {
-   "id": "IG331-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG331",
-   "ids": [
-    "PW-DISC-f55b6bf8b00dfdc9",
-    "PW-DISC-f5868271c4107271"
-   ],
-   "titles": [
-    "Aviation dispatcher",
-    "Music tutor"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG331-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    330,
-    "IG331-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 237
-  },
-  {
-   "id": "IG333-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG333",
-   "ids": [
-    "PW-DISC-f678b6d215c96528",
-    "PW-DISC-f6b11fb5acdf4776"
-   ],
-   "titles": [
-    "Mas band leader",
-    "Petrochemical plant technician"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG333-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    332,
-    "IG333-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 238
-  },
-  {
-   "id": "IG343-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG343",
-   "ids": [
-    "PW-DISC-f9fde3fed7b8b39b",
-    "PW-DISC-fa0580625e272fbd"
-   ],
-   "titles": [
-    "Medical physicist",
-    "Privacy engineer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG343-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    342,
-    "IG343-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 239
-  },
-  {
-   "id": "IG350-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG350",
-   "ids": [
-    "PW-DISC-fc4963c1aaf33f4a",
-    "PW-DISC-fc5b10778f14a873"
-   ],
-   "titles": [
-    "Environmental remediation technician",
-    "Desalination plant operator"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG350-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    349,
-    "IG350-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 240
-  },
-  {
-   "id": "IG352-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG352",
-   "ids": [
-    "PW-DISC-fce89f77d74a5e88",
-    "PW-DISC-fd6e249d141d3697"
-   ],
-   "titles": [
-    "Seed quality inspector",
-    "Wig maker"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG352-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    351,
-    "IG352-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 241
-  },
-  {
-   "id": "IG359-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG359",
-   "ids": [
-    "PW-DISC-ff98e94493bfda3b",
-    "PW-DISC-ffbbabb7d254c79b"
-   ],
-   "titles": [
-    "Instrument technician",
-    "School finance administrator"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG359-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    358,
-    "IG359-INGEST-REPAIR-R2"
    ],
    "queuePosition": 242
   },
