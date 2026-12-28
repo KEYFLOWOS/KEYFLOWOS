@@ -2490,9 +2490,9 @@
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 201,
-   "globalsNotOnBranch": 667,
+   "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 31,
+   "openBatches": 365,
    "next": [
     "G012-LEAN-RECORD",
     "G011-LEAN-REVIEW-R1",
