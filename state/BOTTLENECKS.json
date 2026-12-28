@@ -413,14 +413,14 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 621,
-   "ready": 610,
+   "units": 633,
+   "ready": 621,
    "waiting": 0,
-   "ownerBlocked": 11,
-   "remainingLabels": 584,
+   "ownerBlocked": 12,
+   "remainingLabels": 642,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 242,
+   "openBatches": 218,
    "next": [
     "G012-LEAN-RECORD",
     "IG003-INGEST-RECORD",

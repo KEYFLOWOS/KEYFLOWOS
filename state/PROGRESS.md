@@ -34,9 +34,9 @@ Sum of kinds 2,006 (NOT a coverage figure) = any coverage 1,465 + 541 job-kind p
 |---|---|---|
 | O*NET in scope | 996 / 996 (100.00%) | in-scope O*NET codes with any coverage |
 | Global: covered | 469 / 1,195 (39.25%) | distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias |
-| Global: needsDossierUncovered | 390 / 1,195 (32.64%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
-| Global: needsReview | 10 / 1,195 (0.84%) | labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed) |
-| Global: otherOnBranchUncovered | 326 / 1,195 (27.28%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
+| Global: needsDossierUncovered | 448 / 1,195 (37.49%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
+| Global: needsReview | 11 / 1,195 (0.92%) | labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed) |
+| Global: otherOnBranchUncovered | 267 / 1,195 (22.34%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
 | Global: notYetOnBranch | 0 / 1,195 (0.00%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet |
 
 The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise).
@@ -134,6 +134,6 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
 
 Leases: 42 open, 0 stale (expired, free to take over), 767 done, 0 released, 0 takeovers.
-Queue depth: 621 units (610 ready, 0 waiting, 11 owner-blocked); 584 global labels still to author; 0 global labels not on the branch; WIP cap 10 (242 open batches). Next: G012-LEAN-RECORD, IG003-INGEST-RECORD, IG004-INGEST-RECORD, IG006-INGEST-RECORD, IG007-INGEST-RECORD.
+Queue depth: 633 units (621 ready, 0 waiting, 12 owner-blocked); 642 global labels still to author; 0 global labels not on the branch; WIP cap 10 (218 open batches). Next: G012-LEAN-RECORD, IG003-INGEST-RECORD, IG004-INGEST-RECORD, IG006-INGEST-RECORD, IG007-INGEST-RECORD.
 
 Checks: OK
