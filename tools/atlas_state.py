@@ -873,7 +873,9 @@ def ingest_map_errors(fname, d, b):
     if not _str(rec) or not _str(ms) or not isinstance(b.get("labels"), list) or not isinstance(rv, dict) or not _str(b.get("mapAuthorSession")):
         return [f"GALIAS_FIELDS_MISSING {fname}: needs string recorderSession, mapFile, mapSha256 and mapAuthorSession, a labels list and a review object"], {}
     batch = os.path.basename(mf)[:-5] if mf.endswith(".json") else ""
-    v = m.view(ROOT).get(batch)
+    if (ROOT, "view") not in _INGEST_CACHE:  # one read per replay (replay() clears the cache), not one per ledger
+        _INGEST_CACHE[(ROOT, "view")] = m.view(ROOT)
+    v = _INGEST_CACHE[(ROOT, "view")].get(batch)
     if not re.fullmatch(r"scope/ingest/IG\d{3}\.json", mf) or v is None:
         return [f"GALIAS_MAP_FILE {fname}: {mf} is not a valid ingest classification record (tools/ingest.py --check)"], {}
     if v["sha256"] != ms:
