@@ -43,6 +43,16 @@
      "claude-sonnet-5-6"
     ],
     "driveFolder": "Claude/w2/"
+   },
+   {
+    "name": "Claude-w3",
+    "kind": "claude",
+    "status": "active",
+    "legacy": false,
+    "models": [
+     "claude-opus-5-5"
+    ],
+    "driveFolder": "Claude/w3/"
    }
   ],
   "throughput": {
@@ -102,7 +112,7 @@
    "ownerBlocked": 1,
    "remainingLabels": 211,
    "globalsNotOnBranch": 719,
-   "wipCap": 4,
+   "wipCap": 6,
    "openBatches": 0,
    "next": [
     "G001-LEAN-AUTHOR",
