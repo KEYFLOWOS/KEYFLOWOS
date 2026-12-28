@@ -63,24 +63,35 @@ export interface UndoableAction {
   entityId: string;
   originalPayload: Record<string, any>;
   createdAt: Date;
+  expiresAt?: Date;
   undoneAt?: Date;
   undoPayload?: Record<string, any>;
+}
+
+interface KeyUndoableActionRow {
+  id: string;
+  businessId: string;
+  actionType: string;
+  entityType: string;
+  entityId: string;
+  originalPayload: Prisma.JsonValue;
+  undoPayload: Prisma.JsonValue | null;
+  createdAt: Date;
+  expiresAt: Date;
+  undoneAt: Date | null;
+}
+
+function asRecord(value: Prisma.JsonValue | null | undefined): Record<string, unknown> {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
+  return {};
 }
 
 @Injectable()
 export class UndoService {
   private readonly logger = new Logger(UndoService.name);
   private readonly UNDO_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
-  private recentActions = new Map<string, UndoableAction>();
-  /**
-   * SEC-V42B-2: undo ids whose writer is running. undo() checks canUndo and
-   * claims the id in one synchronous step, before the writer's first await, so
-   * a concurrent request for the same id is refused instead of running the
-   * writer again (a second CommerceService.undoInvoice would see the DRAFT the
-   * first wrote and soft-delete it). Released when the writer returns or throws.
-   * The records live in this process's memory, so this claim covers them.
-   */
-  private readonly undoing = new Set<string>();
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -88,6 +99,21 @@ export class UndoService {
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
   ) {}
+
+  private toUndoableAction(row: KeyUndoableActionRow): UndoableAction {
+    return {
+      id: row.id,
+      businessId: row.businessId,
+      actionType: row.actionType,
+      entityType: row.entityType,
+      entityId: row.entityId,
+      originalPayload: asRecord(row.originalPayload),
+      createdAt: row.createdAt,
+      expiresAt: row.expiresAt,
+      ...(row.undoneAt ? { undoneAt: row.undoneAt } : {}),
+      ...(row.undoPayload !== null ? { undoPayload: asRecord(row.undoPayload) } : {}),
+    };
+  }
 
   private getCommerce() {
     return this.moduleRef.get(CommerceService, { strict: false });
@@ -100,7 +126,9 @@ export class UndoService {
   }
 
   /**
-   * Register an action that was auto-executed, making it eligible for undo
+   * Register an action that was auto-executed, persisting it durably in
+   * `key_undoable_actions` (RR-UNDO-DURABLE) so restarts and sibling replicas
+   * share the 5-minute undo window.
    */
   async registerAction(params: {
     businessId: string;
@@ -109,57 +137,63 @@ export class UndoService {
     entityId: string;
     originalPayload: Record<string, any>;
     undoPayload?: Record<string, any>;
+    actorUserId?: string;
   }): Promise<string> {
     const id = `undo_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + this.UNDO_WINDOW_MS);
 
-    const action: UndoableAction = {
-      id,
-      businessId: params.businessId,
-      actionType: params.actionType,
-      entityType: params.entityType,
-      entityId: params.entityId,
-      originalPayload: params.originalPayload,
-      createdAt: new Date(),
-      undoPayload: params.undoPayload,
-    };
-
-    this.recentActions.set(id, action);
-
-    // Auto-expire after undo window
-    setTimeout(() => {
-      this.recentActions.delete(id);
-    }, this.UNDO_WINDOW_MS);
+    await this.prisma.client.keyUndoableAction.create({
+      data: {
+        id,
+        businessId: params.businessId,
+        actionType: params.actionType,
+        entityType: params.entityType,
+        entityId: params.entityId,
+        originalPayload: (params.originalPayload ?? {}) as Prisma.InputJsonValue,
+        ...(params.undoPayload !== undefined
+          ? { undoPayload: params.undoPayload as Prisma.InputJsonValue }
+          : {}),
+        ...(params.actorUserId !== undefined ? { actorUserId: params.actorUserId } : {}),
+        createdAt: now,
+        expiresAt,
+      },
+    });
 
     return id;
   }
 
   /**
-   * Check if an action can be undone (within window and not already undone)
+   * Check if an action can be undone (within window and not already undone).
+   * Reads durably from `key_undoable_actions` (RR-UNDO-DURABLE).
    */
-  canUndo(undoId: string): { canUndo: boolean; reason?: string; action?: UndoableAction } {
-    const action = this.recentActions.get(undoId);
-    if (!action) {
+  async canUndo(
+    undoId: string,
+    businessId?: string,
+  ): Promise<{ canUndo: boolean; reason?: string; action?: UndoableAction }> {
+    const row = await this.prisma.client.keyUndoableAction.findFirst({
+      where: businessId !== undefined ? { id: undoId, businessId } : { id: undoId },
+    });
+    if (!row) {
       return { canUndo: false, reason: 'Undo window expired or action not found' };
     }
-    if (action.undoneAt) {
+    if (row.undoneAt) {
       return { canUndo: false, reason: 'Action already undone' };
     }
-    if (this.undoing.has(undoId)) {
-      return { canUndo: false, reason: 'Undo already in progress' };
-    }
-    if (Date.now() - action.createdAt.getTime() > this.UNDO_WINDOW_MS) {
+    const nowMs = Date.now();
+    if (row.expiresAt.getTime() <= nowMs || nowMs - row.createdAt.getTime() > this.UNDO_WINDOW_MS) {
       return { canUndo: false, reason: 'Undo window expired (5 minutes)' };
     }
-    return { canUndo: true, action };
+    return { canUndo: true, action: this.toUndoableAction(row) };
   }
 
   /**
    * Undo a previously registered action.
    *
-   * V1-42b-UNDO-TENANT-SCOPE (V1-42 review SEC-V42-1). Both undo routes
-   * (agent.controller.ts undoAction, ai.controller.ts undoPlanStep) pass the
-   * tenant BusinessGuard admitted and req.user's id; the undo id comes from the
-   * client. In this order, before anything is written:
+   * V1-42b-UNDO-TENANT-SCOPE (V1-42 review SEC-V42-1) & RR-UNDO-DURABLE.
+   * Both undo routes (agent.controller.ts undoAction, ai.controller.ts
+   * undoPlanStep) pass the tenant BusinessGuard admitted and req.user's id;
+   * the undo id comes from the client. In this order, before anything is written:
    *   1. the record is resolved only inside `guardedBusinessId`: another
    *      business's id answers the same 404 as an unknown one;
    *   2. the actor must be a member of the record's business holding WRITE on
@@ -167,8 +201,10 @@ export class UndoService {
    *      rule: the explicit scope map, else the role defaults). A platform
    *      SUPER_ADMIN who is not a member is refused (D-46), and an entity type
    *      with no mapping is refused to everyone;
-   *   3. then the record's own state (already undone, in progress, window
-   *      passed), checked and claimed in one synchronous step (SEC-V42B-2).
+   *   3. then the record is atomically claimed in Postgres via updateMany
+   *      where { id, businessId, undoneAt: null, expiresAt: { gt: now } }
+   *      requiring count === 1 (cross-instance SEC-V42B-2), and released if
+   *      the writer fails so a retry may succeed.
    * Without `guardedBusinessId` (a caller outside a route) step 2 still binds
    * the actor to the record's business.
    */
@@ -177,50 +213,82 @@ export class UndoService {
     actorId: string | undefined,
     guardedBusinessId?: string,
   ): Promise<{ success: boolean; message: string; restored?: Record<string, any> }> {
-    const record = this.recentActions.get(undoId);
-    if (!record || (guardedBusinessId !== undefined && record.businessId !== guardedBusinessId)) {
+    const row = await this.prisma.client.keyUndoableAction.findFirst({
+      where: guardedBusinessId !== undefined ? { id: undoId, businessId: guardedBusinessId } : { id: undoId },
+    });
+    if (!row) {
       throw new NotFoundException(UNDO_NOT_FOUND);
     }
+    const record = this.toUndoableAction(row);
     const userId = await this.assertActorMayUndo(record, actorId);
 
-    // Check and claim with no await in between (SEC-V42B-2).
-    const check = this.canUndo(undoId);
-    if (!check.canUndo || !check.action) {
+    // Atomic durable claim across processes (RR-UNDO-DURABLE / SEC-V42B-2).
+    const claimTime = new Date();
+    const claim = await this.prisma.client.keyUndoableAction.updateMany({
+      where: {
+        id: undoId,
+        businessId: record.businessId,
+        undoneAt: null,
+        expiresAt: { gt: claimTime },
+      },
+      data: {
+        undoneAt: claimTime,
+        undoneBy: userId,
+      },
+    });
+    if (claim.count !== 1) {
+      const check = await this.canUndo(undoId, record.businessId);
       return { success: false, message: check.reason ?? 'Cannot undo' };
     }
-    this.undoing.add(undoId);
 
-    const action = check.action;
+    const releaseClaim = async (): Promise<void> => {
+      try {
+        await this.prisma.client.keyUndoableAction.updateMany({
+          where: {
+            id: undoId,
+            businessId: record.businessId,
+            undoneAt: claimTime,
+            undoneBy: userId,
+          },
+          data: {
+            undoneAt: null,
+            undoneBy: null,
+          },
+        });
+      } catch (releaseErr: unknown) {
+        this.logger.error(
+          `Failed to release undo claim for ${undoId}: ${releaseErr instanceof Error ? releaseErr.message : String(releaseErr)}`,
+        );
+      }
+    };
 
     try {
-      let restored: Record<string, any> | undefined;
+      let restored: Record<string, unknown> | undefined;
 
-      switch (action.entityType) {
+      switch (record.entityType) {
         case 'invoice':
-          restored = await this.undoInvoice(action);
+          restored = await this.undoInvoice(record);
           break;
         case 'contact':
-          restored = await this.undoContact(action, userId);
+          restored = await this.undoContact(record, userId);
           break;
         case 'booking':
-          restored = await this.undoBooking(action);
+          restored = await this.undoBooking(record);
           break;
         case 'task':
-          restored = await this.undoTask(action);
+          restored = await this.undoTask(record);
           break;
         case 'message':
-          restored = await this.undoMessage(action);
+          restored = await this.undoMessage(record);
           break;
         default:
-          return { success: false, message: `Undo not supported for entity type: ${action.entityType}` };
+          await releaseClaim();
+          return { success: false, message: `Undo not supported for entity type: ${record.entityType}` };
       }
-
-      action.undoneAt = new Date();
-      this.recentActions.set(undoId, action);
 
       // Log the undo
       await this.executionLog.log({
-        businessId: action.businessId,
+        businessId: record.businessId,
         action: 'action.undone',
         toolName: undefined,
         mode: 'manual',
@@ -228,24 +296,28 @@ export class UndoService {
         userId,
         success: true,
         durationMs: 0,
-        inputSummary: { undoId, entityType: action.entityType, entityId: action.entityId },
+        inputSummary: { undoId, entityType: record.entityType, entityId: record.entityId },
         outputSummary: { restored: restored ? 'yes' : 'no' },
-      }).catch(() => {});
+      }).catch((logErr: unknown) => {
+        __kfNfLogger.warn(
+          `[undo.service] non-fatal executionLog error: ${logErr instanceof Error ? logErr.message : String(logErr)}`,
+        );
+      });
 
       this.events.emit('action.undone', {
-        businessId: action.businessId,
+        businessId: record.businessId,
         undoId,
-        entityType: action.entityType,
-        entityId: action.entityId,
+        entityType: record.entityType,
+        entityId: record.entityId,
         userId,
       });
 
-      return { success: true, message: `${action.entityType} action undone successfully`, restored };
-    } catch (err: any) {
-      this.logger.error(`Undo failed for ${undoId}: ${(err as Error).message}`);
-      return { success: false, message: `Undo failed: ${(err as Error).message}` };
-    } finally {
-      this.undoing.delete(undoId);
+      return { success: true, message: `${record.entityType} action undone successfully`, restored };
+    } catch (err: unknown) {
+      await releaseClaim();
+      const message = err instanceof Error ? err.message : String(err);
+      this.logger.error(`Undo failed for ${undoId}: ${message}`);
+      return { success: false, message: `Undo failed: ${message}` };
     }
   }
 
@@ -343,13 +415,19 @@ export class UndoService {
   }
 
   /**
-   * Get recent undoable actions for a business
+   * Get recent undoable actions for a business from `key_undoable_actions`.
    */
   async getRecentActions(businessId: string): Promise<UndoableAction[]> {
-    const now = Date.now();
-    return Array.from(this.recentActions.values())
-      .filter((a) => a.businessId === businessId && !a.undoneAt && now - a.createdAt.getTime() <= this.UNDO_WINDOW_MS)
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+    const now = new Date();
+    const rows = await this.prisma.client.keyUndoableAction.findMany({
+      where: {
+        businessId,
+        undoneAt: null,
+        expiresAt: { gt: now },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+    return rows.map((row) => this.toUndoableAction(row));
   }
 
   private async undoInvoice(action: UndoableAction): Promise<Record<string, any>> {

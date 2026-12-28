@@ -1950,6 +1950,11 @@
       "prefix": "v72i_",
       "owner": "apps/server/test/rr-undo-table-migration.integration.test.ts",
       "packet": "V1-72 (RR-MIGRATION-UNDO-TABLE)"
+    },
+    {
+      "prefix": "v72j_",
+      "owner": "apps/server/test/key-undo-durable.integration.test.ts",
+      "packet": "V1-72 (RR-UNDO-DURABLE)"
     }
   ],
   "pendingRenames": [],

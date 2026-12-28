@@ -301,14 +301,15 @@ export class AgentController {
     const userId = req.user?.id;
     if (!userId) return { error: 'Authentication required' };
     const actions = await this.undoService.getUndoableActionsFor(businessId, userId);
+    const checks = await Promise.all(actions.map((a) => this.undoService.canUndo(a.id, businessId)));
     return {
-      actions: actions.map((a) => ({
+      actions: actions.map((a, index) => ({
         id: a.id,
         actionType: a.actionType,
         entityType: a.entityType,
         entityId: a.entityId,
         createdAt: a.createdAt,
-        canUndo: this.undoService.canUndo(a.id).canUndo,
+        canUndo: checks[index].canUndo,
       })),
     };
   }

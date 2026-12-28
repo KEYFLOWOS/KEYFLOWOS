@@ -280,7 +280,7 @@ async function stepStatus(id: string): Promise<{ status: string; errorMessage: s
 /** Nothing was written and nothing was announced for this record. */
 async function expectUntouched(invoiceId: string, undoId: string, logsBefore: number) {
   expect.soft(await invoiceStatus(invoiceId), 'invoice status').toBe('SENT');
-  expect.soft(undoService.canUndo(undoId).canUndo, 'the record is still undoable').toBe(true);
+  expect.soft((await undoService.canUndo(undoId)).canUndo, 'the record is still undoable').toBe(true);
   expect.soft((await undoneLogs(ID.bizA)).length, 'no action.undone log in A').toBe(logsBefore);
   expect.soft((await undoneLogs(ID.bizB)).length, 'no action.undone log in B').toBe(0);
   expect.soft(emitted.filter((e) => e.name === 'action.undone'), 'no action.undone event').toEqual([]);
@@ -500,7 +500,7 @@ describe('a member without the write scope of what is undone is refused (SEC-V42
     expect.soft(denied.status, JSON.stringify(denied.body)).toBe(403);
     expect.soft(denied.body.message).toMatch(/crm requires write access \(you have read\)/);
     expect.soft(crmUndoCalls).toEqual([]);
-    expect.soft(undoService.canUndo(undoId).canUndo).toBe(true);
+    expect.soft((await undoService.canUndo(undoId)).canUndo).toBe(true);
 
     const allowed = await agentUndo(ID.ownerA, ID.bizA, undoId);
     expect(allowed.status, JSON.stringify(allowed.body)).toBe(201);
@@ -518,7 +518,7 @@ describe('a member without the write scope of what is undone is refused (SEC-V42
     expect.soft(res.body.message).toMatch(/not permitted/);
     expect.soft((await undoneLogs(ID.bizA)).length).toBe(logsBefore);
     expect.soft(emitted.filter((e) => e.name === 'action.undone')).toEqual([]);
-    expect.soft(undoService.canUndo(undoId).canUndo).toBe(true);
+    expect.soft((await undoService.canUndo(undoId)).canUndo).toBe(true);
   }, 60_000);
 });
 
@@ -650,7 +650,7 @@ describe('a contact undo applies the CRM row rules of the doors it stands in for
     expect.soft(viaStep.status, JSON.stringify(viaStep.body)).toBe(404);
     expect.soft(await stepStatus(step)).toEqual({ status: 'completed', errorMessage: null });
     expect.soft(crmUndoCalls, 'CrmService.undoContact not reached').toEqual([]);
-    expect.soft(undoService.canUndo(undoId).canUndo, 'the record is still undoable').toBe(true);
+    expect.soft((await undoService.canUndo(undoId)).canUndo, 'the record is still undoable').toBe(true);
     expect.soft(emitted.filter((e) => e.name === 'action.undone')).toEqual([]);
 
     const owner = await agentUndo(ID.ownerA, ID.bizA, undoId);
@@ -677,7 +677,7 @@ describe('a contact undo applies the CRM row rules of the doors it stands in for
       }
     }
     expect.soft(crmUndoCalls, 'CrmService.undoContact not reached').toEqual([]);
-    expect.soft(undoService.canUndo(undoId).canUndo).toBe(true);
+    expect.soft((await undoService.canUndo(undoId)).canUndo).toBe(true);
 
     const allowed = await agentUndo(ID.staffAny, ID.bizA, undoId);
     expect(allowed.status, JSON.stringify(allowed.body)).toBe(201);
@@ -727,7 +727,7 @@ describe('one undo record is undone once, also under concurrent requests (SEC-V4
     expect.soft(row, 'reverted, not deleted').toEqual({ status: 'DRAFT', deleted_at: null });
     expect.soft((await undoneLogs(ID.bizA)).length - logsBefore, 'one action.undone log').toBe(1);
     expect.soft(emitted.filter((e) => e.name === 'action.undone'), 'one action.undone event').toHaveLength(1);
-    expect(undoService.canUndo(undoId)).toMatchObject({ canUndo: false, reason: 'Action already undone' });
+    expect(await undoService.canUndo(undoId)).toMatchObject({ canUndo: false, reason: 'Action already undone' });
   }, 60_000);
 
   it('UT-18 control: a writer failure releases the claim: { success: false }, the record stays undoable and listed, a retry succeeds', async () => {
@@ -739,7 +739,7 @@ describe('one undo record is undone once, also under concurrent requests (SEC-V4
     const failed = await agentUndo(ID.ownerA, ID.bizA, undoId);
     expect(failed.status, JSON.stringify(failed.body)).toBe(201);
     expect(failed.body).toMatchObject({ success: false, message: 'Undo failed: writer unavailable' });
-    expect(undoService.canUndo(undoId).canUndo).toBe(true);
+    expect((await undoService.canUndo(undoId)).canUndo).toBe(true);
     const list = await agent().get(`/ai/businesses/${ID.bizA}/agent/undo`).set(HEADER, ID.ownerA);
     expect((list.body.actions as Array<{ id: string; canUndo: boolean }>).find((a) => a.id === undoId)).toMatchObject({ canUndo: true });
 
