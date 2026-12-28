@@ -1,0 +1,390 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G001",
+ "authorBatch": "G001",
+ "authorSession": "w2-s1",
+ "occupationId": "PW-DISC-a85191a9620a015f",
+ "title": "Residential care manager",
+ "globalLabel": {
+  "id": "PW-DISC-a85191a9620a015f",
+  "title": "Residential care manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); first admitted ledgers/CL-ADMIT-20261207-A003-r1.json"
+ },
+ "anchorOnetCodes": [
+  "11-9111.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 76.0,
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json relevanceTier and relevanceScore"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (tools/fetch_onet31.sh, archive sha256 55033fc68b4c13ec23e7f74dc6378660f6e854e75d55d6e333ae0a761d3987cd); row numbers are file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 2dad0e9637c3280dae9fd105c2f14988a48e5bf1, read-only; every line number below is from that commit"
+ },
+ "scopeStatement": "Manager of a residential care home for adults. The anchor (Medical and Health Services Managers) supplies the management duties; the label-specific duties come from a UK public careers profile and are evidence of what the job does, not of T&T law. Children's residential care is not covered. No clinical record, care plan content or medication is proposed (D-395).",
+ "coreDuties": [
+  {
+   "anchor": "11-9111.00",
+   "id": "46",
+   "duty": "Direct, supervise and evaluate work activities of medical, nursing, technical, clerical, service, maintenance, and other personnel.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:844",
+    "task_ratings.csv:7029"
+   ]
+  },
+  {
+   "anchor": "11-9111.00",
+   "id": "52",
+   "duty": "Establish work schedules and assignments for staff, according to workload, space, and equipment availability.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:849",
+    "task_ratings.csv:7074"
+   ]
+  },
+  {
+   "anchor": "11-9111.00",
+   "id": "48",
+   "duty": "Direct or conduct recruitment, hiring, and training of personnel.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:851",
+    "task_ratings.csv:7092"
+   ]
+  },
+  {
+   "anchor": "11-9111.00",
+   "id": "51",
+   "duty": "Conduct and administer fiscal operations, including accounting, planning budgets, authorizing expenditures, establishing rates for services, and coordinating financial reporting.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:847",
+    "task_ratings.csv:7056"
+   ]
+  },
+  {
+   "anchor": "11-9111.00",
+   "id": "50",
+   "duty": "Develop and implement organizational policies and procedures for the facility or medical unit.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:855",
+    "task_ratings.csv:7128"
+   ]
+  },
+  {
+   "anchor": "11-9111.00",
+   "id": "57",
+   "duty": "Prepare activity reports to inform management of the status and implementation plans of programs, services, and quality initiatives.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:857",
+    "task_ratings.csv:7146"
+   ]
+  },
+  {
+   "anchor": "11-9111.00",
+   "id": "60",
+   "duty": "Inspect facilities and recommend building or equipment modifications to ensure emergency readiness and compliance to access, safety, and sanitation regulations.",
+   "taskType": "Supplemental",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:861",
+    "task_ratings.csv:7182"
+   ]
+  },
+  {
+   "id": "L1",
+   "labelSpecific": true,
+   "duty": "Provide advice and support to residents and their families.",
+   "source": "UK National Careers Service, care home manager profile, adult care home day-to-day tasks (https://nationalcareers.service.gov.uk/job-profiles/care-home-manager), read 2026-12-27",
+   "rows": [
+    "https://nationalcareers.service.gov.uk/job-profiles/care-home-manager"
+   ]
+  },
+  {
+   "id": "L2",
+   "labelSpecific": true,
+   "duty": "Monitor business performance and quality of care.",
+   "source": "UK National Careers Service, care home manager profile, adult care home day-to-day tasks (https://nationalcareers.service.gov.uk/job-profiles/care-home-manager), read 2026-12-27",
+   "rows": [
+    "https://nationalcareers.service.gov.uk/job-profiles/care-home-manager"
+   ]
+  },
+  {
+   "id": "L3",
+   "labelSpecific": true,
+   "duty": "Make sure residents' records are stored safely.",
+   "source": "UK National Careers Service, care home manager profile, adult care home day-to-day tasks (https://nationalcareers.service.gov.uk/job-profiles/care-home-manager), read 2026-12-27",
+   "rows": [
+    "https://nationalcareers.service.gov.uk/job-profiles/care-home-manager"
+   ]
+  },
+  {
+   "id": "L4",
+   "labelSpecific": true,
+   "duty": "Negotiate contracts with local authorities and suppliers.",
+   "source": "UK National Careers Service, care home manager profile, adult care home day-to-day tasks (https://nationalcareers.service.gov.uk/job-profiles/care-home-manager), read 2026-12-27",
+   "rows": [
+    "https://nationalcareers.service.gov.uk/job-profiles/care-home-manager"
+   ]
+  }
+ ],
+ "coreDutiesSelectionNote": "Seven anchor tasks that apply to one care home; tasks about board meetings, medical programmes, research and integrated delivery systems (53, 56, 62 and others) are left out as hospital-system work (author judgement).",
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "AcuStaf",
+   "row": "software_skills.csv:2368"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "Bed Management Suite",
+   "row": "software_skills.csv:2379"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:2438"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:2441"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:2453"
+  }
+ ],
+ "records": [
+  {
+   "name": "Resident contact record",
+   "fields": [
+    "resident name and contact details",
+    "family or next-of-kin contact",
+    "relevant service notes",
+    "follow-up tasks",
+    "who may see it"
+   ],
+   "basis": "L1, L3; no diagnosis, medication or care-plan content (D-395)"
+  },
+  {
+   "name": "Staff record and rota",
+   "fields": [
+    "name",
+    "role",
+    "working hours",
+    "credential or training item and expiry",
+    "shift assignment"
+   ],
+   "basis": "tasks 46, 52, 48; product holds a staff name and weekly availability only (apps/server/src/modules/bookings/bookings.controller.ts:542-575, 597-599)"
+  },
+  {
+   "name": "Budget, fees and bills",
+   "fields": [
+    "period",
+    "fee invoiced per resident",
+    "supplier bills",
+    "expense category",
+    "approval"
+   ],
+   "basis": "task 51, L4"
+  },
+  {
+   "name": "Inspection and action log",
+   "fields": [
+    "date",
+    "area",
+    "finding",
+    "action",
+    "owner",
+    "done"
+   ],
+   "basis": "tasks 60, 57, L2"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Set the week's staff assignments against resident numbers and check cover",
+   "duty": "52"
+  },
+  {
+   "step": "Supervise the day and speak with residents and families",
+   "duty": "L1"
+  },
+  {
+   "step": "Recruit and train to fill gaps",
+   "duty": "48",
+   "decision": {
+    "question": "Is a shift short of a suitably checked person?",
+    "branches": [
+     "Yes: reassign or arrange cover before the shift, and start recruitment if the gap repeats",
+     "No: keep the rota"
+    ]
+   }
+  },
+  {
+   "step": "Inspect the premises and record faults",
+   "duty": "60",
+   "decision": {
+    "question": "Is a fault a safety or access risk?",
+    "branches": [
+     "Yes: act at once and record the repair",
+     "No: schedule it with a supplier"
+    ]
+   }
+  },
+  {
+   "step": "Authorise spending, issue fee invoices and check supplier bills",
+   "duty": "51"
+  },
+  {
+   "step": "Report performance and quality to the owner and revise procedures",
+   "duty": "57"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago licensing and inspection of residential care homes for older or dependent adults, staffing ratios, manager qualifications and record-keeping rules were not checked against a primary source in this session, so nothing is stated. The CQC registration named by the UK source applies in England and is not carried over."
+ },
+ "productGaps": [
+  {
+   "duty": "46",
+   "status": "partial",
+   "product": "a member can be invited with a role and module access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:110-119) and a staff member named for bookings (apps/server/src/modules/bookings/bookings.controller.ts:542-575); follow-ups can be set as contact tasks (apps/server/src/modules/crm/crm.controller.ts:1289-1293). Not held: supervision or appraisal of staff (structure and performance modules are deferred by the v1 gate, packages/shared/src/v1-modules.ts:472-478, 535-541)",
+   "followUp": "Draft FU-ATLAS-STAFF-RECORD: a staff record with role, training items and expiry dates and supervision notes, separate from the login"
+  },
+  {
+   "duty": "52",
+   "status": "partial",
+   "product": "each staff member can hold weekly availability by day with start and end time (apps/server/src/modules/bookings/bookings.controller.ts:597-599; Availability, packages/db/prisma/schema.prisma:3861-3870) and one-off shifts can be written as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:449-450). Not held: a rota assigning people to dated shifts against required cover, leave, or a minimum-staffing check",
+   "followUp": "Draft FU-ATLAS-STAFF-ROTA: dated shift assignments with required cover per shift and a gap warning"
+  },
+  {
+   "duty": "48",
+   "status": "partial",
+   "product": "the team page has a credential expiry evaluator (apps/web/src/app/app/settings/team/page.tsx:652; apps/web/src/app/app/settings/team/components/credentials-commission-panel.tsx:100-140) but its rows are typed in for the check and the panel does not save them; inviting a login is at apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:110-119. Not held: candidates, hiring steps, induction or training records",
+   "followUp": "Draft FU-ATLAS-STAFF-RECORD (training and checks with expiry reminders)"
+  },
+  {
+   "duty": "51",
+   "status": "partial",
+   "product": "fee invoices at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922) with payments (apps/server/src/modules/commerce/commerce.controller.ts:2027-2029), supplier bills entered and paid at expenses write (apps/server/src/modules/expenses/bills.controller.ts:27-30, 51-55), profit-and-loss and expense reports (apps/server/src/modules/reports/reports.controller.ts:237-238, 363-364). Not held: budgets (Expense budgets is deferred by the v1 gate, packages/shared/src/v1-modules.ts:279-283), a resident's deposit or personal funds, and a funder paying part of a fee (an invoice names one contact, packages/db/prisma/schema.prisma:3651)",
+   "followUp": "Planned MD-PARTY-ROLES-DESIGN (payer distinct from client, docs/reconstruction/PROGRAMME-PLAN-001.json); budgets return with V1.2"
+  },
+  {
+   "duty": "50",
+   "status": "partial",
+   "product": "a written procedure can be generated from the Standard Operating Procedure type (apps/server/src/modules/documents/document-taxonomy.ts:224) in the business profile documents tab (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72-75), which needs operations write (apps/server/src/modules/documents/documents.controller.ts:21). Not held: policy review dates, staff acknowledgement or versions tied to a rota or inspection",
+   "followUp": "Draft FU-ATLAS-POLICY-REGISTER: review date and read acknowledgement per policy"
+  },
+  {
+   "duty": "57",
+   "status": "partial",
+   "product": "financial reports exist (apps/server/src/modules/reports/reports.controller.ts:221-222, 237-238). Not held: an activity or quality report (occupancy, incidents, complaints, actions open)",
+   "followUp": "Draft FU-ATLAS-CARE-ACTIVITY-REPORT: occupancy, complaints and open actions without clinical content"
+  },
+  {
+   "duty": "60",
+   "status": "partial",
+   "product": "an inspection can be written as a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:449-450); CalendarEvent has a status but no checklist items or findings (packages/db/prisma/schema.prisma:3047-3070). Evidence checklists are deferred by the v1 gate (packages/shared/src/v1-modules.ts:588-600)",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST, referenced"
+  },
+  {
+   "duty": "L1",
+   "status": "partial",
+   "product": "the resident and family members can be contacts (apps/server/src/modules/crm/crm.controller.ts:521-524, 611-617) with notes (apps/server/src/modules/crm/crm.controller.ts:1053-1056) and dated tasks (apps/server/src/modules/crm/crm.controller.ts:1289-1293, 1256-1260). Not held: a link between a resident and next of kin on a v1 path (contact relationships belong to the deferred network feature, packages/shared/src/v1-modules.ts:161-169), nor a complaint log",
+   "followUp": "Draft FU-ATLAS-CONTACT-GUARDIAN: next-of-kin link and consent on a contact"
+  },
+  {
+   "duty": "L2",
+   "status": "partial",
+   "product": "business performance is readable from profit-and-loss and receivables reports (apps/server/src/modules/reports/reports.controller.ts:237-238, 309-310). Quality of care has no record: no incident, complaint or audit object was found on a v1 path (author search)",
+   "followUp": "Draft FU-ATLAS-CARE-ACTIVITY-REPORT. Clinical quality measures: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, BUILD-MAP-001.md:1401)"
+  },
+  {
+   "duty": "L3",
+   "status": "partial",
+   "product": "contact reads and writes are gated by CRM module access (apps/server/src/modules/crm/crm.controller.ts:521-524, 611-617), so a member without it cannot open resident contacts. Not held: filing a resident's paper or scanned documents, retention periods, or a health record",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING for non-medical documents. Care and medical records: Not drafted, restricted by ruling: a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, BUILD-MAP-001.md:1401)"
+  },
+  {
+   "duty": "L4",
+   "status": "partial",
+   "product": "a funder or supplier can be a contact with notes (apps/server/src/modules/crm/crm.controller.ts:611-617, 1053-1056) and a supplier's bill can be held (apps/server/src/modules/expenses/bills.controller.ts:27-30). Not held: the contract, its renewal date and notice period (Contracts is deferred by the v1 gate, packages/shared/src/v1-modules.ts:562-571)",
+   "followUp": "Contracts return after v1 (V1_HIDDEN_MODULES); not drafted"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Residential care manager",
+   "module": "team",
+   "access": "write",
+   "why": "invites staff and sets access (tasks 46, 48); author judgement"
+  },
+  {
+   "role": "Residential care manager",
+   "module": "bookings",
+   "access": "write",
+   "why": "staff availability and calendar (tasks 52, 60)"
+  },
+  {
+   "role": "Residential care manager",
+   "module": "crm",
+   "access": "write",
+   "why": "resident and family contacts (L1, L3), service notes only (D-395)"
+  },
+  {
+   "role": "Residential care manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "fee invoices and payments (task 51)"
+  },
+  {
+   "role": "Residential care manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills (task 51, L4)"
+  },
+  {
+   "role": "Residential care manager",
+   "module": "operations",
+   "access": "write",
+   "why": "policy generation (task 50)"
+  }
+ ],
+ "approvals": [
+  {
+   "decision": "Authorise spending above the manager's own limit",
+   "approverRole": "Owner or board of the home",
+   "moneyLimit": null
+  },
+  {
+   "decision": "Appoint or dismiss a member of staff",
+   "approverRole": "Owner or board of the home",
+   "moneyLimit": null
+  }
+ ],
+ "approvalsNote": "Author judgement; no limit is stated because none was sourced.",
+ "ownedEvents": [
+  "booking.",
+  "invoice."
+ ],
+ "ownedEventsNote": "Emitted on main (apps/server/src/modules/bookings/bookings.service.ts:1953; apps/server/src/modules/commerce/commerce.service.ts:1214); ownership is author judgement and shared with the owner.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No T&T source checked (see ttNote)."
+ }
+}
