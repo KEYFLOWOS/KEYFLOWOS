@@ -1,0 +1,397 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G048r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G048",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8bd5743c36a96c64",
+ "title": "Community garden coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-8bd5743c36a96c64",
+  "title": "Community garden coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1401"
+ },
+ "anchorOnetCodes": [
+  "37-1012.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 63.4,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1401"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "Coordinator of a community garden run by a small organisation: plots and members, volunteers and work days, tools and supplies, safety rules, and local partners and funding. The queue refused an alias because this runs a community programme while the anchor supervises landscaping crews. Plot allocation and waiting lists are part of the job but no O*NET task was found for them, so they appear in records and journey only. Author judgement.",
+ "coreDuties": [
+  {
+   "id": "11199",
+   "duty": "Establish and enforce operating procedures and work standards that will ensure adequate performance and personnel safety.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:11248",
+    "task_ratings.csv:98262"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "11202",
+   "duty": "Schedule work for crews, depending on work priorities, crew or equipment availability, or weather conditions.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:11249",
+    "task_ratings.csv:98271"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "11207",
+   "duty": "Inventory supplies of tools, equipment, or materials to ensure that sufficient supplies are available and items are in usable condition.",
+   "taskType": "Core",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:11259",
+    "task_ratings.csv:98361"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "11212",
+   "duty": "Maintain required records, such as personnel information or project records.",
+   "taskType": "Core",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:11260",
+    "task_ratings.csv:98370"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "11223",
+   "duty": "Answer inquiries from current or prospective customers regarding methods, materials, or price ranges.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:11272",
+    "task_ratings.csv:98478"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "11205",
+   "duty": "Train workers in tasks such as transplanting or pruning trees or shrubs, finishing cement, using equipment, or caring for turf.",
+   "taskType": "Core",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:11256",
+    "task_ratings.csv:98334"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "11200",
+   "duty": "Inspect completed work to ensure conformance to specifications, standards, and contract requirements.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:11253",
+    "task_ratings.csv:98307"
+   ],
+   "anchor": "37-1012.00"
+  },
+  {
+   "id": "L-1135",
+   "duty": "Recruit, interview, and hire or sign up volunteers and staff.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:978",
+    "task_ratings.csv:8235"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1135, statement copied exactly (task_statements.csv:978). For this title: signing up volunteers and plot holders' helpers"
+  },
+  {
+   "id": "L-1127",
+   "duty": "Establish and maintain relationships with other agencies and organizations in community to meet community needs and to ensure that services are not duplicated.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:977",
+    "task_ratings.csv:8226"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1127, statement copied exactly (task_statements.csv:977). For this title: keeping links with schools, councils, suppliers and neighbour groups"
+  },
+  {
+   "id": "L-1134",
+   "duty": "Speak to community groups to explain and interpret agency purposes, programs, and policies.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:982",
+    "task_ratings.csv:8271"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1134, statement copied exactly (task_statements.csv:982). For this title: explaining the garden to community groups and visitors"
+  },
+  {
+   "id": "L-18925",
+   "duty": "Compile or develop materials to submit to granting or other funding organizations.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1672",
+    "task_ratings.csv:14427"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1131.00 Fundraisers, task 18925, statement copied exactly (task_statements.csv:1672). For this title: putting together applications for grants and sponsorship"
+  }
+ ],
+ "coreDutiesSelectionNote": "Seven of the anchor's tasks that fit a garden (rules, scheduling, supplies, records, inquiries, training, inspection); crew landscaping, estimating and chemical tasks are left out. Four label duties copied exactly from 11-9151.00 and 13-1131.00. Author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:25342"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:25344"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook",
+   "row": "software_skills.csv:25341"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Work order software",
+   "row": "software_skills.csv:25348"
+  }
+ ],
+ "records": [
+  {
+   "name": "Plot and member register",
+   "fields": [
+    "plot",
+    "holder",
+    "contact details",
+    "start date",
+    "fee paid",
+    "status",
+    "waiting list position"
+   ],
+   "basis": "journey; product: contacts, custom fields and invoices; no plot record"
+  },
+  {
+   "name": "Volunteer list",
+   "fields": [
+    "name",
+    "contact",
+    "skills",
+    "days available",
+    "sessions attended"
+   ],
+   "basis": "task 1135; product: contacts with tags and notes (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Tool and supply list",
+   "fields": [
+    "item",
+    "quantity",
+    "condition",
+    "reorder level",
+    "supplier"
+   ],
+   "basis": "task 11207; product: stock per product (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223); no condition field"
+  },
+  {
+   "name": "Work day and safety log",
+   "fields": [
+    "date",
+    "tasks",
+    "who attended",
+    "hazards",
+    "action"
+   ],
+   "basis": "tasks 11202, 11200; product: calendar events (apps/web/src/app/app/calendar/create-event-dialog.tsx:165)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take an enquiry about a plot or volunteering",
+   "duty": "11223",
+   "decision": {
+    "question": "Is a plot free?",
+    "branches": [
+     "Yes: offer it and record the holder",
+     "No: put the person on the waiting list"
+    ]
+   }
+  },
+  {
+   "step": "Sign up volunteers",
+   "duty": "L-1135"
+  },
+  {
+   "step": "Set the season's work days",
+   "duty": "11202"
+  },
+  {
+   "step": "Show new members the rules and safe tool use",
+   "duty": "11205"
+  },
+  {
+   "step": "Walk the plots and shared areas",
+   "duty": "11200",
+   "decision": {
+    "question": "Is something unsafe or a plot neglected?",
+    "branches": [
+     "Yes: record it, contact the holder and set a date",
+     "No: note the check"
+    ]
+   }
+  },
+  {
+   "step": "Reorder supplies",
+   "duty": "11207"
+  },
+  {
+   "step": "Apply for funding and report to partners",
+   "duty": "L-18925"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: land-use permission for a community garden, safeguarding of child volunteers, pesticide rules and the registration of community organisations were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "11199",
+   "status": "partial",
+   "product": "a written procedure (Standard Operating Procedure type, apps/server/src/modules/documents/document-taxonomy.ts:224) can be drafted at operations write (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Enforcing it is supervision. Not held: member acknowledgement or review date",
+   "followUp": "Draft FU-ATLAS-POLICY-REGISTER; referenced"
+  },
+  {
+   "duty": "11202",
+   "status": "partial",
+   "product": "work days can be calendar events (apps/web/src/app/app/calendar/create-event-dialog.tsx:165; apps/server/src/modules/calendar/calendar.controller.ts:450) and a bookable worker holds weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597). Not held: several volunteers signed up to one session, or weather and equipment in the plan",
+   "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER: named places per session with sign-up"
+  },
+  {
+   "duty": "11207",
+   "status": "partial",
+   "product": "tools and supplies can be products (apps/server/src/modules/catalog/catalog.controller.ts:52) with stock per location (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223). Not held: the condition of a tool or who has borrowed it",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY; referenced"
+  },
+  {
+   "duty": "11212",
+   "status": "partial",
+   "product": "member and volunteer details are contacts (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056); fees are invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: a plot register or attendance",
+   "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER (attendance); FU-ATLAS-PLOT-REGISTER: a rented space with holder and waiting list"
+  },
+  {
+   "duty": "11223",
+   "status": "partial",
+   "product": "an enquiry can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) answered by email from the connected mailbox (apps/server/src/modules/commerce/commerce.controller.ts:1591), and services with prices set for the public booking page (apps/server/src/modules/bookings/bookings.controller.ts:466). Explaining methods is advice. Not held: a waiting list for plots (the waitlist module is hidden, packages/shared/src/v1-modules.ts:244)",
+   "followUp": "Draft FU-ATLAS-PLOT-REGISTER; referenced"
+  },
+  {
+   "duty": "11205",
+   "status": "missing",
+   "product": "training volunteers and members is teaching (rating rule)",
+   "followUp": "Not drafted: the teaching is not proposed"
+  },
+  {
+   "duty": "11200",
+   "status": "missing",
+   "product": "inspecting work and plots is an inspecting act (rating rule)",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  },
+  {
+   "duty": "L-1135",
+   "status": "partial",
+   "product": "a volunteer can be a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056) and a follow-up task (apps/server/src/modules/crm/crm.controller.ts:1293). Interviewing is judgement. Not held: an application with its stage, or volunteer hours",
+   "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER; referenced"
+  },
+  {
+   "duty": "L-1127",
+   "status": "partial",
+   "product": "partner organisations can be kept as contacts with dated notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293). The relationship work is spoken. Not held: organisations with several people, since Advanced CRM is hidden (packages/shared/src/v1-modules.ts:124)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; referenced"
+  },
+  {
+   "duty": "L-1134",
+   "status": "missing",
+   "product": "speaking to community groups is a spoken act (rating rule)",
+   "followUp": "Not drafted: speaking is not proposed"
+  },
+  {
+   "duty": "L-18925",
+   "status": "partial",
+   "product": "application text can be drafted as a proposal document (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686; apps/server/src/modules/documents/document-taxonomy.ts:206). Not held: the funder's deadline tied to the application, the files submitted together, or grant spending against a budget (budgets hidden, packages/shared/src/v1-modules.ts:279)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Community garden coordinator",
+   "module": "crm",
+   "access": "write",
+   "why": "members, volunteers and partners (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "role": "Community garden coordinator",
+   "module": "bookings",
+   "access": "write",
+   "why": "work days (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Community garden coordinator",
+   "module": "revenue",
+   "access": "write",
+   "why": "plot fees and supply items (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/catalog/catalog.controller.ts:52)"
+  },
+  {
+   "role": "Community garden coordinator",
+   "module": "operations",
+   "access": "write",
+   "why": "rules and grant text (apps/server/src/modules/documents/documents.controller.ts:72)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Author judgement.",
+ "approvals": [
+  {
+   "decision": "Allocate or take back a plot",
+   "approverRole": "Coordinator or management committee",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Spend grant or member money",
+   "approverRole": "Treasurer or committee",
+   "moneyLimit": null,
+   "product": "an approval request can be decided (apps/server/src/modules/approvals/approval.controller.ts:134); nothing found makes a bill wait for one"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on permits or checks for garden coordinators."
+ },
+ "productGapsNote": "0 covered; 8 partial; 3 missing (11205, 11200, L-1134). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, supervising, teaching and spoken acts are missing. Anchor rows were judged against the certified 37-1012.00 (L069c4). New follow-up drafts named: FU-ATLAS-VOLUNTEER-ROSTER, FU-ATLAS-PLOT-REGISTER.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:31:05Z"
+ }
+}

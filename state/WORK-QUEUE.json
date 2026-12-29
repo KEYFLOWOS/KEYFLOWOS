@@ -11,6 +11,7 @@
    "G022",
    "G042",
    "G045",
+   "G048",
    "G067",
    "G068",
    "IG214"
@@ -26,14 +27,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 4,
-    "REVIEW": 3,
-    "AUTHOR": 353
+    "REVIEW": 4,
+    "AUTHOR": 352
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 547,
+  "remainingLabels": 545,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -226,6 +227,38 @@
    "queuePosition": 6
   },
   {
+   "id": "G048-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G048",
+   "ids": [
+    "PW-DISC-8bd5743c36a96c64",
+    "PW-DISC-72f597141fe5a629"
+   ],
+   "titles": [
+    "Community garden coordinator",
+    "Greenhouse grower"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G048-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    47,
+    "G048-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -255,7 +288,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -284,7 +317,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -313,7 +346,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -342,7 +375,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -371,7 +404,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -399,35 +432,6 @@
     1,
     45,
     "G046-LEAN-AUTHOR"
-   ],
-   "queuePosition": 12
-  },
-  {
-   "id": "G048-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G048",
-   "ids": [
-    "PW-DISC-8bd5743c36a96c64",
-    "PW-DISC-72f597141fe5a629"
-   ],
-   "titles": [
-    "Community garden coordinator",
-    "Greenhouse grower"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    47,
-    "G048-LEAN-AUTHOR"
    ],
    "queuePosition": 13
   },

@@ -1694,10 +1694,10 @@
    "ready": 360,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 547,
+   "remainingLabels": 545,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 7,
+   "openBatches": 8,
    "next": [
     "G042-LEAN-RECORD",
     "G045-LEAN-RECORD",

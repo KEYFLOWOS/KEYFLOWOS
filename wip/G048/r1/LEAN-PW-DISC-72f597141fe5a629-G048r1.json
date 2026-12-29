@@ -1,0 +1,410 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G048r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G048",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-72f597141fe5a629",
+ "title": "Greenhouse grower",
+ "globalLabel": {
+  "id": "PW-DISC-72f597141fe5a629",
+  "title": "Greenhouse grower",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1281"
+ },
+ "anchorOnetCodes": [
+  "11-9013.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 63.2,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1281"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "Grower who runs a small greenhouse or nursery business: plans what to sow, looks after growing conditions, records crops, keeps stock and sells plants. The queue notes that O*NET lists Grower under both 11-9013.00 and 45-2092.00 and the title does not settle the level; this dossier reads the owner-grower, so management duties come from the anchor and hands-on ones from 45-2092.00. Author judgement.",
+ "coreDuties": [
+  {
+   "id": "21375",
+   "duty": "Determine plant growing conditions, such as greenhouses, hydroponics, or natural settings, and set planting and care schedules.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:593",
+    "task_ratings.csv:4860"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "21371",
+   "duty": "Manage nurseries that grow horticultural plants for sale to trade or retail customers, for display or exhibition, or for research.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:589",
+    "task_ratings.csv:4824"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "21370",
+   "duty": "Collect and record growth, production, and environmental data.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:588",
+    "task_ratings.csv:4815"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "21374",
+   "duty": "Determine how to allocate resources and to respond to unanticipated problems, such as insect infestation, drought, and fire.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:592",
+    "task_ratings.csv:4851"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "21397",
+   "duty": "Monitor activities, such as irrigation, chemical application, harvesting, milking, breeding, and grading, to ensure adherence to safety regulations or standards.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:615"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "21383",
+   "duty": "Negotiate with buyers for the sale, storage, or shipment of crops or livestock.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:601",
+    "task_ratings.csv:4932"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "21379",
+   "duty": "Inspect facilities and equipment for signs of disrepair, and perform necessary maintenance work.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:597",
+    "task_ratings.csv:4896"
+   ],
+   "anchor": "11-9013.00"
+  },
+  {
+   "id": "L-23387",
+   "duty": "Record information about crops, such as pesticide use, yields, or costs.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:13500",
+    "task_ratings.csv:118260"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 45-2092.00 Farmworkers and Laborers, Crop, Nursery, and Greenhouse, task 23387, statement copied exactly (task_statements.csv:13500). For this title: the grower's own crop, spray, yield and cost records"
+  },
+  {
+   "id": "L-23389",
+   "duty": "Maintain inventory, ordering materials as required.",
+   "taskType": "Supplemental",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:13519",
+    "task_ratings.csv:118431"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 45-2092.00 Farmworkers and Laborers, Crop, Nursery, and Greenhouse, task 23389, statement copied exactly (task_statements.csv:13519). For this title: keeping seed, media, pots and feed in stock"
+  },
+  {
+   "id": "L-23376",
+   "duty": "Sell and deliver plants and flowers to customers.",
+   "taskType": "Supplemental",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:13512",
+    "task_ratings.csv:118368"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 45-2092.00 Farmworkers and Laborers, Crop, Nursery, and Greenhouse, task 23376, statement copied exactly (task_statements.csv:13512). For this title: selling and delivering plants"
+  },
+  {
+   "id": "L-23381",
+   "duty": "Regulate greenhouse conditions, and indoor and outdoor irrigation systems.",
+   "taskType": "Supplemental",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:13513",
+    "task_ratings.csv:118377"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 45-2092.00 Farmworkers and Laborers, Crop, Nursery, and Greenhouse, task 23381, statement copied exactly (task_statements.csv:13513). For this title: setting heat, ventilation and watering"
+  },
+  {
+   "id": "L-23383",
+   "duty": "Feel plants' leaves and note their coloring to detect the presence of insects or disease.",
+   "taskType": "Supplemental",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:13514",
+    "task_ratings.csv:118386"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 45-2092.00 Farmworkers and Laborers, Crop, Nursery, and Greenhouse, task 23383, statement copied exactly (task_statements.csv:13514). For this title: checking plants by hand and eye"
+  }
+ ],
+ "coreDutiesSelectionNote": "Seven anchor tasks that fit a greenhouse; livestock, field-crop and farm-finance tasks are left out. Five label duties copied exactly from 45-2092.00. Author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:1831"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Farm Files Crops",
+   "row": "software_skills.csv:1814"
+  },
+  {
+   "category": "Accounting software",
+   "example": "AgData Blue Skies Accounting",
+   "row": "software_skills.csv:1792"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Farm Works Software Trac",
+   "row": "software_skills.csv:28541"
+  }
+ ],
+ "records": [
+  {
+   "name": "Crop batch",
+   "fields": [
+    "batch",
+    "plant",
+    "sown date",
+    "location",
+    "stage",
+    "quantity",
+    "losses"
+   ],
+   "basis": "task 21370; no crop record in the product"
+  },
+  {
+   "name": "Spray and feed log",
+   "fields": [
+    "date",
+    "batch",
+    "product",
+    "rate",
+    "operator",
+    "safe re-entry date"
+   ],
+   "basis": "tasks 23387, 21397; typed notes only"
+  },
+  {
+   "name": "Stock of supplies and plants",
+   "fields": [
+    "item",
+    "quantity",
+    "reorder level",
+    "supplier",
+    "price"
+   ],
+   "basis": "tasks 23389, 21371; product: stock per product (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "name": "Sales record",
+   "fields": [
+    "buyer",
+    "plants",
+    "quantity",
+    "price",
+    "delivery date",
+    "paid"
+   ],
+   "basis": "task 23376; product: invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Plan the season's sowings and care dates",
+   "duty": "21375"
+  },
+  {
+   "step": "Set and check heat, air and water",
+   "duty": "L-23381"
+  },
+  {
+   "step": "Inspect plants",
+   "duty": "L-23383",
+   "decision": {
+    "question": "Are there signs of pest or disease?",
+    "branches": [
+     "Yes: isolate the batch, treat it and record the spray",
+     "No: keep the schedule"
+    ]
+   }
+  },
+  {
+   "step": "Record growth, sprays and losses",
+   "duty": "L-23387"
+  },
+  {
+   "step": "Reorder supplies",
+   "duty": "L-23389",
+   "decision": {
+    "question": "Is an item below its reorder level?",
+    "branches": [
+     "Yes: order from the supplier",
+     "No: wait"
+    ]
+   }
+  },
+  {
+   "step": "Agree sales with buyers",
+   "duty": "21383"
+  },
+  {
+   "step": "Sell, deliver and take payment",
+   "duty": "L-23376"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: pesticide handling rules, plant health and movement controls and any nursery registration were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21375",
+   "status": "partial",
+   "product": "planting and care dates can be calendar events (apps/web/src/app/app/calendar/create-event-dialog.tsx:165; apps/server/src/modules/calendar/calendar.controller.ts:450). Choosing growing conditions is judgement. Not held: a schedule per crop batch that repeats by stage",
+   "followUp": "Draft FU-ATLAS-CROP-BATCH: batch record with stages and dated care tasks"
+  },
+  {
+   "duty": "21371",
+   "status": "partial",
+   "product": "plants for sale are products (apps/server/src/modules/catalog/catalog.controller.ts:52) with stock per location (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223), sold on quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: batches, growth stages or losses",
+   "followUp": "Draft FU-ATLAS-CROP-BATCH; referenced"
+  },
+  {
+   "duty": "21370",
+   "status": "partial",
+   "product": "readings can only be typed as free text, for example a note on a contact (apps/server/src/modules/crm/crm.controller.ts:1056). No record holds a crop or a dated reading against one",
+   "followUp": "Draft FU-ATLAS-CROP-BATCH; referenced"
+  },
+  {
+   "duty": "21374",
+   "status": "partial",
+   "product": "the money side is visible on Money > Overview (apps/web/src/app/app/financial-flow/page.tsx:232). Responding to pests, drought or fire is judgement and physical work",
+   "followUp": "Not drafted: the response is the grower's own"
+  },
+  {
+   "duty": "21397",
+   "status": "partial",
+   "product": "a safety check can be a calendar event (apps/web/src/app/app/calendar/create-event-dialog.tsx:165). Monitoring workers and processes is judgement. Not held: a checklist, chemical re-entry intervals or training records",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  },
+  {
+   "duty": "21383",
+   "status": "partial",
+   "product": "an offer to a buyer can be a quote with lines (apps/server/src/modules/commerce/commerce.controller.ts:1298), with email from the connected mailbox (apps/server/src/modules/commerce/commerce.controller.ts:1591). The negotiating is spoken",
+   "followUp": "Not drafted: negotiation is not proposed"
+  },
+  {
+   "duty": "21379",
+   "status": "missing",
+   "product": "inspecting and repairing facilities is physical work (rating rule)",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  },
+  {
+   "duty": "L-23387",
+   "status": "partial",
+   "product": "costs are kept as bills and their payment (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55). Pesticide use and yields have no record beyond free text (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "followUp": "Draft FU-ATLAS-CROP-BATCH (spray and yield lines)"
+  },
+  {
+   "duty": "L-23389",
+   "status": "partial",
+   "product": "stock per product with a reorder level (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223); purchases from suppliers as bills (apps/server/src/modules/expenses/bills.controller.ts:30). Not held: lot and expiry of chemicals, or a purchase order tied to the reorder",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY; referenced"
+  },
+  {
+   "duty": "L-23376",
+   "status": "partial",
+   "product": "the sale is an invoice and payment (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029) on products (apps/server/src/modules/catalog/catalog.controller.ts:52). Delivery is physical; no delivery run for the business's own orders was checked",
+   "followUp": "Not drafted: delivery is physical"
+  },
+  {
+   "duty": "L-23381",
+   "status": "missing",
+   "product": "regulating greenhouse and irrigation systems is machine operation (rating rule)",
+   "followUp": "Not drafted: equipment control is outside a business system"
+  },
+  {
+   "duty": "L-23383",
+   "status": "missing",
+   "product": "feeling leaves and noting colour is an inspecting act (rating rule)",
+   "followUp": "Not drafted: inspection is the grower's own"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Greenhouse grower",
+   "module": "revenue",
+   "access": "write",
+   "why": "products, quotes and invoices (apps/server/src/modules/catalog/catalog.controller.ts:52; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Greenhouse grower",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Greenhouse grower",
+   "module": "bookings",
+   "access": "write",
+   "why": "care dates and checks (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). An owner-grower holds all of them; a hired grower's split is author judgement.",
+ "approvals": [
+  {
+   "decision": "Buy supplies or equipment",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "an approval request can be decided (apps/server/src/modules/approvals/approval.controller.ts:134); nothing found makes a bill wait for one"
+  },
+  {
+   "decision": "Destroy or discount a diseased batch",
+   "approverRole": "Owner or head grower",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on nursery or pesticide permits."
+ },
+ "productGapsNote": "0 covered; 9 partial; 3 missing (21379, L-23381, L-23383). Rating rule (LC-D64) as above. Rows were judged against the certified 11-9013.00 (L070c4) and 45-2092.00 (L478r2). New follow-up draft named: FU-ATLAS-CROP-BATCH.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:31:05Z"
+ }
+}
