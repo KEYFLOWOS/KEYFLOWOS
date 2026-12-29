@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG225-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG225",
+ "record": {
+  "file": "scope/ingest/IG225.json",
+  "sha256": "4f33380fa2c3d5d8c36a5bf0cd70cb98e432adf74a55f41792d4bf023c68ec67",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c7fe2a8dbb041ecf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Platform marketplace trust specialist -> 13-2099.04 (related, NEEDS_DOSSIER). Agree. 'Fraud Prevention Specialist' is under 13-2099.04; none of its 23 tasks names listings, user reviews or appeals, so related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c818e18ff0462c2d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tax adviser -> 13-2082.00 (exact, NEEDS_DOSSIER). Agree. 'Tax Advisor' is listed only under 13-2082.00, but that code is defined as preparing returns for individuals and small businesses; planning for companies and representing clients are not in its 12 tasks, so refusing the alias is defensible. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
