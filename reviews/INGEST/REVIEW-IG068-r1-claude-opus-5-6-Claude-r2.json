@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG068-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG068",
+ "record": {
+  "file": "scope/ingest/IG068.json",
+  "sha256": "f36e1d409dca114024157e6f603d4b1616915e9120ea3da3f8299fbc5965ea76",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-205d6bbf726339d5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1041.00 opened: 4 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Research Compliance Specialist under 13-1041.07 (job_titles.csv) is a nearer title than the two the record names. It strengthens the compliance family; the relation is related and a dossier is due either way."
+  },
+  {
+   "id": "PW-DISC-20c9abc854f258ac",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "31-1122.00 opened: 5 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. The 31-1122.00 definition names people with disabilities; personal care, communication, transport and records are all stated."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
