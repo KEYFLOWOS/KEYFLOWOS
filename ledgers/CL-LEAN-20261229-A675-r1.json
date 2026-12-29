@@ -1,0 +1,71 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A675-r1",
+ "ledgerSequence": "A675",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "recorderWorker": "Claude-r3",
+ "timestampUtc": "2026-12-29T02:49:05Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-r3, author Claude-Gauss, reviewer Claude-r2: three different workers)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "G107",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "PW-DISC-9d2884d68a5db49c"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-9d2884d68a5db49c",
+   "title": "Plastic surgeon",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G107",
+   "authorBatch": "G107",
+   "payload": {
+    "file": "LEAN-PW-DISC-9d2884d68a5db49c-G107r1.json",
+    "sha256": "c25fb33bc7e916d3b661323fa19de462e6047cee78ddf7be4b827c4a55bf7e29",
+    "bytes": 33074,
+    "driveFileId": "17DMx_r5zItl3WEPuj3megJvY7arseGFk",
+    "receiptSha256": "f6b204ffd2642c262ba035e7e3304479571042344a7d24d2c18dda9308388970"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-9d2884d68a5db49c-G107-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "130adb0c233f5baa03ed1d76e085212c89a9a3ee8aff95b5988e950f30de9e2c",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-9d2884d68a5db49c-G107-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 1,
+  "leanCertifiedNetNew": 1,
+  "reversed": 0,
+  "netChange": 1
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 925,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 926
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}
