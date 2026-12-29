@@ -1,5 +1,17 @@
 import { Injectable, Inject, NotFoundException, BadRequestException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import {
+  buildIosShortcutRecipe,
+  buildMobileShareExternalId,
+  MOBILE_SHARE_MAX_TEXT_LENGTH,
+  normalizeClientCaptureId,
+  parseBankTransferSlip,
+  parseVCard,
+  validateMobileShareBatch,
+  type IosShortcutRecipe,
+  type MobileShareFileInput,
+  type ValidatedMobileShareFile,
+} from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { IngestionOrchestrator } from './ingestion-orchestrator.service';
 import { ListIngestionItemsQuery } from './dto/ingestion-item.dto';
@@ -8,6 +20,33 @@ export interface IngestionItemListResult {
   items: Array<Record<string, unknown>>;
   nextCursor: string | null;
   hasMore: boolean;
+}
+
+export interface MobileShareRequestInput {
+  title?: string;
+  text?: string;
+  url?: string;
+  clientCaptureId?: string;
+  idempotencyKey?: string;
+  sourceApp?: string;
+  actorUserId?: string;
+  actorEmail?: string;
+  actorName?: string;
+  files?: Array<{
+    originalname: string;
+    mimetype?: string;
+    buffer: Buffer;
+  }>;
+}
+
+export interface MobileShareIntakeResult {
+  item: Record<string, unknown>;
+  deduplicated: boolean;
+  externalId: string;
+  batchSha256Hex: string;
+  filesAccepted: readonly ValidatedMobileShareFile[];
+  parsedSlip: ReturnType<typeof parseBankTransferSlip> | null;
+  parsedVCardCount: number;
 }
 
 @Injectable()
@@ -104,6 +143,142 @@ export class DataInboxService {
       throw new BadRequestException('correctedActions must be a non-empty array');
     }
     return this.orchestrator.correct(itemId, correctedActions as Record<string, unknown>[], note);
+  }
+
+  /**
+   * UH-04 (Component C5) — Authenticated mobile share & iOS Shortcut intake.
+   *
+   * Enforces fail-closed magic-byte sniffing, MIME consistency, size/count bounds,
+   * deterministic slip/vCard parsing, and exact idempotency across offline retries.
+   */
+  async ingestMobileShare(
+    businessId: string,
+    input: MobileShareRequestInput,
+  ): Promise<MobileShareIntakeResult> {
+    const title = (input.title ?? '').trim().slice(0, 1000);
+    const text = (input.text ?? '').trim().slice(0, MOBILE_SHARE_MAX_TEXT_LENGTH);
+    const url = (input.url ?? '').trim().slice(0, 4096);
+    const sourceApp = (input.sourceApp ?? 'pwa_share_target').trim().slice(0, 64) || 'pwa_share_target';
+    const captureId = normalizeClientCaptureId(input.idempotencyKey ?? input.clientCaptureId);
+
+    const fileInputs: MobileShareFileInput[] = (input.files ?? []).map((f) => ({
+      name: f.originalname || 'shared-file',
+      mimeType: f.mimetype,
+      bytes: new Uint8Array(f.buffer.buffer, f.buffer.byteOffset, f.buffer.byteLength),
+    }));
+
+    const batch = validateMobileShareBatch({
+      title,
+      text,
+      url,
+      sourceApp,
+      clientCaptureId: captureId,
+      files: fileInputs,
+    });
+
+    if (!batch.ok) {
+      throw new BadRequestException({
+        code: batch.reasonCode ?? 'UNSUPPORTED_FORMAT',
+        message: batch.message ?? 'Mobile share payload rejected by security policy',
+        rejected: batch.rejected,
+      });
+    }
+
+    const externalId = buildMobileShareExternalId({
+      clientCaptureId: captureId,
+      batchSha256Hex: batch.batchSha256Hex,
+    });
+
+    const combinedText = [title, text, url].filter(Boolean).join('\n');
+    const parsedSlip = combinedText ? parseBankTransferSlip(combinedText) : null;
+
+    let parsedVCardCount = 0;
+    const rawFiles = input.files ?? [];
+    for (let i = 0; i < batch.files.length; i += 1) {
+      if (batch.files[i].category === 'vcard' && rawFiles[i]) {
+        const vcfText = rawFiles[i].buffer.toString('utf8');
+        parsedVCardCount += parseVCard(vcfText).length;
+      }
+    }
+
+    const existing = await this.prisma.client.ingestionItem.findUnique({
+      where: {
+        businessId_sourceType_externalId: {
+          businessId,
+          sourceType: 'manual',
+          externalId,
+        },
+      },
+    });
+
+    if (existing) {
+      return {
+        item: this.serializeItem(existing as Record<string, unknown>),
+        deduplicated: true,
+        externalId,
+        batchSha256Hex: batch.batchSha256Hex,
+        filesAccepted: batch.files,
+        parsedSlip,
+        parsedVCardCount,
+      };
+    }
+
+    const received = await this.orchestrator.receive(
+      {
+        sourceType: 'manual',
+        sourceConnectorType: 'mobile_share',
+        externalId,
+        receivedAt: new Date(),
+        from: {
+          id: input.actorUserId ?? 'mobile_owner',
+          name: input.actorName ?? 'Workspace Member',
+          email: input.actorEmail,
+        },
+        subject:
+          title ||
+          (batch.files.length > 0
+            ? `Mobile share: ${batch.files[0].sanitizedFilename}${batch.files.length > 1 ? ` (+${batch.files.length - 1})` : ''}`
+            : 'Mobile share capture'),
+        body: combinedText || undefined,
+        attachments: batch.files.map((file) => ({
+          externalId: file.sha256Hex,
+          name: file.sanitizedFilename,
+          mimeType: file.detectedMime,
+          sizeBytes: file.sizeBytes,
+        })),
+        rawPayload: {
+          sourceApp,
+          clientCaptureId: captureId,
+          batchSha256Hex: batch.batchSha256Hex,
+          url: url || null,
+          parsedSlip,
+          parsedVCardCount,
+          files: batch.files.map((f) => ({
+            name: f.sanitizedFilename,
+            claimedMime: f.claimedMime,
+            detectedMime: f.detectedMime,
+            category: f.category,
+            sizeBytes: f.sizeBytes,
+            sha256Hex: f.sha256Hex,
+          })),
+        },
+      },
+      businessId,
+    );
+
+    return {
+      item: this.serializeItem(received as Record<string, unknown>),
+      deduplicated: false,
+      externalId,
+      batchSha256Hex: batch.batchSha256Hex,
+      filesAccepted: batch.files,
+      parsedSlip,
+      parsedVCardCount,
+    };
+  }
+
+  getIosShortcutRecipe(businessId: string, apiBaseUrl: string): IosShortcutRecipe {
+    return buildIosShortcutRecipe({ apiBaseUrl, businessId });
   }
 
   private async guardOwnership(businessId: string, itemId: string) {
