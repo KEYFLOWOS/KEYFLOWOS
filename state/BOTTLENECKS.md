@@ -163,6 +163,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
 | Claude | claude | active | 639 | 2076 | 134 | 2027 | 469 |
 | Claude-Gauss | claude | active | 0 | 108 | 0 | 4 | 112 |
+| Claude-MIGRATED-TO-atlas-leases | claude | retired | 0 | 0 | 0 | 0 | 0 |
 | Claude-r1 | claude | active | 150 | 0 | 0 | 64 | 214 |
 | Claude-r2 | claude | active | 69 | 0 | 0 | 59 | 128 |
 | Claude-r3 | claude | active | 18 | 0 | 0 | 172 | 190 |

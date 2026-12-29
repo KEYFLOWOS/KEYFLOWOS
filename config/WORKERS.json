@@ -53,6 +53,17 @@
    "registeredUtc": "2026-12-28T03:24:20Z",
    "status": "active"
   },
+  "Claude-MIGRATED-TO-atlas-leases": {
+   "kind": "claude",
+   "legacy": false,
+   "models": [
+    "claude-cutover-fence"
+   ],
+   "sessionPrefixes": [],
+   "driveFolder": "Claude/Claude-MIGRATED-TO-atlas-leases/",
+   "registeredUtc": "2026-12-29T20:05:55Z",
+   "status": "retired"
+  },
   "Claude-r1": {
    "kind": "claude",
    "legacy": false,
@@ -140,6 +151,7 @@
   "ChatGPT": "92bbe653f5b1930042a339461aca7450b6880e05a986e5dc776472de8f5cc1ed",
   "Claude": "f84a66d3643ac4d239fa727b6957a7a3e343e8a408ef71778571a7c23dee6ee8",
   "Claude-Gauss": "0113909bf30c1f4fe750b4b82193b4d10bd2a8114033f3ce5175f46160447128",
+  "Claude-MIGRATED-TO-atlas-leases": "c89a3dbe4e5d502589a38ab370cbcc4938212e818df5663d4d858f9c1782612a",
   "Claude-r1": "16f5dfb55116abf82b756c8816cbe3b6ef4c3ec7c6d40e5d4f36fba070a30377",
   "Claude-r2": "e694f61e74d94674440a09fd423129fe7223e0ba00eff3f5c586d170af488cfd",
   "Claude-r3": "4613155d9dfb2eec5a15db8f907308b186e304ca702eb74b3ac8fe3f4b34c77c",

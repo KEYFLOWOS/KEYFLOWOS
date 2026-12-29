@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.worker.v1",
+ "name": "Claude-MIGRATED-TO-atlas-leases",
+ "kind": "claude",
+ "legacy": false,
+ "models": [
+  "claude-cutover-fence"
+ ],
+ "sessionPrefixes": [],
+ "driveFolder": "Claude/Claude-MIGRATED-TO-atlas-leases/",
+ "registeredUtc": "2026-12-29T20:05:55Z",
+ "heartbeatUtc": "2026-12-29T20:05:55Z",
+ "status": "retired",
+ "retiredUtc": "2026-12-29T20:05:55Z",
+ "lastWriter": "Claude-MIGRATED-TO-atlas-leases",
+ "registeredBySession": "tools/lease.py (LC-D76a cutover; no session: not a worker)",
+ "note": "LC-D76a cutover: not a worker. It only holds the fences in the old lease path leases/ on atlas-coordination that keep old lease tools from claiming units whose leases now live on refs/heads/atlas-leases. Written by tools/lease.py, retired from the start, never claims."
+}

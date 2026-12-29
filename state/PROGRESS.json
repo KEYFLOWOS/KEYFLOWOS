@@ -11037,6 +11037,16 @@
     "driveFolder": "Claude/Claude-Gauss/"
    },
    {
+    "name": "Claude-MIGRATED-TO-atlas-leases",
+    "kind": "claude",
+    "status": "retired",
+    "legacy": false,
+    "models": [
+     "claude-cutover-fence"
+    ],
+    "driveFolder": "Claude/Claude-MIGRATED-TO-atlas-leases/"
+   },
+   {
     "name": "Claude-r1",
     "kind": "claude",
     "status": "active",
