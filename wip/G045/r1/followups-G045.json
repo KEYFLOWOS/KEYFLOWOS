@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G045",
+ "rows": [
+  {
+   "id": "FU-ATLAS-APPROVAL-DETAIL-DECIDE",
+   "title": "Approve and Reject on an approval request's own page send only a comment or a reason (apps/web/src/app/app/approvals/[id]/page.tsx:127; apps/web/src/lib/api/approvals.ts:83; apps/web/src/lib/api/approvals.ts:94), while the server requires a decision field (apps/server/src/modules/approvals/dto/decide-approval-step.dto.ts:6): as read, both buttons are refused. The same buttons on Today send it (apps/web/src/lib/api/today.ts:166)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "G045 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G045 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-479a8613186bd99f (Programme director) rows 21476 and L-8830",
+   "note": "(1) send the decision, as Today does; (2) send the reason as comment, the name the server reads; (3) add a box for that comment, so a request can be sent back with the changes wanted. Reviewers of ledger CL-LEAN-20261221-A523 noted the possible refusal and that a decision comment has no holder. Found by reading the code, not by running it. A search of WORK-LEDGER.json and PROGRAMME-PLAN-001.json, and of the follow-up files in the atlas repository and the other batches' drafts, found no row for it",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-EXPIRY-ALERT-TRUTH",
+   "title": "Settings > Compliance shows an Expiry Alerts count (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:220) that reads stored lots (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:72), but no page was found that stores a lot (the route is apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:311): a pharmacy, clinic or food business sees 0 and can take it to mean that nothing has expired",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "G045 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G045 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-4c99b107c90af2e9 (Dispensary assistant) row 1940",
+   "note": "until batch and expiry are held on stock (MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo), MD-INV-RECALL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17607, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo)), hide the count or say that expiry dates are not tracked. The sample lots in the tool on the same page (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:196) should be marked as an example. Found by reading the code, not by running it. A search of WORK-LEDGER.json and PROGRAMME-PLAN-001.json, and of the follow-up files in the atlas repository and the other batches' drafts, found no row for it",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-PROGRAMME-VIEW",
+   "title": "A view of several projects as one programme: hidden Projects hold a priority (low to urgent), a budget and one goal link per project (packages/db/prisma/schema.prisma:4390; packages/db/prisma/schema.prisma:4404; packages/db/prisma/schema.prisma:4415), but no ranking against each other, no shared budget and no link that says one project waits for another",
+   "lane": "web",
+   "size": "M",
+   "priority": "P3",
+   "source": "G045 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G045 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-479a8613186bd99f (Programme director) rows 21467, 21470, 21469, 21478 and L-8827",
+   "note": "for the V1.2 return of Projects, not v1. Owner choice first: a goal with its projects may be enough as the programme. Then: rank, share of a total budget, spent and expected per project, waits for, and one status line each. Found by reading the code, not by running it. A search of WORK-LEDGER.json and PROGRAMME-PLAN-001.json, and of the follow-up files in the atlas repository and the other batches' drafts, found no row for it",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G045-LEAN-AUTHOR",
+ "batch": "G045",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G045",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-4c99b107c90af2e9",
+   "file": "LEAN-PW-DISC-4c99b107c90af2e9-G045r1.json",
+   "sha256": "f768321c93340120e500498397405536dfe51b165bfc73b6efa9d8624ee2886b",
+   "branchPath": "wip/G045/r1/LEAN-PW-DISC-4c99b107c90af2e9-G045r1.json",
+   "driveId": "1Aae1ep4koOJlPzaCUR7Y_UU7wtHQ5AzR",
+   "receiptSha256": "e63d212951fd75fcf1e3509cffef38a20ccc40900be259f6233ad9aa2af6888c",
+   "receiptFile": "wip/G045/r1/LEAN-PW-DISC-4c99b107c90af2e9-G045r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-479a8613186bd99f",
+   "file": "LEAN-PW-DISC-479a8613186bd99f-G045r1.json",
+   "sha256": "bff2ff7182bb827e3a36e5d2e397af964fcc41a82848d5765f33867d8638d6f5",
+   "branchPath": "wip/G045/r1/LEAN-PW-DISC-479a8613186bd99f-G045r1.json",
+   "driveId": "1vDAlcbccJeCipMjkfCyP2FQZqzSe7df7",
+   "receiptSha256": "b7e1069b8a8efd1d763d7477e56ccafbd416737fcabd23762fcf2d41b750c42f",
+   "receiptFile": "wip/G045/r1/LEAN-PW-DISC-479a8613186bd99f-G045r1-receipt.json"
+  },
+  {
+   "id": "followups-G045",
+   "file": "followups-G045.json",
+   "sha256": "67416c20cb1f29b7fd34a68e5e688d0bf3607c4ba6dab8b9f051ea7a8f24decc",
+   "branchPath": "wip/G045/r1/followups-G045.json",
+   "driveId": "10vUbTt44_mcm2Hl9V8cMLz1peYl-qHz3",
+   "receiptSha256": "8b6aa4df1c9322ec7d64707b6d9fd12923bf80bd81a3d1b90c63069e0e3f252c",
+   "receiptFile": "wip/G045/r1/followups-G045-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers and three follow-up drafts; READY for independent review. For the queue owner: Dispensary assistant looks closer to certified 31-9095.00 Pharmacy Aides than to its anchor; O*NET lists Program Director under certified 11-1021.00. Reviewer: please say whether either is an alias, and test L-8831 on Programme director (missing) and 1945 on Dispensary assistant (missing here, partial in the anchor)."
+}

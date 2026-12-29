@@ -1,0 +1,541 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G045r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G045",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-479a8613186bd99f",
+ "title": "Programme director",
+ "globalLabel": {
+  "id": "PW-DISC-479a8613186bd99f",
+  "title": "Programme director",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:557 (canonicalCandidate 13-1082.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1082.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "64.7",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1079"
+ },
+ "derivedFrom": "New dossier. Anchor rows were compared by script with the certified 13-1082.00 (L066c3, ledger A611), and rows L-20704 and L-20699 with the certified 11-1021.00 (L052c1, ledger A292). 11-1011.00 is certified in depth only, with no product ratings, so L-8827, L-8830 and L-8831 have no certified rating to match.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:81 and occupation_data.csv:4. The 20 tasks of 13-1082.00 are task_statements.csv:1613-1632. O*NET has no title spelled Programme Director. Near titles: \"Program Director\" (11-1021.00, job_titles.csv:151), \"Program Director\" (21-2021.00, job_titles.csv:10845), \"Program Director (PD)\" (27-2012.03, job_titles.csv:14690), \"Program Manager\" (11-1021.00, job_titles.csv:152), \"Project Director\" (11-9199.00, job_titles.csv:2002), \"Program Manager\" (11-9199.00, job_titles.csv:1999), \"Program Manager\" (11-9151.00, job_titles.csv:1765).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public careers page was tried once; the network settings did not allow it, so no web page is a source. Search result snippets were seen but their pages were not opened; nothing in this file rests on them."
+ },
+ "scopeStatement": "Reading chosen: the person who answers for a group of related projects as a whole: its aims, its budget, which project gets people and money first, and the result. Project managers run the single projects and report to this person. Setting: a private Trinidad and Tobago company of some size, such as a contractor, consultancy or IT firm (author judgement). The title has other meanings, and the queue owner may want to settle which is meant. O*NET lists Program Director word for word under 11-1021.00 General and Operations Managers and under 21-2021.00 (religious education), and with the short form PD under 27-2012.03 (radio and television); all three are certified. If the first is meant, this label may be an alias of 11-1021.00. No O*NET task was found that covers choosing or ordering projects in a portfolio; the nearest are 21467 and L-8827, and that part of the job is shown in the journey and records only. In v1 the main tools of this job are hidden: projects (packages/shared/src/v1-modules.ts:515), goals (packages/shared/src/v1-modules.ts:627), budgets (packages/shared/src/v1-modules.ts:279), time tracking (packages/shared/src/v1-modules.ts:235), performance (packages/shared/src/v1-modules.ts:535) and governance (packages/shared/src/v1-modules.ts:606). So KEYFLOW today holds the surroundings of a programme (contacts, costs, whole-business reports, approvals), not the programme.",
+ "coreDuties": [
+  {
+   "id": "21463",
+   "duty": "Communicate with key stakeholders to determine project requirements and objectives.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1613",
+    "task_ratings.csv:13896"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21467",
+   "duty": "Identify project needs such as resources, staff, or finances by reviewing project objectives and schedules.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:1614",
+    "task_ratings.csv:13905"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21464",
+   "duty": "Confer with project personnel to identify and resolve problems.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:1616",
+    "task_ratings.csv:13923"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21479",
+   "duty": "Request and review project updates to ensure deadlines are met.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:1618",
+    "task_ratings.csv:13941"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21470",
+   "duty": "Monitor project milestones and deliverables.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:1619",
+    "task_ratings.csv:13950"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21472",
+   "duty": "Negotiate with project stakeholders or suppliers to obtain resources or materials.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:1623",
+    "task_ratings.csv:13986"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21469",
+   "duty": "Monitor costs incurred by project staff to identify budget issues.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:1624",
+    "task_ratings.csv:13995"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21478",
+   "duty": "Report project status, such as budget, resources, technical issues, or customer satisfaction, to managers.",
+   "taskType": "Core",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:1628",
+    "task_ratings.csv:14031"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21476",
+   "duty": "Propose, review, or approve modifications to project plans.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:1629",
+    "task_ratings.csv:14040"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "L-20704",
+   "duty": "Establish or implement departmental policies, goals, objectives, or procedures in conjunction with board members, organization officials, or staff members.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:58",
+    "task_ratings.csv:513"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20704, statement copied exactly (task_statements.csv:58; importance and type are that occupation's). For this title: the director sets the aims and common rules that all the projects in the programme work to"
+  },
+  {
+   "id": "L-8827",
+   "duty": "Prepare budgets for approval, including those for funding or implementation of programs.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:4",
+    "task_ratings.csv:27"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8827, statement copied exactly (task_statements.csv:4; importance and type are that occupation's). For this title: one budget for the whole programme, put up for approval and shared between its projects; the anchor has a budget for one project"
+  },
+  {
+   "id": "L-20699",
+   "duty": "Review financial statements, sales or activity reports, or other performance data to measure productivity or goal achievement or to identify areas needing cost reduction or program improvement.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:51",
+    "task_ratings.csv:450"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20699, statement copied exactly (task_statements.csv:51; importance and type are that occupation's). For this title: the director judges the programme on its results, not one project on its plan"
+  },
+  {
+   "id": "L-8830",
+   "duty": "Review reports submitted by staff members to recommend approval or to suggest changes.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:13",
+    "task_ratings.csv:108"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8830, statement copied exactly (task_statements.csv:13; importance and type are that occupation's). For this title: project managers report to the director, who approves what they ask or sends it back"
+  },
+  {
+   "id": "L-8831",
+   "duty": "Appoint department heads or managers and assign or delegate responsibilities to them.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:11",
+    "task_ratings.csv:90"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8831, statement copied exactly (task_statements.csv:11; importance and type are that occupation's). For this title: the director chooses who runs each project and gives them authority to do it"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 9 of the anchor's 20 tasks, those a director does across projects. Left out as the project manager's own work: 21462, 21481, 21466, 21473, 21465, 21475, 21468, 21477 and 21480 (assigning tasks, plans, schedules, vendors and records of one project). 21471 (feedback to project staff) is left to the project managers, and 21474 (budget estimates and cost reports) is taken up at programme level by L-8827. Label-specific: two tasks copied exactly from 11-1021.00 and three from 11-1011.00 Chief Executives. The chief executive tasks are used for their wording only; the director answers for a programme, not the company.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Oracle Primavera Enterprise Project Portfolio Management",
+   "row": "software_skills.csv:3916"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Project",
+   "row": "software_skills.csv:3900"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3894"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:3899"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:3901"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Teams",
+   "row": "software_skills.csv:3902"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1082.00; the first is made for a group of projects. Which tools Trinidad and Tobago companies use was not checked.",
+ "records": [
+  {
+   "name": "Programme plan",
+   "fields": [
+    "aim and sponsor",
+    "projects in the programme",
+    "order of importance and why",
+    "start and end",
+    "which project waits for which",
+    "decision date"
+   ],
+   "basis": "tasks 20704, 21467; product: none in v1 (Projects and Goals hidden)"
+  },
+  {
+   "name": "Programme budget",
+   "fields": [
+    "total approved",
+    "share per project",
+    "spent",
+    "committed",
+    "expected at the end",
+    "held in reserve"
+   ],
+   "basis": "tasks 8827, 21469; product: expenses and bills, with no total per project"
+  },
+  {
+   "name": "Status summary",
+   "fields": [
+    "project and manager",
+    "on time, late or stopped",
+    "cost against budget",
+    "main risk",
+    "decision needed"
+   ],
+   "basis": "tasks 21478, 21470, 21479; product: whole-business reports only"
+  },
+  {
+   "name": "Decision and change log",
+   "fields": [
+    "request and who asked",
+    "project",
+    "effect on cost and date",
+    "approved, changed or refused",
+    "by whom and when"
+   ],
+   "basis": "tasks 21476, 8830; product: General requests on Approvals, decided from Today"
+  },
+  {
+   "name": "Results sheet",
+   "fields": [
+    "measure",
+    "starting value",
+    "target",
+    "value now",
+    "date",
+    "who reports it"
+   ],
+   "basis": "task 20699; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree the aim of the programme with the owner or board",
+   "duty": "L-20704"
+  },
+  {
+   "step": "List the projects and compare what each needs and gives",
+   "duty": "21467",
+   "decision": {
+    "question": "Does this project belong in the programme now?",
+    "branches": [
+     "yes: give it a place and a share of the budget",
+     "later: hold it and say what it waits for",
+     "no: stop it and tell its sponsor"
+    ]
+   }
+  },
+  {
+   "step": "Prepare the programme budget and put it up for approval",
+   "duty": "L-8827"
+  },
+  {
+   "step": "Name a project manager for each project and say what they may decide",
+   "duty": "L-8831"
+  },
+  {
+   "step": "Ask for each manager's update before the monthly meeting",
+   "duty": "21479"
+  },
+  {
+   "step": "Compare milestones and costs across the projects",
+   "duty": "21469",
+   "decision": {
+    "question": "Is a project late or over its share?",
+    "branches": [
+     "no: carry on",
+     "yes, and the programme can bear it: move people or money",
+     "yes, and it cannot: change, pause or stop the project"
+    ]
+   }
+  },
+  {
+   "step": "Settle problems between projects with the managers",
+   "duty": "21464"
+  },
+  {
+   "step": "Decide the requests for change and record why",
+   "duty": "21476"
+  },
+  {
+   "step": "Report the state of the programme to the owner or board",
+   "duty": "21478"
+  },
+  {
+   "step": "Check whether the finished projects gave the result that was promised",
+   "duty": "L-20699"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: how companies here use this title, public tender and funder rules, and any professional requirement for running large projects were not checked against a primary source, so nothing is stated and no body is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21463",
+   "status": "partial",
+   "product": "sponsors and other stakeholders are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and what they want can be kept as notes (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Email can go out at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), but the writing window opens from a contact only for a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315) or a suggested email (apps/web/src/components/contacts/contact-insight-card.tsx:182). Not held: requirements and objectives of a project or a programme, or who agreed them",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "21467",
+   "status": "missing",
+   "product": "deciding which project needs people or money, and which must wait, is judging. No reachable v1 page holds projects with their needs side by side: Projects are hidden until V1.2 (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185), and so are time tracking (packages/shared/src/v1-modules.ts:235), budgets (packages/shared/src/v1-modules.ts:279) and structure (packages/shared/src/v1-modules.ts:472)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT. New draft FU-ATLAS-PROGRAMME-VIEW (followups-G045.json)."
+  },
+  {
+   "duty": "21464",
+   "status": "missing",
+   "product": "conferring with project managers to settle a problem is spoken. Around it only: a calendar event for the meeting (apps/server/src/modules/calendar/calendar.controller.ts:450), or notes on a contact. No list of issues with owner, date and result was found",
+   "followUp": "L058 draft FU-ATLAS-PROJECT-RISK-LOG; L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "21479",
+   "status": "partial",
+   "product": "the Activity tab on Settings > Team shows what members did in the app at team read (apps/server/src/modules/identity/identity.controller.ts:1397; apps/web/src/app/app/settings/team/page.tsx:148). It is a log of actions, not progress against a deadline. Not held: a request for an update, the answer, or work that is overdue per project; Projects are hidden until V1.2 (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT (open and overdue work per person). Referenced."
+  },
+  {
+   "duty": "21470",
+   "status": "partial",
+   "product": "a milestone can be stood in for by a dated follow-up task on the client or sponsor at crm write (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/components/contacts/contact-detail-info.tsx:237). Not held: milestones or deliverables of a project, their status, or how a delay in one project moves another; Projects are hidden until V1.2 (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185)",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L012 draft FU-ATLAS-WORK-ASSIGNMENT. New draft FU-ATLAS-PROGRAMME-VIEW (followups-G045.json)."
+  },
+  {
+   "duty": "21472",
+   "status": "missing",
+   "product": "bargaining over people, money or materials between projects and suppliers is negotiating. Around it only: contacts with notes, and the supplier's bill once agreed",
+   "followUp": "Planned: MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Referenced."
+  },
+  {
+   "duty": "21469",
+   "status": "partial",
+   "product": "costs are kept as expenses and bills, which others enter at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30). The director can find a project's costs at expenses read only if its name was typed in the description or notes, because the list can be searched (apps/server/src/modules/expenses/expenses.controller.ts:23; apps/web/src/app/app/expenses/page.tsx:580; apps/server/src/modules/expenses/expenses.service.ts:388). The form offers a project only when projects exist (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:774). Not held: a total per project or a budget to compare with; Expense budgets are hidden (packages/shared/src/v1-modules.ts:279)",
+   "followUp": "L006 draft FU-ATLAS-EXPENSE-CLAIM (who spent it); Expense budgets return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced. New draft FU-ATLAS-PROGRAMME-VIEW (followups-G045.json)."
+  },
+  {
+   "duty": "21478",
+   "status": "partial",
+   "product": "the money side of a status report comes from the Reports page (apps/web/src/lib/nav-config.ts:250) at revenue read: Profit and Loss (apps/server/src/modules/reports/reports.controller.ts:237), Revenue by Contact (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:36) and expenses By Category (apps/web/src/app/app/reports/components/expenses-view.tsx:56). These are for the whole business. Not held: status, budget, issues or satisfaction per project, so the report itself is written elsewhere",
+   "followUp": "L058 draft FU-ATLAS-PROJECT-RISK-LOG; L012 draft FU-ATLAS-WORK-ASSIGNMENT. New draft FU-ATLAS-PROGRAMME-VIEW (followups-G045.json)."
+  },
+  {
+   "duty": "21476",
+   "status": "partial",
+   "product": "a change can be put up and decided: a General request on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:196; apps/web/src/app/app/approvals/page.tsx:153) carries a title and a text, needs operations write (apps/server/src/modules/approvals/approval-request.service.ts:34), and is approved or rejected from Today (apps/web/src/lib/nav-config.ts:193; apps/web/src/app/app/command-center/today/today-blocks.tsx:105; apps/web/src/lib/api/today.ts:166). Approve and Reject on the request's own page send no decision (apps/web/src/app/app/approvals/[id]/page.tsx:127; apps/web/src/lib/api/approvals.ts:83; apps/web/src/lib/api/approvals.ts:94), which the server requires (apps/server/src/modules/approvals/dto/decide-approval-step.dto.ts:6), so as read they are refused. The approver is typed as a user ID (apps/web/src/app/app/approvals/page.tsx:423). Not held: a link to the plan or budget it changes; change orders are hidden with Projects (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN. Referenced. New draft FU-ATLAS-APPROVAL-DETAIL-DECIDE (followups-G045.json)."
+  },
+  {
+   "duty": "L-20704",
+   "status": "partial",
+   "product": "the common rules can be written: a Standard Operating Procedure or an Approval Matrix (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:225) is drafted in the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) from Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74). One main goal for the whole business can be typed as its north star on Business Genome (apps/web/src/lib/nav-config.ts:286; apps/web/src/app/app/profile/components/business-genome/dna-section-drawer.tsx:28; apps/server/src/modules/blueprint/blueprint.controller.ts:152; apps/web/src/lib/api/business-genome/constitution-and-governance.ts:10), at settings write, which the owner holds here. Not held: goals for a programme, with a measure, a target and progress; Goals are hidden (packages/shared/src/v1-modules.ts:627). Agreeing the goals with a board is conferring",
+   "followUp": "Goals return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). G040 draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE (measure, baseline, target and value). Referenced."
+  },
+  {
+   "duty": "L-8827",
+   "status": "missing",
+   "product": "building the programme's budget is planning. A Budget Template (apps/server/src/modules/documents/document-taxonomy.ts:201) can be drafted in the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) from Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74), but it is a text about the business, not a budget per project that spending is set against. Expense budgets are hidden (packages/shared/src/v1-modules.ts:279)",
+   "followUp": "L178 draft FU-ATLAS-OPERATING-BUDGET; Expense budgets return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced. New draft FU-ATLAS-PROGRAMME-VIEW (followups-G045.json)."
+  },
+  {
+   "duty": "L-20699",
+   "status": "partial",
+   "product": "the business's own figures can be reviewed on the Reports page (apps/web/src/lib/nav-config.ts:250) at revenue read: Profit and Loss (apps/server/src/modules/reports/reports.controller.ts:237), revenue by contact (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:36), expenses By Category and Top Vendors (apps/web/src/app/app/reports/components/expenses-view.tsx:56; apps/web/src/app/app/reports/components/expenses-view.tsx:71). Not held: a target to measure them against, or results per programme; Goals and Team performance are hidden (packages/shared/src/v1-modules.ts:627; packages/shared/src/v1-modules.ts:535). Deciding where to improve is judging",
+   "followUp": "L029 draft FU-ATLAS-REPORT-TABS-TRUTH; G040 draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE. Referenced."
+  },
+  {
+   "duty": "L-8830",
+   "status": "partial",
+   "product": "a project manager's report can be put up for a decision: a General request on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:196; apps/web/src/app/app/approvals/page.tsx:153) carries a title and a text, needs operations write (apps/server/src/modules/approvals/approval-request.service.ts:34), and is approved or rejected from Today (apps/web/src/lib/nav-config.ts:193; apps/web/src/app/app/command-center/today/today-blocks.tsx:105; apps/web/src/lib/api/today.ts:166). Approve and Reject on the request's own page send no decision (apps/web/src/app/app/approvals/[id]/page.tsx:127; apps/web/src/lib/api/approvals.ts:83; apps/web/src/lib/api/approvals.ts:94), which the server requires (apps/server/src/modules/approvals/dto/decide-approval-step.dto.ts:6), so as read they are refused. Not held: the changes the director asks for, because neither place offers a comment box, although the server would keep a comment (apps/server/src/modules/approvals/dto/decide-approval-step.dto.ts:10)",
+   "followUp": "New draft FU-ATLAS-APPROVAL-DETAIL-DECIDE (followups-G045.json)."
+  },
+  {
+   "duty": "L-8831",
+   "status": "missing",
+   "product": "choosing who runs a project and giving them authority is judging and directing. Around it only: what each member may open is set per module on Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240), which is access to the app, not charge of a project, and the owner does it here. Not held: who runs which project; Projects are hidden until V1.2 (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Programme director",
+   "module": "operations",
+   "access": "write",
+   "why": "raise and decide General requests, and draft documents (apps/server/src/modules/approvals/approval-request.service.ts:34; apps/server/src/modules/approvals/approval.controller.ts:134; apps/server/src/modules/documents/documents.controller.ts:72)"
+  },
+  {
+   "role": "Programme director",
+   "module": "revenue",
+   "access": "write",
+   "why": "the Reports page and email (apps/server/src/modules/reports/reports.controller.ts:237; apps/server/src/modules/commerce/commerce.controller.ts:1591); write is needed only for email and also opens invoices and refunds, so read is enough if email goes out another way"
+  },
+  {
+   "role": "Programme director",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports entry asks for revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Programme director",
+   "module": "expenses",
+   "access": "read",
+   "why": "search what was spent (apps/server/src/modules/expenses/expenses.controller.ts:23)"
+  },
+  {
+   "role": "Programme director",
+   "module": "crm",
+   "access": "write",
+   "why": "sponsors, notes and dated follow-ups (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Programme director",
+   "module": "team",
+   "access": "read",
+   "why": "the Activity tab (apps/server/src/modules/identity/identity.controller.ts:1397)"
+  },
+  {
+   "role": "Programme director",
+   "module": "settings",
+   "access": "none",
+   "why": "the north star and other business settings stay with the owner"
+  },
+  {
+   "role": "Project manager",
+   "module": "operations",
+   "access": "write",
+   "why": "raise requests to the director (apps/server/src/modules/approvals/approval-request.service.ts:34)"
+  },
+  {
+   "role": "Project manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "enter project costs with the project name in the notes (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Owner or managing director",
+   "module": "team",
+   "access": "write",
+   "why": "what each member may open; the server asks for team admin, the level above write"
+  },
+  {
+   "role": "Owner or managing director",
+   "module": "settings",
+   "access": "write",
+   "why": "the north star (apps/server/src/modules/blueprint/blueprint.controller.ts:152)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The director's own access covers every partial row; costs are entered by project managers and the north star by the owner, as those rows say. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Approve the programme budget and any increase",
+   "approverRole": "Owner or managing director",
+   "moneyLimit": null,
+   "product": "a General request can carry it; no budget changes when it is approved"
+  },
+  {
+   "decision": "Start, pause or stop a project",
+   "approverRole": "Programme director",
+   "moneyLimit": null,
+   "product": "none in v1; Projects are hidden"
+  },
+  {
+   "decision": "Move money or people between projects inside the approved budget",
+   "approverRole": "Programme director",
+   "moneyLimit": null,
+   "product": "none in v1"
+  },
+  {
+   "decision": "Accept a change to a project's scope, cost or date",
+   "approverRole": "Programme director",
+   "moneyLimit": null,
+   "product": "a General request decided from Today (apps/web/src/app/app/command-center/today/today-blocks.tsx:105), linked to no project"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. Project and goal events belong to modules hidden in v1, and no event about a programme was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or registration for this job in Trinidad and Tobago."
+ },
+ "productGapsNote": "0 covered; 9 partial (21463, 21479, 21470, 21469, 21478, 21476, L-20704, L-20699, L-8830); 5 missing (21467, 21464, 21472, L-8827, L-8831). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All nine anchor rows have the certified 13-1082.00 status, and L-20704 and L-20699 the certified 11-1021.00 status. For the reviewer's eye. L-8831 is missing although the near anchor task 21462 is certified partial: that row counts module access and a booking's staff member, and here the duty is putting someone in charge of a project. L-8830 is partial because the approval is a real, dated decision on Today, even though the page made for it fails as read. 21479 is partial as certified, but thin. L-8827 is missing because a template document is around the budget, not the budget; the certified 21474 reads the budget estimate the same way.  Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; only the L194 and G040 drafts were read in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:41:20Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
