@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG214-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG214",
+ "record": {
+  "file": "scope/ingest/IG214.json",
+  "sha256": "6d0a2b70421c819ee6bf23929d25114a205c7806a4f9cea3367f357a895b921c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-c3d0c4a6a997fde1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Electric vehicle charging station technician -> 49-2092.00 (narrower, NEEDS_DOSSIER). Agree. 'Electric Vehicle Supply Equipment Technician' is listed only under 49-2092.00; its 31 tasks repair motors and tools and none names chargers, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c40f402b56fc24f9",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Pig farmer -> 11-9013.00 (narrower, NEEDS_DOSSIER). DISAGREE on the method. Both reasons given in aliasRefused hold equally for labels this same ingest keeps as ALIAS on the same code: Goat farmer (IG096), Rabbit farmer (IG159, 'the same case as Goat farmer'), Dairy herd manager (IG158) and Rice farmer (IG160). 'Farmer' is split between manager and worker codes for them too, and no task names goats, rabbits or rice either. LC-D69 / LC-D70b kept Cocoa, Seaweed and Smallholder farmer as ALIAS on 11-9013.00. The anchor states the work: Task 21382 (breeding or raising of stock), choice of breeding stock, stock examinations, records and sale. The evidence quotes only two of its 30 tasks and not these. The code and narrower are right. Checked line by line: 2 of 2 job_titles.csv and 2 of 2 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "defect",
+   "text": "Pig farmer is NEEDS_DOSSIER while the sister livestock labels on the same code 11-9013.00 are ALIAS for the same facts; LC-D69g gives a dossier only where a title has duties of its own.",
+   "fix": "Set proposedMethod ALIAS (narrower), drop aliasRefused, and cite the livestock tasks of 11-9013.00 with Task IDs (21382 and those on brood stock, stock examinations, monitoring breeding, records and sale). If the author holds that farrowing, slurry and disease control are duties of its own, say what separates pigs from goats, rabbits and dairy cattle."
+  },
+  {
+   "severity": "note",
+   "text": "Electric vehicle charging station technician is agreed as recorded; the repair needs to touch only the other label.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
