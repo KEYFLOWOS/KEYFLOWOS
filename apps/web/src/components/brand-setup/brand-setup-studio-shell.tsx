@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -72,9 +73,22 @@ type BusinessApiRow = {
   metaData?: Record<string, unknown> | null;
 };
 
+const STEP_QUERY_MAP: Record<string, number> = {
+  logo: 0,
+  brand: 1,
+  channels: 2,
+  seo: 3,
+  campaigns: 4,
+  ads: 4,
+};
+
 export function BrandSetupStudioShell() {
+  const searchParams = useSearchParams();
   const [businessId] = useState<string | null>(() => getStoredBusinessId());
-  const [step, setStep] = useState<number>(0);
+  const [step, setStep] = useState<number>(() => {
+    const raw = searchParams?.get("step")?.toLowerCase() ?? "";
+    return STEP_QUERY_MAP[raw] ?? 0;
+  });
   const [draft, setDraft] = useState<BrandSetupDraft>(() => createDefaultBrandSetupDraft());
   const [entries, setEntries] = useState<DashboardEntry[]>([]);
   const [loading, setLoading] = useState<boolean>(() => Boolean(getStoredBusinessId()));
