@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6dbd0f28d0d97656-G037r1.json",
+  "sha256": "a794d822f61b566f36ab78084405b4442c62546d30ab511b0dae528d045153d1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 14 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The nine statuses the certified 13-1022.00 (L034c2) rates and the three the certified 13-1023.00 (L041c1) rates are equal; I opened both files (sha256 as certified). The selection note accounts for all 16 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "20714 and 20715 have no certified status and are missing as conferring. Both follow LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question. On the reading chosen the title would be a plain alias of 13-1022.00, as Retail Buyer is. But the pinned queue scope/CL-GLOBAL-TITLES-D69-r5.json already refused that alias (LC-D69g, rule MULTI: O*NET lists the exact title under two or more other codes), and I confirm the five codes in job_titles.csv. The dossier raises the question without naming that refusal. A dossier that fixes the reading is what the queue asked for; changing it is the owner's choice, not this review's.",
+   "fix": "Cite the queue's aliasRefused entry if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Row 20713 is right that the cost form cannot save: the page sends a POST (apps/web/src/lib/api/product-cost.ts:49) and the server has only a GET and a PATCH at that address (commerce.controller.ts:493, 525). It is also right that the recorded Fresh produce buyer (PW-DISC-a96d82f392b1c037, G005r1, row L-20713) says the mark-up is kept there. I reviewed that dossier and missed it. Its status, partial, still stands on the stored price.",
+   "fix": "For the queue owner: the text of G005r1 row L-20713 needs a correction."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:01:49Z"
+}

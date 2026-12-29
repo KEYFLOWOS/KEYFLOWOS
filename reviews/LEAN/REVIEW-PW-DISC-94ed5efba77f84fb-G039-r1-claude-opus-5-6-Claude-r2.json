@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-94ed5efba77f84fb-G039r1.json",
+  "sha256": "7076d4243f73fa3e3cb206a627a0262c556b7bd34925cf626f1b5ef7e8477180"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 12 statuses equal those in the certified 13-1071.00, 15-1211.00 and 15-1242.00, whose files I opened (sha256 as certified). The selection note accounts for all 22 tasks of 15-1211.00. Every server route counted in a partial row has a caller in apps/web/src, and the role holds the modules its partial rows need.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question. O*NET does list the plain synonym HRIS Analyst under 13-1071.00 (job_titles.csv:2788), so by title it looks like an alias. By duties it is not: nine of the twelve rows are system work (setting up, linking, testing, access, support) that no 13-1071.00 task states, and an alias would show this person recruiting and interviewing. The pinned queue refused the alias for the same reason (CL-GLOBAL-TITLES-D69-r5.json, aliasRefused, R1_AUTHOR_PROPOSED). A dossier is right; changing that is the owner's choice.",
+   "fix": "Cite the queue's aliasRefused entry if revised."
+  },
+  {
+   "severity": "note",
+   "text": "L-3465 is partial on a calendar date alone. That is thin, but coordinating an installation includes fixing its date, the certified 15-1211.00 is partial on the same half, and the row names testing, maintaining and monitoring as missing.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:01:49Z"
+}

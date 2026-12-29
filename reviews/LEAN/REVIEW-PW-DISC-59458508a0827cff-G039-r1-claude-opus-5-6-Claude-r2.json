@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-59458508a0827cff-G039r1.json",
+  "sha256": "5f3a7af958e9c25cddf6f0de2be699bbbd9c2f9258248bb4adf68d1b0a9a2ab6"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "8850 (Organize or approve promotional campaigns) is rated missing on the ground that 'No v1 page holds a promotion'. That is wrong on main 9b154444. Your page > Merch, which the v1 gate leaves open, has a Promotions section: a banner with a message, colour, link, start date and end date (apps/web/src/app/app/store/components/merchandising-panel.tsx:782, 820, 895, 904), saved at storefront write (apps/server/src/modules/site/site.controller.ts:226) and shown on the public page only between those dates (apps/web/src/app/book/[slug]/page.tsx:1573-1587). It also has featured items and named, seasonal collections. The founder is admin on storefront. A v1 page therefore does part of the duty and keeps its record, which is partial under LC-D64. The same author rates the near duty L-674 partial on this same screen in G037 (Retail category manager), and the certified 11-1021.00 rates its nearest row, 20706, partial on less.",
+   "fix": "Set 8850 to partial on the banner, featured items and collections; keep Campaigns, Social, Content and a promotion's cost and result as not held; correct productGapsNote (14 partial, 0 missing, and the sentence on 8850) and add promotions to the storefront line of roleAccess."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 16 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The eight statuses that have a certified source equal those in 11-1021.00, 13-1199.06, 11-9021.00 and 11-3031.00, whose files I opened (sha256 as certified). The selection note accounts for all 31 anchor tasks. Every server route counted in a covered or partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-15711 (covered) tested as the author asked. Covered is right: contacts are added one by one or from a file, edited, noted and given the business's own fields on v1 pages, which is all the statement asks. The certified 13-1199.06 has the same status. The Free plan limit of 50 is stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-15731 (covered) tested as the author asked. Covered is right: I followed the pay link from the invoice to the public invoice page, the token pay page and its checkout call (apps/web/src/lib/client.ts:331), and a payment received another way can be recorded. The certified 13-1199.06 has the same status. One limit is not said: PayPal does not take TTD (apps/web/src/app/app/settings/business/payments-tab.tsx:78), so a founder who bills in TTD has WiPay or Stripe.",
+   "fix": "Add the PayPal limit if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The reading (a person who started a small business and runs it) is stated first, with what the other reading would change. It agrees with the queue's own reason for a dossier (CL-GLOBAL-TITLES-D69-r5.json, aliasRefused: a company relationship, not an occupation). Confirming the reading is the owner's.",
+   "fix": "None; keep the statement."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:01:49Z"
+}

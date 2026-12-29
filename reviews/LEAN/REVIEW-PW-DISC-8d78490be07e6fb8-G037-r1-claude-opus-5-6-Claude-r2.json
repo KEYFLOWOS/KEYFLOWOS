@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8d78490be07e6fb8-G037r1.json",
+  "sha256": "0e058bd7df1653221e30203799d4de04773c3f17e3a52bf284cea5bb27844aea"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The five statuses shared with the certified 13-1022.00 (L034c2) are equal; I opened it and 41-1011.00 (L007c2) (sha256 as certified). Every server route counted in a partial row has a caller in apps/web/src. 20714, 20715, 79 and L-958 have no certified lean status and are missing as conferring, watching and planning; L-957 is partial on the product list. All follow LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-674 (partial; missing in the certified 41-1011.00) tested as the author asked. Partial is right. The statement includes sales promotions and advertising copy, not only shop displays. On Your page > Merchandising, open in v1, a storefront write user writes a banner with start and end dates; I followed it to the public page, which shows the text only between those dates (apps/web/src/app/book/[slug]/page.tsx:1573-1587). The certified row names campaigns, social posts and promo codes and does not weigh this screen. The planning and the in-shop display are named as not held.",
+   "fix": "Cite page.tsx:1573 for the banner; the row cites only the featured items and the collections as shown."
+  },
+  {
+   "severity": "note",
+   "text": "L-950 (missing; the near task 669 is partial in the certified 41-1011.00) tested as the author asked. Missing is right. Developing a strategy is planning, no reachable page holds a target margin or a price rule, and the one record it leaves, the price, is already counted on 20713. Tasks 669 and 950 are different statements, so the certified row is not contradicted.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question. It is not a clean alias of 11-2021.00, although O*NET lists Category Manager there. Choosing goods, supplier terms and mark-downs are 13-1022.00 tasks that no 11-2021.00 task states (its 955 is about distribution contracts), and most of 11-2021.00 is marketing strategy, research and staff. The pinned queue (CL-GLOBAL-TITLES-D69-r5.json, aliasRefused, REVIEW_R1_DEFECT: broader than buying) had already refused an alias to 13-1022.00 for a like reason. A dossier is right; the anchor stays the queue owner's choice.",
+   "fix": "Cite the queue's aliasRefused entry if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The selection note does not account for every task of 11-2021.00. One it omits is Core and close to this job: 961, promotional activities and trade shows. L-674 covers the same ground, so no core duty is missed.",
+   "fix": "Name 961 in the note if revised."
+  },
+  {
+   "severity": "note",
+   "text": "followups-G037.json was read; it is a draft and is not in the work ledger. I confirmed the price defect by reading: product prices reach the page as entered, the featured section prints them unchanged, and the collections, the spotlight and the link-preview tag divide them by 100. The product was not run.",
+   "fix": "For the queue owner: FU-ATLAS-PUBLIC-PRICE-HUNDREDTH shows customers a wrong price, so it deserves an early look."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:01:49Z"
+}
