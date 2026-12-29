@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-77bc6198b44be028-G064r2.json",
+  "sha256": "1bcd19a39d0fed13466a6d47cc1848524fdeb3a82aa6289d77dc2b59ff136e0a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Re-check of my round 1 HOLD: the finding is answered. L-11745 is partial on the email from the booking and the calendar event, and the row says that the office sends it, that it goes to one person at a time, and that no notice with section, hours and answers is kept. The counts are 0 covered, 4 partial, 15 missing, and productGapsNote, roleAccess and roleAccessNote agree with them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Compared field by field with revision 1 (sha256 b57d4938...). Changed: this row, productGapsNote, one roleAccess entry, roleAccessNote and the revision and author fields. Every other row, status and cite is the same, so the checks of round 1 hold for them. The payload sha256 matches the hand-off. lean_check LEAN_OK and lane_check LANE_OK on this file.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Automotive electrician (PW-DISC-7a8e46ee655b71a6) is unchanged byte for byte (sha256 d26f89e5...) and keeps its round 1 PASS.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Still for the owner: whether this label and Renewable energy operations technician (PW-DISC-8a56c37e4fb46e83) should share one dossier.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:50:44Z"
+}
