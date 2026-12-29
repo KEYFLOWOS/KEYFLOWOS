@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G060-LEAN-AUTHOR",
+ "batch": "G060",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G060",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-6e71ab7a8e77fafd",
+   "file": "LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1.json",
+   "sha256": "541699e0ab7243aa1ac23ceaed038a2e1d62750ecbb17224a257ddf066697a33",
+   "branchPath": "wip/G060/r1/LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1.json",
+   "driveId": "1NxLNQt52CfMOcOzin30mRM71blYI9_JA",
+   "receiptSha256": "c0bf15b749490306ff5b6b6db7d910b0d058d54d086849046094400d810e4f37",
+   "receiptFile": "wip/G060/r1/LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-73315111f415025c",
+   "file": "LEAN-PW-DISC-73315111f415025c-G060r1.json",
+   "sha256": "66fbb4ddd006a297357f3ce370aeeeee09ed1b714f0883aee874873249a76b30",
+   "branchPath": "wip/G060/r1/LEAN-PW-DISC-73315111f415025c-G060r1.json",
+   "driveId": "1I181ntIpackFsL9KVUae53seabnapqPQ",
+   "receiptSha256": "3ab9863c43f66eed64b871cec1d374c936c6a7dc68363b2719f9f7ef26923c06",
+   "receiptFile": "wip/G060/r1/LEAN-PW-DISC-73315111f415025c-G060r1-receipt.json"
+  },
+  {
+   "id": "followups-G060",
+   "file": "followups-G060.json",
+   "sha256": "89f0d505b3b5c9f441cbd0787034a7dbe7441f2ea0bf40308748383d3942819b",
+   "branchPath": "wip/G060/r1/followups-G060.json",
+   "driveId": "1E5z6PYiTNTKRpE2cPud-Uip--47k2MjU",
+   "receiptSha256": "2d321a1ed3183ffa6a314137b4eef7012ecb2bda7f242be7711ff88f8207d920",
+   "receiptFile": "wip/G060/r1/followups-G060-receipt.json"
+  }
+ ],
+ "note": "Seamstress 0/4/10; Merchandiser 0/5/6 (field merchandiser servicing a supplier's goods in stores). LEAN_OK, LANE_OK, Drive readback. Reviewer please weigh: L-23891 (partial; its code 53-7065.00 is certified in depth only); Home-based seamstress (IG311, queued) beside Seamstress; the reading of Merchandiser (visual display would be an alias of 27-1026.00)."
+}

@@ -1,0 +1,529 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G060r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G060",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6e71ab7a8e77fafd",
+ "title": "Seamstress",
+ "globalLabel": {
+  "id": "PW-DISC-6e71ab7a8e77fafd",
+  "title": "Seamstress",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2211 (canonicalCandidate 51-6052.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "51-6052.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "57.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1259"
+ },
+ "derivedFrom": "New dossier. Every rated row was compared by script with the newest certified lean dossiers: 51-6052.00 (L091c4, ledger CL-LEAN-20261222-A571-r1), 51-6031.00 (L514, CL-LEAN-20261221-A561-r1), 51-6051.00 (L468, CL-LEAN-20261221-A515-r1) and 41-2031.00 (L005c1, CL-LEAN-20261217-A292-r1). Costume maker (G059r1, wip/G059/r1, same anchor) was read for consistency.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:880, occupation_data.csv:876 and occupation_data.csv:879. The 22 tasks of 51-6052.00 are task_statements.csv:16738-16759, the tasks of 51-6031.00 are task_statements.csv:16656-16681 and those of 51-6051.00 are task_statements.csv:16727-16737.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "No web page is a source; one public careers page was tried once and did not open."
+ },
+ "scopeStatement": "FLAG for the queue owner: O*NET lists the exact title under three codes, all certified: \"Seamstress\" (51-6052.00, job_titles.csv:39904), \"Seamstress\" (51-6031.00, job_titles.csv:39206), \"Seamstress\" (51-6051.00, job_titles.csv:39835). By title alone the label could be an alias of any of them; no single code holds the whole job, so the dossier takes duties from all three. Reading chosen: the person who alters, mends and sews to order in a small shop or alone: hems, zips, taking in and letting out, simple dresses and school uniforms, curtains and cushion covers, and sometimes batches for a workshop paid by the piece. What the other readings would change. (a) 51-6031.00, a machine operator in a factory: customers, measurements, fittings and payment drop out and only the machine rows and the count stay. (b) 51-6051.00, a hand sewer in manufacture: the same, by hand. (c) 51-6052.00, a tailor or dressmaker: pattern making and made-to-measure suits come in. The queue's anchor is kept. Near titles in O*NET: \"Hand Alterations Seamstress\" (51-6052.00, job_titles.csv:39889), \"Seamstress Fitter\" (51-6052.00, job_titles.csv:39905), \"Industrial Seamstress\" (51-6052.00, job_titles.csv:39893), \"Custom Seamstress\" (51-6051.00, job_titles.csv:39809), \"Drapery Seamstress\" (51-6031.00, job_titles.csv:39004), \"Costume Seamstress\" (39-3092.00, job_titles.csv:21368). How it differs from other titles in scope. Home-based seamstress (PW-DISC-ed07402fa1791ce1, scope/ingest/IG311.json, same anchor, queued, no dossier yet) is the same trade carried on in the home; its queue row names what is its own: finding customers, setting prices and deposits, work by the piece for a factory, and room and safety in the house. This dossier leaves finding customers and working from the home to it, and the reviewer should look at the two together. Costume maker (PW-DISC-6484d8a183774d61, G059r1) builds single costumes from a designer's drawing for a stage or a masquerader. The certified Tailors, Dressmakers, and Custom Sewers design patterns and make fitted clothing. Carnival costume assembler (PW-DISC-17e47f15945c8f6d, IG048) puts together ready parts. Mas camp worker (PW-DISC-cc6e55a18f013c52, IG236) makes many copies of one Carnival design with wire, foam and glue. The setting in Trinidad and Tobago and the split between these titles are author judgement, UNVERIFIED.",
+ "coreDuties": [
+  {
+   "id": "12193",
+   "duty": "Confer with customers to determine types of material and garment styles desired.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:16755",
+    "task_ratings.csv:147375"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12190",
+   "duty": "Measure customers, using tape measures, and record measurements.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:16742",
+    "task_ratings.csv:147258"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12175",
+   "duty": "Fit and study garments on customers to determine required alterations.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:16743",
+    "task_ratings.csv:147267"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12182",
+   "duty": "Record required alterations and instructions on tags, and attach them to garments.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:16754",
+    "task_ratings.csv:147366"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12191",
+   "duty": "Estimate how much a garment will cost to make, based on factors such as time and material requirements.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:16752",
+    "task_ratings.csv:147348"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12184",
+   "duty": "Fit, alter, repair, and make made-to-measure clothing, according to customers' and clothing manufacturers' specifications and fit, and applying principles of garment design, construction, and styling.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:16751",
+    "task_ratings.csv:147339"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12178",
+   "duty": "Take up or let down hems to shorten or lengthen garment parts, such as sleeves.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:16748",
+    "task_ratings.csv:147312"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12192",
+   "duty": "Repair or replace defective garment parts, such as pockets, zippers, snaps, buttons, and linings.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:16749",
+    "task_ratings.csv:147321"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "L-14108",
+   "duty": "Sew, join, reinforce, or finish parts of articles, such as garments, books, mattresses, toys, and wigs, using needles and thread or other materials.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:16730",
+    "task_ratings.csv:147150"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-6051.00 Sewers, Hand, task 14108, statement copied exactly (task_statements.csv:16730; importance and type are that occupation's). For this title: hand sewing on more than clothes: curtains, cushion covers, table linen, bags, badges and trims. Every task of the anchor is about garments"
+  },
+  {
+   "id": "L-12154",
+   "duty": "Start and operate or tend machines, such as single or double needle serging and flat-bed felling machines, to automatically join, reinforce, or decorate material or articles.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:16666",
+    "task_ratings.csv:146574"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-6031.00 Sewing Machine Operators, task 12154, statement copied exactly (task_statements.csv:16666; importance and type are that occupation's). For this title: machine work in quantity: the same seam on many pieces with a serger or a flat machine, for a school uniform order or a workshop. The anchor makes and alters one garment for one person"
+  },
+  {
+   "id": "L-12157",
+   "duty": "Select supplies such as fasteners and thread, according to job requirements.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:16664",
+    "task_ratings.csv:146556"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-6031.00 Sewing Machine Operators, task 12157, statement copied exactly (task_statements.csv:16664; importance and type are that occupation's). For this title: choosing thread, zips, buttons and elastic to match the job, and seeing that they are in hand. No anchor task names supplies"
+  },
+  {
+   "id": "L-12155",
+   "duty": "Record quantities of materials processed.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:16667",
+    "task_ratings.csv:146583"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-6031.00 Sewing Machine Operators, task 12155, statement copied exactly (task_statements.csv:16667; importance and type are that occupation's). For this title: counting what was sewn: pieces finished and cloth used on an order. It is the basis of pay where the work is paid by the piece (author judgement). No anchor task records output"
+  },
+  {
+   "id": "L-12162",
+   "duty": "Examine and measure finished articles to verify conformance to standards, using rulers.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:16665",
+    "task_ratings.csv:146565"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-6031.00 Sewing Machine Operators, task 12162, statement copied exactly (task_statements.csv:16665; importance and type are that occupation's). For this title: checking the finished piece against the size or sample before it goes out. In a batch every piece must match the sample; the anchor checks fit on a person"
+  },
+  {
+   "id": "L-697",
+   "duty": "Compute sales prices, total purchases, and receive and process cash or credit payment.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:12120",
+    "task_ratings.csv:105984"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2031.00 Retail Salespersons, task 697, statement copied exactly (task_statements.csv:12120; importance and type are that occupation's). For this title: working out the bill and taking the money. A seamstress who works alone does this herself; no task of the three sewing codes says it. In a workshop it belongs to the owner or the counter"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: eight of the anchor's 22 tasks. Left out as the tailor's or dressmaker's design work: 12188 (designing patterns). Left out as steps of the same alteration or sewing job, with no record of their own: 12177, 12181, 12176, 12179, 12187, 12180, 12189, 12185, 12186, 12194, 12183, 12196 and 12195. Label-specific: one task of Sewers, Hand, four of Sewing Machine Operators and one of Retail Salespersons, copied exactly. Machine care (12161 of 51-6031.00) is real work of this job but leaves no record and changes no finding, so it is named here and not rated.",
+ "tools": [
+  {
+   "category": "Point of sale POS software",
+   "example": "ArbelSoft TailorMax",
+   "row": "software_skills.csv:30509"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Tailor Master",
+   "row": "software_skills.csv:30517"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Bookkeeping software",
+   "row": "software_skills.csv:30510"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory tracking software",
+   "row": "software_skills.csv:30513"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:30514"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Embroidery design software",
+   "row": "software_skills.csv:30503"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:30484"
+  }
+ ],
+ "toolsNote": "Seven software rows from the three sewing codes. The real tools of the bench are the sewing machine, serger, iron, tape, pins and scissors, which are not in the software list. Whether seamstresses in Trinidad and Tobago use any of this software was not checked.",
+ "records": [
+  {
+   "name": "Alteration or repair ticket",
+   "fields": [
+    "ticket number on the garment",
+    "customer and phone",
+    "garment and what is to be done",
+    "price and deposit",
+    "date in and date promised",
+    "stage (in, sewn, ready, collected)",
+    "collected by and date"
+   ],
+   "basis": "tasks 12182, 12178, 12192; product: a booking with notes, no ticket"
+  },
+  {
+   "name": "Measurements",
+   "fields": [
+    "customer or child",
+    "date and taken by",
+    "body measurements",
+    "allowance for growth",
+    "garment they are for"
+   ],
+   "basis": "task 12190; product: contact custom fields, one value each"
+  },
+  {
+   "name": "Batch count",
+   "fields": [
+    "order (school, shop or workshop)",
+    "size and style",
+    "pieces cut, sewn, finished",
+    "pieces sent back",
+    "cloth and thread used",
+    "sewn by"
+   ],
+   "basis": "tasks 12155, 12154, 12162; product: text in booking notes"
+  },
+  {
+   "name": "Cloth and trims on hand",
+   "fields": [
+    "item and colour",
+    "length or number left",
+    "cost and where bought",
+    "kept for which order"
+   ],
+   "basis": "tasks 12157, 12192; product: Inventory in whole units; the customer's own cloth is not stock"
+  },
+  {
+   "name": "Invoice and payments",
+   "fields": [
+    "customer",
+    "work done and price",
+    "deposit",
+    "balance and date paid",
+    "method"
+   ],
+   "basis": "tasks 697, 12191; product: invoice and its payments"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Ask what is wanted and look at the garment or the cloth",
+   "duty": "12193",
+   "decision": {
+    "question": "What kind of job is it?",
+    "branches": [
+     "alteration or repair: look at it on the customer",
+     "new garment: measure the customer",
+     "curtains, covers or other pieces: take the sizes",
+     "a batch: agree the sample, the number and the price for each piece"
+    ]
+   }
+  },
+  {
+   "step": "Measure the customer and write the figures down",
+   "duty": "12190"
+  },
+  {
+   "step": "See the garment on and mark what to change",
+   "duty": "12175"
+  },
+  {
+   "step": "Work out a price and take a deposit",
+   "duty": "12191",
+   "decision": {
+    "question": "Is the work worth its price to the customer?",
+    "branches": [
+     "yes: write the ticket and give a date",
+     "no: offer a simpler repair",
+     "no: hand the garment back"
+    ]
+   }
+  },
+  {
+   "step": "Write the work on a ticket and pin it to the garment",
+   "duty": "12182"
+  },
+  {
+   "step": "Match thread, zips and buttons; buy what is missing",
+   "duty": "L-12157"
+  },
+  {
+   "step": "Sew, alter or repair",
+   "duty": "12184"
+  },
+  {
+   "step": "Check the finished piece, and count the pieces if it is a batch",
+   "duty": "L-12162",
+   "decision": {
+    "question": "Is it right?",
+    "branches": [
+     "yes: press it and tell the customer",
+     "no: unpick and sew again"
+    ]
+   }
+  },
+  {
+   "step": "Hand it over and take the balance",
+   "duty": "L-697"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Many small repairs skip the measuring, the deposit and any written ticket.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a sewing shop or a seamstress working alone needs any registration or licence, which rules apply to piece pay, and how long a garment left uncollected must be kept were not checked against a primary source, so nothing is stated and no body is named. That uniform work rises before the school year is general knowledge and was not checked. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "12193",
+   "status": "missing",
+   "product": "talking with the customer about the cloth and the look is spoken. Around it only: the customer is a contact (apps/server/src/modules/crm/crm.controller.ts:617) and what was chosen can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the order itself with its cloth, colour and style",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message); L021 draft FU-ATLAS-PRODUCT-MEDIA (swatch pictures). Referenced."
+  },
+  {
+   "duty": "12190",
+   "status": "partial",
+   "product": "recording the measurements. The owner sets up the fields (bust, waist, hip, sleeve and so on) under Settings > Custom Fields (apps/web/src/app/app/settings/layout.tsx:28; apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) and the figures are saved with the contact at crm write (apps/web/src/components/contacts/contact-form.tsx:861; apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754). Taking them with a tape is physical. Not held: a dated set with who took it: a contact keeps one value for each field (packages/db/prisma/schema.prisma:2746), so new figures replace the old. A dated note can hold an old set as text (apps/server/src/modules/crm/crm.controller.ts:1056). The Free plan allows 50 contacts (apps/server/src/modules/subscriptions/plans.ts:344)",
+   "followUp": "L091 draft FU-ATLAS-CLIENT-MEASUREMENTS (dated sets); referenced."
+  },
+  {
+   "duty": "12175",
+   "status": "missing",
+   "product": "looking at the clothes on the customer and deciding what to change is physical work and judgement. Around it only: the fitting can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), and the customer's earlier bookings are on the contact's Bookings tab (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:37). Not held: which garment and which fitting, first or last",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message); referenced."
+  },
+  {
+   "duty": "12182",
+   "status": "partial",
+   "product": "writing down the work asked for. The alterations and instructions for a job can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917); a job can be a booking of a service for the customer (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), with a staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:434). Pinning a tag on the garment is physical. Not held: a ticket or tag number, several garments on one ticket each with its own instruction, and a printed tag. A search of the web app and the Prisma schema for garment, claim tag, claim ticket, ready for pickup and ready for collection finds nothing",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY with its L007 amendment (claim tag, work asked for, ready date); research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message). Referenced."
+  },
+  {
+   "duty": "12191",
+   "status": "missing",
+   "product": "working out what a garment will cost from time and material is costing, missing under LC-D63b as in the certified anchor. Around it only: the price that results can be a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Not held: hours, cloth and trims behind the price",
+   "followUp": "L026 draft FU-ATLAS-SOLUTION-QUOTE; L046 draft FU-ATLAS-PRODUCTION-ORDER item (2). Referenced."
+  },
+  {
+   "duty": "12184",
+   "status": "missing",
+   "product": "fitting, altering, repairing and making the clothes is the physical work itself. Around it only: a job can be a booking of a service for the customer (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), with a staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:434); its status can be pending, confirmed, unconfirmed, completed, cancelled or no-show (packages/db/prisma/schema.prisma:43). Not held: the order with its stages (in, cut, sewn, fitted, ready, collected), the day it was promised and a ready message to the customer. A search of the web app and the Prisma schema for garment, claim tag, claim ticket, ready for pickup and ready for collection finds nothing",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message); L004 draft FU-ATLAS-ITEM-CUSTODY with its L007 amendment (claim tag, work asked for, ready date). Referenced."
+  },
+  {
+   "duty": "12178",
+   "status": "missing",
+   "product": "taking a hem up or down is hand and machine work with no record of its own. The certified anchor does not rate this task",
+   "followUp": "Not drafted: a physical act. The instruction is counted in row 12182; research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message), referenced."
+  },
+  {
+   "duty": "12192",
+   "status": "missing",
+   "product": "replacing a zip, a button or a lining is hand and machine work. Not held: what was replaced on which garment. The part used can be taken off stock only by a hand count (row L-12157). The certified anchor does not rate this task",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-CONSUMPTION; research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message). Referenced."
+  },
+  {
+   "duty": "L-14108",
+   "status": "missing",
+   "product": "sewing by hand is physical work with no record of its own; missing in the certified 51-6051.00 as well",
+   "followUp": "Not drafted: a physical act with no record of its own."
+  },
+  {
+   "duty": "L-12154",
+   "status": "missing",
+   "product": "running the machines is physical work outside KEYFLOW; missing in the certified 51-6031.00 as well. Not held: the batch as a job of its own, with how many pieces are cut, sewn and finished",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER (the order, its quantity and stages); referenced."
+  },
+  {
+   "duty": "L-12157",
+   "status": "missing",
+   "product": "choosing the right thread or zip is done by eye and hand; missing in the certified 51-6031.00 as well. Around it only: supplies can be products counted on the Inventory page at storefront write (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:143; apps/server/src/modules/marketplace/marketplace.controller.ts:191) and corrected by hand with a reason (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/server/src/modules/marketplace/marketplace.controller.ts:623), and what was bought is an expense at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243). Four limits matter to a seamstress. Stock is a whole number (packages/db/prisma/schema.prisma:5900), so cloth by the yard or metre does not fit. Nothing used on a booking comes off stock. A product counted as stock can be billed only in whole units (apps/server/src/modules/commerce/dto/document-line-item.dto.ts:20). The add-stock step asks for product, place and quantity only (apps/web/src/app/app/inventory/page.tsx:163), not for the level at which to buy again",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (fractional quantities); L001 draft FU-ATLAS-SERVICE-CONSUMPTION; L002 draft FU-ATLAS-INVOICE-STOCK; G057 draft FU-ATLAS-REORDER-LEVEL-FORM. Referenced."
+  },
+  {
+   "duty": "L-12155",
+   "status": "partial",
+   "product": "keeping the count. Pieces sewn and cloth used can be typed as text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), one booking for each run or order (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469). Not held: pieces and cloth as numbers with a unit that can be added up by order, by person or by week, so piece pay is worked out on paper. The certified 51-6031.00 rates this task the same way",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER, items (1), (3) and (5), with its L304 amendment; referenced."
+  },
+  {
+   "duty": "L-12162",
+   "status": "missing",
+   "product": "measuring the finished piece against the sample is hand work and judgement; missing in the certified 51-6031.00 as well. A piece sent back can be typed in the notes counted in row L-12155",
+   "followUp": "Not drafted: a physical check with no record of its own; L046 draft FU-ATLAS-PRODUCTION-ORDER (pieces scrapped or done again), referenced."
+  },
+  {
+   "duty": "L-697",
+   "status": "partial",
+   "product": "the bill and the payment. An invoice is raised at revenue write in three ways: by hand (apps/server/src/modules/commerce/commerce.controller.ts:922), from the booking as one line at the service's price (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:691; apps/web/src/app/app/bookings/page.tsx:632; apps/server/src/modules/bookings/bookings.controller.ts:151; apps/server/src/modules/commerce/commerce.service.ts:679), or by turning an accepted quote into an invoice (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:957; apps/server/src/modules/commerce/commerce.controller.ts:1362). Payment is recorded in full or in part, so a deposit is a part payment (apps/web/src/app/app/finance/components/payment-record-modal.tsx:286; apps/server/src/modules/commerce/commerce.controller.ts:2029), with a method such as cash or bank transfer (apps/web/src/app/app/finance/components/payment-record-modal.tsx:29; apps/web/src/app/app/finance/components/payment-record-modal.tsx:30). Not held: one order that ties the quote, the fitting and the invoice together: a quote turned into an invoice has no link to the booking. The Free plan allows 5 invoices a month (apps/server/src/modules/subscriptions/plans.ts:345), few for someone who does many small repairs",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT; L079 draft FU-ATLAS-IN-APP-BOOKING-DEPOSIT; research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment ticket with stages, fittings and a ready message), item (5). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Seamstress",
+   "module": "bookings",
+   "access": "write",
+   "why": "jobs, fittings, instructions and piece counts, rows 12182 and L-12155 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Seamstress",
+   "module": "crm",
+   "access": "write",
+   "why": "customers and their measurements, row 12190 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Seamstress",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to Custom Fields, row 12190; the Staff role has no settings access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so it is a separate grant, or the owner sets the fields up once"
+  },
+  {
+   "role": "Seamstress",
+   "module": "revenue",
+   "access": "read",
+   "why": "seeing the agreed price, context in row 12191; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Shop owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and payments, row L-697 (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029); the same access also refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Shop owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "the services that a booking needs (apps/server/src/modules/bookings/bookings.controller.ts:466) and cloth and trims counted as stock, context in row L-12157 (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Shop owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "cloth, trims and thread bought, context in row L-12157 (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Rows 12190, 12182 and L-12155 can be done by the seamstress with this access once the owner has set up the services. Row L-697 is the owner's in a workshop; a seamstress working alone is the owner and holds both sets, on the Free plan as its one staff member (apps/server/src/modules/subscriptions/plans.ts:347). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Go ahead at the price given",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "a quote the owner sends (apps/server/src/modules/commerce/commerce.controller.ts:1298); for a small repair usually by word only"
+  },
+  {
+   "decision": "Reduce the price, or do the work again free",
+   "approverRole": "Shop owner",
+   "moneyLimit": null,
+   "product": "any member with revenue write sets the prices on an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922); no approval is asked"
+  },
+  {
+   "decision": "Cut or change the customer's own cloth beyond what was agreed",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "none; the agreement can be typed as a dated note"
+  },
+  {
+   "decision": "Accept a finished batch and pay for the pieces",
+   "approverRole": "Workshop owner or the client who ordered",
+   "moneyLimit": null,
+   "product": "an expense or bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30); no approval is asked"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "Shared with whoever takes in the work; ownership is author judgement. booking.created is emitted when a job or fitting is booked (apps/server/src/modules/bookings/bookings.service.ts:1953). Nothing found emits an event for a garment that is sewn, ready or collected.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certificate for seamstresses in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (12190, 12182, L-12155, L-697); 10 missing (12193, 12175, 12191, 12184, 12178, 12192, L-14108, L-12154, L-12157, L-12162). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The six anchor rows rated in the certified 51-6052.00 have the same status here; 12178 and 12192 are unrated there and missing as hand work. All six label rows match their certified dossiers. How v1 serves a one-person sewing business: customers, measurements, fittings, quotes, invoices and payments each have a page; there is no garment order that joins them, no ticket or ready message, and cloth and trims do not come off stock when used. No new follow-up is drafted: every gap found is held by a draft named in the rows. Follow-up drafts (FU-ATLAS-*): the L004, L032, L046, L091, L092 and L093 files were opened in this session; the others are named as the certified dossiers name them and were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:36:23Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

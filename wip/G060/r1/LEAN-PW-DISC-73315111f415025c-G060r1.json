@@ -1,0 +1,482 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G060r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G060",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-73315111f415025c",
+ "title": "Merchandiser",
+ "globalLabel": {
+  "id": "PW-DISC-73315111f415025c",
+  "title": "Merchandiser",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2449 (canonicalCandidate 27-1026.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "27-1026.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "56.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1285"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 27-1026.00 (L092c3, ledger CL-LEAN-20261217-A295-r1) and 41-4012.00 (ledger CL-LEAN-20261217-A268-r1). 53-7065.00 is certified in depth only (ledgers/CL-ADMIT-20261212-A013-r1.json); a depth certificate carries no product rating.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:378, occupation_data.csv:992 and occupation_data.csv:633. The 24 tasks of 27-1026.00 are task_statements.csv:7661-7684; none names filling a shelf, counting stock on it or ordering.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "No web page is a source; none was tried for this title."
+ },
+ "scopeStatement": "FLAG for the queue owner: O*NET lists the exact title under four codes: \"Merchandiser\" (27-1026.00, job_titles.csv:14488), \"Merchandiser\" (13-1199.06, job_titles.csv:3518), \"Merchandiser\" (41-9011.00, job_titles.csv:23033), \"Merchandiser\" (43-5071.00, job_titles.csv:25500). Reading chosen: the field merchandiser who works for a distributor, a manufacturer or a merchandising agency and goes from store to store, a supermarket, a pharmacy or a small shop, to fill the shelf with the supplier's goods, set up displays and prices, take off damaged and old stock, count what is left, pass on the next order and send back a picture. Reasons for this reading: many titles under the anchor describe it, such as \"Grocery Merchandiser\" (27-1026.00, job_titles.csv:14482) and \"Traveling Retail Merchandiser\" (27-1026.00, job_titles.csv:14512); and the visual display reading is already in scope twice, as Visual merchandiser (PW-DISC-8200669e46828ca7, recorded as an alias of the same code, ledgers/CL-GALIAS-20261224-A639-r1.json) and Store visual merchandiser (PW-DISC-227cac71cfa10ade, alias, ledgers/CL-GALIAS-20261229-A705-r1.json). If the owner means visual display, this label is an alias of 27-1026.00 and the five label rows fall away. What the other readings would change. (a) Buying and range planning: a fashion or retail merchandiser who plans what to buy, how much and at what price; O*NET puts that work under 13-1022.00, and Buyer (PW-DISC-6dbd0f28d0d97656) and Retail category manager (PW-DISC-8d78490be07e6fb8), both recorded in G037, cover it. (b) 13-1199.06: selling online. (c) 41-9011.00: showing goods to shoppers. (d) 43-5071.00: receiving and shipping. The queue's anchor is kept, though by hours the work is nearer to 53-7065.00 and 41-4012.00, from which the label duties come (author judgement). Near titles in O*NET: \"Grocery Merchandiser\" (27-1026.00, job_titles.csv:14482), \"Retail Reset Merchandiser\" (27-1026.00, job_titles.csv:14502), \"Retail Service Merchandiser\" (27-1026.00, job_titles.csv:14504), \"Visual Merchandiser (VM)\" (27-1026.00, job_titles.csv:14514), \"Stock Merchandiser\" (53-7065.00, job_titles.csv:53238), \"Field Merchandiser\" (41-9011.00, job_titles.csv:23018), \"Merchandise Planner\" (13-1022.00, job_titles.csv:2312), \"Merchandise Buyer\" (13-1022.00, job_titles.csv:2311), \"Merchandising Manager\" (11-3061.00, job_titles.csv:747). How it differs from other titles in scope: Supermarket shelf stocker (PW-DISC-77c74fc99e97545f) and Stock replenishment assistant (PW-DISC-8ece4c993d73d992), aliases of 53-7065.00, work for one store and fill every maker's goods; Sales representative (PW-DISC-ad07cbfef7058e9d, IG167) wins accounts and agrees prices; Fresh produce buyer (PW-DISC-a96d82f392b1c037) and Procurement category manager (PW-DISC-fd9a36bd37ad7885, IG353) buy. None is the same job. That this is the common meaning of the title in Trinidad and Tobago is author judgement, UNVERIFIED.",
+ "coreDuties": [
+  {
+   "id": "9265",
+   "duty": "Change or rotate window displays, interior display areas, or signage to reflect changes in inventory or promotion.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:7663",
+    "task_ratings.csv:67077"
+   ],
+   "anchor": "27-1026.00"
+  },
+  {
+   "id": "20754",
+   "duty": "Assemble or set up displays, furniture, or products in store space, using colors, lights, pictures, or other accessories to display the product.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:7668",
+    "task_ratings.csv:67122"
+   ],
+   "anchor": "27-1026.00"
+  },
+  {
+   "id": "9264",
+   "duty": "Place prices or descriptive signs on backdrops, fixtures, merchandise, or floor.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:7664",
+    "task_ratings.csv:67086"
+   ],
+   "anchor": "27-1026.00"
+  },
+  {
+   "id": "20752",
+   "duty": "Consult with store managers, buyers, sales associates, housekeeping staff, or engineering staff to determine appropriate placement of displays or products.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:7665",
+    "task_ratings.csv:67095"
+   ],
+   "anchor": "27-1026.00"
+  },
+  {
+   "id": "9262",
+   "duty": "Take photographs of displays or signage.",
+   "taskType": "Core",
+   "importance": 3.33,
+   "rows": [
+    "task_statements.csv:7676",
+    "task_ratings.csv:67194"
+   ],
+   "anchor": "27-1026.00"
+  },
+  {
+   "id": "20756",
+   "duty": "Store, pack, and maintain inventory records of props, products, or display items.",
+   "taskType": "Supplemental",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:7679",
+    "task_ratings.csv:67221"
+   ],
+   "anchor": "27-1026.00"
+  },
+  {
+   "id": "L-23880",
+   "duty": "Stock shelves, racks, cases, bins, and tables with new or transferred merchandise.",
+   "taskType": "Core",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:18740",
+    "task_ratings.csv:164889"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7065.00 Stockers and Order Fillers, task 23880, statement copied exactly (task_statements.csv:18740; importance and type are that occupation's). For this title: filling the shelf in the customer's store with the supplier's goods, front row full and older dates in front. The anchor arranges goods to be looked at; it has no task of keeping a shelf full"
+  },
+  {
+   "id": "L-8127",
+   "duty": "Check stock levels and reorder merchandise as necessary.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12291",
+    "task_ratings.csv:107487"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-4012.00 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products, task 8127, statement copied exactly (task_statements.csv:12291; importance and type are that occupation's). For this title: counting what is left on the shelf and in the store's back room at each visit and writing the next order. No anchor task looks at stock levels"
+  },
+  {
+   "id": "L-23891",
+   "duty": "Dispose of damaged or defective items, or return them to vendors.",
+   "taskType": "Core",
+   "importance": 3.69,
+   "rows": [
+    "task_statements.csv:18751",
+    "task_ratings.csv:164988"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7065.00 Stockers and Order Fillers, task 23891, statement copied exactly (task_statements.csv:18751; importance and type are that occupation's). For this title: taking damaged and out-of-date goods off the shelf and sending them back for credit. The anchor looks after props and display goods only (task 20753)"
+  },
+  {
+   "id": "L-8129",
+   "duty": "Negotiate with retail merchants to improve product exposure, such as shelf positioning and advertising.",
+   "taskType": "Supplemental",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:12290",
+    "task_ratings.csv:107478"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-4012.00 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products, task 8129, statement copied exactly (task_statements.csv:12290; importance and type are that occupation's). For this title: asking the store manager for a better place or more room on the shelf. The anchor consults on placement (task 20752); here the merchandiser speaks for one supplier and bargains"
+  },
+  {
+   "id": "L-8122",
+   "duty": "Monitor market conditions, product innovations, and competitors' products, prices, and sales.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:12286",
+    "task_ratings.csv:107442"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-4012.00 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products, task 8122, statement copied exactly (task_statements.csv:12286; importance and type are that occupation's). For this title: noting rivals' prices, offers and new goods on the same shelf and reporting them. No anchor task looks at competitors"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: six of the anchor's 24 tasks. Left out as the visual display designer's work: 9263, 9267, 9275, 9279, 9269, 9281, 9270, 9280, 9282, 9273, 9272, 9266 and 9277. Left out as close to a kept row: 9268 (consulting on what to feature, near 20752), 9271 (obtaining display items, near 20756) and 20753 (looking after display goods, near L-23891). Left out: 9276 (training sessions) and 20755 (supervising staff). Label-specific: two tasks of Stockers and Order Fillers and three of Sales Representatives (Wholesale and Manufacturing), copied exactly. Travel between stores and the visit report are part of the journey; no task of these codes says them, so they are not rows.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Inventory control systems",
+   "row": "software_skills.csv:21232"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:21234"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:21228"
+  },
+  {
+   "category": "Operating system software",
+   "example": "Apple iOS",
+   "row": "software_skills.csv:21225"
+  },
+  {
+   "category": "Operating system software",
+   "example": "Handheld computer device software",
+   "row": "software_skills.csv:31767"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Ordering software",
+   "row": "software_skills.csv:31780"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:31784"
+  }
+ ],
+ "toolsNote": "Seven software rows from 27-1026.00 and 53-7065.00, chosen as those a field merchandiser would use (author judgement). A phone with a camera, a box cutter, a price gun and a trolley are the everyday tools and are not in the software list.",
+ "records": [
+  {
+   "name": "Visit plan",
+   "fields": [
+    "store and address",
+    "day and time",
+    "merchandiser",
+    "goods and displays to work on",
+    "person to see"
+   ],
+   "basis": "task 9265; product: a booking for each visit"
+  },
+  {
+   "name": "Shelf check",
+   "fields": [
+    "store, date and product",
+    "count on the shelf and in the back room",
+    "number of facings",
+    "price shown",
+    "earliest date on the pack",
+    "out of stock (yes or no)"
+   ],
+   "basis": "tasks 23880, 8127, 9264; product: text in booking notes"
+  },
+  {
+   "name": "Suggested order",
+   "fields": [
+    "store",
+    "product and quantity",
+    "reason (low, promotion)",
+    "agreed with",
+    "sent to office on"
+   ],
+   "basis": "task 8127; product: an invoice or a quote made by the office"
+  },
+  {
+   "name": "Returns and damages",
+   "fields": [
+    "store and invoice",
+    "product and quantity",
+    "reason (damaged, out of date)",
+    "taken by",
+    "credit given"
+   ],
+   "basis": "task 23891; product: a stock adjustment and a credit note, not linked"
+  },
+  {
+   "name": "Display and placement record",
+   "fields": [
+    "store and place in the store",
+    "what stands there and since when",
+    "agreed with and until when",
+    "picture before and after",
+    "stand lent and due back"
+   ],
+   "basis": "tasks 20754, 20752, 9262, 8129, 20756; product: a contact note"
+  },
+  {
+   "name": "Competitor note",
+   "fields": [
+    "store and date",
+    "rival product",
+    "price or offer",
+    "picture"
+   ],
+   "basis": "task 8122; product: a contact note"
+  }
+ ],
+ "journey": [
+  {
+   "step": "See the day's stores and what each one needs",
+   "duty": "9265"
+  },
+  {
+   "step": "Greet the store manager and agree what may be moved",
+   "duty": "20752"
+  },
+  {
+   "step": "Count what is on the shelf and in the back room",
+   "duty": "L-8127",
+   "decision": {
+    "question": "Is there enough to fill the shelf?",
+    "branches": [
+     "yes: fill it",
+     "no, but some in the back room: bring it out",
+     "no stock in the store: suggest an order and tell the office"
+    ]
+   }
+  },
+  {
+   "step": "Take off damaged and out-of-date goods",
+   "duty": "L-23891",
+   "decision": {
+    "question": "Who bears the loss?",
+    "branches": [
+     "the supplier: write the return and ask for credit",
+     "the store: show the manager and leave it with the store",
+     "not clear: ask the office"
+    ]
+   }
+  },
+  {
+   "step": "Fill the shelf, older dates in front",
+   "duty": "L-23880"
+  },
+  {
+   "step": "Put prices and signs in place",
+   "duty": "9264"
+  },
+  {
+   "step": "Set up or change the display",
+   "duty": "20754"
+  },
+  {
+   "step": "Ask for a better place or more room",
+   "duty": "L-8129"
+  },
+  {
+   "step": "Note rivals' prices and offers",
+   "duty": "L-8122"
+  },
+  {
+   "step": "Take pictures and send the report before the next store",
+   "duty": "9262"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The order changes with the store, and small shops are often served by the van salesperson instead.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which rules apply to showing prices on shelves, to selling goods near or past their date, and to food handlers who work in stores were not checked against a primary source, so nothing is stated and no body is named. Stores may ask a supplier's staff for a pass or a food badge; that was not checked either. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "9265",
+   "status": "partial",
+   "product": "planning and recording the change. A store visit can be a booking of a service at bookings write, with the store as the contact, the merchandiser as staff member, the store's address and the time (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; apps/web/src/app/app/bookings/components/booking-form.tsx:494; apps/web/src/app/app/bookings/components/booking-form.tsx:434), and what is to be changed typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Changing the display is physical. Not held: each display or shelf section with what it shows now and when it is due to change, a promotion calendar, and visits that repeat. One limit of the menu: a business set to sell products only has no Schedule menu (apps/web/src/lib/nav-config.ts:468); the owner must choose services or both in Business profile (apps/web/src/app/app/profile/components/my-business-section.tsx:294)",
+   "followUp": "L092 draft FU-ATLAS-DISPLAY-SCHEDULE; L050 draft FU-ATLAS-REPEAT-BOOKING. Referenced."
+  },
+  {
+   "duty": "20754",
+   "status": "missing",
+   "product": "putting a stand or display together in the store is physical work. The certified anchor does not rate this task. Not held: the plan of the display to work from. A search of the web app and the Prisma schema for planogram, shelf, shelves, facings, store visit and merchandiser finds nothing",
+   "followUp": "L092 draft FU-ATLAS-DISPLAY-SCHEDULE; L011 draft FU-ATLAS-RECORD-FILING (the drawing filed with the job). Referenced."
+  },
+  {
+   "duty": "9264",
+   "status": "partial",
+   "product": "the price behind the sign. Names and prices are kept on the Products page at revenue write (apps/web/src/app/app/commerce/page.tsx:561; apps/web/src/app/app/commerce/hooks/use-products.ts:301; apps/server/src/modules/commerce/commerce.controller.ts:386); the merchandiser reads them there with revenue read. Placing the sign is physical. Not held: a price ticket or shelf sign to print, the store's own selling price where it differs from the supplier's, and a list of signs to change when a price changes",
+   "followUp": "L005 draft FU-ATLAS-PRICE-LABELS with its L092 amendment; G060 draft FU-ATLAS-SHELF-CHECK (followups-G060.json). Referenced."
+  },
+  {
+   "duty": "20752",
+   "status": "missing",
+   "product": "agreeing with the store manager where goods go is spoken. Around it only: the store is a contact and what was agreed can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Companies, which would hold a store with several people, is hidden (packages/shared/src/v1-modules.ts:124)",
+   "followUp": "L092 draft FU-ATLAS-DISPLAY-SCHEDULE (placement agreed for each area); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "9262",
+   "status": "missing",
+   "product": "taking the photograph is physical. No v1 page was found that files a picture against a contact or a booking, so before and after pictures go by phone message. The Assets library is hidden (packages/shared/src/v1-modules.ts:691)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; planned H1-E3-PROOF-PHOTO-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1960, todo); L092 draft FU-ATLAS-DISPLAY-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "20756",
+   "status": "partial",
+   "product": "the count of display goods. Stands, wobblers and signs can be products counted on the Inventory page at storefront write (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:143; apps/server/src/modules/marketplace/marketplace.controller.ts:191), corrected with a reason (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/server/src/modules/marketplace/marketplace.controller.ts:623) and moved between stock places (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198; apps/server/src/modules/marketplace/marketplace.controller.ts:636). Storing and packing are physical. Not held: which customer's store has a stand, since when and when it comes back: a stock place is the business's own, and the Free plan allows one and Flow three (apps/server/src/modules/subscriptions/plans.ts:364; apps/server/src/modules/subscriptions/plans.ts:412)",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L084 amendment (units placed at another party's premises); referenced."
+  },
+  {
+   "duty": "L-23880",
+   "status": "missing",
+   "product": "filling shelves is physical work. Around it only: a store visit can be a booking of a service at bookings write, with the store as the contact, the merchandiser as staff member, the store's address and the time (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; apps/web/src/app/app/bookings/components/booking-form.tsx:494; apps/web/src/app/app/bookings/components/booking-form.tsx:434). Not held: a list of the goods each store should carry and what was put out at the visit. 53-7065.00 is certified in depth only, which rates no duty against the product",
+   "followUp": "G060 draft FU-ATLAS-SHELF-CHECK (followups-G060.json); referenced."
+  },
+  {
+   "duty": "L-8127",
+   "status": "partial",
+   "product": "the supplier's own side of it. What the business has to send is on the Inventory page, with a filter for low stock (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158), and the store's next order can be written as an invoice or a quote by someone with revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1298), here the sales representative or the office, from the count the merchandiser types in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the count on the customer's shelf by product and visit, and an order worked out from it. Goods sold on an invoice do not come off stock. Purchase orders to the business's own suppliers are hidden (packages/shared/src/v1-modules.ts:661). The level that marks an item as low cannot be typed on the page; it comes only by spreadsheet (G057 finding). The certified 41-4012.00 rates this task the same way",
+   "followUp": "G060 draft FU-ATLAS-SHELF-CHECK (followups-G060.json); L002 draft FU-ATLAS-INVOICE-STOCK; G057 draft FU-ATLAS-REORDER-LEVEL-FORM. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-23891",
+   "status": "partial",
+   "product": "the record after the goods come back. Units thrown away are taken off stock with the reason Damaged/Expired, and units returned are added with the reason Customer Return, both at storefront write (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:647; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/server/src/modules/marketplace/marketplace.controller.ts:623). The store's credit can be a credit note on its invoice at revenue write (apps/web/src/app/app/finance/credit-notes/page.tsx:65; apps/server/src/modules/finance/finance.controller.ts:1600), done by the office. Taking the goods off the shelf is physical. Not held: which store they came from, except as text in the reason's note, the date on the pack, and a link between the return and the credit. 53-7065.00 is certified in depth only, so there is no rating to compare with",
+   "followUp": "L005 draft FU-ATLAS-RETURN-RESTOCK; planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo), drawn up for medical stock. G060 draft FU-ATLAS-SHELF-CHECK (followups-G060.json) for dates seen on the shelf. Referenced."
+  },
+  {
+   "duty": "L-8129",
+   "status": "missing",
+   "product": "bargaining for shelf room is spoken and is judgement. Around it only: the result can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), with a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the agreed place, width and period, and what was paid or given for it. The certified 41-4012.00 does not rate this task",
+   "followUp": "L092 draft FU-ATLAS-DISPLAY-SCHEDULE; G060 draft FU-ATLAS-SHELF-CHECK (followups-G060.json). Referenced."
+  },
+  {
+   "duty": "L-8122",
+   "status": "missing",
+   "product": "watching rivals is looking and judging. A price seen can be typed as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which cannot be compared or added up. The page for competitors belongs to Market strategy, hidden in v1 (packages/shared/src/v1-modules.ts:615). The certified 41-4012.00 rates this task missing as well",
+   "followUp": "L094 draft FU-ATLAS-COMPETITOR-WATCH (dated competitor prices); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Merchandiser",
+   "module": "bookings",
+   "access": "write",
+   "why": "store visits and what was done, rows 9265 and L-8127 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Merchandiser",
+   "module": "revenue",
+   "access": "read",
+   "why": "the product list with prices, row 9264, and the Sales menu that leads to Inventory, rows 20756, L-8127 and L-23891 (apps/web/src/app/app/commerce/page.tsx:561; apps/web/src/lib/nav-config.ts:223); the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Merchandiser",
+   "module": "storefront",
+   "access": "write",
+   "why": "counting display goods and returned or damaged goods, rows 20756 and L-23891 (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623); above the Staff role (apps/web/src/app/app/settings/team/page.tsx:240). Where the storekeeper does this, read is enough"
+  },
+  {
+   "role": "Merchandiser",
+   "module": "crm",
+   "access": "write",
+   "why": "dated notes on a store, context in rows 20752, L-8129 and L-8122 (apps/server/src/modules/crm/crm.controller.ts:1056); above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Sales or merchandising manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "prices, row 9264 (apps/server/src/modules/commerce/commerce.controller.ts:386), the store's order, row L-8127 (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1298), and its credit, row L-23891 (apps/server/src/modules/finance/finance.controller.ts:1600); not given to the merchandiser because the same access refunds and opens the books (author judgement; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Sales or merchandising manager",
+   "module": "storefront",
+   "access": "write",
+   "why": "the visit as a bookable service, row 9265 (apps/server/src/modules/bookings/bookings.controller.ts:466), and stock places (apps/server/src/modules/marketplace/marketplace.controller.ts:157)"
+  },
+  {
+   "role": "Sales or merchandising manager",
+   "module": "bookings",
+   "access": "write",
+   "why": "giving a visit to a named merchandiser, row 9265 (apps/web/src/app/app/bookings/page.tsx:472); the Free plan allows one staff member and Flow five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The merchandiser can do rows 9265, 20756 and the stock half of L-23891 with this access. In 9264 the price is kept by the manager and read by the merchandiser; in L-8127 and L-23891 the manager or the office writes the order and the credit. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Send the store's next order",
+   "approverRole": "Store manager, then the sales office",
+   "moneyLimit": null,
+   "product": "none before the invoice; a quote can be sent for the store to accept (apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "decision": "Give credit for damaged or out-of-date goods",
+   "approverRole": "Sales or merchandising manager",
+   "moneyLimit": null,
+   "product": "a credit note needs revenue write only (apps/server/src/modules/finance/finance.controller.ts:1600); no approval is asked"
+  },
+  {
+   "decision": "Change a price or run an offer on the shelf",
+   "approverRole": "Store manager, with the supplier",
+   "moneyLimit": null,
+   "product": "any member with revenue write can change a product's price (apps/server/src/modules/commerce/commerce.controller.ts:386); no approval is asked"
+  },
+  {
+   "decision": "Pay or give goods for shelf room",
+   "approverRole": "Sales or merchandising manager",
+   "moneyLimit": null,
+   "product": "an expense needs expenses write only (apps/server/src/modules/expenses/expenses.controller.ts:169); no approval is asked"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "Shared with whoever plans the visits; ownership is author judgement. booking.created is emitted when a visit is booked (apps/server/src/modules/bookings/bookings.service.ts:1953). Nothing found emits an event for a shelf check, a display or a return from a store.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certificate for merchandisers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (9265, 9264, 20756, L-8127, L-23891); 6 missing (20754, 20752, 9262, L-23880, L-8129, L-8122). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The five anchor rows rated in the certified 27-1026.00 have the same status here; 20754 is unrated there and missing as physical work. L-8127 and L-8122 match 41-4012.00. L-8129 is unrated there and missing as bargaining. L-23880 and L-23891 have no certified rating to compare with; L-23891 is for a second look: it is partial for the stock and credit record made after the goods come back, not for the act in the store. One new follow-up is drafted in followups-G060.json: FU-ATLAS-SHELF-CHECK. The other gaps are held by drafts or plan items named in the rows. Follow-up drafts (FU-ATLAS-*): the L004, L032, L046, L091, L092 and L093 files were opened in this session; the others are named as the certified dossiers name them and were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:36:24Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

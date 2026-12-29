@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G060",
+ "rows": [
+  {
+   "id": "FU-ATLAS-SHELF-CHECK",
+   "title": "Shelf check at a customer's store: for each visit and product, the count on the shelf and in the back room, facings, price shown, earliest date on the pack and out of stock, with a suggested order and goods taken back. Today a visit is a booking with free-text notes (packages/db/prisma/schema.prisma:3917), and stock is counted only at the business's own stock places (packages/db/prisma/schema.prisma:5900; apps/server/src/modules/marketplace/marketplace.controller.ts:157), so a distributor cannot see what its goods look like in the stores it serves",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G060 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G060 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-73315111f415025c (Merchandiser) rows L-23880, L-8127, L-23891, L-8129 and 9264",
+   "note": "Owner question first: is a distributor or merchandising agency in the v1 audience? Build on the booking of the visit. Neighbours, not repeated here: L092 FU-ATLAS-DISPLAY-SCHEDULE (displays, not counts), L093 FU-ATLAS-CONSIGNMENT-OUT (goods still owned by the maker), L032 FU-ATLAS-ROUTE-SETTLEMENT (a van's day), L005 FU-ATLAS-RETURN-RESTOCK, L094 FU-ATLAS-COMPETITOR-WATCH and L055 FU-ATLAS-METER-READINGS (order of the round). Searches for planogram, facings, on-shelf, shelf check, shelf count, store audit and vendor managed in the atlas ledgers, wip, scope and research files, and for planogram, facings, on-shelf, store visit and van sales in WORK-LEDGER.json, PROGRAMME-PLAN-001.json and V1-PLAN-RECUT.json, found no row for it; most drafts kept only on Drive were not searched",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
