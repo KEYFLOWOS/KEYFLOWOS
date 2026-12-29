@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4b990150dd3ff49d-G040r1.json",
+  "sha256": "824d06a613b7ab6ad0e149bfa36f603e1fda648cc9686d89b21bb9c23cdfc83e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 8 partial, 2 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "7277, tested against LC-D64 as the hand-off asks: missing is accepted here, although the anchor and the Business analyst dossier of this batch rate it partial. The Reports page shows only the workspace's own money, clients and bookings, and the report code of web and server never names a custom field, so no page analyses or shows a programme's data. For an analyst inside a business the same page does show the figures being studied. The difference comes from whose data it is, and both rows say so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Near-duplicate: on the evidence this is the same job as Monitoring and evaluation specialist (PW-DISC-961511b4a1e39e51). Both have the anchor 13-1111.00, both were refused as aliases for the same reason (programme evaluation work), and none of the ten tasks chosen here depends on the employer being a public body. A second dossier would repeat this one. The owner decides; the dossier flags it and decides nothing.",
+   "fix": "Settle this before a dossier for the other title is written. If one is kept, the title without 'public sector' is the more general one."
+  },
+  {
+   "severity": "note",
+   "text": "The searches were repeated: survey and questionnaire give no line in the web app or the schema. On the server the words survey and NPS appear only in prompts and in automation templates, none of which keeps a survey or its answers.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Left to the owner and not decided: whether public bodies are in v1's audience. The dossier rates what a small evaluation firm could do in its own workspace. No public body, law or evaluator registration of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:39:36Z"
+}

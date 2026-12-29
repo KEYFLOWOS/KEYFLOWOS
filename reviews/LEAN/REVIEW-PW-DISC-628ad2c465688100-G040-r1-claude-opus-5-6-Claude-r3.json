@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-628ad2c465688100-G040r1.json",
+  "sha256": "a9a2b24c4992376b3d72e54d53988352147ece745590262fa98b23a1ea027803"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 9 partial, 4 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "7277: partial is accepted. The Reports page gives an analyst inside the business its own figures, with PDF and CSV export. It is a thin partial, because the page holds the input and not the analysis or the solution, and the row says that. For a consultant studying a client it would be missing, as in the other dossier of this batch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-3477, L-16142 and 7283 are partial on the written half, which follows LC-D64(2) for the document generator. The row names what is not kept: a test run with results, a link to each requirement, and who was trained.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The searches were repeated: flow chart, process map and cost-benefit give no line in the web app or the schema. The requirements task of the project templates exists (projects/components/template-manager.tsx:39) and is behind the hidden Projects module, as stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Left to the owner and not decided: O*NET lists the exact title under 13-1111.00, 15-2031.00 and 15-2051.01, and the requirements reading taken here follows the queue's anchor. The dossier also names an alias of the anchor as an option, as was done for Business process analyst. No registration or law of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:39:36Z"
+}
