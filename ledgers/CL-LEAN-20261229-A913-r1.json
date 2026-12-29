@@ -1,0 +1,200 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A913-r1",
+ "ledgerSequence": "A913",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "recorderWorker": "Claude-r1",
+ "timestampUtc": "2026-12-29T21:29:23Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74; LC-D76a (recorder Claude-r1, author Claude-Gauss, reviewer Claude-r2: recorder differs from every author and reviewer of every batch)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batches": [
+  "G046",
+  "G069",
+  "G070"
+ ],
+ "exactIdCount": 6,
+ "exactIdList": [
+  "PW-DISC-5b8e37d748fcd10b",
+  "PW-DISC-556d4b6db58b86b7",
+  "PW-DISC-64e9b3cf4e74eac8",
+  "PW-DISC-6e2714cc9e924301",
+  "PW-DISC-7b708002edd2bec9",
+  "PW-DISC-99b3db3fe7537707"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-5b8e37d748fcd10b",
+   "title": "Branch manager",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G046",
+   "authorBatch": "G046",
+   "payload": {
+    "file": "LEAN-PW-DISC-5b8e37d748fcd10b-G046r1.json",
+    "sha256": "a84aa641f9cc50234aed05d50bafb74ce5476bcd20e0146b950bb4e218bb5ba2",
+    "bytes": 31982,
+    "driveFileId": "1wQRYmsU-u-i5944Qr-GkVACe37Mkrh4Q",
+    "receiptSha256": "30b8e13870df3a5a09f811d8165f33db5265cd78e7f3772630583cd7817b17e3"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-5b8e37d748fcd10b-G046-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "85c7110e0c41c8652ae36ba728d28919c6758fe109bf6ca04e90a27c91206ef8",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-5b8e37d748fcd10b-G046-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  },
+  {
+   "id": "PW-DISC-556d4b6db58b86b7",
+   "title": "Optical retail assistant",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G046",
+   "authorBatch": "G046",
+   "payload": {
+    "file": "LEAN-PW-DISC-556d4b6db58b86b7-G046r1.json",
+    "sha256": "910e832c966a92c90228f756d1b7a7ce77d09a4deef984633ee1784da34fa7c1",
+    "bytes": 28626,
+    "driveFileId": "1YLtQW5LAOXpDODw8ISA3TgxYXBLq3IpL",
+    "receiptSha256": "9ee78f13a3c512a5ba8ef1fd14014e65bc2c337956e0c1673bd287d43a438e6f"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-556d4b6db58b86b7-G046-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "98e4c3b855c558f104fbe05cbd67f77646a8a3baf6129aa397efb496c094bd90",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-556d4b6db58b86b7-G046-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  },
+  {
+   "id": "PW-DISC-64e9b3cf4e74eac8",
+   "title": "Customer relationship management administrator",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
+   "authorBatch": "G069",
+   "payload": {
+    "file": "LEAN-PW-DISC-64e9b3cf4e74eac8-G069r1.json",
+    "sha256": "b3b164cac4224302c2ac491e6bbf8349ec956ecea6fbb7a40a296cbb4c319632",
+    "bytes": 32209,
+    "driveFileId": "13ozSlIB2zrqcBW6kuy53WJSf90SeLcaq",
+    "receiptSha256": "58bc1eaedb48aa8f44eb1d29e39864f01446e52c9fa828f453137fc9dd762259"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-64e9b3cf4e74eac8-G069-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "e8b11c33d6a9158de4fcc0d2ad364205456e1aac30b912766ca601a2c4351ba4",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-64e9b3cf4e74eac8-G069-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  },
+  {
+   "id": "PW-DISC-6e2714cc9e924301",
+   "title": "Foster care coordinator",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
+   "authorBatch": "G069",
+   "payload": {
+    "file": "LEAN-PW-DISC-6e2714cc9e924301-G069r1.json",
+    "sha256": "79f68517fd0bbd864e1744d7e2f4f35648c90f4de56a6537bd25a6b7b630a550",
+    "bytes": 36768,
+    "driveFileId": "1dJA4AXnjL-KK0Ar6GH2rGV_SEPZ6VtGF",
+    "receiptSha256": "e389eff7e8fc218bde16eb537276f7250939ea9022ba1f9bd16b7a345dec8ca1"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-6e2714cc9e924301-G069-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "3962e9d5d2cdd62cad90fe9b058091ac4d42ed5b8799d16c910869b1106585bb",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-6e2714cc9e924301-G069-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  },
+  {
+   "id": "PW-DISC-7b708002edd2bec9",
+   "title": "School attendance officer",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G070",
+   "authorBatch": "G070",
+   "payload": {
+    "file": "LEAN-PW-DISC-7b708002edd2bec9-G070r1.json",
+    "sha256": "b016673160339ba632b5b05b9818d273c101d99af926ad3adfb700454a0c5dd9",
+    "bytes": 35295,
+    "driveFileId": "1oYRN6hMy-x7S3a2wPjzAuIfWfGFFFZUz",
+    "receiptSha256": "a0e2b785008ed17cfb8f5b758085ef3ec68478bdedcc3b892ee17988dd37ade4"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-7b708002edd2bec9-G070-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "f69c858fd2dd7f5462e97ee041b97de7cabe93bec263b450c5e63d25b727d60a",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-7b708002edd2bec9-G070-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  },
+  {
+   "id": "PW-DISC-99b3db3fe7537707",
+   "title": "Refugee resettlement worker",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G070",
+   "authorBatch": "G070",
+   "payload": {
+    "file": "LEAN-PW-DISC-99b3db3fe7537707-G070r1.json",
+    "sha256": "b34f9f70957711b36b71e3b43d294f33fa5816d9df48e8e76fd94f661fb6a53c",
+    "bytes": 33638,
+    "driveFileId": "1hjXh-Zw649_zwWPUL2bWZxI31NyG00HT",
+    "receiptSha256": "9fc0e9e052b6221f518f65de8dab567a9c19d79065b98dbef8c231dcc6a3d9de"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-99b3db3fe7537707-G070-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "afb4249c34691ed46b9d3e1e3833d14e113307d39e71fb3789c88362d6f83bed",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-99b3db3fe7537707-G070-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 6,
+  "leanCertifiedNetNew": 6,
+  "reversed": 0,
+  "netChange": 6
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 1016,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 1022
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 CSVs and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}
