@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-3fcfaaea6f6bf4e8-G021r1.json",
+  "sha256": "eae3f1f08dee83c0e2658c9e98c87b84dffaae40c95c18346d4e6520f45c61b4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; the 3 anchored rows, the 4 label rows and 3 tool rows match the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 13-2051.00 (L082c2), 13-2072.00 (L053c2) and 13-1041.08 (L195c1) (sha256 as certified): 21588 and all four label rows are equal. Every server route counted in a partial row has a caller in apps/web/src, and the role holds the modules for them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Importance is null for the three anchor tasks. That is right: O*NET 31.0 has no rating rows for 13-2051.00, and the dossier says so instead of filling in a number.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21592 and 21598 have no certified status. Missing is right for both: judging a client's capital need is analysis, and no v1 page holds a facility, a letter of credit or a transaction file. My own search of schema.prisma finds none.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The selection note does not say why the other anchor tasks are left out. The queue's reason for a dossier (letters of credit and documentation, not investment analysis) explains it, and no rating depends on it.",
+   "fix": "Add one line if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Bank rules, letter-of-credit practice and foreign exchange are marked UNVERIFIED and no body is named. followups-G021.json was read; it is a draft and claims no ruling.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T13:07:17Z"
+}

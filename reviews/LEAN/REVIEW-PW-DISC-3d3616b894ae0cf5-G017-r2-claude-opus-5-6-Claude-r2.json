@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-3d3616b894ae0cf5-G017r2.json",
+  "sha256": "df4d2bf2afd45138918d8c4c11828d25c498274f674b4f0c377f2c93fc4351b6"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Re-check of my HOLD on revision 1. The finding is answered: LS-4728 is now partial on member fees invoiced, paid and receipted, with deposits, balances and the member ledger named as not held and OQ-ALA-R9 kept. It says a deposit must not be entered as an invoice payment, which is right. The certified status is named, productGapsNote (0 covered, 4 partial, 5 missing) matches the rows, the officer has revenue write with the cashier alternative stated, and the follow-up covers deposits only.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "I compared revision 2 with revision 1 field by field. Apart from the fixes above, only the selection note (the seven omitted Core tasks are now named with reasons) and the revision details changed. Every other row is as I checked it for revision 1. Payload sha256 = hand-off; LEAN_OK and LANE_OK.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T13:07:17Z"
+}

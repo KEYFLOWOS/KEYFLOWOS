@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4d6a00c1f2877ce0-G021r1.json",
+  "sha256": "8a6d72cafbebbc0410e514b787b12a1820b328e8791c1b5644987e52053bd1cb"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "1129 (Direct activities of professional and technical staff members and volunteers) is rated partial because 'work can be assigned to staff who have accounts' through a contact task's assignee. No v1 page can do that. The server route accepts an assignee, but no caller sends one: apps/web/src/app/app/crm/pipeline/hooks/use-contact-actions.ts:217 sends title, due date, priority and reminder, and the contact's tasks page (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64) sends the title only. The one task assignee control in apps/web/src is in Projects, hidden in v1 (packages/shared/src/v1-modules.ts:515). The duty names directing only, which LC-D64(1) rates missing, and the certified 11-9151.00 (L078c3) rates this same row missing and lists 'work assigned to a named member or volunteer with a deadline from a v1 page' as not held. The dossier does not mention that status.",
+   "fix": "Set 1129 to missing; keep the invitation and the contact task as around it only; correct productGapsNote."
+  },
+  {
+   "severity": "major",
+   "text": "1132 (Participate in the determination of organizational policies regarding participant eligibility, program requirements and benefits) is rated missing because nothing exists 'to hold it'. The certified 11-9151.00 rates the same row partial: the policy can be drafted and kept as a Compliance Policy or Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:308, 224) at operations write, from Settings > Business profile > Outputs. That generator is still on main 9b154444. The row does not mention it, and neither does the dossier. A v1 page keeps the record this duty leaves, which is partial under LC-D64; deciding the policy stays missing within the row.",
+   "fix": "Set 1132 to partial on the kept policy document; name the certified status; give operations write to the coordinator or name who drafts it; correct productGapsNote."
+  },
+  {
+   "severity": "note",
+   "text": "LS-18923 (solicit donations) is missing here and partial in the certified 13-1131.00 (L049c2), which counts a gift invoiced to the donor, its payment, and the ask sent by email. The row argues that an invoice records a sale, not a gift, which is a fair point the certified row also makes, but it does not say that it departs from a certified status and does not weigh the email.",
+   "fix": "Take the certified status, or say plainly why this row differs from it."
+  },
+  {
+   "severity": "note",
+   "text": "notes.siblings says 43-5071.00 is lean-certified in state/ATLAS-STATE.json. It is not in leanCertifiedIds; it is admitted and depth-certified, so it has no lean status for LS-20276. Partial for that row stands on its own: the count of goods received is kept as a stock adjustment with a reason.",
+   "fix": "Correct the statement."
+  },
+  {
+   "severity": "note",
+   "text": "1128 counts invoices and payments at revenue write, but roleAccess gives the coordinator no revenue. Contacts and notes at crm write carry the partial alone, so the status stands.",
+   "fix": "Say who does the money part if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; the 5 anchored rows, the 2 label rows and 3 tool rows match the pinned CSVs; every path:line cite resolves on main 9b154444. 1127, 1128 and 1135 equal the certified 11-9151.00. The pinned queue refused the alias on level and setting; the dossier is written for a coordinator, as that asks. No legal claim is made.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T13:07:17Z"
+}
