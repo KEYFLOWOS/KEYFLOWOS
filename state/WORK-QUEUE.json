@@ -32,8 +32,8 @@
   "doneBatches": 58,
   "byStatusRole": {
    "READY": {
-    "RECORD": 10,
-    "REVIEW": 3,
+    "RECORD": 11,
+    "REVIEW": 2,
     "REPAIR": 1,
     "AUTHOR": 357
    },
@@ -356,6 +356,37 @@
    "queuePosition": 10
   },
   {
+   "id": "G065-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G065",
+   "ids": [
+    "PW-DISC-8a65c0ff6c93d79b",
+    "PW-DISC-9a587e90ec052133"
+   ],
+   "titles": [
+    "Vocational qualifications verifier",
+    "Crop protection technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G065-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    64,
+    "G065-LEAN-RECORD"
+   ],
+   "queuePosition": 11
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -384,38 +415,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G065-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G065",
-   "ids": [
-    "PW-DISC-8a65c0ff6c93d79b",
-    "PW-DISC-9a587e90ec052133"
-   ],
-   "titles": [
-    "Vocational qualifications verifier",
-    "Crop protection technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G065-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    64,
-    "G065-LEAN-REVIEW-R1"
    ],
    "queuePosition": 12
   },
