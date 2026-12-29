@@ -11,6 +11,7 @@
    "G022",
    "G038",
    "G042",
+   "G044",
    "G045",
    "G046",
    "G048",
@@ -28,14 +29,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 3,
-    "REVIEW": 6,
-    "AUTHOR": 350
+    "REVIEW": 7,
+    "AUTHOR": 349
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 541,
+  "remainingLabels": 539,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -229,6 +230,38 @@
    "queuePosition": 6
   },
   {
+   "id": "G044-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G044",
+   "ids": [
+    "PW-DISC-9c6a1f47bf0fd27b",
+    "PW-DISC-480ef98d99134886"
+   ],
+   "titles": [
+    "Municipal administrator",
+    "Marina attendant"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G044-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    43,
+    "G044-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "G046-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -258,7 +291,7 @@
     45,
     "G046-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G048-LEAN-REVIEW-R1",
@@ -290,7 +323,7 @@
     47,
     "G048-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -322,7 +355,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -351,7 +384,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -379,35 +412,6 @@
     1,
     40,
     "G041-LEAN-AUTHOR"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G044-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G044",
-   "ids": [
-    "PW-DISC-9c6a1f47bf0fd27b",
-    "PW-DISC-480ef98d99134886"
-   ],
-   "titles": [
-    "Municipal administrator",
-    "Marina attendant"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    43,
-    "G044-LEAN-AUTHOR"
    ],
    "queuePosition": 12
   },

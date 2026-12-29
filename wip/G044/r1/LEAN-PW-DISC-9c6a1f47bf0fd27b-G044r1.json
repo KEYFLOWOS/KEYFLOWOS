@@ -1,0 +1,391 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G044r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G044",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9c6a1f47bf0fd27b",
+ "title": "Municipal administrator",
+ "globalLabel": {
+  "id": "PW-DISC-9c6a1f47bf0fd27b",
+  "title": "Municipal administrator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1466"
+ },
+ "anchorOnetCodes": [
+  "11-3012.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 67.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1466"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "Administrator of a municipal corporation's departments: procedures, supplies, vendors, records, staff and support to the council. The queue notes the title ranges from clerk to city manager; this reads the middle: the senior administrative officer. KEYFLOW is built for a business, and whether a public body is a customer is an owner question not decided here. Author judgement.",
+ "coreDuties": [
+  {
+   "id": "21",
+   "duty": "Prepare and review operational reports and schedules to ensure accuracy and efficiency.",
+   "taskType": "Core",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:201",
+    "task_ratings.csv:1530"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "22",
+   "duty": "Analyze internal processes and recommend and implement procedural or policy changes to improve operations, such as supply changes or the disposal of records.",
+   "taskType": "Core",
+   "importance": 3.33,
+   "rows": [
+    "task_statements.csv:204",
+    "task_ratings.csv:1557"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "23",
+   "duty": "Acquire, distribute and store supplies.",
+   "taskType": "Core",
+   "importance": 3.38,
+   "rows": [
+    "task_statements.csv:203",
+    "task_ratings.csv:1548"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "24",
+   "duty": "Plan, administer, and control budgets for contracts, equipment, and supplies.",
+   "taskType": "Supplemental",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:206",
+    "task_ratings.csv:1575"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "21262",
+   "duty": "Communicate with and provide guidance for external vendors and service providers to ensure the organization, department, or work unit's business needs are met.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:209"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "21263",
+   "duty": "Develop operational standards and procedures for the work unit or department.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:210"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "21266",
+   "duty": "Manage paper or electronic filing systems by recording information, updating paperwork, or maintaining documents, such as attendance records or correspondence.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:213"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "21270",
+   "duty": "Represent work unit at meetings or conferences and serve as liaison for requests or complaints.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:217"
+   ],
+   "anchor": "11-3012.00"
+  },
+  {
+   "id": "L-8849",
+   "duty": "Attend and participate in meetings of municipal councils or council committees.",
+   "taskType": "Core",
+   "importance": 3.59,
+   "rows": [
+    "task_statements.csv:20",
+    "task_ratings.csv:171"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8849, statement copied exactly (task_statements.csv:20). For this title: attending council and committee meetings"
+  },
+  {
+   "id": "L-8844",
+   "duty": "Make presentations to legislative or other government committees regarding policies, programs, or budgets.",
+   "taskType": "Supplemental",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:26",
+    "task_ratings.csv:225"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8844, statement copied exactly (task_statements.csv:26). For this title: presenting departmental plans and budgets to council committees"
+  },
+  {
+   "id": "L-8853",
+   "duty": "Prepare bylaws approved by elected officials, and ensure that bylaws are enforced.",
+   "taskType": "Supplemental",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:25",
+    "task_ratings.csv:216"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8853, statement copied exactly (task_statements.csv:25). For this title: preparing bylaws for elected officials and seeing them applied"
+  }
+ ],
+ "coreDutiesSelectionNote": "Eight anchor tasks; hiring, payroll and office-technology tasks left out for space. Three label duties copied exactly from 11-1011.00, its public-office tasks. Author judgement.",
+ "tools": [
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:735"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:725"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:728"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:729"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:732"
+  }
+ ],
+ "records": [
+  {
+   "name": "Council paper and minute file",
+   "fields": [
+    "meeting",
+    "date",
+    "paper",
+    "decision",
+    "action owner",
+    "due"
+   ],
+   "basis": "tasks 8849, 8844; no meeting minute record in the product"
+  },
+  {
+   "name": "Departmental budget",
+   "fields": [
+    "vote or line",
+    "approved",
+    "spent",
+    "committed",
+    "period"
+   ],
+   "basis": "task 24; not held: budgets hidden in v1 (packages/shared/src/v1-modules.ts:279)"
+  },
+  {
+   "name": "Vendor and supply register",
+   "fields": [
+    "vendor",
+    "service",
+    "contact",
+    "items",
+    "last order",
+    "bill status"
+   ],
+   "basis": "tasks 23, 21262; product: supplier contacts and bills (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "name": "Bylaw and procedure register",
+   "fields": [
+    "title",
+    "version",
+    "approved date",
+    "responsible officer",
+    "review date"
+   ],
+   "basis": "tasks 21263, 8853; product: drafted text (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Plan the year's departmental budget and supplies",
+   "duty": "24"
+  },
+  {
+   "step": "Prepare papers and present to the committee",
+   "duty": "L-8844"
+  },
+  {
+   "step": "Attend the council meeting and note decisions",
+   "duty": "L-8849",
+   "decision": {
+    "question": "Does a decision need a new or changed bylaw or procedure?",
+    "branches": [
+     "Yes: draft it for the elected officials",
+     "No: assign the action and a date"
+    ]
+   }
+  },
+  {
+   "step": "Set procedures for staff",
+   "duty": "21263"
+  },
+  {
+   "step": "Order supplies and manage vendors",
+   "duty": "23",
+   "decision": {
+    "question": "Is the purchase within the approved budget?",
+    "branches": [
+     "Yes: order and record the bill",
+     "No: seek approval first"
+    ]
+   }
+  },
+  {
+   "step": "Review operational reports",
+   "duty": "21"
+  },
+  {
+   "step": "File records and answer complaints",
+   "duty": "21270"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: municipal corporation law, public procurement rules, records retention and the powers of municipal officers were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21",
+   "status": "partial",
+   "product": "the business's own money reports are readable (apps/server/src/modules/reports/reports.controller.ts:237). Operational reports and schedules of a department are not held",
+   "followUp": "Draft FU-ATLAS-ACTIVITY-REPORT; referenced"
+  },
+  {
+   "duty": "22",
+   "status": "missing",
+   "product": "analysing processes and recommending changes is analysis (rating rule)",
+   "followUp": "Not drafted: the analysis is the administrator's own"
+  },
+  {
+   "duty": "23",
+   "status": "partial",
+   "product": "supplies can be products with stock (apps/server/src/modules/catalog/catalog.controller.ts:52; packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223) and purchases bills (apps/server/src/modules/expenses/bills.controller.ts:30). Not held: issue of supplies to a department or a purchase order with approval",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY; referenced"
+  },
+  {
+   "duty": "24",
+   "status": "missing",
+   "product": "budgets for contracts, equipment and supplies are not held in v1 (expense budgets hidden, packages/shared/src/v1-modules.ts:279; contracts hidden, packages/shared/src/v1-modules.ts:562)",
+   "followUp": "Budgets return with V1.2"
+  },
+  {
+   "duty": "21262",
+   "status": "partial",
+   "product": "a vendor can be a contact with notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293) and email sent (apps/server/src/modules/commerce/commerce.controller.ts:1591). Not held: service contracts and levels",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; referenced"
+  },
+  {
+   "duty": "21263",
+   "status": "partial",
+   "product": "procedures can be drafted (Standard Operating Procedure type, apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Not held: review dates or acknowledgement",
+   "followUp": "Draft FU-ATLAS-POLICY-REGISTER; referenced"
+  },
+  {
+   "duty": "21266",
+   "status": "partial",
+   "product": "records can be typed as contact notes (apps/server/src/modules/crm/crm.controller.ts:1056) and documents generated (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Not held: a filing system for incoming paper and correspondence or attendance records",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced"
+  },
+  {
+   "duty": "21270",
+   "status": "partial",
+   "product": "a complaint can be a contact note or task (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293). Representing the unit at meetings is spoken. Not held: a case with a state",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; referenced"
+  },
+  {
+   "duty": "L-8849",
+   "status": "missing",
+   "product": "attending and participating in meetings is presence and speech (rating rule)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced"
+  },
+  {
+   "duty": "L-8844",
+   "status": "missing",
+   "product": "presenting to committees is a spoken act (rating rule)",
+   "followUp": "Not drafted: presenting is not proposed"
+  },
+  {
+   "duty": "L-8853",
+   "status": "partial",
+   "product": "a draft text can be prepared with the document generator (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Enforcing bylaws is public enforcement. Not held: a bylaw register with versions and approval",
+   "followUp": "Draft FU-ATLAS-POLICY-REGISTER; referenced"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Municipal administrator",
+   "module": "operations",
+   "access": "write",
+   "why": "procedures and bylaw drafts (apps/server/src/modules/documents/documents.controller.ts:72)"
+  },
+  {
+   "role": "Municipal administrator",
+   "module": "expenses",
+   "access": "write",
+   "why": "supply bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Municipal administrator",
+   "module": "crm",
+   "access": "write",
+   "why": "vendors and complaints (apps/server/src/modules/crm/crm.controller.ts:617)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Author judgement.",
+ "approvals": [
+  {
+   "decision": "Approve a purchase or contract",
+   "approverRole": "Chief executive officer of the corporation or council (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "an approval request can be decided (apps/server/src/modules/approvals/approval.controller.ts:134); nothing found makes a bill wait for one"
+  },
+  {
+   "decision": "Adopt a bylaw",
+   "approverRole": "Elected council",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; the law is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on appointment requirements."
+ },
+ "productGapsNote": "0 covered; 7 partial (21, 23, 21262, 21263, 21266, 21270, L-8853); 4 missing (22, 24, L-8849, L-8844). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces. No certified 11-3012.00 dossier exists. No new follow-up beyond the named drafts.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:04:45Z"
+ }
+}

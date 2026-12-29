@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G044-LEAN-AUTHOR",
+ "batch": "G044",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-w2",
+ "session": "w2-s1",
+ "model": "claude-sonnet-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-480ef98d99134886",
+   "file": "LEAN-PW-DISC-480ef98d99134886-G044r1.json",
+   "sha256": "7633b4db7a873509bcb5c65e5d85406075264de35b5798dad7ee757cbfa6c1a7",
+   "branchPath": "wip/G044/r1/LEAN-PW-DISC-480ef98d99134886-G044r1.json",
+   "driveId": "18UEKyQifiZZ2jNB75IE-8UkmVSAYpAEU",
+   "receiptSha256": "bd229fbd1a418744c8be1bc9aa13f0b4b6049e5959c227743c97de1b204da84b",
+   "receiptFile": "wip/G044/r1/LEAN-PW-DISC-480ef98d99134886-G044r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-9c6a1f47bf0fd27b",
+   "file": "LEAN-PW-DISC-9c6a1f47bf0fd27b-G044r1.json",
+   "sha256": "02d746d7d0a20277aa63c4da54782f350e315a4172f00f9b4d3bf575bb1bf2a0",
+   "branchPath": "wip/G044/r1/LEAN-PW-DISC-9c6a1f47bf0fd27b-G044r1.json",
+   "driveId": "1Fky9daHIj-yeFsGr3AFiAc_RgeMftxeJ",
+   "receiptSha256": "814c66113bcbe405ba5872eefc7bafeba7dc86b27162fafb3bfa39b6e0ead0d4",
+   "receiptFile": "wip/G044/r1/LEAN-PW-DISC-9c6a1f47bf0fd27b-G044r1-receipt.json"
+  }
+ ],
+ "note": "Reviewer: judge the readings (administrator read as senior administrative officer; marina shop/fuel attendant). Anchor rows 10712/10713/10715/10720/10723 follow the certified 53-6031.00 statuses."
+}
