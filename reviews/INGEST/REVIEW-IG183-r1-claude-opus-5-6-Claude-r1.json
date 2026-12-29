@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG183-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG183",
+ "record": {
+  "file": "scope/ingest/IG183.json",
+  "sha256": "d8339fbd6e860493d614ea3a9f2de40e1249e36d19b45f729c3c7ec3b26ddd61",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b5c0eaf0a06bc7b0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Community market organizer -> 13-1121.00 (narrower, NEEDS_DOSSIER). Agree. No such title exists; organising events is 13-1121.00, and none of its 21 tasks names stalls, traders, pitches or rent. NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b64dcc454d8e968a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Urban forestry technician -> 19-4071.00 (narrower, NEEDS_DOSSIER). Agree. 'Forestry Technician' is listed under 19-4071.00; none of its 20 tasks names streets, towns or hazard to people and buildings. NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:33:09Z"
+}
