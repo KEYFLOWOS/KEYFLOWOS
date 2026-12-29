@@ -29,8 +29,8 @@
   "doneBatches": 75,
   "byStatusRole": {
    "READY": {
-    "RECORD": 4,
-    "REVIEW": 6,
+    "RECORD": 6,
+    "REVIEW": 4,
     "REPAIR": 1,
     "AUTHOR": 343
    },
@@ -167,6 +167,68 @@
    "queuePosition": 4
   },
   {
+   "id": "G071-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G071",
+   "ids": [
+    "PW-DISC-810dd67b51706dc3",
+    "PW-DISC-3e0defb23b9e5592"
+   ],
+   "titles": [
+    "Building conservation craftsperson",
+    "Restorative justice facilitator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G071-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    70,
+    "G071-LEAN-RECORD"
+   ],
+   "queuePosition": 5
+  },
+  {
+   "id": "G073-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G073",
+   "ids": [
+    "PW-DISC-41b756d351e78267",
+    "PW-DISC-7e5f7a7de31efb35"
+   ],
+   "titles": [
+    "Battery recycling technician",
+    "Learning management system administrator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G073-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    72,
+    "G073-LEAN-RECORD"
+   ],
+   "queuePosition": 6
+  },
+  {
    "id": "G022-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -196,7 +258,7 @@
     21,
     "G022-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 5
+   "queuePosition": 7
   },
   {
    "id": "G044-LEAN-REVIEW-R2",
@@ -228,39 +290,7 @@
     43,
     "G044-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 6
-  },
-  {
-   "id": "G071-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G071",
-   "ids": [
-    "PW-DISC-810dd67b51706dc3",
-    "PW-DISC-3e0defb23b9e5592"
-   ],
-   "titles": [
-    "Building conservation craftsperson",
-    "Restorative justice facilitator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G071-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    70,
-    "G071-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G072-LEAN-REVIEW-R1",
@@ -291,38 +321,6 @@
     1,
     71,
     "G072-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G073-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G073",
-   "ids": [
-    "PW-DISC-41b756d351e78267",
-    "PW-DISC-7e5f7a7de31efb35"
-   ],
-   "titles": [
-    "Battery recycling technician",
-    "Learning management system administrator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G073-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    72,
-    "G073-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },
