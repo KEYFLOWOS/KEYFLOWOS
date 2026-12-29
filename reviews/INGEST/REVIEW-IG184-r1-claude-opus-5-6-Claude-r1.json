@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG184-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG184",
+ "record": {
+  "file": "scope/ingest/IG184.json",
+  "sha256": "c3ff2ba07d987aa60ed2969cdefe371e4ebc45089cc89315f3a169747c69d9df",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b67b8e2e8472a0a8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Barber -> 39-5011.00 (exact, ALIAS). Agree. The label is the singular of the occupation title 39-5011.00 itself. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b6a72ad8d1441293",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Highway engineer -> 17-2051.01 (exact, ALIAS). Agree. The exact title is under 17-2051.01 and its parent 17-2051.00 only, below the MULTI threshold; the detailed code names highways and streets. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:33:09Z"
+}
