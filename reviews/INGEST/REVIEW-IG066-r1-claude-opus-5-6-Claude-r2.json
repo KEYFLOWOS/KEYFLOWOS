@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG066-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG066",
+ "record": {
+  "file": "scope/ingest/IG066.json",
+  "sha256": "ef8a65eccdd3fbcaf705985edebccb24bc6599cc780d8ad1d64dd1a34b5158b9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1f755f3d3562b016",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "37-1011.00 opened: 5 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Title under 37-1011.00 (incumbent-reported) and 39-1022.00 only; one other code does not make it ambiguous under the D69 MULTI pattern."
+  },
+  {
+   "id": "PW-DISC-1f868c2a2be580b8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "29-1122.00 opened: 5 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Own title of the code."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
