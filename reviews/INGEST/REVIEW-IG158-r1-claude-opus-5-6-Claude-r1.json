@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG158-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG158",
+ "record": {
+  "file": "scope/ingest/IG158.json",
+  "sha256": "1704a0b6cf2fca69dd9acf865514eb3fd7344e95ed17c620cc542d1f63ca95bf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a7e7855db4d516f1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Dairy herd manager -> 11-9013.00 (narrower, ALIAS). Agree. 'Dairy Farm Manager' and 'Dairy Manager' are listed under 11-9013.00; breeding stock, monitoring milking, stock examination and production records are its tasks. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a7ec50db8a8d4bc6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Geologist -> 19-2042.00 (exact, ALIAS). Agree. The exact title is under 19-2042.00 and one other non-residual code (technicians), below the MULTI threshold. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
