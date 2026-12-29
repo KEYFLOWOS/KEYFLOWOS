@@ -1,17 +1,17 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "G013-LEAN-RECORD",
- "state": "RELEASED",
- "worker": "Claude-w3",
- "session": "w3-s1",
- "model": "claude-opus-5-5",
+ "state": "HELD",
+ "worker": "Claude-r2",
+ "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "model": "claude-opus-5-6",
  "role": "RECORD",
- "token": 1,
- "fencing": 1,
- "sinceUtc": "2026-12-28T21:15:52Z",
- "heartbeatUtc": "2026-12-28T22:29:21Z",
- "expiresUtc": "2026-12-29T00:29:21Z",
- "ttlMin": 120,
+ "token": 2,
+ "fencing": 2,
+ "sinceUtc": "2026-12-29T01:48:25Z",
+ "heartbeatUtc": "2026-12-29T01:48:25Z",
+ "expiresUtc": "2026-12-29T04:48:25Z",
+ "ttlMin": 180,
  "handoff": {
   "branchPaths": [],
   "driveFiles": [],
@@ -31,6 +31,5 @@
    "note": "NOT recorded (SEQ-CL held by peers ~3h; w3 time budget over). Checks done: r2 payload sha256s = HANDOFF, Drive byte-equal, LEAN_OK, LANE_OK. Use Claude-w2 r2 reviews (Gauss reviews not independent: repairer). w2 review copies on Drive Claude/w3: 5a8c 1uwU4d4PDMP7UKo0J6QZUENF8JPy7V05W (receipt 1MSwSiOuIrsLRK8FX98dWUCD6KRfJzdZC sha 31d1c995), 6b00 1c1CiUJk8wnc8hVvCvUIkvF9HFyBevUbx (receipt 1nEZ92bpoBNfdIpn7Vn8hT2enbBW5viQs sha d09b4d8b)"
   }
  ],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
- "releasedUtc": "2026-12-29T00:07:32Z"
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
 }
