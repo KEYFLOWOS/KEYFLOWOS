@@ -32,8 +32,8 @@
   "doneBatches": 61,
   "byStatusRole": {
    "READY": {
-    "RECORD": 11,
-    "REVIEW": 3,
+    "RECORD": 12,
+    "REVIEW": 2,
     "AUTHOR": 354
    },
    "OWNER_BLOCKED": {
@@ -386,6 +386,37 @@
    "queuePosition": 11
   },
   {
+   "id": "G068-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G068",
+   "ids": [
+    "PW-DISC-3b98ab027f72b05c",
+    "PW-DISC-7175d41e052114d7"
+   ],
+   "titles": [
+    "Seaport customs clearance officer",
+    "Painter"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G068-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    67,
+    "G068-LEAN-RECORD"
+   ],
+   "queuePosition": 12
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -414,38 +445,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 12
-  },
-  {
-   "id": "G068-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G068",
-   "ids": [
-    "PW-DISC-3b98ab027f72b05c",
-    "PW-DISC-7175d41e052114d7"
-   ],
-   "titles": [
-    "Seaport customs clearance officer",
-    "Painter"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G068-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    67,
-    "G068-LEAN-REVIEW-R1"
    ],
    "queuePosition": 13
   },
