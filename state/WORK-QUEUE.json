@@ -30,8 +30,7 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 1,
-    "REVIEW": 9,
-    "REPAIR": 1,
+    "REVIEW": 10,
     "AUTHOR": 346
    },
    "OWNER_BLOCKED": {
@@ -106,6 +105,38 @@
    "queuePosition": 2
   },
   {
+   "id": "G022-LEAN-REVIEW-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G022",
+   "ids": [
+    "PW-DISC-41f2ccea150ee6cd",
+    "PW-DISC-3bfed6f6b03567f0"
+   ],
+   "titles": [
+    "Investment operations analyst",
+    "Data governance specialist"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G022-LEAN-REPAIR-R2"
+   ],
+   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    21,
+    "G022-LEAN-REVIEW-R2"
+   ],
+   "queuePosition": 3
+  },
+  {
    "id": "G032-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -135,7 +166,7 @@
     31,
     "G032-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G038-LEAN-REVIEW-R1",
@@ -167,7 +198,7 @@
     37,
     "G038-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "G044-LEAN-REVIEW-R2",
@@ -199,7 +230,7 @@
     43,
     "G044-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "G046-LEAN-REVIEW-R1",
@@ -231,7 +262,7 @@
     45,
     "G046-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G048-LEAN-REVIEW-R1",
@@ -263,7 +294,7 @@
     47,
     "G048-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G069-LEAN-REVIEW-R1",
@@ -295,7 +326,7 @@
     68,
     "G069-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G070-LEAN-REVIEW-R1",
@@ -327,7 +358,7 @@
     69,
     "G070-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -358,37 +389,6 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
-   ],
-   "queuePosition": 10
-  },
-  {
-   "id": "G022-LEAN-REPAIR-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REPAIR",
-   "batch": "G022",
-   "ids": [
-    "PW-DISC-41f2ccea150ee6cd",
-    "PW-DISC-3bfed6f6b03567f0"
-   ],
-   "titles": [
-    "Investment operations analyst",
-    "Data governance specialist"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G022-LEAN-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    1,
-    21,
-    "G022-LEAN-REPAIR-R2"
    ],
    "queuePosition": 11
   },

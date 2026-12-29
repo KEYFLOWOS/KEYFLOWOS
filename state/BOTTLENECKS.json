@@ -1718,9 +1718,9 @@
    "next": [
     "G068-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
+    "G022-LEAN-REVIEW-R2",
     "G032-LEAN-REVIEW-R1",
-    "G038-LEAN-REVIEW-R1",
-    "G044-LEAN-REVIEW-R2"
+    "G038-LEAN-REVIEW-R1"
    ]
   }
  },
