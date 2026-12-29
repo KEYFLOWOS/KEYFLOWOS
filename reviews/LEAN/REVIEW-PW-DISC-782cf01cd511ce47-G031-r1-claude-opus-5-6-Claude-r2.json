@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-782cf01cd511ce47-G031r1.json",
+  "sha256": "a90991a61f692dd1d76a4252134b2c10ee5d6baecbe9cdb14380f7aa7c4ba825"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 16 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 16 statuses equal those in the certified 43-6014.00, 41-3091.00, 43-6012.00, 27-3031.00 and 27-3091.00, whose files I opened (sha256 as certified). The selection note accounts for all 31 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src; the two routes without one (GET gmail/threads, GET ai/intelligence/cross-business) are stated as uncalled and are not counted.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The author did not compare the depth payload of 43-6014.00. I opened it (CL-ONET-20261223-D309-r5.json, sha256 d45ecddd as in CL-ADMIT-20261223-A636-r1). It covers the same 31 tasks, and its importance values equal those here for all 12 anchored rows. It models the work and gives no KEYFLOW gap statuses, so it cannot disagree with a rating. Its rule that a second person approves a bill before money moves is named here as not held in 20286.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-9326 (confidentiality, partial) tested against LC-D64 as the author asked. The assistant's conduct is missing, and the row says so. What carries the partial is keeping one client's business apart from another: separate businesses, a level per member and module, a limit to own contacts, and removal, the last three set on the Team page. That does part of the duty as this title states it, and it equals the certified 27-3091.00. It is protection by access, not a record of the duty, so it is near the line. If the owner reads LC-D64 more strictly, this row changes with the certified rows of the same kind.",
+   "fix": "None; keep 'The assistant's conduct is missing'."
+  },
+  {
+   "severity": "note",
+   "text": "2813 and 2794 rightly count sending only. I confirmed that the web app's one Gmail thread call is the reply (apps/web/src/components/email/compose-modal.tsx:404) and that no v1 page lists or shows incoming mail. The certified 43-6014.00 counted reading it; the status is partial either way.",
+   "fix": "For the queue owner: the certified 43-6014.00 text on reading mail may need a correction."
+  },
+  {
+   "severity": "note",
+   "text": "followups-G031.json was read. It is a draft, proposes nothing as decided and is not in the work ledger. My searches agree with its finding that no web page calls the cross-business summary.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:58:00Z"
+}

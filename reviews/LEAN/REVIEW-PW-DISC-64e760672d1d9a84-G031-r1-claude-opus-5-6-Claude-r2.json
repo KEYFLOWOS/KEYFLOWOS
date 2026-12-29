@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-64e760672d1d9a84-G031r1.json",
+  "sha256": "20b8cbad074588d6f828160d8ed803f67fbcb16b1110be9685ab9973572879fd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 16 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 16 statuses equal those in the certified 43-1011.00, 43-3071.00 and 11-3031.00, whose files I opened (sha256 as certified). The selection note accounts for all 28 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src. My own searches find no teller, cash drawer, cash count, vault balance or float count in the schema, the web pages or the finance services.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-2563 (vault, partial) tested against LC-D64 as the author asked. The duty is to see that the cash agrees with the books. The chart row and the journals do keep one side of that comparison, on pages a v1 user reaches; the count, the difference and the second person are named as not held. That is part of the record, so partial stands. It is thin, and it equals the certified 43-3071.00. If the owner reads LC-D64 as needing the count itself, this row and that certified row change together.",
+   "fix": "None; keep the 'Not held' sentence."
+  },
+  {
+   "severity": "note",
+   "text": "L-2564 (cash order) and L-2555 (balancing) rest on an approval request with free text, on journals and on the bank reconciliation report. Both say plainly that no order to a carrier and no till count is held. Partial stands on the same ground.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "sources.onet does not name the bank branch titles O*NET files under 11-3031.00 (among them job_titles.csv:517, 521 and 541), although the scope sets this job apart from the branch manager. No code, duty or rating rests on it.",
+   "fix": "Name them in sources.onet if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:58:00Z"
+}
