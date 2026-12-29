@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8297b366a057da26-G015r1.json",
+  "sha256": "5f8b227255a10da9207c7b8a941a7652c907340d0147f642cabfd86352815428"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 7 tool rows to the pinned CSVs; every path:line cite opened on main af6bc72d. My own search for jobseeker, disability, caseload, vocational, vacancy and curriculum vitae finds nothing; createContactRelationship and fetchContactRelationships are called by no page. The certified dossiers named in productGapsNote were not opened.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 9207 says who referred a person is a typed name. A Refer a contact dialog that would link the two exists (refer-contact-dialog.tsx, crm.controller.ts:466) but no page opens it. The row is right as rated.",
+   "fix": "Name it as built but unreachable if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Advising employers on workplace adjustments is left out as a duty because no O*NET task states it; 9208 covers the barrier side. Reasonable, and said openly.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:54:09Z"
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-68cce4d5832113ce-G015r1.json",
+  "sha256": "789005370b06023cac186f0a7f80692ff287c28b06cd8e491daa7dd918bc51aa"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 11 duty rows and 5 tool rows to the pinned CSVs; every path:line cite opened on main af6bc72d. My own search for slaughter, abattoir, carcass, butcher, RFID and batch number finds nothing; Lot Number appears only in the deferred Suppliers panel (fefo-uom-panel.tsx:177). The certified dossiers named in productGapsNote were not opened.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Leaving the kill floor to the separate Slaughterhouse worker label is a stated judgement and leaves no core processing duty out.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:54:09Z"
+}
