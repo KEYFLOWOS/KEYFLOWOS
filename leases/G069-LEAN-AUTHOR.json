@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "G069-LEAN-AUTHOR",
- "state": "HELD",
+ "state": "DONE",
  "worker": "Claude-Gauss",
  "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
  "model": "claude-opus-5-6",
@@ -50,6 +50,19 @@
   "by": "Claude-Gauss",
   "token": 1
  },
- "history": [],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+ "history": [
+  {
+   "worker": "Claude-Gauss",
+   "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
+   "model": "claude-opus-5-6",
+   "role": "AUTHOR",
+   "token": 1,
+   "sinceUtc": "2026-12-29T18:22:27Z",
+   "endUtc": "2026-12-29T19:24:24Z",
+   "end": "DONE",
+   "note": "LEAN-PW-DISC-64e9b3cf4e74eac8-G069r1.json b3b164cac4224302c2ac491e6bbf8349ec956ecea6fbb7a40a296cbb4c319632; LEAN-PW-DISC-6e2714cc9e924301-G069r1.json 79f68517fd0bbd864e1744d7e2f4f35648c90f4de56a6537bd25a6b7b630a550; followups-G069.json 60dd59ef2c49aedd864920799e11773a8ec39e7badd8ad8c9c60e8aeebe9caed"
+  }
+ ],
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
+ "releasedUtc": "2026-12-29T19:24:24Z"
 }
