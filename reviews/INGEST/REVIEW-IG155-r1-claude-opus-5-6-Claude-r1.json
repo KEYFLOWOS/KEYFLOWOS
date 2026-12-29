@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG155-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG155",
+ "record": {
+  "file": "scope/ingest/IG155.json",
+  "sha256": "fbce4d78aae3f58e5814f4b8ba333544190d4fffb3d191b2b452df3dc78e50e0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-a58f7972a11c9d39",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Lifting equipment inspector -> 51-9061.00 (narrower, NEEDS_DOSSIER). DISAGREE on the code. Task 20448 of 47-4011.00 Construction and Building Inspectors is 'Examine lifting or conveying devices, such as elevators, escalators, moving sidewalks, hoists, inclined railways, ski lifts, or amusement rides to ensure safety and proper functioning' (task_statements.csv): this label's work, stated as a task. That code also lists 'Building Equipment Inspector' and 'Elevator Inspector', issues permits, and is lean-certified. The recorded 51-9061.00 checks products and parts against specifications, and the record itself says none of its 31 tasks names cranes, hoists or slings. narrower and NEEDS_DOSSIER remain right in kind. Checked line by line: 3 of 3 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a65a2697c1fc3e80",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Cultural heritage interpreter -> 39-7011.00 (narrower, ALIAS). Agree. 'Historical Interpreter' is under 39-7011.00 and one other non-residual code (19-3093.00, researchers), below the LC-D69 MULTI threshold. Describing sites, researching site history and teaching school groups are the anchor's tasks. Rejecting 25-4013.00 is honest. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "defect",
+   "text": "Lifting equipment inspector is anchored on 51-9061.00 Inspectors, Testers, Sorters, Samplers, and Weighers. The evidence never mentions 47-4011.00 Construction and Building Inspectors, the only inspector code with a task on examining lifting devices and hoists for safety (Task 20448).",
+   "fix": "Set onetCode 47-4011.00 (onetTitle 'Construction and Building Inspectors'), candidate verdict REJECTED for draft 51-9061.00; cite Task 20448 and the code's other inspection tasks with Task IDs; rewrite aliasRefused against that code (lifting devices are one supplemental task there; cranes, slings, load tests, withdrawing unsafe gear and the statutory certificate are the label's own duties). Keep narrower / NEEDS_DOSSIER."
+  },
+  {
+   "severity": "note",
+   "text": "Cultural heritage interpreter is agreed as recorded; the repair needs to touch only the other label.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
