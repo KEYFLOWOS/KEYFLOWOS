@@ -1715,9 +1715,9 @@
    "next": [
     "G023-LEAN-RECORD",
     "G047-LEAN-RECORD",
+    "G049-LEAN-RECORD",
     "IG052-INGEST-RECORD",
-    "IG159-INGEST-RECORD",
-    "IG160-INGEST-RECORD"
+    "IG159-INGEST-RECORD"
    ]
   }
  },
@@ -4961,9 +4961,9 @@
   ],
   "certificates": 1887,
   "supersedingRevisions": 921,
-  "reviews": 2530,
+  "reviews": 2532,
   "holdReviews": 347,
-  "passReviews": 2168,
+  "passReviews": 2170,
   "holdsPerCertificate": 0.184,
   "certificatesPerDay": {
    "2026-12-12": 306,

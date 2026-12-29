@@ -34,8 +34,8 @@
   "doneBatches": 47,
   "byStatusRole": {
    "READY": {
-    "RECORD": 7,
-    "REVIEW": 8,
+    "RECORD": 8,
+    "REVIEW": 7,
     "REPAIR": 1,
     "AUTHOR": 371
    },
@@ -110,6 +110,37 @@
    "queuePosition": 2
   },
   {
+   "id": "G049-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G049",
+   "ids": [
+    "PW-DISC-57bec1806e513767",
+    "PW-DISC-5bb7a2fcd0a46a86"
+   ],
+   "titles": [
+    "Event producer",
+    "Destination management specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G049-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    48,
+    "G049-LEAN-RECORD"
+   ],
+   "queuePosition": 3
+  },
+  {
    "id": "IG052-INGEST-RECORD",
    "class": "ingest",
    "kind": "ingest",
@@ -136,7 +167,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -167,7 +198,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -198,7 +229,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -227,7 +258,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -258,7 +289,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -290,7 +321,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G017-LEAN-REVIEW-R2",
@@ -322,7 +353,7 @@
     16,
     "G017-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G021-LEAN-REVIEW-R1",
@@ -354,7 +385,7 @@
     20,
     "G021-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G029-LEAN-REVIEW-R1",
@@ -386,7 +417,7 @@
     28,
     "G029-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G042-LEAN-REVIEW-R1",
@@ -418,7 +449,7 @@
     41,
     "G042-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G043-LEAN-REVIEW-R1",
@@ -450,7 +481,7 @@
     42,
     "G043-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G045-LEAN-REVIEW-R1",
@@ -481,38 +512,6 @@
     1,
     44,
     "G045-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G049-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G049",
-   "ids": [
-    "PW-DISC-57bec1806e513767",
-    "PW-DISC-5bb7a2fcd0a46a86"
-   ],
-   "titles": [
-    "Event producer",
-    "Destination management specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G049-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    48,
-    "G049-LEAN-REVIEW-R1"
    ],
    "queuePosition": 15
   },
