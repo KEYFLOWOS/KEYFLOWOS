@@ -1,0 +1,575 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G068r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G068",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7175d41e052114d7",
+ "title": "Painter",
+ "globalLabel": {
+  "id": "PW-DISC-7175d41e052114d7",
+  "title": "Painter",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2359 (canonicalCandidate 47-2141.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "47-2141.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "48.6",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1275"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 47-2141.00 (L198c3, ledger CL-LEAN-20261217-A304-r1), 47-2031.00 (L221c1, CL-LEAN-20261217-A303-r1), 47-4099.03 (L095c4, CL-LEAN-20261222-A590-r1) and 43-4181.00 (L015c1, CL-LEAN-20261217-A303-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:733, occupation_data.csv:370, occupation_data.csv:924 and occupation_data.csv:925. The 17 tasks of 47-2141.00 are task_statements.csv:14037-14053. O*NET lists the bare title Painter under four codes: \"Painter\" (47-2141.00, job_titles.csv:29373), \"Painter\" (27-1013.00, job_titles.csv:14138), \"Painter\" (51-9123.00, job_titles.csv:45614) and \"Painter\" (51-9124.00, job_titles.csv:45791). \"House Painter\" (47-2141.00, job_titles.csv:29363) and \"Interior Painter\" (47-2141.00, job_titles.csv:29366) are under the anchor.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "No public page was opened for this dossier. Earlier batches found public pages blocked by the network settings, so it rests on O*NET task statements."
+ },
+ "scopeStatement": "Plainly: on the reading chosen this is the same job as the certified 47-2141.00 Painters, Construction and Maintenance. O*NET lists Painter there word for word, and every painting duty below is that code's own task. The label could be a plain alias of it; that is for the queue owner. What this dossier adds is the business side of a painter who works for himself or herself: a price in writing, a visit and a bill. Those three duties come from other trades' and clerks' O*NET tasks and from how the person works, not from the title. Reading chosen: a house and building painter in Trinidad and Tobago, self-employed, alone or with one or two helpers, who paints homes, shops and small offices. It is the likely everyday meaning (author judgement, UNVERIFIED). A painter on a contractor's or hotel's payroll does the same painting and none of the three business duties. The other jobs the title can mean, not rated here: an artist who paints pictures (27-1013.00, certified in ledger CL-LEAN-20261217-A295-r1); a worker who paints or decorates goods by hand (51-9123.00, CL-LEAN-20261221-A508-r1); and a spray or machine painter of products or vehicles (51-9124.00, CL-LEAN-20261217-A289-r1). Near labels: Industrial painter (PW-DISC-00a1ba310a353863, scope/ingest/IG002.json, narrower than 47-2141.00) is queued for plant and steel structures. Automotive painter (PW-DISC-ca06c93090a0b756) is a recorded alias of 51-9124.00 (ledger CL-GALIAS-20261229-A849-r1). Scenic painter (PW-DISC-e7d3c94dd1a4796d, scope/ingest/IG302.json, 27-1013.00) paints for the stage. Ceramic artist (PW-DISC-eddee8edf9206fa9) and Tattoo artist (PW-DISC-3bbbf202b2edbba8) make art on other materials. Plasterer (PW-DISC-a504cd5eb08b9fb3, wip/G008/r1) makes the wall the painter paints. Handyperson (PW-DISC-5ee47f99fa89302e) paints among many small repairs. No label with decorator in its title was found in the queue or ingest files.",
+ "coreDuties": [
+  {
+   "id": "11516",
+   "duty": "Read work orders or receive instructions from supervisors or homeowners to determine work requirements.",
+   "taskType": "Core",
+   "importance": 4.51,
+   "rows": [
+    "task_statements.csv:14038",
+    "task_ratings.csv:123093"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11515",
+   "duty": "Calculate amounts of required materials and estimate costs, based on surface measurements or work orders.",
+   "taskType": "Core",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:14045",
+    "task_ratings.csv:123156"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11522",
+   "duty": "Select and purchase tools or finishes for surfaces to be covered, considering durability, ease of handling, methods of application, and customers' wishes.",
+   "taskType": "Core",
+   "importance": 3.12,
+   "rows": [
+    "task_statements.csv:14050",
+    "task_ratings.csv:123201"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11511",
+   "duty": "Cover surfaces with dropcloths or masking tape and paper to protect surfaces during painting.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:14037",
+    "task_ratings.csv:123084"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11518",
+   "duty": "Remove fixtures such as pictures, door knobs, lamps, or electric switch covers prior to painting.",
+   "taskType": "Core",
+   "importance": 3.49,
+   "rows": [
+    "task_statements.csv:14047",
+    "task_ratings.csv:123174"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11517",
+   "duty": "Erect scaffolding or swing gates, or set up ladders, to work above ground level.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:14042",
+    "task_ratings.csv:123129"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11521",
+   "duty": "Remove old finishes by stripping, sanding, wire brushing, burning, or using water or abrasive blasting.",
+   "taskType": "Core",
+   "importance": 3.52,
+   "rows": [
+    "task_statements.csv:14046",
+    "task_ratings.csv:123165"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11519",
+   "duty": "Wash and treat surfaces with oil, turpentine, mildew remover, or other preparations, and sand rough spots to ensure that finishes will adhere properly.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:14043",
+    "task_ratings.csv:123138"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11512",
+   "duty": "Fill cracks, holes, or joints with caulk, putty, plaster, or other fillers, using caulking guns or putty knives.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:14040",
+    "task_ratings.csv:123111"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11523",
+   "duty": "Smooth surfaces, using sandpaper, scrapers, brushes, steel wool, or sanding machines.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:14041",
+    "task_ratings.csv:123120"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11513",
+   "duty": "Apply primers or sealers to prepare new surfaces, such as bare wood or metal, for finish coats.",
+   "taskType": "Core",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:14044",
+    "task_ratings.csv:123147"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11520",
+   "duty": "Mix and match colors of paint, stain, or varnish with oil or thinning and drying additives to obtain desired colors and consistencies.",
+   "taskType": "Core",
+   "importance": 3.09,
+   "rows": [
+    "task_statements.csv:14051",
+    "task_ratings.csv:123210"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11514",
+   "duty": "Apply paint, stain, varnish, enamel, or other finishes to equipment, buildings, bridges, or other structures, using brushes, spray guns, or rollers.",
+   "taskType": "Core",
+   "importance": 4.47,
+   "rows": [
+    "task_statements.csv:14039",
+    "task_ratings.csv:123102"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11525",
+   "duty": "Use special finishing techniques such as sponging, ragging, layering, or faux finishing.",
+   "taskType": "Core",
+   "importance": 3.31,
+   "rows": [
+    "task_statements.csv:14048",
+    "task_ratings.csv:123183"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "11526",
+   "duty": "Waterproof buildings, using waterproofers or caulking.",
+   "taskType": "Core",
+   "importance": 3.25,
+   "rows": [
+    "task_statements.csv:14049",
+    "task_ratings.csv:123192"
+   ],
+   "anchor": "47-2141.00"
+  },
+  {
+   "id": "L-23454",
+   "duty": "Prepare cost estimates for clients or employers.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:13726",
+    "task_ratings.csv:120285"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2031.00 Carpenters, task 23454, statement copied exactly (task_statements.csv:13726; importance and type are that occupation's). For this title: giving the householder a written price. The anchor's task 11515 stops at working the figures out and never says that a price goes to a customer."
+  },
+  {
+   "id": "L-17801",
+   "duty": "Contact residents or building owners to schedule appointments.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:14542",
+    "task_ratings.csv:127629"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-4099.03 Weatherization Installers and Technicians, task 17801, statement copied exactly (task_statements.csv:14542; importance and type are that occupation's). For this title: agreeing with the householder when to come and look, and when to start. No anchor task arranges a visit."
+  },
+  {
+   "id": "L-9751",
+   "duty": "Prepare customer invoices and accept payment.",
+   "taskType": "Core",
+   "importance": 4.49,
+   "rows": [
+    "task_statements.csv:12925",
+    "task_ratings.csv:113148"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4181.00 Reservation and Transportation Ticket Agents and Travel Clerks, task 9751, statement copied exactly (task_statements.csv:12925; importance and type are that occupation's). For this title: billing the job and taking the deposit and the balance. No anchor task deals with a customer's money."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 47-2141.00: 15 of 17 tasks, in the order of a job. Left out: 11524 (polishing final coats) and 11527 (stencils and lettering), both supplemental and closer to a specialist finisher or sign painter. Label-specific: three tasks copied exactly from 47-2031.00, 47-4099.03 and 43-4181.00, for the self-employed side. Hanging wallpaper (47-2142.00) is not included; some painters do it, but the title does not say so. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28881"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:28884"
+  },
+  {
+   "category": "Project management software",
+   "example": "On Center Quick Bid",
+   "row": "software_skills.csv:28885"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Insight Direct ServiceCEO",
+   "row": "software_skills.csv:28880"
+  }
+ ],
+ "toolsNote": "Four software rows of 47-2141.00. A painter working alone may use only a phone and a notebook (author judgement). Hand tools are not in the software file: brushes, rollers, scrapers, ladders, dust sheets.",
+ "records": [
+  {
+   "name": "Customer and house",
+   "fields": [
+    "name and phone",
+    "address",
+    "who lets the painter in",
+    "what the customer asked for"
+   ],
+   "basis": "tasks 11516, 17801; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) with dated notes (apps/server/src/modules/crm/crm.controller.ts:1056) and the address on the booking (packages/db/prisma/schema.prisma:3918)"
+  },
+  {
+   "name": "Quote",
+   "fields": [
+    "rooms or surfaces",
+    "preparation",
+    "coats",
+    "price for each line",
+    "date it runs out",
+    "accepted or not"
+   ],
+   "basis": "tasks 11515, 23454; product: a quote with lines and notes (apps/server/src/modules/commerce/commerce.controller.ts:1298; packages/db/prisma/schema.prisma:3612)"
+  },
+  {
+   "name": "Visits",
+   "fields": [
+    "date and time",
+    "address",
+    "first look, painting day or touch-up",
+    "who goes",
+    "notes"
+   ],
+   "basis": "task 17801; product: one booking for each visit (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "name": "Colours used",
+   "fields": [
+    "room",
+    "maker, colour code and shine",
+    "primer",
+    "number of coats",
+    "date"
+   ],
+   "basis": "tasks 11520, 11513, 11514; product: typed notes only. Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Paint and materials bought",
+   "fields": [
+    "shop",
+    "date and amount",
+    "customer it was for",
+    "receipt"
+   ],
+   "basis": "task 11522; product: an expense (apps/server/src/modules/expenses/expenses.controller.ts:169) or a bill (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "name": "Invoice and payments",
+   "fields": [
+    "deposit",
+    "balance",
+    "date and method of payment"
+   ],
+   "basis": "task 9751; product: an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922) and its payments (apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "A householder calls; agree a time to look at the job",
+   "duty": "L-17801"
+  },
+  {
+   "step": "Measure, look at the state of the walls and work out paint, labour and cost",
+   "duty": "11515",
+   "decision": {
+    "question": "Are the walls sound?",
+    "branches": [
+     "yes: price preparation and painting",
+     "cracks or loose paint: add the repair as its own line",
+     "damp or bare plaster in a bad state: ask for that to be put right first"
+    ]
+   }
+  },
+  {
+   "step": "Send the price",
+   "duty": "L-23454",
+   "decision": {
+    "question": "Does the customer accept?",
+    "branches": [
+     "yes: take a deposit and book the days",
+     "wants changes: send a new price",
+     "no answer: call once more, then let it go"
+    ]
+   }
+  },
+  {
+   "step": "Buy the paint and materials and keep the receipt",
+   "duty": "11522"
+  },
+  {
+   "step": "Cover the floors and take down fittings",
+   "duty": "11511"
+  },
+  {
+   "step": "Strip, fill and sand",
+   "duty": "11512"
+  },
+  {
+   "step": "Prime, then paint",
+   "duty": "11514",
+   "decision": {
+    "question": "Does it cover well in daylight?",
+    "branches": [
+     "yes: finish",
+     "no: another coat"
+    ]
+   }
+  },
+  {
+   "step": "Walk through with the customer, send the bill and record the balance paid",
+   "duty": "L-9751"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a house painter needs any registration or certificate, and which rules apply to old lead paint, work at height, solvents, waste or tax on a small job were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "11516",
+   "status": "missing",
+   "product": "reading a job sheet or being told what is wanted is reading and listening, and the certified 47-2141.00 rates it the same way. Around it only: the day's booking carries the site address (apps/web/src/app/app/bookings/page.tsx:477; packages/db/prisma/schema.prisma:3918), a map link (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:515) and typed notes (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), and the agreed lines can be read on the accepted quote (row L-23454). Not held: a job sheet by room",
+   "followUp": "Research draft FU-ATLAS-WORK-ORDER (a job sheet that joins the customer, the booking and the invoice). The reading is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11515",
+   "status": "missing",
+   "product": "measuring walls and working out litres and cost is calculation, and no v1 page does it. A whole-word search of the web, shared and schema code (tests left out) for scaffold, varnish, primer, caulk, take-off, spread rate, paint code, paint colour and colour formula finds nothing. The price that comes out of it is row L-23454. Around it only: measurements can be typed in the notes of the first visit (apps/server/src/modules/bookings/bookings.controller.ts:172)",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment (measurements by room that feed the quote). Referenced."
+  },
+  {
+   "duty": "11522",
+   "status": "partial",
+   "product": "the purchase only, which the task names: paint, brushes and hired gear are recorded as an expense (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243) or a bill to pay later (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279) at expenses write, tied to the client (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) with the receipt added (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:290). The paint shop can be a contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593). Choosing the product is judgement and is missing. Not held: what was bought line by line, and which job it was used on",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. The choosing is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11511",
+   "status": "missing",
+   "product": "covering floors and furniture is hand work. Nothing in KEYFLOW is part of it",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11518",
+   "status": "missing",
+   "product": "taking down pictures, door handles and switch covers is hand work. Not held: a picture of the room before work starts, in case something is said to be missing",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11517",
+   "status": "missing",
+   "product": "setting up ladders and scaffolding is hand work. No v1 page was found that keeps a check of a ladder or scaffold before use",
+   "followUp": "Research draft FU-ATLAS-WORK-ORDER. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11521",
+   "status": "missing",
+   "product": "stripping old paint is hand work. A whole-word search of the web, shared and schema code (tests left out) for scaffold, varnish, primer, caulk, take-off, spread rate, paint code, paint colour and colour formula finds nothing. Not held: what was found under the old paint, and whether a test was made",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11519",
+   "status": "missing",
+   "product": "washing and treating walls is hand work. Around it only: damp or mildew seen on the first visit can be typed in the booking's notes (row 11516)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11512",
+   "status": "missing",
+   "product": "filling cracks and holes is hand work. Around it only: the repair can be its own line on the quote (row L-23454)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11523",
+   "status": "missing",
+   "product": "sanding is hand work. Nothing in KEYFLOW is part of it",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11513",
+   "status": "missing",
+   "product": "putting on primer or sealer is hand work. Not held: which primer went on which wall",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11520",
+   "status": "missing",
+   "product": "mixing and matching colours is hand work and judgement by eye. A colour name can be typed in the booking's notes. Not held: the colour code, maker and shine for each room, so that a later touch-up matches. The one finish or colour code field found (packages/shared/src/capabilities/custom-order-validator.ts:137) is on the Procurement page (apps/web/src/app/app/procurement/new/page.tsx:10), which is hidden in v1 (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures), which names the colour formula used. The mixing is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11514",
+   "status": "missing",
+   "product": "putting on the paint is hand work. A booking shows the visit, not the coats done. A job picture table exists (packages/db/prisma/schema.prisma:13268), but no page uses it. Not held: product, colour and number of coats for each room",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures); L001 draft FU-ATLAS-SERVICE-CONSUMPTION (materials used on a job). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11525",
+   "status": "missing",
+   "product": "sponging, ragging and other special finishes is hand work. Not held: a picture of the sample the customer agreed",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11526",
+   "status": "missing",
+   "product": "waterproofing is hand work. Not held: which product went where and any guarantee given",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-RECORD (what was used and done at a visit, with pictures). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-23454",
+   "status": "partial",
+   "product": "the written price. A quote is made on the Quotes tab of Sales (apps/web/src/app/app/commerce/page.tsx:77; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298), with lines of description, quantity and price (packages/db/prisma/schema.prisma:3612) and notes (packages/db/prisma/schema.prisma:3576). It is emailed with a link (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/web/src/lib/client/quotes-identity-services.ts:198), the customer accepts it there (apps/server/src/modules/commerce/commerce.controller.ts:1261; apps/web/src/lib/client/quotes-identity-services.ts:240) or the painter marks it accepted (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:738), and it becomes an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). Emailing needs Gmail connected. Working out the figures behind the price is missing, as in row 11515. Not held: the materials and hours behind each line",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment. Referenced."
+  },
+  {
+   "duty": "L-17801",
+   "status": "partial",
+   "product": "the appointment. A visit is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with the customer, a service, one staff member and the address (apps/web/src/app/app/bookings/page.tsx:477), and it can be moved (apps/server/src/modules/bookings/bookings.controller.ts:161). A customer can also ask for a time on the public page (apps/server/src/modules/bookings/bookings.controller.ts:330). The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72), one staff member is required for each booking (apps/web/src/app/app/bookings/components/booking-form.tsx:245), and a job of several days is several bookings. The phone call itself is outside KEYFLOW; the contact page opens a WhatsApp chat (apps/web/src/components/contacts/contact-detail-header.tsx:466). Reminders by email run only with Gmail connected (apps/server/src/modules/bookings/bookings.service.ts:408)",
+   "followUp": "Planned H1-E3-DISPATCH-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1820, todo); research draft FU-ATLAS-WORK-ORDER (a crew and several days on one job). Referenced."
+  },
+  {
+   "duty": "L-9751",
+   "status": "covered",
+   "product": "an invoice is made from the accepted quote (apps/server/src/modules/commerce/commerce.controller.ts:1362) or by hand (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/new/page.tsx:215) at revenue write, emailed to the customer (apps/server/src/modules/commerce/commerce.controller.ts:1783; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:267), and a deposit or balance is recorded on it, part by part (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336). Cash is taken by hand and then recorded. The Free plan allows five invoices a month (apps/server/src/modules/subscriptions/plans.ts:345). Care is needed with bookings: when a booking for a priced service is marked completed, KEYFLOW drafts its own invoice for the service price (apps/server/src/modules/bookings/bookings.service.ts:2737). A job already invoiced from a quote is not linked to the booking, so the customer could be billed twice. A job service with no price avoids it (apps/server/src/modules/bookings/bookings.service.ts:998)",
+   "followUp": "The missing link between quote, booking and invoice is part of research draft FU-ATLAS-WORK-ORDER. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Painter (self-employed)",
+   "module": "revenue",
+   "access": "write",
+   "why": "rows L-23454 and L-9751: quotes, invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Painter (self-employed)",
+   "module": "bookings",
+   "access": "write",
+   "why": "row L-17801: visits and their notes (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172)"
+  },
+  {
+   "role": "Painter (self-employed)",
+   "module": "expenses",
+   "access": "write",
+   "why": "row 11522: materials bought (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Painter (self-employed)",
+   "module": "crm",
+   "access": "write",
+   "why": "customers, paint shops and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Painter (self-employed)",
+   "module": "storefront",
+   "access": "none",
+   "why": "keeps no counted stock on this reading; author judgement"
+  },
+  {
+   "role": "Second painter or helper",
+   "module": "bookings",
+   "access": "write",
+   "why": "sees the day's jobs and adds notes (apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Second painter or helper",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices stay with the owner; lower than the Staff preset, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The self-employed painter is the owner, so every counted row can be done with that access. An employed painter needs only what the helper has. The Free plan has one staff member (apps/server/src/modules/subscriptions/plans.ts:347) and 25 bookings a month (apps/server/src/modules/subscriptions/plans.ts:346). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept the price and the colours before work starts",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "the price is accepted at the quote link (apps/server/src/modules/commerce/commerce.controller.ts:1261); a colour only if it is typed on the quote"
+  },
+  {
+   "decision": "Do extra work not on the quote",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "a second quote (apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "decision": "Give a discount or repaint for free",
+   "approverRole": "Painter (owner)",
+   "moneyLimit": null,
+   "product": "a discount can be put on the quote; free work has no record of its own"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "booking."
+ ],
+ "ownedEventsNote": "Ownership is author judgement, for a painter who owns the business. quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468) and quote.accepted (apps/server/src/modules/commerce/commerce.service.ts:2496) follow the price; booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) follows the visit. Nothing found emits an event for a coat applied or a room finished.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, registration or certificate for painters in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "1 covered; 3 partial (11522, L-23454, L-17801); 14 missing (11516, 11515, 11511, 11518, 11517, 11521, 11519, 11512, 11523, 11513, 11520, 11514, 11525, 11526). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All 15 anchored rows have the same status as in the certified 47-2141.00 (L198c3), and the three label rows as in the certified 47-2031.00, 47-4099.03 and 43-4181.00. Each counted row was tested against LC-D64 itself: 11522 on the purchase recorded, L-23454 on the quote kept, L-17801 on the booking kept, L-9751 on the invoice and the payment recorded. 11515 and L-23454 look alike and are rated apart: the first is working out amounts, which no page does; the second is the price handed to a client, which a page makes and keeps. The Plasterer dossier (G008r1) rates 11515 partial on the quote; the certified 47-2141.00 is followed here instead, because the quote is counted once, in L-23454. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T17:12:27Z",
+  "note": "time this file was built; one product survey served both G068 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

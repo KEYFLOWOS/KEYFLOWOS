@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G068-LEAN-AUTHOR",
+ "batch": "G068",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G068",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-3b98ab027f72b05c",
+   "file": "LEAN-PW-DISC-3b98ab027f72b05c-G068r1.json",
+   "sha256": "fcb17d339aa35665789bab84ac17e1bbc91c7a32e1ad6daa0bc39509d8c72c7c",
+   "branchPath": "wip/G068/r1/LEAN-PW-DISC-3b98ab027f72b05c-G068r1.json",
+   "driveId": "1Evm5SwTsFo2GEELYjs2sCfjPm0JXVSOB",
+   "receiptSha256": "b81569d33a93f8daa36499cc88cea5141f17b920b9754ea9acddca40cffc6958",
+   "receiptFile": "wip/G068/r1/LEAN-PW-DISC-3b98ab027f72b05c-G068r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-7175d41e052114d7",
+   "file": "LEAN-PW-DISC-7175d41e052114d7-G068r1.json",
+   "sha256": "e84c10113daf900807706623e7e52669c8ef347f4186ae63300ac2c42f6142df",
+   "branchPath": "wip/G068/r1/LEAN-PW-DISC-7175d41e052114d7-G068r1.json",
+   "driveId": "1rqWq6uZoS_nw5Av83qRi6KG_QJHBPvrG",
+   "receiptSha256": "01337afd499e0bc5ae17a3cfcdca8e5dc1fc67f1037bc5b1c1d1faae281683cb",
+   "receiptFile": "wip/G068/r1/LEAN-PW-DISC-7175d41e052114d7-G068r1-receipt.json"
+  }
+ ],
+ "note": "For the reviewer: please judge first whether these are the same jobs as certified codes. O*NET lists the bare title Painter under 47-2141.00; read here as a self-employed house and building painter. Seaport customs clearance officer is read as a clearing firm's agent at the port and is very likely the same job as the queued Customs clearance clerk (IG086, PW-DISC-28cefe5673d65dd1), and perhaps an alias of 13-1041.08. 15932 partial as in G067. The Painter row on invoices and payment is covered, as in 43-4181.00; please test it. One slip in the notes: the author did read the research draft FU-ATLAS-WORK-ORDER, although the note says no draft was opened."
+}
