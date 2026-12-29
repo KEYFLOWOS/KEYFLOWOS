@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG130-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG130",
+ "record": {
+  "file": "scope/ingest/IG130.json",
+  "sha256": "07f990aacc89761929d0284d06fd138f74b1c9fa3ff58a64357ebc979f7f4b27",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-6d5b2521e1c4f705",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Basket maker -> 51-7042.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under 51-7042.00 and the residual 51-9199.00 only. The 25 tasks of 51-7042.00 tend woodworking machines and none names weaving, so an alias would be wrong and NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-6e4c33e1a520c617",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Sailmaker -> 51-6099.00 (exact, NEEDS_REVIEW). Agree. 'Sail Maker' is listed only under 51-6099.00, a residual code without task statements that holds only an LC-D66a alias, so NEEDS_REVIEW is the method the rule gives. The owner has since ruled on this label (LC-D73a); this review only judges the record. Checked line by line: 1 of 1 job_titles.csv and 0 of 0 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
