@@ -12,6 +12,7 @@
    "G038",
    "G042",
    "G045",
+   "G046",
    "G048",
    "G068",
    "IG214"
@@ -27,14 +28,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 3,
-    "REVIEW": 5,
-    "AUTHOR": 351
+    "REVIEW": 6,
+    "AUTHOR": 350
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 543,
+  "remainingLabels": 541,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -228,6 +229,38 @@
    "queuePosition": 6
   },
   {
+   "id": "G046-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G046",
+   "ids": [
+    "PW-DISC-5b8e37d748fcd10b",
+    "PW-DISC-556d4b6db58b86b7"
+   ],
+   "titles": [
+    "Branch manager",
+    "Optical retail assistant"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G046-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    45,
+    "G046-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "G048-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -257,7 +290,7 @@
     47,
     "G048-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -289,7 +322,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -318,7 +351,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -347,7 +380,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -375,35 +408,6 @@
     1,
     43,
     "G044-LEAN-AUTHOR"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G046-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G046",
-   "ids": [
-    "PW-DISC-5b8e37d748fcd10b",
-    "PW-DISC-556d4b6db58b86b7"
-   ],
-   "titles": [
-    "Branch manager",
-    "Optical retail assistant"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    45,
-    "G046-LEAN-AUTHOR"
    ],
    "queuePosition": 12
   },

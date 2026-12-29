@@ -1,0 +1,474 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G046r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G046",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-556d4b6db58b86b7",
+ "title": "Optical retail assistant",
+ "globalLabel": {
+  "id": "PW-DISC-556d4b6db58b86b7",
+  "title": "Optical retail assistant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1111 (canonicalCandidate 29-2081.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "29-2081.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "64.5",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1139"
+ },
+ "derivedFrom": "New dossier. Anchor rows were compared by script with the certified 29-2081.00 (L067c3, ledger A570); L-708, L-705 and L-695 with the certified 41-2031.00 (L005c1, ledger A292). 43-4171.00 is certified in depth only, with no product ratings, so L-751 was compared with Patient access officer (G011, ledger A646), a certified label that rates the same task.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:496 and occupation_data.csv:625. The 21 tasks of 29-2081.00 are task_statements.csv:9807-9827. O*NET has no title spelled Optical Retail Assistant or Optical Assistant. Near titles: \"Optical Sales Associate\" (29-2081.00, job_titles.csv:17896), \"Eyewear Specialist\" (29-2081.00, job_titles.csv:17890), \"Optical Dispenser\" (29-2081.00, job_titles.csv:17895), \"Optician\" (29-2081.00, job_titles.csv:17898), \"Sales Assistant\" (41-2031.00, job_titles.csv:22487), \"Retail Associate\" (41-2031.00, job_titles.csv:22475), \"Customer Assistant\" (41-2031.00, job_titles.csv:22426), \"Optometric Assistant\" (31-9092.00, job_titles.csv:18550), \"Optometric Assistant\" (29-2057.00, job_titles.csv:17814).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on the branch manager job, nhscareers.nhs.uk) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: a shop assistant in a private optical shop in Trinidad and Tobago. The assistant welcomes customers, books eye tests, helps them look at frames, takes payment, follows an order, hands over sunglasses and care goods, and looks after stock and the till. The optician or optometrist tests eyes, takes measurements, recommends lenses, fits and checks the glasses (author judgement; who may do which act is UNVERIFIED). Other reading: a clinic assistant who does tests before the optometrist, which O*NET lists as Optometric Assistant. Compared with the certified codes: O*NET files Optical Sales Associate, a near synonym, under this anchor, but 14 of its 21 tasks are measuring, lens, bench, training or buying work that this assistant does not do. 41-2031.00 Retail Salespersons holds the counter work but not appointments, spectacle orders, earlier records or work beside prescriptions, so neither code alone is this job. Retail assistant (scope/ingest/IG205.json) is proposed as an exact alias of 41-2031.00 and Bookshop assistant (IG112) as an alias; Mobile phone sales adviser and Vehicle sales consultant (G003) sell other goods; Dispensary assistant and Pharmacy counter assistant (G045, G001) are the same kind of helper in a pharmacy, with medicines and batch dates in place of frames; Optical engineer and the fibre optic labels are other work. The optical prescription and the eye measurements are treated as clinical records kept outside KEYFLOW, as in the certified 29-2081.00. By default nothing stops a member typing them into a contact note: the check that refuses clinical text runs only in non-PHI mode, and its list of business types names no optical shop (apps/server/src/core/capabilities/non-phi-boundary.service.ts:18).",
+ "coreDuties": [
+  {
+   "id": "4204",
+   "duty": "Assist clients in selecting frames according to style and color, and ensure that frames are coordinated with facial and eye measurements and optical prescriptions.",
+   "taskType": "Core",
+   "importance": 4.79,
+   "rows": [
+    "task_statements.csv:9811",
+    "task_ratings.csv:85473"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "4205",
+   "duty": "Maintain records of customer prescriptions, work orders, and payments.",
+   "taskType": "Core",
+   "importance": 4.73,
+   "rows": [
+    "task_statements.csv:9812",
+    "task_ratings.csv:85482"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "4215",
+   "duty": "Obtain a customer's previous record, or verify a prescription with the examining optometrist or ophthalmologist.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:9817",
+    "task_ratings.csv:85527"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "4208",
+   "duty": "Sell goods such as contact lenses, spectacles, sunglasses, and goods related to eyes, in general.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:9818",
+    "task_ratings.csv:85536"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "4206",
+   "duty": "Perform administrative duties, such as tracking inventory and sales, submitting patient insurance information, and performing simple bookkeeping.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:9820",
+    "task_ratings.csv:85554"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "4211",
+   "duty": "Instruct clients in how to wear and care for eyeglasses.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:9822",
+    "task_ratings.csv:85572"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "4216",
+   "duty": "Arrange and maintain displays of optical merchandise.",
+   "taskType": "Core",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:9827",
+    "task_ratings.csv:85617"
+   ],
+   "anchor": "29-2081.00"
+  },
+  {
+   "id": "L-751",
+   "duty": "Schedule appointments and maintain and update appointment calendars.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12908",
+    "task_ratings.csv:112995"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4171.00 Receptionists and Information Clerks, task 751, statement copied exactly (task_statements.csv:12908; importance and type are that occupation's). For this title: the assistant books eye tests and collection visits for the shop; the optician code states no appointment work"
+  },
+  {
+   "id": "L-708",
+   "duty": "Exchange merchandise for customers and accept returns.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12128",
+    "task_ratings.csv:106056"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2031.00 Retail Salespersons, task 708, statement copied exactly (task_statements.csv:12128; importance and type are that occupation's). For this title: counter work: customers bring back frames, cases and sunglasses; the optician code does not state returns"
+  },
+  {
+   "id": "L-705",
+   "duty": "Place special orders or call other stores to find desired items.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:12130",
+    "task_ratings.csv:106074"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2031.00 Retail Salespersons, task 705, statement copied exactly (task_statements.csv:12130; importance and type are that occupation's). For this title: the assistant orders a frame the shop does not have, or finds it at another branch; ordering stock for the shop is the optician's or manager's"
+  },
+  {
+   "id": "L-695",
+   "duty": "Open and close cash registers, performing tasks such as counting money, separating charge slips, coupons, and vouchers, balancing cash drawers, and making deposits.",
+   "taskType": "Supplemental",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:12133",
+    "task_ratings.csv:106101"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2031.00 Retail Salespersons, task 695, statement copied exactly (task_statements.csv:12133; importance and type are that occupation's). For this title: the assistant opens and closes the till; the optician code states payments but not the till"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 7 of the anchor's 21 tasks. Left to the optician, optometrist or lab: 4201, 4202, 4210, 4207, 4209, 4213, 4212 and 4203 (measuring, checking, recommending, fitting and lens orders), 4217, 4219, 4218 and 4214 (bench work and repairs) and 4220 (training students). 18551 (buying frames and lenses) is the manager's. Within the kept tasks, prescriptions and measurements stay with the optician. Label-specific: one task from 43-4171.00 and three from 41-2031.00, copied exactly. 41-2031.00 tasks 697 (payment) and 700 (help choosing) repeat 4208 and 4204 and are not counted twice.",
+ "tools": [
+  {
+   "category": "Medical software",
+   "example": "OfficeMate Software Solutions OfficeMate",
+   "row": "software_skills.csv:24102"
+  },
+  {
+   "category": "Medical software",
+   "example": "First Insight MaximEyes",
+   "row": "software_skills.csv:24094"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:24098"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:24099"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:24101"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "Advanced Retail Management Systems Retail Pro",
+   "row": "software_skills.csv:25903"
+  }
+ ],
+ "toolsNote": "Five of the software rows O*NET lists for 29-2081.00 and one point of sale row from 41-2031.00. The first two are optical practice systems, where prescriptions stay. What shops in Trinidad and Tobago use was not checked.",
+ "records": [
+  {
+   "name": "Spectacle order slip",
+   "fields": [
+    "customer and phone",
+    "frame",
+    "lens type as the optician wrote it",
+    "deposit and balance",
+    "lab and date sent",
+    "date promised",
+    "collected on"
+   ],
+   "basis": "tasks 4205, 705; product: invoice and payments only"
+  },
+  {
+   "name": "Appointment book",
+   "fields": [
+    "customer",
+    "eye test, fitting or collection",
+    "optometrist or optician",
+    "date and time",
+    "came, moved or missed"
+   ],
+   "basis": "task 751; product: bookings"
+  },
+  {
+   "name": "Frame stock list",
+   "fields": [
+    "model",
+    "colour and size",
+    "price",
+    "on display or in the store room",
+    "quantity",
+    "supplier"
+   ],
+   "basis": "tasks 4206, 4204; product: products and stock by location, with no colour or size choices"
+  },
+  {
+   "name": "Till sheet",
+   "fields": [
+    "float",
+    "cash counted",
+    "card and transfer totals",
+    "difference",
+    "counted by"
+   ],
+   "basis": "task 695; product: none"
+  },
+  {
+   "name": "Return slip",
+   "fields": [
+    "invoice",
+    "item and condition",
+    "reason",
+    "refund, exchange or remake",
+    "approved by"
+   ],
+   "basis": "task 708; product: refund, credit note and stock adjustment"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Open the till, clean the frame wall and fill the gaps",
+   "duty": "4216"
+  },
+  {
+   "step": "Welcome the customer and ask what they came for",
+   "duty": "4215",
+   "decision": {
+    "question": "What is needed?",
+    "branches": [
+     "an eye test: book it or call the optometrist",
+     "new glasses with a prescription: help choose frames",
+     "a collection or a problem: find the order",
+     "sunglasses or care goods: go to the counter sale"
+    ]
+   }
+  },
+  {
+   "step": "Book the eye test",
+   "duty": "L-751"
+  },
+  {
+   "step": "Help the customer try frames, then call the optician to measure and advise",
+   "duty": "4204",
+   "decision": {
+    "question": "Is the frame they want in the shop?",
+    "branches": [
+     "yes: set it aside for the order",
+     "at another branch: ask for it",
+     "no: order it or show another"
+    ]
+   }
+  },
+  {
+   "step": "Order the frame the shop does not have",
+   "duty": "L-705"
+  },
+  {
+   "step": "Make the invoice and take the deposit",
+   "duty": "4205"
+  },
+  {
+   "step": "When the glasses come back, call the optician to check and fit them, then show how to clean them",
+   "duty": "4211"
+  },
+  {
+   "step": "Sell a case, cloth or cleaning spray and take the balance",
+   "duty": "4208"
+  },
+  {
+   "step": "Count the till and note the difference",
+   "duty": "L-695"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an assistant may measure, fit or hand over prescription glasses or contact lenses without an optician or optometrist present, and who must be registered, were not checked against a primary source, so nothing is stated and no law or body is named."
+ },
+ "productGaps": [
+  {
+   "duty": "4204",
+   "status": "partial",
+   "product": "frames can be products with a price and a picture (apps/server/src/modules/commerce/commerce.controller.ts:346; apps/web/src/lib/client/crm-contacts.ts:246; apps/web/src/app/app/commerce/products/product-card.tsx:38), read at revenue read, and the Inventory page shows if one is in stock (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:155). Not held: colour, size and shape as choices of one frame, and a note of which frames the customer liked is only free text. Trying them on is in person; matching the frame to the prescription and measurements is the optician's",
+   "followUp": "L063 draft FU-ATLAS-PRODUCT-SIZES. Referenced. Prescriptions and eye measurements: not drafted, restricted by ruling. A healthcare business keeps contact details and relevant notes only (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396, docs/reconstruction/BUILD-MAP-001.md:1401). Whether an optical shop counts as one is not ruled: OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489) is open and names no optical shop, and the owner question is L067 draft FU-ATLAS-OPTICAL-DISPENSARY-SCOPE."
+  },
+  {
+   "duty": "4205",
+   "status": "partial",
+   "product": "payments: the sale is an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/lib/client/crm-custom-fields-bookings.ts:661), each payment is recorded on it with its method (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336), and a deposit leaves the rest owing. Not held: the work order for a pair of spectacles, its stage or its due date; a search of the database schema for optic, eyeglass, spectacle, prescri and lenses finds nothing",
+   "followUp": "L005 draft FU-ATLAS-SPECIAL-ORDER with its L067 amendment for the spectacle job (lab, stages, check, collection). Referenced. Prescriptions and eye measurements: not drafted, restricted by ruling. A healthcare business keeps contact details and relevant notes only (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396, docs/reconstruction/BUILD-MAP-001.md:1401). Whether an optical shop counts as one is not ruled: OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489) is open and names no optical shop, and the owner question is L067 draft FU-ATLAS-OPTICAL-DISPENSARY-SCOPE."
+  },
+  {
+   "duty": "4215",
+   "status": "partial",
+   "product": "the customer's earlier purchases can be read on the contact's Money tab (apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:99) at crm and revenue read, if they were invoiced. Not held: the earlier prescription, which stays in the shop's optical records. Checking a prescription with the optometrist is a call the optician makes",
+   "followUp": "Prescriptions and eye measurements: not drafted, restricted by ruling. A healthcare business keeps contact details and relevant notes only (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396, docs/reconstruction/BUILD-MAP-001.md:1401). Whether an optical shop counts as one is not ruled: OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489) is open and names no optical shop, and the owner question is L067 draft FU-ATLAS-OPTICAL-DISPENSARY-SCOPE."
+  },
+  {
+   "duty": "4208",
+   "status": "partial",
+   "product": "a sale is an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/lib/client/crm-custom-fields-bookings.ts:661) with its payment recorded on the invoice page (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336) at revenue write. It needs a named contact, and stock does not go down by itself. Quick sale is refused to a new v1 business (packages/shared/src/v1-modules.ts:357). Not held: a quick sale of a cloth or a pair of sunglasses without a contact",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT and L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  },
+  {
+   "duty": "4206",
+   "status": "partial",
+   "product": "stock: counts are entered as a stock adjustment with the reason Physical Count Correction at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:645), with its movements (apps/server/src/modules/marketplace/marketplace.controller.ts:613); sales: the list of payments at revenue read (apps/web/src/lib/nav-config.ts:242; apps/server/src/modules/commerce/commerce.controller.ts:2207; apps/web/src/app/app/payments/page.tsx:153). Not held: insurance details or an insurer's share, since an invoice names one customer. Bookkeeping is the owner's here",
+   "followUp": "Planned MD-REV-INSURANCE-CLAIMS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17054, todo); L059 draft FU-ATLAS-STOCK-COUNT-SHRINK. Referenced. What insurance details may be held waits on OQ-A2-06 (docs/reconstruction/WORK-LEDGER.json:9489)."
+  },
+  {
+   "duty": "4211",
+   "status": "missing",
+   "product": "showing someone how to wear, clean and store their glasses is spoken and shown at collection. A care sheet sent by email is around it only",
+   "followUp": "Not drafted: the act is done in person."
+  },
+  {
+   "duty": "4216",
+   "status": "missing",
+   "product": "arranging frames on the wall is physical. Two stock locations, one for the shop floor and one for the store room, with a transfer between them (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198) show where the quantity is, not that a display was made or kept",
+   "followUp": "Not drafted: the act is physical."
+  },
+  {
+   "duty": "L-751",
+   "status": "covered",
+   "product": "eye tests, fittings and collections are bookings on the Bookings page (apps/web/src/lib/nav-config.ts:232): made (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), moved (apps/server/src/modules/bookings/bookings.controller.ts:161; apps/web/src/lib/client/crm-custom-fields-bookings.ts:336) and given a status (apps/server/src/modules/bookings/bookings.controller.ts:140; apps/web/src/lib/client/social-playbooks-schedule.ts:567) at bookings write, against each staff member's hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280). A customer can also book on the public page (apps/server/src/modules/bookings/bookings.controller.ts:330). The form needs a named staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:245), such as the optometrist, and the Free plan has one bookable worker and 25 bookings a month (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:346). Reminder emails go out only when the business's Gmail is connected (apps/server/src/modules/bookings/bookings.service.ts:408). Keep the note free of eye findings",
+   "followUp": ""
+  },
+  {
+   "duty": "L-708",
+   "status": "partial",
+   "product": "the refund of a payment is recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:431), a credit note can be made (apps/server/src/modules/finance/finance.controller.ts:1600; apps/web/src/app/app/finance/credit-notes/page.tsx:65), and the item goes back into stock by a separate adjustment with the reason Customer Return (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:647). Not held: an exchange in one step, or the condition of the item. Lenses made for one person cannot go back on the shelf",
+   "followUp": "L005 draft FU-ATLAS-RETURN-RESTOCK. Referenced."
+  },
+  {
+   "duty": "L-705",
+   "status": "partial",
+   "product": "stock at another branch of the same business can be read by location (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:155) and moved by a transfer (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198), on a paid plan (apps/server/src/modules/subscriptions/plans.ts:364; apps/server/src/modules/subscriptions/plans.ts:412). An order to a supplier can go out by email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), though from a contact the writing window opens only for a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315) or a suggested email (apps/web/src/components/contacts/contact-insight-card.tsx:182). Not held: the special order itself, with customer, deposit and expected date: a pre-order screen exists but no page opens it (apps/web/src/app/app/marketplace/components/pre-orders-tab.tsx:25)",
+   "followUp": "L005 draft FU-ATLAS-SPECIAL-ORDER with its L067 amendment for the spectacle job (lab, stages, check, collection). Referenced."
+  },
+  {
+   "duty": "L-695",
+   "status": "missing",
+   "product": "counting the till is physical, and no v1 page holds a float, a count or a difference; a search of the web app pages and the schema for cash drawer, cash count and till count finds nothing. Payments with their method are what the count is compared with, not the count",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo) and H1-E1-DAILY-CLOSE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1496, todo), a daily close per branch. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Optical retail assistant",
+   "module": "crm",
+   "access": "write",
+   "why": "the customer as a contact, and their earlier invoices with revenue read (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:99)"
+  },
+  {
+   "role": "Optical retail assistant",
+   "module": "revenue",
+   "access": "write",
+   "why": "4204, 4205, 4208, L-708, L-705: invoices, payments, refunds, credit notes and email (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:2233); it also opens the books, more than the role needs"
+  },
+  {
+   "role": "Optical retail assistant",
+   "module": "bookings",
+   "access": "write",
+   "why": "L-751 (apps/server/src/modules/bookings/bookings.controller.ts:207); the Staff default gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Optical retail assistant",
+   "module": "storefront",
+   "access": "write",
+   "why": "4206, L-705, L-708: counts, transfers and returns to stock (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636)"
+  },
+  {
+   "role": "Optical retail assistant",
+   "module": "settings",
+   "access": "none",
+   "why": "none of the rows needs it"
+  },
+  {
+   "role": "Optical retail assistant",
+   "module": "ai",
+   "access": "none",
+   "why": "KEY for a medical business is open owner question OQ-A2-07 (docs/reconstruction/WORK-LEDGER.json:9497)"
+  },
+  {
+   "role": "Optician or optometrist",
+   "module": "bookings",
+   "access": "write",
+   "why": "sets hours and sees the day; prescriptions stay in the optical records"
+  },
+  {
+   "role": "Shop manager or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier and lab bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Shop manager or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock locations and import"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff default gives bookings write and reads the rest, so crm, revenue and storefront write are set per member. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Refund a customer or remake glasses at no charge",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "revenue write only; no second approval is asked (apps/server/src/modules/commerce/commerce.controller.ts:2233). A Refund request can be filed separately (apps/web/src/app/app/approvals/page.tsx:414)"
+  },
+  {
+   "decision": "Give a discount",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "a discount is typed on the invoice with no approval (apps/server/src/modules/commerce/dto/create-invoice.dto.ts:65)"
+  },
+  {
+   "decision": "Release prescription glasses or contact lenses to the customer",
+   "approverRole": "Optician or optometrist",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; whether the rules require it is UNVERIFIED"
+  },
+  {
+   "decision": "Write off broken or missing frames",
+   "approverRole": "Shop manager or owner",
+   "moneyLimit": null,
+   "product": "any storefront writer can adjust stock with a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Bookings, invoices, payments and stock are shared with other roles, and no event about a spectacle order was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of opticians, optometrists or their assistants in Trinidad and Tobago; no body or law is named."
+ },
+ "productGapsNote": "1 covered; 7 partial (4204, 4205, 4215, 4208, 4206, L-708, L-705); 3 missing (4211, 4216, L-695). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Six of the seven anchor rows have the certified 29-2081.00 status. 4216 differs: it is certified partial on stock locations, but arranging a display is physical and a transfer is not its record (LC-D64), and the certified 41-2031.00 rates its own display task 703 missing. L-708, L-705 and L-695 have the certified 41-2031.00 status, and L-751 is covered as in Patient access officer. For the reviewer's eye. 4215 is partial on earlier purchases only, a thin part of the task. 4204 is partial on finding and pricing a frame; the certified 41-2031.00 rates the near task 700 covered.  Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session. No new follow-up is drafted.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:30:19Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

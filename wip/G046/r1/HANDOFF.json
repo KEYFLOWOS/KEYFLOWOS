@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G046-LEAN-AUTHOR",
+ "batch": "G046",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G046",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-5b8e37d748fcd10b",
+   "file": "LEAN-PW-DISC-5b8e37d748fcd10b-G046r1.json",
+   "sha256": "a84aa641f9cc50234aed05d50bafb74ce5476bcd20e0146b950bb4e218bb5ba2",
+   "branchPath": "wip/G046/r1/LEAN-PW-DISC-5b8e37d748fcd10b-G046r1.json",
+   "driveId": "1wQRYmsU-u-i5944Qr-GkVACe37Mkrh4Q",
+   "receiptSha256": "30b8e13870df3a5a09f811d8165f33db5265cd78e7f3772630583cd7817b17e3",
+   "receiptFile": "wip/G046/r1/LEAN-PW-DISC-5b8e37d748fcd10b-G046r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-556d4b6db58b86b7",
+   "file": "LEAN-PW-DISC-556d4b6db58b86b7-G046r1.json",
+   "sha256": "910e832c966a92c90228f756d1b7a7ce77d09a4deef984633ee1784da34fa7c1",
+   "branchPath": "wip/G046/r1/LEAN-PW-DISC-556d4b6db58b86b7-G046r1.json",
+   "driveId": "1YLtQW5LAOXpDODw8ISA3TgxYXBLq3IpL",
+   "receiptSha256": "9ee78f13a3c512a5ba8ef1fd14014e65bc2c337956e0c1673bd287d43a438e6f",
+   "receiptFile": "wip/G046/r1/LEAN-PW-DISC-556d4b6db58b86b7-G046r1-receipt.json"
+  }
+ ],
+ "note": "For the reviewer. Branch manager is read as the employed manager of one branch of a business that sells goods; the other readings (bank or insurance branch, appointments branch, single shop) are named. Optical retail assistant is read as a shop assistant beside the optician; O*NET lists Optical Sales Associate under 29-2081.00 and most counter duties are in 41-2031.00, so please judge first whether it is the same job as a certified code. Weigh: 4216 missing here and partial in 29-2081.00; thin partials 4215, 21325 and L-673; L-751 covered."
+}

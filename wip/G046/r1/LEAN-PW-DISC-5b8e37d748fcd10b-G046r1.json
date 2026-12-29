@@ -1,0 +1,529 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G046r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G046",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5b8e37d748fcd10b",
+ "title": "Branch manager",
+ "globalLabel": {
+  "id": "PW-DISC-5b8e37d748fcd10b",
+  "title": "Branch manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1364 (canonicalCandidate 11-3031.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-3031.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "64.6",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1167"
+ },
+ "derivedFrom": "New dossier. Anchor rows were compared by script with the certified 11-3031.00 (L066c3, ledger A609) and label rows with the certified 41-1011.00 (L007c2, ledger A313), which does not rate 675; that row was compared by eye with Franchise operator (G043).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:15 and occupation_data.csv:619. The 17 tasks of 11-3031.00 are task_statements.csv:275-291, the 21 of 41-1011.00 are task_statements.csv:12003-12023. Near titles: \"Branch Manager\" (11-3031.00, job_titles.csv:521), \"Bank Branch Manager\" (11-3031.00, job_titles.csv:515), \"District Branch Manager\" (11-3031.00, job_titles.csv:535), \"Financial Institution Branch Manager\" (11-3031.00, job_titles.csv:541), \"Branch Manager\" (41-1011.00, job_titles.csv:22052), \"Branch Store Manager\" (41-1011.00, job_titles.csv:22053), \"Branch Office Manager\" (11-9199.00, job_titles.csv:1903), \"Branch Office Administrator (Branch Office Admin)\" (43-1011.00, job_titles.csv:23391).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on the branch manager job, nhscareers.nhs.uk) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person in charge of one branch of a private Trinidad and Tobago business with several branches that sells goods, such as building supplies, parts or household goods, to walk-in and account customers. Head office sets prices, credit and the budget; the manager answers for the branch's people, cash, stock, customers and results (author judgement). Why this reading: the title names no trade, and of the two codes that list it, one is retail and the other is best known for banks; a goods branch needs duties from both. It is not the first v1 customer: v1 launches on service businesses (D-263, docs/reconstruction/BUILD-MAP-001.md:1270). O*NET lists Branch Manager word for word under both 11-3031.00 and 41-1011.00. Other readings: (1) manager of a bank, credit union or insurance branch, for whom 11-3031.00 holds nearly everything; (2) manager of a branch that sells appointments, such as a clinic or salon chain, where bookings matter and rows 21312 and L-672 should be looked at again; (3) manager of a single shop, which is 41-1011.00. Why it is not simply an alias of 41-1011.00: cash and debts of the whole branch, control of keys and money, finding new business accounts and reporting on risk are stated only in 11-3031.00, while stock, rosters and safety are stated only in 41-1011.00. Near titles in scope: Branch operations officer (G031) runs the back office of a credit union branch and reports to its branch manager; Insurance branch manager (scope/ingest/IG127.json) is proposed as an alias of 11-3031.00; Bookstore manager, Retail store supervisor, Supermarket department manager and Seafood department supervisor are aliases of 41-1011.00; Shopkeeper (IG212) and Shop floor supervisor (IG107), queued under that code, run one shop or one floor with no head office part; Retail category manager (G037) buys and prices a product group; Franchise operator (G043) owns the outlet, while this manager is employed. No bank manager or store manager label was found in the queue file or the ingest lists. KEYFLOW has no branch on an invoice, a payment or a report, and a member's access cannot be limited to one branch; only stock has a location (packages/db/prisma/schema.prisma:5897). A separate workspace per branch would split the figures, but no page that creates a second business was found (server route apps/server/src/modules/identity/identity.controller.ts:1064; the switcher shows only when a person already has two, apps/web/src/components/layout/business-switcher.tsx:48).",
+ "coreDuties": [
+  {
+   "id": "21311",
+   "duty": "Establish and maintain relationships with individual or business customers or provide assistance with problems these customers may encounter.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:275",
+    "task_ratings.csv:2106"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21319",
+   "duty": "Oversee the flow of cash or financial instruments.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:276",
+    "task_ratings.csv:2115"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21312",
+   "duty": "Plan, direct, or coordinate the activities of workers in branches, offices, or departments of establishments, such as branch banks, brokerage firms, risk and insurance departments, or credit departments.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:277",
+    "task_ratings.csv:2124"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21313",
+   "duty": "Recruit staff members.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:278",
+    "task_ratings.csv:2133"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21316",
+   "duty": "Oversee training programs.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:280",
+    "task_ratings.csv:2151"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21327",
+   "duty": "Establish procedures for custody or control of assets, records, loan collateral, or securities to ensure safekeeping.",
+   "taskType": "Supplemental",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:281",
+    "task_ratings.csv:2160"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21325",
+   "duty": "Network within communities to find and attract new business.",
+   "taskType": "Supplemental",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:288",
+    "task_ratings.csv:2223"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21314",
+   "duty": "Prepare operational or risk reports for management analysis.",
+   "taskType": "Supplemental",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:289",
+    "task_ratings.csv:2232"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "21326",
+   "duty": "Review collection reports to determine the status of collections and the amounts of outstanding balances.",
+   "taskType": "Supplemental",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:290",
+    "task_ratings.csv:2241"
+   ],
+   "anchor": "11-3031.00"
+  },
+  {
+   "id": "L-661",
+   "duty": "Inventory stock and reorder when inventory drops to a specified level.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12013",
+    "task_ratings.csv:105021"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 661, statement copied exactly (task_statements.csv:12013; importance and type are that occupation's). For this title: the branch holds its own stock, counted and topped up from the main store or suppliers"
+  },
+  {
+   "id": "L-672",
+   "duty": "Plan and prepare work schedules and keep records of employees' work schedules and time cards.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:12011",
+    "task_ratings.csv:105003"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 672, statement copied exactly (task_statements.csv:12011; importance and type are that occupation's). For this title: the manager makes the branch's own roster and keeps who worked when"
+  },
+  {
+   "id": "L-673",
+   "duty": "Review inventory and sales records to prepare reports for management and budget departments.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:12012",
+    "task_ratings.csv:105012"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 673, statement copied exactly (task_statements.csv:12012; importance and type are that occupation's). For this title: head office asks each branch for its sales and stock figures"
+  },
+  {
+   "id": "L-663",
+   "duty": "Enforce safety, health, and security rules.",
+   "taskType": "Core",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:12016",
+    "task_ratings.csv:105048"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 663, statement copied exactly (task_statements.csv:12016; importance and type are that occupation's). For this title: the manager is the person on site who answers for safe work, opening and locking up; the financial manager code does not state it"
+  },
+  {
+   "id": "L-675",
+   "duty": "Confer with company officials to develop methods and procedures to increase sales, expand markets, and promote business.",
+   "taskType": "Core",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:12018",
+    "task_ratings.csv:105066"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 675, statement copied exactly (task_statements.csv:12018; importance and type are that occupation's). For this title: the manager takes the branch's plans and problems to head office; O*NET speaks of company officials"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 9 of the anchor's 17 tasks. Left out as head office or bank work in this reading: 21322, 21321, 21320, 21323 and 21329 (investors, financial standing, required reports, finance systems, securities) and 21318 and 21317 (loans). 21315 (cost data for budgets) is left out because head office sets the budget here; if a branch keeps its own, the certified file rates that row partial. Label-specific: five tasks copied exactly from 41-1011.00, the other code that lists this title. Its 657 and 660 repeat 21311 and 21312 and are not counted twice; 677 (budgets, payments and returns) is an open question in the certified corrections, so it is shown only under approvals.",
+ "tools": [
+  {
+   "category": "Accounting software",
+   "example": "Accounts receivable software",
+   "row": "software_skills.csv:1012"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:1030"
+  },
+  {
+   "category": "Human resources software",
+   "example": "Human resource information system (HRIS)",
+   "row": "software_skills.csv:1024"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:1064"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:1036"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:1039"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 11-3031.00. O*NET lists point of sale and inventory systems under 41-1011.00, not here. What branches in Trinidad and Tobago use was not checked.",
+ "records": [
+  {
+   "name": "Daily branch cash sheet",
+   "fields": [
+    "branch and date",
+    "cash, card and transfer totals",
+    "float",
+    "counted cash",
+    "difference and reason",
+    "bag number and who banked it"
+   ],
+   "basis": "tasks 21319, 21327; product: payments with a method, no count"
+  },
+  {
+   "name": "Branch roster",
+   "fields": [
+    "week",
+    "staff member",
+    "shift and post",
+    "hours worked",
+    "absence"
+   ],
+   "basis": "task 672; product: none for a products business"
+  },
+  {
+   "name": "Branch stock count and transfer",
+   "fields": [
+    "item",
+    "book quantity",
+    "counted quantity",
+    "reason for difference",
+    "sent from and to",
+    "received by"
+   ],
+   "basis": "task 661; product: adjustments and transfers by location"
+  },
+  {
+   "name": "Monthly branch return",
+   "fields": [
+    "sales by product group",
+    "stock value",
+    "costs",
+    "debts over 30 days",
+    "staff changes",
+    "problems and risks"
+   ],
+   "basis": "tasks 673, 21314, 21326; product: whole-business reports only"
+  },
+  {
+   "name": "Account customer record",
+   "fields": [
+    "company and contact person",
+    "how they found us",
+    "visits and promises",
+    "problem and result",
+    "next action date"
+   ],
+   "basis": "tasks 21311, 21325; product: contact, notes and tasks"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Open the branch and check the building, the till float and who is in",
+   "duty": "L-663"
+  },
+  {
+   "step": "Give out the day's posts from the roster",
+   "duty": "21312",
+   "decision": {
+    "question": "Is anyone missing?",
+    "branches": [
+     "no: carry on",
+     "yes, and others can cover: move people and note the change",
+     "yes, and they cannot: ask head office or another branch for help"
+    ]
+   }
+  },
+  {
+   "step": "See or call account customers and settle problems passed up by staff",
+   "duty": "21311"
+  },
+  {
+   "step": "Check what is running low and ask the main store for stock",
+   "duty": "L-661",
+   "decision": {
+    "question": "Does the main store have it?",
+    "branches": [
+     "yes: ask for a transfer",
+     "no, another branch has it: ask that branch",
+     "no: ask head office to order it"
+    ]
+   }
+  },
+  {
+   "step": "Count the till and compare it with the day's payments",
+   "duty": "21319",
+   "decision": {
+    "question": "Does the count agree?",
+    "branches": [
+     "yes: seal and bank it",
+     "small difference: write the reason",
+     "large or repeated: tell head office"
+    ]
+   }
+  },
+  {
+   "step": "Review which account customers are overdue and who will call them",
+   "duty": "21326"
+  },
+  {
+   "step": "Put together the month's sales and stock figures",
+   "duty": "L-673"
+  },
+  {
+   "step": "Go through results and plans with head office",
+   "duty": "L-675"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on working hours, workplace safety, holding cash and what a branch must register were not checked against a primary source, so nothing is stated and no body is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21311",
+   "status": "partial",
+   "product": "the customer is a contact (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and a dated task raised from Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) at crm write. A refund on an invoice is recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:431). Not held: a problem followed to its end, since Helpdesk is hidden (packages/shared/src/v1-modules.ts:189), or which branch the customer uses. Meeting and winning over the customer is the manager's own work",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG and L034 draft FU-ATLAS-COLLECTION-CASE. Referenced."
+  },
+  {
+   "duty": "21319",
+   "status": "partial",
+   "product": "what came in is listed on Money > Payments with its method, cash included, at revenue read (apps/web/src/lib/nav-config.ts:242; apps/server/src/modules/commerce/commerce.controller.ts:2207; apps/web/src/app/app/payments/page.tsx:153; apps/web/src/app/app/payments/page.tsx:808), and Money > Overview shows the cash the business can spend (apps/web/src/lib/nav-config.ts:241; apps/server/src/modules/finance/finance.controller.ts:1438; apps/web/src/app/app/financial-flow/page.tsx:232). Both are for the whole business, not one branch. Not held: the count of the till against the day's payments, the float, or the bag sent to the bank",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo) and H1-E1-DAILY-CLOSE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1496, todo), a daily close per branch; L061 draft FU-ATLAS-OUTLET-SPLIT (figures per branch). Referenced."
+  },
+  {
+   "duty": "21312",
+   "status": "missing",
+   "product": "planning and directing the work of the branch's people is supervision. The half that could be held, a booking that names a staff member, does not apply here: this branch sells goods, and a business that sells only products has no Schedule in its menu (apps/web/src/lib/nav-config.ts:467). Around it only: approval requests (apps/web/src/lib/nav-config.ts:339) and what each member may open (apps/web/src/app/app/settings/team/page.tsx:240). Structure, with its units, is hidden (packages/shared/src/v1-modules.ts:472)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; planned H1-FND-BETA-ROLES (docs/reconstruction/PROGRAMME-PLAN-001.json:1095, todo), which names a branch manager preset; L061 draft FU-ATLAS-OUTLET-SPLIT (figures per branch). Referenced."
+  },
+  {
+   "duty": "21313",
+   "status": "partial",
+   "product": "a Job Description Template or Employment Offer Letter (apps/server/src/modules/documents/document-taxonomy.ts:241; apps/server/src/modules/documents/document-taxonomy.ts:238) can be drafted in the document generator (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291; operations write by apps/server/src/modules/documents/documents.controller.ts:21), under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74), which needs settings read. The new person's login is an invitation at team write (apps/server/src/modules/identity/identity.controller.ts:1337; apps/web/src/app/app/settings/team/page.tsx:192), which the owner sends here. Not held: the vacancy, who applied, or the interview. Choosing the person is judging",
+   "followUp": "Planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo). Referenced."
+  },
+  {
+   "duty": "21316",
+   "status": "missing",
+   "product": "overseeing training is an act with people, and no v1 page was found that holds who was trained in what: a staff record has no such field (packages/db/prisma/schema.prisma:3792). A handbook text or a calendar event is around it only",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo) (training completion). Referenced."
+  },
+  {
+   "duty": "21327",
+   "status": "partial",
+   "product": "the written procedure for cash, keys and stock can be a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) drafted in the document generator (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291; operations write by apps/server/src/modules/documents/documents.controller.ts:21), under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74), which needs settings read. Not held: who holds which key or code, a second person's check, or that staff have read it. Who may open which records is set by the owner on Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240); it can be limited by module, not by branch",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY (keys handed over); planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo) and H1-FND-BETA-ROLES (docs/reconstruction/PROGRAMME-PLAN-001.json:1095, todo), which names a branch manager preset. Referenced."
+  },
+  {
+   "duty": "21325",
+   "status": "partial",
+   "product": "a business met through networking is kept as a contact with a typed source at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:503), and Revenue by Source shows what each source later paid (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:35; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Networking itself is done in person. Campaigns are hidden (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; Campaigns return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "21314",
+   "status": "partial",
+   "product": "the money side of an operations report is on the Reports page at revenue and analytics read (apps/web/src/lib/nav-config.ts:250): Profit and Loss (apps/web/src/app/app/reports/components/report-types.ts:19) and expenses by category (apps/web/src/app/app/reports/components/report-types.ts:14), for any dates, with a CSV file (apps/web/src/app/app/reports/page.tsx:282). A Risk Assessment Report can be drafted as text (apps/server/src/modules/documents/document-taxonomy.ts:281) in the document generator (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291; operations write by apps/server/src/modules/documents/documents.controller.ts:21), under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74), which needs settings read. Not held: figures for one branch, or a list of risks with who acts by when; Governance and risks is hidden (packages/shared/src/v1-modules.ts:606)",
+   "followUp": "L061 draft FU-ATLAS-OUTLET-SPLIT (figures per branch); L029 draft FU-ATLAS-REPORT-TABS-TRUTH; Governance returns by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "21326",
+   "status": "partial",
+   "product": "what account customers owe, by days overdue, is the A/R Aging tab of Reports (apps/web/src/app/app/reports/components/report-types.ts:22; apps/web/src/lib/nav-config.ts:250), for the whole business. Not held: a filter for one branch's customers, a promise to pay, or what was done about each debt",
+   "followUp": "L034 draft FU-ATLAS-COLLECTION-CASE; L061 draft FU-ATLAS-OUTLET-SPLIT (figures per branch). Referenced."
+  },
+  {
+   "duty": "L-661",
+   "status": "partial",
+   "product": "the branch can be its own stock location (Free plan one location, next plan three: apps/server/src/modules/subscriptions/plans.ts:364; apps/server/src/modules/subscriptions/plans.ts:412), and the Inventory page (apps/web/src/lib/nav-config.ts:223) filters by it (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:155); counts are entered as a stock adjustment with the reason Physical Count Correction at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:645). Items at or below their level can be filtered (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158), but the level comes in only by spreadsheet import (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:98). Stock sent from the main store is a transfer (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198). Not held: an order to a supplier, since Procurement is hidden (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L059 draft FU-ATLAS-STOCK-COUNT-SHRINK; purchase orders return with Procurement (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-672",
+   "status": "missing",
+   "product": "no page in this branch's menu holds a dated roster or a time card. The only staff time is weekly bookable hours (apps/server/src/modules/bookings/bookings.controller.ts:597) under Schedule, which a business that sells only products does not see (apps/web/src/lib/nav-config.ts:467). Time tracking is hidden (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "L-673",
+   "status": "partial",
+   "product": "stock can be read for the branch's own location (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:155) with its movements (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Sales by product and period can be read and downloaded (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32; apps/web/src/app/app/reports/page.tsx:282), but for the whole business only: an invoice has no branch (packages/db/prisma/schema.prisma:3629). So the branch's sales return is put together outside KEYFLOW",
+   "followUp": "L061 draft FU-ATLAS-OUTLET-SPLIT (figures per branch). Referenced."
+  },
+  {
+   "duty": "L-663",
+   "status": "missing",
+   "product": "enforcing rules is done on the spot. No v1 page was found that holds a dated safety or lock-up check with who did it: Automations and Evidence are hidden (packages/shared/src/v1-modules.ts:820; packages/shared/src/v1-modules.ts:588). Theft can be a stock adjustment reason, with no incident record (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:648)",
+   "followUp": "L003 drafts FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-INCIDENT. Referenced."
+  },
+  {
+   "duty": "L-675",
+   "status": "missing",
+   "product": "conferring is spoken, and agreeing how to raise sales is judging. A calendar event or an email is around it only, and no v1 page was found that holds what head office and the branch agreed",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE (agenda and minutes). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Branch manager",
+   "module": "crm",
+   "access": "write",
+   "why": "21311, 21325: customers, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Branch manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "21319, 21326, 21314, L-673: payments and reports need read; write is for refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233). It shows the money of every branch"
+  },
+  {
+   "role": "Branch manager",
+   "module": "analytics",
+   "access": "read",
+   "why": "21314, 21325, 21326, L-673: Reports asks for revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Branch manager",
+   "module": "storefront",
+   "access": "write",
+   "why": "L-661: counts and transfers (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636)"
+  },
+  {
+   "role": "Branch manager",
+   "module": "operations",
+   "access": "write",
+   "why": "21313, 21327, 21314: draft and keep documents (apps/server/src/modules/documents/documents.controller.ts:72)"
+  },
+  {
+   "role": "Branch manager",
+   "module": "settings",
+   "access": "read",
+   "why": "the way to Business profile > Outputs (apps/web/src/lib/nav-config.ts:279); the Staff default gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  },
+  {
+   "role": "Branch manager",
+   "module": "team",
+   "access": "none",
+   "why": "invitations and access stay with the owner"
+  },
+  {
+   "role": "Owner or head office",
+   "module": "team",
+   "access": "write",
+   "why": "21313: invite the new person (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Owner or head office",
+   "module": "settings",
+   "access": "write",
+   "why": "business details and set-up"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). No invite preset fits: Staff cannot open Settings and Admin opens nearly everything, so this is set per member; a branch manager preset is planned (docs/reconstruction/PROGRAMME-PLAN-001.json:1095). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Refund a customer or accept goods back",
+   "approverRole": "Branch manager",
+   "moneyLimit": null,
+   "product": "revenue write only; no second approval is asked (apps/server/src/modules/commerce/commerce.controller.ts:2233). A Refund request can be filed and decided separately (apps/web/src/app/app/approvals/page.tsx:414; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Write off missing or damaged stock",
+   "approverRole": "Owner or head office",
+   "moneyLimit": null,
+   "product": "any storefront writer can adjust stock with a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "decision": "Give credit to a new account customer, or more credit",
+   "approverRole": "Owner or head office",
+   "moneyLimit": null,
+   "product": "none; no credit limit is held on a contact"
+  },
+  {
+   "decision": "Hire or dismiss a member of the branch",
+   "approverRole": "Owner or head office",
+   "moneyLimit": null,
+   "product": "none; the text of an offer can be drafted"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Invoice, payment and stock events are shared with other roles, and the records behind them name no branch.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or registration for managing a branch of a business that sells goods in Trinidad and Tobago; no body or law is named."
+ },
+ "productGapsNote": "0 covered; 9 partial (21311, 21319, 21313, 21327, 21325, 21314, 21326, L-661, L-673); 5 missing (21312, 21316, L-672, L-663, L-675). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All nine anchor rows have the certified 11-3031.00 status and four label rows the certified 41-1011.00 status. L-675 is not rated in the certified file; it is missing by the rule and as in Franchise operator. For the reviewer's eye. L-673 is partial on reading and downloading figures, the branch's own only for stock. L-672 is missing as certified; the certified 11-1021.00 rates its near task 20701 partial on weekly bookable hours, which this branch does not see. 21325 is partial on the contact and its source only. 21327 rests on the written procedure, not on access settings.  Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session. No new follow-up is drafted.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:30:19Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
