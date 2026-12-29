@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG139-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG139",
+ "record": {
+  "file": "scope/ingest/IG139.json",
+  "sha256": "d9ba288f0156234160b3ed54d07655636c27443c5dfa9d2db36d2c340031c6c6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-90952bc60bd3c25b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Literacy specialist -> 25-3011.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under 25-3011.00 and 25-9031.00. The description of 25-3011.00 names literacy and Task 6859 literacy volunteers; whether the label teaches adults or guides teachers is open, so refusing the alias is right. Rejecting 25-3041.00 is honest. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-9d4328ee98977441",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Forensic pathologist -> 29-1222.00 (narrower, NEEDS_DOSSIER). Agree. The exact title is under 29-1222.00 and 13-1041.06. Tasks 17184 and 17177 cover autopsy and testimony; scene evidence and the death certificate (Tasks 8916, 8915 of 13-1041.06, checked) are not in the anchor, so there are duties outside it and NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
