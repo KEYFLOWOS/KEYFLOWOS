@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG354-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG354",
+ "record": {
+  "file": "scope/ingest/IG354.json",
+  "sha256": "74086b3276349672dc1f3fdbed60560640b23365e08adbacf9dabffcf930891f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fddc3535be9a51e9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "43-5031.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Radio Operator is under the residual 43-2099.00 and Flight Radio Operator under 53-2021.00; no maritime title. Related is right."
+  },
+  {
+   "id": "PW-DISC-fe029e64937c2e5e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "53-7081.00 opened: 4 quoted task(s) match task_statements.csv word for word and 4 cited job_titles.csv row(s) were read. Four codes list the title; broader is right for the plain meaning."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
