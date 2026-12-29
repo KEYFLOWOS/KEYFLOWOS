@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8bd5743c36a96c64-G048r1.json",
+  "sha256": "0ec5aa287e6b35b782606b0172a511ae2f402b5bf879bbed807e10c9d5f2c0b1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance and tool row was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a and is the route or line named. Ten of the 11 rows were compared with the certified payloads of 37-1012.00 (L069c4), 11-9151.00 (L078c3) and 13-1131.00 (L049c2), read from Drive with sha256 matching the ledgers: every status is the same. The eleventh, L-1134, has no row there and is missing as a spoken act. 0 covered, 8 partial, 3 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Role access is incomplete for what the rows count: changing stock on the Inventory page is certified in 37-1012.00 (row 11207) as storefront write, and creating a service (11223) needs storefront write or bookings admin (bookings.controller.ts:463-464). Neither is listed. No status changes.",
+   "fix": "Add storefront write, or bookings admin for services."
+  },
+  {
+   "severity": "note",
+   "text": "The cite for services with prices (bookings.controller.ts:466) is a pass-through route that the code marks deprecated in favour of the catalog, but web pages still call it (lib/client/social-playbooks-schedule.ts:51), so the row stands.",
+   "fix": "Cite the catalog route as well."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-VOLUNTEER-ROSTER is named as new, but a draft of that name already exists (wip/G021/r2/followups-G021r2.json). FU-ATLAS-PLOT-REGISTER is new. Neither text is in the hand-off.",
+   "fix": "Say 'referenced' for the roster and file the plot register draft."
+  },
+  {
+   "severity": "note",
+   "text": "L-18925: the generator behind the button always uses AI ('Generate with AI', documents-tab.tsx:700). It makes the organisation's own text; the funder's form is not filled in. Partial, as certified.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Reading: runs a garden's plots, members and volunteers for a small organisation. It is not an alias of the anchor, which supervises landscaping crews, and O*NET lists no garden coordinator title. The dossier says openly that plot allocation has no O*NET task and keeps it in records and journey. No land, child protection or registration rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T21:15:52Z"
+}

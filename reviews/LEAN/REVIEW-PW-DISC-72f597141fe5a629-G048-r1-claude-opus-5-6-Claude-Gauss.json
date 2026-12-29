@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBfcDqyJSyU383iT3Ka",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-72f597141fe5a629-G048r1.json",
+  "sha256": "c469c5bb3a9f5d9a0b4a40b33b0ba6cae952edb21a8ca309bcba1338eb83c1be"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "21397 (monitor activities such as irrigation, chemical application and harvesting to ensure adherence to safety rules) is rated partial because a safety check can be a calendar event. LC-D64 asks for a page that keeps the actual record or schedule the task produces. The task is watching work being done and names no record, and the row says itself that monitoring is judgement and that checklists, re-entry intervals and training records are not held. A date in the calendar is not the monitoring. The dossier rates 21379 (inspect facilities) missing for the same kind of act, and Funeral director (G032) rates monitoring operations for compliance missing. That the certified 11-9013.00 row is partial is no reason by itself.",
+   "fix": "Rate 21397 missing, with the calendar entry as 'around it only', or name the record this task produces and the page that keeps it."
+  },
+  {
+   "severity": "major",
+   "text": "21374 (determine how to allocate resources and to respond to infestation, drought or fire) is rated partial because the money side can be seen on Money > Overview. Seeing cash is not the deciding, no page keeps the decision or the problem, and the row says that the response is judgement and physical work. Under LC-D64 that is missing. That the certified row is partial on the same page is no reason by itself.",
+   "fix": "Rate 21374 missing, with Money > Overview as 'around it only', or show a page that keeps the decision. With both changes the counts are 0 covered, 7 partial, 5 missing."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance and tool row was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a and is the route or line named. All 12 rows were compared with the certified payloads of 11-9013.00 (L070c4) and 45-2092.00 (L478r2), read from Drive with sha256 matching the ledgers: every status is the same as there. The two HOLD rows are judged on LC-D64 itself.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up FU-ATLAS-CROP-BATCH is named as new, but the certified dossiers and the ledgers already carry FU-ATLAS-FARM-PRODUCTION-RECORD and FU-ATLAS-PESTICIDE-USE-RECORD for the same gap (crop figures per batch; spray lines). No draft file for the new name is in the hand-off.",
+   "fix": "Point 21375, 21371, 21370 and L-23387 to the two existing drafts, or say what the new one adds."
+  },
+  {
+   "severity": "note",
+   "text": "Role access is incomplete for what the rows count: the typed note in 21370 and L-23387 needs crm write (crm.controller.ts:1053), and deciding the approval request needs operations write (approval.controller.ts:135). Changing stock on the Inventory page is certified in 37-1012.00 (row 11207) as storefront write. An owner-grower holds all of them, so no status changes; a hired grower would need them.",
+   "fix": "Add crm, operations and storefront write."
+  },
+  {
+   "severity": "note",
+   "text": "21371 and L-23389 rest on stock per product. The reorder level is a field of the stock record; in the product code read, only the spreadsheet import was found to set it, not a form on the page.",
+   "fix": "Say how the reorder level is set."
+  },
+  {
+   "severity": "note",
+   "text": "Reading: owner-grower. O*NET lists Grower under both 11-9013.00 (job_titles.csv:1054) and 45-2092.00 (:27047), and Greenhouse Manager under 11-9013.00 (:1052). Seven duties are the first occupation's and five the second's, so neither code alone is this job and the title is not a plain alias on this reading. If the owner means a hired grower, or simply the greenhouse manager, the dossier would add little to the certified ones. No permit, pesticide or plant health rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T21:15:52Z"
+}
