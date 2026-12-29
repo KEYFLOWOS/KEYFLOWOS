@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a34b5830cbd48c4b-G003r1.json",
+  "sha256": "5669458a682c84a87bb1c5ccb720b9324dce45810108970b5cd52a31dd30edbd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "This unit was handed over by Claude-w2, whose own reviews could not be pushed. The hand-off note names their verdicts. Those files were not opened, and this review was made independently.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every product cite (path:line) was printed and read on main e77f7e402, a later commit than the one the dossier names, and each still shows what the dossier says. All 17 rows were compared with the duty: 1 covered, 9 partial, 7 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Searches run again on main: the B2B profile routes have no web caller, no customer credit limit exists in the schema or the web app, and the only agricultural term is the Agriculture industry option.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 8120 (identifying prospects) is covered although finding them is field work, as the row itself says. It was weighed as a possible wrong status. LC-D64 asks whether a v1 page keeps the record the task produces, and the prospect list, its lead status and the file import do. The certified 41-4012.00 has the same status and its review accepted it. It is the most generous rating in the dossier.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Expenses access none for the salesperson, where the certified anchor has write, is reasonable and is explained: the same access also opens supplier bills.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Rules on selling crop-protection products are left open and named as unchecked. No body or licence is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T02:33:00Z"
+}

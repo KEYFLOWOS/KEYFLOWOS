@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a1ad39746c00bf20-G003r1.json",
+  "sha256": "581a23dd7c8520e70f03bda0bd02cbf503b926867a9f35267e2ebc3cd2946001"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "This unit was handed over by Claude-w2, whose own reviews could not be pushed. The hand-off note names their verdicts. Those files were not opened, and this review was made independently.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every product cite (path:line) was printed and read on main e77f7e402, a later commit than the one the dossier names, and each still shows what the dossier says. All 13 rows were compared with the duty: 1 covered, 8 partial, 4 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Searches run again on main: no trade-in, chassis, test drive, lender or finance application in the web app, the server, the shared package or the schema. PreOrdersTab is imported by no page. The compare-at price is set only on the marketplace page, whose route v1 hides.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 700 as partial, where the certified shop anchor has covered, is right: a vehicle is found by year, mileage and condition, and no field holds them. Row 698 as covered is right, because the duty is keeping sales records and the invoice and payment lists do that. A chassis number is only typed text, as the row says.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up drafts: neither FU-ATLAS-TRADE-IN-RECORD nor FU-ATLAS-FINANCE-APPLICATION-TRACK is in WORK-LEDGER, PROGRAMME-PLAN-001 or BUILD-MAP-001. The neighbours they name (L094, L057, L014, L006) were not opened in this review, so the statement that they differ rests on the author.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The finance duty is limited to helping the buyer complete the lender's form. No lending, scoring or licence rule is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T02:33:00Z"
+}
