@@ -9,9 +9,9 @@
  "token": 2,
  "fencing": 2,
  "sinceUtc": "2026-12-29T00:29:03Z",
- "heartbeatUtc": "2026-12-29T00:29:03Z",
- "expiresUtc": "2026-12-29T02:29:03Z",
- "ttlMin": 120,
+ "heartbeatUtc": "2026-12-29T01:34:06Z",
+ "expiresUtc": "2026-12-29T04:34:06Z",
+ "ttlMin": 180,
  "handoff": {
   "branchPaths": [],
   "driveFiles": [],
