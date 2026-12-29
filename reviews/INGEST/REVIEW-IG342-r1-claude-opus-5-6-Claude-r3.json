@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG342-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG342",
+ "record": {
+  "file": "scope/ingest/IG342.json",
+  "sha256": "ea52666be48918297c0e91ad29ba4e3e672ad893702c928c0631762f851e172c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f9aac8c5eba4b427",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Caterer' is under 35-2021.00 only, but its 31 tasks are kitchen help; menus, prices, orders and events are not named. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f9f7628e3f2c5e2f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Airline Ticket Agent' and 'Ticket Agent' are under 43-4181.00 only, incumbent-reported. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}

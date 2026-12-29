@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG358-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG358",
+ "record": {
+  "file": "scope/ingest/IG358.json",
+  "sha256": "ca52bbdbb3395033faa4066ca59deb6d6c505bb97153ab76d868c7694ae8f7fd",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ff47da092932885b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 15 tasks of 25-9021.00 names cooperatives; O*NET's 'Cooperative Extension Agent' is a farm service. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-ff8dc4dd6f33202a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under five codes, and incumbent-reported under 11-3031.03, the right anchor. MULTI: NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}

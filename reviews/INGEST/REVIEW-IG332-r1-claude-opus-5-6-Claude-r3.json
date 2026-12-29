@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG332-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG332",
+ "record": {
+  "file": "scope/ingest/IG332.json",
+  "sha256": "dbf330414ef3afdd7e8b1b9f96d61083064e1bd7d7b8794c223b1b519077f008",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f604e838a583d6f2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 12 tasks of 41-9091.00 names food; cooking and hygiene are the label's own. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f658e2d83a95757c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Registrar' is under many codes, and none of the 29 tasks of 43-4031.00 names judicial powers. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Doubles and pies vendor: 'Street Vendor' is under 41-9091.00 only, incumbent-reported, and is a closer title than the 'Vendor' the evidence quotes.",
+   "fix": "The dossier can cite it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}

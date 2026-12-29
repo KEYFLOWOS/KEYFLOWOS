@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG359-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG359",
+ "record": {
+  "file": "scope/ingest/IG359.json",
+  "sha256": "78aea339b0cce677f349ff4b4f9ef01c9ec5e5840d162c11ed4fe1c5a7994a62",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ff98e94493bfda3b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under five codes that are not residual: the MULTI case. 49-9012.00 (incumbent-reported) is the plant meaning, and Tasks 21024, 11783 and 11786 fit the energy sector. NEEDS_DOSSIER. The repair is sound."
+  },
+  {
+   "id": "PW-DISC-ffbbabb7d254c79b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'School Treasurer' is under 11-3031.01, incumbent-reported. None of the 22 tasks names a school, fees or grants. NEEDS_DOSSIER. The repair is sound."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Instrument technician: the title is also under the residual 49-9069.00, which the evidence leaves out.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}

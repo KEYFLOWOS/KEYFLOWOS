@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG333-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG333",
+ "record": {
+  "file": "scope/ingest/IG333.json",
+  "sha256": "cefc9666bd325eef02657e154f7ebeaf944aadb505ef1bf43c82c1c4fe575d6d",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f678b6d215c96528",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Band Leader' (27-2041.00) leads musicians, so the rejection is honest. Sponsors, registration, permits and services are Tasks 1220, 1224, 1227 and 1214; costumes and parade are not named. Related, NEEDS_DOSSIER. The repair is sound."
+  },
+  {
+   "id": "PW-DISC-f6b11fb5acdf4776",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Plant Technician (Plant Tech)' is incumbent-reported under 51-8091.00, and 'petrochemical' excludes the power, biomass and wind plant codes. Controlling, sampling, inspecting and shutting down are the cited tasks. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}

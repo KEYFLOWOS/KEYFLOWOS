@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG360-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG360",
+ "record": {
+  "file": "scope/ingest/IG360.json",
+  "sha256": "5f78adcfa1ce90b3f328419ddffc02220886c424307a71082a4c624bbe0060c2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ffc71ff0955dcfcd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title, incumbent-reported; the only other listing is the residual 29-1229.00. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG334-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG334",
+ "record": {
+  "file": "scope/ingest/IG334.json",
+  "sha256": "29deeb37cd8dfced4d05e676f36345071698725d5abcd2e6b30bc08c0ea8ebd6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f718e0f44f09148e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Inspection Technician' is under 53-6051.07 only, and Tasks 14570, 14569, 14572, 14575 and 14574 inspect, test, notify and report. ALIAS."
+  },
+  {
+   "id": "PW-DISC-f74c9c66001ffb37",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:20:28Z"
+}
