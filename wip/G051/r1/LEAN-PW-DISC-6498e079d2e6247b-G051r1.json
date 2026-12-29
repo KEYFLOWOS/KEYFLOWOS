@@ -1,0 +1,564 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G051r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G051",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6498e079d2e6247b",
+ "title": "Anti-money laundering analyst",
+ "globalLabel": {
+  "id": "PW-DISC-6498e079d2e6247b",
+  "title": "Anti-money laundering analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1777 (canonicalCandidate 13-1041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1041.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 62.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1212"
+ },
+ "derivedFrom": "New dossier. The anchor 13-1041.00 is certified in depth, not lean: CL-ONET-20261209-D106-r8, payload sha256 049070d4cb830a016afa7b90294a6dd9c1a7670880af803b1879e777c86bbb2e, admitted by ledgers/AG-ADMIT-20261210-A009-r2.json. It has no covered, partial or missing rows, so the anchor rows were compared by script with the same or nearest task in certified lean dossiers: 21458 with 13-2099.04 row 16045 and 11-9199.02 row 15650, 21447 with 13-1041.04 row 12891 and 43-4031.00 row 23267, 21449 with 13-2099.04 row 16046, 21450, 21460 and 21461 with 11-9199.02 rows 15645, 15646 and 21089. Label-specific rows were compared with the same task in the certified 13-2099.04 (L215c1, ledger CL-LEAN-20261217-A293-r1). Other payloads used: 11-9199.02 L084c3, 13-1041.04 L172c2, 43-4031.00 L033c1; each file's sha256 matches its ledger.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:67 and occupation_data.csv:110. The 16 tasks of 13-1041.00 are task_statements.csv:1309-1324; none contains the word laundering. O*NET lists this title under 13-2099.04 only, as AML Analyst; the close titles there are \"AML Analyst (Anti-Money Laundering Analyst)\" (13-2099.04, job_titles.csv:4212), \"AML Operations Analyst (Anti-Money Laundering Operations Analyst)\" (13-2099.04, job_titles.csv:4215), \"AML Investigator (Anti-Money Laundering Investigator)\" (13-2099.04, job_titles.csv:4214), \"AML Specialist (Anti-Money Laundering Specialist)\" (13-2099.04, job_titles.csv:4216). AML titles under other codes: \"Anti Money Laundering Investigator (AML Investigator)\" (13-2061.00, job_titles.csv:3929), \"Bank Secrecy Act Anti-Money Laundering Officer (BSA/AML Officer)\" (13-2061.00, job_titles.csv:3932), \"AML Investigator (Anti Money Laundering Investigator)\" (33-9021.00, job_titles.csv:19432), \"Financial Crimes Analyst\" (33-3021.00, job_titles.csv:19097), \"Anti Money Laundering Compliance Manager (AML Compliance Manager)\" (11-9199.02, job_titles.csv:2083).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (en.wikipedia.org on code enforcement, acams.org on anti-money laundering) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "FLAG 1: this title may be an alias. O*NET lists AML Analyst only under 13-2099.04 Fraud Examiners, Investigators and Analysts, which is certified, and not under the queued anchor 13-1041.00. Eight of the 14 duties here are tasks of 13-2099.04, copied exactly. The queue's anchor is kept; whether to re-anchor the label or record it as an alias is for the queue owner. Reading chosen: the analyst in the compliance team of a small bank, credit union, money transfer or similar firm in Trinidad and Tobago, who works through alerts, looks into customers' transactions, keeps the case record and advises what to do (author judgement, UNVERIFIED). The analyst does not decide what is reported, examine other institutions (13-2061.00) or carry police powers. FLAG 2: KEYFLOW is rated as the firm's own business system. It does not run customer accounts or watch transactions. Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO; no rating here decides it. FLAG 3: a suspicion about a named person is very sensitive. No row says it may be kept in KEYFLOW. Close titles in the ingest queue: Financial crime investigator (PW-DISC-019ac0f3d184ca1e, scope/ingest/IG004.json, 13-2099.04) and Remittance compliance officer (PW-DISC-aac6ebed7ba8b374, scope/ingest/IG161.json, 13-1041.00). The first investigates in depth and the second runs a money transfer firm's compliance, so neither is treated as a duplicate.",
+ "coreDuties": [
+  {
+   "id": "21458",
+   "duty": "Identify compliance issues that require follow-up or investigation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1321"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21447",
+   "duty": "Evaluate applications, records, or documents to gather information about eligibility or liability issues.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1310",
+    "task_ratings.csv:11205"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21449",
+   "duty": "Prepare reports of activities, evaluations, recommendations, or decisions.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1312",
+    "task_ratings.csv:11223"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21450",
+   "duty": "Report law or regulation violations to appropriate boards or agencies.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:1313",
+    "task_ratings.csv:11232"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21460",
+   "duty": "Provide assistance to internal or external auditors in compliance reviews.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1323"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21461",
+   "duty": "Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1324"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "L-16045",
+   "duty": "Review reports of suspected fraud to determine need for further investigation.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:2186",
+    "task_ratings.csv:18432"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16045, statement copied exactly (task_statements.csv:2186; importance and type are that occupation's). For this title: working through the day's alerts and staff reports and deciding which are false alarms. The anchor finds compliance issues in general and does not name reports to triage"
+  },
+  {
+   "id": "L-16057",
+   "duty": "Analyze financial data to detect irregularities in areas such as billing trends, financial relationships, and regulatory compliance procedures.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:2185",
+    "task_ratings.csv:18423"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16057, statement copied exactly (task_statements.csv:2185; importance and type are that occupation's). For this title: looking for patterns in customers' money, such as many small deposits or money that passes straight through. The anchor has no financial data task"
+  },
+  {
+   "id": "L-16051",
+   "duty": "Gather financial documents related to investigations.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:2184",
+    "task_ratings.csv:18414"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16051, statement copied exactly (task_statements.csv:2184; importance and type are that occupation's). For this title: pulling together statements, payment records and proof of where the money came from. The anchor does not name financial documents"
+  },
+  {
+   "id": "L-16056",
+   "duty": "Conduct in-depth investigations of suspicious financial activity, such as suspected money-laundering efforts.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:2193",
+    "task_ratings.csv:18495"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16056, statement copied exactly (task_statements.csv:2193; importance and type are that occupation's). For this title: the deeper look at a customer or a group of accounts. O*NET names suspected money laundering in this task and in no task of the anchor"
+  },
+  {
+   "id": "L-16053",
+   "duty": "Document all investigative activities.",
+   "taskType": "Core",
+   "importance": 4.67,
+   "rows": [
+    "task_statements.csv:2180",
+    "task_ratings.csv:18378"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16053, statement copied exactly (task_statements.csv:2180; importance and type are that occupation's). For this title: writing down each check made and why the case was closed or passed up. The anchor writes reports but does not name case notes"
+  },
+  {
+   "id": "L-16054",
+   "duty": "Create and maintain logs, records, or databases of information about fraudulent activity.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:2181",
+    "task_ratings.csv:18387"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16054, statement copied exactly (task_statements.csv:2181; importance and type are that occupation's). For this title: keeping the list of alerts and cases with their outcome. The anchor keeps no log"
+  },
+  {
+   "id": "L-16047",
+   "duty": "Recommend actions in fraud cases.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:2187",
+    "task_ratings.csv:18441"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16047, statement copied exactly (task_statements.csv:2187; importance and type are that occupation's). For this title: advising the head of compliance to close, watch, report or end the relationship. The O*NET wording is fraud cases; here the case is suspected laundering"
+  },
+  {
+   "id": "L-16035",
+   "duty": "Maintain knowledge of current events and trends in such areas as money laundering and criminal tools and techniques.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:2195",
+    "task_ratings.csv:18513"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16035, statement copied exactly (task_statements.csv:2195; importance and type are that occupation's). For this title: keeping up with how money is being laundered now. O*NET names money laundering in this task"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 6 of the anchor's 16 tasks, those about finding issues, checking records, reporting, auditors and policies. Left out: 21446 (warning violators; not the analyst's work, and what a customer may be told is a legal point that was not checked), 21448, 21451 to 21457 (licences, tests, fees, visits and licensing letters), and 21459 (keeping up with industry changes, which L-16035 states for laundering). Label-specific: eight tasks of 13-2099.04. Left out there: 16046 (written reports, the same work as 21449), 16050 (detection tools and procedures; the written procedure is in 21461 and tuning the system is a specialist's), 16049, 16039, 16041 and 16042 (interviews, subpoenas, surveillance and arrests), 16038, 16043 and 16055 (court and police work, done by the head of compliance or a lawyer), 16036, 16037, 16044, 16048 and 16052 (training, research, advice to others, leading teams and reviews of the whole business) and 16040 (recovering losses).",
+ "tools": [
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Guardian Analytics FraudMAP",
+   "row": "software_skills.csv:6018"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "LexisNexis",
+   "row": "software_skills.csv:6020"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Structured query language SQL",
+   "row": "software_skills.csv:6037"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Tableau",
+   "row": "software_skills.csv:6038"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "SAS",
+   "row": "software_skills.csv:6035"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:3268"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3273"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3278"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3275"
+  }
+ ],
+ "toolsNote": "Five software rows O*NET lists for 13-2099.04 and four for 13-1041.00. O*NET lists no transaction monitoring or name screening program made for money laundering under either code; which systems Trinidad and Tobago firms use was not checked.",
+ "records": [
+  {
+   "name": "Alert",
+   "fields": [
+    "alert number and date",
+    "customer and account",
+    "rule or person that raised it",
+    "why it was raised",
+    "analyst",
+    "false alarm or case, and why"
+   ],
+   "basis": "task 16045; product: none"
+  },
+  {
+   "name": "Case file",
+   "fields": [
+    "case number",
+    "customers and accounts linked",
+    "period looked at",
+    "checks made, with dates",
+    "papers gathered",
+    "recommendation and decision",
+    "closed on"
+   ],
+   "basis": "tasks 16053, 16056, 16047; product: notes on a contact (apps/server/src/modules/crm/crm.controller.ts:1056), open to other members"
+  },
+  {
+   "name": "Customer risk review",
+   "fields": [
+    "customer",
+    "who really owns or controls it",
+    "source of money",
+    "list check and date",
+    "risk level and reason",
+    "next review"
+   ],
+   "basis": "task 21447; product: custom fields on a contact (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) can hold a level and a date"
+  },
+  {
+   "name": "Report of suspicion",
+   "fields": [
+    "case",
+    "what is suspected and why",
+    "amounts and dates",
+    "decided by",
+    "date sent and reference"
+   ],
+   "basis": "task 21450; product: none"
+  },
+  {
+   "name": "Case log",
+   "fields": [
+    "case number",
+    "opened",
+    "type",
+    "outcome",
+    "days open"
+   ],
+   "basis": "task 16054; product: custom fields and saved lists on contacts (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774), one value for each customer"
+  },
+  {
+   "name": "Report to management",
+   "fields": [
+    "period",
+    "alerts and cases",
+    "outcomes",
+    "overdue work",
+    "trends"
+   ],
+   "basis": "task 21449; product: a generated document (apps/server/src/modules/documents/documents.controller.ts:72), with the figures typed in"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Open the day's alerts and staff reports, oldest and riskiest first",
+   "duty": "L-16045",
+   "decision": {
+    "question": "Is there an ordinary reason for the activity?",
+    "branches": [
+     "yes: write the reason and close the alert",
+     "not clear: gather more records",
+     "no: open a case"
+    ]
+   }
+  },
+  {
+   "step": "Read the customer's record and risk level",
+   "duty": "21447"
+  },
+  {
+   "step": "Gather statements, payment records and papers",
+   "duty": "L-16051"
+  },
+  {
+   "step": "Look for patterns and linked accounts",
+   "duty": "L-16057"
+  },
+  {
+   "step": "Look into the case in depth",
+   "duty": "L-16056"
+  },
+  {
+   "step": "Write up each check as it is made",
+   "duty": "L-16053"
+  },
+  {
+   "step": "Recommend what to do",
+   "duty": "L-16047",
+   "decision": {
+    "question": "Does the activity still look suspicious?",
+    "branches": [
+     "no: close the case with the reason",
+     "partly: keep watch and set a review date",
+     "yes: pass it to the head of compliance, who decides on a report",
+     "customer asks about it: send the question to the head of compliance"
+    ]
+   }
+  },
+  {
+   "step": "Draft the report of suspicion for the head of compliance",
+   "duty": "21450"
+  },
+  {
+   "step": "Bring the case log up to date",
+   "duty": "L-16054"
+  },
+  {
+   "step": "Report the month's numbers and trends",
+   "duty": "21449"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Which limits raise an alert, and how fast a case must be decided, are set by the firm and the law and were not checked.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which firms must watch for money laundering, what customer checks they must make, what must be reported, to whom and by when, what a customer may be told, how long records are kept, and who may hold the post were not checked against a primary source, so nothing is stated and no law or body is named. The product's own Anti-Money Laundering Policy template tells the AI to cite Caribbean laws and reporting duties (apps/server/src/modules/documents/document-blueprints.ts:236); that text was not checked either. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21458",
+   "status": "missing",
+   "product": "spotting that something needs a closer look is judgement on customers' transactions. No v1 page raises an alert on a customer's money. A search of apps/web/src and the Prisma schema for suspicious, launder, AML, KYC, watchlist and sanctions finds nothing. Governance and Evidence are hidden by the v1 gate (packages/shared/src/v1-modules.ts:606; packages/shared/src/v1-modules.ts:588)",
+   "followUp": "Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21447",
+   "status": "missing",
+   "product": "checking who a customer is and how risky they are is an evaluation. The customer can be a contact with the business's own fields, such as a risk level (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), which stores an answer the analyst worked out elsewhere. Not held: the identity papers, who really owns a company, a list check and the date the next review is due",
+   "followUp": "Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. L011 draft FU-ATLAS-RECORD-FILING for the papers. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21449",
+   "status": "partial",
+   "product": "the regular report on the work done, with counts and trends and no customer names. A Risk Assessment Report (apps/server/src/modules/documents/document-taxonomy.ts:281) can be drafted in the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) from Settings > Business profile > Outputs, which needs settings read (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74), and then edited section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). The analyst types the figures in. Not held: figures drawn from cases, and a limit on who may read it: any member of the business can open a kept document, because the read asks for membership only (apps/server/src/modules/documents/documents.controller.ts:67; apps/server/src/modules/documents/documents.service.ts:93). So a report on a named customer does not belong here",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). The read rule on documents is already an open row (docs/reconstruction/REST-READ-SCOPE-CENSUS.md:687). Referenced."
+  },
+  {
+   "duty": "21450",
+   "status": "missing",
+   "product": "reporting a suspicion to the authority. The analyst drafts it and the head of compliance usually sends it, by whatever route the authority sets (not checked). No v1 page holds such a report, its number, date or answer. The pages that could carry the words are not safe for it: a contact note is open to every member with crm read, unless the owner limits that member to their own contacts (packages/db/src/crm-access.ts:48; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), and any member of the business can open a kept document, because the read asks for membership only (apps/server/src/modules/documents/documents.controller.ts:67; apps/server/src/modules/documents/documents.service.ts:93). The analyst is not given revenue write, so email from KEYFLOW is closed as well",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo), with the L084 amendment (a reportable breach and the report to the authority). Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. Referenced."
+  },
+  {
+   "duty": "21460",
+   "status": "partial",
+   "product": "getting records ready for the auditor. The Accountant ZIP on Reports at revenue read (apps/web/src/app/app/reports/page.tsx:221; apps/server/src/modules/finance/finance.controller.ts:1356; apps/web/src/lib/nav-config.ts:250) holds the firm's general ledger and activity log for a period (apps/server/src/modules/finance/accountant-export.service.ts:184; apps/server/src/modules/finance/accountant-export.service.ts:185), and the analyst can download it. Not held: the case files, the customer checks and the auditor's list of questions with answers, which are what an auditor of this work mostly asks for",
+   "followUp": "Planned MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "21461",
+   "status": "partial",
+   "product": "having the policy written down. An Anti-Money Laundering Policy (apps/server/src/modules/documents/document-taxonomy.ts:309) can be drafted in the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) from Settings > Business profile > Outputs, which needs settings read (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74), and then edited section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). The AI is told to cite laws, reporting duties and penalties (apps/server/src/modules/documents/document-blueprints.ts:236); that text was not checked and must be read by someone who knows the law. Not held: who has read the policy, and proof that staff follow it. Checking that is judgement",
+   "followUp": "Planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo), with an owner, a review date and staff acknowledgement; L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS. Referenced."
+  },
+  {
+   "duty": "L-16045",
+   "status": "missing",
+   "product": "deciding which alerts matter is review and judgement. No v1 page holds an alert or a staff report of suspicion, or a queue to work through. A search of apps/web/src and the Prisma schema for suspicious, launder, AML, KYC, watchlist and sanctions finds nothing",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-16057",
+   "status": "missing",
+   "product": "looking for patterns in customers' money is analysis. KEYFLOW holds what customers were invoiced and paid to the business (apps/web/src/lib/nav-config.ts:242; apps/server/src/modules/commerce/commerce.controller.ts:2207), not the deposits, transfers and withdrawals an analyst studies. The fixed checks on Expenses, such as Duplicate suspected (apps/web/src/app/app/expenses/page.tsx:361), look at the firm's own costs",
+   "followUp": "L059 draft FU-ATLAS-LOSS-EXCEPTION-REPORT holds thresholds an owner can set, for losses rather than customers. Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-16051",
+   "status": "partial",
+   "product": "gathering what the firm itself recorded. A customer's invoices are on the contact's Money tab at revenue read (apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:99; apps/server/src/modules/commerce/commerce.controller.ts:830), and payments received are on Payments (apps/web/src/lib/nav-config.ts:242; apps/server/src/modules/commerce/commerce.controller.ts:2207). The Accountant ZIP on Reports at revenue read (apps/web/src/app/app/reports/page.tsx:221; apps/server/src/modules/finance/finance.controller.ts:1356; apps/web/src/lib/nav-config.ts:250) holds the firm's general ledger and activity log for a period (apps/server/src/modules/finance/accountant-export.service.ts:184; apps/server/src/modules/finance/accountant-export.service.ts:185). This helps only where the customer paid the firm through KEYFLOW. Not held: account statements, transfers, identity papers and proof of where money came from, and no v1 page was found that files a paper against a contact",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). Referenced."
+  },
+  {
+   "duty": "L-16056",
+   "status": "missing",
+   "product": "a deep investigation of suspicious activity is investigation. No v1 page holds a case that joins customers, accounts, transactions and papers. The records that can be read are in row L-16051",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-16053",
+   "status": "partial",
+   "product": "the working log. Each check can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) on the customer's contact, and the next step a dated task raised from the contact's Next Scheduled Interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: one case with its own readers. Because a contact note is open to every member with crm read, unless the owner limits that member to their own contacts (packages/db/src/crm-access.ts:48; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), and any member of the business can open a kept document, because the read asks for membership only (apps/server/src/modules/documents/documents.controller.ts:67; apps/server/src/modules/documents/documents.service.ts:93), a note should say only what was checked and when, never that the customer is suspected. Whether a suspicion about a named person may be kept in KEYFLOW at all is not settled by any ruling found",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). Referenced."
+  },
+  {
+   "duty": "L-16054",
+   "status": "partial",
+   "product": "the list of cases. A contact can carry the business's own fields, such as a review date and a neutral outcome code (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), and a saved list by tag or status (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/server/src/modules/crm/crm.controller.ts:1879), all at crm write. One contact holds one value for each field (packages/db/prisma/schema.prisma:2746), so a second case on the same customer overwrites the first. Not held: a case number, a history, and limits on who reads the field",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). Referenced."
+  },
+  {
+   "duty": "L-16047",
+   "status": "missing",
+   "product": "recommending to close, watch, report or end the relationship is advice. A General request to the head of compliance can be filed (apps/web/src/app/app/approvals/page.tsx:410), but the server lists requests to any member of the business (apps/server/src/modules/approvals/approval.controller.ts:78), so a customer should not be named there. Not held: the recommendation and the decision kept together",
+   "followUp": "L059 amendment of L003 draft FU-ATLAS-INCIDENT (an investigation case with restricted readers); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo) and S3-E6-INCIDENT-CAPA-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:6553, todo). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-16035",
+   "status": "missing",
+   "product": "keeping up with laundering methods is the analyst's own learning. No v1 page does it or keeps a record of it",
+   "followUp": "Not drafted: learning has no record of its own (author judgement)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "rows L-16051 and 21460: a customer's invoices, payments received and the Accountant ZIP (apps/server/src/modules/commerce/commerce.controller.ts:830; apps/server/src/modules/commerce/commerce.controller.ts:2207; apps/server/src/modules/finance/finance.controller.ts:1356); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "analytics",
+   "access": "read",
+   "why": "row 21460 and L-16051: the Reports page needs it beside revenue (apps/web/src/lib/nav-config.ts:250); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows L-16053, L-16054 and L-16051: notes, dated tasks, custom field values, saved lists and the contact's Money tab (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293; apps/server/src/modules/crm/crm.controller.ts:1879); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "rows 21449 and 21461: drafting documents (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role. It also lets the analyst decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "rows 21449 and 21461: the door to the generator is Settings > Business profile (apps/web/src/lib/nav-config.ts:282); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "the firm's own costs are not this job"
+  },
+  {
+   "role": "Anti-money laundering analyst (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "suspicions about customers should not be put to an assistant (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Drafting a document still calls an AI model (apps/server/src/modules/documents/documents.service.ts:237), so no customer name should be typed there"
+  },
+  {
+   "role": "Head of compliance (admin)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows L-16053 and L-16054: defining the custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/settings/custom-fields/page.tsx:179) and reading the notes and lists (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774)"
+  },
+  {
+   "role": "Head of compliance (admin)",
+   "module": "settings",
+   "access": "read",
+   "why": "row L-16054: the page that defines custom fields is under Settings (apps/web/src/app/app/settings/custom-fields/page.tsx:179)"
+  },
+  {
+   "role": "Head of compliance (admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "approving the policy and deciding requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Front desk and sales staff with crm read would see the analyst's notes unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Report a suspicion to the authority",
+   "approverRole": "Head of compliance",
+   "moneyLimit": null,
+   "product": "none that is safe to use; see row 21450"
+  },
+  {
+   "decision": "Close a case with no report",
+   "approverRole": "Head of compliance, or a senior analyst for low-risk cases",
+   "moneyLimit": null,
+   "product": "none; no case is held"
+  },
+  {
+   "decision": "End or refuse a customer relationship",
+   "approverRole": "Head of compliance with senior management",
+   "moneyLimit": null,
+   "product": "none; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134), but the server lists it to any member (apps/server/src/modules/approvals/approval.controller.ts:78)"
+  },
+  {
+   "decision": "Adopt or change the anti-money laundering policy",
+   "approverRole": "Owner or board",
+   "moneyLimit": null,
+   "product": "a generated policy can be marked Approved at operations write once its review is resolved (apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one, and any limit in law was not checked. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for an alert, a case or a report of suspicion. invoice. and payment events belong to the people who bill.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on certificates or registration for this work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (21449, 21460, 21461, L-16051, L-16053, L-16054); 8 missing (21458, 21447, 21450, L-16045, L-16057, L-16056, L-16047, L-16035). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, inspecting, investigating, advising and judging acts are missing. All eight label-specific rows match the certified 13-2099.04. Two anchor rows differ from the certified 11-9199.02 on purpose. 21458 is partial there (15650), because a compliance manager can find some issues in the team activity log and the business's own records; here the issues are in customers' transactions, which KEYFLOW does not hold, and the row follows 16045. 21450 is partial there (15645), on a contact, a note and an email to the agency; here such a report must be kept from most staff, a note and a document can be read by them, and the analyst does not hold the access that sends email, so it is missing. It is partial in the other G051 dossier (Municipal inspector), where the report is ordinary office mail. The capability map of an earlier revision (research/WP8-product-capability-map-rows.md, 13-1041.00) calls several of these steps partial on pages v1 hides, such as Governance and Evidence, so it is not followed on 21458 and 21447. No new follow-up is drafted: the gaps are held by the owner question, drafts and plan items named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:00:18Z",
+  "note": "time this file was built; one product survey served both G051 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

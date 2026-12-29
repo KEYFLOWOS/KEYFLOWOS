@@ -1,0 +1,559 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G051r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G051",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-56bcd10a27de1e45",
+ "title": "Municipal inspector",
+ "globalLabel": {
+  "id": "PW-DISC-56bcd10a27de1e45",
+  "title": "Municipal inspector",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1183 (canonicalCandidate 13-1041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1041.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 62.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1147"
+ },
+ "derivedFrom": "New dossier. The anchor 13-1041.00 is certified in depth, not lean: CL-ONET-20261209-D106-r8, payload sha256 049070d4cb830a016afa7b90294a6dd9c1a7670880af803b1879e777c86bbb2e, admitted by ledgers/AG-ADMIT-20261210-A009-r2.json. It has no covered, partial or missing rows, so the anchor rows were compared by script with the same or nearest task in certified lean dossiers: 21446 with 13-1041.01 row 10829, 21447 with 13-1041.04 row 12891 and 43-4031.00 row 23267, 21448 with 47-4011.00 row 20446, 21449 and 21457 with 13-1041.04 row 12890, 21450 with 11-9199.02 row 15645, 21455 with 13-1041.04 row 20843. Label-specific rows were compared with the same task in the certified dossier of its own code. Payloads used: 13-1041.01 L186c1 and 13-1041.04 L172c2, 11-9199.02 L084c3, 43-4031.00 L033c1, 47-4011.00 L184c1, 33-2021.00 L170c3, 19-5011.00 L457; each file's sha256 matches its ledger.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:67. The 16 tasks of 13-1041.00 are task_statements.csv:1309-1324. O*NET has no title Municipal Inspector or City Inspector. Near titles by kind of inspection: building: \"Building Inspector\" (47-4011.00, job_titles.csv:29992), \"Code Enforcement Officer\" (47-4011.00, job_titles.csv:29995); fire: \"Fire Inspector\" (33-2021.00, job_titles.csv:18960), \"Building Inspector\" (33-2021.00, job_titles.csv:18943); health: \"Public Health Inspector\" (19-5011.00, job_titles.csv:9907), \"Sanitarian\" (19-5011.00, job_titles.csv:9931), \"Health Inspector\" (13-1041.01, job_titles.csv:2572), \"Sanitation Inspector\" (13-1041.01, job_titles.csv:2580); licensing: \"License Inspector\" (13-1041.00, job_titles.csv:2512), \"Licensing Inspector\" (13-1041.00, job_titles.csv:2515); housing: \"Housing Inspector\" (13-1041.04, job_titles.csv:2606), \"Housing Inspector\" (47-4011.00, job_titles.csv:30017); by-law work with animals: \"Code Enforcement Officer\" (33-9011.00, job_titles.csv:19421).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (en.wikipedia.org on code enforcement, acams.org on anti-money laundering) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "FLAG 1: the title is ambiguous. It can mean a building, public health, fire or licensing inspector, and O*NET puts each under its own code (named in sources). Reading chosen: the general inspector of a small council, who visits building sites, shops, food premises and markets, deals with residents' complaints, checks permits and licences, and hands serious cases to a specialist. If the owner means one kind only, the certified dossier of that code fits better and this label could be an alias of it: 47-4011.00 building, 33-2021.00 fire, 19-5011.00 public health, or the anchor itself for licensing. The queue already treats Building inspector (PW-DISC-4c0a504c6c22131d) as an alias of 47-4011.00 and Municipal licensing officer (PW-DISC-485702fda1dae412) as an alias of the anchor. The choice of anchor is the queue owner's. FLAG 2: this is a public post with powers set by law. v1 launches for a service business getting paid (docs/reconstruction/BUILD-MAP-001.md:1270), and whether KEYFLOW should serve public bodies at all is an open owner question (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)). The rows are rated on what any v1 business could do, so the partial rows are visit logs, reports and letters only. KEYFLOW is not a permit system or a register of notices, and this dossier does not claim it can be. The reading and the setting are author judgement.",
+ "coreDuties": [
+  {
+   "id": "21446",
+   "duty": "Warn violators of infractions or penalties.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1309",
+    "task_ratings.csv:11196"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21447",
+   "duty": "Evaluate applications, records, or documents to gather information about eligibility or liability issues.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1310",
+    "task_ratings.csv:11205"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21448",
+   "duty": "Advise licensees or other individuals or groups concerning licensing, permit, or passport regulations.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:1311",
+    "task_ratings.csv:11214"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21449",
+   "duty": "Prepare reports of activities, evaluations, recommendations, or decisions.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1312",
+    "task_ratings.csv:11223"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21450",
+   "duty": "Report law or regulation violations to appropriate boards or agencies.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:1313",
+    "task_ratings.csv:11232"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21455",
+   "duty": "Visit establishments to verify that valid licenses or permits are displayed and that licensing standards are being upheld.",
+   "taskType": "Supplemental",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1318",
+    "task_ratings.csv:11277"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21457",
+   "duty": "Prepare correspondence to inform concerned parties of licensing decisions or appeals processes.",
+   "taskType": "Supplemental",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:1320",
+    "task_ratings.csv:11295"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "L-872",
+   "duty": "Inspect and monitor construction sites to ensure adherence to safety standards, building codes, or specifications.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:14360",
+    "task_ratings.csv:125991"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-4011.00 Construction and Building Inspectors, task 872, statement copied exactly (task_statements.csv:14360; importance and type are that occupation's). For this title: walking building sites in the town and checking them against the approved plan and the building rules. The anchor names establishments and licences, not building sites"
+  },
+  {
+   "id": "L-22998",
+   "duty": "Inspect buildings to locate hazardous conditions and fire code violations, such as accumulations of combustible material, electrical wiring problems, and inadequate or non-functional fire exits.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:10513",
+    "task_ratings.csv:91647"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 33-2021.00 Fire Inspectors and Investigators, task 22998, statement copied exactly (task_statements.csv:10513; importance and type are that occupation's). For this title: spotting fire hazards such as blocked exits while inspecting shops, halls and markets, and passing serious ones to the fire service. The anchor has no fire hazard task"
+  },
+  {
+   "id": "L-11072",
+   "duty": "Investigate health-related complaints and inspect facilities to ensure that they comply with public health legislation and regulations.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:5407",
+    "task_ratings.csv:46926"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-5011.00 Occupational Health and Safety Specialists, task 11072, statement copied exactly (task_statements.csv:5407; importance and type are that occupation's). For this title: answering a resident's complaint about rubbish, drains, food premises or pests with a visit. The anchor has no health complaint task"
+  },
+  {
+   "id": "L-20450",
+   "duty": "Evaluate premises for cleanliness, such as proper garbage disposal or lack of vermin infestation.",
+   "taskType": "Supplemental",
+   "importance": 2.4,
+   "rows": [
+    "task_statements.csv:14372",
+    "task_ratings.csv:126099"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-4011.00 Construction and Building Inspectors, task 20450, statement copied exactly (task_statements.csv:14372; importance and type are that occupation's). For this title: judging whether markets, food premises and yards are clean. The anchor checks licensing standards only"
+  },
+  {
+   "id": "L-20844",
+   "duty": "Investigate alleged license or permit violations.",
+   "taskType": "Supplemental",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:1372",
+    "task_ratings.csv:11727"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.04 Government Property Inspectors and Investigators, task 20844, statement copied exactly (task_statements.csv:1372; importance and type are that occupation's). For this title: checking whether someone is building, trading or selling without the permit it needs. The anchor visits licence holders and does not name an alleged violation"
+  },
+  {
+   "id": "L-23000",
+   "duty": "Conduct fire code compliance follow-ups to ensure that corrective actions have been taken in cases where violations were found.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:10516",
+    "task_ratings.csv:91674"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 33-2021.00 Fire Inspectors and Investigators, task 23000, statement copied exactly (task_statements.csv:10516; importance and type are that occupation's). For this title: going back to see that the defect was put right. The anchor has no return visit. In O*NET this is a fire inspector's task; here it covers every kind of defect the inspector finds"
+  },
+  {
+   "id": "L-870",
+   "duty": "Maintain daily logs and supplement inspection records with photographs.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:14363",
+    "task_ratings.csv:126018"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-4011.00 Construction and Building Inspectors, task 870, statement copied exactly (task_statements.csv:14363; importance and type are that occupation's). For this title: keeping the day's visits, findings and photographs in order, since a case may rest on them. The anchor writes reports but keeps no daily log"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 7 of the anchor's 16 tasks, those about visits, warnings, records, advice, reports and letters. Left out: 21451 (interviews for licensing decisions), 21452 and 21453 (issuing licences and taking fees, done by a clerk or cashier), 21454 and 21456 (testing applicants, such as drivers), and 21458 to 21461 (a firm's own compliance programme). Label-specific: seven tasks from four codes, one or more for each kind of inspection the title can mean. Left to specialists: approving plans and issuing building permits (47-4011.00 tasks 20447 and 875, task_statements.csv:14355 and task_statements.csv:14357), testing fire systems (33-2021.00 task 23005, task_statements.csv:10521) and collecting air or dust samples (19-5011.00 task 11071, task_statements.csv:5403). Giving evidence at a hearing (13-1041.04 task 12896, task_statements.csv:1379, missing in its certified dossier) can fall to this inspector too and is in the journey only.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:3268"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Digital imaging system software",
+   "row": "software_skills.csv:3269"
+  },
+  {
+   "category": "Optical character reader OCR or scanning software",
+   "example": "Document scanning software",
+   "row": "software_skills.csv:3270"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3273"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3278"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3275"
+  },
+  {
+   "category": "Compliance software",
+   "example": "Automated permit system software",
+   "row": "software_skills.csv:29105"
+  },
+  {
+   "category": "Data base reporting software",
+   "example": "Mobile building inspection software",
+   "row": "software_skills.csv:29119"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Municipal geographic management software",
+   "row": "software_skills.csv:29120"
+  }
+ ],
+ "toolsNote": "Six software rows O*NET lists for 13-1041.00 and three for 47-4011.00. The driver and traffic databases of the anchor are left out, as this inspector tests no drivers. Which systems Trinidad and Tobago councils use was not checked.",
+ "records": [
+  {
+   "name": "Inspection visit",
+   "fields": [
+    "date and time",
+    "address and owner or occupier",
+    "reason for the visit",
+    "inspector",
+    "what was checked, item by item",
+    "result",
+    "photographs"
+   ],
+   "basis": "tasks 870, 872, 22998, 20450; product: a booking with notes (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3917); no items or photographs"
+  },
+  {
+   "name": "Complaint",
+   "fields": [
+    "number and date",
+    "who complained and how to reach them",
+    "place and problem",
+    "inspector given it",
+    "what was found",
+    "answer sent on"
+   ],
+   "basis": "task 11072; product: a note on a contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Warning or notice",
+   "fields": [
+    "number and date",
+    "person warned",
+    "rule broken",
+    "what must be done and by when",
+    "how it was delivered",
+    "done or not"
+   ],
+   "basis": "task 21446; product: none"
+  },
+  {
+   "name": "Permit or licence check",
+   "fields": [
+    "premises",
+    "permit or licence number",
+    "kind",
+    "valid until",
+    "on display or not",
+    "conditions kept or not"
+   ],
+   "basis": "tasks 21455, 20844; product: none"
+  },
+  {
+   "name": "Return visit",
+   "fields": [
+    "first visit",
+    "date",
+    "each defect",
+    "fixed or still open",
+    "next step"
+   ],
+   "basis": "task 23000; product: a dated task for the date only (apps/web/src/components/contacts/contact-detail-info.tsx:237)"
+  },
+  {
+   "name": "Referral to another agency",
+   "fields": [
+    "agency",
+    "what was reported",
+    "date sent",
+    "their reference",
+    "their answer"
+   ],
+   "basis": "task 21450; product: a note on the agency's contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Sort the day's complaints, permit checks and return visits",
+   "duty": "L-11072",
+   "decision": {
+    "question": "Is anyone in danger now?",
+    "branches": [
+     "yes: go at once and call the fire service or police if needed",
+     "no: put it on the visit list",
+     "not a council matter: refer it and tell the resident"
+    ]
+   }
+  },
+  {
+   "step": "Read the file and check what permit or licence is held",
+   "duty": "21447"
+  },
+  {
+   "step": "Visit the premises, say who you are and look around",
+   "duty": "21455"
+  },
+  {
+   "step": "Check the site or building for safety, fire hazards and cleanliness",
+   "duty": "L-22998"
+  },
+  {
+   "step": "Write down what was found and take photographs",
+   "duty": "L-870",
+   "decision": {
+    "question": "Is a rule broken?",
+    "branches": [
+     "no: tell the owner and close the visit",
+     "minor: explain what to fix and set a return date",
+     "serious or repeated: give a written warning and tell the head of the unit",
+     "outside the council: report it to the right agency"
+    ]
+   }
+  },
+  {
+   "step": "Give the warning and explain what must be done",
+   "duty": "21446"
+  },
+  {
+   "step": "Write the report",
+   "duty": "21449"
+  },
+  {
+   "step": "Go back on the date set",
+   "duty": "L-23000",
+   "decision": {
+    "question": "Has it been put right?",
+    "branches": [
+     "yes: close the case and write to the owner",
+     "partly: give more time if the head of the unit agrees",
+     "no: hand the file on for legal action and be ready to give evidence"
+    ]
+   }
+  },
+  {
+   "step": "Write to the owner or the person who complained with the result",
+   "duty": "21457"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. What an inspector may do on the spot, and who decides on legal action, differ from council to council and were not checked.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which councils or ministries employ such inspectors, which of building, health, fire and licensing work is a council's, what powers of entry and warning an inspector has, what a notice must contain, how long the owner has to comply, how appeals work and how long records are kept were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist is for private businesses and only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21446",
+   "status": "missing",
+   "product": "warning someone who has broken a rule is an act of the council. No v1 page issues a notice with a number, the rule broken, a date to comply and proof of delivery. That a warning was given can be written as a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Governance and Evidence are hidden by the v1 gate (packages/shared/src/v1-modules.ts:606; packages/shared/src/v1-modules.ts:588)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21447",
+   "status": "missing",
+   "product": "judging an application, plan or record is an examination. No v1 page holds an application with what it must contain, what was checked and the decision. The applicant can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) and nothing more",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), which names applications checked for completeness. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21448",
+   "status": "missing",
+   "product": "explaining the rules to a trader or builder is advice given in person or by phone. What was said can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which records the talk but does not give the advice",
+   "followUp": "The act itself is not drafted (rating rule). L005 draft FU-ATLAS-INTERACTION-LOG for the talk; referenced."
+  },
+  {
+   "duty": "21449",
+   "status": "partial",
+   "product": "writing the report. An Incident Report Template or a Quality Control Checklist (apps/server/src/modules/documents/document-taxonomy.ts:282; apps/server/src/modules/documents/document-taxonomy.ts:302) can be drafted in the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) from Settings > Business profile > Outputs, which needs settings read (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74), and then edited section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). Neither is made for an inspection, so the inspector types the findings in. Not held: a report drawn from the findings, a link to the premises or the visit (packages/db/prisma/schema.prisma:7063), and photographs. Also, any member of the business can open a kept document, because the read asks for membership only (apps/server/src/modules/documents/documents.controller.ts:67; apps/server/src/modules/documents/documents.service.ts:93). Judging and recommending are not done by the page",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report); planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo); L011 draft FU-ATLAS-RECORD-FILING. The read rule on documents is already an open row (docs/reconstruction/REST-READ-SCOPE-CENSUS.md:687). Referenced."
+  },
+  {
+   "duty": "21450",
+   "status": "partial",
+   "product": "reporting a violation to another agency or to the council. The agency can be a contact with a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) saying what was reported and when, and a dated task raised from the contact's Next Scheduled Interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) to chase the answer. The email itself goes out at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), which the inspector is not given here, so the head of the inspection unit or an office clerk with that access sends it, from the visit booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a contact's second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The window takes a subject and a body and no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Not held: the violation as a record, with the agency's reference and its answer",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT as amended by L084 (a reportable breach and the report to the authority). L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "21455",
+   "status": "missing",
+   "product": "visiting premises to see that licences are shown and standards kept is an inspection. Around it only: the visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) for the owner's contact, with the inspector as staff member and the address as its location (packages/db/prisma/schema.prisma:3918). No v1 page holds the licences a council grants, so the inspector cannot look one up. A search of apps/web/src and the Prisma schema for the word inspection finds nothing",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21457",
+   "status": "partial",
+   "product": "writing to the applicant about a decision or how to appeal. The email itself goes out at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), which the inspector is not given here, so the head of the inspection unit or an office clerk with that access sends it, from the visit booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or a contact's second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315); the inspector keeps the wording and date as a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: a letter template, a letter number, proof that it arrived, and the decision itself. Replies are not shown, as no page calls the route that lists Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-872",
+   "status": "missing",
+   "product": "checking a building site is an inspection. Around it only: the visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) for the owner's contact, with the inspector as staff member and the address as its location (packages/db/prisma/schema.prisma:3918). Not held: the approved plan, the stage of work and a result for each item",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report), with the L184 amendment on inspections by stage; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-22998",
+   "status": "missing",
+   "product": "looking for fire hazards is an inspection. What was seen can be typed in the visit booking's Notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/web/src/lib/client/crm-custom-fields-bookings.ts:341), rated under L-870. Not held: a list of points to check, each with pass or fail",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report); planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-11072",
+   "status": "missing",
+   "product": "looking into a health complaint is an investigation. The resident can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) with the complaint as a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), with no health details of any person. Not held: a complaint with a number, the place, the inspector given it and how it ended",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE with its L420 amendment (a public health inspection service), owner ruling first; L004 draft FU-ATLAS-COMPLAINT-LOG. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-20450",
+   "status": "missing",
+   "product": "judging whether a place is clean is an inspection. What was seen can be typed in the visit booking's Notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/web/src/lib/client/crm-custom-fields-bookings.ts:341), rated under L-870. Not held: a score or a result for each point",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-20844",
+   "status": "missing",
+   "product": "finding out whether a permit was needed and held is an investigation. No v1 page holds permits a council has granted. The generator's License & Permit Register (apps/server/src/modules/documents/document-taxonomy.ts:194) lists the business's own licences",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-23000",
+   "status": "missing",
+   "product": "going back to check is a second inspection. The date can be a dated task raised from the contact's Next Scheduled Interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), which reminds but does not check. Not held: the first findings carried to the return visit, each marked fixed or still open",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report). The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-870",
+   "status": "partial",
+   "product": "the log. Each visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) for the owner's contact, with the inspector as staff member and the address as its location (packages/db/prisma/schema.prisma:3918), and what was found can be typed in the visit booking's Notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/web/src/lib/client/crm-custom-fields-bookings.ts:341). The visits to one owner are listed on the contact (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:48). A booking must have a service, a staff member and a contact (apps/web/src/app/app/bookings/components/booking-form.tsx:245; apps/server/src/modules/bookings/bookings.controller.ts:214), so when the owner of a place is unknown a stand-in contact has to be made first. The Free plan allows 25 bookings a month (apps/server/src/modules/subscriptions/plans.ts:346). Not held: photographs, because no v1 page was found that files an image with a booking or a contact; findings by item; and a list of visits by premises",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; planned H1-E3-PROOF-PHOTO-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1960, todo); L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L170 amendment (findings per item, follow-up, issued report). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Municipal inspector (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows L-870 and 21450: visits, their notes and calendar entries (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Municipal inspector (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows 21450, 21457 and L-870: owners, residents and agencies as contacts, with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Municipal inspector (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "row 21449: drafting the report (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role. It also lets the inspector decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134), so the head of the unit may prefer to draft"
+  },
+  {
+   "role": "Municipal inspector (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "row 21449: the door to the generator is Settings > Business profile (apps/web/src/lib/nav-config.ts:282); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Municipal inspector (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "fees and payments are not the inspector's; this also closes email from KEYFLOW to the inspector"
+  },
+  {
+   "role": "Head of the inspection unit (admin)",
+   "module": "revenue",
+   "access": "write",
+   "why": "rows 21450 and 21457: sending the emails (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens invoices and refunds (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Head of the inspection unit (admin)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows 21450 and 21457: opening the visit booking to email from it (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) and giving visits to inspectors (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Head of the inspection unit (admin)",
+   "module": "crm",
+   "access": "read",
+   "why": "rows 21450 and 21457: opening the contact to email a second address (apps/web/src/components/contacts/contact-detail-info.tsx:315)"
+  },
+  {
+   "role": "Head of the inspection unit (admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The rows say how access would map if an inspection office used KEYFLOW; they do not say that it should. Roles and their split are author judgement. Any member with crm read sees the notes unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Take legal action after a warning is ignored",
+   "approverRole": "Head of the inspection unit with the council's legal officer",
+   "moneyLimit": null,
+   "product": "none; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134), tied to no case"
+  },
+  {
+   "decision": "Close premises or stop work",
+   "approverRole": "As the law and the council say (not checked)",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Give more time to comply",
+   "approverRole": "Head of the inspection unit",
+   "moneyLimit": null,
+   "product": "none; the new date can be a dated task raised from the contact's Next Scheduled Interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; what the law requires is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. apps/server/src/modules/bookings/bookings.service.ts:1953 emits booking.created when a visit is booked, but other roles share it. Nothing found emits an event for an inspection, a warning or a permit.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on the training, appointment or registration of municipal inspectors in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (21449, 21450, 21457, L-870); 10 missing (21446, 21447, 21448, 21455, L-872, L-22998, L-11072, L-20450, L-20844, L-23000). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, inspecting, investigating, advising and judging acts are missing. Every row has the same status as the certified row it was compared with. 21457 is compared with a row on correspondence about inspections, the nearest certified match. The capability map of an earlier revision (research/WP8-product-capability-map-rows.md, 13-1041.00) calls several of these steps partial on pages v1 hides, such as Governance and Evidence, so this dossier does not follow it on 21446, 21447, 21448 and 21455. Row 21450 is partial here and missing in the other G051 dossier (Anti-money laundering analyst): a council report to an agency is ordinary office mail, while a report of suspicion must stay secret from most staff. No new follow-up is drafted: the gaps wait on the owner ruling drafted in L033 or are held by the drafts and plan items named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:00:18Z",
+  "note": "time this file was built; one product survey served both G051 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
