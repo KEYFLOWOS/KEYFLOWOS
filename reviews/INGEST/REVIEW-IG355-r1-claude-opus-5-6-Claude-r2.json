@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG355-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG355",
+ "record": {
+  "file": "scope/ingest/IG355.json",
+  "sha256": "12f2ef6090c5cfe6a0c0ae0ad3093fb37084c48b9af327f8a357861f8e97ec4e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fe065200d877df7f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1299.03 opened: 4 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. Three non-residual codes list the title, so MULTI applies."
+  },
+  {
+   "id": "PW-DISC-fe4b7bec97ac84f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-2099.01 opened: 3 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. Model risk titles sit under 13-2099.01 and 13-2054.00; the dossier should settle between them."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
