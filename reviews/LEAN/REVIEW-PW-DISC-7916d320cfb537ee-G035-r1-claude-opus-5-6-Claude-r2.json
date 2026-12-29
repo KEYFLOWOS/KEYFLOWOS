@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7916d320cfb537ee-G035r1.json",
+  "sha256": "cc9efba8a83f4edf29fa2858a2bf65246327396d2470a250b15b87dbed3608ad"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 15 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The nine statuses the certified 43-4031.00 (L033c1) rates are equal; I opened it and 43-4071.00, 43-9081.00, 43-9111.00 and 23-1023.00 (sha256 as certified). The selection note accounts for all 29 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src; GET gmail/threads has none, and the dossier says so. My own search of apps and packages finds no civil registration, birth, death or marriage record, certified copy, vital record, officiant or celebrant.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess and the ratings do not fit together. The clerk is given revenue none because 'fees are left to the cashier', while the scope statement says this clerk takes the fees, and the partials of 23294 and 23272 rest only on revenue write pages (invoice, payment, journal). The certified 43-4031.00 gives its counter clerk revenue write for exactly this and leaves the ledger to the senior clerk. The statuses stand: they equal the certified ones and v1 pages keep those records, but as written the clerk cannot open them.",
+   "fix": "If revised, give the clerk revenue write with the refund warning, or say in 23294 and 23272 that the cashier does that part."
+  },
+  {
+   "severity": "note",
+   "text": "L-20630, L-5158 and L-9790 are missing here and partial in the dossiers they come from. I read those three rows. Their partials rest on the business's own invoices, a client's proofs and sales totals. For this title each act works on the statutory register, which KEYFLOW does not hold, so missing is right, and the dossier explains the difference.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "23273 and 23268 have no certified status and are missing as advising and judging; L-5661 is an act done in person. All three follow LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Three questions are flagged and left open: whether KEYFLOW serves public bodies, whether Civil registration officer (PW-DISC-aaf9df60b99524f1) should share this dossier, and what personal detail belongs in KEYFLOW. The first two are the owner's. This review decides none of them.",
+   "fix": "None; keep the flags."
+  }
+ ],
+ "timestampUtc": "2026-12-29T06:07:46Z"
+}

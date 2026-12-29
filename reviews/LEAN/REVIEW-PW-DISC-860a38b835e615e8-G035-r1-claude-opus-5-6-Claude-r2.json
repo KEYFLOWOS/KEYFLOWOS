@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-860a38b835e615e8-G035r1.json",
+  "sha256": "0757ddfdd6c384e09adf2896f9b5f778fa7d565f1e3bb8b8aae47f0beee06747"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 11 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The eight statuses that have a certified source equal those in 11-9051.00, 11-9032.00 and 43-5061.00, whose files I opened with 35-1012.00 and 43-3031.00 (sha256 as certified). The selection note accounts for all 28 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src; GET gmail/threads has none, and the dossier says so. My own search of apps and packages finds no school meal, meal count, meal plan, meal order, lunch list or allergen.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-18719, L-18720 and L-2509 have no certified status, as the dossier says. L-18719 follows the certified 43-5061.00 task 11367, partial on the same stock adjustments. L-2509 is partial because the checked bill is kept, with the matching named as done by eye. L-18720 is conferring, so missing. All three follow LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-18590 rests partly on recurring invoices at revenue write, which this role does not have; the bookkeeper sends them. The other part, costs kept as expenses and bills, is open to the coordinator, so partial stands for the role too.",
+   "fix": "Say in the row who sends the invoices if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Children's names, allergies, diets and family income are kept out of every row and record, and the question whether the healthcare rule D-395 reaches a school is left to the owner. That is the right treatment. The anchor question (35-1012.00 lists School Lunch Manager) and the near label School meal supervisor (PW-DISC-b10a0321bdc08e5f) are also left open, for the queue owner.",
+   "fix": "None; keep the flags."
+  }
+ ],
+ "timestampUtc": "2026-12-29T06:07:46Z"
+}
