@@ -1,0 +1,384 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G023r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G023",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7db4e1328285db9b",
+ "title": "Safeguarding officer",
+ "globalLabel": {
+  "id": "PW-DISC-7db4e1328285db9b",
+  "title": "Safeguarding officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2977 (canonicalCandidate 21-1021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "21-1021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 47.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1342"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the newest certified 21-1021.00 (L202c2) and, for the label-specific rows, 11-9199.02 (L084c3) and 21-1094.00 (L193c2); differences are named in productGapsNote.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. The 21 tasks of 21-1021.00 start at task_statements.csv:5565. No O*NET job title contains \"safeguard\"; near titles under the anchor are \"Child Protection Specialist\" (21-1021.00, job_titles.csv:10267) and \"Family Protection Specialist\" (21-1021.00, job_titles.csv:10288).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Search results listed NSPCC Learning pages on this role; the one page tried (learning.nspcc.org.uk) could not be opened because the network settings do not allow it, so no web page is a source."
+ },
+ "scopeStatement": "Rated for the named person responsible for safeguarding in a private school, sports club, charity or care provider in Trinidad and Tobago: writes the policy, takes concerns about a child or an adult at risk, decides whether to refer, reports to the authorities and trains staff. That setting is author judgement. It is not social work: counselling, service plans, placements and home assessments belong to the anchor. A concern about a named child or adult is kept out of KEYFLOW until the owner rules; this follows the certified anchor and the open owner question in L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE. For healthcare businesses the limits are tighter still (D-395, docs/reconstruction/BUILD-MAP-001.md:1400). What v1 does protect: 'Only their book' limits which contacts a member opens, and a Private calendar event is read only by the member who made it and the business owner; neither makes KEYFLOW a place for a concern. What v1 does not protect: a single note, a document, or a concern from the business owner and other members who can open the contact. No example here names a person, a concern or a case.",
+ "openLabelQuestion": "The ingest queue holds a second label, \"Safeguarding lead\" (PW-DISC-380738a21c3d8984, scope/ingest/IG121.json, NEEDS_DOSSIER, same anchor), whose stated work is the same: taking concerns about a child or adult, deciding referrals and training staff. It looks like a duplicate of this label. \"Child protection caseworker\" (PW-DISC-ddb05dd96e7071d5, scope/ingest/IG277.json) is nearby but investigates cases for an authority. The queue owner decides.",
+ "coreDuties": [
+  {
+   "id": "237",
+   "duty": "Maintain case history records and prepare reports.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5565",
+    "task_ratings.csv:48348"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "250",
+   "duty": "Serve as liaisons between students, homes, schools, family services, child guidance clinics, courts, protective services, doctors, and other contacts to help children who face problems, such as disabilities, abuse, or poverty.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:5567",
+    "task_ratings.csv:48366"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "243",
+   "duty": "Address legal issues, such as child abuse and discipline, assisting with hearings and providing testimony to inform custody arrangements.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:5569",
+    "task_ratings.csv:48384"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "239",
+   "duty": "Consult with parents, teachers, and other school personnel to determine causes of problems, such as truancy and misbehavior, and to implement solutions.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:5571",
+    "task_ratings.csv:48402"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "245",
+   "duty": "Refer clients to community resources for services, such as job placement, debt counseling, legal aid, housing, medical treatment, or financial assistance, and provide concrete information, such as where to go and how to apply.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:5573",
+    "task_ratings.csv:48420"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "L-19042",
+   "duty": "Report incidences of child or elder abuse, neglect, or threats of harm to authorities, as required.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:5672",
+    "task_ratings.csv:49311"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1094.00 Community Health Workers, task 19042, statement copied exactly (task_statements.csv:5672; importance and type are that occupation's). For this title: the officer decides on and makes the report, for a child or an adult at risk. The anchor names protective services only as a contact and does not name adults."
+  },
+  {
+   "id": "L-15637",
+   "duty": "Serve as a confidential point of contact for employees to communicate with management, seek clarification on issues or dilemmas, or report irregularities.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:1113",
+    "task_ratings.csv:9450"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.02 Compliance Managers, task 15637, statement copied exactly (task_statements.csv:1113; importance and type are that occupation's). For this title: staff, volunteers, parents and the people in the organisation's care bring concerns to this one named person."
+  },
+  {
+   "id": "L-21091",
+   "duty": "Direct the development or implementation of policies and procedures related to compliance throughout an organization.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:1120",
+    "task_ratings.csv:9513"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.02 Compliance Managers, task 21091, statement copied exactly (task_statements.csv:1120; importance and type are that occupation's). For this title: the policy is the safeguarding policy: how to raise a concern, who acts, codes of conduct and when to report outside."
+  },
+  {
+   "id": "L-15644",
+   "duty": "Provide employee training on compliance related topics, policies, or procedures.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1112",
+    "task_ratings.csv:9441"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.02 Compliance Managers, task 15644, statement copied exactly (task_statements.csv:1112; importance and type are that occupation's). For this title: the training is on spotting signs of harm and what to do next, for all staff and volunteers."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: five of the 12 Core tasks. Left out Core tasks: 235, 241, 240 and 236 (assessing, planning services, counselling: social work), 246 and 244 (arranging tests and support services: done by the agency referred to) and 242 (collecting records: part of the concern record, 237). The nine Supplemental tasks are social work, research or committee work. Label-specific: one 21-1094.00 task and three 11-9199.02 tasks copied exactly. Not rated: 11-9199.02 task 15638 (its record is the concern record, 237), task 15655 (periodic reviews that procedures are followed) and background checks on new staff (13-1071.00 task 18855), usually done by whoever hires.",
+ "tools": [
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18390"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18386"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18388"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:18389"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Student information systems SIS software",
+   "row": "software_skills.csv:18392"
+  }
+ ],
+ "toolsNote": "5 of the rows for 21-1021.00 in software_skills.csv. O*NET lists no safeguarding case system under this code; the student system applies in a school only.",
+ "records": [
+  {
+   "name": "Concern record",
+   "fields": [
+    "who raised it and when",
+    "what was seen or said, in their words",
+    "person at risk",
+    "decision and reason",
+    "who was told",
+    "restricted readers"
+   ],
+   "basis": "tasks 237, 15637; kept outside KEYFLOW until the owner rules; no product record"
+  },
+  {
+   "name": "Report to an authority",
+   "fields": [
+    "authority",
+    "date and time",
+    "its reference",
+    "reported by",
+    "reply and next step"
+   ],
+   "basis": "task 19042; kept outside KEYFLOW until the owner rules; no product record"
+  },
+  {
+   "name": "Agency directory",
+   "fields": [
+    "agency or helpline",
+    "what it offers",
+    "area and hours",
+    "how to refer",
+    "date last checked"
+   ],
+   "basis": "task 245; product: contacts with a relationship type, tags and notes (apps/server/src/modules/crm/crm.controller.ts:617); it names agencies, never a person at risk"
+  },
+  {
+   "name": "Safeguarding policy",
+   "fields": [
+    "version and date",
+    "how to raise a concern",
+    "named officer and deputy",
+    "when to report outside",
+    "next review date"
+   ],
+   "basis": "task 21091; product: a kept document (packages/db/prisma/schema.prisma:7063)"
+  },
+  {
+   "name": "Training register",
+   "fields": [
+    "person",
+    "course",
+    "date",
+    "refresher due"
+   ],
+   "basis": "task 15644; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the concern and write down what was said",
+   "duty": "L-15637"
+  },
+  {
+   "step": "Judge the risk",
+   "duty": "239",
+   "decision": {
+    "question": "Is the person in danger now?",
+    "branches": [
+     "yes: call the emergency services or the authority at once",
+     "not now, but harm is suspected: report to the authority",
+     "no sign of harm: record why and keep watch"
+    ]
+   }
+  },
+  {
+   "step": "Report to the authority",
+   "duty": "L-19042"
+  },
+  {
+   "step": "Add the decision and the reason to the restricted concern record",
+   "duty": "237"
+  },
+  {
+   "step": "Point the family to a service that can help",
+   "duty": "245"
+  },
+  {
+   "step": "Work with the authority while it acts",
+   "duty": "250"
+  },
+  {
+   "step": "Update the policy with what was learned",
+   "duty": "L-21091"
+  },
+  {
+   "step": "Train staff and volunteers on the change",
+   "duty": "L-15644"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Not verified, no primary source opened: whether anyone in Trinidad and Tobago must report suspected abuse of a child or an adult, to which authority, in what form and how fast; whether an organisation must name a safeguarding officer or have a policy; what checks on staff are required; how long concern records are kept and who may see them; and what data-protection law applies. No law or body is named. Counsel should answer these before any concern record is designed. The product's checklist only says to check licensing with the relevant authority when a business is marked as regulated (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "237",
+   "status": "missing",
+   "product": "the concern record is the record of a named person who may be at risk. A concern about a named child or adult is kept out of KEYFLOW until the owner rules. V1 has no restricted record for it, and a contact note is not a safe place: a contact note is one text shared by everyone who can open the contact (packages/db/prisma/schema.prisma:3299; apps/server/src/modules/crm/crm.controller.ts:1792): by default every member with crm read or write can view all contacts (packages/db/src/crm-access.ts:47; packages/db/src/crm-access.ts:49). The owner can narrow a member to 'Only their book' (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), but that is set per member, not per note, and the owner still reads everything. The server has a private setting for a contact (packages/db/src/crm-access.ts:208; packages/db/prisma/schema.prisma:2560), but no v1 page sets it (searched apps/web/src for a contact visibility control). Deleting a note keeps its full text in the contact audit record (apps/server/src/modules/crm/crm-timeline.service.ts:530) and its first 100 characters in the contact's event history (apps/server/src/modules/crm/crm-timeline.service.ts:542), and KEY's contact brief puts recent note text in an AI prompt (apps/server/src/modules/crm/ai/crm-ai-contact-intel.delegate.ts:679). The check that refuses clinical words in notes for non-PHI businesses (packages/shared/src/capabilities/non-phi-guard.ts:60) looks for medical terms, not a safeguarding account",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (opened in this session), an owner question: may a business keep even the fact that a report was made, who may read it and for how long. It proposes no answer and is not repeated here. Open note rule: OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "250",
+   "status": "missing",
+   "product": "passing what each side needs to know between the family, the school or club and the protective services is the liaison role itself, about a named person. A concern about a named child or adult is kept out of KEYFLOW until the owner rules. Around it only: each agency can be a contact (rated under 245)",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (opened in this session), an owner question: may a business keep even the fact that a report was made, who may read it and for how long. It proposes no answer and is not repeated here. Open note rule: OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "243",
+   "status": "missing",
+   "product": "helping with a hearing, a case conference or an investigation is legal and protective work done outside KEYFLOW, and its papers name the person at risk. A date in the calendar does no part of it",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (opened in this session), an owner question: may a business keep even the fact that a report was made, who may read it and for how long. It proposes no answer and is not repeated here. Open note rule: OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). Public child protection services: L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE, referenced, not opened."
+  },
+  {
+   "duty": "239",
+   "status": "missing",
+   "product": "talking with parents, teachers or carers about what lies behind a worry is judgement about a named person. A concern about a named child or adult is kept out of KEYFLOW until the owner rules",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (opened in this session), an owner question: may a business keep even the fact that a report was made, who may read it and for how long. It proposes no answer and is not repeated here. Open note rule: OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "245",
+   "status": "partial",
+   "product": "the list of where to send people is kept: each agency, helpline or service is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617; door apps/web/src/lib/nav-config.ts:195) with a Relationship Type such as Referral Source or Community (apps/web/src/components/contacts/contact-form.tsx:590; packages/shared/src/contact-relationship.ts:11; packages/shared/src/contact-relationship.ts:16), free-text tags for what it offers (apps/web/src/components/contacts/contact-form.tsx:509) and a note on opening hours and how to apply (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056). A check that the agency's details are still right can be a dated task raised from its Next Scheduled Interaction (apps/web/src/components/contacts/contact-form.tsx:628; apps/web/src/components/contacts/contact-detail-info.tsx:237), and that task's title names only the agency. Not held, by rule: who was referred, why, their consent and what came of it, because a contact note is read by everyone who can open the contact (row 237). Telling the person where to go is advice and is missing",
+   "followUp": "Referrals with consent and outcome: L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION part (3) and planned S3-E7-CONSENT-LEDGER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:5302, todo); referenced. The referral of a person at risk waits on the owner question in L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE."
+  },
+  {
+   "duty": "L-19042",
+   "status": "missing",
+   "product": "making the report to the authority is the officer's own act outside KEYFLOW. A concern about a named child or adult is kept out of KEYFLOW until the owner rules. Around it only: the authority's office can be a contact",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (opened in this session), an owner question: may a business keep even the fact that a report was made, who may read it and for how long. It proposes no answer and is not repeated here. Open note rule: OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). Which reports are required, and to whom, was not checked (ttNote)."
+  },
+  {
+   "duty": "L-15637",
+   "status": "missing",
+   "product": "no v1 page lets a member, parent or child raise a concern that only the named officer can read (searched packages/db/prisma/schema.prisma for whistle, safeguard and anonymous concern, and apps/web/src for safeguard, child protection, vulnerable and abuse: nothing found). Helpdesk is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189) and is a customer ticket desk. A contact note is read by more people than the officer (row 237). A Whistleblower Policy can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:313), but the channel it describes has no home in the product",
+   "followUp": "L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS part (3), a confidential concern readable only by the named lead and the owner (opened in this session). Its use for a concern about a named child or adult also waits on L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE."
+  },
+  {
+   "duty": "L-21091",
+   "status": "partial",
+   "product": "the written policy is kept. The document generator (Settings > Business profile > Outputs: apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) drafts a Compliance Policy (apps/server/src/modules/documents/document-taxonomy.ts:308) or Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) from the officer's own instructions (apps/web/src/app/app/profile/components/documents-tab.tsx:294) at operations write (apps/server/src/modules/documents/documents.controller.ts:21); its sections are edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and it can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575). The catalogue has no safeguarding policy type (searched the documents module), so the text must be checked closely. The generator always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237), and AI is off for healthcare businesses (D-381, docs/reconstruction/BUILD-MAP-001.md:1386), so a clinic cannot use it. Every member of the business can read a kept document whatever their module access (apps/server/src/modules/documents/documents.controller.ts:66; docs/reconstruction/REST-READ-SCOPE-CENSUS.md:687), which suits a policy and rules out a concern, a name or a case. Not held: who has read the policy, and a review date set from the page (the record has an expiry date, packages/db/prisma/schema.prisma:7082)",
+   "followUp": "Policy register with acknowledgement: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo); referenced. Read access to documents is already a listed follow-up in the product's read census (docs/reconstruction/REST-READ-SCOPE-CENSUS.md:687)."
+  },
+  {
+   "duty": "L-15644",
+   "status": "missing",
+   "product": "giving the training is an act done with people (LC-D64(1)), and no reachable page holds what training a person had, when, or when it is due again: a staff record has a name, weekly hours, an hourly rate and skills (packages/db/prisma/schema.prisma:3792). Around it only: a handout can be drafted like the policy under L-21091, and the session can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)",
+   "followUp": "Training completed and due: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo) and S3-E6-CREDENTIAL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6587, todo); L004 draft FU-ATLAS-STAFF-FILE; referenced, not opened."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Safeguarding officer",
+   "module": "crm",
+   "access": "write",
+   "why": "task 245: the agency directory (apps/server/src/modules/crm/crm.controller.ts:617); above the Staff preset's read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It also opens the business's other contacts unless narrowed (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)"
+  },
+  {
+   "role": "Safeguarding officer",
+   "module": "operations",
+   "access": "write",
+   "why": "task 21091: drafts and edits the policy (apps/server/src/modules/documents/documents.controller.ts:21); above the Staff preset's read"
+  },
+  {
+   "role": "Safeguarding officer",
+   "module": "settings",
+   "access": "read",
+   "why": "task 21091: the Business profile door sits in the Settings menu (apps/web/src/lib/nav-config.ts:282); the Staff preset gives settings none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Safeguarding officer",
+   "module": "ai",
+   "access": "none",
+   "why": "no concern should reach an AI feature; author judgement"
+  },
+  {
+   "role": "Head of the organisation",
+   "module": "operations",
+   "access": "write",
+   "why": "marks the policy Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Adopt or change the safeguarding policy",
+   "approverRole": "Head of the organisation or its board",
+   "moneyLimit": null,
+   "product": "the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) by any member with operations write; there is no named approver"
+  },
+  {
+   "decision": "Report a concern to an authority",
+   "approverRole": "Safeguarding officer; waiting for a manager's approval should not delay it",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement and must follow the law once it is checked.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned. No event should carry a safeguarding concern.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on training, vetting or registration a safeguarding officer needs in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (245, L-21091); 7 missing (237, 250, 243, 239, L-19042, L-15637, L-15644). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; judging, advising and training acts are missing. The five anchored rows agree with the certified 21-1021.00 (L202c2). L-19042 agrees with 21-1094.00 (L193c2) and L-15637 with 11-9199.02 (L084c3). L-15644 is partial in L084c3 on drafted material and a calendar event; missing here because LC-D64(1) rates training staff missing and no page keeps who was trained. L-21091 is not rated in L084c3. L084c3 rates keeping complaint and investigation records (task 15638) partial on contact notes; that duty is not listed twice here, and the concern record (237) is missing because of who can read a note. No new follow-up is drafted: the gaps are held by existing drafts, plan items and an open owner question.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:36:51Z",
+  "note": "time this file was built; one product survey served both G023 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

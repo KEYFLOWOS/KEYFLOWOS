@@ -12419,10 +12419,10 @@
    "ready": 387,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 599,
+   "remainingLabels": 597,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 8,
+   "openBatches": 9,
    "next": [
     "IG052-INGEST-RECORD",
     "IG159-INGEST-RECORD",

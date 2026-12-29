@@ -1,0 +1,331 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G023r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G023",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-4fd1c176fd2f8763",
+ "title": "Data annotator",
+ "globalLabel": {
+  "id": "PW-DISC-4fd1c176fd2f8763",
+  "title": "Data annotator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:889 (canonicalCandidate 43-9021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-9021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 51.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1115"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the newest certified 43-9021.00 (L184r2) and, for the label-specific rows, 15-1299.03 (L346r2) and 43-9111.00 (L146c1); differences are named in productGapsNote.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. The 9 tasks of 43-9021.00 are task_statements.csv:13240-13248. No O*NET job title contains \"annotat\"; the nearest title found is \"Data Coder Operator\" (43-9021.00, job_titles.csv:25838), under the anchor. The Labeler and Tagger titles are packaging and warehouse work.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "A search result page listed employer job descriptions for this title; the one page tried (resources.workable.com) could not be opened because the network settings do not allow it, so no web page is a source."
+ },
+ "scopeStatement": "Rated for a person who labels text, images or audio for machine learning datasets under written guidelines, employed by a small labelling or technology firm in Trinidad and Tobago that uses KEYFLOW for its own business; that setting is author judgement. The datasets belong to clients and are worked on in an annotation tool. KEYFLOW can hold the client, the invoice and a log of finished batches, not the items or the labels. Items may contain personal, health or upsetting material, and none of it belongs in KEYFLOW.",
+ "coreDuties": [
+  {
+   "id": "11405",
+   "duty": "Locate and correct data entry errors, or report them to supervisors.",
+   "taskType": "Core",
+   "importance": 4.82,
+   "rows": [
+    "task_statements.csv:13240",
+    "task_ratings.csv:115983"
+   ],
+   "anchor": "43-9021.00"
+  },
+  {
+   "id": "11402",
+   "duty": "Compile, sort, and verify the accuracy of data before it is entered.",
+   "taskType": "Core",
+   "importance": 4.72,
+   "rows": [
+    "task_statements.csv:13241",
+    "task_ratings.csv:115992"
+   ],
+   "anchor": "43-9021.00"
+  },
+  {
+   "id": "11403",
+   "duty": "Compare data with source documents, or re-enter data in verification format to detect errors.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:13242",
+    "task_ratings.csv:116001"
+   ],
+   "anchor": "43-9021.00"
+  },
+  {
+   "id": "11407",
+   "duty": "Select materials needed to complete work assignments.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:13244",
+    "task_ratings.csv:116019"
+   ],
+   "anchor": "43-9021.00"
+  },
+  {
+   "id": "11406",
+   "duty": "Maintain logs of activities and completed work.",
+   "taskType": "Supplemental",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:13246",
+    "task_ratings.csv:116037"
+   ],
+   "anchor": "43-9021.00"
+  },
+  {
+   "id": "L-16239",
+   "duty": "Identify and classify documents or other electronic content according to characteristics such as security level, function, and metadata.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:2664",
+    "task_ratings.csv:22689"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.03 Document Management Specialists, task 16239, statement copied exactly (task_statements.csv:2664; importance and type are that occupation's). For this title: deciding which label a text, image or sound clip gets by its characteristics, under written annotation guidelines. The data entry anchor copies what a document says; it states no such judgement."
+  },
+  {
+   "id": "L-9798",
+   "duty": "Code data prior to computer entry, using lists of codes.",
+   "taskType": "Supplemental",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:13402",
+    "task_ratings.csv:117405"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-9111.00 Statistical Assistants, task 9798, statement copied exactly (task_statements.csv:13402; importance and type are that occupation's). For this title: the list of codes is the label set of the guidelines, applied to each item."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: four of the five Core tasks (11405, 11402, 11403, 11407) and Supplemental 11406, the batch log. Left out: 11404 (storing completed documents: labelled work is saved in the annotation tool), 11401 (keying cheques, reports and bills: replaced by the two labelling duties), 11408 (loading machines) and 11409 (cryptographic messages), neither done by this title. Label-specific: 15-1299.03 task 16239 and 43-9111.00 task 9798. Writing out speech is part of some audio jobs; it is not rated apart.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Data entry software",
+   "row": "software_skills.csv:28144"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28160"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:28150"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Google Docs",
+   "row": "software_skills.csv:28149"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:28162"
+  }
+ ],
+ "toolsNote": "5 of the 26 rows at software_skills.csv:28143-28168. O*NET lists no image, text or audio annotation tool under this code, so the main tool of the job has no row; Data entry software is the nearest.",
+ "records": [
+  {
+   "name": "Label record",
+   "fields": [
+    "item id",
+    "label or labels",
+    "marked area or time span",
+    "annotator",
+    "date",
+    "confidence or flag",
+    "guideline version"
+   ],
+   "basis": "tasks 16239, 9798; kept in the annotation tool; no product record"
+  },
+  {
+   "name": "Batch log",
+   "fields": [
+    "batch name",
+    "date started and finished",
+    "items done",
+    "items rejected and why",
+    "questions raised"
+   ],
+   "basis": "task 11406; product: a calendar event per batch (apps/server/src/modules/calendar/calendar.controller.ts:450), as free text"
+  },
+  {
+   "name": "Quality check",
+   "fields": [
+    "items checked",
+    "agreement with the second annotator or agreed answers",
+    "errors by label",
+    "sent back or accepted",
+    "checked by"
+   ],
+   "basis": "tasks 11403, 11405; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the next batch and the current guidelines",
+   "duty": "11407"
+  },
+  {
+   "step": "Look through the batch before labelling",
+   "duty": "11402",
+   "decision": {
+    "question": "Can every item be labelled?",
+    "branches": [
+     "yes: start",
+     "unreadable, repeated or out of scope: reject with the reason",
+     "personal or harmful content the guidelines do not cover: stop and tell the lead"
+    ]
+   }
+  },
+  {
+   "step": "Decide which label fits the item",
+   "duty": "L-16239",
+   "decision": {
+    "question": "Do the guidelines settle it?",
+    "branches": [
+     "yes: label it",
+     "no: flag it and ask the lead",
+     "two labels fit: follow the tie rule in the guidelines"
+    ]
+   }
+  },
+  {
+   "step": "Apply the label code or mark the area or time span",
+   "duty": "L-9798"
+  },
+  {
+   "step": "Compare a sample with the agreed answers or a second annotator",
+   "duty": "11403"
+  },
+  {
+   "step": "Correct the wrong labels",
+   "duty": "11405"
+  },
+  {
+   "step": "Log the finished batch",
+   "duty": "11406"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what law applies to personal data inside a client's dataset, to sending data abroad for labelling, or to paying annotators by the item was not checked against a primary source, so nothing is stated."
+ },
+ "productGaps": [
+  {
+   "duty": "11405",
+   "status": "missing",
+   "product": "finding a wrong label and correcting it is done on the dataset item. The items and their labels sit in an annotation tool outside KEYFLOW. The schema has no dataset, annotation or label table and no web page mentions annotation, a label set or training data (searched: packages/db/prisma/schema.prisma for dataset and annotat; apps/web/src for annotat, label set, labelled data, bounding box and training data). The Data quality page, which made this duty partial for a data entry keyer, checks contacts, not dataset items",
+   "followUp": "Not drafted: a labelling tool inside KEYFLOW is not proposed (author judgement); the labels stay in the annotation tool."
+  },
+  {
+   "duty": "11402",
+   "status": "missing",
+   "product": "checking that the items are readable, not repeated and in scope before labelling is done on the dataset. The items and their labels sit in an annotation tool outside KEYFLOW. The schema has no dataset, annotation or label table and no web page mentions annotation, a label set or training data (searched: packages/db/prisma/schema.prisma for dataset and annotat; apps/web/src for annotat, label set, labelled data, bounding box and training data). The contact and product imports that made this duty partial for a data entry keyer load customers and products only",
+   "followUp": "Not drafted: a labelling tool inside KEYFLOW is not proposed (author judgement); the labels stay in the annotation tool."
+  },
+  {
+   "duty": "11403",
+   "status": "missing",
+   "product": "checking a label against the guideline, a second annotator or a set of agreed answers is judgement, and no page compares two sets of labels. The items and their labels sit in an annotation tool outside KEYFLOW. The schema has no dataset, annotation or label table and no web page mentions annotation, a label set or training data (searched: packages/db/prisma/schema.prisma for dataset and annotat; apps/web/src for annotat, label set, labelled data, bounding box and training data)",
+   "followUp": "Not drafted: a labelling tool inside KEYFLOW is not proposed (author judgement); the labels stay in the annotation tool."
+  },
+  {
+   "duty": "11407",
+   "status": "missing",
+   "product": "choosing the next batch and the right version of the guidelines is a choice made in the annotation tool; no reachable page assigns a batch of items to a member",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT for work assigned to a member and followed; referenced, not opened. Projects is deferred by the v1 gate (packages/shared/src/v1-modules.ts:515) and not counted."
+  },
+  {
+   "duty": "11406",
+   "status": "partial",
+   "product": "the log of finished batches can be kept on Schedule > Calendar (apps/web/src/lib/nav-config.ts:229): one event per batch with a title, a description of up to 5,000 characters, a start and an end (apps/web/src/app/app/calendar/create-event-dialog.tsx:166; apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/calendar/dto/calendar.dto.ts:28), marked done in its drawer (apps/web/src/app/app/calendar/event-drawer.tsx:327; apps/web/src/app/app/calendar/event-drawer.tsx:272), at bookings write, which the Staff preset gives (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A new event defaults to Private (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), which only the annotator and the owner can read (apps/server/src/modules/calendar/calendar-permission.service.ts:49), so it must be set to Team for a lead to see it, and it should hold counts only, never an item from the dataset. Not held: items done, rejected and corrected as numbers that can be added up, the guideline version as a field, and the agreement score. Time tracking is deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; referenced, not opened. Time tracking returns by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "L-16239",
+   "status": "missing",
+   "product": "deciding what an item shows or means is judgement on content KEYFLOW does not hold. The items and their labels sit in an annotation tool outside KEYFLOW. The schema has no dataset, annotation or label table and no web page mentions annotation, a label set or training data (searched: packages/db/prisma/schema.prisma for dataset and annotat; apps/web/src for annotat, label set, labelled data, bounding box and training data). Around it only: the annotation guidelines can be drafted as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) by a lead with operations write (apps/server/src/modules/documents/documents.controller.ts:21)",
+   "followUp": "Not drafted: a labelling tool inside KEYFLOW is not proposed (author judgement); the labels stay in the annotation tool."
+  },
+  {
+   "duty": "L-9798",
+   "status": "missing",
+   "product": "putting a label code on each item is work inside the annotation tool. The items and their labels sit in an annotation tool outside KEYFLOW. The schema has no dataset, annotation or label table and no web page mentions annotation, a label set or training data (searched: packages/db/prisma/schema.prisma for dataset and annotat; apps/web/src for annotat, label set, labelled data, bounding box and training data). Contact tags (apps/web/src/components/contacts/contact-form.tsx:509) and custom fields describe customers, one contact at a time, and are not a place for a dataset",
+   "followUp": "Not drafted: a labelling tool inside KEYFLOW is not proposed (author judgement); the labels stay in the annotation tool."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Data annotator",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 11406: the batch log on the calendar (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset default (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Data annotator",
+   "module": "crm",
+   "access": "none",
+   "why": "the work needs no customer records; the Staff preset gives crm read, so this is a per-member change (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Data annotator",
+   "module": "revenue",
+   "access": "none",
+   "why": "client invoices are the owner's work"
+  },
+  {
+   "role": "Annotation lead",
+   "module": "bookings",
+   "access": "read",
+   "why": "task 11406: reads the Team events (apps/server/src/modules/calendar/calendar.controller.ts:268)"
+  },
+  {
+   "role": "Annotation lead",
+   "module": "operations",
+   "access": "write",
+   "why": "drafts the annotation guidelines as a written procedure (apps/server/src/modules/documents/documents.controller.ts:21)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Accept a finished batch or send it back",
+   "approverRole": "Annotation lead",
+   "moneyLimit": null,
+   "product": "none: marking the calendar event done is the annotator's own act"
+  },
+  {
+   "decision": "Change the label set or the guidelines",
+   "approverRole": "Annotation lead with the client",
+   "moneyLimit": null,
+   "product": "a drafted procedure can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) by any member with operations write; there is no named approver"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None owned: the labels and batches produce no event in KEYFLOW.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or registration for this work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 1 partial (11406); 6 missing (11405, 11402, 11403, 11407, L-16239, L-9798). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; judging, advising and training acts are missing. Differs from the certified anchor on two rows: 11405 and 11402 are partial there because a keyer keys the business's own contacts, expenses and products, which v1 pages check and import; an annotator's items are not in KEYFLOW, so both are missing here. 11403, 11407 and 11406 agree. L-16239 agrees with 15-1299.03 (L346r2, missing: content held in a client's system). L-9798 is not rated in 43-9111.00 (L146c1). No new follow-up is drafted. Follow-up drafts are named as the certified dossiers name them and were not opened, except where said.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:36:51Z",
+  "note": "time this file was built; one product survey served both G023 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
