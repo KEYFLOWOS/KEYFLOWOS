@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG062-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG062",
+ "record": {
+  "file": "scope/ingest/IG062.json",
+  "sha256": "774dba7772a92c4baa4f9d531e5d60677cafe262b3bc75e41b2612457ce2cb4d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1ddce3baa91f5aed",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-2051.00 opened: 4 quoted task(s) match task_statements.csv word for word and 5 cited job_titles.csv row(s) were read. Data Analyst is under eight codes; insurance content has no O*NET task, so a dossier is right."
+  },
+  {
+   "id": "PW-DISC-1df07cfa90d513aa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "19-1012.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Sensory Scientist, Food Taster and Taste Tester are all under 19-4013.00, while 19-1012.00 Task 7489 studies flavour and texture. The dossier should also anchor on 19-4013.00; the relation is related, so the method does not change."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
