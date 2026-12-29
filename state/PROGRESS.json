@@ -2,8 +2,8 @@
  "schema": "peopleworks.atlas.progress.v1",
  "generatedBy": "tools/atlas_progress.py (LC-D71a; deterministic replay of the branch via tools/atlas_state.py; never typed)",
  "asOfLedger": {
-  "file": "CL-LEAN-20261229-A899-r1.json",
-  "timestampUtc": "2026-12-29T16:56:05Z"
+  "file": "CL-LEAN-20261229-A907-r1.json",
+  "timestampUtc": "2026-12-29T17:26:56Z"
  },
  "universe": {
   "v1": {
@@ -51,12 +51,12 @@
  "byKind": {
   "note": "Each kind counts its own ids; one job can hold several kinds (e.g. a breadth record that is also lean-certified). The kinds are NOT additive: their sum overstates coverage. Use anyCoverage for the distinct total.",
   "sumOfKinds": {
-   "value": 2358,
+   "value": 2374,
    "definition": "plain sum of the five kind figures; NOT a coverage figure (double counts jobs held by several kinds)",
    "additive": "NOT_ADDITIVE"
   },
   "doubleCounted": {
-   "value": 627,
+   "value": 643,
    "definition": "sumOfKinds minus anyCoverage: how many job-kind pairs the plain sum counts twice or more"
   },
   "kinds": {
@@ -66,18 +66,18 @@
     "percent": 32.6097,
     "definition": "v1 breadth: the 134 baseline records plus every breadth-admitted id still admitted after replay (atlas_state v1.covered)",
     "inScope": 721,
-    "onlyThisKind": 122,
-    "alsoCoveredByAnotherKind": 599,
+    "onlyThisKind": 106,
+    "alsoCoveredByAnotherKind": 615,
     "additive": "NOT_ADDITIVE"
    },
    "lean": {
-    "value": 994,
+    "value": 1010,
     "denominator": 2211,
-    "percent": 44.957,
+    "percent": 45.6807,
     "definition": "LC-D52a lean dossiers certified after replay (atlas_state v1_leanCertified)",
-    "inScope": 994,
+    "inScope": 1010,
     "onlyThisKind": 670,
-    "alsoCoveredByAnotherKind": 324,
+    "alsoCoveredByAnotherKind": 340,
     "additive": "NOT_ADDITIVE"
    },
    "depth": {
@@ -112,7 +112,7 @@
    }
   },
   "pairwiseOverlaps": {
-   "breadthV1&lean": 324,
+   "breadthV1&lean": 340,
    "breadthV1&depth": 49,
    "breadthV1&globalAlias": 254,
    "lean&depth": 28
@@ -169,15 +169,15 @@
    },
    "parts": {
     "leanDossier": {
-     "value": 93,
+     "value": 109,
      "denominator": 212,
-     "percent": 43.8679,
+     "percent": 51.4151,
      "definition": "queued needs-dossier labels that now have their own lean dossier (queue item done)"
     },
     "breadthCoveredNoLeanDossier": {
-     "value": 119,
+     "value": 103,
      "denominator": 212,
-     "percent": 56.1321,
+     "percent": 48.5849,
      "definition": "queued needs-dossier labels already counted in any coverage through breadth v1 (baseline or admitted record), still without their own lean dossier: counted as covered, still queued"
     },
     "otherCoverageNoDossier": {
@@ -193,7 +193,7 @@
      "definition": "queued needs-dossier labels with no coverage of any kind (equals Global: needsDossierUncovered when every queued label is on the branch)"
     }
    },
-   "reading": "queued 212 = 93 with a lean dossier + 119 already counted via breadth (no lean dossier yet) + 0 covered by another kind + 0 uncovered; the parts are mutually exclusive and sum to the queue"
+   "reading": "queued 212 = 109 with a lean dossier + 103 already counted via breadth (no lean dossier yet) + 0 covered by another kind + 0 uncovered; the parts are mutually exclusive and sum to the queue"
   }
  },
  "target": {
@@ -434,25 +434,25 @@
  },
  "deltas": {
   "last24h": {
-   "from": "2026-12-28T16:56:05Z",
-   "to": "2026-12-29T16:56:05Z",
+   "from": "2026-12-28T17:26:56Z",
+   "to": "2026-12-29T17:26:56Z",
    "definition": "figure at the latest ledger timestamp minus the figure as it stood 24 h earlier (the last ledger at or before then); relative to ledger time, never the wall clock",
-   "anyCoverage": 266,
-   "anyCoverageInScope": 266,
+   "anyCoverage": 265,
+   "anyCoverageInScope": 265,
    "breadthV1": 0,
-   "lean": 91,
+   "lean": 103,
    "depth": 0,
    "noTaskAlias": 0,
    "globalAlias": 259
   },
   "last7d": {
-   "from": "2026-12-22T16:56:05Z",
-   "to": "2026-12-29T16:56:05Z",
+   "from": "2026-12-22T17:26:56Z",
+   "to": "2026-12-29T17:26:56Z",
    "definition": "figure at the latest ledger timestamp minus the figure as it stood 168 h earlier (the last ledger at or before then); relative to ledger time, never the wall clock",
    "anyCoverage": 273,
    "anyCoverageInScope": 273,
    "breadthV1": 16,
-   "lean": 93,
+   "lean": 109,
    "depth": 28,
    "noTaskAlias": 0,
    "globalAlias": 520
@@ -460,7 +460,7 @@
  },
  "history": {
   "definition": "one point before the first ledger (baseline records only) and one after each ledger in ledgers/MANIFEST.json order, stamped with the ledger's own timestampUtc (normalised to UTC); figures as defined above",
-  "points": 925,
+  "points": 933,
   "daily": [
    {
     "timestampUtc": "2026-12-07T23:59:40Z",
@@ -661,15 +661,15 @@
     "lastLedger": "CL-LEAN-20261228-A649-r1.json"
    },
    {
-    "timestampUtc": "2026-12-29T16:56:05Z",
+    "timestampUtc": "2026-12-29T17:26:56Z",
     "anyCoverage": 1731,
     "anyCoverageInScope": 1731,
     "breadthV1": 721,
-    "lean": 994,
+    "lean": 1010,
     "depth": 49,
     "noTaskAlias": 74,
     "globalAlias": 520,
-    "lastLedger": "CL-LEAN-20261229-A899-r1.json"
+    "lastLedger": "CL-LEAN-20261229-A907-r1.json"
    }
   ],
   "series": [
@@ -10847,6 +10847,94 @@
     "depth": 49,
     "noTaskAlias": 74,
     "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A900-r1.json",
+    "timestampUtc": "2026-12-29T17:26:55Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 996,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A901-r1.json",
+    "timestampUtc": "2026-12-29T17:26:55Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 998,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A902-r1.json",
+    "timestampUtc": "2026-12-29T17:26:55Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 1000,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A903-r1.json",
+    "timestampUtc": "2026-12-29T17:26:56Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 1002,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A904-r1.json",
+    "timestampUtc": "2026-12-29T17:26:56Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 1004,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A905-r1.json",
+    "timestampUtc": "2026-12-29T17:26:56Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 1006,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A906-r1.json",
+    "timestampUtc": "2026-12-29T17:26:56Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 1008,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
+   },
+   {
+    "file": "CL-LEAN-20261229-A907-r1.json",
+    "timestampUtc": "2026-12-29T17:26:56Z",
+    "anyCoverage": 1731,
+    "anyCoverageInScope": 1731,
+    "breadthV1": 721,
+    "lean": 1010,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 520
    }
   ]
  },
@@ -11002,10 +11090,10 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 86,
+     "recordsAuthored": 102,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 90
+     "last7d": 106
     },
     "Claude-r1": {
      "ledgersRecorded": 150,
@@ -11018,15 +11106,15 @@
      "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 53,
-     "last7d": 122
+     "reviews": 57,
+     "last7d": 126
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 160,
-     "last7d": 178
+     "reviews": 172,
+     "last7d": 190
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
@@ -11036,11 +11124,11 @@
      "last7d": 7
     },
     "Claude-w2": {
-     "ledgersRecorded": 11,
+     "ledgersRecorded": 19,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 12,
-     "last7d": 23
+     "last7d": 31
     },
     "Claude-w3": {
      "ledgersRecorded": 6,
@@ -12575,20 +12663,20 @@
    ]
   },
   "queue": {
-   "units": 369,
-   "ready": 368,
+   "units": 361,
+   "ready": 360,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 549,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 6,
    "next": [
     "G042-LEAN-RECORD",
     "G045-LEAN-RECORD",
-    "G049-LEAN-RECORD",
-    "G056-LEAN-RECORD",
-    "G058-LEAN-RECORD"
+    "G067-LEAN-RECORD",
+    "G068-LEAN-RECORD",
+    "G001-LEAN-REVIEW-R2"
    ]
   }
  },

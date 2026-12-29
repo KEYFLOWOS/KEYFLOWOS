@@ -131,10 +131,10 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 86,
+     "recordsAuthored": 102,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 90
+     "last7d": 106
     },
     "Claude-r1": {
      "ledgersRecorded": 150,
@@ -147,15 +147,15 @@
      "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 53,
-     "last7d": 122
+     "reviews": 57,
+     "last7d": 126
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 160,
-     "last7d": 178
+     "reviews": 172,
+     "last7d": 190
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
@@ -165,11 +165,11 @@
      "last7d": 7
     },
     "Claude-w2": {
-     "ledgersRecorded": 11,
+     "ledgersRecorded": 19,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 12,
-     "last7d": 23
+     "last7d": 31
     },
     "Claude-w3": {
      "ledgersRecorded": 6,
@@ -1704,20 +1704,20 @@
    ]
   },
   "queue": {
-   "units": 369,
-   "ready": 368,
+   "units": 361,
+   "ready": 360,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 549,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 6,
    "next": [
     "G042-LEAN-RECORD",
     "G045-LEAN-RECORD",
-    "G049-LEAN-RECORD",
-    "G056-LEAN-RECORD",
-    "G058-LEAN-RECORD"
+    "G067-LEAN-RECORD",
+    "G068-LEAN-RECORD",
+    "G001-LEAN-REVIEW-R2"
    ]
   }
  },
@@ -3489,7 +3489,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 13.29,
+    "measured": 15.57,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3580,8 +3580,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 11.961,
-    "measured": 13.29,
+    "suggested": 14.013,
+    "measured": 15.57,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -4959,12 +4959,12 @@
    "review",
    "record"
   ],
-  "certificates": 1915,
+  "certificates": 1931,
   "supersedingRevisions": 921,
   "reviews": 2584,
   "holdReviews": 352,
   "passReviews": 2217,
-  "holdsPerCertificate": 0.184,
+  "holdsPerCertificate": 0.182,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -4976,7 +4976,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 81
+   "2026-12-29": 97
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1365,
