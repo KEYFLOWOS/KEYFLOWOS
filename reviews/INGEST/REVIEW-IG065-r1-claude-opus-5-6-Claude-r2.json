@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG065-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG065",
+ "record": {
+  "file": "scope/ingest/IG065.json",
+  "sha256": "a53b88f1cbce985dd12c78e5ab77d6fc0f11c461e6effd002d73947e3fe64ab2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1f32a2e770b19789",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "51-4033.00 opened: 5 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. Exact title under 51-4033.00 and 51-9071.00. Only one other non-residual code, so this is not MULTI, and the record does not claim it is; hand against machine work is a fair reason for a dossier."
+  },
+  {
+   "id": "PW-DISC-1f46257ab0b393bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1242.00 opened: 4 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. No task of 15-1242.00 names backup, recovery or availability: checked."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
