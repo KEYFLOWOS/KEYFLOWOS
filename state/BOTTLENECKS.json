@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T02:40:24Z",
+  "asOf": "2026-12-29T02:40:32Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -131,31 +131,52 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 8,
+     "recordsAuthored": 13,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 12
+     "last7d": 17
+    },
+    "Claude-r1": {
+     "ledgersRecorded": 0,
+     "recordsAuthored": 0,
+     "attacks": 0,
+     "reviews": 1,
+     "last7d": 1
+    },
+    "Claude-r2": {
+     "ledgersRecorded": 10,
+     "recordsAuthored": 0,
+     "attacks": 0,
+     "reviews": 0,
+     "last7d": 10
+    },
+    "Claude-r3": {
+     "ledgersRecorded": 0,
+     "recordsAuthored": 0,
+     "attacks": 0,
+     "reviews": 5,
+     "last7d": 5
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
-     "recordsAuthored": 2,
+     "recordsAuthored": 3,
      "attacks": 0,
      "reviews": 0,
-     "last7d": 4
+     "last7d": 5
     },
     "Claude-w2": {
      "ledgersRecorded": 3,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 2,
-     "last7d": 5
+     "reviews": 6,
+     "last7d": 9
     },
     "Claude-w3": {
      "ledgersRecorded": 1,
      "recordsAuthored": 2,
      "attacks": 0,
-     "reviews": 6,
-     "last7d": 9
+     "reviews": 9,
+     "last7d": 12
     },
     "UNREGISTERED (pre-LC-D72 history)": {
      "ledgersRecorded": 0,
@@ -1682,20 +1703,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 613,
-   "ready": 612,
+   "units": 603,
+   "ready": 602,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 631,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 220,
+   "openBatches": 210,
    "next": [
-    "G013-LEAN-RECORD",
     "G003-LEAN-RECORD",
-    "G004-LEAN-RECORD",
     "G005-LEAN-RECORD",
-    "G008-LEAN-RECORD"
+    "G010-LEAN-RECORD",
+    "G014-LEAN-RECORD",
+    "G015-LEAN-RECORD"
    ]
   }
  },
@@ -3467,7 +3488,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 8.14,
+    "measured": 2.57,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3507,7 +3528,7 @@
     "direction": "max",
     "bound": 3,
     "target": 0,
-    "measured": 1.67,
+    "measured": 1.64,
     "ownerWave": "W4: hermetic prepush (TIER_2, owner)",
     "enforcement": "REPORT_ONLY"
    }
@@ -3558,8 +3579,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 7.326,
-    "measured": 8.14,
+    "suggested": 2.313,
+    "measured": 2.57,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -3586,8 +3607,8 @@
    {
     "metric": "test_hermeticity_fixes_per_week",
     "current": 3,
-    "suggested": 1.837,
-    "measured": 1.67,
+    "suggested": 1.804,
+    "measured": 1.64,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    }
   ],
@@ -4937,7 +4958,7 @@
    "review",
    "record"
   ],
-  "certificates": 1834,
+  "certificates": 1840,
   "supersedingRevisions": 921,
   "reviews": 2486,
   "holdReviews": 345,
@@ -4953,7 +4974,8 @@
    "2026-12-18": 158,
    "2026-12-21": 239,
    "2026-12-22": 129,
-   "2026-12-28": 12
+   "2026-12-28": 12,
+   "2026-12-29": 6
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1328,
@@ -5026,6 +5048,55 @@
     "kind": "globalAliasCovered",
     "map": "scope/CL-GLOBAL-ALIASES-D69-r5.json",
     "entries": 261
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A653-r1.json",
+    "ts": "2026-12-29T02:35:42Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG009.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A654-r1.json",
+    "ts": "2026-12-29T02:35:42Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG006.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A655-r1.json",
+    "ts": "2026-12-29T02:35:42Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG010.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A656-r1.json",
+    "ts": "2026-12-29T02:35:42Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG007.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A657-r2.json",
+    "ts": "2026-12-29T02:40:32Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG123.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A658-r1.json",
+    "ts": "2026-12-29T02:35:42Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG004.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A659-r1.json",
+    "ts": "2026-12-29T02:35:42Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG013.json",
+    "entries": 1
    }
   ]
  },

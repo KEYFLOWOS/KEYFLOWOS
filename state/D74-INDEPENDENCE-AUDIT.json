@@ -9,9 +9,7 @@
   "ingestVoidReviews": 398,
   "ingestRepairsByAuthor": 38,
   "ingestRecordsKeptAuthored": 360,
-  "batchesAffected": [
-   "G013"
-  ],
+  "batchesAffected": [],
   "leasesHeldByIneligible": [],
   "leanBatchesChecked": {
    "G001": "independent",
@@ -43,13 +41,10 @@
    "D310",
    "D311",
    "D312",
-   "D313"
+   "D313",
+   "G013"
   ],
-  "leanVoidReviews": [
-   "reviews/LEAN/REVIEW-PW-DISC-5a8cd4e2daa52e61-G013-claude-opus-5-6.json",
-   "reviews/LEAN/REVIEW-PW-DISC-6b0061928be01e88-G013-claude-opus-5-6.json",
-   "reviews/LEAN/REVIEW-PW-DISC-6b0061928be01e88-G013r2-claude-opus-5-6.json"
-  ]
+  "leanVoidReviews": []
  },
  "ingest": [
   {
@@ -148,7 +143,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG004-INGEST-RECORD",
     "IL004-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -198,9 +192,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG006-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -224,7 +216,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG007-INGEST-RECORD",
     "IL007-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -275,7 +266,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG009-INGEST-RECORD",
     "IL009-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -301,7 +291,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG010-INGEST-RECORD",
     "IL010-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -379,7 +368,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG013-INGEST-RECORD",
     "IL013-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -3243,9 +3231,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG123-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -9471,72 +9457,7 @@
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   }
  ],
- "batches": [
-  {
-   "batch": "G013",
-   "conflicts": [
-    {
-     "worker": "Claude-Gauss",
-     "roles": [
-      "AUTHOR",
-      "REVIEW"
-     ],
-     "sessions": [
-      "session_017o9EBfcDqyJSyU383iT3Ka/repair-G013",
-      "session_017o9EBfcDqyJSyU383iT3Ka/review-G013"
-     ],
-     "incompatible": [
-      "AUTHOR+REVIEW"
-     ]
-    }
-   ],
-   "unitsNow": [
-    "G013-LEAN-RECORD"
-   ],
-   "voidReviews": [
-    {
-     "file": "reviews/LEAN/REVIEW-PW-DISC-5a8cd4e2daa52e61-G013-claude-opus-5-6.json",
-     "session": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
-     "worker": "Claude-Gauss",
-     "result": "PASS",
-     "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka (author/repair session session_017o9EBfcDqyJSyU383iT3Ka/repair-G013)"
-    },
-    {
-     "file": "reviews/LEAN/REVIEW-PW-DISC-6b0061928be01e88-G013-claude-opus-5-6.json",
-     "session": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
-     "worker": "Claude-Gauss",
-     "result": "HOLD",
-     "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka (author/repair session session_017o9EBfcDqyJSyU383iT3Ka/repair-G013)"
-    },
-    {
-     "file": "reviews/LEAN/REVIEW-PW-DISC-6b0061928be01e88-G013r2-claude-opus-5-6.json",
-     "session": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
-     "worker": "Claude-Gauss",
-     "result": "PASS",
-     "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka (author/repair session session_017o9EBfcDqyJSyU383iT3Ka/repair-G013)"
-    }
-   ],
-   "voidLeaseHolds": [
-    {
-     "lease": "leases/G013-LEAN-REVIEW-R1.json",
-     "session": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
-     "worker": "Claude-Gauss",
-     "role": "REVIEW",
-     "end": "DONE",
-     "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka (author/repair session session_017o9EBfcDqyJSyU383iT3Ka/repair-G013)"
-    },
-    {
-     "lease": "leases/G013-LEAN-REVIEW-R2.json",
-     "session": "session_017o9EBfcDqyJSyU383iT3Ka/review-G013",
-     "worker": "Claude-Gauss",
-     "role": "REVIEW",
-     "end": "DONE",
-     "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka (author/repair session session_017o9EBfcDqyJSyU383iT3Ka/repair-G013)"
-    }
-   ],
-   "action": "the role held against an earlier role of the same worker is void: a review counts only from a worker independent of every author and repair session, and a re-check whose round-1 reviewer also repaired the batch goes to another independent worker (LC-D74c)"
-  }
- ],
+ "batches": [],
  "leases": [],
  "leanChecked": [
   {
@@ -9567,9 +9488,7 @@
   {
    "batch": "G004",
    "status": "independent",
-   "unitsNow": [
-    "G004-LEAN-RECORD"
-   ],
+   "unitsNow": [],
    "voidReviews": [],
    "voidLeaseHolds": []
   },
@@ -9599,9 +9518,7 @@
   {
    "batch": "G008",
    "status": "independent",
-   "unitsNow": [
-    "G008-LEAN-RECORD"
-   ],
+   "unitsNow": [],
    "voidReviews": [],
    "voidLeaseHolds": []
   },
@@ -9638,9 +9555,7 @@
   {
    "batch": "G013",
    "status": "AFFECTED",
-   "unitsNow": [
-    "G013-LEAN-RECORD"
-   ],
+   "unitsNow": [],
    "voidReviews": [
     {
      "file": "reviews/LEAN/REVIEW-PW-DISC-5a8cd4e2daa52e61-G013-claude-opus-5-6.json",
@@ -10025,6 +9940,26 @@
      ],
      "incompatible": [
       "ATTACK+REVIEW"
+     ]
+    }
+   ],
+   "status": "finished before LC-D74 (no open unit); its ledgers are in the pinned pre-D74 MANIFEST prefix and stay valid (LC-D74d: no past ledger or record is invalidated)"
+  },
+  {
+   "batch": "G013",
+   "conflicts": [
+    {
+     "worker": "Claude-Gauss",
+     "roles": [
+      "AUTHOR",
+      "REVIEW"
+     ],
+     "sessions": [
+      "session_017o9EBfcDqyJSyU383iT3Ka/repair-G013",
+      "session_017o9EBfcDqyJSyU383iT3Ka/review-G013"
+     ],
+     "incompatible": [
+      "AUTHOR+REVIEW"
      ]
     }
    ],
