@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG173-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG173",
+ "record": {
+  "file": "scope/ingest/IG173.json",
+  "sha256": "4251786dc4adad447e9cacca7555ee2b54899039ce651d88c9b0a23f0dc63f0c",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-af8e65a10138083a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Rocket propulsion engineer -> 17-2011.00 (narrower, NEEDS_DOSSIER). Agree. 'Propulsion Engineer' is listed only under 17-2011.00, whose description names missiles and spacecraft; none of its 14 tasks names engines, fuel or thrust. NEEDS_DOSSIER is defensible and the code is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b01510af5f34e18a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Solutions architect -> 15-1299.08 (exact, NEEDS_DOSSIER). Agree. The exact title is under five non-residual codes, the LC-D69 MULTI case, so an alias is refused; 15-1299.08 is the best single anchor by its description and tasks. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
