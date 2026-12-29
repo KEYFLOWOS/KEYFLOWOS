@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG167-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG167",
+ "record": {
+  "file": "scope/ingest/IG167.json",
+  "sha256": "21784fff3637c30b35162ecace72640199e63d4b9c8949505a25dad2f12b6bed",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ad07cbfef7058e9d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Sales representative -> 41-4012.00 (exact, NEEDS_DOSSIER). Agree. The title is under many non-residual codes, the LC-D69 MULTI case, so an alias is refused; 41-4012.00 carries the title in its own name and is the least specialised. NEEDS_DOSSIER is right. Checked line by line: 5 of 5 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-ad6db6b8d6d9e58b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Public expenditure auditor -> 13-2011.00 (narrower, NEEDS_DOSSIER). Agree. No public-expenditure title exists; 13-2011.00 holds the audit tasks, and none of its 30 names public money, votes or value for money, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Sales representative: the evidence counts nine codes; job_titles.csv lists the bare title, with or without '(Sales Rep)', under eight (41-2031.00, 41-3021.00, 41-3031.00, 41-3091.00, 41-4011.00, 41-4011.07, 41-4012.00, 41-9091.00). The MULTI conclusion is unaffected.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
