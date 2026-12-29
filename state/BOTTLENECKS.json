@@ -1666,16 +1666,16 @@
    "ready": 357,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 535,
+   "remainingLabels": 533,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 10,
+   "openBatches": 11,
    "next": [
     "G068-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
     "G022-LEAN-REVIEW-R1",
-    "G038-LEAN-REVIEW-R1",
-    "G044-LEAN-REVIEW-R1"
+    "G032-LEAN-REVIEW-R1",
+    "G038-LEAN-REVIEW-R1"
    ]
   }
  },

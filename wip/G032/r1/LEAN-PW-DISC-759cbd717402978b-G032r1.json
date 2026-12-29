@@ -1,0 +1,512 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G032r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G032",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-759cbd717402978b",
+ "title": "Payment operations analyst",
+ "globalLabel": {
+  "id": "PW-DISC-759cbd717402978b",
+  "title": "Payment operations analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2583 (canonicalCandidate 43-3031.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-3031.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "83.2",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1299"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 43-3031.00 (L001c1, ledger CL-LEAN-20261217-A302-r1), 13-2071.00 (L098c1, CL-LEAN-20261216-A248-r1), 43-4051.00 (L005), 13-2099.04 (L215c1), 13-1111.00 (L048c3, CL-LEAN-20261217-A293-r1) and 13-1081.02 (L191c2, CL-LEAN-20261217-A296-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:648. The 28 tasks of 43-3031.00 are task_statements.csv:12532-12559. O*NET lists no title spelled Payment Operations Analyst or Payments Analyst. Near titles: \"Payment Processor\" (43-3031.00, job_titles.csv:23898), \"Reconciliation Analyst\" (43-3031.00, job_titles.csv:23904), \"Reconciliation Clerk\" (43-3031.00, job_titles.csv:23905).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One web search was run for the payment operations title. It returned a list of job advertisements from payment companies and from businesses that take payments; their summaries name reconciliation, payouts, chargebacks, returns and exceptions. Only the search result page was seen, no advertisement was opened, and no page is a source for a duty here. No web page was tried for the funeral title."
+ },
+ "scopeStatement": "Reading chosen: a person in the finance team of a business that takes and makes many card, online and bank payments, who matches what the providers paid in to the sales and the bank, finds out why a payment failed, doubled or is disputed, gets it put right, and reports what keeps going wrong. The other reading is the same kind of work inside a bank or payment company, on its clients' payments. It is not used, because it is already a label of its own: Payments operations specialist (PW-DISC-e12de220d4ee6ec9, scope/ingest/IG288.json, same anchor, dossier needed), described there as a bank's or payment firm's own flow of payments, with cut-off times, repair of rejected payments and stops for sanctions. If the queue owner means that reading here, the two labels are close to duplicates and should be settled together. Different from the bookkeeping clerk of the anchor: that clerk records all the money and keeps the books; this analyst works on payments that did not go as they should, and keeps no full set of books. Compared with Cash management specialist (PW-DISC-5df5a972128e915d, wip/G056): a bank officer who sells and sets up services for client companies. Other near labels: Bank reconciliation officer (PW-DISC-6da23db71e49bae1) and Accounts payable clerk (PW-DISC-9b0ab4d7fcf47972), both aliases of the anchor; Settlement officer (PW-DISC-d6940003635e5087, IG257), Trade settlement analyst (PW-DISC-d2e9e6f76f47ffcc, IG249), Treasury analyst (PW-DISC-ff32dc423222da26, IG357), Remittance agent (PW-DISC-689823f1d9f1ade5, wip/G034) and Digital payments integration engineer (PW-DISC-1b1ac888e1b969d1, IG054). None is this job. The queue's anchor is kept; it holds the matching and checking, and no O*NET code holds the exceptions. The reading is author judgement.",
+ "coreDuties": [
+  {
+   "id": "2503",
+   "duty": "Reconcile records of bank transactions.",
+   "taskType": "Supplemental",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:12549",
+    "task_ratings.csv:109809"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "2496",
+   "duty": "Reconcile or note and report discrepancies found in records.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12539",
+    "task_ratings.csv:109719"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "2486",
+   "duty": "Check figures, postings, and documents for correct entry, mathematical accuracy, and proper codes.",
+   "taskType": "Core",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:12533",
+    "task_ratings.csv:109665"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "2494",
+   "duty": "Access computerized financial information to answer general questions as well as those related to specific accounts.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12541",
+    "task_ratings.csv:109737"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "2493",
+   "duty": "Code documents according to company procedures.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:12537",
+    "task_ratings.csv:109701"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "2505",
+   "duty": "Monitor status of loans and accounts to ensure that payments are up to date.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12548",
+    "task_ratings.csv:109800"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "2492",
+   "duty": "Compile statistical, financial, accounting, or auditing reports and tables pertaining to such matters as cash receipts, expenditures, accounts payable and receivable, and profits and losses.",
+   "taskType": "Supplemental",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:12558",
+    "task_ratings.csv:109890"
+   ],
+   "anchor": "43-3031.00"
+  },
+  {
+   "id": "L-18954",
+   "duty": "Investigate missing checks, payment histories, held funds, returned checks, or other related issues to resolve client or creditor problems.",
+   "taskType": "Supplemental",
+   "importance": 3.0,
+   "rows": [
+    "task_statements.csv:2095",
+    "task_ratings.csv:17730"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2071.00 Credit Counselors, task 18954, statement copied exactly (task_statements.csv:2095; importance and type are that occupation's). For this title: finding out what happened to a payment that failed, was taken twice, was held by the provider, or that a customer says was made. The O*NET task is a credit counselor's; here the payments are those the business takes and makes"
+  },
+  {
+   "id": "L-2579",
+   "duty": "Resolve customers' service or billing complaints by performing activities such as exchanging merchandise, refunding money, or adjusting bills.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12724",
+    "task_ratings.csv:111339"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4051.00 Customer Service Representatives, task 2579, statement copied exactly (task_statements.csv:12724; importance and type are that occupation's). For this title: putting a wrong charge right: a refund, a credit or a corrected bill once the cause is known. The O*NET task is a customer service representative's; the analyst does the money side of it"
+  },
+  {
+   "id": "L-16057",
+   "duty": "Analyze financial data to detect irregularities in areas such as billing trends, financial relationships, and regulatory compliance procedures.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:2185",
+    "task_ratings.csv:18423"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2099.04 Fraud Examiners, Investigators and Analysts, task 16057, statement copied exactly (task_statements.csv:2185; importance and type are that occupation's). For this title: looking for patterns in payments that should not be there: one provider failing more than usual, repeated charges, refunds that do not add up. The O*NET task is a fraud examiner's; here only the billing and payment part is used"
+  },
+  {
+   "id": "L-7282",
+   "duty": "Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:1636",
+    "task_ratings.csv:14103"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1111.00 Management Analysts, task 7282, statement copied exactly (task_statements.csv:1636; importance and type are that occupation's). For this title: writing up why exceptions keep happening and what should change. The O*NET task is a management analyst's"
+  },
+  {
+   "id": "L-15884",
+   "duty": "Develop or maintain payment systems to ensure accuracy of vendor payments.",
+   "taskType": "Supplemental",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:1606",
+    "task_ratings.csv:13833"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.02 Logistics Analysts, task 15884, statement copied exactly (task_statements.csv:1606; importance and type are that occupation's). For this title: keeping the way suppliers are paid free of double, late and wrong payments. The O*NET task is a logistics analyst's; here it covers every supplier payment"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 7 of the anchor's 28 tasks, those about matching, checking, coding, watching and reporting payments. Left out as the bookkeeper's or cashier's: the other 21, among them the journals and ledgers (2490, 2489, 2506, 2504, 2487), cash and deposits (2500, 2499), making payments and bills (2501, 2491), payroll (18561), tax forms (2510), budgets (2507), stock (2511), purchase orders (2514, 2509) and office machines (2495). 2488 (comply with policies) is a condition of the work, not a duty of its own. Label-specific: five tasks copied exactly from five other O*NET codes. Not listed, because they overlap: 43-3021.00 task 23243 (resolve discrepancies in accounting records) with 2496, and 13-2099.04 task 16054 (logs of fraudulent activity), a fraud examiner's.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26931"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:26921"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "SAP software",
+   "row": "software_skills.csv:26973"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Accounts receivable software",
+   "row": "software_skills.csv:26863"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Accounts payable software",
+   "row": "software_skills.csv:26862"
+  },
+  {
+   "category": "Accounting software",
+   "example": "General ledger software",
+   "row": "software_skills.csv:26908"
+  },
+  {
+   "category": "Data base reporting software",
+   "example": "SAP Crystal Reports",
+   "row": "software_skills.csv:26972"
+  },
+  {
+   "category": "Transaction server software",
+   "example": "Tumbleweed SecureTransport",
+   "row": "software_skills.csv:26977"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26935"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:26895"
+  }
+ ],
+ "toolsNote": "Ten of the software rows O*NET lists for 43-3031.00. The payment providers' own dashboards and reports, which this job uses every day, are not in that list (author judgement).",
+ "records": [
+  {
+   "name": "Payout match",
+   "fields": [
+    "provider",
+    "payout date and reference",
+    "sales in it",
+    "refunds and disputes taken off",
+    "fees",
+    "amount paid",
+    "bank line",
+    "difference"
+   ],
+   "basis": "task 2503; product: a bank line matched to one ledger entry; no payout"
+  },
+  {
+   "name": "Exception case",
+   "fields": [
+    "payment and invoice",
+    "type (failed, double, missing, held, disputed)",
+    "amount and currency",
+    "found on and by",
+    "owner",
+    "evidence",
+    "date due to the provider",
+    "result and date"
+   ],
+   "basis": "tasks 18954, 2496; product: none; a note on the contact"
+  },
+  {
+   "name": "Refund or credit",
+   "fields": [
+    "original payment",
+    "amount",
+    "reason",
+    "asked by",
+    "agreed by",
+    "date paid back"
+   ],
+   "basis": "task 2579; product: a whole refund, or a credit note with a reason"
+  },
+  {
+   "name": "Payment report",
+   "fields": [
+    "period",
+    "payments by provider and status",
+    "failure and refund rate",
+    "fees",
+    "open exceptions by age"
+   ],
+   "basis": "tasks 2492, 16057; product: Reports on cash and collections only"
+  },
+  {
+   "name": "Change proposal",
+   "fields": [
+    "what keeps going wrong",
+    "count and cost",
+    "cause",
+    "change asked for",
+    "agreed by",
+    "result"
+   ],
+   "basis": "task 7282; product: a generated document with a status"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the day's payments from each provider and the bank statement",
+   "duty": "2494"
+  },
+  {
+   "step": "Match payouts and transfers to sales and bills",
+   "duty": "2503",
+   "decision": {
+    "question": "Does the amount in the bank agree with the sales less fees and refunds?",
+    "branches": [
+     "yes: mark it matched",
+     "no, the provider has not paid out yet: leave it open with its due date",
+     "no, and nothing explains it: open an exception"
+    ]
+   }
+  },
+  {
+   "step": "List and code the exceptions",
+   "duty": "2493"
+  },
+  {
+   "step": "Find out what happened to each one",
+   "duty": "L-18954",
+   "decision": {
+    "question": "Whose error is it?",
+    "branches": [
+     "ours: put it right",
+     "the provider or bank: raise it with them and note the reference",
+     "the customer disputes it: gather evidence before the date due",
+     "it looks like fraud: stop and pass it to the finance manager"
+    ]
+   }
+  },
+  {
+   "step": "Refund, credit or correct the bill",
+   "duty": "L-2579",
+   "decision": {
+    "question": "Is the refund within what the analyst may do alone?",
+    "branches": [
+     "yes: do it and tell the customer",
+     "no: ask the finance manager first"
+    ]
+   }
+  },
+  {
+   "step": "Check what is still open and how old it is",
+   "duty": "2505"
+  },
+  {
+   "step": "Report the figures and look for patterns",
+   "duty": "L-16057"
+  },
+  {
+   "step": "Propose a change that stops the cause",
+   "duty": "L-7282"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In a small business the owner or bookkeeper does these steps once a week or at month end.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: time limits for disputing a card or bank payment, rules on refunds, on reporting suspicious payments, on keeping payment records and on card data were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "2503",
+   "status": "partial",
+   "product": "Money > Reconcile bank (apps/web/src/lib/nav-config.ts:253) takes a bank statement file at revenue write (apps/web/src/app/app/finance/reconciliation/page.tsx:138; apps/server/src/modules/finance/finance.controller.ts:948), matches lines by itself (apps/web/src/app/app/finance/reconciliation/page.tsx:162; apps/server/src/modules/finance/finance.controller.ts:1060) or by hand (apps/web/src/app/app/finance/reconciliation/page.tsx:171; apps/server/src/modules/finance/finance.controller.ts:1077), and keeps a reconciliation that is completed with its difference (apps/web/src/app/app/finance/reconciliation/page.tsx:618; apps/server/src/modules/finance/finance.controller.ts:1128; apps/web/src/app/app/finance/reconciliation/page.tsx:669). Not held: a provider's payout. One bank line can be matched to one ledger entry only (apps/server/src/modules/finance/bank-matching.service.ts:234), with the same amount (apps/server/src/modules/finance/bank-matching.service.ts:235) and a date within 3 days (apps/server/src/modules/finance/bank-matching.service.ts:16), but a card provider pays many sales in one sum less its fee. The payment record has a fee field (packages/db/prisma/schema.prisma:3724) that posting reads (apps/server/src/modules/finance/revenue-posting.service.ts:389; apps/server/src/modules/finance/revenue-posting.service.ts:390); no code found fills it, so the ledger shows the full sale and the bank shows less. The difference must be put in by hand with a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257)",
+   "followUp": "New draft FU-ATLAS-PAYOUT-SETTLEMENT (followups-G032.json); planned MD-PAY-METHOD-REGISTRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:16810, todo), which gives a payment method its settlement account and fee rule but no payout matching. Referenced."
+  },
+  {
+   "duty": "2496",
+   "status": "partial",
+   "product": "lines that match nothing stay in the list, and the reconciliation report shows and exports them (apps/web/src/app/app/finance/reconciliation/page.tsx:706; apps/server/src/modules/finance/finance.controller.ts:1172). The same page flags lines on one day with the same amount and text as possible doubles (apps/web/src/app/app/finance/reconciliation/reconciliation-anomaly-panel.tsx:272). A line can be set aside as ignored (apps/web/src/app/app/finance/reconciliation/page.tsx:183). Not held: why a line does not match, who is looking into it and by when; and the Payments page has no export",
+   "followUp": "New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json); L032 draft FU-ATLAS-BOOKS-QUERY (a question raised on a ledger record). Referenced."
+  },
+  {
+   "duty": "2486",
+   "status": "partial",
+   "product": "each provider payment is shown with its amount, status and, where known, its invoice (apps/web/src/lib/nav-config.ts:242; apps/web/src/app/app/payments/page.tsx:104; apps/server/src/modules/payments/payments-ops.controller.ts:91; apps/web/src/app/app/payments/page.tsx:607; apps/web/src/app/app/payments/page.tsx:623), and the invoice page keeps the payments recorded on it with method and reference (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029). The automatic bank match compares amount, date and reference (apps/server/src/modules/finance/bank-matching.service.ts:235; apps/server/src/modules/finance/bank-matching.service.ts:16). Not held: a mark that a payment was checked, and by whom. The page also misleads the checker twice: when a provider cannot be read the error is dropped and an empty list is returned (apps/server/src/modules/payments/payments-ops.service.ts:107), so the page can say there are no transactions (apps/web/src/app/app/payments/page.tsx:577); and its TTD total adds only the rows loaded, at most 50, and takes no refund off (apps/web/src/app/app/payments/page.tsx:357)",
+   "followUp": "New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json), its second part. Referenced."
+  },
+  {
+   "duty": "2494",
+   "status": "partial",
+   "product": "a question about one payment is answered from the Payments page, which can be searched (apps/web/src/app/app/payments/page.tsx:104; apps/server/src/modules/payments/payments-ops.controller.ts:91), the invoice with its payments (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336) and the general ledger under Money. The answer can go by email: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: the question itself, and any view of a payment's steps at the provider after it left KEYFLOW. The certified anchor does not rate this task",
+   "followUp": "New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "2493",
+   "status": "partial",
+   "product": "bank rules give a statement line its account by the text on it, at revenue write (apps/web/src/lib/nav-config.ts:261; apps/web/src/app/app/finance/bank-rules/page.tsx:83; apps/web/src/app/app/finance/bank-rules/page.tsx:154). Not held: a reason code on an exception, such as provider decline, bank return, duplicate or customer dispute",
+   "followUp": "New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json). Referenced."
+  },
+  {
+   "duty": "2505",
+   "status": "partial",
+   "product": "what customers owe and what is owed to suppliers are shown by age on Reports (apps/web/src/app/app/reports/components/report-types.ts:22; apps/web/src/app/app/reports/components/report-types.ts:23; apps/web/src/lib/nav-config.ts:250), average days to pay beside them (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:39). The Payments page lists payments that customers say they made, to be confirmed or left open (apps/web/src/app/app/payments/page.tsx:191; apps/server/src/modules/commerce/commerce.controller.ts:2273; apps/server/src/modules/commerce/commerce.controller.ts:2280). Not held: payments the provider has taken but not yet paid out, with the date they are due in the bank. Loans are outside this job",
+   "followUp": "New draft FU-ATLAS-PAYOUT-SETTLEMENT (followups-G032.json). Referenced."
+  },
+  {
+   "duty": "2492",
+   "status": "partial",
+   "product": "Reports works out cash in and out by account (apps/web/src/app/app/reports/components/report-types.ts:20) and collected against expected (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:41), at revenue and analytics read (apps/web/src/lib/nav-config.ts:250). Not held: a report of payments by provider and status, failure rate, refund rate, provider fees, or the age of open exceptions. The certified anchor does not rate this task",
+   "followUp": "New draft FU-ATLAS-PAYOUT-SETTLEMENT (followups-G032.json); New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json). Referenced."
+  },
+  {
+   "duty": "L-18954",
+   "status": "missing",
+   "product": "finding the cause means reading the provider's record, the bank's and the customer's account of it and judging between them. Around it only: the Payments page shows the status and a link to the provider's own page (apps/web/src/app/app/payments/page.tsx:623), and the outcome can be typed as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: the case itself, with type, amount, evidence, date due to the provider and result. A search of the web app, the shared code, the schema and the server modules for chargeback finds nothing, and no table is named for a payout, a settlement or a dispute. The certified 13-2071.00 does not rate this task",
+   "followUp": "New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json). Referenced."
+  },
+  {
+   "duty": "L-2579",
+   "status": "partial",
+   "product": "a payment recorded by hand is refunded whole from the Payments page at revenue write (apps/web/src/app/app/payments/page.tsx:333; apps/server/src/modules/commerce/commerce.controller.ts:2233); a Stripe or PayPal charge is refunded there through the provider (apps/server/src/modules/payments/payments-ops.controller.ts:156), and WiPay is not (apps/server/src/modules/payments/payments-ops.service.ts:66). A bill is adjusted with a credit note that names the invoice, an amount and a reason (apps/web/src/lib/nav-config.ts:262; apps/web/src/app/app/finance/credit-notes/page.tsx:65; apps/server/src/modules/finance/finance.controller.ts:1600). Not held: the complaint that led to it, and part of a hand-recorded payment refunded. Exchanging goods is not this job",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; New draft FU-ATLAS-PAYMENT-EXCEPTION-CASE (followups-G032.json). Referenced."
+  },
+  {
+   "duty": "L-16057",
+   "status": "missing",
+   "product": "analysing payments for irregular patterns is judgement, rated missing as in the certified 13-2099.04. Around it only: fixed checks the product runs by itself, for doubled bank lines (apps/web/src/app/app/finance/reconciliation/reconciliation-anomaly-panel.tsx:272) and doubled expenses (apps/server/src/modules/finance/finance-intelligence.service.ts:37; apps/web/src/app/app/finance/_intel-panel.tsx:45). The analyst cannot set the tests, and none looks at failed payments, refunds or providers",
+   "followUp": "L059 draft FU-ATLAS-LOSS-EXCEPTION-REPORT (refunds and voids by member). Referenced."
+  },
+  {
+   "duty": "L-7282",
+   "status": "partial",
+   "product": "the written side. A procedure or a change record can be drafted, edited and kept in the document generator under Settings > Business profile > Outputs at operations write (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21) (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:234). Not held: figures taken into the paper from the payments, and whether the change was made. The study behind it is judgement",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+  },
+  {
+   "duty": "L-15884",
+   "status": "partial",
+   "product": "supplier bills are entered and paid at expenses write (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/[id]/page.tsx:725; apps/server/src/modules/expenses/bills.controller.ts:55), what is unpaid is shown by age (apps/web/src/app/app/reports/components/report-types.ts:23), and a warning is raised when one supplier and amount repeat within a few days on expenses (apps/server/src/modules/finance/finance-intelligence.service.ts:37). Not held: a second person's yes above an amount before a bill is paid, a check of the supplier's bank details when they change, and the match of bill, order and delivery (Procurement is hidden: packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Payment operations analyst (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "bank matching, claims, refunds and credits, rows 2503, 2496, 2486, 2493, 2505 and L-2579 (apps/server/src/modules/finance/finance.controller.ts:948; apps/server/src/modules/commerce/commerce.controller.ts:2280; apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:1600). The Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a grant (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Payment operations analyst (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills and payments, row L-15884 (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55); reading the payables ageing needs only read"
+  },
+  {
+   "role": "Payment operations analyst (member)",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page beside revenue read, rows 2492 and 2505 (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Payment operations analyst (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "notes on the customer's contact, around row L-18954 (apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role"
+  },
+  {
+   "role": "Payment operations analyst (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting procedures, row L-7282 (apps/server/src/modules/documents/documents.controller.ts:21). The same access can decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134), so a business that wants a second person's yes on refunds should leave this drafting to the manager"
+  },
+  {
+   "role": "Payment operations analyst (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to the document generator (apps/web/src/lib/nav-config.ts:282); the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Finance manager",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding refund requests filed on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:414; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Revenue write lets one member match, refund and credit alone; no page splits these. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Refund or credit above what the analyst may give",
+   "approverRole": "Finance manager",
+   "moneyLimit": null,
+   "product": "a Refund request can be filed and decided on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/server/src/modules/approvals/approval.controller.ts:134); it does not hold back the refund itself"
+  },
+  {
+   "decision": "Write off a payment difference",
+   "approverRole": "Finance manager",
+   "moneyLimit": null,
+   "product": "none; a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257) needs no second person"
+  },
+  {
+   "decision": "Contest or accept a disputed payment",
+   "approverRole": "Finance manager",
+   "moneyLimit": null,
+   "product": "none; it is done at the provider"
+  },
+  {
+   "decision": "Change a supplier's bank details",
+   "approverRole": "A second person in finance",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "bank.",
+  "reconciliation."
+ ],
+ "ownedEventsNote": "Two of the prefixes of the certified anchor, those of the matching work; payments, invoices and bills are shared with other roles. Ownership is author judgement. Nothing found emits an event for a payout received, a dispute or an exception opened or closed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration or certification for payment operations staff in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 10 partial (2503, 2496, 2486, 2494, 2493, 2505, 2492, L-2579, L-7282, L-15884); 2 missing (L-18954, L-16057). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Same as the certified 43-3031.00: 2503, 2496, 2486, 2493 and 2505; 2494 and 2492 are unrated there. The label rows L-2579, L-16057, L-7282 and L-15884 match their own certified dossiers; L-18954 is unrated in 13-2071.00. Two new follow-ups are drafted in followups-G032.json: FU-ATLAS-PAYOUT-SETTLEMENT and FU-ATLAS-PAYMENT-EXCEPTION-CASE. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:34:49Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

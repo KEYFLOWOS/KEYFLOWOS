@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G022",
+   "G032",
    "G038",
    "G044",
    "G046",
@@ -29,14 +30,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 1,
-    "REVIEW": 9,
-    "AUTHOR": 347
+    "REVIEW": 10,
+    "AUTHOR": 346
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 535,
+  "remainingLabels": 533,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -136,6 +137,38 @@
    "queuePosition": 3
   },
   {
+   "id": "G032-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G032",
+   "ids": [
+    "PW-DISC-759cbd717402978b",
+    "PW-DISC-7a02a67a8f78317f"
+   ],
+   "titles": [
+    "Payment operations analyst",
+    "Funeral director"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G032-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    31,
+    "G032-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 4
+  },
+  {
    "id": "G038-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -165,7 +198,7 @@
     37,
     "G038-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "G044-LEAN-REVIEW-R1",
@@ -197,7 +230,7 @@
     43,
     "G044-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "G046-LEAN-REVIEW-R1",
@@ -229,7 +262,7 @@
     45,
     "G046-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G048-LEAN-REVIEW-R1",
@@ -261,7 +294,7 @@
     47,
     "G048-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G069-LEAN-REVIEW-R1",
@@ -293,7 +326,7 @@
     68,
     "G069-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G070-LEAN-REVIEW-R1",
@@ -325,7 +358,7 @@
     69,
     "G070-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -356,35 +389,6 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
-   ],
-   "queuePosition": 10
-  },
-  {
-   "id": "G032-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G032",
-   "ids": [
-    "PW-DISC-759cbd717402978b",
-    "PW-DISC-7a02a67a8f78317f"
-   ],
-   "titles": [
-    "Payment operations analyst",
-    "Funeral director"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    31,
-    "G032-LEAN-AUTHOR"
    ],
    "queuePosition": 11
   },

@@ -1,0 +1,683 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G032r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G032",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7a02a67a8f78317f",
+ "title": "Funeral director",
+ "globalLabel": {
+  "id": "PW-DISC-7a02a67a8f78317f",
+  "title": "Funeral director",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2848 (canonicalCandidate 11-9171.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-9171.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "83.1",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1328"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 11-9171.00 (L016c2, ledger CL-LEAN-20261217-A310-r1), 39-4031.00 (L002c2) and 39-4021.00 (L049r2).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:50, occupation_data.csv:602 and occupation_data.csv:601. O*NET lists the title under all three codes: \"Funeral Director\" (11-9171.00, job_titles.csv:1819), \"Funeral Director\" (39-4031.00, job_titles.csv:21482), \"Funeral Director\" (39-4021.00, job_titles.csv:21462), \"Mortician\" (39-4031.00, job_titles.csv:21493), \"Undertaker\" (39-4031.00, job_titles.csv:21494), \"Funeral Arranger\" (39-4031.00, job_titles.csv:21480). The 23 tasks of 11-9171.00 are task_statements.csv:1010-1032; the 22 tasks of 39-4031.00 are task_statements.csv:11691-11712.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One web search was run for the payment operations title. It returned a list of job advertisements from payment companies and from businesses that take payments; their summaries name reconciliation, payouts, chargebacks, returns and exceptions. Only the search result page was seen, no advertisement was opened, and no page is a source for a duty here. No web page was tried for the funeral title."
+ },
+ "scopeStatement": "Reading chosen: the person a family deals with from the first call to the burial or cremation, in a small, often family-owned funeral home in Trinidad and Tobago, who usually also owns or runs it (author judgement, UNVERIFIED). O*NET spreads this title over three codes. 11-9171.00 holds the running of the home, 39-4031.00 the arranging and leading of funerals, and 39-4021.00 the helper at the service. 39-4031.00 fits the day's work best, and its certified dossier already describes nearly the same job; the queue did not take it as an alias because the title is ambiguous. This dossier keeps the queue's anchor and takes nine tasks from the other two codes. Whether the label should instead be an alias of 39-4031.00 is the queue owner's choice. What this dossier adds to the three certified ones: it separates what is said about the family from what is said about the deceased, and it checks the emails a bereaved family gets. Compared with Mortuary assistant (PW-DISC-7dc0a3a88be4b4e9, wip/G042), who cares for bodies under this person and deals little with the family, and Crematorium operator (PW-DISC-66b2d3cde2c0aeef, wip/G028), who runs the cremation the director books. Other near labels: Embalmer (an alias), Bereavement counsellor (PW-DISC-28ca2d21a29ac913, IG085) and Cemetery caretaker (PW-DISC-32dfda7f5421827d, IG110). None is the same job.",
+ "coreDuties": [
+  {
+   "id": "18832",
+   "duty": "Consult with families or friends of the deceased to arrange funeral details, such as obituary notice wording, casket selection, or plans for services.",
+   "taskType": "Core",
+   "importance": 4.85,
+   "rows": [
+    "task_statements.csv:1010",
+    "task_ratings.csv:8523"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18842",
+   "duty": "Schedule funerals, burials, or cremations.",
+   "taskType": "Core",
+   "importance": 4.76,
+   "rows": [
+    "task_statements.csv:1011",
+    "task_ratings.csv:8532"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "23984",
+   "duty": "Deliver death certificates to medical facilities or offices to obtain signatures from legally authorized persons.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:1012",
+    "task_ratings.csv:8541"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18837",
+   "duty": "Offer counsel and comfort to families and friends of the deceased.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:1013",
+    "task_ratings.csv:8550"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18835",
+   "duty": "Monitor funeral service operations to ensure that they comply with applicable policies, regulations, and laws.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:1014",
+    "task_ratings.csv:8559"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18833",
+   "duty": "Direct and supervise work of embalmers, funeral attendants, death certificate clerks, cosmetologists, or other staff.",
+   "taskType": "Core",
+   "importance": 4.49,
+   "rows": [
+    "task_statements.csv:1015",
+    "task_ratings.csv:8568"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18846",
+   "duty": "Complete and maintain records, such as state-required documents, tracking documents, or product inventories.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:1016",
+    "task_ratings.csv:8577"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18843",
+   "duty": "Sell funeral services, products, or merchandise to clients.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:1017",
+    "task_ratings.csv:8586"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18840",
+   "duty": "Respond to customer complaints, legal inquiries, payment negotiations, or other post-service matters.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:1019",
+    "task_ratings.csv:8604"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18836",
+   "duty": "Negotiate contracts for prearranged funeral services.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:1020",
+    "task_ratings.csv:8613"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18845",
+   "duty": "Set prices or credit terms for funeral products or services.",
+   "taskType": "Core",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:1023",
+    "task_ratings.csv:8640"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "18851",
+   "duty": "Schedule work hours for funeral home or contract employees.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:1022",
+    "task_ratings.csv:8631"
+   ],
+   "anchor": "11-9171.00"
+  },
+  {
+   "id": "L-3334",
+   "duty": "Obtain information needed to complete legal documents, such as death certificates or burial permits.",
+   "taskType": "Core",
+   "importance": 4.82,
+   "rows": [
+    "task_statements.csv:11692",
+    "task_ratings.csv:102132"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3334, statement copied exactly (task_statements.csv:11692; importance and type are that occupation's). For this title: taking from the family the facts the forms need. The anchor names the forms, not the asking"
+  },
+  {
+   "id": "L-3336",
+   "duty": "Contact cemeteries to schedule the opening and closing of graves.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:11696",
+    "task_ratings.csv:102168"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3336, statement copied exactly (task_statements.csv:11696; importance and type are that occupation's). For this title: agreeing with the cemetery when the grave is opened and closed"
+  },
+  {
+   "id": "L-3341",
+   "duty": "Arrange for clergy members to perform needed services.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:11705",
+    "task_ratings.csv:102249"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3341, statement copied exactly (task_statements.csv:11705; importance and type are that occupation's). For this title: asking the pundit, imam, priest or pastor the family wants, and agreeing the time. The kinds of clergy named here are author judgement"
+  },
+  {
+   "id": "L-3342",
+   "duty": "Provide or arrange transportation between sites for the remains, mourners, pallbearers, clergy, or flowers.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:11704",
+    "task_ratings.csv:102240"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3342, statement copied exactly (task_statements.csv:11704; importance and type are that occupation's). For this title: the hearse, the family car and the flowers, from the home to the service and the burial or cremation"
+  },
+  {
+   "id": "L-3337",
+   "duty": "Provide information on funeral service options, products, or merchandise, and maintain a casket display area.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:11699",
+    "task_ratings.csv:102195"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3337, statement copied exactly (task_statements.csv:11699; importance and type are that occupation's). For this title: showing the family coffins, urns and services with their prices"
+  },
+  {
+   "id": "L-3340",
+   "duty": "Close caskets and lead funeral corteges to churches or burial sites.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:11698",
+    "task_ratings.csv:102186"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3340, statement copied exactly (task_statements.csv:11698; importance and type are that occupation's). For this title: closing the coffin and leading the procession on the day"
+  },
+  {
+   "id": "L-3347",
+   "duty": "Maintain financial records, order merchandise, or prepare accounts.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:11703",
+    "task_ratings.csv:102231"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4031.00 Morticians, Undertakers, and Funeral Arrangers, task 3347, statement copied exactly (task_statements.csv:11703; importance and type are that occupation's). For this title: the bill for the family, the payments on it, and coffins and supplies ordered; in a small home the director does this too"
+  },
+  {
+   "id": "L-4516",
+   "duty": "Obtain burial permits and register deaths.",
+   "taskType": "Supplemental",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:11685",
+    "task_ratings.csv:102069"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4021.00 Funeral Attendants, task 4516, statement copied exactly (task_statements.csv:11685; importance and type are that occupation's). For this title: getting the permit for burial or cremation and having the death registered for the family. Who may do this in Trinidad and Tobago was not checked"
+  },
+  {
+   "id": "L-20607",
+   "duty": "Prepare obituaries for newspapers.",
+   "taskType": "Supplemental",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:11684",
+    "task_ratings.csv:102060"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4021.00 Funeral Attendants, task 20607, statement copied exactly (task_statements.csv:11684; importance and type are that occupation's). For this title: writing the death notice with the family and sending it to the newspaper or radio station"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 12 of the anchor's 23 tasks. Left out as the owner's or manager's side of a larger home: 18838 (new services), 18848 (explaining policies), 18841 (reviewing accounts), 18850 (hiring), 18849 (training needs), 18834 (building and vehicle upkeep), 18844 (goals), 18830 (community talks), 18847 (rating suppliers), 18831 (market research) and 18839 (promotions). A director who owns the home does some of these; the certified 11-9171.00 covers them. Label-specific: nine tasks copied exactly from 39-4031.00 and 39-4021.00. Not repeated because the anchor states them too: 3332, 15200, 3345 and 3339. Left out as other people's hand work: 3335 and 3343 (care and embalming of the body), 21009 (removal), 3348, 15202 and 3350. 3346 (telling the family about benefits) and 3349 (pallbearers) are part of this job in many homes but are spoken only.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Mortware Professional",
+   "row": "software_skills.csv:2735"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Twin Tiers Technologies MIMS",
+   "row": "software_skills.csv:2737"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "FPA Software MACCS",
+   "row": "software_skills.csv:2726"
+  },
+  {
+   "category": "Presentation software",
+   "example": "funeralOne Life Tributes",
+   "row": "software_skills.csv:2727"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:2730"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:2734"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:2724"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Financial reporting software",
+   "row": "software_skills.csv:2725"
+  }
+ ],
+ "toolsNote": "Eight of the software rows O*NET lists for 11-9171.00; which are used in Trinidad and Tobago was not checked. The phone, a printed price list and forms on paper carry much of the work in a small home (author judgement).",
+ "records": [
+  {
+   "name": "Funeral arrangement",
+   "fields": [
+    "family member in charge and how to reach them",
+    "services chosen",
+    "date, time and place of each part",
+    "clergy",
+    "cars",
+    "flowers",
+    "who was asked and who agreed"
+   ],
+   "basis": "tasks 18832, 18842, 3341, 3342; product: a contact, a booking and dated reminders, not tied together"
+  },
+  {
+   "name": "Papers for the funeral",
+   "fields": [
+    "paper needed",
+    "asked from",
+    "date asked",
+    "date received",
+    "copy kept"
+   ],
+   "basis": "tasks 3334, 4516, 23984; product: none; which papers are needed is UNVERIFIED"
+  },
+  {
+   "name": "Quote and bill",
+   "fields": [
+    "service",
+    "coffin or urn",
+    "cars",
+    "flowers",
+    "amounts paid out for the family",
+    "discount",
+    "accepted by and date",
+    "paid so far",
+    "balance"
+   ],
+   "basis": "tasks 18843, 3347; product: a quote, an invoice and payments"
+  },
+  {
+   "name": "Funeral planned ahead",
+   "fields": [
+    "person planning",
+    "what was agreed and the price",
+    "instalments paid",
+    "who may change it"
+   ],
+   "basis": "task 18836; product: a quote and a recurring invoice, not tied together"
+  },
+  {
+   "name": "Coffin and supply stock",
+   "fields": [
+    "item and size",
+    "quantity",
+    "cost and price",
+    "used for which funeral"
+   ],
+   "basis": "task 18846; product: stock count with price; no link to the funeral"
+  },
+  {
+   "name": "Death notice",
+   "fields": [
+    "text agreed by the family",
+    "newspaper or station",
+    "date to run",
+    "cost"
+   ],
+   "basis": "task 20607; product: the email and the expense only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the first call, day or night, and write down who is calling",
+   "duty": "L-3334"
+  },
+  {
+   "step": "Meet the family, comfort them and hear their wishes",
+   "duty": "18837"
+  },
+  {
+   "step": "Go through the choices and plan the service",
+   "duty": "18832",
+   "decision": {
+    "question": "Burial or cremation, and is there a funeral planned ahead?",
+    "branches": [
+     "planned ahead: find the agreement and what was paid",
+     "burial: ask the cemetery for a time",
+     "cremation: ask the crematorium for a time"
+    ]
+   }
+  },
+  {
+   "step": "Give the price in writing",
+   "duty": "18843",
+   "decision": {
+    "question": "Does the family accept the price?",
+    "branches": [
+     "yes: go on",
+     "too much: take out or change items and price it again",
+     "they need time to pay: agree dates before going on"
+    ]
+   }
+  },
+  {
+   "step": "Get the papers signed and the permit",
+   "duty": "L-4516",
+   "decision": {
+    "question": "Are all the papers in hand?",
+    "branches": [
+     "yes: confirm the date",
+     "no: do not confirm the burial or cremation, and chase the missing one"
+    ]
+   }
+  },
+  {
+   "step": "Agree times with cemetery, clergy and drivers",
+   "duty": "L-3336"
+  },
+  {
+   "step": "Fix the funeral on the schedule",
+   "duty": "18842"
+  },
+  {
+   "step": "Write the death notice and send it",
+   "duty": "L-20607"
+  },
+  {
+   "step": "Lead the funeral on the day",
+   "duty": "L-3340"
+  },
+  {
+   "step": "Send the final bill and record what is paid",
+   "duty": "L-3347"
+  },
+  {
+   "step": "Deal with questions and complaints afterwards",
+   "duty": "18840"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Customs differ by religion and family, and some funerals take place within a day of the death.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: how a death is registered and by whom, which permit a burial or cremation needs, who may sign a death certificate, whether a funeral director or funeral home needs a licence, how money paid ahead for a funeral must be held, and what may be shown about prices were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "18832",
+   "status": "missing",
+   "product": "sitting with the family and helping them choose is spoken work. The choices with their prices are kept on a quote, counted in row 18843, and the family is a contact (apps/server/src/modules/crm/crm.controller.ts:617). Not held: the plan of the service, step by step. Which data rule covers records about a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE), so nothing written about the deceased is counted",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "18842",
+   "status": "partial",
+   "product": "a funeral can be a booking under the family's contact, with a service, a date and time, one place and a staff member, at bookings write (apps/web/src/app/app/bookings/components/booking-form.tsx:245; apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918). The clash check looks at that staff member (apps/server/src/modules/bookings/bookings.service.ts:1388), so one director cannot be booked twice at one hour. Not held: the chapel, hearse or cemetery as something that can be booked, so two directors can be booked for one chapel; the wake, service and burial as parts of one funeral; and a start before 7 AM or after 8 PM, because the form offers no such time (apps/web/src/app/app/bookings/components/booking-form.tsx:72). Marking the booking completed does three unwanted things: it draws up an invoice if the service has a price (apps/server/src/modules/bookings/bookings.service.ts:742), a second bill where the family already accepted a quote that was turned into an invoice; it emails the family that the business would love to see them again (apps/server/src/modules/flow/flow.listener.ts:733; apps/server/src/modules/notifications/templates/booking.templates.ts:208); and it raises a reminder to rebook the family 42 days later (apps/server/src/modules/bookings/bookings.service.ts:93; apps/server/src/modules/bookings/bookings.service.ts:560; apps/web/src/app/app/command-center/page.tsx:469)",
+   "followUp": "G013 draft FU-ATLAS-BOOKABLE-RESOURCE; L002 draft FU-ATLAS-SLOT-CAPACITY; L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L036 draft FU-ATLAS-REBOOK-INTERVAL. New draft FU-ATLAS-SENSITIVE-SERVICE-MESSAGES (followups-G032.json) for the messages. Referenced."
+  },
+  {
+   "duty": "23984",
+   "status": "missing",
+   "product": "carrying the certificate to the person who must sign it is an errand. Around it only: a reminder as a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: whether the certificate was sent, signed and returned",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "18837",
+   "status": "missing",
+   "product": "comforting a family is personal support and no page does part of it. The product works against it: three days after a booking is completed, or an invoice is paid, the family gets an email asking for a review (apps/server/src/modules/conversion/review-solicitation.service.ts:38; apps/server/src/modules/conversion/review-solicitation.service.ts:54; apps/server/src/modules/conversion/review-solicitation.service.ts:144). This message and the thank-you email are on by default (apps/server/src/modules/notifications/transactional-email.service.ts:103; apps/server/src/modules/notifications/transactional-email.service.ts:88), and Settings > Notifications shows no switch for either (apps/web/src/app/app/settings/notifications/page.tsx:48). The only ways to stop both from a page are to keep no email address for the family or to mark the contact Do not contact (apps/web/src/components/contacts/contact-detail-info.tsx:186), which stops the other automatic emails too. The certified anchor does not rate this task",
+   "followUp": "New draft FU-ATLAS-SENSITIVE-SERVICE-MESSAGES (followups-G032.json); FU-REVIEW-REQUEST-CONSENT (docs/reconstruction/WORK-LEDGER.json:5492, todo) asks whether a review request needs consent. Referenced."
+  },
+  {
+   "duty": "18835",
+   "status": "missing",
+   "product": "watching that a service follows the rules is oversight. No page a small funeral home can reach keeps a check done for each funeral. Which rules apply was not checked",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "18833",
+   "status": "missing",
+   "product": "directing and supervising people is missing under LC-D64. Around it only: a booking names one staff member (apps/web/src/app/app/bookings/page.tsx:472); the embalmer, driver and attendants at one funeral cannot all be named on it",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "18846",
+   "status": "partial",
+   "product": "the stock part only. Coffins, urns and supplies are stock products counted at storefront write (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:162; apps/server/src/modules/marketplace/marketplace.controller.ts:191) and changed by hand with a reason (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649; apps/server/src/modules/marketplace/marketplace.controller.ts:623). Not held: forms and permits, their status or a filed copy. Which data rule covers records about a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE), so nothing written about the deceased is counted",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L011 draft FU-ATLAS-RECORD-FILING; L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "18843",
+   "status": "partial",
+   "product": "the funeral with its coffin, flowers and cars is priced as lines on a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669), which the family accepts by a link (apps/web/src/lib/client/quotes-identity-services.ts:252) and which becomes the invoice (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:957). The quote's notes are shown to whoever opens the link (apps/web/src/app/quote/[token]/page.tsx:400), so nothing private about the family or the death should be typed there. Not held: a package whose parts are listed one by one, and the coffin leaving stock when it is sold: an invoice line on a stock product is only checked for whole units (apps/server/src/modules/commerce/commerce.service.ts:947)",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  },
+  {
+   "duty": "18840",
+   "status": "partial",
+   "product": "what the family says is kept as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), a refund is made at revenue write (apps/web/src/app/app/payments/page.tsx:333; apps/server/src/modules/commerce/commerce.controller.ts:2233), and part payments are recorded on the invoice (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: the complaint or legal question as a record with a status, and a payment plan tied to the balance",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L002 draft FU-ATLAS-INSTALMENT-PLAN. Referenced."
+  },
+  {
+   "duty": "18836",
+   "status": "missing",
+   "product": "agreeing terms with someone planning their own or a relative's funeral is spoken work, missing under LC-D64 as in the certified 39-4031.00 row 3345. The certified anchor rates it partial for the papers that follow. Around it only: a quote accepted ahead of time (apps/web/src/lib/client/quotes-identity-services.ts:252) and a recurring invoice with an end date for the instalments (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:283; apps/server/src/modules/commerce/recurring-invoice.controller.ts:153). Neither shows how much of the plan is paid. Whether such money must be held apart was not checked",
+   "followUp": "L002 draft FU-ATLAS-INSTALMENT-PLAN; the research draft FU-ATLAS-ESIGN; the owner question OQ-ALA-R9 on clients' money (docs/reconstruction/WORK-LEDGER.json:9537). Referenced."
+  },
+  {
+   "duty": "18845",
+   "status": "partial",
+   "product": "a price is set on each service (apps/server/src/modules/bookings/bookings.controller.ts:466) and each product. Credit terms are not held: a due date is typed on each invoice (apps/server/src/modules/commerce/commerce.controller.ts:922), and a contact has no terms or limit",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS. Referenced."
+  },
+  {
+   "duty": "18851",
+   "status": "partial",
+   "product": "the weekly hours of a member who can be booked are set at bookings write (apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280; apps/server/src/modules/bookings/bookings.controller.ts:597). Not held: a duty list by date, who is on call at night, and casual bearers or drivers who are not staff",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA. Referenced."
+  },
+  {
+   "duty": "L-3334",
+   "status": "partial",
+   "product": "only the facts about the family member who gives them: name, address and phone on the contact, and fields the business defines (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/components/contacts/contact-form.tsx:861). Not held: which papers are needed and which have come in. Which data rule covers records about a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE), so nothing written about the deceased is counted. The certified 39-4031.00 counts contact fields in general; the ground here is narrower",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "L-3336",
+   "status": "partial",
+   "product": "the reminder to call, kept on the cemetery's contact as a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and the time agreed as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). No page sends the request to a cemetery's booking book, and nothing ties its answer to the funeral",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services). Referenced."
+  },
+  {
+   "duty": "L-3341",
+   "status": "partial",
+   "product": "the clergy member is a contact with a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and can be emailed: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: asked, agreed or refused, for each funeral",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services). Referenced."
+  },
+  {
+   "duty": "L-3342",
+   "status": "partial",
+   "product": "a car or hearse run can be its own booking with one place, a time and the driver as staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:245; packages/db/prisma/schema.prisma:3918). Not held: the vehicle as something that can be booked, both ends of the trip, and drivers from outside. Driving is physical",
+   "followUp": "G013 draft FU-ATLAS-BOOKABLE-RESOURCE; L002 draft FU-ATLAS-SLOT-CAPACITY. Referenced."
+  },
+  {
+   "duty": "L-3337",
+   "status": "partial",
+   "product": "services with prices are shown to the public on the booking page (apps/web/src/app/book/[slug]/page.tsx:656), and coffins and urns are products that go on a quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Not held for a new business: a page of coffins with pictures, because the online store opens only for a business that already had it (packages/shared/src/v1-modules.ts:357; docs/reconstruction/BUILD-MAP-001.md:1270). The display itself is physical",
+   "followUp": "The store's return is a release decision (docs/reconstruction/BUILD-MAP-001.md:1270); nothing drafted."
+  },
+  {
+   "duty": "L-3340",
+   "status": "missing",
+   "product": "closing the coffin and leading the procession are done in person. The certified 39-4031.00 does not rate this task",
+   "followUp": "Not drafted: a physical act with no record of its own."
+  },
+  {
+   "duty": "L-3347",
+   "status": "partial",
+   "product": "the family's invoice and part payments are kept at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029); what the home pays out to cemetery, florist or newspaper is a bill or expense at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279; apps/server/src/modules/expenses/expenses.controller.ts:169). Not held: money paid out for one family shown against that family's bill, and an order for coffins, since Procurement is hidden (packages/shared/src/v1-modules.ts:661). An email goes to the family by itself the day before an invoice falls due (apps/server/src/modules/flow/flow.listener.ts:708)",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK; purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-4516",
+   "status": "partial",
+   "product": "the reminder only, as a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), on the family's contact. Not held: the permit or registration, its number, date or copy. Which data rule covers records about a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE), so nothing written about the deceased is counted. Which papers are needed, and from whom, was not checked",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-20607",
+   "status": "partial",
+   "product": "sending it only: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The cost of the notice is an expense (apps/server/src/modules/expenses/expenses.controller.ts:169). The text is about the deceased, so a draft kept in a note or document is not counted. Which data rule covers records about a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE), so nothing written about the deceased is counted. A reviewer may prefer missing",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (the funeral as a case with its documents and outside services); L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Funeral director (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "the family, cemetery and clergy as contacts with notes and reminders, rows 18840, L-3334, L-3336, L-3341 and L-4516 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293). An owner holds every module"
+  },
+  {
+   "role": "Funeral director (owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "funerals, car runs and staff hours, rows 18842, 18851 and L-3342 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "role": "Funeral director (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, payments and email, rows 18843, 18840, 18845, L-3341, L-3347 and L-20607 (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Funeral director (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "service prices and coffin stock, rows 18845, 18846 and L-3337 (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Funeral director (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "what is paid out for the family and the cost of the notice, rows L-3347 and L-20607 (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Employed funeral arranger (Staff role)",
+   "module": "bookings",
+   "access": "write",
+   "why": "funerals and car runs; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Employed funeral arranger (Staff role)",
+   "module": "crm",
+   "access": "read",
+   "why": "seeing the family; adding notes and reminders needs write, given by grant (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Employed funeral arranger (Staff role)",
+   "module": "revenue",
+   "access": "read",
+   "why": "seeing the quote; making one needs write, which also lets the member record payments and refunds (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done by the owner. An employed arranger on the Staff role alone can do the bookings side only. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept the price and the plan",
+   "approverRole": "The family member in charge",
+   "moneyLimit": null,
+   "product": "a quote accepted by a link (apps/web/src/lib/client/quotes-identity-services.ts:252); no signature is kept"
+  },
+  {
+   "decision": "Burial or cremation may go ahead",
+   "approverRole": "The authority that issues the permit (not checked)",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Wording of the death notice",
+   "approverRole": "The family member in charge",
+   "moneyLimit": null,
+   "product": "none; a reply by email is not shown in the product"
+  },
+  {
+   "decision": "Discount, time to pay, or a refund",
+   "approverRole": "Owner of the funeral home",
+   "moneyLimit": null,
+   "product": "a discount on the quote; a request can be filed on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking.",
+  "quote.",
+  "invoice."
+ ],
+ "ownedEventsNote": "As in the certified 39-4031.00; ownership is author judgement. booking.completed is emitted (apps/server/src/modules/bookings/bookings.service.ts:728) and starts the emails named in rows 18842 and 18837. Nothing found emits an event for a paper received, a permit issued or a cemetery's answer.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for funeral directors or funeral homes in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 14 partial (18842, 18846, 18843, 18840, 18845, 18851, L-3334, L-3336, L-3341, L-3342, L-3337, L-3347, L-4516, L-20607); 7 missing (18832, 23984, 18837, 18835, 18833, 18836, L-3340). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Same as the certified 11-9171.00: 18832, 18842, 23984, 18835, 18833, 18846, 18843, 18840, 18845 and 18851. Different: 18836 is missing here and partial there; its row says why. 18837 is unrated there; the Crematorium operator dossier rates the same act (39-4031.00 task 3339) missing. The six rows from 39-4031.00 and two from 39-4021.00 match those dossiers, some on narrower grounds; L-3340 is unrated in 39-4031.00. One new follow-up is drafted in followups-G032.json: FU-ATLAS-SENSITIVE-SERVICE-MESSAGES. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:34:49Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

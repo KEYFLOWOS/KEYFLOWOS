@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G032",
+ "rows": [
+  {
+   "id": "FU-ATLAS-PAYOUT-SETTLEMENT",
+   "title": "Provider payouts matched to sales, fees and one bank line: the payment record has a processor fee (packages/db/prisma/schema.prisma:3724) that posting reads (apps/server/src/modules/finance/revenue-posting.service.ts:389) and no code found fills, and bank matching pairs one bank line with one ledger entry of the same amount (apps/server/src/modules/finance/bank-matching.service.ts:235), so a payout of many sales less fees cannot be matched",
+   "lane": "server",
+   "size": "L",
+   "priority": "P2",
+   "source": "G032 lean global-label dossiers (LC-D69, LC-D72 queue), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G032 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-759cbd717402978b (Payment operations analyst) rows 2503, 2505, 2492",
+   "note": "store the fee when the provider reports it; a payout with provider, reference, date, sales, refunds and disputes taken off, fee and net; one bank line matched to one payout; list of money taken but not yet paid out; build on MD-PAY-METHOD-REGISTRY-SERVER; the fee finding was read in code, not run",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-PAYMENT-EXCEPTION-CASE",
+   "title": "A payment exception or dispute as a case, and a Payments page that says when it could not read a provider: no reachable v1 page holds a failed, double, missing, held or disputed payment with an owner, evidence, due date and result; a provider read failure is returned as an empty list (apps/server/src/modules/payments/payments-ops.service.ts:107) and the TTD total takes no refund off (apps/web/src/app/app/payments/page.tsx:357)",
+   "lane": "server+web",
+   "size": "M",
+   "priority": "P2",
+   "source": "G032 lean global-label dossiers (LC-D69, LC-D72 queue), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G032 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-759cbd717402978b (Payment operations analyst) rows L-18954, 2496, 2486, 2493, L-2579",
+   "note": "part 1: case with type, payment, invoice, amount, member in charge, evidence file, date due to provider, result, linked refund or credit; ageing of open cases. Part 2 (S, defect): show which provider failed to load, export with date and status filter, and a total that states its rows and takes refunds off. Check overlap with L032 draft FU-ATLAS-BOOKS-QUERY and L004 draft FU-ATLAS-COMPLAINT-LOG first",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-SENSITIVE-SERVICE-MESSAGES",
+   "title": "A switch for the review request, thank-you email and rebook reminder, per service: completing any booking emails the customer that the business would love to see them again (apps/server/src/modules/notifications/templates/booking.templates.ts:208) and asks for a review 3 days later (apps/server/src/modules/conversion/review-solicitation.service.ts:144); both are on by default (apps/server/src/modules/notifications/transactional-email.service.ts:88; apps/server/src/modules/notifications/transactional-email.service.ts:103) and Settings > Notifications shows no switch for either (apps/web/src/app/app/settings/notifications/page.tsx:48), and a rebook reminder is raised after 42 days (apps/server/src/modules/bookings/bookings.service.ts:560)",
+   "lane": "server+web",
+   "size": "S",
+   "priority": "P2",
+   "source": "G032 lean global-label dossiers (LC-D69, LC-D72 queue), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G032 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-7a02a67a8f78317f (Funeral director) rows 18837, 18842",
+   "note": "add the two missing switches to Settings > Notifications, and a setting on a service that turns off all three; matters for funerals and other sensitive services. Check with L036 draft FU-ATLAS-REBOOK-INTERVAL and FU-REVIEW-REQUEST-CONSENT first; read in code, not run",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
