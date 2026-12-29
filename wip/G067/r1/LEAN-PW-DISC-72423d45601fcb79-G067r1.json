@@ -1,0 +1,473 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G067r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G067",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-72423d45601fcb79",
+ "title": "Customs documentation specialist",
+ "globalLabel": {
+  "id": "PW-DISC-72423d45601fcb79",
+  "title": "Customs documentation specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2386 (canonicalCandidate 43-5011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-5011.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "49.7",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1278"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-5011.00 (L195c3, ledger CL-LEAN-20261218-A313-r1) and 13-1041.08 (L195c1, CL-LEAN-20261216-A247-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:671 and occupation_data.csv:73. The 24 tasks of 43-5011.00 are task_statements.csv:12942-12965; the 23 of 13-1041.08 are task_statements.csv:1432-1454. A search of the title and alternate-title columns finds no Customs Documentation Specialist, Customs Documentation Clerk, Customs Clearance Clerk or Customs Clerk. Near titles: \"Customs Entry Writer\" (13-1041.08, job_titles.csv:2688), \"Customs Brokerage Entry Writer\" (13-1041.08, job_titles.csv:2681), \"Customs Entry Specialist\" (13-1041.08, job_titles.csv:2687), \"Customs Specialist\" (13-1041.08, job_titles.csv:2690), \"Customs Specialist\" (33-3051.04, job_titles.csv:19361), \"Customs Entry Clerk\" (43-9021.00, job_titles.csv:25835), \"Export Documents Clerk\" (43-3031.00, job_titles.csv:23874) and \"Import Customs Clearing Agent\" (43-5011.00, job_titles.csv:24948).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on tally clerks and on customs brokers); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Possible alias, for the queue owner: this looks like the same work as part of the certified 13-1041.08 Customs Brokers. O*NET lists Customs Entry Writer, Customs Entry Specialist and Customs Specialist there, and all 8 label duties are that code's tasks. What is narrower is the reading: the person prepares and does not sign or answer for the entry. The queued anchor is kept and the dossier is written as queued. Reading chosen: an employee of a small customs clearing firm or importer in Trinidad and Tobago who collects the papers, codes the goods, works out the duty and prepares the entry for a broker to sign (author judgement, UNVERIFIED). The other jobs the title can mean are a clerk who makes export shipping papers, which is the separate label Export documentation clerk, and a government officer who examines entries; neither is rated here. How it differs from near labels: Customs clearance clerk (PW-DISC-28cefe5673d65dd1, scope/ingest/IG086.json, narrower than 13-1041.08) is the nearest, queued with no finished dossier found; it covers the same papers and also following the goods until release, and the two may be one job. Customs tariff specialist (PW-DISC-ec319b87f38943fd) is a recorded alias of 13-1041.08 (ledger CL-GALIAS-20261229-A779-r1). Import agent (PW-DISC-4df1893ea0ff1cdc) and Import compliance specialist (PW-DISC-5735d2a1bef2115a) are aliases of 13-1041.08 in the scope file. Seaport customs clearance officer (PW-DISC-3b98ab027f72b05c, anchor 13-1041.08) is queued. Export documentation clerk (PW-DISC-da9cd166848ace69, scope/ingest/IG268.json, narrower than 43-5011.01) works on outgoing goods. Freight forwarder (PW-DISC-54522b652506bc38) is an alias of 43-5011.01 and arranges the transport. Customs examining officer (PW-DISC-dbaad75c491b393f), Customs and excise guard, collector and supervisor work for the state, on the other side of the counter.",
+ "coreDuties": [
+  {
+   "id": "8192",
+   "duty": "Determine method of shipment and prepare bills of lading, invoices, and other shipping documents.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:12943",
+    "task_ratings.csv:113310"
+   ],
+   "anchor": "43-5011.00"
+  },
+  {
+   "id": "8195",
+   "duty": "Enter shipping information into a computer by hand or by a hand-held scanner that reads bar codes on goods.",
+   "taskType": "Core",
+   "importance": 3.04,
+   "rows": [
+    "task_statements.csv:12950",
+    "task_ratings.csv:113373"
+   ],
+   "anchor": "43-5011.00"
+  },
+  {
+   "id": "20273",
+   "duty": "Check import or export documentation to determine cargo contents and use tariff coding system to classify goods according to fee or tariff group.",
+   "taskType": "Supplemental",
+   "importance": 3.28,
+   "rows": [
+    "task_statements.csv:12954",
+    "task_ratings.csv:113409"
+   ],
+   "anchor": "43-5011.00"
+  },
+  {
+   "id": "L-15941",
+   "duty": "Classify goods according to tariff coding system.",
+   "taskType": "Core",
+   "importance": 4.8,
+   "rows": [
+    "task_statements.csv:1433",
+    "task_ratings.csv:12276"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15941, statement copied exactly (task_statements.csv:1433; importance and type are that occupation's). For this title: giving each line of goods its tariff code, which decides the duty. The anchor's own duties are about moving the goods; it touches this only in the second half of supplemental task 20273."
+  },
+  {
+   "id": "L-15945",
+   "duty": "Prepare and process import and export documentation according to customs regulations, laws, or procedures.",
+   "taskType": "Core",
+   "importance": 4.75,
+   "rows": [
+    "task_statements.csv:1435",
+    "task_ratings.csv:12294"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15945, statement copied exactly (task_statements.csv:1435; importance and type are that occupation's). For this title: filling in the import or export entry and the forms that go with it, ready for the broker to check and sign. This is the centre of the job."
+  },
+  {
+   "id": "L-15932",
+   "duty": "Request or compile necessary import documentation, such as customs invoices, certificates of origin, and cargo-control documents.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:1440",
+    "task_ratings.csv:12339"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15932, statement copied exactly (task_statements.csv:1440; importance and type are that occupation's). For this title: asking the importer, supplier and carrier for the papers, and putting them together as one file for the entry."
+  },
+  {
+   "id": "L-15942",
+   "duty": "Calculate duty and tariff payments owed on shipments.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:1437",
+    "task_ratings.csv:12312"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15942, statement copied exactly (task_statements.csv:1437; importance and type are that occupation's). For this title: working out duty and taxes from the value, the code and the rate, so the client knows what to pay before the goods are released."
+  },
+  {
+   "id": "L-15936",
+   "duty": "Pay, or arrange for payment of, taxes and duties on shipments.",
+   "taskType": "Core",
+   "importance": 4.94,
+   "rows": [
+    "task_statements.csv:1432",
+    "task_ratings.csv:12267"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15936, statement copied exactly (task_statements.csv:1432; importance and type are that occupation's). For this title: getting the duty paid and keeping the proof with the entry."
+  },
+  {
+   "id": "L-15940",
+   "duty": "Confer with officials in various agencies to facilitate clearance of goods through customs and quarantine.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:1438",
+    "task_ratings.csv:12321"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15940, statement copied exactly (task_statements.csv:1438; importance and type are that occupation's). For this title: answering customs and other agencies when they question an entry or ask for one more paper."
+  },
+  {
+   "id": "L-15943",
+   "duty": "Apply for tariff concessions or for duty drawbacks and other refunds.",
+   "taskType": "Core",
+   "importance": 3.58,
+   "rows": [
+    "task_statements.csv:1448",
+    "task_ratings.csv:12411"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15943, statement copied exactly (task_statements.csv:1448; importance and type are that occupation's). For this title: preparing a claim for a concession, or for duty paid too much."
+  },
+  {
+   "id": "L-15933",
+   "duty": "Stay abreast of changes in import or export laws or regulations by reading current literature, attending meetings or conferences, or conferring with colleagues.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:1436",
+    "task_ratings.csv:12303"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.08 Customs Brokers, task 15933, statement copied exactly (task_statements.csv:1436; importance and type are that occupation's). For this title: keeping up with changes to codes, rates and forms."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 43-5011.00: 3 of 24 tasks, the ones about papers and data. Left out: arranging, tracking and pricing transport, advising on it, notifying of arrival, records of goods held, insurance, claims, manifests, and all packing, loading and supervising, because this person does not move or store goods. Label-specific: 8 of the 23 tasks of 13-1041.08, copied exactly. Not used from 13-1041.08: 15946, 15924, 15926 and 15928 (clearing goods, signing under a power of attorney, posting bonds, line releases), which belong to the broker who answers for the entry; 15944, 15939, 15934, 15925 and 15931 (advice and quotes to clients); 15935 (appeals, near 15943); 15930, 15929, 15937, 15927 and 15938 (transport, forwarders, tracing, insurance and brokers in other ports). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Compliance software",
+   "example": "Automated system for customs data ASYCUDA",
+   "row": "software_skills.csv:3432"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Tariff databases",
+   "row": "software_skills.csv:3446"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Customs records databases",
+   "row": "software_skills.csv:3433"
+  },
+  {
+   "category": "Optical character reader OCR or scanning software",
+   "example": "Optical character reader OCR software",
+   "row": "software_skills.csv:3442"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3437"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3439"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:27527"
+  }
+ ],
+ "toolsNote": "Six software rows of 13-1041.08 and one of 43-5011.00. Which system the Trinidad and Tobago customs authority uses was not checked (UNVERIFIED).",
+ "records": [
+  {
+   "name": "Entry file",
+   "fields": [
+    "client",
+    "supplier and country",
+    "transport document number and arrival date",
+    "commercial invoice, packing list, certificates: asked for, received, wrong",
+    "entry number, date sent and date released"
+   ],
+   "basis": "tasks 15932, 15945, 20273; product: typed text in a note on the client's contact (apps/server/src/modules/crm/crm.controller.ts:1056); the papers themselves are not held. Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Classification list",
+   "fields": [
+    "client",
+    "goods as described by the supplier",
+    "tariff code used",
+    "why",
+    "date last checked"
+   ],
+   "basis": "task 15941; product: none"
+  },
+  {
+   "name": "Duty worksheet",
+   "fields": [
+    "value and currency",
+    "freight and insurance added",
+    "code and rate",
+    "duty and other taxes",
+    "total to pay"
+   ],
+   "basis": "task 15942; product: none"
+  },
+  {
+   "name": "Duty payment",
+   "fields": [
+    "client",
+    "amount",
+    "date due and paid",
+    "receipt",
+    "entry number"
+   ],
+   "basis": "task 15936; product: a bill tied to the client (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:45); the entry number is typed text"
+  },
+  {
+   "name": "Query and claim log",
+   "fields": [
+    "entry",
+    "who asked and when",
+    "what is wanted, or amount claimed",
+    "date answered",
+    "result"
+   ],
+   "basis": "tasks 15940, 15943; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "A client says goods are coming; ask for the commercial invoice, packing list, transport paper and any certificates",
+   "duty": "L-15932",
+   "decision": {
+    "question": "Are all the papers in?",
+    "branches": [
+     "yes: check them",
+     "no: ask again and set a date to chase",
+     "a permit or certificate is needed first: tell the client before the goods arrive"
+    ]
+   }
+  },
+  {
+   "step": "Read the papers against each other: goods, quantity, value, origin",
+   "duty": "20273",
+   "decision": {
+    "question": "Do the papers agree?",
+    "branches": [
+     "yes: go on",
+     "no: send them back to the supplier or client to be put right"
+    ]
+   }
+  },
+  {
+   "step": "Give each line of goods a tariff code",
+   "duty": "L-15941",
+   "decision": {
+    "question": "Is the code clear?",
+    "branches": [
+     "yes: use it",
+     "used before for this client: check it is still right",
+     "no: ask the broker to decide"
+    ]
+   }
+  },
+  {
+   "step": "Work out duty and taxes and tell the client the amount",
+   "duty": "L-15942"
+  },
+  {
+   "step": "Prepare the entry in the customs system for the broker to check and sign",
+   "duty": "L-15945"
+  },
+  {
+   "step": "Type the shipment's details in the office's own record",
+   "duty": "8195"
+  },
+  {
+   "step": "Get the duty paid and record it against the client",
+   "duty": "L-15936"
+  },
+  {
+   "step": "Answer any question from customs until the goods are released",
+   "duty": "L-15940"
+  },
+  {
+   "step": "Make the invoice for the fee and the duty paid out",
+   "duty": "8192"
+  },
+  {
+   "step": "Claim back duty paid too much, where that applies",
+   "duty": "L-15943"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may prepare, sign or lodge a customs entry, whether a licence or written authority from the client is needed, which forms, codes, rates, taxes and exemptions apply, which goods need a permit, how long papers must be kept, how to appeal or claim a refund, and which computer system is used were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8192",
+   "status": "partial",
+   "product": "the invoice only, which the task names. An invoice with typed lines is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/new/page.tsx:215): for a clearing firm, its fee and the duty it paid for the client. The bill of lading, packing list and certificate of origin are missing, and so is choosing the method of shipment. An invoice line has a description, a quantity and a price (packages/db/prisma/schema.prisma:3694), with no tariff code, origin or weight, so it is not a customs invoice. A whole-word search of the web, shared and schema code (tests left out) for tariff, bill of lading, waybill, packing list, certificate of origin, consignee, consignment, cargo, freight, vessel, tally, demurrage and drawback finds nothing",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (shipping papers drawn from the shipment's data). Referenced."
+  },
+  {
+   "duty": "8195",
+   "status": "partial",
+   "product": "the task is itself putting the details into a computer, and a page keeps them as text: goods, value, transport document number and arrival date can be typed as a dated note on the client's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which stays listed there (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51). This is the office's own copy. The entry itself is keyed into the customs authority's system, outside KEYFLOW. Not held: a shipment with its own fields, and entry by scanner",
+   "followUp": "L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment; L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (a shipment record). Referenced."
+  },
+  {
+   "duty": "20273",
+   "status": "missing",
+   "product": "reading the papers to see what is in the cargo, and whether they agree with each other, is checking; the classifying half is row L-15941. No v1 page holds the papers to compare. The server has a customs declaration record with a tariff code, declared value, duty and filed date (packages/db/prisma/schema.prisma:6038; apps/server/src/modules/marketplace/marketplace.controller.ts:319), but no page calls its routes and its screen part is marked dormant and used by no page (apps/web/src/app/app/marketplace/components/customs-tab.tsx:1), so it is not counted",
+   "followUp": "L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment; L195 draft FU-ATLAS-CUSTOMS-BROKERAGE-FILE. Referenced."
+  },
+  {
+   "duty": "L-15941",
+   "status": "missing",
+   "product": "choosing a tariff code is a skilled judgement. A whole-word search of the web, shared and schema code (tests left out) for tariff, bill of lading, waybill, packing list, certificate of origin, consignee, consignment, cargo, freight, vessel, tally, demurrage and drawback finds nothing, so there is no schedule to look a code up in. The HS Code boxes found on web screens are part of the Marketplace page (apps/web/src/app/app/marketplace/page.tsx:708), hidden in v1 (packages/shared/src/v1-modules.ts:768; packages/shared/src/v1-modules.ts:772). Around it only: the code chosen can be typed in a dated note on the client's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which stays listed there (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51)",
+   "followUp": "L195 draft FU-ATLAS-CUSTOMS-BROKERAGE-FILE (a list of each client's goods with the code used). The judgement is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-15945",
+   "status": "missing",
+   "product": "preparing the entry and its forms by the customs rules is skilled document work done in the customs authority's system. The server has a customs declaration record with a tariff code, declared value, duty and filed date (packages/db/prisma/schema.prisma:6038; apps/server/src/modules/marketplace/marketplace.controller.ts:319), but no page calls its routes and its screen part is marked dormant and used by no page (apps/web/src/app/app/marketplace/components/customs-tab.tsx:1), so it is not counted. Around it only: the details typed in row 8195",
+   "followUp": "L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment; L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (a checklist of papers for each shipment). Referenced."
+  },
+  {
+   "duty": "L-15932",
+   "status": "partial",
+   "product": "the request only, which the task names: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A date to chase the paper can be raised from the contact at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Compiling the file is missing: no v1 page was found that files a customs invoice, certificate or cargo paper against a client or a shipment, and the email carries no attachment. The certified 13-1041.08 (L195c1) rates this task missing because it counts requesting as contacting. Here the sending half is counted, as for other tasks to send, notify or correspond",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (each paper with its state: asked for, received, wrong). Referenced."
+  },
+  {
+   "duty": "L-15942",
+   "status": "missing",
+   "product": "applying rates to a coded and valued entry is a calculation no v1 page does. A whole-word search of the web, shared and schema code (tests left out) for tariff, bill of lading, waybill, packing list, certificate of origin, consignee, consignment, cargo, freight, vessel, tally, demurrage and drawback finds nothing, so no rate is held. Around it only: a figure worked out by hand can be typed as an invoice line (row 8192)",
+   "followUp": "L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment (duty and tax on the entry); L195 draft FU-ATLAS-CUSTOMS-BROKERAGE-FILE. A tariff schedule kept as data is not drafted. Referenced."
+  },
+  {
+   "duty": "L-15936",
+   "status": "partial",
+   "product": "the record of the payment. Duty and tax for a shipment are entered as a bill at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), tied to the client (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; apps/server/src/modules/expenses/bills.controller.ts:45), with the payment recorded (apps/server/src/modules/expenses/bills.controller.ts:55) and a receipt added (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:290). The money itself is paid outside KEYFLOW. Not held: the entry number as a field, and duty paid for a client shown as money that client owes",
+   "followUp": "L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment (the duty linked to the bill and the invoice line); L018 draft FU-ATLAS-AGENCY-SALE with its L109 amendment. Referenced."
+  },
+  {
+   "duty": "L-15940",
+   "status": "missing",
+   "product": "conferring with officials is talk and explaining. Around it only: a meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and the answer typed in a dated note on the client's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which stays listed there (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51). Not held: a query on an entry with the date asked, the paper wanted and the date closed",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment. The conferring is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-15943",
+   "status": "missing",
+   "product": "preparing and lodging a claim is skilled document work. Around it only: a date to chase it can be raised from the contact (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a claim with its entry, amount, date filed and result",
+   "followUp": "L195 draft FU-ATLAS-CUSTOMS-BROKERAGE-FILE (claims for each entry). Referenced."
+  },
+  {
+   "duty": "L-15933",
+   "status": "missing",
+   "product": "reading notices and asking colleagues is the specialist's own learning. No v1 page was found that lists the codes, rates or forms in use with the date each was last checked",
+   "followUp": "L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS for the firm's own list; the reading is not drafted (rating rule). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Customs documentation specialist",
+   "module": "crm",
+   "access": "write",
+   "why": "rows 8195 and L-15932: clients, notes and dates to chase (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056); the Staff preset gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Customs documentation specialist",
+   "module": "revenue",
+   "access": "write",
+   "why": "rows 8192 and L-15932: invoices and sending email (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591); above the Staff preset. An owner who keeps money pages closed does these two parts in the office"
+  },
+  {
+   "role": "Customs documentation specialist",
+   "module": "expenses",
+   "access": "write",
+   "why": "row L-15936: duty as a bill and its payment (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55); above the Staff preset"
+  },
+  {
+   "role": "Customs documentation specialist",
+   "module": "bookings",
+   "access": "write",
+   "why": "meetings as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset gives it; no partial row rests on it"
+  },
+  {
+   "role": "Customs documentation specialist",
+   "module": "storefront",
+   "access": "none",
+   "why": "holds no stock; author judgement"
+  },
+  {
+   "role": "Owner or customs broker",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Owner or customs broker",
+   "module": "expenses",
+   "access": "write",
+   "why": "pays or releases the duty (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the specialist's own access as set here. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Sign and lodge the entry",
+   "approverRole": "Customs broker or owner (who may sign is UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none: the entry is lodged outside KEYFLOW"
+  },
+  {
+   "decision": "Use a tariff code that is in doubt",
+   "approverRole": "Customs broker or owner",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Pay duty for a client from the firm's own money",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "an approval request can be decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); nothing found makes a bill wait for one"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; what the law requires is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: bill and invoice events are shared with whoever keeps the accounts (apps/server/src/modules/expenses/expenses.service.ts:708), and nothing found emits an event for a customs entry, a query or a claim.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for people who prepare or sign customs entries in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (8192, 8195, L-15932, L-15936); 7 missing (20273, L-15941, L-15945, L-15942, L-15940, L-15943, L-15933). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All three anchored rows have the same status as in the certified 43-5011.00 (L195c3), and seven of the 8 label rows as in the certified 13-1041.08 (L195c1). One difference: L-15932 is missing in 13-1041.08 and partial here, for the reason given in the row. The four partial rows were tested against LC-D64 itself and not taken over: 8192 on the invoice the task names, 8195 on the typed details, L-15932 on the request sent, L-15936 on the payment recorded. 8195 and L-15945 look alike and are rated apart, because the first is typing details in and the second is preparing an official entry that no page holds. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:55:11Z",
+  "note": "time this file was built; one product survey served both G067 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

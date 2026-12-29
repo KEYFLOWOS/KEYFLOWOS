@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G067-LEAN-AUTHOR",
+ "batch": "G067",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G067",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-72423d45601fcb79",
+   "file": "LEAN-PW-DISC-72423d45601fcb79-G067r1.json",
+   "sha256": "305505c083a10de371a776f681b018c550f32df8a8e91d7e5e307a6484940bc2",
+   "branchPath": "wip/G067/r1/LEAN-PW-DISC-72423d45601fcb79-G067r1.json",
+   "driveId": "1EMHxbOi5nuxZUfHxO8OPXA3V8Ns_CVsH",
+   "receiptSha256": "f7a13ce71e8c66c6e970f453e0bcddfa94cec739aa5f2f143461f61d445474ca",
+   "receiptFile": "wip/G067/r1/LEAN-PW-DISC-72423d45601fcb79-G067r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-75e96f2cbbdb99e7",
+   "file": "LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1.json",
+   "sha256": "5238e2fa36fe36d41ff5c59188041bbb86f2783ee6a2cb8e7af282f4b07cda18",
+   "branchPath": "wip/G067/r1/LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1.json",
+   "driveId": "16yRvJYQAW7S7anR6Lnk1GpZXChVtYb4Z",
+   "receiptSha256": "222c66817159e80f21b3a533d42deed362da74b55a205b92ff824372b3257912",
+   "receiptFile": "wip/G067/r1/LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1-receipt.json"
+  }
+ ],
+ "note": "For the reviewer: please judge first whether these are the same jobs as certified codes. Cargo tally clerk is likely 43-5111.00 (O*NET lists Tally Clerk, Freight Tallier and Cargo Checker there). Customs documentation specialist looks like the entry-preparing part of 13-1041.08 (Customs Entry Writer, Customs Entry Specialist) and may equal the queued Customs clearance clerk (PW-DISC-28cefe5673d65dd1). Readings: a clearing firm's entry preparer who does not sign; a tally clerk who counts other people's cargo at a shed. 15932 partial, 11382 missing and 4741 partial differ from certified or earlier ratings, with reasons in the rows."
+}

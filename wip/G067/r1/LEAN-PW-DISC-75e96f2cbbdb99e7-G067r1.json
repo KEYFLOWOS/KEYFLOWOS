@@ -1,0 +1,396 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G067r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G067",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-75e96f2cbbdb99e7",
+ "title": "Cargo tally clerk",
+ "globalLabel": {
+  "id": "PW-DISC-75e96f2cbbdb99e7",
+  "title": "Cargo tally clerk",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2610 (canonicalCandidate 43-5011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-5011.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "49.7",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1302"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-5011.00 (L195c3, ledger CL-LEAN-20261218-A313-r1) and 43-5111.00 (L137c2, CL-LEAN-20261217-A303-r1). 43-5071.00 is certified by depth only (CL-ADMIT-20261212-A013-r1), with no statuses to compare. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:671, occupation_data.csv:682 and occupation_data.csv:681. The 24 tasks of 43-5011.00 are task_statements.csv:12942-12965; the 18 of 43-5111.00 are task_statements.csv:13140-13157; the 11 of 43-5071.00 are task_statements.csv:13129-13139. A search of the title and alternate-title columns finds no Cargo Tally Clerk, Tallyman, Ship Tally Clerk or Tally Checker. Near titles: \"Tally Clerk\" (43-5111.00, job_titles.csv:25648), \"Freight Tallier\" (43-5111.00, job_titles.csv:25576), \"Cargo Checker\" (43-5111.00, job_titles.csv:25552), \"Freight Checker\" (43-5111.00, job_titles.csv:25575), \"Sawmill Tally Clerk\" (43-5111.00, job_titles.csv:25633), \"Shipping Checker\" (43-5071.00, job_titles.csv:25524) and \"Truckload Checker\" (43-5071.00, job_titles.csv:25538).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on tally clerks and on customs brokers); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Likely alias, for the queue owner: O*NET lists Tally Clerk, Freight Tallier, Cargo Checker and Freight Checker under 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping, which is already certified. This label looks like one kind of that job and not a kind of the queued anchor, whose agents book and route shipments. The queued anchor is kept and the dossier is written as queued. Reading chosen: a clerk of a small cargo shed, freight consolidator or tally contractor in Trinidad and Tobago who counts other people's cargo on and off ships, trucks and containers, and writes down what was seen (author judgement, UNVERIFIED). The other job the title can mean is a clerk who counts the business's own goods in its own store; that is Goods receiving clerk (PW-DISC-2d99365e9899d52d), a recorded alias of 43-5071.00 (ledger CL-GALIAS-20261229-A723-r1), and there the Inventory page would count for more. Other near labels: Customs documentation specialist (PW-DISC-72423d45601fcb79, this batch) works on the papers and not the cargo; Freight forwarder (PW-DISC-54522b652506bc38) is an alias of 43-5011.01 and arranges the transport; Freight rate analyst (PW-DISC-a9b92097dfe568d6) is certified and prices it. Large ports and stevedoring companies run their own terminal systems and are outside this reading.",
+ "coreDuties": [
+  {
+   "id": "8199",
+   "duty": "Inspect and count items received and check them against invoices or other documents, recording shortages and rejecting damaged goods.",
+   "taskType": "Supplemental",
+   "importance": 3.16,
+   "rows": [
+    "task_statements.csv:12957",
+    "task_ratings.csv:113436"
+   ],
+   "anchor": "43-5011.00"
+  },
+  {
+   "id": "8201",
+   "duty": "Keep records of all goods shipped, received, and stored.",
+   "taskType": "Core",
+   "importance": 3.31,
+   "rows": [
+    "task_statements.csv:12947",
+    "task_ratings.csv:113346"
+   ],
+   "anchor": "43-5011.00"
+  },
+  {
+   "id": "8195",
+   "duty": "Enter shipping information into a computer by hand or by a hand-held scanner that reads bar codes on goods.",
+   "taskType": "Core",
+   "importance": 3.04,
+   "rows": [
+    "task_statements.csv:12950",
+    "task_ratings.csv:113373"
+   ],
+   "anchor": "43-5011.00"
+  },
+  {
+   "id": "L-11382",
+   "duty": "Count or estimate quantities of materials, parts, or products received or shipped.",
+   "taskType": "Supplemental",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:13151",
+    "task_ratings.csv:115182"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping, task 11382, statement copied exactly (task_statements.csv:13151; importance and type are that occupation's). For this title: counting pieces, bags, drums, pallets or containers as they pass, at the ship's side, the truck or the shed door. For the anchor counting is a small part of booking and routing; here it is the job."
+  },
+  {
+   "id": "L-11380",
+   "duty": "Document quantity, quality, type, weight, test result data, and value of materials or products to maintain shipping, receiving, and production records and files.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:13140",
+    "task_ratings.csv:115083"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping, task 11380, statement copied exactly (task_statements.csv:13140; importance and type are that occupation's). For this title: writing the tally sheet: marks, number and type of packages, and their condition, for each consignment."
+  },
+  {
+   "id": "L-11381",
+   "duty": "Compare product labels, tags, or tickets, shipping manifests, purchase orders, and bills of lading to verify accuracy of shipment contents, quality specifications, or weights.",
+   "taskType": "Supplemental",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:13147",
+    "task_ratings.csv:115146"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping, task 11381, statement copied exactly (task_statements.csv:13147; importance and type are that occupation's). For this title: holding the tally against the manifest, the bill of lading and the marks on the packages."
+  },
+  {
+   "id": "L-11397",
+   "duty": "Examine products or materials, parts, subassemblies, and packaging for damage, defects, or shortages, using specification sheets, gauges, and standards charts.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:13143",
+    "task_ratings.csv:115110"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping, task 11397, statement copied exactly (task_statements.csv:13143; importance and type are that occupation's). For this title: looking for torn bags, wet cartons, broken seals and missing pieces before the cargo is signed for."
+  },
+  {
+   "id": "L-4741",
+   "duty": "Confer or correspond with establishment representatives to rectify problems, such as damages, shortages, or nonconformance to specifications.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:13134",
+    "task_ratings.csv:115029"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5071.00 Shipping, Receiving, and Inventory Clerks, task 4741, statement copied exactly (task_statements.csv:13134; importance and type are that occupation's). For this title: telling the carrier, ship's agent or shed about cargo that is short, over or damaged, and settling whose count stands."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 43-5011.00: 3 of 24 tasks, the ones about checking goods in and keeping the record. Left out: booking, routing, pricing, tracking, advising, insurance and notices to customers, which are the agent's work, and packing, strapping, crate building, loading and driving forklifts, which are the dock hands' work. 8204 (directing loading for completeness and weight) is the loading supervisor's. Label-specific: four tasks of 43-5111.00 and one of 43-5071.00, copied exactly. Not used from 43-5111.00: 11383 and 11388 (weighing, done at the scale by a weigher), 11379 (labels), 11394 (taking goods out of stock; the clerk reports and does not remove), and the sampling, cleaning, sorting, order filling and transport tasks. Not used from 43-5071.00: 20276, 4739 and 4737, which say nearly the same as 11381, 11380 and the anchor's papers, and the packing, supply, delivery and rate tasks. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Posting software",
+   "row": "software_skills.csv:27535"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27529"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:27527"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:27818"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "Warehouse management system WMS",
+   "row": "software_skills.csv:27833"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "Bill of lading software",
+   "row": "software_skills.csv:27768"
+  }
+ ],
+ "toolsNote": "Three software rows of 43-5011.00, two of 43-5111.00 and one of 43-5071.00. The tally book, hand counter, chalk, seal checker and camera are not software. Which programs local sheds use was not checked.",
+ "records": [
+  {
+   "name": "Tally sheet",
+   "fields": [
+    "ship, truck or container",
+    "date, shift and place",
+    "consignment and marks",
+    "type of package",
+    "count, with a running total",
+    "condition",
+    "clerk and the other side's checker"
+   ],
+   "basis": "tasks 11380, 11382; product: typed text in the booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172). Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Exceptions list",
+   "fields": [
+    "consignment",
+    "short, over or damaged",
+    "pieces",
+    "what was seen",
+    "seal number",
+    "who was told and when"
+   ],
+   "basis": "tasks 8199, 11397, 4741; product: typed text only"
+  },
+  {
+   "name": "Shed register",
+   "fields": [
+    "consignment and owner",
+    "date in",
+    "pieces in, out and left",
+    "place in the shed",
+    "date out and who collected"
+   ],
+   "basis": "task 8201; product: none as a list; one job at a time in booking notes"
+  },
+  {
+   "name": "Papers to check against",
+   "fields": [
+    "manifest",
+    "bill of lading or waybill",
+    "packing list",
+    "delivery order"
+   ],
+   "basis": "task 11381; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Get the manifest or loading list for the job and mark what to expect",
+   "duty": "L-11381"
+  },
+  {
+   "step": "Count each lift or load as it passes",
+   "duty": "L-11382",
+   "decision": {
+    "question": "Does the count agree with the other side's checker?",
+    "branches": [
+     "yes: go on",
+     "no: stop and count that lift again",
+     "still no: write both counts down and call the supervisor"
+    ]
+   }
+  },
+  {
+   "step": "Look at the packages and seals",
+   "duty": "L-11397",
+   "decision": {
+    "question": "Is anything damaged, wet or opened?",
+    "branches": [
+     "no: pass it",
+     "yes: set it aside, write down what was seen and take a picture"
+    ]
+   }
+  },
+  {
+   "step": "Write the tally sheet",
+   "duty": "L-11380"
+  },
+  {
+   "step": "List what is short, over or damaged",
+   "duty": "8199"
+  },
+  {
+   "step": "Type the sheet's figures into the job",
+   "duty": "8195"
+  },
+  {
+   "step": "The office writes to the carrier or ship's agent about differences",
+   "duty": "L-4741",
+   "decision": {
+    "question": "Is the difference explained?",
+    "branches": [
+     "yes: correct the record and note why",
+     "no: the owner of the cargo is told and a claim may follow"
+    ]
+   }
+  },
+  {
+   "step": "Bring the shed register up to date as cargo leaves",
+   "duty": "8201"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may tally cargo at a port or bonded shed, what pass or licence is needed, what a tally or shortage report must show, who must be told of short or damaged cargo and by when, how long records are kept, and working hours on the docks were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8199",
+   "status": "partial",
+   "product": "recording the shortages and damage only, which the task names: they are typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the client's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). Inspecting, counting and refusing goods are missing. The Inventory page counts the business's own stock, in whole units (packages/db/prisma/schema.prisma:5900); this cargo belongs to other people, so it is not counted here. Not held: a line for each consignment with pieces expected, counted, short and damaged, and a picture. Goods receipts sit in Continental operations, which is hidden in v1 (packages/shared/src/v1-modules.ts:342; packages/shared/src/v1-modules.ts:349)",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (a receiving tally for each consignment); a picture on the record: L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "8201",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps it as text, one job at a time: what came in, went out or stayed in the shed is typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the client's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). There is one notes box for each booking, and saving it replaces what was there (apps/server/src/modules/bookings/bookings.service.ts:1105), so an earlier figure is not kept. The Inventory page counts the business's own stock, in whole units (packages/db/prisma/schema.prisma:5900); this cargo belongs to other people, so it is not counted here. Not held: a list of all cargo in the shed by consignment, with dates in and out. A whole-word search of the web, shared and schema code (tests left out) for tariff, bill of lading, waybill, packing list, certificate of origin, consignee, consignment, cargo, freight, vessel, tally, demurrage and drawback finds nothing",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment; L004 draft FU-ATLAS-ITEM-CUSTODY with its L074 amendment (goods held for a client). Referenced."
+  },
+  {
+   "duty": "8195",
+   "status": "partial",
+   "product": "the task is itself putting the details into a computer, and a page keeps them as text: the figures from the paper tally sheet are typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the client's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). Not held: number fields that add up, and entry by hand-held scanner",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment; the L047 amendment of L004 draft FU-ATLAS-ITEM-CUSTODY (scanning an item's label from a phone). Referenced."
+  },
+  {
+   "duty": "L-11382",
+   "status": "missing",
+   "product": "counting cargo is a physical act, and the task names no record. The record of the count is row L-11380 and is not counted again here. Around it only: the job's booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) names the client, the place and the clerk (packages/db/prisma/schema.prisma:3900; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3904). The certified 43-5111.00 (L137c2) rates this task partial on the Inventory page. The Inventory page counts the business's own stock, in whole units (packages/db/prisma/schema.prisma:5900); this cargo belongs to other people, so it is not counted here",
+   "followUp": "The count is not drafted (rating rule). Its record: L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment. Referenced."
+  },
+  {
+   "duty": "L-11380",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps it as text: the tally sheet's marks, number, type and condition are typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the client's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). There is one notes box for each booking, and saving it replaces what was there (apps/server/src/modules/bookings/bookings.service.ts:1105), so an earlier figure is not kept. Not held: a tally sheet with lines that add up, a number of its own, the hatch or truck, both sides' signatures, and a copy to print. The certified 43-5111.00 is also partial, on the Inventory page; here the ground is the typed text",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (a receiving tally for each consignment). Referenced."
+  },
+  {
+   "duty": "L-11381",
+   "status": "missing",
+   "product": "comparing the count with the ship's and carrier's papers is checking, and no v1 page holds a manifest or a bill of lading to compare with. A whole-word search of the web, shared and schema code (tests left out) for tariff, bill of lading, waybill, packing list, certificate of origin, consignee, consignment, cargo, freight, vessel, tally, demurrage and drawback finds nothing",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment; L041 draft FU-ATLAS-CUSTOMS-ENTRY with its L109 amendment for goods that need an entry; a business's own imports: H1-E1-IMPORT-ORDER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1173, todo). Referenced."
+  },
+  {
+   "duty": "L-11397",
+   "status": "missing",
+   "product": "looking over packages for damage, wet or broken seals is a physical act and a judgement, and the task names no record. What was found is recorded in row 8199 and is not counted again",
+   "followUp": "The act is not drafted (rating rule). Its record: L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment. Referenced."
+  },
+  {
+   "duty": "L-4741",
+   "status": "partial",
+   "product": "the correspondence only, which the task names, and the office does it: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The clerk has no access to send it here. Settling whose count stands is missing. 43-5071.00 is certified by depth and carries no status. Order fulfilment coordinator (G041) rates this same task missing, as conferring; here the letter is counted, as for other tasks to send, notify or correspond. Not held: a claim with the consignment, pieces, amount, dates and result",
+   "followUp": "L109 draft FU-ATLAS-FORWARDING-FILE with its L195 amendment (a trace and claim case on lost or damaged goods). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Cargo tally clerk",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows 8199, 8201, 8195 and L-11380: jobs and their notes (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Cargo tally clerk",
+   "module": "crm",
+   "access": "read",
+   "why": "sees the client and past jobs (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137); the Staff preset gives read"
+  },
+  {
+   "role": "Cargo tally clerk",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices, invoices and email stay with the office; author judgement"
+  },
+  {
+   "role": "Cargo tally clerk",
+   "module": "storefront",
+   "access": "none",
+   "why": "adjusts none of the firm's own stock; author judgement"
+  },
+  {
+   "role": "Shed or tally supervisor",
+   "module": "bookings",
+   "access": "write",
+   "why": "puts clerks on jobs and reads the notes (apps/server/src/modules/bookings/bookings.controller.ts:207). The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72), so a night shift cannot be booked at its true start"
+  },
+  {
+   "role": "Office or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "row L-4741: sends the letters (apps/server/src/modules/commerce/commerce.controller.ts:1591), and invoices the job (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Office or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "carriers, ship's agents and cargo owners as contacts (apps/server/src/modules/crm/crm.controller.ts:617)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Four of the five partial rows can be done with the clerk's own access; L-4741 needs the office. Night start times are in G063 draft FU-ATLAS-EVENING-BOOKING-TIMES. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept a count that does not agree with the papers",
+   "approverRole": "Shed or tally supervisor",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Refuse or set aside damaged cargo",
+   "approverRole": "Shed or tally supervisor",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Admit or settle a claim for missing or damaged cargo",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "an approval request can be decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to a consignment"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; what the law requires is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: bookings are shared with other roles, and nothing found emits an event for a tally, a shortage or cargo leaving a shed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, pass or registration for tally clerks in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (8199, 8201, 8195, L-11380, L-4741); 3 missing (L-11382, L-11381, L-11397). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All three anchored rows have the same status as in the certified 43-5011.00 (L195c3); that dossier rests 8199 and 8201 first on stock the agency owns, and here they rest on typed text, because the cargo is not the firm's. Three of the four rows from 43-5111.00 have the certified status (L137c2). One difference: L-11382 is partial in 43-5111.00 and missing here, for the reason given in the row. The five partial rows were tested against LC-D64 itself and not taken over: 8199, 8201, 8195 and L-11380 name a record or the entering of it, and are rated alike on the typed text, not on the booking; L-4741 names corresponding. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:55:13Z",
+  "note": "time this file was built; one product survey served both G067 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
