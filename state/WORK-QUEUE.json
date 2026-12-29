@@ -28,8 +28,8 @@
   "doneBatches": 56,
   "byStatusRole": {
    "READY": {
-    "RECORD": 3,
-    "REVIEW": 7,
+    "RECORD": 6,
+    "REVIEW": 4,
     "AUTHOR": 363
    },
    "OWNER_BLOCKED": {
@@ -134,6 +134,99 @@
    "queuePosition": 3
   },
   {
+   "id": "G050-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G050",
+   "ids": [
+    "PW-DISC-607116a89f4f8f34",
+    "PW-DISC-4ea4d6aecc32a668"
+   ],
+   "titles": [
+    "Banqueting coordinator",
+    "Research ethics coordinator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G050-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    49,
+    "G050-LEAN-RECORD"
+   ],
+   "queuePosition": 4
+  },
+  {
+   "id": "G056-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G056",
+   "ids": [
+    "PW-DISC-7292c7de8686f4ec",
+    "PW-DISC-5df5a972128e915d"
+   ],
+   "titles": [
+    "Mobile phone repairer",
+    "Cash management specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G056-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    55,
+    "G056-LEAN-RECORD"
+   ],
+   "queuePosition": 5
+  },
+  {
+   "id": "G058-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G058",
+   "ids": [
+    "PW-DISC-7803a31cae60b6d0",
+    "PW-DISC-6b60acf286cb272d"
+   ],
+   "titles": [
+    "Valuation officer",
+    "Roti vendor"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G058-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    57,
+    "G058-LEAN-RECORD"
+   ],
+   "queuePosition": 6
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -163,71 +256,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 4
-  },
-  {
-   "id": "G050-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G050",
-   "ids": [
-    "PW-DISC-607116a89f4f8f34",
-    "PW-DISC-4ea4d6aecc32a668"
-   ],
-   "titles": [
-    "Banqueting coordinator",
-    "Research ethics coordinator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G050-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    49,
-    "G050-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 5
-  },
-  {
-   "id": "G056-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G056",
-   "ids": [
-    "PW-DISC-7292c7de8686f4ec",
-    "PW-DISC-5df5a972128e915d"
-   ],
-   "titles": [
-    "Mobile phone repairer",
-    "Cash management specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G056-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    55,
-    "G056-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G057-LEAN-REVIEW-R1",
@@ -258,38 +287,6 @@
     1,
     56,
     "G057-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G058-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G058",
-   "ids": [
-    "PW-DISC-7803a31cae60b6d0",
-    "PW-DISC-6b60acf286cb272d"
-   ],
-   "titles": [
-    "Valuation officer",
-    "Roti vendor"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G058-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    57,
-    "G058-LEAN-REVIEW-R1"
    ],
    "queuePosition": 8
   },

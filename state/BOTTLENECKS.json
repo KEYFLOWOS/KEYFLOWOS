@@ -1681,8 +1681,8 @@
     "G042-LEAN-RECORD",
     "G045-LEAN-RECORD",
     "G049-LEAN-RECORD",
-    "G001-LEAN-REVIEW-R2",
-    "G050-LEAN-REVIEW-R1"
+    "G050-LEAN-RECORD",
+    "G056-LEAN-RECORD"
    ]
   }
  },
@@ -4926,9 +4926,9 @@
   ],
   "certificates": 1905,
   "supersedingRevisions": 921,
-  "reviews": 2552,
+  "reviews": 2558,
   "holdReviews": 348,
-  "passReviews": 2189,
+  "passReviews": 2195,
   "holdsPerCertificate": 0.183,
   "certificatesPerDay": {
    "2026-12-12": 306,
