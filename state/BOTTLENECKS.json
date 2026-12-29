@@ -1722,9 +1722,9 @@
    "next": [
     "G068-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
-    "G022-LEAN-REVIEW-R1",
     "G032-LEAN-REVIEW-R1",
-    "G038-LEAN-REVIEW-R1"
+    "G038-LEAN-REVIEW-R1",
+    "G046-LEAN-REVIEW-R1"
    ]
   }
  },
@@ -4968,10 +4968,10 @@
   ],
   "certificates": 1937,
   "supersedingRevisions": 921,
-  "reviews": 2584,
-  "holdReviews": 352,
-  "passReviews": 2217,
-  "holdsPerCertificate": 0.182,
+  "reviews": 2588,
+  "holdReviews": 355,
+  "passReviews": 2218,
+  "holdsPerCertificate": 0.183,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -4986,10 +4986,10 @@
    "2026-12-29": 103
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1365,
+   "UNCLASSIFIED": 1378,
    "KL_HONESTY": 126,
    "SETUP_PRESTATE": 89,
-   "REPEAT_DECISION": 40,
+   "REPEAT_DECISION": 41,
    "UNBOUND_REFERENCE_OR_AMOUNT": 33,
    "TIMESTAMP_WINDOW": 31,
    "DUTY_FIDELITY": 26,
