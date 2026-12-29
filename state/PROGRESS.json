@@ -2,8 +2,8 @@
  "schema": "peopleworks.atlas.progress.v1",
  "generatedBy": "tools/atlas_progress.py (LC-D71a; deterministic replay of the branch via tools/atlas_state.py; never typed)",
  "asOfLedger": {
-  "file": "CL-GALIAS-20261229-A869-r1.json",
-  "timestampUtc": "2026-12-29T10:21:24Z"
+  "file": "CL-GALIAS-20261229-A870-r1.json",
+  "timestampUtc": "2026-12-29T10:43:35Z"
  },
  "universe": {
   "v1": {
@@ -30,28 +30,28 @@
  },
  "anyCoverage": {
   "all": {
-   "value": 1721,
+   "value": 1722,
    "denominator": 2211,
-   "percent": 77.8381,
+   "percent": 77.8833,
    "definition": "distinct jobs (O*NET codes and PW-DISC labels) covered by at least one kind: breadth v1 (baseline + admitted), lean, depth, LC-D66a no-task alias or LC-D69g global alias; each job once"
   },
   "inScope": {
-   "value": 1721,
+   "value": 1722,
    "denominator": 2191,
-   "percent": 78.5486,
+   "percent": 78.5942,
    "definition": "the same, without the LC-D69c excluded codes"
   },
   "uncoveredInScope": {
-   "value": 470,
+   "value": 469,
    "denominator": 2191,
-   "percent": 21.4514,
+   "percent": 21.4058,
    "definition": "in-scope v1 jobs with no coverage of any kind"
   }
  },
  "byKind": {
   "note": "Each kind counts its own ids; one job can hold several kinds (e.g. a breadth record that is also lean-certified). The kinds are NOT additive: their sum overstates coverage. Use anyCoverage for the distinct total.",
   "sumOfKinds": {
-   "value": 2302,
+   "value": 2303,
    "definition": "plain sum of the five kind figures; NOT a coverage figure (double counts jobs held by several kinds)",
    "additive": "NOT_ADDITIVE"
   },
@@ -101,12 +101,12 @@
     "additive": "NOT_ADDITIVE"
    },
    "globalAlias": {
-    "value": 510,
+    "value": 511,
     "denominator": 2211,
-    "percent": 23.0665,
+    "percent": 23.1117,
     "definition": "LC-D69g aliases of global labels to the certified O*NET code they equal or narrow that still hold (atlas_state v1_globalAliasCovered); not dossiers",
-    "inScope": 510,
-    "onlyThisKind": 256,
+    "inScope": 511,
+    "onlyThisKind": 257,
     "alsoCoveredByAnotherKind": 254,
     "additive": "NOT_ADDITIVE"
    }
@@ -128,9 +128,9 @@
   "onetInScopeUncovered": [],
   "global": {
    "covered": {
-    "value": 725,
+    "value": 726,
     "denominator": 1195,
-    "percent": 60.6695,
+    "percent": 60.7531,
     "definition": "distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias"
    },
    "needsDossierUncovered": {
@@ -146,9 +146,9 @@
     "definition": "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)"
    },
    "otherOnBranchUncovered": {
-    "value": 14,
+    "value": 13,
     "denominator": 1195,
-    "percent": 1.1715,
+    "percent": 1.0879,
     "definition": "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)"
    },
    "notYetOnBranch": {
@@ -201,11 +201,11 @@
   "targetSource": "LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json), owner verbatim: \"Can you please keep completing dossiers? We have 2,000 dossiers to complete. Don't stop. Nobody authorized you to stop. Continue executing all dossiers until we have 100% dossiers made.\"",
   "reading": "LC-D65c reads the owner's '100% dossiers made' as full coverage, so the primary figure is distinct jobs with any coverage; dossier-backed (aliases left out) is shown beside it",
   "anyCoverage": {
-   "value": 1721,
+   "value": 1722,
    "denominator": 2000,
-   "percent": 86.05,
+   "percent": 86.1,
    "definition": "distinct jobs with any coverage (see anyCoverage) against the owner's target",
-   "remaining": 279,
+   "remaining": 278,
    "reached": false
   },
   "dossierBacked": {
@@ -434,33 +434,33 @@
  },
  "deltas": {
   "last24h": {
-   "from": "2026-12-28T10:21:24Z",
-   "to": "2026-12-29T10:21:24Z",
+   "from": "2026-12-28T10:43:35Z",
+   "to": "2026-12-29T10:43:35Z",
    "definition": "figure at the latest ledger timestamp minus the figure as it stood 24 h earlier (the last ledger at or before then); relative to ledger time, never the wall clock",
-   "anyCoverage": 256,
-   "anyCoverageInScope": 256,
+   "anyCoverage": 257,
+   "anyCoverageInScope": 257,
    "breadthV1": 0,
    "lean": 47,
    "depth": 0,
    "noTaskAlias": 0,
-   "globalAlias": 249
+   "globalAlias": 250
   },
   "last7d": {
-   "from": "2026-12-22T10:21:24Z",
-   "to": "2026-12-29T10:21:24Z",
+   "from": "2026-12-22T10:43:35Z",
+   "to": "2026-12-29T10:43:35Z",
    "definition": "figure at the latest ledger timestamp minus the figure as it stood 168 h earlier (the last ledger at or before then); relative to ledger time, never the wall clock",
-   "anyCoverage": 337,
-   "anyCoverageInScope": 337,
+   "anyCoverage": 338,
+   "anyCoverageInScope": 338,
    "breadthV1": 16,
    "lean": 47,
    "depth": 28,
    "noTaskAlias": 74,
-   "globalAlias": 510
+   "globalAlias": 511
   }
  },
  "history": {
   "definition": "one point before the first ledger (baseline records only) and one after each ledger in ledgers/MANIFEST.json order, stamped with the ledger's own timestampUtc (normalised to UTC); figures as defined above",
-  "points": 895,
+  "points": 896,
   "daily": [
    {
     "timestampUtc": "2026-12-07T23:59:40Z",
@@ -661,15 +661,15 @@
     "lastLedger": "CL-LEAN-20261228-A649-r1.json"
    },
    {
-    "timestampUtc": "2026-12-29T10:21:24Z",
-    "anyCoverage": 1721,
-    "anyCoverageInScope": 1721,
+    "timestampUtc": "2026-12-29T10:43:35Z",
+    "anyCoverage": 1722,
+    "anyCoverageInScope": 1722,
     "breadthV1": 721,
     "lean": 948,
     "depth": 49,
     "noTaskAlias": 74,
-    "globalAlias": 510,
-    "lastLedger": "CL-GALIAS-20261229-A869-r1.json"
+    "globalAlias": 511,
+    "lastLedger": "CL-GALIAS-20261229-A870-r1.json"
    }
   ],
   "series": [
@@ -10517,6 +10517,17 @@
     "depth": 49,
     "noTaskAlias": 74,
     "globalAlias": 510
+   },
+   {
+    "file": "CL-GALIAS-20261229-A870-r1.json",
+    "timestampUtc": "2026-12-29T10:43:35Z",
+    "anyCoverage": 1722,
+    "anyCoverageInScope": 1722,
+    "breadthV1": 721,
+    "lean": 948,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 511
    }
   ]
  },
@@ -10542,7 +10553,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T10:43:26Z",
+  "asOf": "2026-12-29T10:43:35Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -10678,18 +10689,18 @@
      "last7d": 46
     },
     "Claude-r1": {
-     "ledgersRecorded": 133,
+     "ledgersRecorded": 134,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 62,
-     "last7d": 195
+     "last7d": 196
     },
     "Claude-r2": {
      "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 27,
-     "last7d": 96
+     "reviews": 28,
+     "last7d": 97
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
@@ -10729,7 +10740,7 @@
    }
   },
   "leases": {
-   "open": 4,
+   "open": 5,
    "stale": 201,
    "done": 1267,
    "released": 1,
@@ -10755,6 +10766,13 @@
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T14:43:05Z"
+    },
+    {
+     "unit": "IG070-INGEST-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:43:35Z"
     },
     {
      "unit": "SEQ-CL",
@@ -12175,14 +12193,14 @@
    ]
   },
   "queue": {
-   "units": 399,
-   "ready": 398,
+   "units": 398,
+   "ready": 397,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 611,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 13,
+   "openBatches": 12,
    "next": [
     "G028-LEAN-RECORD",
     "G030-LEAN-RECORD",
