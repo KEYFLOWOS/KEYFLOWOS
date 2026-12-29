@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7ff8c6557a465df4-G066r1.json",
+  "sha256": "362896de89a48bfe61c0634e6c22be171650d0c3a357c021a97b00c34a48bef5"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 4 partial, 10 missing is right. All 30 tasks of 27-3023.00 are accounted for, kept or left out by number. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The alias question, answered as asked. In the media reading this label is very close to an alias of 27-3023.00: O*NET lists the exact title there (job_titles.csv:15341), the code covers analysts and commentary, and its tasks already include analysing news (22626), live commentary (22645), and reporting on sports as a special field (22639, left out here). It is not an alias of 27-3011.00, although the exact title is listed there too (15257): that code is mostly about hosting, playing music and running the console. It is not a plain alias as the label stands, because the title also names a club's performance data analyst, which is why the queue dropped it (REVIEW-GALIAS-r1.json; CL-GLOBAL-ALIASES-D69-r5.json).",
+   "fix": "For the owner: if the label means the media analyst only, make it an alias of 27-3023.00. If the club analyst is meant or both are, keep a dossier of its own."
+  },
+  {
+   "severity": "note",
+   "text": "What the dossier adds to the anchor is thinner than it says. L-3942 (commentary at events) nearly repeats 22645, and L-8955 is the anchor's 22626 applied to figures. The added substance is the figures and the match and player files (L-20114, L-1752, L-8953), and two of those rest on typed notes.",
+   "fix": "Say that the added duties name figures and players, and not that the anchor does not name analysis."
+  },
+  {
+   "severity": "note",
+   "text": "The four partials were tested against LC-D64 itself. 22629: the request by email and the agreed time in the calendar are what arranging produces; its open entry on the D66B list groups it with counsel rows, which it is not. 22649: an email is the communication. L-20114: the task is keeping a record, and a dated note on a team's contact keeps it as text; accepted as weak, which the row says. L-8953: a written report can be kept as a note and sent in an email; AI evaluation specialist (G026) rates the same task partial.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The search terms of 22626 and L-20114 were run again and find nothing; the control word supplier finds many files. No rights, press access, betting or tax rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T17:07:31Z"
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-758d1690f5485e65-G066r1.json",
+  "sha256": "d9f014fc0256c28c4e4a6db60227242167a1b8bf601393c601acab5bee3e3bc2"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 8 partial, 6 missing is right. All 29 tasks of 21-1094.00 are accounted for, kept or left out by number. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "19026, partial here and missing in the certified 21-1094.00, weighed as asked: partial is accepted. The task is to contact people in person, by phone or in writing, and a written reminder can be sent from a page. The certified reason was health information, which this reading leaves out, and the row turns back to missing if the step is a medical one.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The other partials were tested against LC-D64 itself. 19028 and 19027 rest on messages that can be sent, 19031, L-3754 and L-9216 on tasks that are keeping a record, and L-3753 on the note of the referral. L-1127 is rated as in Food bank coordinator (G021) and Nonprofit programme officer (G054), and L-1134 is missing as in G054.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-9216 says the calendar can move an entry but not change its text. True: the calendar page changes only the time or the status (master-calendar.tsx:281, 320; calendar/event-drawer.tsx:272). An editor for the text of Google events exists (keyflow-command/components/event-drawer.tsx:215), but nothing imports the calendar that opens it. The broadcast window reads no do-not-contact mark, as stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "19028, 19027 and 19026 say that the email window opens from a booking or from a contact with a second email address. It also opens from the contact's insight card, when it suggests an email (contact-insight-card.tsx:182), as Sports analyst says, and from the contact's recommendations page (crm/contacts/[contactId]/recommendations/page.tsx:95). No status changes.",
+   "fix": "Add the other two places, or say 'for example'."
+  },
+  {
+   "severity": "note",
+   "text": "The search terms of L-3755 and L-9216 were run again and find nothing. The word outreach alone is found, for sales messages and the owners' community, not for this work.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading is sound and not an alias: the title need not mean health work. The dossier says itself that 21-1093.00 fits this reading better than the queued anchor. For the owner: that choice, the overlap with Community volunteer (IG134), and whether gifts and grants belong in v1 (L049). No reporting duty, background check or data rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T17:07:31Z"
+}
