@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG028-INGEST-REVIEW-R2",
+ "ingestBatch": "IG028",
+ "record": {
+  "file": "scope/ingest/IG028.json",
+  "sha256": "39bf333242b037f658ede97f8dcb86b1808cecd6f7d163ca7b9a085c2587e61a",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0d15148f3d642378",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged from revision 1, which was agreed: incumbent-reported under two codes. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0d58cdce3039b4d5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Repaired as asked. 'Licensing Officer' is stated as a title of 13-1041.00 only, Tasks 21447 and 21452 show why that code fits too, and the method is NEEDS_DOSSIER with 43-4031.00 kept."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Finding 1 of revision 1 is resolved. Only this label changed. All citations were read again and match.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:48:34Z"
+}

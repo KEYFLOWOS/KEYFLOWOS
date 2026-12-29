@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG099-INGEST-REVIEW-R2",
+ "ingestBatch": "IG099",
+ "record": {
+  "file": "scope/ingest/IG099.json",
+  "sha256": "924f069e58b15e15e2b34520838055085570e69c68c2cb2b9da57ae3087bb801",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2dfc27de465e90e2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Unchanged from revision 1, which was agreed. ALIAS."
+  },
+  {
+   "id": "PW-DISC-2e06aaadb8fdce37",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Repaired as asked. All three codes with the title are now cited (rows 37305, 46580 and 46838), and the method is NEEDS_DOSSIER as MULTI. Exact and 51-4072.00 stay right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Finding 1 of revision 1 is resolved. Only this label changed. All citations were read again and match.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:48:34Z"
+}

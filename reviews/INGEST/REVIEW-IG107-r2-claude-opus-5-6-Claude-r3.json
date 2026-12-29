@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG107-INGEST-REVIEW-R2",
+ "ingestBatch": "IG107",
+ "record": {
+  "file": "scope/ingest/IG107.json",
+  "sha256": "3c74cb58232036ef170f6d7e191939db8c447b08f3e0be3845ab5c87be027260",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3181fca78edb5175",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Repaired as asked. The code is now 41-1011.00, whose Tasks 660, 658 and 671 are leading staff on a sales floor, which fits the retail family the queue gives. Narrower, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-31b219163a2a4840",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged from revision 1, which was agreed. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Finding 1 of revision 1 is resolved: code, relation and the 'word for word' sentence are corrected. Only this label changed. All citations were read again and match.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Shop floor supervisor: 'Shop Supervisor' is also under 39-1014.00 and 49-1011.00, not only 51-1011.00 as a reader could take from the evidence. The code is not affected.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:48:34Z"
+}

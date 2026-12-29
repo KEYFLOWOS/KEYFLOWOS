@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG271-INGEST-REVIEW-R2",
+ "ingestBatch": "IG271",
+ "record": {
+  "file": "scope/ingest/IG271.json",
+  "sha256": "5cf54fb55db4ea27e83ee84b413bee8dccd8e21b1ff15a91a6eb9d21caf71256",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dbaa0e299ecdce83",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Unchanged from revision 1, which was agreed. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-dbaad75c491b393f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Repaired as asked. 'Examining Officer' (13-2061.00) and 'Customs Examiner' (13-2081.00) are both named, and the method is NEEDS_DOSSIER. The change from exact to narrower is right: the anchor also covers travellers and immigration (Task 9450)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Finding 1 of revision 1 is resolved. Only this label changed. All citations were read again and match.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:48:34Z"
+}
