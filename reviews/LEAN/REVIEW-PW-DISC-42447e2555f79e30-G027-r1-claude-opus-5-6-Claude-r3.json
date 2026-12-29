@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-42447e2555f79e30-G027r1.json",
+  "sha256": "8c177d0d4f1f327076348622b8749b46a7293e97dbc718651dacee6a785c2ba0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The guards of the write routes the partial rows rest on were read and give the scopes named. 0 covered, 1 partial (7492), 11 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The failed cost save was traced: the web client sends POST to the commerce cost-profile path (product-cost.ts:49), and that controller has GET and PATCH only. The supplier controller has a PUT on its own path, which no web page uses. Rows L-6904 and L-15885 do not count it, which is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Searches run again on main for shelf life, barrier film, seal strength, packaging specification and bill of materials give no line in apps/web/src. The specification as a generated document is the only record the product keeps for this work, and the row says that no document type fits it and that it has no product link.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The boundary with the food technologist is author judgement and is said to be so. No food contact, label, date mark or waste rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:14:14Z"
+}

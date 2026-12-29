@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-614af9f934d6d699-G028r1.json",
+  "sha256": "72d2d7ea621b5ba51df4d4c51633d207c3db704fe90b0c21705e86fbb162e182"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The guards of the write routes the partial rows rest on were read and give the scopes named. 1 covered (8120), 9 partial, 5 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 8120 is covered although finding prospects is field work, as the row itself says. It was weighed as a possible wrong status. The page keeps the whole prospect record (contact, lead status, source, file import), and the same task has the same status in the reviewed batches G003 and G004. It is the most generous rating in the dossier.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 8127: the claim that no file in the commerce module writes stock was checked. The commerce files only read stock rows. Writes are in marketplace, continental-ops, the store order service and the Google Drive sync. An invoice line does not reduce stock, as stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The failed cost save was traced: the web client sends POST to the commerce cost-profile path (product-cost.ts:49), and that controller has GET and PATCH only. The supplier controller has a PUT on its own path, which no web page uses. The b2b-profiles route with the credit limit has no caller in apps/web/src, as rows 8113 and 8125 say. Add Stock Record sends the quantity to the upsert route and does not add to it.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The buying side comes from 13-1022.00, where O*NET files Merchant (job_titles.csv:2313). That is the reason the queue gave for a dossier, and five of its tasks are rated. No import, customs, price or VAT rule is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:14:14Z"
+}

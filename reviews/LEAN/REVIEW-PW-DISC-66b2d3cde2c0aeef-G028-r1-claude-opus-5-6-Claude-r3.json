@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-66b2d3cde2c0aeef-G028r1.json",
+  "sha256": "e3501da23ac884211e47a3a985d59fecc9bb30426e671712886a26c2a536cddb"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The guards of the write routes the partial rows rest on were read and give the scopes named. 0 covered, 2 partial (15200, L-23181), 10 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The hand-off says the title could be an alias of 39-4012.00 Crematory Operators. The evidence supports that: 'Crematory Operator' is a job title of that code (job_titles.csv:21454) and ten of its twelve tasks are the dossier's label-specific duties. The scope map LC-D69 r5 already names 39-4012.00 in its reason and still asks for a dossier on 39-4031.00, and lane_check requires that anchor. So this is a question for the queue owner and not a defect of the dossier. It is best answered before the batch is recorded.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "39-4012.00 has no row in task_ratings.csv, so null importance and type on the ten label-specific duties are correct.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The booking clash check was read: it compares the operator, or the service when no operator is named, so two operators can be booked at one hour for one chamber, as row 15200 says. Searches for cremat, funeral, deceas, mortuar, embalm, cremulator, hearse, ashes and retort in apps and packages give no line.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row L-23181 is partial for a pet only. Records about a deceased person are left out until the owner answers the open data question, which is the careful choice. No authority, paper or register of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:14:14Z"
+}
