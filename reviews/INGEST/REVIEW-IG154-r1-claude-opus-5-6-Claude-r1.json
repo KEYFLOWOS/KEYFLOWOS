@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG154-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG154",
+ "record": {
+  "file": "scope/ingest/IG154.json",
+  "sha256": "a1f98892eb8c3df63ac6fc8c29a8da2dc3c17b2b5f9dbea37806298aa43c3800",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a4ef871b9f31593b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Ferry crew member -> 53-5011.00 (narrower, NEEDS_DOSSIER). Agree. 53-5011.00 is right: it also lists 'Ferry Hand' and 'Ferryman'. Of its 24 tasks only Task 20934 names passengers, so ticket checks, passenger counts, safety messages and leading people out are duties not stated there, and refusing the alias is defensible. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a576367e09d17e00",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "IT procurement specialist -> 13-1023.00 (narrower, NEEDS_DOSSIER). Agree. 'Procurement Specialist' is under 13-1023.00 and two other non-residual codes, the LC-D69 MULTI case on the head title. None of the 19 tasks of 13-1023.00 names software or licences, so NEEDS_DOSSIER is right. Checked line by line: 3 of 3 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Ferry crew member: the evidence says O*NET lists 'Crew Member' only for restaurants, fishing and paving but misses the closest titles, 'Ferry Hand' (job_titles.csv:50976) and 'Ferryman' (job_titles.csv:50977), both under the recorded code. They strengthen the code; the method rests on the passenger duties, not on a missing title.",
+   "fix": "None needed in the record; the lean dossier author should cite the two titles."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
