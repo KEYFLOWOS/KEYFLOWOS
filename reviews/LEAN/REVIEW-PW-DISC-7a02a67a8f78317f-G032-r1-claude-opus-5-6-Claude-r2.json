@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7a02a67a8f78317f-G032r1.json",
+  "sha256": "0a3c64d09db86e7f0607a3da0783377fd1c7ef9784fd859415a049b81da64363"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Do not record G032 until the owner decides whether Funeral director is its own dossier or an alias of 39-4031.00. Reason: judged first, as the author asked, it is in my judgement the same job: this label is the certified 39-4031.00 Morticians, Undertakers, and Funeral Arrangers. O*NET lists Funeral Director there word for word, with Mortician, Undertaker and Funeral Arranger (job_titles.csv:21482, 21493, 21494, 21480). Seven label rows are that code's tasks, and four anchor rows (consulting the family, scheduling, comforting, prearranged funerals) are its tasks 3332, 15200, 3339 and 3345 in other words. The author reached the same view and says that code fits the day's work best. What is left over is the owner's side of a small home (prices, staff hours, supervision, complaints), which the certified 11-9171.00 already holds. The dossier says this openly and is correct for the reading it states, so it passes; whether to record it or to make the label an alias of 39-4031.00 should be settled first.",
+   "fix": "For the owner, before recording: choose dossier or alias (I would choose the alias); none in the payload. The follow-up draft FU-ATLAS-SENSITIVE-SERVICE-MESSAGES is worth keeping either way."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 21 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 11-9171.00, 39-4031.00 and 39-4021.00 (sha256 as certified): 18 of the 21 rows have the same status, 18837 and L-3340 are unrated there, and 18836 differs (next note). The selection note accounts for all 23 anchor tasks; for 39-4031.00 it does not mention 3344, 15201 and 15203 (shipping bodies abroad, managing the home, community activities).",
+   "fix": "Name the three tasks if revised."
+  },
+  {
+   "severity": "note",
+   "text": "18836 (missing; partial in the certified 11-9171.00) weighed as the author asked. Missing is right: the task is negotiating, and the certified 39-4031.00 rates the same act (3345) missing with the reason that the quote and the instalment invoice are kept around the talk.",
+   "fix": "None; the certified 11-9171.00 row can be looked at again when it is next revised."
+  },
+  {
+   "severity": "note",
+   "text": "L-20607 (partial for emailing only) and L-4516 (partial for a reminder only) are the thinnest rows. Both keep the certified 39-4021.00 status, and each says exactly how little is held, so I accept them. L-4516 rests on the same reminder that row 23984 calls around it only; that difference is inherited from the two certified files.",
+   "fix": "If revised, settle one reading of a reminder for 23984 and L-4516."
+  },
+  {
+   "severity": "note",
+   "text": "The email findings were confirmed in code, not run: completing a booking sends a message that says We would love to see you again (booking.templates.ts:208) and schedules a review request three days later (review-solicitation.service.ts), both on by default; the settings page list has no switch for either; a rebook reminder is set at 42 days (bookings.service.ts:93). Do Not Contact stops these automatic emails. No licence, permit rule or body is stated; the Trinidad and Tobago points are left UNVERIFIED.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:41:40Z"
+}

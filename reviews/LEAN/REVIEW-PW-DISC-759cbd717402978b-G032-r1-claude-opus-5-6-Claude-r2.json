@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-759cbd717402978b-G032r1.json",
+  "sha256": "2795d1bc38510908c31d2073b3612276d2907b5a2fde0b63ad8906fd1ac9f309"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Do not record G032 until the owner has decided on Funeral director, the other title of this batch (see its review). This title itself has nothing to settle.",
+   "fix": "None in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "Same job as a certified code or a queued title? Judged first, as the author asked. Not the certified 43-3031.00: that clerk keeps the whole set of books, and five of the 12 duties here (exceptions, putting charges right, irregular patterns, proposing changes, supplier payment controls) come from other codes. The near match is the queued Payments operations specialist (PW-DISC-e12de220d4ee6ec9, IG288), whose record describes a bank's or payment firm's own flow of payments with limit times, repairs and sanctions stops. This dossier leaves that reading out by name, so the two do not overlap as written.",
+   "fix": "None here. Whoever writes the IG288 dossier must keep to the bank or payment-firm reading, or propose an alias of this one."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 10 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 43-3031.00, 13-2071.00, 43-4051.00, 13-2099.04, 13-1111.00 and 13-1081.02 (sha256 as certified): every row they rate has the same status; 2494, 2492 and L-18954 are unrated there. The selection note accounts for all 28 anchor tasks.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The two product findings behind the new follow-ups were confirmed in code: processorFee is read by revenue-posting.service.ts:389 and nothing found writes it; automatic matching pairs one bank line with one entry of the same amount within 3 days; a provider read failure is logged and returned as an empty list (payments-ops.service.ts:107); the TTD total filters to charges and takes no refund off. The reconciliation report has a caller, as the CSV button (apps/web/src/lib/client/bank-reconciliation-ops.ts:295), and claims are confirmed on the Payments page.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess says the Staff role gives settings read, citing team-settings-helpers.tsx:103. It does not: STAFF_DENIED on line 91 of that file is settings, team and ai, so Staff has none for settings. The analyst needs settings read by grant to reach the document generator (row L-7282). No status changes.",
+   "fix": "Change the why text to: a grant, the Staff role gives none."
+  },
+  {
+   "severity": "note",
+   "text": "L-18954 missing is right: a case with evidence, due date and result is held nowhere. The search for chargeback finds one hit, in a test file (apps/server/src/modules/site/store-order-money-scope.spec.ts:87), and no payout, settlement or dispute table in the schema, so the finding stands.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:41:40Z"
+}
