@@ -4905,10 +4905,10 @@
   ],
   "certificates": 1909,
   "supersedingRevisions": 921,
-  "reviews": 2568,
-  "holdReviews": 349,
+  "reviews": 2570,
+  "holdReviews": 351,
   "passReviews": 2204,
-  "holdsPerCertificate": 0.183,
+  "holdsPerCertificate": 0.184,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -4923,7 +4923,7 @@
    "2026-12-29": 75
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1350,
+   "UNCLASSIFIED": 1360,
    "KL_HONESTY": 126,
    "SETUP_PRESTATE": 89,
    "REPEAT_DECISION": 40,
@@ -4931,7 +4931,7 @@
    "TIMESTAMP_WINDOW": 31,
    "DUTY_FIDELITY": 26,
    "EMERGENCY_ROLE_GATING": 22,
-   "SKIPPED_MANDATORY_STEP": 17,
+   "SKIPPED_MANDATORY_STEP": 18,
    "SOLE_PERSON_DEADLOCK": 13,
    "SEPARATION_OF_DUTIES": 12
   },
