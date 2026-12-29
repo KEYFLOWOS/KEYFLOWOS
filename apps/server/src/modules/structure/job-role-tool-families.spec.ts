@@ -1366,12 +1366,14 @@ const UNMAPPED: Record<string, string> = {
   // apply: granted since SWP-CENSUS-V1-A (P87) gated CatalogController.updateProduct (revenue write)
   approval: 'P206 (FU-TODAY-APPROVALS-STAFF, D-298): ApprovalController.create moved to per-requestType assertMayCreateApprovalRequest; listForBusiness is unscoped; decideStep is GOVERNED_UNGRANTED (AMBIENT-BOUND)',
   automations: 'FlowService.createAutomation/updateAutomation back no route; playbook routes (automation.controller) are unscoped',
+  brand: 'Wave G1: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body; HTTP routes gated by storefront:write',
   // bookings: granted since SWP-CENSUS-V1-A (P87) gated BookingsController write routes (bookings write)
   comms: 'CommunicationsService.sendBroadcast backs no route',
   community: 'reads Prisma directly; no service call',
   content: 'content-ops.controller declares no module scope (the legacy `content` key still grants content_*)',
   delegation: 'DelegationLoopService is reached only through autopilot.controller, which declares no module scope',
   documents: 'reads Prisma directly; no service call',
+  domain: 'Wave G2: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body; HTTP routes gated by storefront:write',
   draft: 'AiUsageService.callAi has no general member route (IdentityController generate-field/generate-profile are ARGUMENT_BOUND)',
   drive: 'google-drive.controller declares no module scope',
   enable: 'FlowService.updateAutomation backs no route',
@@ -1381,10 +1383,12 @@ const UNMAPPED: Record<string, string> = {
   generate: 'seo.controller declares no module scope',
   // goals: granted since SWP-CENSUS-KEY-B (P109, Ruling B2) gated KeyCortexGoalsController write routes (ai write)
   governance: 'governance.controller declares no module scope',
+  growth: 'Wave G4: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body; HTTP route gated by storefront:read',
   helpdesk: 'helpdesk.controller declares no module scope',
   // inventory: granted since PR195-BOOKS-DOORS (inventory_advance_purchase_order, expenses write) and
   // SWEEP-P0-SCOPES (inventory_adjust_stock, inventory_transfer_stock: storefront write)
   // keyflow: granted since SWP-CENSUS-GENOME (P84) gated KeyflowCommandController.createNote (ai write)
+  lead: 'Wave G1: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body',
   marketing: 'email-marketing.controller declares no module scope',
   marketplace: 'reads Prisma directly; no service call',
   people: 'StructureService.listPeople backs no route; TaskAssignmentService routes are unscoped',
@@ -1399,11 +1403,13 @@ const UNMAPPED: Record<string, string> = {
   send: 'send_message_with_approval: crm:write (CrmService.addNote) beside AiMessageSenderService.sendMessage, which backs no route',
   seo: 'reads Prisma and AiUsageService.callAi (no general member route; IdentityController AI routes are ARGUMENT_BOUND)',
   sequence: 'crm-sequence.controller declares no module scope',
+  site: 'Wave G1: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body; HTTP routes gated by storefront:write',
   social: 'social.controller declares no module scope',
   store: 'reads Prisma directly; no service call',
   suppliers: 'supplier.controller declares no module scope',
   sync: 'seo.controller declares no module scope',
   time: 'time-entry.controller declares no module scope (the legacy `projects`/`time` keys still grant time_*)',
+  website: 'Wave G2: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body; HTTP routes gated by storefront:write',
   // update: granted since SWP-CENSUS-GENOME (P84) gated BlueprintController.update (settings write); update_status_with_confirmation stays in UNGRANTED
 };
 

@@ -1,6 +1,6 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -408,55 +408,61 @@ export class EmailMarketingService {
           businessId,
         }));
 
-      if (recipientData.length > 0) {
-        await this.prisma.client.emailCampaignContact.createMany({
-          data: recipientData,
-          skipDuplicates: true,
-        });
-      }
-
       let gmailDelivered = 0;
       let gmailFailed = 0;
       let gmailConnected = false;
 
-      if (this.gmail && recipientData.length > 0) {
-        try {
+      if (recipientData.length > 0) {
+        if (this.gmail) {
           const business = await this.prisma.client.business.findUnique({
             where: { id: businessId },
             select: { gmailEmail: true, gmailAccessToken: true },
           });
           gmailConnected = !!(business?.gmailEmail && business?.gmailAccessToken);
-
-          if (gmailConnected) {
-            for (const recipient of recipientData) {
-              try {
-                const htmlBody = this.injectTrackingAndFooter(
-                  campaign.body,
-                  id,
-                  recipient.contactId,
-                  businessId,
-                );
-                await this.gmail.sendEmail({
-                  businessId,
-                  to: recipient.email,
-                  subject: campaign.subject,
-                  htmlBody,
-                });
-                gmailDelivered++;
-                await new Promise((r) => setTimeout(r, 200));
-              } catch (err: unknown) {
-                gmailFailed++;
-                this.logger.warn(`Failed to send email to ${recipient.email}: ${err instanceof Error ? err.message : String(err)}`);
-                await this.prisma.client.emailCampaignContact.updateMany({
-                  where: { campaignId: id, contactId: recipient.contactId },
-                  data: { status: 'BOUNCED', bouncedAt: new Date() },
-                });
-              }
-            }
-          }
-        } catch (err: unknown) {
-          this.logger.warn(`Gmail check failed: ${err instanceof Error ? err.message : String(err)}`);
         }
+
+        if (!gmailConnected || !this.gmail) {
+          throw new BadRequestException(
+            'Email sender not connected. Connect Gmail in Settings before sending email campaigns.',
+          );
+        }
+
+        await this.prisma.client.emailCampaignContact.createMany({
+          data: recipientData,
+          skipDuplicates: true,
+        });
+
+        for (const recipient of recipientData) {
+          try {
+            const htmlBody = this.injectTrackingAndFooter(
+              campaign.body,
+              id,
+              recipient.contactId,
+              businessId,
+            );
+            await this.gmail.sendEmail({
+              businessId,
+              to: recipient.email,
+              subject: campaign.subject,
+              htmlBody,
+            });
+            gmailDelivered++;
+            await new Promise((r) => setTimeout(r, 200));
+          } catch (err: unknown) {
+            gmailFailed++;
+            this.logger.warn(`Failed to send email to ${recipient.email}: ${err instanceof Error ? err.message : String(err)}`);
+            await this.prisma.client.emailCampaignContact.updateMany({
+              where: { campaignId: id, contactId: recipient.contactId },
+              data: { status: 'BOUNCED', bouncedAt: new Date() },
+            });
+          }
+        }
+      }
+
+      if (recipientData.length > 0 && gmailDelivered === 0) {
+        throw new BadRequestException(
+          'All campaign emails failed to send via Gmail. Check your Gmail connection and try again.',
+        );
       }
 
       const updatedCampaign = await this.prisma.client.emailCampaign.update({
@@ -465,19 +471,20 @@ export class EmailMarketingService {
           status: 'SENT',
           sentAt: new Date(),
           totalRecipients: recipientData.length,
-          sentCount: recipientData.length,
+          sentCount: gmailDelivered,
         },
       });
-      this.events.emit('campaign.sent', { campaign: updatedCampaign, businessId, recipientCount: recipientData.length } as CampaignSentPayload);
-      this.events.emit('email_campaign.sent', { campaign: updatedCampaign, businessId, recipientCount: recipientData.length });
+      this.events.emit('campaign.sent', { campaign: updatedCampaign, businessId, recipientCount: gmailDelivered } as CampaignSentPayload);
+      this.events.emit('email_campaign.sent', { campaign: updatedCampaign, businessId, recipientCount: gmailDelivered });
       this.invalidateStatsCache(businessId);
 
-      const warning = !gmailConnected && recipientData.length > 0
-        ? 'Campaign recorded but emails not delivered. Connect Gmail to send real emails.'
-        : undefined;
+      const warning: string | undefined =
+        gmailFailed > 0
+          ? `${gmailFailed} recipient(s) failed delivery and were marked BOUNCED.`
+          : undefined;
 
       return {
-        sent: recipientData.length,
+        sent: gmailDelivered,
         suppressed: suppressed.length,
         gmailDelivered,
         gmailFailed,

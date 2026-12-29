@@ -152,9 +152,23 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'reconcile_run_auto_match',
   'reconcile_sweep_statements',
   'reports_generate',
-  // Your page.
+  // Your page, brand kit, logo, website setup, and lead capture.
   'apply_storefront_recommendation',
   'draft_storefront_copy',
+  'brand_generate_logo',
+  'brand_setup_kit',
+  'site_configure_and_publish',
+  'site_create_bookable_service',
+  'lead_form_create_and_embed',
+  'domain_connect_and_verify',
+  'website_import_existing',
+  'website_generate_embeds',
+  'growth_presence_audit',
+  // Social OAuth readiness, connect links, handle sync & spec validation (Wave 3 deterministic tools).
+  'social_audit_connections',
+  'social_get_connect_links',
+  'social_sync_handles',
+  'social_validate_and_utm',
   // Settings: the team, the business profile and its documents, onboarding.
   'people_assign_task',
   'people_list',

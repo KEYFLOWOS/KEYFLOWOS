@@ -207,6 +207,16 @@ const CROSS_DOMAIN_ROUTES: Record<string, string> = {
   reconcile_sweep_statements: 'the reconciliation screen — prefix/route spelling differ',
 
   create_task: 'tasks live on the projects board',
+  // Wave G1-G4 brand, website, domain, and lead-form setup tools — each points to the live
+  // manual screen where a human edits that exact resource (storefront, profile, bookings, marketing).
+  brand_generate_logo: 'logo and brand assets live in the Store / Website studio (/app/store)',
+  brand_setup_kit: 'brand kit colors, tagline, and social handles live on the business profile (/app/profile)',
+  site_configure_and_publish: 'website configuration and publishing live in the Store / Website studio (/app/store)',
+  site_create_bookable_service: 'bookable services are managed on the Bookings screen (/app/bookings)',
+  lead_form_create_and_embed: 'lead capture forms and embeds are managed from the Store / Website studio (/app/store)',
+  domain_connect_and_verify: 'custom domain settings live in the Store / Website studio (/app/store)',
+  website_import_existing: 'website import and migration live in the Store / Website studio (/app/store)',
+  social_sync_handles: 'business social handles live on the Store / Website studio (/app/store)',
   people_assign_task: 'a task is assigned from the board it lives on, not the people screen',
   create_followup_queue: 'follow-up queues are automations',
   tag_contact: 'tagging happens on the contact record',

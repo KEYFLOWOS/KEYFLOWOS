@@ -8,12 +8,24 @@ interface Service {
   id: string;
   name: string;
   price: number;
-  durationMinutes: number;
+  duration?: number;
+  durationMinutes?: number;
 }
 
 interface Staff {
   id: string;
   name: string;
+}
+
+interface PublicStorefrontPayload {
+  business?: {
+    id?: string;
+    name?: string;
+    currency?: string;
+    staff?: Staff[];
+  };
+  services?: Service[];
+  staff?: Staff[];
 }
 
 export default function BookingWidgetPage() {
@@ -24,6 +36,9 @@ export default function BookingWidgetPage() {
   const primary = searchParams.get('primary') || '#f97316';
 
   const [step, setStep] = useState<'loading' | 'form' | 'success' | 'error'>('loading');
+  const [businessId, setBusinessId] = useState('');
+  const [businessName, setBusinessName] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [services, setServices] = useState<Service[]>([]);
   const [staffList, setStaffList] = useState<Staff[]>([]);
   const [serviceId, setServiceId] = useState('');
@@ -36,10 +51,18 @@ export default function BookingWidgetPage() {
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
-    apiGet<{ services?: Service[]; staff?: Staff[] }>(`/site/storefront/public/${encodeURIComponent(slug)}`)
-      .then(({ data }) => {
-        setServices(data?.services ?? []);
-        setStaffList(data?.staff ?? []);
+    apiGet<PublicStorefrontPayload>(`/site/storefront/public/${encodeURIComponent(slug)}`)
+      .then(({ data, error }) => {
+        if (error || !data?.business?.id) {
+          setStep('error');
+          setErrorMsg(error || 'Unable to load booking options.');
+          return;
+        }
+        setBusinessId(data.business.id);
+        setBusinessName(data.business.name || '');
+        setCurrency((data.business.currency || 'USD').toUpperCase());
+        setServices(data.services ?? []);
+        setStaffList(data.staff ?? data.business.staff ?? []);
         setStep('form');
       })
       .catch(() => {
@@ -57,22 +80,42 @@ export default function BookingWidgetPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!businessId) {
+      setStep('error');
+      setErrorMsg('Storefront not loaded yet. Please refresh.');
+      return;
+    }
+    const parsedDate = new Date(startTime);
+    if (Number.isNaN(parsedDate.getTime())) {
+      setStep('error');
+      setErrorMsg('Please choose a valid appointment date and time.');
+      return;
+    }
     setStep('loading');
     const { data, error } = await apiPost<{
-      bookingId: string;
+      bookingId?: string;
+      id?: string;
       invoiceId?: string;
-      success: boolean;
+      success?: boolean;
     }>({
-      path: `/bookings/public/businesses/${encodeURIComponent(slug)}`,
-      body: { serviceId, staffId, startTime, firstName, email, phone },
+      path: `/bookings/public/businesses/${encodeURIComponent(businessId)}`,
+      body: {
+        serviceId,
+        staffId: staffId || undefined,
+        startTime: parsedDate.toISOString(),
+        firstName,
+        email,
+        phone: phone || undefined,
+      },
     });
-    if (error || !data?.success) {
+    const createdId = data?.bookingId || data?.id;
+    if (error || (!data?.success && !createdId)) {
       setStep('error');
       setErrorMsg(error || 'Booking failed. Please try again.');
     } else {
-      setResult(data);
+      setResult({ bookingId: createdId, invoiceId: data?.invoiceId });
       setStep('success');
-      notifyParent('booking:success', { bookingId: data.bookingId, invoiceId: data.invoiceId });
+      notifyParent('booking:success', { bookingId: createdId, invoiceId: data?.invoiceId });
     }
   };
 
@@ -97,7 +140,9 @@ export default function BookingWidgetPage() {
 
       <div className="mx-auto max-w-sm space-y-4">
         <div className="text-center">
-          <h1 className="text-lg font-semibold">Book an Appointment</h1>
+          <h1 className="text-lg font-semibold">
+            {businessName ? `Book with ${businessName}` : 'Book an Appointment'}
+          </h1>
           <p className="text-xs opacity-60 mt-1">Powered by KeyflowOS</p>
         </div>
 
@@ -155,7 +200,7 @@ export default function BookingWidgetPage() {
                 <option value="">Select a service...</option>
                 {services.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} · TTD {s.price}
+                    {s.name} · {currency} {s.price}{(s.duration ?? s.durationMinutes) ? ` (${s.duration ?? s.durationMinutes} min)` : ''}
                   </option>
                 ))}
               </select>
@@ -193,7 +238,7 @@ export default function BookingWidgetPage() {
               <input
                 type="text"
                 required
-                placeholder="John Doe"
+                placeholder="Jane Doe"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-offset-0 ${input}`}
@@ -204,7 +249,7 @@ export default function BookingWidgetPage() {
               <input
                 type="email"
                 required
-                placeholder="john@example.com"
+                placeholder="jane@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-offset-0 ${input}`}
@@ -214,7 +259,7 @@ export default function BookingWidgetPage() {
               <label className="block text-xs font-medium opacity-70">Phone</label>
               <input
                 type="tel"
-                placeholder="868-123-4567"
+                placeholder="+1 555 010 9999"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-offset-0 ${input}`}

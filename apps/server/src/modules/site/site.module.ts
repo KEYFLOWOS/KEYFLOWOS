@@ -5,6 +5,8 @@ import { PaymentsModule } from '../payments/payments.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { CrmModule } from '../crm/crm.module';
 import { CommerceModule } from '../commerce/commerce.module';
+import { CatalogModule } from '../catalog/catalog.module';
+import { LeadFormsModule } from '../lead-forms/lead-forms.module';
 import { FinanceModule } from '../finance/finance.module';
 import { PublicEventsModule } from '../public-events/public-events.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
@@ -23,6 +25,9 @@ import { StorefrontIntelligenceService } from './presence/storefront-intelligenc
 import { StorefrontIntelligenceScheduler } from './presence/storefront-intelligence.scheduler';
 import { CustomerReferralService } from './customer-referral.service';
 import { CaseStudyService } from './case-study.service';
+import { BrandSiteSetupService } from './brand-site-setup.service';
+import { CustomDomainService } from './custom-domain.service';
+import { ExternalWebsiteImporterService } from './external-website-importer.service';
 
 @Module({
   imports: [
@@ -33,11 +38,13 @@ import { CaseStudyService } from './case-study.service';
     NotificationsModule,
     CrmModule,
     CommerceModule,
+    CatalogModule,
+    LeadFormsModule,
     FinanceModule,
     forwardRef(() => PublicEventsModule),
   ],
   controllers: [SiteController, PresenceController],
-  providers: [SiteService, StoreOrderService, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, StorefrontConversionScheduler, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, StorefrontIntelligenceScheduler, CustomerReferralService, CaseStudyService],
-  exports: [SiteService, StoreOrderService, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, CustomerReferralService, CaseStudyService],
+  providers: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, StorefrontConversionScheduler, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, StorefrontIntelligenceScheduler, CustomerReferralService, CaseStudyService],
+  exports: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, CustomerReferralService, CaseStudyService],
 })
 export class SiteModule {}

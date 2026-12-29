@@ -271,3 +271,21 @@ export class SiteConsentDto {
   @IsBoolean()
   consent!: boolean;
 }
+
+export class ConnectCustomDomainDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(253)
+  domain?: string;
+}
+
+export class ImportExternalWebsiteDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  url?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  persist?: boolean;
+}

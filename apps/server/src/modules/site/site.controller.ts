@@ -1,9 +1,11 @@
-import { BadRequestException, ForbiddenException, Controller, Get, Put, Post, Patch, Param, Body, Query, Inject, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Delete, ForbiddenException, NotFoundException, Optional, Controller, Get, Put, Post, Patch, Param, Body, Query, Inject, Req, UseGuards } from '@nestjs/common';
 import type { Request } from 'express';
 import { readVisitorIdFromRequest } from '../../core/utils/visitor-cookie';
 import { SiteService } from './site.service';
 import {
+  ConnectCustomDomainDto,
   CreatePromoCodeDto,
+  ImportExternalWebsiteDto,
   SiteAnalyticsDayDto,
   SiteCheckoutDto,
   SiteConsentDto,
@@ -25,6 +27,15 @@ import { QualificationService } from './qualification.service';
 import { StorefrontConversionService } from './storefront-conversion.service';
 import { CustomerReferralService } from './customer-referral.service';
 import { CaseStudyService } from './case-study.service';
+import {
+  BrandSiteSetupService,
+  type ConfigureWebsiteInput,
+  type CreateBookableServiceInput,
+  type GenerateLogoInput,
+  type SetupBrandKitInput,
+} from './brand-site-setup.service';
+import { CustomDomainService } from './custom-domain.service';
+import { ExternalWebsiteImporterService } from './external-website-importer.service';
 import { PaymentsService } from '../payments/payments.service';
 import {
   STOREFRONT_CHECKOUT_METHODS,
@@ -40,6 +51,7 @@ import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-
 import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
 import { sanitize, sanitizeObject } from '../../core/utils/sanitize';
 import { Public } from '../../core/auth/public.decorator';
+import { LeadFormsService } from '../lead-forms/lead-forms.service';
 
 /** The member a request acts for, as AuthMiddleware attaches it (read by the revenue-read checks below). */
 function requestActor(req: Request): { id?: string; role?: string } | undefined {
@@ -58,7 +70,103 @@ export class SiteController {
     @Inject(CaseStudyService) private readonly caseStudyService: CaseStudyService,
     @Inject(PaymentsService) private readonly paymentsService: PaymentsService,
     @Inject(StorefrontConversionService) private readonly conversionService: StorefrontConversionService,
+    @Optional() @Inject(BrandSiteSetupService) private readonly brandSiteSetup?: BrandSiteSetupService,
+    @Optional() @Inject(CustomDomainService) private readonly customDomains?: CustomDomainService,
+    @Optional() @Inject(ExternalWebsiteImporterService) private readonly websiteImporter?: ExternalWebsiteImporterService,
+    @Optional() @Inject(LeadFormsService) private readonly leadFormsService?: LeadFormsService,
   ) {}
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/brand/generate-logo')
+  generateBrandLogo(
+    @Param('businessId') businessId: string,
+    @Body() body: GenerateLogoInput,
+  ) {
+    if (!this.brandSiteSetup) throw new BadRequestException('BrandSiteSetupService unavailable');
+    return this.brandSiteSetup.generateLogo(businessId, body ?? {});
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Put('businesses/:businessId/brand-kit')
+  setupBrandKit(
+    @Param('businessId') businessId: string,
+    @Body() body: SetupBrandKitInput,
+    @Req() req: Request,
+  ) {
+    if (!this.brandSiteSetup) throw new BadRequestException('BrandSiteSetupService unavailable');
+    return this.brandSiteSetup.setupBrandKit(businessId, body ?? {}, requestActor(req));
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/website/setup')
+  configureAndPublishWebsite(
+    @Param('businessId') businessId: string,
+    @Body() body: ConfigureWebsiteInput,
+    @Req() req: Request,
+  ) {
+    if (!this.brandSiteSetup) throw new BadRequestException('BrandSiteSetupService unavailable');
+    return this.brandSiteSetup.configureAndPublishWebsite(businessId, body ?? {}, requestActor(req));
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/website/services')
+  createWebsiteBookableService(
+    @Param('businessId') businessId: string,
+    @Body() body: CreateBookableServiceInput,
+  ) {
+    if (!this.brandSiteSetup) throw new BadRequestException('BrandSiteSetupService unavailable');
+    return this.brandSiteSetup.createBookableService(businessId, body);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
+  @Get('businesses/:businessId/domains')
+  getCustomDomain(@Param('businessId') businessId: string) {
+    if (!this.customDomains) throw new BadRequestException('CustomDomainService unavailable');
+    return this.customDomains.getDomainStatus(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/domains')
+  connectCustomDomain(
+    @Param('businessId') businessId: string,
+    @Body() body: ConnectCustomDomainDto,
+  ) {
+    if (!this.customDomains) throw new BadRequestException('CustomDomainService unavailable');
+    return this.customDomains.connectDomain(businessId, body?.domain ?? '');
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/domains/verify')
+  verifyCustomDomain(@Param('businessId') businessId: string) {
+    if (!this.customDomains) throw new BadRequestException('CustomDomainService unavailable');
+    return this.customDomains.verifyDomain(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Delete('businesses/:businessId/domains')
+  removeCustomDomain(@Param('businessId') businessId: string) {
+    if (!this.customDomains) throw new BadRequestException('CustomDomainService unavailable');
+    return this.customDomains.removeDomain(businessId);
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'write')
+  @Post('businesses/:businessId/website/import')
+  importExternalWebsite(
+    @Param('businessId') businessId: string,
+    @Body() body: ImportExternalWebsiteDto,
+  ) {
+    if (!this.websiteImporter) throw new BadRequestException('ExternalWebsiteImporterService unavailable');
+    return this.websiteImporter.importWebsite(businessId, body?.url ?? '', { persist: body?.persist });
+  }
 
   // FU-SITE-ANALYTICS-REVENUE-SCOPE (D-100, D-234; security review M2): each
   // row's revenue and orders are withheld from a member without revenue read.
@@ -125,9 +233,30 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
-  @Public('Public storefront site configuration lookup by slug')
+  @Public('Public storefront site configuration lookup by slug (plus verified custom-domain/TLS & active lead-form dispatch)')
   @Get('storefront/public/:slug')
-  getPublicStorefront(@Param('slug') slug: string) {
+  async getPublicStorefront(
+    @Param('slug') slug: string,
+    @Query('host') host?: string,
+    @Query('domain') domain?: string,
+    @Query('formId') formId?: string,
+  ) {
+    if (slug === '__domain__') {
+      if (!host?.trim() || !this.customDomains) throw new BadRequestException('host query parameter is required');
+      const resolved = await this.customDomains.resolveVerifiedHost(host);
+      if (!resolved) throw new NotFoundException('Custom domain not verified');
+      return resolved;
+    }
+    if (slug === '__tls__') {
+      if (!domain?.trim() || !this.customDomains) throw new BadRequestException('domain query parameter is required');
+      const resolved = await this.customDomains.resolveVerifiedHost(domain);
+      if (!resolved) throw new NotFoundException('Domain not authorized for TLS');
+      return { allowed: true, domain: resolved.domain };
+    }
+    if (slug === '__lead_form__') {
+      if (!formId?.trim() || !this.leadFormsService) throw new NotFoundException('Lead form not found');
+      return this.leadFormsService.getPublicForm(formId.trim());
+    }
     return this.siteService.getPublicStorefront(slug);
   }
 
@@ -790,6 +919,14 @@ export class SiteController {
     @Req() req: Request,
   ) {
     return this.caseStudyService.unpublish(businessId, caseStudyId, requestActor(req));
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('storefront', 'read')
+  @Get('businesses/:businessId/growth-audit')
+  getGrowthPresenceAudit(@Param('businessId') businessId: string) {
+    if (!this.brandSiteSetup) throw new BadRequestException('BrandSiteSetupService unavailable');
+    return this.brandSiteSetup.runGrowthPresenceAudit(businessId);
   }
 
   @UseGuards(PublicRateLimitGuard)
