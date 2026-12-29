@@ -312,7 +312,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG011-INGEST-RECORD",
     "IL011-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"

@@ -898,7 +898,15 @@
   "CL-GALIAS-20261229-A869-r1.json",
   "CL-GALIAS-20261229-A870-r1.json",
   "CL-LEAN-20261229-A871-r1.json",
-  "CL-LEAN-20261229-A872-r1.json"
+  "CL-LEAN-20261229-A872-r1.json",
+  "CL-LEAN-20261229-A873-r1.json",
+  "CL-LEAN-20261229-A874-r1.json",
+  "CL-LEAN-20261229-A875-r1.json",
+  "CL-LEAN-20261229-A876-r1.json",
+  "CL-LEAN-20261229-A877-r1.json",
+  "CL-LEAN-20261229-A878-r1.json",
+  "CL-LEAN-20261229-A879-r1.json",
+  "CL-GALIAS-20261229-A880-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1090,11 +1098,11 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 952,
+  "covered": 966,
   "denominator": 2211,
-  "percent": 43.0574,
+  "percent": 43.6906,
   "onet": 901,
-  "global": 51,
+  "global": 65,
   "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"
  },
  "v1_scopeExclusions": {
@@ -1197,9 +1205,9 @@
  },
  "v1_globalAliasCovered": {
   "standard": "LC-D69g alias of a global label (PW-DISC id, queue method ALIAS) to the breadth-, lean- or depth-certified O*NET code it equals or narrows; not a dossier; each label once; separate from breadth, depth, lean and v1_aliasCovered",
-  "covered": 511,
+  "covered": 512,
   "denominator": 2211,
-  "percent": 23.1117,
+  "percent": 23.1569,
   "alsoInV1Breadth": 254,
   "additive": "NOT_ADDITIVE: a label already breadth-admitted counts in v1 too; never add this figure to v1, v1_inScope or any other figure (the queue's countsInV1AtScoping marks 439 such alias labels)",
   "queueAliasLabels": 261,
@@ -1222,7 +1230,7 @@
    "NEEDS_DOSSIER": 456,
    "NEEDS_REVIEW": 0
   },
-  "aliasRecorded": 250,
+  "aliasRecorded": 251,
   "leanCertified": 0,
   "records": [
    "IG001",
@@ -8779,6 +8787,70 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A873-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A874-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A875-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A876-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A877-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A878-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A879-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A880-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -11250,28 +11322,42 @@
   "PW-DISC-46d7600bd78ff9a0",
   "PW-DISC-472de1493fc9f9ed",
   "PW-DISC-4978726ccd44a4d1",
+  "PW-DISC-4b990150dd3ff49d",
   "PW-DISC-5317df9c3b7c9e85",
   "PW-DISC-55874adc561dbc71",
+  "PW-DISC-56f4e1e53515ebca",
   "PW-DISC-59458508a0827cff",
   "PW-DISC-5a8cd4e2daa52e61",
+  "PW-DISC-5dffe5ae92d3f92e",
   "PW-DISC-5f61a35301dc8fc6",
   "PW-DISC-60ecc50303e7391a",
   "PW-DISC-613c1ab10b04010d",
+  "PW-DISC-614af9f934d6d699",
+  "PW-DISC-628ad2c465688100",
   "PW-DISC-64e760672d1d9a84",
+  "PW-DISC-66b2d3cde2c0aeef",
   "PW-DISC-689823f1d9f1ade5",
   "PW-DISC-68cce4d5832113ce",
+  "PW-DISC-69171a41ee83eb56",
   "PW-DISC-6b0061928be01e88",
   "PW-DISC-6ce7b172203a3a5b",
+  "PW-DISC-6dbd0f28d0d97656",
   "PW-DISC-6e2216765f9915d2",
   "PW-DISC-6e64e38edc472fef",
   "PW-DISC-748eb7782fdd31cf",
+  "PW-DISC-752d3cecaed6cdee",
   "PW-DISC-782cf01cd511ce47",
+  "PW-DISC-7916d320cfb537ee",
   "PW-DISC-798e29d9dde2282c",
   "PW-DISC-7a3bda0176155bc2",
   "PW-DISC-7ffe74f60fc9eac5",
   "PW-DISC-8297b366a057da26",
+  "PW-DISC-860a38b835e615e8",
+  "PW-DISC-89dc2d86c3f76306",
   "PW-DISC-8b133a3868993176",
   "PW-DISC-8b894c93c80d91bd",
+  "PW-DISC-8cda6bf40a9bd237",
+  "PW-DISC-8d78490be07e6fb8",
   "PW-DISC-9088251ae18e3fc5",
   "PW-DISC-9364b087b54be753",
   "PW-DISC-94ed5efba77f84fb",
@@ -11383,6 +11469,7 @@
   "PW-DISC-03cdb9fc6ade877a",
   "PW-DISC-046fb2992a97b360",
   "PW-DISC-050c0f302098a117",
+  "PW-DISC-05803deb3247c47c",
   "PW-DISC-05d9d1e1784b23bb",
   "PW-DISC-05ec67ca6e5b3188",
   "PW-DISC-07e636222559ff07",
