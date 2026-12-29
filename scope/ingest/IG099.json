@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG099-INGEST",
  "ingestBatch": "IG099",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,10 +13,10 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG099",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:02:21Z",
+ "timestampUtc": "2026-12-29T01:34:17Z",
  "labels": [
   {
    "id": "PW-DISC-2dfc27de465e90e2",
@@ -37,12 +37,21 @@
    "onetCode": "51-4072.00",
    "onetTitle": "Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic",
    "semanticRelation": "exact",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Injection Molding Operator' (job_titles.csv:37305) under this code; the only other is 51-9195.00 (job_titles.csv:46580). Tasks read: Task 10175 'Set up, operate, or tend metal or plastic molding, casting, or coremaking machines to mold or cast metal or thermoplastic parts or products' (task_statements.csv:16321); Task 10173 'Observe continuous operation of automatic machines to ensure that products meet specifications and to detect jams or malfunctions, making adjustments as necessary' (task_statements.csv:16320); Task 10177 'Turn valves and dials of machines to regulate pressure, temperature, and speed and feed rates, and to set cycle times' (task_statements.csv:16322); Task 10174 'Measure and visually inspect products for surface and dimension defects to ensure conformance to specifications, using precision measuring instruments' (task_statements.csv:16319); Task 10188 'Remove parts, such as dies, from machines after production runs are finished' (task_statements.csv:16326). Draft confirmed. Exact: the same title in American spelling.",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Injection Molding Operator' (job_titles.csv:37305) under this code, 51-9195.00 (job_titles.csv:46580) and 51-9197.00 Tire Builders (job_titles.csv:46838). 51-4072.00 is kept because its tasks mould plastic and metal. Tasks read: Task 10175 'Set up, operate, or tend metal or plastic molding, casting, or coremaking machines to mold or cast metal or thermoplastic parts or products' (task_statements.csv:16321); Task 10173 'Observe continuous operation of automatic machines to ensure that products meet specifications and to detect jams or malfunctions, making adjustments as necessary' (task_statements.csv:16320); Task 10177 'Turn valves and dials of machines to regulate pressure, temperature, and speed and feed rates, and to set cycle times' (task_statements.csv:16322); Task 10174 'Measure and visually inspect products for surface and dimension defects to ensure conformance to specifications, using precision measuring instruments' (task_statements.csv:16319); Task 10188 'Remove parts, such as dies, from machines after production runs are finished' (task_statements.csv:16326). Draft confirmed. Exact: the same title in American spelling.",
    "candidate": {
     "draftCanonicalCandidate": "51-4072.00",
     "verdict": "CONFIRMED"
-   }
+   },
+   "aliasRefused": "O*NET lists the title under two other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher): 51-9195.00, which moulds materials other than metal and plastic, and 51-9197.00, which builds tyres. The dossier must fix the material as plastic. The work itself is close to the anchor."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG099-r1-claude-opus-5-6-Claude-r3.json",
+  "findings": [
+   "Injection moulding operator: checked in job_titles.csv; the title is in rows 37305, 46580 and 46838, so under two other non-residual codes and not one -> evidence corrected and method changed to NEEDS_DOSSIER with aliasRefused; code 51-4072.00 and relation exact kept"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG099",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
