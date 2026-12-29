@@ -1,0 +1,25 @@
+{
+  "schema": "peopleworks.atlas.worker-batch-receipt.v1",
+  "receiptFor": "LEAN-PW-DISC-44e9cf2326ab2934-G034r1.json",
+  "workerName": "Claude-Gauss",
+  "lane": "Claude",
+  "timestampUtc": "2026-12-29T05:44:40Z",
+  "stage": "LEAN_AUTHOR_G034_R1",
+  "payloadFile": "LEAN-PW-DISC-44e9cf2326ab2934-G034r1.json",
+  "payloadDriveFileId": "1cnicNKcvpg9OBD015WBzh5ODPYH3pVxt",
+  "payloadBytes": 37173,
+  "payloadSha256": "f84ee57e8e33ca9df786588bf5f6f70a9d9891f76746174603015469b100ebdf",
+  "readback": {
+    "method": "Drive download_file_content of stored bytes",
+    "bytes": 37173,
+    "sha256": "f84ee57e8e33ca9df786588bf5f6f70a9d9891f76746174603015469b100ebdf",
+    "verified": true
+  },
+  "parentReceiptSha256": null,
+  "exactIdCount": 1,
+  "exactIdList": [
+    "PW-DISC-44e9cf2326ab2934"
+  ],
+  "duplicateIdsInList": 0,
+  "liveMasterAdmissionsClaimed": 0
+}

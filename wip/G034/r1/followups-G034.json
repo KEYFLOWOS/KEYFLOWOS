@@ -1,0 +1,62 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G034",
+ "rows": [
+  {
+   "id": "FU-ATLAS-RECURRING-DUE-DATE",
+   "title": "A due date on invoices made by a recurring schedule: today an invoice made by a schedule carries no due date (apps/server/src/modules/commerce/recurring-invoice.service.ts:748, whose fields name none), so it is never marked overdue (apps/server/src/modules/commerce/invoice-overdue.scheduler.ts:48), gets no due-soon email (apps/server/src/modules/flow/flow.listener.ts:674) and stays in the current column of A/R Aging (apps/server/src/modules/finance/receivables.service.ts:88); the invoice page offers Edit only on a draft (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:563), and these invoices are already sent (apps/server/src/modules/commerce/recurring-invoice.service.ts:771). The automatic email for it also carries no pay link (apps/server/src/modules/flow/flow.listener.ts:526)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P1",
+   "source": "G034 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G034 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-44e9cf2326ab2934 (Subscription billing operations specialist) rows 23240, 23258, 23247, L-2475",
+   "note": "(1) a days-to-pay setting on the schedule (0 means due on the billing date), copied to each invoice as its due date; (2) the pay link in the automatic invoice email, as the overdue email has. A schedule with no setting keeps today's behaviour until the owner chooses a default; invoices already sent are not changed. Customer payment terms in general are L006 FU-ATLAS-CUSTOMER-CREDIT-TERMS; the reminder series is L034 FU-ATLAS-COLLECTION-CASE. Not found in WORK-LEDGER, V1-PLAN-RECUT, BUILD-MAP-001 or PROGRAMME-PLAN-001 by a text search at the pinned commit, nor in the follow-up drafts opened in this session; not every draft was read. As read in the code, not run.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-RECURRING-FIGURES",
+   "title": "True figures on the Recurring tab: Missed runs always shows 0 (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:631), the history heading always says 0 runs and 0 failures (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:799), and Revenue to Date is the amount times the number of invoices made, paid or not (apps/web/src/app/app/commerce/recurring/recurring-schedule-card.tsx:143)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "G034 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G034 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-44e9cf2326ab2934 (Subscription billing operations specialist) rows L-2492",
+   "note": "use the failure count, last error and generated invoices the server already keeps (packages/db/prisma/schema.prisma:5240); call the figure Billed, or add up payments; count a schedule past its next date as missed. Check the CSV export at the same time: one of its columns reads isActive (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:412), while the schedule record holds a status. Not found in WORK-LEDGER, V1-PLAN-RECUT, BUILD-MAP-001 or PROGRAMME-PLAN-001 by a text search at the pinned commit, nor in the follow-up drafts opened in this session; not every draft was read. As read in the code, not run.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-RECURRING-MID-PERIOD",
+   "title": "Changes in the middle of a period, and why a customer left: a schedule is edited, paused or cancelled in place, with no date the change takes effect, no part-period charge or credit, no count of usage or seats, and no reason for cancelling",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G034 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G034 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-44e9cf2326ab2934 (Subscription billing operations specialist) rows 23245, 23258, 23257, L-2584, L-2492",
+   "note": "(1) an effective date for a change of lines or price; (2) an optional part-period line, shown before it is saved; (3) cancel with a reason and last service day; (4) one price change applied to chosen schedules. Edit and cancel today: apps/server/src/modules/commerce/recurring-invoice.controller.ts:170; apps/server/src/modules/commerce/recurring-invoice.controller.ts:218. Memberships and units used are research draft FU-ATLAS-MEMBERSHIPS and planned MD-REV-PLANS-SERVER, not asked for here. Not found in WORK-LEDGER, V1-PLAN-RECUT, BUILD-MAP-001 or PROGRAMME-PLAN-001 by a text search at the pinned commit, nor in the follow-up drafts opened in this session; not every draft was read. As read in the code, not run.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-AUTO-COLLECT",
+   "title": "Owner ruling first: should KEYFLOW charge a customer's card or bank account by itself for each recurring invoice? Today the customer pays every invoice through a pay link or by hand",
+   "lane": "both",
+   "size": "L",
+   "priority": "P3",
+   "source": "G034 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G034 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-44e9cf2326ab2934 (Subscription billing operations specialist) rows L-2583, L-2475",
+   "note": "depends on what WiPay, PayPal or a Trinidad and Tobago bank allows (not checked), the customer's recorded permission, never holding card numbers in KEYFLOW, trying a failed charge again, and telling the customer. Counsel for the permission and consumer rules (UNVERIFIED). The Recurring tab already says Auto-billing, hands-off invoicing (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:696); until a ruling, wording that a customer could read as automatic payment should be checked. Not found in WORK-LEDGER, V1-PLAN-RECUT, BUILD-MAP-001 or PROGRAMME-PLAN-001 by a text search at the pinned commit, nor in the follow-up drafts opened in this session; not every draft was read. As read in the code, not run.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

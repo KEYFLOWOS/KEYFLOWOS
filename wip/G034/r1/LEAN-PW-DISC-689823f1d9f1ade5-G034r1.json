@@ -1,0 +1,615 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G034r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G034",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-689823f1d9f1ade5",
+ "title": "Remittance agent",
+ "globalLabel": {
+  "id": "PW-DISC-689823f1d9f1ade5",
+  "title": "Remittance agent",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1949 (canonicalCandidate 43-3071.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-3071.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 80.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1231"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified lean dossier of 43-3071.00 (L022) and, for the label-specific duties, 43-4141.00 (L040), 33-9031.00 (L459) and 43-3031.00 (L001c1). The later depth record of 43-3071.00 (CL-ADMIT-20261225-A641) was opened; it has no product ratings. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:652. The 28 tasks of 43-3071.00 are task_statements.csv:12617-12644. No job title in O*NET is Remittance Agent, Remittance Officer, Money Transfer Agent or Money Transfer Clerk. Near titles: \"Money Order Clerk\" (43-3071.00, job_titles.csv:24028), \"Foreign Exchange Clerk\" (43-3071.00, job_titles.csv:24022), \"Paying Teller\" (43-3071.00, job_titles.csv:24033), \"Wire Transfer Clerk\" (43-2099.00, job_titles.csv:23643) and \"Remittance Clerk\" (43-3031.00, job_titles.csv:23906).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on remittance and on dunning) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person at the counter of a money transfer agency who takes a customer's cash and sends it to a named person elsewhere, and who pays out transfers that have arrived. The agent uses the transfer company's own system. They may be employed by the agency, or run it as one line of a shop or bureau. FLAG: the title has no O*NET match and can be read in other ways. (1) A clerk who opens and posts payments received by a company, which O*NET lists as \"Remittance Clerk\" (43-3031.00, job_titles.csv:23906): that reading would move the anchor to 43-3031.00, drop the cash drawer, identity checks and transfers, and bring in posting payments to customer accounts, most of which KEYFLOW does in part. (2) The agency's owner as a business operator: that would add staff, rent, commission and the contract with the transfer company. A related label, Remittance compliance officer (PW-DISC-aac6ebed7ba8b374), is a different job. FLAG: this is regulated financial work. Whether KEYFLOW serves regulated financial businesses is an owner question already raised (L022, L055) and is not decided here; the rows are rated on what any v1 business can do. KEYFLOW does not send, receive or hold transfers. The frame, one agent at a small agency in Trinidad and Tobago, is author judgement (UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "2549",
+   "duty": "Balance currency, coin, and checks in cash drawers at ends of shifts and calculate daily transactions, using computers, calculators, or adding machines.",
+   "taskType": "Core",
+   "importance": 4.81,
+   "rows": [
+    "task_statements.csv:12617",
+    "task_ratings.csv:110421"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2551",
+   "duty": "Receive checks and cash for deposit, verify amounts, and check accuracy of deposit slips.",
+   "taskType": "Core",
+   "importance": 4.79,
+   "rows": [
+    "task_statements.csv:12618",
+    "task_ratings.csv:110430"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2550",
+   "duty": "Cash checks and pay out money after verifying that signatures are correct, that written and numerical amounts agree, and that accounts have sufficient funds.",
+   "taskType": "Core",
+   "importance": 4.78,
+   "rows": [
+    "task_statements.csv:12620",
+    "task_ratings.csv:110448"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2554",
+   "duty": "Count currency, coins, and checks received, by hand or using currency-counting machine, to prepare them for deposit or shipment to branch banks or the Federal Reserve Bank.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:12621",
+    "task_ratings.csv:110457"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2553",
+   "duty": "Enter customers' transactions into computers to record transactions and issue computer-generated receipts.",
+   "taskType": "Core",
+   "importance": 4.69,
+   "rows": [
+    "task_statements.csv:12622",
+    "task_ratings.csv:110466"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2560",
+   "duty": "Resolve problems or discrepancies concerning customers' accounts.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:12624",
+    "task_ratings.csv:110484"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "21076",
+   "duty": "Answer telephones and assist customers with their questions.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:12627",
+    "task_ratings.csv:110511"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2555",
+   "duty": "Identify transaction mistakes when debits and credits do not balance.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:12628",
+    "task_ratings.csv:110520"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2566",
+   "duty": "Receive and count daily inventories of cash, drafts, and travelers' checks.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:12631",
+    "task_ratings.csv:110547"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2564",
+   "duty": "Order a supply of cash to meet daily needs.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:12632",
+    "task_ratings.csv:110556"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2559",
+   "duty": "Receive mortgage, loan, or public utility bill payments, verifying payment dates and amounts due.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12634",
+    "task_ratings.csv:110574"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2561",
+   "duty": "Explain, promote, or sell products or services, such as travelers' checks, savings bonds, money orders, and cashier's checks, using computerized information about customers to tailor recommendations.",
+   "taskType": "Core",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:12635",
+    "task_ratings.csv:110583"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2571",
+   "duty": "Obtain and process information required for the provision of services, such as opening accounts, savings plans, and purchasing bonds.",
+   "taskType": "Supplemental",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:12637",
+    "task_ratings.csv:110601"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2570",
+   "duty": "Compute financial fees, interest, and service charges.",
+   "taskType": "Supplemental",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:12639",
+    "task_ratings.csv:110619"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2575",
+   "duty": "Quote unit exchange rates, following daily international rate sheets or computer displays.",
+   "taskType": "Supplemental",
+   "importance": 3.31,
+   "rows": [
+    "task_statements.csv:12642",
+    "task_ratings.csv:110646"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "2574",
+   "duty": "Inform customers about foreign currency regulations and compute transaction fees for currency exchanges.",
+   "taskType": "Supplemental",
+   "importance": 3.12,
+   "rows": [
+    "task_statements.csv:12644",
+    "task_ratings.csv:110664"
+   ],
+   "anchor": "43-3071.00"
+  },
+  {
+   "id": "L-4731",
+   "duty": "Execute wire transfers of funds.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:12860",
+    "task_ratings.csv:112563"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4141.00 New Accounts Clerks, task 4731, statement copied exactly (task_statements.csv:12860; importance and type are that occupation's). For this title: sending the customer's money to a named person abroad or in another town, on the transfer company's own system. This is the centre of the job."
+  },
+  {
+   "id": "L-4408",
+   "duty": "Report all violations and suspicious behaviors to supervisors, verbally or in writing.",
+   "taskType": "Core",
+   "importance": 4.79,
+   "rows": [
+    "task_statements.csv:10790",
+    "task_ratings.csv:94140"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 33-9031.00 Gambling Surveillance Officers and Gambling Investigators, task 4408, statement copied exactly (task_statements.csv:10790; importance and type are that occupation's). For this title: telling the supervisor or the transfer company's compliance contact about a transfer that looks wrong. The O*NET task is about gambling patrons and staff; only the act of reporting is borrowed, because no counter or money-transfer task in O*NET names it."
+  },
+  {
+   "id": "L-2496",
+   "duty": "Reconcile or note and report discrepancies found in records.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12539",
+    "task_ratings.csv:109719"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2496, statement copied exactly (task_statements.csv:12539; importance and type are that occupation's). For this title: agreeing the day's transfers sent and paid out, the fees and the commission with the transfer company's statement, and settling the difference."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 16 of the 28 tasks of 43-3071.00. Left out: tasks about bank accounts, cheques, vaults, loans and bonds (2563, 2556, 2558, 2569, 2565, 2567, 2568, 2573), statements (2572), general clerical work (2562) and arranging cash by hand (2557, physical). Task 2552, on examining cheques, also names the identification of the person paid; for this title that part is rated under 2550 and 2571, because the certified partial rests on a cheque's number and photo. Task 2550 names cheques and account funds; for this title only its pay-out part applies, after checking the receiver. Label-specific: one task each of 43-4141.00, 33-9031.00 and 43-3031.00. Asking the reason for a transfer and keeping records for the regulator are not named in the tasks of these four occupations; they are in the records and journey as author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27077"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27080"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:27083"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Sage 50 Accounting",
+   "row": "software_skills.csv:27084"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:27071"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:27404"
+  }
+ ],
+ "toolsNote": "Five software rows of 43-3071.00 and one of 43-4141.00. The main tool, the transfer company's own system, has no row in either occupation. Bank teller systems in the anchor's rows are left out.",
+ "records": [
+  {
+   "name": "Transfer sent",
+   "fields": [
+    "sender",
+    "receiver and destination",
+    "amount, fee and rate",
+    "transfer number",
+    "identity document seen",
+    "reason for sending",
+    "date and agent"
+   ],
+   "basis": "task 4731; kept in the transfer company's system; no product record"
+  },
+  {
+   "name": "Transfer paid out",
+   "fields": [
+    "receiver",
+    "transfer number",
+    "amount paid",
+    "identity document seen",
+    "signature",
+    "date and agent"
+   ],
+   "basis": "task 2550; kept in the transfer company's system; no product record"
+  },
+  {
+   "name": "Drawer count",
+   "fields": [
+    "opening float",
+    "cash in",
+    "cash out",
+    "expected",
+    "counted",
+    "difference and reason",
+    "counted by"
+   ],
+   "basis": "tasks 2549, 2566; no product record"
+  },
+  {
+   "name": "Settlement with the transfer company",
+   "fields": [
+    "period",
+    "transfers sent",
+    "transfers paid out",
+    "fees",
+    "commission",
+    "amount owed either way",
+    "paid on"
+   ],
+   "basis": "task 2496; product: the bank line (apps/server/src/modules/finance/finance.controller.ts:1128) and a journal (apps/server/src/modules/finance/finance.controller.ts:156); the settlement itself is not held"
+  },
+  {
+   "name": "Customer details",
+   "fields": [
+    "name",
+    "address",
+    "phone",
+    "other details the agency needs"
+   ],
+   "basis": "task 2571; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) with custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "name": "Report to the supervisor",
+   "fields": [
+    "date",
+    "transfer number",
+    "what looked wrong",
+    "reported to",
+    "outcome"
+   ],
+   "basis": "task 4408; no product record, and see the owner question in productGaps L-4408"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Count the opening cash",
+   "duty": "2566"
+  },
+  {
+   "step": "Greet the customer and answer questions about sending or collecting",
+   "duty": "21076",
+   "decision": {
+    "question": "What does the customer want?",
+    "branches": [
+     "send money: quote the rate and fee",
+     "collect money: ask for the transfer number and identity document",
+     "a problem with an earlier transfer: look it up and correct it or pass it on"
+    ]
+   }
+  },
+  {
+   "step": "Quote the rate and the fee",
+   "duty": "2575"
+  },
+  {
+   "step": "Take the customer's details and check their identity document",
+   "duty": "2571",
+   "decision": {
+    "question": "Do the details and the document agree, and does the request make sense?",
+    "branches": [
+     "yes: go on",
+     "document missing or expired: do not go on",
+     "something looks wrong: stop and tell the supervisor"
+    ]
+   }
+  },
+  {
+   "step": "Report a transfer that looks wrong",
+   "duty": "L-4408"
+  },
+  {
+   "step": "Take and count the cash",
+   "duty": "2551"
+  },
+  {
+   "step": "Send the transfer and give the receipt with its number",
+   "duty": "L-4731"
+  },
+  {
+   "step": "Pay out an arrived transfer after the checks",
+   "duty": "2550",
+   "decision": {
+    "question": "Is there enough cash in the drawer?",
+    "branches": [
+     "yes: pay and take the signature",
+     "no: get cash from the safe or ask the customer to return"
+    ]
+   }
+  },
+  {
+   "step": "Order cash for the next day",
+   "duty": "2564"
+  },
+  {
+   "step": "Balance the drawer at the end of the shift",
+   "duty": "2549",
+   "decision": {
+    "question": "Does the count agree?",
+    "branches": [
+     "yes: close",
+     "no: find the transfer that was keyed wrong, or report the difference"
+    ]
+   }
+  },
+  {
+   "step": "Agree the totals with the transfer company and settle",
+   "duty": "L-2496"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The transfer company's own rules decide the checks and their order.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may run a money transfer agency, under which licence or registration, which identity checks and records are required, when a transfer must be reported and to whom, whether the customer may be told, cash limits, foreign exchange rules and how long records are kept were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "2549",
+   "status": "partial",
+   "product": "reading the day's takings on the business's own invoices: each payment keeps its method (packages/db/prisma/schema.prisma:3717; apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: a drawer, a float, a count by note and coin, and counted against expected. Transfers are not in KEYFLOW, so the largest part of the drawer would be missing from the figure",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo) and H1-E1-DAILY-CLOSE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1496, todo). Referenced."
+  },
+  {
+   "duty": "2551",
+   "status": "partial",
+   "product": "booking the cash taken in as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257), to an account the agency adds for money owed to the transfer company (apps/server/src/modules/finance/finance.controller.ts:603). A line has an account, debit, credit and memo only (apps/server/src/modules/finance/dto/finance.dto.ts:40), so it names no sender and no transfer. Money held for someone else is open owner question OQ-ALA-R9 (docs/reconstruction/WORK-LEDGER.json:9537)",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING with its L055 amendment for wire transfers (owner ruling first); referenced."
+  },
+  {
+   "duty": "2550",
+   "status": "missing",
+   "product": "paying out after checking the receiver's identity, the transfer number and the amount. No v1 page holds a transfer waiting to be paid, an identity check or a signature. An expense (apps/server/src/modules/expenses/expenses.controller.ts:169) or a journal (apps/server/src/modules/finance/finance.controller.ts:156) records the business's own spending or cash movements and checks nothing. A search of apps and packages for money transfer, money order, cashier's cheque, Western Union and MoneyGram finds nothing outside tests",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING with its L055 amendment for wire transfers (owner ruling first); referenced."
+  },
+  {
+   "duty": "2554",
+   "status": "partial",
+   "product": "booking counted cash moved to the bank as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257), from Cash to Bank (apps/server/src/modules/finance/chart-of-accounts-seeder.service.ts:61). The count itself, by note and coin, has no record",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; referenced."
+  },
+  {
+   "duty": "2553",
+   "status": "partial",
+   "product": "a receipt for the business's own invoice: the payment is recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029) and the receipt can be sent again from the invoice page (apps/server/src/modules/commerce/commerce.controller.ts:1862; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:618). A transfer sent or paid out has no record or receipt in KEYFLOW; the transfer company's system issues those",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING with its L055 amendment for wire transfers (owner ruling first); referenced."
+  },
+  {
+   "duty": "2560",
+   "status": "partial",
+   "product": "writing up the problem as a note on the customer's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056) and following it with a dated task raised from the next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). A wrong name, a stopped transfer or a refund is corrected in the transfer company's system; KEYFLOW has no transfer to correct and no complaint record (Helpdesk is deferred by the v1 gate, packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L022 draft FU-ATLAS-DEPOSIT-TAKING. Referenced."
+  },
+  {
+   "duty": "21076",
+   "status": "partial",
+   "product": "answering in writing: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A WhatsApp chat opens outside KEYFLOW from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466). Speaking to the customer is missing, and a call has no v1 page that logs it",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L009 draft FU-ATLAS-PHONE-MESSAGE. Referenced."
+  },
+  {
+   "duty": "2555",
+   "status": "partial",
+   "product": "the Books refuse a journal whose debits and credits differ (apps/server/src/modules/finance/posting.service.ts:104). That check cannot find a transfer keyed for the wrong amount; only a drawer count against the transfer list would, and neither is held",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; referenced."
+  },
+  {
+   "duty": "2566",
+   "status": "partial",
+   "product": "reading the cash figure from the Books, if the agency keeps a chart row for the till or safe (apps/server/src/modules/finance/finance.controller.ts:603). The opening count has no record",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP with its L022 amendment; referenced."
+  },
+  {
+   "duty": "2564",
+   "status": "partial",
+   "product": "booking the cash when it comes from the bank, as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257). Nothing works out how much cash the day's payouts need, or records an order for cash",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP with its L022 amendment (cash ordered and received); referenced."
+  },
+  {
+   "duty": "2559",
+   "status": "partial",
+   "product": "payments on the business's own invoices only, checked against the balance (apps/server/src/modules/commerce/commerce.controller.ts:2029; packages/db/prisma/schema.prisma:3647). Taking a customer's utility or loan payment for another company has no record: money held for someone else is open owner question OQ-ALA-R9 (docs/reconstruction/WORK-LEDGER.json:9537)",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING; WORK-LEDGER OQ-ALA-R9. Referenced."
+  },
+  {
+   "duty": "2561",
+   "status": "missing",
+   "product": "explaining and promoting transfer services is advising and selling. The services belong to the transfer company, and selling one on a KEYFLOW invoice would show the customer's money as the agency's income",
+   "followUp": "L018 draft FU-ATLAS-AGENCY-SALE (selling for another company on commission, owner ruling first); L022 draft FU-ATLAS-DEPOSIT-TAKING. Referenced."
+  },
+  {
+   "duty": "2571",
+   "status": "partial",
+   "product": "keeping a regular customer's name, address, phone and email as a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), with other details in custom fields the agency sets up (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861). Not held: an identity check with the document seen, its expiry date, who checked it and when, or the customer's reason for sending and source of the money. No page was found that files a copy of an identity document against a contact",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING with its L055 amendment for wire transfers (owner ruling first); L011 draft FU-ATLAS-RECORD-FILING. Referenced. Whether such data should be kept in KEYFLOW at all is part of the owner question in scopeStatement."
+  },
+  {
+   "duty": "2570",
+   "status": "partial",
+   "product": "typing a fee as an invoice line at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922). Nothing works out a transfer fee from the amount, country and payout method; the transfer company's system does",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING; referenced. The agency's commission: L018 draft FU-ATLAS-AGENCY-SALE."
+  },
+  {
+   "duty": "2575",
+   "status": "missing",
+   "product": "quoting the rate is telling the customer a figure from the transfer company's screen. Exchange rates in KEYFLOW are deferred by the v1 gate (packages/shared/src/v1-modules.ts:333) and are rates for the business's own books",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING (currency exchange at the counter); referenced."
+  },
+  {
+   "duty": "2574",
+   "status": "missing",
+   "product": "informing customers about currency rules is advising. No page works out an exchange fee. What the Trinidad and Tobago rules say is UNVERIFIED (ttNote)",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING; referenced."
+  },
+  {
+   "duty": "L-4731",
+   "status": "missing",
+   "product": "sending the transfer is done in the transfer company's system. A search of apps and packages for money transfer, money order, cashier's cheque, Western Union and MoneyGram finds nothing outside tests. KEYFLOW holds no sender, receiver, transfer number, destination or payout status",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING with its L055 amendment for wire transfers (owner ruling first); referenced."
+  },
+  {
+   "duty": "L-4408",
+   "status": "missing",
+   "product": "reporting a suspicion is conferring and judging. No page is meant for such a report. A contact note (apps/server/src/modules/crm/crm.controller.ts:1056) should not be used for it: members with contact access can read notes, and a written suspicion about a named customer is the open question of L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE. The product can draft a policy document on the subject (apps/server/src/modules/documents/document-taxonomy.ts:309); that is a document, not a report or a check",
+   "followUp": "L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE (owner question); referenced. Reporting duties in law are UNVERIFIED (ttNote)."
+  },
+  {
+   "duty": "L-2496",
+   "status": "partial",
+   "product": "the bank side: money paid to or received from the transfer company can be matched to the agency's bank statement on Reconcile bank (apps/server/src/modules/finance/finance.controller.ts:1128; apps/server/src/modules/finance/finance.controller.ts:1172; apps/web/src/lib/nav-config.ts:253), and a difference booked as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257). The transfer company's own list of transfers cannot be brought in or compared line by line",
+   "followUp": "L018 draft FU-ATLAS-AGENCY-SALE (settlement with the principal); L001 draft FU-ATLAS-CASH-UP. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Remittance agent (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "only if the agency keeps regular customers as contacts and writes up problems (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056). The Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). The certified teller has read"
+  },
+  {
+   "role": "Remittance agent (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "for payments on the agency's own invoices, email and the journal (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/finance/finance.controller.ts:156). It also opens refunds and the whole of the Books (apps/server/src/modules/commerce/commerce.controller.ts:2233), so an agent who only sends and pays out transfers needs none"
+  },
+  {
+   "role": "Remittance agent (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "identity and transfer details should not go to AI (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Agency owner (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "settlement, bank reconciliation and journals (apps/server/src/modules/finance/finance.controller.ts:1128; apps/server/src/modules/finance/finance.controller.ts:156)"
+  },
+  {
+   "role": "Agency owner (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting staff (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. The Books have no lighter grant than revenue.",
+ "approvals": [
+  {
+   "decision": "Go on with, refuse or stop a transfer that looks wrong",
+   "approverRole": "Supervisor or the transfer company's compliance contact",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Accept a cash difference at the end of the shift",
+   "approverRole": "Supervisor or agency owner",
+   "moneyLimit": null,
+   "product": "none for a drawer; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Refund or cancel a transfer already sent",
+   "approverRole": "Transfer company, on the agent's request",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Transfer companies and regulators commonly set limits; none was checked. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor also lists none. No event for a transfer, a payout or an identity check was found in the product.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "Money transfer is commonly licensed or supervised work; that is a general statement, not a Trinidad and Tobago finding. No source was checked for the agent or the agency, and no body is named."
+ },
+ "productGapsNote": "0 covered; 13 partial (2549, 2551, 2554, 2553, 2560, 21076, 2555, 2566, 2564, 2559, 2571, 2570, L-2496); 6 missing (2550, 2561, 2575, 2574, L-4731, L-4408). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The 16 anchored rows have the same status as in the certified 43-3071.00 (L022); the reasons were written again for a transfer agency. L-4731 has the same status as in 43-4141.00 (L040), L-4408 as in 33-9031.00 (L459) and L-2496 as in 43-3031.00 (L001c1). The setting differs from a bank teller: there is no customer account, so the certified reasons about deposits and balances were replaced by transfers sent and paid out. No new follow-up is drafted for this dossier: every gap is held by a draft already made. The drafts L006, L018, L022, L024, L034 and L055 were opened in this session; other follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them.",
+ "timing": {
+  "builtUtc": "2026-12-29T05:43:58Z",
+  "note": "time this file was built; one product survey served both G034 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

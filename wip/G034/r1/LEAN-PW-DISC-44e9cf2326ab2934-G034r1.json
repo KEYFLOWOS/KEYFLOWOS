@@ -1,0 +1,604 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G034r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G034",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-44e9cf2326ab2934",
+ "title": "Subscription billing operations specialist",
+ "globalLabel": {
+  "id": "PW-DISC-44e9cf2326ab2934",
+  "title": "Subscription billing operations specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:440 (canonicalCandidate 43-3021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-3021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 79.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1066"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified lean dossier of 43-3021.00 (L024) and, for the label-specific duties, 43-4051.00 (L005) and 43-3011.00 (L034c1). 43-3031.00 (L001c1) does not rate task 2492, so L-2492 has no precedent. The later depth record of 43-3021.00 (CL-ADMIT-20261223-A629) was opened; it has no product ratings. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:647. The 26 tasks of 43-3021.00 are task_statements.csv:12506-12531. No job title in O*NET is Subscription Billing Operations Specialist, Subscription Billing Specialist, Subscription Specialist or Billing Operations Specialist. Near titles under the anchor: \"Billing Specialist\" (43-3021.00, job_titles.csv:23716), \"Customer Billing Specialist\" (43-3021.00, job_titles.csv:23725), \"Billing Coordinator\" (43-3021.00, job_titles.csv:23714) and \"Invoicing Specialist\" (43-3021.00, job_titles.csv:23745). Elsewhere: \"Subscription Clerk\" (43-4151.00, job_titles.csv:24719) and \"Membership Coordinator\" (43-4051.00, job_titles.csv:24321).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on remittance and on dunning) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "The person who runs repeat billing for a business that sells something every month or year: sets up each subscriber, checks what is billed, handles plan changes, pauses and cancellations, chases failed and late payments, and reports the figures. FLAG: the title is close to \"Billing Specialist\" (43-3021.00, job_titles.csv:23716), an O*NET title under the same anchor; this dossier keeps only what repeat billing adds. Rated for one specialist at a small service business in Trinidad and Tobago, such as a gym, a school of dance, a cleaning or IT support company; that frame is author judgement (UNVERIFIED). Two different things carry the word subscription in KEYFLOW. This dossier is about billing the business's own customers, which in v1 is the recurring invoice (apps/web/src/app/app/commerce/page.tsx:80). What the business pays KEYFLOW for its plan is separate: the Plan & billing page in Settings (apps/web/src/lib/nav-config.ts:287) and its own record (packages/db/prisma/schema.prisma:4835). Nothing on that page bills the business's customers, and it is not counted in any row.",
+ "coreDuties": [
+  {
+   "id": "23238",
+   "duty": "Verify accuracy of billing data and revise any errors.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:12506",
+    "task_ratings.csv:109422"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23240",
+   "duty": "Prepare itemized statements, bills, or invoices and record amounts due for items purchased or services rendered.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:12507",
+    "task_ratings.csv:109431"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23246",
+   "duty": "Keep records of invoices and support documents.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:12508",
+    "task_ratings.csv:109440"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23264",
+   "duty": "Create billing documents, shipping labels, credit memorandums, or credit forms.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:12510",
+    "task_ratings.csv:109458"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23244",
+   "duty": "Contact customers to obtain or relay account information.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:12512",
+    "task_ratings.csv:109476"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23262",
+   "duty": "Answer inquiries regarding rates, routing, or procedures.",
+   "taskType": "Supplemental",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12514",
+    "task_ratings.csv:109494"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23245",
+   "duty": "Review documents, such as purchase orders, sales tickets, charge slips, or hospital records, to compute fees or charges due.",
+   "taskType": "Supplemental",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:12518",
+    "task_ratings.csv:109530"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23243",
+   "duty": "Resolve discrepancies in accounting records.",
+   "taskType": "Supplemental",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:12520",
+    "task_ratings.csv:109548"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23258",
+   "duty": "Compute credit terms, discounts, shipment charges, or rates for goods or services to complete billing documents.",
+   "taskType": "Supplemental",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:12521",
+    "task_ratings.csv:109557"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23241",
+   "duty": "Perform bookkeeping work, including posting data or keeping other records concerning costs of goods or services or the shipment of goods.",
+   "taskType": "Supplemental",
+   "importance": 3.49,
+   "rows": [
+    "task_statements.csv:12522",
+    "task_ratings.csv:109566"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23257",
+   "duty": "Update manuals when rates, rules, or regulations are amended.",
+   "taskType": "Supplemental",
+   "importance": 3.39,
+   "rows": [
+    "task_statements.csv:12524",
+    "task_ratings.csv:109584"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "23247",
+   "duty": "Route statements for mailing or over-the-counter delivery to customers.",
+   "taskType": "Supplemental",
+   "importance": 3.24,
+   "rows": [
+    "task_statements.csv:12527",
+    "task_ratings.csv:109611"
+   ],
+   "anchor": "43-3021.00"
+  },
+  {
+   "id": "L-2583",
+   "duty": "Determine charges for services requested, collect deposits or payments, or arrange for billing.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:12721",
+    "task_ratings.csv:111312"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4051.00 Customer Service Representatives, task 2583, statement copied exactly (task_statements.csv:12721; importance and type are that occupation's). For this title: setting up a new subscriber: the plan, the price, the billing date and how they pay."
+  },
+  {
+   "id": "L-2584",
+   "duty": "Complete contract forms, prepare change of address records, or issue service discontinuance orders, using computers.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:12722",
+    "task_ratings.csv:111321"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4051.00 Customer Service Representatives, task 2584, statement copied exactly (task_statements.csv:12722; importance and type are that occupation's). For this title: stopping, pausing or changing a subscription, and noting the last day it runs."
+  },
+  {
+   "id": "L-2581",
+   "duty": "Contact customers to respond to inquiries or to notify them of claim investigation results or any planned adjustments.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:12720",
+    "task_ratings.csv:111303"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4051.00 Customer Service Representatives, task 2581, statement copied exactly (task_statements.csv:12720; importance and type are that occupation's). For this title: telling subscribers before a price rise, a plan change or a renewal, and answering billing questions."
+  },
+  {
+   "id": "L-2475",
+   "duty": "Locate and notify customers of delinquent accounts by mail, telephone, or personal visits to solicit payment.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:12492",
+    "task_ratings.csv:109296"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3011.00 Bill and Account Collectors, task 2475, statement copied exactly (task_statements.csv:12492; importance and type are that occupation's). For this title: chasing failed and late subscription payments by a set series of messages, often called dunning."
+  },
+  {
+   "id": "L-2474",
+   "duty": "Record information about financial status of customers and status of collection efforts.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:12491",
+    "task_ratings.csv:109287"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3011.00 Bill and Account Collectors, task 2474, statement copied exactly (task_statements.csv:12491; importance and type are that occupation's). For this title: keeping where each unpaid subscription stands: reminded, promised, paused, written off."
+  },
+  {
+   "id": "L-2492",
+   "duty": "Compile statistical, financial, accounting, or auditing reports and tables pertaining to such matters as cash receipts, expenditures, accounts payable and receivable, and profits and losses.",
+   "taskType": "Supplemental",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:12558",
+    "task_ratings.csv:109890"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2492, statement copied exactly (task_statements.csv:12558; importance and type are that occupation's). For this title: the monthly figures: active, new and cancelled subscriptions, money billed, collected and failed."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 12 of the 26 tasks of 43-3021.00. Left out: machine and mailing work (23242, 23259, 23248, 23250, 23249); cheque handling (23251, 23266, 23237, 23239); general office work (23265); setting rates and cost reports (23260, 23263), done by the owner; hours charged to client jobs (23256), which is not subscription work; and consulting rate books and tariffs (23255). The certified dossier rates all of these except the machine and mailing tasks. Label-specific: three tasks of 43-4051.00, two of 43-3011.00 and one of 43-3031.00. Retrying a failed card, part-period charges and counting cancellations have no O*NET task found; they are in the records and journey as author judgement.",
+ "tools": [
+  {
+   "category": "Billing and invoicing software",
+   "example": "Automated billing software",
+   "row": "software_skills.csv:26811"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:26828"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Sage 50 Accounting",
+   "row": "software_skills.csv:26855"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "NetSuite ERP",
+   "row": "software_skills.csv:26845"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:26816"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26837"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26839"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:26861"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Customer account management software",
+   "row": "software_skills.csv:27183"
+  }
+ ],
+ "toolsNote": "Eight of the software rows of 43-3021.00 and one of 43-4051.00. Medical, cheque-imaging and legal billing rows are left out.",
+ "records": [
+  {
+   "name": "Subscription",
+   "fields": [
+    "customer",
+    "plan",
+    "price",
+    "billing date and how often",
+    "start date",
+    "end or renewal date",
+    "status"
+   ],
+   "basis": "task 2583; product: a recurring schedule (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153) holds customer, lines, price, frequency, next date, end date and status; no plan record"
+  },
+  {
+   "name": "Subscription change",
+   "fields": [
+    "customer",
+    "change asked for",
+    "takes effect on",
+    "part-period charge or credit",
+    "reason",
+    "asked by and date"
+   ],
+   "basis": "task 2584; no product record; an edit replaces the old terms"
+  },
+  {
+   "name": "Period invoice",
+   "fields": [
+    "customer",
+    "period",
+    "lines, tax and discount",
+    "total",
+    "due date",
+    "paid on"
+   ],
+   "basis": "task 23240; product: the invoice the schedule makes (apps/server/src/modules/commerce/recurring-invoice.service.ts:748), without a due date or period"
+  },
+  {
+   "name": "Payment follow-up",
+   "fields": [
+    "invoice",
+    "reminders sent",
+    "reason not paid",
+    "promise date",
+    "status",
+    "service paused on"
+   ],
+   "basis": "tasks 2475, 2474; product: reminders on the invoice timeline (apps/server/src/modules/commerce/commerce.controller.ts:1907); the rest has no record"
+  },
+  {
+   "name": "Monthly figures",
+   "fields": [
+    "active",
+    "new",
+    "cancelled",
+    "billed",
+    "collected",
+    "unpaid",
+    "reasons for leaving"
+   ],
+   "basis": "task 2492; product: active and expected income only (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:649)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Set up the new subscriber with plan, price and billing date",
+   "duty": "L-2583",
+   "decision": {
+    "question": "How will the customer pay?",
+    "branches": [
+     "by pay link on each invoice",
+     "by bank transfer or cash, recorded by hand",
+     "automatically: not possible in v1"
+    ]
+   }
+  },
+  {
+   "step": "Check the schedules before the billing date",
+   "duty": "23238"
+  },
+  {
+   "step": "Bill the period",
+   "duty": "23240"
+  },
+  {
+   "step": "Send the invoices",
+   "duty": "23247"
+  },
+  {
+   "step": "Match the money received",
+   "duty": "23243",
+   "decision": {
+    "question": "Has the subscriber paid?",
+    "branches": [
+     "yes: nothing more to do",
+     "in part: show what is left",
+     "no: start the reminders"
+    ]
+   }
+  },
+  {
+   "step": "Chase late and failed payments",
+   "duty": "L-2475"
+  },
+  {
+   "step": "Note where each unpaid account stands",
+   "duty": "L-2474",
+   "decision": {
+    "question": "Still unpaid after the last reminder?",
+    "branches": [
+     "promise to pay: set a date",
+     "no answer: ask the owner whether to pause the service",
+     "billed in error: credit note"
+    ]
+   }
+  },
+  {
+   "step": "Change, pause or cancel a subscription",
+   "duty": "L-2584"
+  },
+  {
+   "step": "Tell subscribers about a price change or renewal",
+   "duty": "L-2581"
+  },
+  {
+   "step": "Report the month",
+   "duty": "L-2492"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what a tax invoice must show, when VAT is due on a payment made in advance, which notice a customer must get before a renewal or price rise, what the right to cancel is, what permission is needed to charge a card or bank account repeatedly, whether late fees are allowed and how long billing records are kept were not checked against a primary source, so nothing is stated."
+ },
+ "productGaps": [
+  {
+   "duty": "23238",
+   "status": "covered",
+   "product": "checking and correcting what a subscription bills. The schedule's lines, price, tax and discount can be opened and changed before the next run (apps/server/src/modules/commerce/recurring-invoice.controller.ts:170). An invoice already made is fixed (D-60, docs/reconstruction/BUILD-MAP-001.md:1017) and is corrected by voiding it (apps/server/src/modules/commerce/commerce.controller.ts:739) and making a new one, or by a credit note (apps/server/src/modules/finance/finance.controller.ts:1600; apps/server/src/modules/finance/finance.controller.ts:1642; apps/web/src/lib/nav-config.ts:262). The invoice keeps a timeline (apps/server/src/modules/commerce/commerce.controller.ts:1907)",
+   "followUp": "None"
+  },
+  {
+   "duty": "23240",
+   "status": "partial",
+   "product": "invoices with lines, tax and discount, made one at a time (apps/server/src/modules/commerce/commerce.controller.ts:922) or by a recurring schedule on the Recurring tab of Sales (apps/web/src/app/app/commerce/page.tsx:80; apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/web/src/lib/client/expenses-ai-chat.ts:332), weekly, every two weeks, monthly, every three months or yearly. The schedule makes and sends the invoice by itself (apps/server/src/modules/commerce/recurring-invoice.service.ts:771). Not on the Free plan (apps/server/src/modules/subscriptions/plans.ts:279). Not held: a statement of account; and an invoice made by a schedule carries no due date (apps/server/src/modules/commerce/recurring-invoice.service.ts:748, whose fields name none), so it is never marked overdue (apps/server/src/modules/commerce/invoice-overdue.scheduler.ts:48), gets no due-soon email (apps/server/src/modules/flow/flow.listener.ts:674) and stays in the current column of A/R Aging (apps/server/src/modules/finance/receivables.service.ts:88); the invoice page offers Edit only on a draft (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:563), and these invoices are already sent (apps/server/src/modules/commerce/recurring-invoice.service.ts:771)",
+   "followUp": "New draft FU-ATLAS-RECURRING-DUE-DATE (followups-G034.json); L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS with its L024 statement amendment, referenced."
+  },
+  {
+   "duty": "23246",
+   "status": "partial",
+   "product": "keeping the invoices, their timeline (apps/server/src/modules/commerce/commerce.controller.ts:1907) and a list of the invoices each schedule made (apps/server/src/modules/commerce/recurring-invoice.controller.ts:188). Not held: the signed subscription form, the terms accepted or a change request filed against the schedule",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; research draft FU-ATLAS-ESIGN for the signature. Referenced."
+  },
+  {
+   "duty": "23264",
+   "status": "partial",
+   "product": "billing documents: invoices, by hand or by schedule (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/recurring-invoice.controller.ts:153), and credit notes (apps/server/src/modules/finance/finance.controller.ts:1600; apps/server/src/modules/finance/finance.controller.ts:1642). Shipping labels and credit forms are not made on a v1 page, and matter little for this title",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS. Referenced."
+  },
+  {
+   "duty": "23244",
+   "status": "partial",
+   "product": "sending the invoice, a reminder or a receipt again at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1783; apps/server/src/modules/commerce/commerce.controller.ts:1829; apps/server/src/modules/commerce/commerce.controller.ts:1862). A subscriber who asks what they owe can be told a wrong figure: the contact's Money tab (apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:146) adds up open invoices at their full total, with part payments not taken off (apps/server/src/modules/crm/crm-revenue.service.ts:276)",
+   "followUp": "L024 draft FU-ATLAS-CONTACT-OWED-TRUTH; L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS. Referenced."
+  },
+  {
+   "duty": "23262",
+   "status": "partial",
+   "product": "looking up the price: products and services are held with their prices (apps/server/src/modules/commerce/commerce.controller.ts:386) and the schedule shows its amount and next date (apps/web/src/app/app/commerce/page.tsx:80). Answering is spoken or written; a call has no v1 page that logs it",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; referenced."
+  },
+  {
+   "duty": "23245",
+   "status": "partial",
+   "product": "turning an accepted quote into an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362) or typing the plan into a schedule (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153). Usage, seats or extra visits in the period cannot be counted and added; a schedule bills the same lines each time until someone edits it (apps/server/src/modules/commerce/recurring-invoice.controller.ts:170)",
+   "followUp": "New draft FU-ATLAS-RECURRING-MID-PERIOD (followups-G034.json); L001 draft FU-ATLAS-COUNTER-CHECKOUT for extras on a visit, referenced."
+  },
+  {
+   "duty": "23243",
+   "status": "covered",
+   "product": "matching bank lines to recorded money on Reconcile bank (apps/server/src/modules/finance/finance.controller.ts:1128; apps/web/src/lib/nav-config.ts:253) and correcting a difference by journal (apps/server/src/modules/finance/finance.controller.ts:156) or credit note (apps/server/src/modules/finance/finance.controller.ts:1600)",
+   "followUp": "None"
+  },
+  {
+   "duty": "23258",
+   "status": "partial",
+   "product": "discount and tax are worked out on the invoice and on the schedule (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153). Not held: payment terms for the customer, and a part-period charge when someone joins, upgrades or leaves in mid-month; a search of the Sales pages, the commerce code and the schema for proration finds nothing",
+   "followUp": "New draft FU-ATLAS-RECURRING-MID-PERIOD (followups-G034.json); New draft FU-ATLAS-RECURRING-DUE-DATE (followups-G034.json); L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS, referenced."
+  },
+  {
+   "duty": "23241",
+   "status": "partial",
+   "product": "a payment recorded on an invoice (apps/server/src/modules/commerce/commerce.controller.ts:2029), a refund (apps/server/src/modules/commerce/commerce.controller.ts:2233) and an issued invoice post to the Books, and other entries are a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257). Money paid for a year in advance is not spread over the months it covers",
+   "followUp": "Planned MD-REV-PLANS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:16931, todo) (prepaid units held as deferred revenue); referenced."
+  },
+  {
+   "duty": "23257",
+   "status": "partial",
+   "product": "changing a price or tax rate in place (apps/server/src/modules/commerce/commerce.controller.ts:386; apps/server/src/modules/finance/finance.controller.ts:658). A new product price does not reach schedules already running, because each schedule keeps its own lines (apps/server/src/modules/commerce/recurring-invoice.controller.ts:170); they are edited one by one, and no price has a start date",
+   "followUp": "New draft FU-ATLAS-RECURRING-MID-PERIOD (followups-G034.json). Referenced: L024 noted effective-dated rates, not drafted."
+  },
+  {
+   "duty": "23247",
+   "status": "partial",
+   "product": "sending invoices out: a schedule's invoice is emailed to a contact who has an email address (apps/server/src/modules/flow/flow.listener.ts:526), and any invoice can be emailed by hand (apps/server/src/modules/commerce/commerce.controller.ts:1783) or shared by pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312). The automatic email for a schedule's invoice is given no pay link, unlike the overdue email (apps/server/src/modules/flow/flow.listener.ts:229). A statement cannot be sent",
+   "followUp": "New draft FU-ATLAS-RECURRING-DUE-DATE (followups-G034.json), part 2; L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS, referenced."
+  },
+  {
+   "duty": "L-2583",
+   "status": "partial",
+   "product": "most of setting up billing: the price list (apps/server/src/modules/commerce/commerce.controller.ts:386), a recurring schedule on the Recurring tab of Sales (apps/web/src/app/app/commerce/page.tsx:80; apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/web/src/lib/client/expenses-ai-chat.ts:332), a first invoice (apps/server/src/modules/commerce/commerce.controller.ts:922), and a payment recorded or taken by pay link (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:2312). Not done: charging the subscriber's card or bank account by itself each period. The customer pays every invoice. A search of the app pages, the commerce and payments code and the schema for a saved card, direct debit, standing order or automatic charge finds nothing. The Recurring tab names Subscriptions, Monthly memberships and Retainers (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:693), but each is only this invoice schedule: no plan, visits left or membership is held, and Retainers are deferred by the v1 gate (packages/shared/src/v1-modules.ts:212)",
+   "followUp": "New draft FU-ATLAS-AUTO-COLLECT (followups-G034.json) (owner ruling first); research draft FU-ATLAS-MEMBERSHIPS and planned MD-REV-PLANS-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:16962, todo), referenced."
+  },
+  {
+   "duty": "L-2584",
+   "status": "partial",
+   "product": "stopping the billing: a schedule can be paused, started again or cancelled at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:197; apps/server/src/modules/commerce/recurring-invoice.controller.ts:207; apps/server/src/modules/commerce/recurring-invoice.controller.ts:218), or given an end date (apps/server/src/modules/commerce/recurring-invoice.controller.ts:170). The Delete button calls the same route as Cancel. Not held: why the customer left, notice given, the last day of service, and a signed form. Nothing stops the service itself",
+   "followUp": "New draft FU-ATLAS-RECURRING-MID-PERIOD (followups-G034.json); research draft FU-ATLAS-ESIGN, referenced."
+  },
+  {
+   "duty": "L-2581",
+   "status": "partial",
+   "product": "writing to one subscriber: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Nothing sends a notice of a price change or renewal to all subscribers of a plan; email to a list is deferred by the v1 gate (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "L011 amendment of FU-ATLAS-PRESET-SCOPES (email under another permission); Campaigns returns by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-2475",
+   "status": "partial",
+   "product": "reminding: an unpaid invoice can be chased by hand from the Collections tab (apps/server/src/modules/commerce/commerce.controller.ts:1829; apps/web/src/app/app/commerce/payments/payments-tab.tsx:325), and an invoice that has a due date gets one automatic email about a day before and one when it turns overdue (apps/server/src/modules/flow/flow.listener.ts:674; apps/server/src/modules/flow/flow.listener.ts:229). For subscriptions these two do not happen, because an invoice made by a schedule carries no due date (apps/server/src/modules/commerce/recurring-invoice.service.ts:748, whose fields name none), so it is never marked overdue (apps/server/src/modules/commerce/invoice-overdue.scheduler.ts:48), gets no due-soon email (apps/server/src/modules/flow/flow.listener.ts:674) and stays in the current column of A/R Aging (apps/server/src/modules/finance/receivables.service.ts:88); the invoice page offers Edit only on a draft (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:563), and these invoices are already sent (apps/server/src/modules/commerce/recurring-invoice.service.ts:771). No series of messages can be set. A Dunning rules panel exists in the code, saves only in the browser (apps/web/src/app/app/commerce/components/dunning-rules.tsx:30) and is on no page a v1 user can open; Automations are deferred (packages/shared/src/v1-modules.ts:820). There is no failed charge to try again, because nothing is charged automatically",
+   "followUp": "New draft FU-ATLAS-RECURRING-DUE-DATE (followups-G034.json); L034 draft FU-ATLAS-COLLECTION-CASE (reminder series, promises, hold). Referenced."
+  },
+  {
+   "duty": "L-2474",
+   "status": "partial",
+   "product": "part of the record: each reminder is on the invoice's timeline (apps/server/src/modules/commerce/commerce.controller.ts:1907), and anything else can be a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a dated task from the next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a status for the unpaid subscription, such as promised, paused for non-payment or written off",
+   "followUp": "L034 draft FU-ATLAS-COLLECTION-CASE; referenced."
+  },
+  {
+   "duty": "L-2492",
+   "status": "partial",
+   "product": "some figures. The Recurring tab shows active schedules and expected income over 30 days (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:649), and A/R Aging lists what is owed (apps/web/src/app/app/reports/components/report-types.ts:6). Three figures there mislead: Missed runs always shows 0 (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:631), the history heading always says 0 runs and 0 failures (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:799) though the last error is shown below it (apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:815), and Revenue to Date is the amount times the number of invoices made, whether paid or not (apps/web/src/app/app/commerce/recurring/recurring-schedule-card.tsx:143). Not held: new and cancelled subscriptions in a month, and reasons for leaving",
+   "followUp": "New draft FU-ATLAS-RECURRING-FIGURES (followups-G034.json); New draft FU-ATLAS-RECURRING-MID-PERIOD (followups-G034.json) for reasons."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Subscription billing operations specialist (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "schedules, invoices, reminders, payments and credit notes (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1829; apps/server/src/modules/finance/finance.controller.ts:1600); it also opens refunds and the Books (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:156). A grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Subscription billing operations specialist (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "subscriber details, notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); above the Staff role"
+  },
+  {
+   "role": "Subscription billing operations specialist (member)",
+   "module": "analytics",
+   "access": "read",
+   "why": "reports; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Subscription billing operations specialist (member)",
+   "module": "settings",
+   "access": "none",
+   "why": "KEYFLOW's own plan and billing is the owner's (apps/web/src/lib/nav-config.ts:287); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Finance manager or accountant (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "refunds, journals and bank reconciliation (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:1128)"
+  },
+  {
+   "role": "Owner",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. The certified billing clerk also has bookings write; it is left out because nothing here needs it.",
+ "approvals": [
+  {
+   "decision": "Refund a payment or credit an invoice",
+   "approverRole": "Finance manager or owner",
+   "moneyLimit": null,
+   "product": "a refund and a credit note need revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:1600); the specialist holds it too, so nothing makes a second person agree"
+  },
+  {
+   "decision": "Pause service for non-payment, or write a debt off",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "none for this; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Raise prices for running subscriptions",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "none for this; schedules are edited at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:170)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "recurring_invoice."
+ ],
+ "ownedEventsNote": "Emitted when a schedule is created, changed, paused, resumed, cancelled, due, run or failed (apps/server/src/modules/commerce/recurring-invoice.service.ts:447; apps/server/src/modules/commerce/recurring-invoice.service.ts:788; apps/server/src/modules/commerce/recurring-invoice.service.ts:826) and passed on by the bridge (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:128). Ownership is author judgement. The certified anchor also lists invoice. and quote.; they are left out because other billing and sales roles share them.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No licence for this work was looked for in a primary source; no body is named."
+ },
+ "productGapsNote": "2 covered; 16 partial (23240, 23246, 23264, 23244, 23262, 23245, 23258, 23241, 23257, 23247, L-2583, L-2584, L-2581, L-2475, L-2474, L-2492); 0 missing (). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The 12 anchored rows have the same status as in the certified 43-3021.00 (L024); the reasons were written again for repeat billing. L-2584 and L-2581 have the same status as in 43-4051.00 (L005), and L-2475 and L-2474 as in 43-3011.00 (L034c1). One difference: 43-4051.00 rates task 2583 covered, because its three acts can each be done for a customer; here it is partial, because for this title arranging billing includes collecting by itself each period, which v1 does not do. L-2492 has no certified precedent. Recurring invoices really work on a visible page; retainers, memberships, automatic charging, part-period charges and a reminder series do not exist for a v1 user. The code was read, not run. Four follow-ups are drafted in followups-G034.json. The drafts L006, L018, L022, L024, L034 and L055 were opened in this session; other follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them.",
+ "timing": {
+  "builtUtc": "2026-12-29T05:44:00Z",
+  "note": "time this file was built; one product survey served both G034 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
