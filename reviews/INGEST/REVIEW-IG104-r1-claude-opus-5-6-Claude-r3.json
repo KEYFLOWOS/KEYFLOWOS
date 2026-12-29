@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG104-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG104",
+ "record": {
+  "file": "scope/ingest/IG104.json",
+  "sha256": "c582295e909127b3e6134c4a17a5ce85c3e67eb0edc28d2c22c8511a2a239771",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2facfa5c942ff3d5",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Distribution Center Manager' is under 11-3071.00 only, incumbent-reported. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-304677d11f3187cb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 15-2051.00, 15-1221.00 and 15-1299.08: the MULTI case. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

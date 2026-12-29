@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG076-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG076",
+ "record": {
+  "file": "scope/ingest/IG076.json",
+  "sha256": "c314d5a4d4b47eacff681667e568964cbf26ec02b827aa9a75dbcb597df8afaa",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-24537cb0bbfd6da4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 25-2031.00 and 25-3021.00, instructor or professor under 25-1124.00; the level is open (EDU_LEVEL). NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-24c9ddc5f16c0387",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Transplant Coordinator' is only under the residual 29-9099.00. None of the 27 tasks of 29-1141.00 names donors or transplants. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

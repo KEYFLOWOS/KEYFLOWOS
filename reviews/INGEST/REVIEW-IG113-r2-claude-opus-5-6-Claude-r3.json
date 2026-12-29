@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG113-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG113",
+ "record": {
+  "file": "scope/ingest/IG113.json",
+  "sha256": "4412f2dd5c0bb0b2bf75670be8162133df314dea213c832a39ac8b5de5765784",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3466721e48846e99",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The definition of 17-3021.00 names equipment used to launch, track and position space vehicles; O*NET's satellite technicians install receivers. None of the 11 tasks names satellites or commands. NEEDS_DOSSIER. The repair is sound."
+  },
+  {
+   "id": "PW-DISC-34a2d665f2fe9eb8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 7 tasks of 13-2053.00 names wording or clauses. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

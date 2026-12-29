@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG105-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG105",
+ "record": {
+  "file": "scope/ingest/IG105.json",
+  "sha256": "26026266d8beadb1220331d7823806de39238d51667217b82bc601eef03d13bd",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-30aaf399158da818",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Policy Advisor' is under five codes. 19-3094.00 is the general government one, and Tasks 5521, 5525 and 5522 fit; 13-1111.00 improves an organisation's own procedures. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-30be8192043857e1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 29-1021.00 and otherwise only the residual 29-1029.00. Tasks 6931 and 6938 treat gum disease, and Task 6937 names periodontal surgery. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

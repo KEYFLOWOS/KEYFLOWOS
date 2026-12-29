@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG059-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG059",
+ "record": {
+  "file": "scope/ingest/IG059.json",
+  "sha256": "8a3990d0b33a85eb2c827892e110f5e3ec5b8d3139a340ce971a365c822637bb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1c825fcc0da9947b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The central sterile titles are under 31-9093.00, incumbent-reported, and cleaning, sterilising, tray assembly and test records are Tasks 4292, 4295, 4291 and 4294. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-1d0777a9b2f07be4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Petroleum Analyst' and 'Oil Laboratory Analyst' are under 19-4043.00, 'Oil and Gas Analyst' under 19-4031.00. Product or well samples is open. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

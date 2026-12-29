@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG095-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG095",
+ "record": {
+  "file": "scope/ingest/IG095.json",
+  "sha256": "7f590cae221efa58070e218b720af6f3d74890a27141595252e2c72289a7d215",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2c7d306b937c8d42",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Insurance Specialist' is under 43-9041.00 and 41-3021.00. None of the 25 tasks names renewal. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2cc97e0f8b845820",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 28 tasks of 13-1131.00 names former students. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG084-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG084",
+ "record": {
+  "file": "scope/ingest/IG084.json",
+  "sha256": "0f35b4863c97ade0e1f3d234b7900638ea34b5c4505095493a37d58b91b311b3",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-27ef8ab6d945f36e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The exact title is under 29-2032.00 only, but the task naming echocardiograms (4132) is in 29-2031.00. The work spans both, so no alias. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2823e3407cdf34f9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 15-1211.00 and 13-1111.00; software or method change is open. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

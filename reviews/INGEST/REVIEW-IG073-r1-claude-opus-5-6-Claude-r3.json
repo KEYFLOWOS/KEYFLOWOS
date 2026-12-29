@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG073-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG073",
+ "record": {
+  "file": "scope/ingest/IG073.json",
+  "sha256": "f4fe84cebb3643900fdaab92c312d5cd926de44ff32868160b2ecc8199846e2a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-227cac71cfa10ade",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Visual Merchandiser (VM)' and 'Store Merchandiser' are under 27-1026.00 only. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-22bc6931dcebe631",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Not agreed: see finding 1. The head title 'Warehouse Attendant' is listed only under 53-7062.00, not under the anchor, and 'packaging' does not settle hand packing."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Packaging warehouse attendant: wrong method. The head phrase 'Warehouse Attendant' is an O*NET title listed only under 53-7062.00 and not under the anchor 53-7064.00. That is the LC-D69 HEAD_PHRASE pattern that moved labels from ALIAS to NEEDS_DOSSIER (Cargo tally clerk). The evidence admits the listing but says the word packaging settles it. It does not: the label can mean an attendant who packs, one who stores and moves packaging stock (53-7062.00 or 53-7065.00), or one who runs packaging machines ('Packaging Operator', 51-9111.00).",
+   "fix": "Keep 53-7064.00 as the anchor if preferred, change proposedMethod to NEEDS_DOSSIER, and give aliasRefused naming 53-7062.00 and 51-9111.00."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

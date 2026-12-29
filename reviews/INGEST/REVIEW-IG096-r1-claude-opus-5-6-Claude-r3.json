@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG096-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG096",
+ "record": {
+  "file": "scope/ingest/IG096.json",
+  "sha256": "c83b8eb7c169a433d8cb0d0e27fe3b31a18890549017f5cf661fcaeb2a3da56f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-2d0cea816304353b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The pool titles are servicers and attendants. The 8 tasks of 51-8031.00 treat water but name no pool or bathers. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2d1525c953cb0f74",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Not agreed: see finding 1. O*NET lists the animal farmer titles under the farmworker code 45-2093.00, so owner or worker is open."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Goat farmer: wrong method. The evidence argues that O*NET's only goat title is a worker ('Goat Herder'), so the farmer must be 11-9013.00. It leaves out that O*NET lists the farmers of particular animals under 45-2093.00 and not under the anchor: 'Dairy Farmer' (job_titles.csv:27218), 'Fish Farmer' (27252), 'Livestock Farmer' (27288) and 'Poultry Farmer' (27319). Bare 'Farmer' is under 11-9013.00, 45-2092.00 and 45-2093.00, so the head title is under two other codes that are not residual. LC-D69 refused the same manager-or-worker ambiguity for Greenhouse grower, and this author refused it for Beekeeper (IG085) and Mushroom grower (IG032).",
+   "fix": "Keep 11-9013.00 and narrower, change proposedMethod to NEEDS_DOSSIER, and give aliasRefused naming 45-2093.00 and its farmer titles."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

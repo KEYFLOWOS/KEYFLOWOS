@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG077-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG077",
+ "record": {
+  "file": "scope/ingest/IG077.json",
+  "sha256": "883c4893cb5ce3a3e6e70f7fc7677f38f906ea7d09516ec541064bd2c8b5b318",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-250d0634de748a5c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Animal Health Technician' is spread over three codes, and the 28 tasks are clinic or laboratory work, while the queue places the label in the civil service. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-252b69464c1b2df7",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Recreation Activities Coordinator' is under 39-9032.00 only, and organising, leading, greeting and planning by need are Tasks 2381, 2385 and 21010. Resort guests are one setting. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Resort activities coordinator: the evidence says 'Activities Coordinator' is under this code only. It is also under 29-1125.00 Recreational Therapists, incumbent-reported. A resort is not a treatment setting, so the code and method hold.",
+   "fix": "A later revision should correct the sentence."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

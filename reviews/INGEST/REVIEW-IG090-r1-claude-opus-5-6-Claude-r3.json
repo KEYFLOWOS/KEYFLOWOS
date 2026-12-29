@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG090-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG090",
+ "record": {
+  "file": "scope/ingest/IG090.json",
+  "sha256": "a1c9116f6e99b605a35a946d977c1a91c1bc4291fb5a09f40b851c7f77fc3c97",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2ae7ca9fda22f84a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Executive Recruiter' and 'Headhunter' are under 13-1071.00 only, and searching, interviewing and recommending are Tasks 18865, 18862 and 18871. ALIAS."
+  },
+  {
+   "id": "PW-DISC-2b0dd530c0ee82e0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 30 tasks of 13-2011.00 names insolvency or creditors. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Executive search consultant: 'Search Consultant' is listed under 13-1161.01, but there it means web search marketing. The words 'executive search' exclude it. The evidence does not mention this.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

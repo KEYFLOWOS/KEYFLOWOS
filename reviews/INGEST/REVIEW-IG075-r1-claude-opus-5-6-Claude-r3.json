@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG075-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG075",
+ "record": {
+  "file": "scope/ingest/IG075.json",
+  "sha256": "969c04823caac438b0ff96b5268d8bf1afff535664ddc1e77df3057d80961ce2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2322482b408c26c6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-234634ccb3f595be",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 16 tasks of 13-1041.00 names patents or trade marks. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

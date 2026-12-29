@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG078-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG078",
+ "record": {
+  "file": "scope/ingest/IG078.json",
+  "sha256": "6da4cd80e2f8d9d52bc032e4f98afa7ac9c0adc3a1e5494621fca30a81cd7f25",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-25341065df3117d8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Well Tester' is under 19-4043.00, and its description charts well pressure and temperature; 47-5013.00 services wells. None of the 29 tasks names flow or separators. Related, NEEDS_DOSSIER. The repair is sound."
+  },
+  {
+   "id": "PW-DISC-2553b476dc17ce8b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The words of the code's own title; security, release, completeness and retrieval are the cited tasks. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Well testing technician: 'Well Testing Operator' is listed under 47-5023.00 Earth Drillers and is not mentioned in the evidence. The anchor's description of charting well pressure is still the nearest.",
+   "fix": "The dossier should compare 47-5023.00."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

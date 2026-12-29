@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG098-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG098",
+ "record": {
+  "file": "scope/ingest/IG098.json",
+  "sha256": "a462a5eb889730054f85cfb79f8f0bcd9757520f0395b5e1a7eecec91192a74d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2d99365e9899d52d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Receiving Clerk' is under 43-5071.00 only, incumbent-reported, and checking, recording and resolving shortages are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-2db514e34456cf59",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 49-3023.00, 49-3052.00 and 49-3053.00: the MULTI case. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

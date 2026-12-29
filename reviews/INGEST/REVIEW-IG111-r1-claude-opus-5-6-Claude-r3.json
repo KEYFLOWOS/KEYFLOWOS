@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG111-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG111",
+ "record": {
+  "file": "scope/ingest/IG111.json",
+  "sha256": "1196722c34c35b17aaf36c7a50b494a21e1d584b35e6d1fac14d2210b06d1e7d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3377ac827145b26c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 30 tasks of 25-4022.00 names legislation or briefing members. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-33cf9b9f9b3d18e1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG106-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG106",
+ "record": {
+  "file": "scope/ingest/IG106.json",
+  "sha256": "02a39dbea460b2a17a103885f8c658199275889024f2a7c743a4e57abfe1010b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-30cc43d5aa8db4da",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Grant Writer' and 'Contract Grant Writer' are under 13-1131.00, and Task 18925 is preparing material for granting bodies. One other code that is not residual lists it, below the MULTI limit. ALIAS."
+  },
+  {
+   "id": "PW-DISC-316ff451a2e101ec",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Coach' is incumbent-reported under 27-2022.00; the teacher codes that also list it are excluded by 'sports'. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Grant writer: the incumbent-reported listing of the bare title is 27-3042.00 Technical Writers (sample_of_reported_titles.csv), which the evidence does not say. Finding funders (Task 18926) is only in the anchor, so the choice holds.",
+   "fix": "A later revision should state it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

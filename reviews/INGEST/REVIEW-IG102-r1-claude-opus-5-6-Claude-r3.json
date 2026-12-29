@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG102-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG102",
+ "record": {
+  "file": "scope/ingest/IG102.json",
+  "sha256": "07971aaba40c68475884e89cc421d60c80037d8aeb149444e66f9054b3429a10",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2f2e3786681c4660",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The title is under 13-2051.00, 11-3031.01, 41-3031.00 and 43-4041.00 and not the anchor, so no alias is possible. Running a trust by its deed is in none of the 21 tasks. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2f30a2ec837cd942",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Compliance Officer' is the code's own title; the one other listing is building inspection. Insurance is one industry and adds no duty. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Trust officer: the incumbent-reported listing is 13-2051.00. The record states this openly and prefers 13-2052.00 on client asset tasks. Both are only the nearest code for a dossier.",
+   "fix": "The dossier should compare 13-2051.00 and 11-3031.01."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

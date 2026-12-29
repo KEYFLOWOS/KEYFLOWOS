@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG108-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG108",
+ "record": {
+  "file": "scope/ingest/IG108.json",
+  "sha256": "7309f455005b7882962f8225e5d827fd5574b7f9aa21df7c4c40a881e5528364",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-31e7ebd6c76b2730",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Vineyard Tender' is under 45-2092.00 only, and planting, pruning, spraying and picking are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-320d1dd38b534994",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Election titles are only clerks and judges in residual codes and one court code. None of the 16 tasks of 13-1041.00 names elections. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

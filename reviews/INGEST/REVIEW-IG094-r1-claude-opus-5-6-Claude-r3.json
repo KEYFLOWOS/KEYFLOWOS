@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG094-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG094",
+ "record": {
+  "file": "scope/ingest/IG094.json",
+  "sha256": "be5d61ba875d1dec526e1df1d2cedbe8ad8bfaf0932f48d6fa495dd3b627a46b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2c0826a6f9096b2f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title, incumbent-reported; the one other listing is 19-1021.00. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-2c7c38d43f353830",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No locker title, and 'Service Technician' is spread over many codes. None of the 20 tasks of 49-2094.00 names locks or parcels. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

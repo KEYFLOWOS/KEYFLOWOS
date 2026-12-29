@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG088-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG088",
+ "record": {
+  "file": "scope/ingest/IG088.json",
+  "sha256": "72b04e371bae6c4d4f62083bc6f34b7c2a8846be7c719339b474ce80d1b72027",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-29b9afda11b1ed07",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-29dbd1d8a7e61614",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The bare title is under 35-3041.00 and 39-3093.00, not the anchor; 'Housekeeping Room Attendant' supports 37-2012.00. Ambiguous in O*NET: NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

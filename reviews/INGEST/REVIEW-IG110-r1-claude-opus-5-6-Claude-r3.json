@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG110-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG110",
+ "record": {
+  "file": "scope/ingest/IG110.json",
+  "sha256": "e602b1c531a7ce77947f42ef70f7908916f4ec010faa7128daa60c248a243462",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-32dfda7f5421827d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Cemetery Keeper' is under 37-3011.00 only, but only Task 9597 of 19 names burial sites; graves and visitors are not named. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-332c50cc7e034da9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "All the cruise titles, including 'Cruise Coordinator', are under 39-7012.00, and arranging, planning, selling and resolving are Tasks 13158, 13155, 13157 and 13156. 39-7011.00 escorts groups. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

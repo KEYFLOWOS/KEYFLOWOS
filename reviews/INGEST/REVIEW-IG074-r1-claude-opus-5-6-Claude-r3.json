@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG074-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG074",
+ "record": {
+  "file": "scope/ingest/IG074.json",
+  "sha256": "6da2fdf0a4f6b1367a1f6fb7b5c22ec5d8ed69c2f120ce3f0493cdd31d8189f6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-22c009485a6d8f13",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under eight codes: the MULTI case. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2319b18660ecb930",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'International Student Counselor' is under 21-1012.00 only, so the anchor is right. None of the 35 tasks names visas or immigration reporting, which are duties of its own. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "International student adviser: 'Foreign Student Advisor' is also under 21-1012.00 only and is an even closer title. It confirms the code. The method rests on the visa and arrival duties alone.",
+   "fix": "The dossier should cite it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

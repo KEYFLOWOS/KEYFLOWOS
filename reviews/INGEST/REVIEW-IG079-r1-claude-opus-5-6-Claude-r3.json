@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG079-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG079",
+ "record": {
+  "file": "scope/ingest/IG079.json",
+  "sha256": "cc2b3c0b1f6635998697f80349b5e91d8b258f20434f854b44633f3d8745ad91",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2568a9a19d72fa83",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The description of 13-2061.00 is enforcing the laws that govern financial and securities institutions, and Tasks 7314, 7323, 7315, 7326 and 7317 cover enforcement, guidance, law review, applications and remedies. No regulator duty was found outside them. ALIAS."
+  },
+  {
+   "id": "PW-DISC-258f30f98b45d280",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 16 tasks of 13-1041.00 names accreditation; 'Accreditation Manager' (11-9199.02) is on the other side. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Financial regulator: no O*NET title contains the label, so 'exact' rests on the description and tasks alone. 'Narrower' would be the safer word for one member of a regulator's staff; the method is the same.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

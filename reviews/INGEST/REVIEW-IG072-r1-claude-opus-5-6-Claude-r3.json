@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG072-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG072",
+ "record": {
+  "file": "scope/ingest/IG072.json",
+  "sha256": "85abe5511bfecc3629baad6dfc887d31e790a98ce04d30753ea493b68f8d5977",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-21aca3a2b6b8fdf0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Lab Technician (Laboratory Technician)' is incumbent-reported under 19-4042.00, and Task 1550 names industrial wastewater samples; analysis, calibration and reports are Tasks 1566, 1557, 1553 and 1549. ALIAS."
+  },
+  {
+   "id": "PW-DISC-22295aa8f6611a45",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Policy Officer' is policy analysis under five codes; none of the 11 tasks of 13-1111.00 names public policy. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wastewater laboratory technician: the evidence says only that O*NET has no such title. The bare 'Laboratory Technician' is under five other codes and the anchor lists it with an abbreviation, incumbent-reported; saying so would make the choice clearer.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

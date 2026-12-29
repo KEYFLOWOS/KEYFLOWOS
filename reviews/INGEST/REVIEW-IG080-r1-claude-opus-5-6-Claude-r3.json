@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG080-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG080",
+ "record": {
+  "file": "scope/ingest/IG080.json",
+  "sha256": "0cc6e4e3b1a2f74fb400e2e3d08abb65f7c37a5887a53e00a7448680cfc3a5b6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2612e42d8604b12d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Support technician titles are spread over 49-2011.00, 15-1232.00, 43-4071.00 and 15-1231.00. Field repair or help desk is open. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-26bc2a6c96458393",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Curator' is a museum code title. None of the 16 tasks of 15-2051.00 names labelling, licences or consent. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

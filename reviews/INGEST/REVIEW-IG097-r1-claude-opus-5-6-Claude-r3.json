@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG097-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG097",
+ "record": {
+  "file": "scope/ingest/IG097.json",
+  "sha256": "5f381032e4dece3f61058ee895e33337eaafab5c18d75f2f3afca1fc23812292",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2d53eda9fa9f2375",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Economist' is under 19-3011.00 only, and Tasks 20052, 7539, 21106 and 7541 are public policy work. ALIAS."
+  },
+  {
+   "id": "PW-DISC-2d6cfbde4e830b17",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 49-2098.00; the one other listing (33-2021.00) is fire inspection. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

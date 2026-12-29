@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG086-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG086",
+ "record": {
+  "file": "scope/ingest/IG086.json",
+  "sha256": "1c3f9fd38e59b1768567bda5e4516b8bac415d271a8bd81ec45b423edc6deaf9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-28cefe5673d65dd1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Customs Entry Clerk' is under 43-9021.00, while the clearance papers are the broker's Tasks 15945, 15932, 15941 and 15942. The clerk does not sign, bond or advise. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-28d29cf417a74e7b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title, incumbent-reported; the one other listing is 17-2081.00. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

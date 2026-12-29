@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG083-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG083",
+ "record": {
+  "file": "scope/ingest/IG083.json",
+  "sha256": "fb279bf16bcc95b20a8d02987f0a180331df2839f769cfed85005317a8987055",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-27cb1ac95b0119f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 17 tasks of 11-3031.00 names pensions or beneficiaries; governing a scheme is not managing its money. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-27ee3b79f9a47613",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Passport Application Examiner' and 'Passport Clerk' are under 13-1041.00 only, Task 21448 names passport rules, and 43-4061.00 is about welfare. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Passport officer: 'Passport Specialist' and 'Passport Support Associate' are listed under 33-3051.04 Customs and Border Protection Officers, which the evidence does not mention. Those are border control titles; an officer who decides passport applications is the examiner in 13-1041.00.",
+   "fix": "A later revision should name 33-3051.04 and say why it is rejected."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

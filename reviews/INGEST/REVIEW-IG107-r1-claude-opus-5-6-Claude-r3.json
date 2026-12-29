@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG107-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG107",
+ "record": {
+  "file": "scope/ingest/IG107.json",
+  "sha256": "05a662335afc1b9561a91fcabda0d19f448e0ae276277c1c647467ab24bc980a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-3181fca78edb5175",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "Not agreed: see finding 1. The pinned queue puts this label in retail, where the shop floor is the sales floor; the anchor supervises factory production."
+  },
+  {
+   "id": "PW-DISC-31b219163a2a4840",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Volunteer Coordinator' is under 13-1071.00 and a residual code, while the volunteer tasks are in 11-9151.00. No alias. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Shop floor supervisor: wrong code and relation. The pinned queue places the label in the family 'Retail commercial and supply networks', but the record maps it to 51-1011.00 First-Line Supervisors of Production and Operating Workers because 'in a factory, shop floor means the production area'. In retail it is the sales floor: 'Floor Supervisor' is listed under 41-1011.00 First-Line Supervisors of Retail Sales Workers (also 35-1012.00, 39-1013.00 and 53-1042.00) and not under 51-1011.00. This author used the sector to choose the code for Pattern maker (IG012), Cook (IG009) and Refrigeration technician (IG024), but does not mention it here. Also, 'word for word' is not true of the label: O*NET lists 'Shop Supervisor', not 'Shop Floor Supervisor'.",
+   "fix": "Re-anchor to 41-1011.00, or explain why the retail family does not apply. Correct the relation and the 'word for word' sentence. NEEDS_DOSSIER may stay, since the title is ambiguous."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

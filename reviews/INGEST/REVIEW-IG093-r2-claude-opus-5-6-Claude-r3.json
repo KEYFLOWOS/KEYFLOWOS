@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG093-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG093",
+ "record": {
+  "file": "scope/ingest/IG093.json",
+  "sha256": "ee43712e12ee6ab09fae4fefcd3e3eb97208e5849363696de5994f443c69e016",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2b92a98aca62e5fa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Groundskeeper' is under 37-3011.00 only. None of the 19 tasks names a cricket pitch, creases or rolling. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2bbbb6809098d748",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Digging and loading, splitting (47-5051.00) and crushing (47-5041.00) are separate codes, and the title names none of them. Broader, NEEDS_DOSSIER. The repair is sound."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

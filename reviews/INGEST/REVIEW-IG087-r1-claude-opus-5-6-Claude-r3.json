@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG087-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG087",
+ "record": {
+  "file": "scope/ingest/IG087.json",
+  "sha256": "7a59dacb38faa6ee4852b95e841ec8957db713abc079ade88f4acdb7ce23fb2a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-28d3d6609528e913",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Portable Sawmill Operator' and 'Sawmill Hand' are under 51-7041.00 only, and planning cuts, running saws and trimming are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-291ec492ffe62b9b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Ranger titles are spread over several codes, and none of the 23 tasks of 33-3031.00 names reefs, moorings or marine parks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

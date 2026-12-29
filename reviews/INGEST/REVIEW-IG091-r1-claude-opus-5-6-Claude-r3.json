@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG091-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG091",
+ "record": {
+  "file": "scope/ingest/IG091.json",
+  "sha256": "f4a45e1e7b451b03c9bc37a6ef5a9d41ea7583dbc6f6dadd18af968a1865f4c7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2b1395042e6b8300",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Courier' is under 43-5021.00 only, incumbent-reported, and the description names travel by motorcycle. ALIAS."
+  },
+  {
+   "id": "PW-DISC-2b28c85885780992",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 16 tasks of 19-4013.00 dries, mills or processes a crop. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}

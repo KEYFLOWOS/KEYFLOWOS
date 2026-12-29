@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG103-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG103",
+ "record": {
+  "file": "scope/ingest/IG103.json",
+  "sha256": "9c79211718768c48770d3e005d1d6ace6be27e43b43d65565689bb62801950c3",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-2f90f15850853be1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 11-9141.00, 37-1011.00 and 47-1011.00: the MULTI case. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-2f978249e2d4906f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Compliance Analyst' is under seven codes, incumbent-reported in 13-2061.00. None of the 16 tasks names investments. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:53:50Z"
+}
