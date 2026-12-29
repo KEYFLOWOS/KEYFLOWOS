@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-46d7600bd78ff9a0-G018r1.json",
+  "sha256": "f793af016e7d8db909bf2fb976bd60db9da79b8f8cd219c972157f3ee0b2851e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. Every controller route a partial row counts was matched to a web caller that a page outside the v1 hidden list mounts. 0 covered, 9 partial, 4 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "966, missing here and partial in the certified anchor: accepted. The anchor's reason was member access to KEYFLOW, which this role is not given, and Helpdesk, the only user help system in the product, is deferred by the v1 gate (v1-modules.ts:189).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-9713, partial here and missing in the certified 43-1011.00: accepted under LC-D64(1). The task names work schedules and duty assignments, and a booking that names the technician keeps that assignment. The row says it takes a stand-in contact and that no rota, cover or on-call list is held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-9705 is the thinnest partial. The record is a General approval request, whose form asks for the approver's user ID as typed text (approvals/page.tsx, 'Approver IDs'), so it is an awkward way to escalate. The row counts only the case and the decision, and says guiding the technician is missing.",
+   "fix": "Add that the approver is typed as a user ID."
+  },
+  {
+   "severity": "note",
+   "text": "L-1291: the statement about the contact's main email button is right, it goes to the hidden Inbox. The composer also opens to the main address when the contact's insight card suggests an email (contact-insight-card.tsx:178), so a second address is not the only way.",
+   "fix": "Name the insight card as the other way in."
+  },
+  {
+   "severity": "note",
+   "text": "The level of the title (first-line manager or IT systems manager) is left to the owner, with what the other reading would change. No status depends on a guess about it that is not stated. No rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T05:13:58Z"
+}

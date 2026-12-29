@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5317df9c3b7c9e85-G018r1.json",
+  "sha256": "02f3ceeb2ad0f6677764e764e2695c5ead433b274e7f175aa9f5389110f6ad10"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. Every controller route a partial row counts was matched to a web caller that a page outside the v1 hidden list mounts. 0 covered, 5 partial, 7 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-10483 (develop procedures) is missing because the task names no document, and the row names the Standard Operating Procedure as context. It was weighed as a possible wrong status, because the same author's G025 rates 'Develop procedures to track, project, or report network availability' (18973) partial on that same document type. Both follow their certified source rows, so this is a split in the certified corpus and not an error of this dossier.",
+   "fix": "For a consistency pass: settle whether 'develop procedures' is kept by a written SOP."
+  },
+  {
+   "severity": "note",
+   "text": "21278: the Asset Registry is a tab of Business Genome inside Business profile, which v1 shows. Its writes need content write through the gate of the hidden module 'assets', whose hidden route is /app/assets. The equipment form in Settings > Compliance saves for the owner only (reusable-capabilities.controller.ts:431), so it is right not to count it for this engineer.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Searches: chiller appears only as an example label in that equipment form and in a sample row of the hidden sequences page; the Prisma schema has none. Switchgear, uninterruptible, genset, permit to work and lockout tagout give no line. No event starting maintenance., facility. or incident. is emitted.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess: operations write alone does not let the engineer decide an approval request. decideStep accepts only the approver named on the step or their delegate, and refuses the requester (approval-request.service.ts:323-334).",
+   "fix": "Say 'requests that name the engineer as approver'."
+  },
+  {
+   "severity": "note",
+   "text": "Isolation and switching are kept as physical, safety-critical acts and nothing in the product is offered in their place. No electrical, fuel, refrigerant or shift rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T05:13:58Z"
+}
