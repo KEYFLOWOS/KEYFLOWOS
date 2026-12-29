@@ -34,8 +34,8 @@
   "doneBatches": 31,
   "byStatusRole": {
    "READY": {
-    "RECORD": 7,
-    "REVIEW": 4,
+    "RECORD": 8,
+    "REVIEW": 3,
     "REPAIR": 5,
     "AUTHOR": 388
    },
@@ -79,6 +79,37 @@
    "queuePosition": 1
   },
   {
+   "id": "G026-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G026",
+   "ids": [
+    "PW-DISC-4607b4176b5d8679",
+    "PW-DISC-472de1493fc9f9ed"
+   ],
+   "titles": [
+    "AI safety researcher",
+    "AI evaluation specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G026-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    25,
+    "G026-LEAN-RECORD"
+   ],
+   "queuePosition": 2
+  },
+  {
    "id": "IG011-INGEST-RECORD",
    "class": "ingest",
    "kind": "ingest",
@@ -105,7 +136,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -134,7 +165,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -165,7 +196,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -196,7 +227,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -225,7 +256,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -256,7 +287,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -287,38 +318,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G026-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G026",
-   "ids": [
-    "PW-DISC-4607b4176b5d8679",
-    "PW-DISC-472de1493fc9f9ed"
-   ],
-   "titles": [
-    "AI safety researcher",
-    "AI evaluation specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G026-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    25,
-    "G026-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },

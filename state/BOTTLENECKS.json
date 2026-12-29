@@ -1636,10 +1636,10 @@
    "openBatches": 16,
    "next": [
     "G025-LEAN-RECORD",
+    "G026-LEAN-RECORD",
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
-    "IG159-INGEST-RECORD",
-    "IG160-INGEST-RECORD"
+    "IG159-INGEST-RECORD"
    ]
   }
  },
@@ -4883,9 +4883,9 @@
   ],
   "certificates": 1855,
   "supersedingRevisions": 921,
-  "reviews": 2492,
+  "reviews": 2494,
   "holdReviews": 345,
-  "passReviews": 2132,
+  "passReviews": 2134,
   "holdsPerCertificate": 0.186,
   "certificatesPerDay": {
    "2026-12-12": 306,
