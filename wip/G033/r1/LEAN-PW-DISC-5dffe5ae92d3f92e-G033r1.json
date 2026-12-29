@@ -1,0 +1,483 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G033r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G033",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5dffe5ae92d3f92e",
+ "title": "Guest relations officer",
+ "globalLabel": {
+  "id": "PW-DISC-5dffe5ae92d3f92e",
+  "title": "Guest relations officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1445 (canonicalCandidate 43-4081.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-4081.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 81.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1176"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-4081.00 (L021c1) and, for the label-specific duties, 39-6012.00 (L004c1), 11-9081.00 (L023c3) and 35-9031.00 (L035c3). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:661 and occupation_data.csv:610. The 20 tasks of 43-4081.00 are task_statements.csv:12766-12785; the 18 of 39-6012.00 are task_statements.csv:11832-11849. No job title in O*NET is Guest Relations Officer, Agent, Representative or Associate. Near titles: \"Guest Relations Manager\" (11-9081.00, job_titles.csv:1464), \"Guest Services Manager\" (11-9081.00, job_titles.csv:1465), \"Guest Service Agent\" (39-6012.00, job_titles.csv:21663), \"Hotel Guest Service Agent\" (39-6012.00, job_titles.csv:21667), \"Hotel Concierge\" (39-6012.00, job_titles.csv:21666), \"Guest Service Agent\" (43-4081.00, job_titles.csv:24488), \"Guest Services Associate\" (43-4081.00, job_titles.csv:24492), \"Guest Service Agent\" (43-4181.00, job_titles.csv:24841) and, for hospitals, \"Patient Concierge\" (39-6012.00, job_titles.csv:21671).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on college admission and on guest relations) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person at a hotel or resort who looks after guests during the stay: welcomes them, asks if all is well, puts problems right, and arranges tables, tours, transport and special requests. Rooms, keys and bills stay with the desk clerk. Alias question for the owner: the arranging half is the certified 39-6012.00 Concierges, a closer match than the queued anchor 43-4081.00, and its O*NET description even names monitoring guest requests for housekeeping and maintenance. The label is still not a clean alias of it: none of the 18 concierge tasks is about complaints or asking guests if they are satisfied (L-1105, L-18750, 2622), and O*NET puts the nearest title, Guest Relations Manager, under 11-9081.00 Lodging Managers. The queue's anchor is kept. Other reading not used: someone who looks after patients and visitors in a hospital; it would drop tours, tables and tickets and bring in the limits on patient data. Rated for one officer at a small hotel, guesthouse or resort in Trinidad and Tobago, with a front desk, housekeeping and a manager. This frame is author judgement (UNVERIFIED). Whether guesthouses and small hotels are in the v1 audience is asked in the L015 draft FU-ATLAS-STAY-RATES, as the certified 11-9081.00 dossier says; no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "2622",
+   "duty": "Record guest comments or complaints, referring customers to managers as necessary.",
+   "taskType": "Core",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:12773",
+    "task_ratings.csv:111780"
+   ],
+   "anchor": "43-4081.00"
+  },
+  {
+   "id": "2619",
+   "duty": "Contact housekeeping or maintenance staff when guests report problems.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:12778",
+    "task_ratings.csv:111825"
+   ],
+   "anchor": "43-4081.00"
+  },
+  {
+   "id": "18567",
+   "duty": "Answer inquiries pertaining to hotel services, guest registration, and travel directions, or make recommendations regarding shopping, dining, or entertainment.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:12781",
+    "task_ratings.csv:111852"
+   ],
+   "anchor": "43-4081.00"
+  },
+  {
+   "id": "2618",
+   "duty": "Transmit and receive messages, using telephones or telephone switchboards.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:12772",
+    "task_ratings.csv:111771"
+   ],
+   "anchor": "43-4081.00"
+  },
+  {
+   "id": "L-1105",
+   "duty": "Answer inquiries pertaining to hotel policies and services, and resolve occupants' complaints.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:820",
+    "task_ratings.csv:6813"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9081.00 Lodging Managers, task 1105, statement copied exactly (task_statements.csv:820; importance and type are that occupation's). For this title: putting the complaint right for the guest, within limits set by the manager. The anchor only records it and refers it on."
+  },
+  {
+   "id": "L-18750",
+   "duty": "Speak with patrons to ensure satisfaction with food and service, to respond to complaints, or to make conversation.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:11206",
+    "task_ratings.csv:97884"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-9031.00 Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop, task 18750, statement copied exactly (task_statements.csv:11206; importance and type are that occupation's). For this title: calling on guests during the stay to ask if all is well. The O*NET task is about diners."
+  },
+  {
+   "id": "L-20259",
+   "duty": "Make reservations for patrons, such as for dinner, spa treatments, or golf tee times, and obtain tickets to special events.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:11833",
+    "task_ratings.csv:103401"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-6012.00 Concierges, task 20259, statement copied exactly (task_statements.csv:11833; importance and type are that occupation's). For this title: booking a table, spa or show for the guest."
+  },
+  {
+   "id": "L-4530",
+   "duty": "Make travel arrangements for sightseeing or other tours.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:11836",
+    "task_ratings.csv:103428"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-6012.00 Concierges, task 4530, statement copied exactly (task_statements.csv:11836; importance and type are that occupation's). For this title: arranging tours and sightseeing with outside companies."
+  },
+  {
+   "id": "L-24009",
+   "duty": "Book airline or train tickets, reserve rental cars, or arrange shuttle service for guests.",
+   "taskType": "Core",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:11839",
+    "task_ratings.csv:103455"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-6012.00 Concierges, task 24009, statement copied exactly (task_statements.csv:11839; importance and type are that occupation's). For this title: arranging airport transfers, taxis, rental cars and tickets."
+  },
+  {
+   "id": "L-4534",
+   "duty": "Carry out unusual requests, such as searching for hard-to-find items or arranging for exotic services, such as hot-air balloon rides.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:11841",
+    "task_ratings.csv:103473"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-6012.00 Concierges, task 4534, statement copied exactly (task_statements.csv:11841; importance and type are that occupation's). For this title: surprises, special occasions and hard-to-find items for a guest."
+  },
+  {
+   "id": "L-24010",
+   "duty": "Assist guests with special needs by providing equipment such as wheelchairs.",
+   "taskType": "Core",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:11842",
+    "task_ratings.csv:103482"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-6012.00 Concierges, task 24010, statement copied exactly (task_statements.csv:11842; importance and type are that occupation's). For this title: helping older guests and guests with a disability."
+  },
+  {
+   "id": "L-4535",
+   "duty": "Arrange for the replacement of items lost by travelers.",
+   "taskType": "Core",
+   "importance": 3.4,
+   "rows": [
+    "task_statements.csv:11845",
+    "task_ratings.csv:103509"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-6012.00 Concierges, task 4535, statement copied exactly (task_statements.csv:11845; importance and type are that occupation's). For this title: helping a guest who has lost something."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 4 of the 20 tasks of 43-4081.00: complaints, problems passed to housekeeping, questions and messages. Left out: 2620, 2610, 2611, 2617, 2615, 2623, 2612, 18566, 2613 and 2616 (reservations, registration, keys, rooms, bills and the night audit, the desk clerk's work; a guest relations officer may greet a special guest, but the desk registers them), 18568 and 18569 (lobby and breakfast), 2626 (mail), 2625 (valuables) and 18570 (scheduling staff). Also left out: 2624 (arranging tours, taxis and restaurants), because three concierge tasks state it in more detail; its importance is 2.68 for desk clerks, against 4.32 for reservations by concierges, which supports the queue's reason for a separate dossier. Label-specific: six tasks of 39-6012.00, one of 11-9081.00 and one of 35-9031.00. Left out of 39-6012.00: 4529 and 20260 (local information and directions, rated under 18567), 21203 (flowers), 20263 (childcare) and 4536 (interpreters), which are requests of the same shape as 20259; and 20262 (planning events), 4533 (errands), 4531 (luggage and mail), 4532 (office duties), 20261 (business services), 20265 (serving food) and 20264 (tidying the lounge), which others at the hotel usually do. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Property management system PMS software",
+   "row": "software_skills.csv:27321"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Incident tracking software",
+   "row": "software_skills.csv:27313"
+  },
+  {
+   "category": "Instant messaging software",
+   "example": "Blink",
+   "row": "software_skills.csv:27310"
+  },
+  {
+   "category": "Map creation software",
+   "example": "Mapping software",
+   "row": "software_skills.csv:25618"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:25626"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:25621"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:25619"
+  }
+ ],
+ "toolsNote": "Three rows of 43-4081.00 and four of 39-6012.00. Billing and night audit software is left out.",
+ "records": [
+  {
+   "name": "Guest profile",
+   "fields": [
+    "name and contact details",
+    "dates of stay and room",
+    "likes and dislikes",
+    "special occasion",
+    "returning guest or not"
+   ],
+   "basis": "tasks 18750, 4534; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) with custom fields the hotel sets up (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861); the stay and room are not held"
+  },
+  {
+   "name": "Guest request",
+   "fields": [
+    "guest and room",
+    "what is asked for",
+    "date and time wanted",
+    "supplier",
+    "confirmation number",
+    "cost and who pays",
+    "done by and when"
+   ],
+   "basis": "tasks 20259, 4530, 24009, 4534; product: a note or task on the contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "name": "Complaint",
+   "fields": [
+    "guest and room",
+    "what happened and when",
+    "who was told",
+    "what was done or given",
+    "guest satisfied or not",
+    "closed on"
+   ],
+   "basis": "tasks 2622, 1105; product: a note on the contact (apps/server/src/modules/crm/crm.controller.ts:1056), with no status"
+  },
+  {
+   "name": "Courtesy call",
+   "fields": [
+    "guest",
+    "date",
+    "what the guest said",
+    "anything to follow up"
+   ],
+   "basis": "task 18750; product: booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172) or a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Lost item",
+   "fields": [
+    "guest",
+    "item and where last seen",
+    "found or not",
+    "kept where",
+    "returned or replaced on"
+   ],
+   "basis": "task 4535; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the arrivals list and note returning guests, special occasions and requests",
+   "duty": "L-18750"
+  },
+  {
+   "step": "Welcome the guest and answer questions about the hotel and the area",
+   "duty": "18567"
+  },
+  {
+   "step": "Book the airport transfer, tour or table the guest asks for",
+   "duty": "L-20259",
+   "decision": {
+    "question": "Can the supplier do it at the time asked?",
+    "branches": [
+     "yes: confirm to the guest in writing",
+     "no: offer another time or place",
+     "the guest must pay a deposit: agree it before booking"
+    ]
+   }
+  },
+  {
+   "step": "Call on the guest during the stay to ask if all is well",
+   "duty": "L-18750"
+  },
+  {
+   "step": "Write down a complaint and tell housekeeping, maintenance or the manager",
+   "duty": "2622"
+  },
+  {
+   "step": "Put the problem right with the guest",
+   "duty": "L-1105",
+   "decision": {
+    "question": "Can the officer settle it alone?",
+    "branches": [
+     "yes: fix it and tell the guest",
+     "it needs money back or a free night: ask the manager",
+     "someone was hurt or the matter is serious: call the manager at once"
+    ]
+   }
+  },
+  {
+   "step": "Check that housekeeping or maintenance did the work",
+   "duty": "2619"
+  },
+  {
+   "step": "After the guest leaves, look for anything left behind and arrange its return",
+   "duty": "L-4535"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a hotel or guesthouse must be licensed or registered, whether arranging tours and transport for guests needs a licence, what access for guests with a disability is required, how long lost property must be kept, and which rules protect guests' data were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "2622",
+   "status": "partial",
+   "product": "writing it down. A comment or complaint is a note (apps/server/src/modules/crm/crm.controller.ts:1056) on the guest's contact at crm write, with a task to follow it up (apps/server/src/modules/crm/crm.controller.ts:1293; dated through apps/web/src/components/contacts/contact-detail-info.tsx:237). Not held: a complaint as its own record with a status, who handled it, what was given and when it was closed. No contact page lets the officer name the manager on the task. Helpdesk is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L012 draft FU-ATLAS-WORK-ASSIGNMENT for passing it to a manager. Referenced."
+  },
+  {
+   "duty": "2619",
+   "status": "partial",
+   "product": "keeping the request that housekeeping or maintenance must act on, as a task on the guest's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1293) or a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450). An event is private unless the officer changes that (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), so housekeeping would not see it by default, and nobody is alerted. Not held: the room, who took the job and when it was done",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L003 draft FU-ATLAS-EQUIPMENT-REGISTER for repairs. Referenced."
+  },
+  {
+   "duty": "18567",
+   "status": "partial",
+   "product": "what the hotel offers. Each service of the hotel, such as a spa treatment or tour, shows its description and price on the public booking page (apps/web/src/app/book/[slug]/page.tsx:656; apps/server/src/modules/bookings/bookings.controller.ts:466). Answering the guest and recommending places is spoken. Questions and answers typed for that page are saved under one name (apps/web/src/app/app/store/components/faq-manager.tsx:45) and read under another (apps/web/src/app/book/[slug]/page.tsx:1507), so they do not reach it. Not held: a list of restaurants, beaches and drivers the hotel recommends, other than as contacts (apps/server/src/modules/crm/crm.controller.ts:617)",
+   "followUp": "L139 draft FU-ATLAS-BOOKING-PAGE-FAQ; L015 draft FU-ATLAS-STAY-RATES for rooms and rates. Referenced."
+  },
+  {
+   "duty": "2618",
+   "status": "partial",
+   "product": "a message for a guest, as a note or task on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a message slip with a delivered mark, and the call. Email from KEYFLOW needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), which this role is not given here",
+   "followUp": "L009 draft FU-ATLAS-PHONE-MESSAGE; referenced."
+  },
+  {
+   "duty": "L-1105",
+   "status": "missing",
+   "product": "calming the guest, finding out what happened and putting it right is the duty itself. Around it only: the note about it (apps/server/src/modules/crm/crm.controller.ts:1056) and, if money is given back, a refund by a manager at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233), which is not linked to the complaint",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; referenced."
+  },
+  {
+   "duty": "L-18750",
+   "status": "partial",
+   "product": "what the guest said. If the guest has a booking with the hotel, the comment can go in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550); otherwise it is a note on the contact (apps/server/src/modules/crm/crm.controller.ts:1056). The talk itself is spoken. Not held: a rating, a list of guests called on during the stay, and those not yet seen",
+   "followUp": "L006 draft FU-ATLAS-VISIT-FEEDBACK (a rating and comment per booking); L004 draft FU-ATLAS-COMPLAINT-LOG. Referenced."
+  },
+  {
+   "duty": "L-20259",
+   "status": "partial",
+   "product": "keeping the request. The guest is a contact, and the request a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a task (apps/server/src/modules/crm/crm.controller.ts:1293) on it at crm write, dated if raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); money the hotel spends for the guest is an expense naming the guest (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; packages/db/prisma/schema.prisma:5007; apps/server/src/modules/expenses/expenses.controller.ts:169). A treatment or table of the hotel's own can be a booking of its service (apps/server/src/modules/bookings/bookings.controller.ts:207), which needs a staff member on the form (apps/web/src/app/app/bookings/components/booking-form.tsx:245). Not held: the supplier, party size, confirmation number and cost of the arrangement, and whether it goes on the guest's bill",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 amendment (an arrangement kept on a guest alone, with vendor, time, party size, confirmation number and cost); referenced."
+  },
+  {
+   "duty": "L-4530",
+   "status": "partial",
+   "product": "keeping the request. The guest is a contact, and the request a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a task (apps/server/src/modules/crm/crm.controller.ts:1293) on it at crm write, dated if raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); money the hotel spends for the guest is an expense naming the guest (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; packages/db/prisma/schema.prisma:5007; apps/server/src/modules/expenses/expenses.controller.ts:169). A tour run by another company is not a booking of this business. Not held: the supplier, party size, confirmation number and cost of the arrangement, and whether it goes on the guest's bill",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 amendment (an arrangement kept on a guest alone, with vendor, time, party size, confirmation number and cost); referenced."
+  },
+  {
+   "duty": "L-24009",
+   "status": "partial",
+   "product": "keeping the request. The guest is a contact, and the request a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a task (apps/server/src/modules/crm/crm.controller.ts:1293) on it at crm write, dated if raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); money the hotel spends for the guest is an expense naming the guest (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; packages/db/prisma/schema.prisma:5007; apps/server/src/modules/expenses/expenses.controller.ts:169). The hotel's own shuttle can be a service with a driver (apps/server/src/modules/bookings/bookings.controller.ts:466; packages/db/prisma/schema.prisma:3904), but a second booking at the same time for the same driver is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397), so it cannot take two guests on one trip. Not held: the supplier, party size, confirmation number and cost of the arrangement, and whether it goes on the guest's bill; nor a flight number and landing time",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 amendment (an arrangement kept on a guest alone, with vendor, time, party size, confirmation number and cost); seats on a shuttle: L002 draft FU-ATLAS-SLOT-CAPACITY. Referenced."
+  },
+  {
+   "duty": "L-4534",
+   "status": "partial",
+   "product": "keeping the request. The guest is a contact, and the request a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a task (apps/server/src/modules/crm/crm.controller.ts:1293) on it at crm write, dated if raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); money the hotel spends for the guest is an expense naming the guest (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; packages/db/prisma/schema.prisma:5007; apps/server/src/modules/expenses/expenses.controller.ts:169). Finding the item or arranging the surprise is the officer's own work. Not held: the supplier, party size, confirmation number and cost of the arrangement, and whether it goes on the guest's bill",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 amendment (an arrangement kept on a guest alone, with vendor, time, party size, confirmation number and cost); referenced."
+  },
+  {
+   "duty": "L-24010",
+   "status": "missing",
+   "product": "bringing a wheelchair or helping the guest is physical. Around it only: that the guest asked can be a note (apps/server/src/modules/crm/crm.controller.ts:1056); details of a health condition should not be typed there until a rule is settled for businesses outside health care (OQ-HB-NOTES, docs/reconstruction/WORK-LEDGER.json:8513, was answered for patient and client notes). A search of the Prisma schema for wheelchair finds nothing",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY, for equipment lent to a guest; lending is not named there as such. Referenced; the act itself is not proposed."
+  },
+  {
+   "duty": "L-4535",
+   "status": "partial",
+   "product": "keeping the request. The guest is a contact, and the request a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a task (apps/server/src/modules/crm/crm.controller.ts:1293) on it at crm write, dated if raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237); money the hotel spends for the guest is an expense naming the guest (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; packages/db/prisma/schema.prisma:5007; apps/server/src/modules/expenses/expenses.controller.ts:169), here the replacement. Not held: a register of things found and reported lost, where each is kept and who collected it",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY (lost and found is in it); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Guest relations officer (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "guests, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Front desk choice, which gives read (apps/web/src/app/app/settings/team/page.tsx:28; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Guest relations officer (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the hotel's own services, booking notes and calendar (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/calendar/calendar.controller.ts:450); the Front desk choice gives it (apps/web/src/app/app/settings/team/page.tsx:25; apps/web/src/app/app/settings/team/page.tsx:28)"
+  },
+  {
+   "role": "Guest relations officer (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "money spent for a guest (apps/server/src/modules/expenses/expenses.controller.ts:169); a grant above the Front desk choice, which gives none (apps/web/src/app/app/settings/team/page.tsx:28)"
+  },
+  {
+   "role": "Guest relations officer (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "the desk bills and the manager refunds; revenue write opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233). So this role cannot send email from KEYFLOW (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Guest relations officer (member)",
+   "module": "team",
+   "access": "none",
+   "why": "no duty here needs it"
+  },
+  {
+   "role": "Front office manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "refunds and charging an arrangement to the guest (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Front office manager or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "services shown on the public page (apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "Front office manager or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Give a guest money back, a free night or an upgrade",
+   "approverRole": "Front office manager or owner",
+   "moneyLimit": null,
+   "product": "a refund needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233); a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Give a small gesture, such as a drink or fruit basket",
+   "approverRole": "Guest relations officer, within a limit the hotel sets",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  },
+  {
+   "decision": "Spend the hotel's money on a guest before the guest pays",
+   "approverRole": "Front office manager or owner",
+   "moneyLimit": null,
+   "product": "an expense at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169); no limit was looked for"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The router would send guest. events to a front desk concierge (apps/server/src/modules/flow-signal/flow-router.service.ts:87), but a search of apps/server/src finds nothing that emits a guest., visitor. or check_in. event. The certified 39-6012.00 lists those three as proposed; here they are named and not claimed. booking. is shared with the desk clerk.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing of guest relations staff in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 10 partial (2622, 2619, 18567, 2618, L-18750, L-20259, L-4530, L-24009, L-4534, L-4535); 2 missing (L-1105, L-24010). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The four anchored rows have the same status as in the certified 43-4081.00 (L021c1). L-20259, L-4530, L-24009 and L-4535 have the same status as in 39-6012.00 (L004c1), L-1105 as in 11-9081.00 (L023c3) and L-18750 as in 35-9031.00 (L035c3). L-4534 and L-24010 are not rated in 39-6012.00: L-4534 is partial because that dossier calls it an arrangement of the same shape as 20259, and L-24010 is missing because it is physical. 2622 is partial and L-1105 missing on the same complaint: writing it down is record keeping, putting it right is not. No new follow-up is drafted. The drafts L002, L004, L006 and L068 were opened in this session; every other follow-up draft (FU-ATLAS-*) is named as the certified dossiers name it and was not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T05:17:07Z",
+  "note": "time this file was built; one product survey served both G033 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

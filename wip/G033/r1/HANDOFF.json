@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G033-LEAN-AUTHOR",
+ "batch": "G033",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G033",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-89dc2d86c3f76306",
+   "file": "LEAN-PW-DISC-89dc2d86c3f76306-G033r1.json",
+   "sha256": "31b5d11d3e41a9d88a267b8380930550d6ad79f5e8d4977f898a86a749dce3f8",
+   "branchPath": "wip/G033/r1/LEAN-PW-DISC-89dc2d86c3f76306-G033r1.json",
+   "driveId": "1JEF8IF6BhUEUojmbY5ZTj69o2UO3WAc6",
+   "receiptSha256": "8d73bcd84e98587e07eed5bd13b2bf6d8f57029dcd3597b2e10a38cf931276b7",
+   "receiptFile": "wip/G033/r1/LEAN-PW-DISC-89dc2d86c3f76306-G033r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-5dffe5ae92d3f92e",
+   "file": "LEAN-PW-DISC-5dffe5ae92d3f92e-G033r1.json",
+   "sha256": "95fb58958a53fd3151b26c15becdd97d79e5a3d7b808a7b9ca47d089bca785dd",
+   "branchPath": "wip/G033/r1/LEAN-PW-DISC-5dffe5ae92d3f92e-G033r1.json",
+   "driveId": "1QhS6JPfqNrKpPYB-23qPHDczM5dAHbIP",
+   "receiptSha256": "d73087715500032039a1e8d2df4c84e4616e83e496816b601ccb2494b3bae59f",
+   "receiptFile": "wip/G033/r1/LEAN-PW-DISC-5dffe5ae92d3f92e-G033r1-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers; READY for independent review. For the queue owner: Admissions officer (college reading) covers the same work as University admissions officer (PW-DISC-092a400547a6a4df); Guest relations officer is close to 39-6012.00 Concierges."
+}

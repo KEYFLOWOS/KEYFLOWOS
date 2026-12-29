@@ -1,0 +1,514 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G033r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G033",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-89dc2d86c3f76306",
+ "title": "Admissions officer",
+ "globalLabel": {
+  "id": "PW-DISC-89dc2d86c3f76306",
+  "title": "Admissions officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3398 (canonicalCandidate 43-4111.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-4111.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 81.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1388"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-4111.00 (L019c2) and, for the label-specific duties, 11-9033.00 (L068c4), 25-1194.00 (L348) and 21-1012.00 (L179c2). 43-4171.00 has no certified dossier, so L-760 has no precedent. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:662. The 16 tasks of 43-4111.00 are task_statements.csv:12786-12801. No job title in O*NET is Admissions Officer, Admission Officer, Enrollment Officer or Student Recruitment Officer. Near titles under the anchor: \"Admissions Representative\" (43-4111.00, job_titles.csv:24515), \"Admissions Advisor\" (43-4111.00, job_titles.csv:24511), \"Admissions Recruiter\" (43-4111.00, job_titles.csv:24514), \"Admissions Specialist\" (43-4111.00, job_titles.csv:24516). For hospitals: \"Hospital Admissions Officer\" (43-1011.00, job_titles.csv:23456), \"Admitting Officer\" (43-1011.00, job_titles.csv:23372), \"Admitting Clerk\" (43-4111.00, job_titles.csv:24517) and \"Hospital Admissions Clerk\" (43-6013.00, job_titles.csv:25751). Elsewhere: \"Admissions Coordinator\" (11-9033.00, job_titles.csv:1184), \"Admissions Director\" (11-9033.00, job_titles.csv:1186), \"Enrollment Counselor\" (21-1012.00, job_titles.csv:10056), \"Admissions Evaluator\" (43-4199.00, job_titles.csv:24870), \"Admissions Coordinator\" (43-9199.00, job_titles.csv:26335) and \"Student Recruiter\" (13-1071.00, job_titles.csv:2837).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on college admission and on guest relations) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person at a college or school who recruits applicants, helps them apply, checks each application against the entry requirements, interviews, recommends or decides who is admitted, and sends the offers. FLAG: the title alone does not settle this; it can also mean the person who admits patients to a hospital, and O*NET lists \"Hospital Admissions Officer\" (43-1011.00, job_titles.csv:23456) under office supervisors. That reading would drop recruitment, entry requirements, decisions and offers (L-5249, L-6462, L-5616, L-18634, L-5241) and bring in checking the patient's cover or payment (task 2633, task_statements.csv:12788), serving patients (task 2636, task_statements.csv:12792) and patient admission papers (29-2072.00 task 22885, task_statements.csv:9797). KEYFLOW may hold only contact details and relevant notes for a healthcare business (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), so much of it would stay in the hospital's own system. The queue's reason for this dossier, recruits applicants and decides admissions, fits the college reading. A related label, University admissions officer (PW-DISC-092a400547a6a4df, scope/ingest/IG020.json, anchor 11-9033.00), is this same work in a university; the owner may want one dossier for both. Rated for one admissions officer at a small private, fee-charging college or training institute in Trinidad and Tobago. This frame is author judgement (UNVERIFIED). A public university or government school is outside the frame; whether fee-charging colleges are in the v1 audience is an open owner question named in the L068 draft FU-ATLAS-STUDENT-RECORD, and no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "2627",
+   "duty": "Ask questions in accordance with instructions to obtain various specified information, such as person's name, address, age, religious preference, or state of residency.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:12786",
+    "task_ratings.csv:111897"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "2630",
+   "duty": "Review data obtained from interview for completeness and accuracy.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12790",
+    "task_ratings.csv:111933"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "2629",
+   "duty": "Compile, record, and code results or data from interview or survey, using computer or specified form.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:12791",
+    "task_ratings.csv:111942"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "2632",
+   "duty": "Assist individuals in filling out applications or questionnaires.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:12793",
+    "task_ratings.csv:111960"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "2628",
+   "duty": "Identify and resolve inconsistencies in interviewees' responses by means of appropriate questioning or explanation.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:12794",
+    "task_ratings.csv:111969"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "2637",
+   "duty": "Prepare reports to provide answers in response to specific problems.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:12796",
+    "task_ratings.csv:111987"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "2631",
+   "duty": "Contact individuals to be interviewed at home, place of business, or field location, by telephone, mail, or in person.",
+   "taskType": "Supplemental",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:12799",
+    "task_ratings.csv:112014"
+   ],
+   "anchor": "43-4111.00"
+  },
+  {
+   "id": "L-5249",
+   "duty": "Participate in student recruitment, selection, and admission, making admissions recommendations when required to do so.",
+   "taskType": "Supplemental",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:708",
+    "task_ratings.csv:5805"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9033.00 Education Administrators, Postsecondary, task 5249, statement copied exactly (task_statements.csv:708; importance and type are that occupation's). For this title: recruiting, and deciding or recommending who is admitted. This is what sets the job apart from the interviewer."
+  },
+  {
+   "id": "L-6462",
+   "duty": "Review enrollment applications and correspond with applicants to obtain additional information.",
+   "taskType": "Supplemental",
+   "importance": 3.58,
+   "rows": [
+    "task_statements.csv:6725",
+    "task_ratings.csv:58788"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1194.00 Career/Technical Education Teachers, Postsecondary, task 6462, statement copied exactly (task_statements.csv:6725; importance and type are that occupation's). For this title: reading each application against the entry requirements and writing for what is missing."
+  },
+  {
+   "id": "L-760",
+   "duty": "Enroll individuals to participate in programs and notify them of their acceptance.",
+   "taskType": "Supplemental",
+   "importance": 3.22,
+   "rows": [
+    "task_statements.csv:12921",
+    "task_ratings.csv:113112"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4171.00 Receptionists and Information Clerks, task 760, statement copied exactly (task_statements.csv:12921; importance and type are that occupation's). For this title: sending the offer, taking the acceptance and passing the new student on for registration."
+  },
+  {
+   "id": "L-5616",
+   "duty": "Provide students with information on topics such as college degree programs and admission requirements, financial aid opportunities, trade and technical schools, and apprenticeship programs.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:5478",
+    "task_ratings.csv:47565"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1012.00 Educational, Guidance, and Career Counselors and Advisors, task 5616, statement copied exactly (task_statements.csv:5478; importance and type are that occupation's). For this title: explaining this institution's own programmes, entry requirements, fees and aid. The O*NET task is about colleges in general."
+  },
+  {
+   "id": "L-18634",
+   "duty": "Plan, direct, and participate in recruitment and enrollment activities.",
+   "taskType": "Core",
+   "importance": 3.38,
+   "rows": [
+    "task_statements.csv:5490",
+    "task_ratings.csv:47673"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1012.00 Educational, Guidance, and Career Counselors and Advisors, task 18634, statement copied exactly (task_statements.csv:5490; importance and type are that occupation's). For this title: open days, school visits and education fairs."
+  },
+  {
+   "id": "L-5241",
+   "duty": "Confer with other academic staff to explain and formulate admission requirements and course credit policies.",
+   "taskType": "Supplemental",
+   "importance": 3.46,
+   "rows": [
+    "task_statements.csv:713",
+    "task_ratings.csv:5850"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9033.00 Education Administrators, Postsecondary, task 5241, statement copied exactly (task_statements.csv:713; importance and type are that occupation's). For this title: agreeing entry requirements with the teaching staff each year."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 7 of the 16 tasks of 43-4111.00, those about interviewing, recording and helping applicants. Left out: 2633 (payment and insurance) and 2636 (patient services), which belong to the hospital reading; 20435 (office duties, billing and payments, done by the fees clerk); 20434 (supervising staff); 2640 (daily meeting with a supervisor); 2634 (reporting data problems, rated under 2630 and 2628); 2638 (listing households) and 2635 (explaining surveys), which are survey work; and 2641 (tallies, rated under 2637). The certified dossier rates all of these except 2635. Label-specific: two tasks of 11-9033.00, one of 25-1194.00, two of 21-1012.00 and one of 43-4171.00. 11-9033.00 task 18596 (promoting the university, task_statements.csv:702) repeats L-18634 and is not counted twice. Offers with a closing date, a waiting list and checking that certificates are genuine have no O*NET task; they are in the records and journey as author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Student information systems SIS software",
+   "row": "software_skills.csv:27347"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Jenzabar EX",
+   "row": "software_skills.csv:27329"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Microsoft Dynamics",
+   "row": "software_skills.csv:27333"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27334"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27336"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:27339"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Zoom",
+   "row": "software_skills.csv:27349"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:2028"
+  }
+ ],
+ "toolsNote": "Seven of the software rows of 43-4111.00 and one of 11-9033.00. The survey and medical rows of the anchor are left out.",
+ "records": [
+  {
+   "name": "Enquiry",
+   "fields": [
+    "name and contact details",
+    "programme and intake wanted",
+    "where they heard of the college",
+    "date",
+    "next step"
+   ],
+   "basis": "tasks 5249, 2631; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) with its source (apps/web/src/components/contacts/contact-form.tsx:503) and custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "name": "Application",
+   "fields": [
+    "applicant",
+    "programme and intake",
+    "date received",
+    "results and schools attended",
+    "papers received and still owed",
+    "complete or not, checked by"
+   ],
+   "basis": "tasks 6462, 2630; no product record"
+  },
+  {
+   "name": "Interview or test",
+   "fields": [
+    "applicant",
+    "date and interviewer",
+    "questions and answers",
+    "score",
+    "recommendation"
+   ],
+   "basis": "tasks 2627, 2629; product: a booking for the time (apps/server/src/modules/bookings/bookings.controller.ts:207) and a note (apps/server/src/modules/crm/crm.controller.ts:1056); the result is not a record"
+  },
+  {
+   "name": "Admission decision",
+   "fields": [
+    "applicant and programme",
+    "admitted, waiting list or refused",
+    "conditions",
+    "reason",
+    "decided by and date"
+   ],
+   "basis": "task 5249; no product record; a contact status (apps/web/src/lib/crm-constants.ts:1) says Client or Lost only"
+  },
+  {
+   "name": "Offer and acceptance",
+   "fields": [
+    "applicant",
+    "offer sent on",
+    "closing date",
+    "accepted or declined",
+    "deposit paid",
+    "passed to registration on"
+   ],
+   "basis": "task 760; product: the deposit invoice (apps/server/src/modules/commerce/commerce.controller.ts:922); the offer itself is not held"
+  },
+  {
+   "name": "Intake count",
+   "fields": [
+    "programme and intake",
+    "enquiries",
+    "applications",
+    "offers",
+    "accepted",
+    "places left"
+   ],
+   "basis": "task 2637; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Meet possible students at school visits, fairs and open days",
+   "duty": "L-18634"
+  },
+  {
+   "step": "Answer questions on programmes, entry requirements and fees",
+   "duty": "L-5616"
+  },
+  {
+   "step": "Help the applicant fill in the form",
+   "duty": "2632"
+  },
+  {
+   "step": "Check the application against the entry requirements",
+   "duty": "L-6462",
+   "decision": {
+    "question": "Is the application complete?",
+    "branches": [
+     "yes: go on to the interview",
+     "no: write for the missing papers and set a date",
+     "nothing back by the closing date: close it and tell the applicant"
+    ]
+   }
+  },
+  {
+   "step": "Arrange the interview",
+   "duty": "2631"
+  },
+  {
+   "step": "Interview the applicant and write down the answers",
+   "duty": "2627"
+  },
+  {
+   "step": "Recommend or decide",
+   "duty": "L-5249",
+   "decision": {
+    "question": "Does the applicant meet the requirements, and is there a place?",
+    "branches": [
+     "both: make an offer",
+     "meets them but the programme is full: waiting list or another intake",
+     "close to them: conditional offer, or send to the head of the college",
+     "does not meet them: refuse and suggest another programme"
+    ]
+   }
+  },
+  {
+   "step": "Send the offer, take the acceptance and pass the student on for registration",
+   "duty": "L-760"
+  },
+  {
+   "step": "Report the numbers for each intake",
+   "duty": "2637"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Some colleges leave the final decision to a head or a committee.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a private college must be registered or accredited, which entry qualifications it must ask for, which rules cover refusing an applicant, students from abroad, government help with fees, and personal data of applicants (some are minors) and how long it may be kept were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "2627",
+   "status": "partial",
+   "product": "recording what the applicant says. The applicant is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and schooling, results or the programme wanted can go in custom fields the school sets up (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) or a dated note (apps/server/src/modules/crm/crm.controller.ts:1056). Asking the questions is spoken. Not held: a set list of interview questions, and an interview record with its date, interviewer and answers; a field holds one current value per field and person (packages/db/prisma/schema.prisma:2746), so a second application overwrites the first",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2), interview or test. Referenced."
+  },
+  {
+   "duty": "2630",
+   "status": "partial",
+   "product": "part of the check. A custom field can be marked required and shows an asterisk (apps/web/src/components/contacts/contact-custom-fields.tsx:153). Not held: a checklist of papers received, a complete or incomplete mark, who checked and when. No v1 page was found that files a certificate or transcript against a contact",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2), documents received; L019 draft FU-ATLAS-QUESTIONNAIRE; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "2629",
+   "status": "partial",
+   "product": "typing in the details and results in custom fields of set types (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:5; apps/web/src/components/contacts/contact-form.tsx:861) at crm write, or bringing a list of applicants in from a file (apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363). Not held: a score sheet for an interview or entry test; the contact export has a fixed set of columns without custom fields (apps/web/src/lib/contacts-export.ts:5)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2). Referenced."
+  },
+  {
+   "duty": "2632",
+   "status": "partial",
+   "product": "filling in the applicant's details for them, as a contact and its custom fields at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754; apps/web/src/components/contacts/contact-form.tsx:861). Not held: an application form the applicant fills in. Lead forms are managed only on the Marketing page, deferred by the v1 gate (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2). Referenced."
+  },
+  {
+   "duty": "2628",
+   "status": "partial",
+   "product": "correcting an answer by editing the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:754) and writing the reason in a note (apps/server/src/modules/crm/crm.controller.ts:1056). Nothing points out that two answers disagree, and the first answer is not kept beside the correction (packages/db/prisma/schema.prisma:2746)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; referenced."
+  },
+  {
+   "duty": "2637",
+   "status": "partial",
+   "product": "counts of enquiries. A smart list filters contacts by status, tag, source and date added and shows how many match (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:268; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:712; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774), and the contact export carries the source (apps/web/src/lib/contacts-export.ts:20). Not held: applications, offers and acceptances for each programme and intake. A search of apps/web/src and the Prisma schema finds no application, admission decision or entry requirement for a person applying to a school",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (7), counts per programme and term; referenced."
+  },
+  {
+   "duty": "2631",
+   "status": "partial",
+   "product": "arranging the interview. It can be booked as a service with a named interviewer at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3904), or by the applicant on the public booking page (apps/server/src/modules/bookings/bookings.controller.ts:292; apps/server/src/modules/bookings/bookings.controller.ts:330). To write to the applicant, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A WhatsApp chat opens outside KEYFLOW from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466). Not held: a call made, and how many times the person was tried",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L011 amendment of FU-ATLAS-PRESET-SCOPES for email under another permission. Referenced."
+  },
+  {
+   "duty": "L-5249",
+   "status": "partial",
+   "product": "keeping the enquirer. An enquiry is a contact with its source (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:503) and moves between Lead, Prospect, Client and Lost on the board (apps/web/src/app/app/crm/pipeline/pipeline-kanban.tsx:316; apps/web/src/lib/crm-constants.ts:1); an open day visit or interview can be booked (apps/server/src/modules/bookings/bookings.controller.ts:330). Judging the applicant and deciding are missing. Not held: the application, the recommendation, the decision with its date and reason, and a waiting list for a full programme. A search of apps/web/src and the Prisma schema finds no application, admission decision or entry requirement for a person applying to a school",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2), so admission is a recorded decision; referenced. A waiting list is not named there."
+  },
+  {
+   "duty": "L-6462",
+   "status": "partial",
+   "product": "keeping what the application says (apps/web/src/components/contacts/contact-form.tsx:861; apps/server/src/modules/crm/crm.controller.ts:1056) and writing for more: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The window sends no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). A follow-up can be a dated task raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Reviewing the application is a judgement and is missing. Not held: the application itself, the papers still owed and the deadline",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-760",
+   "status": "partial",
+   "product": "part of enrolling. The new student is moved to Client (apps/web/src/app/app/crm/pipeline/pipeline-kanban.tsx:316), and a deposit or first fee is an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922), sent by email (apps/server/src/modules/commerce/commerce.controller.ts:1783) with a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312). An offer letter is an email written by hand. Not held: a place in a programme and intake, the number of places left, and the offer with its closing date and answer",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), parts (2), offer accepted, and (3), enrolment tied to its fee invoice; L002 draft FU-ATLAS-SLOT-CAPACITY for seats. Referenced."
+  },
+  {
+   "duty": "L-5616",
+   "status": "missing",
+   "product": "explaining programmes, requirements and aid is informing and advising. Around it only: a course set up as a service shows its description and price on the public booking page (apps/web/src/app/book/[slug]/page.tsx:656; apps/server/src/modules/bookings/bookings.controller.ts:466). Questions and answers typed for that page are saved under one name (apps/web/src/app/app/store/components/faq-manager.tsx:45) and read under another (apps/web/src/app/book/[slug]/page.tsx:1507), so they do not reach it",
+   "followUp": "L139 draft FU-ATLAS-BOOKING-PAGE-FAQ; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (1), programmes. Referenced."
+  },
+  {
+   "duty": "L-18634",
+   "status": "missing",
+   "product": "planning and attending recruitment events is planning and outreach. Around it only: the date can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) and people met can be added as contacts with a source (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:503). Events with attendees is deferred by the v1 gate (packages/shared/src/v1-modules.ts:222), and so is email to a list (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "Planned KP2-EVENTS-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14512, todo) and KP2-EVENTS-OWNER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:14683, todo); Campaigns returns by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-5241",
+   "status": "missing",
+   "product": "agreeing entry requirements is discussion and policy. No v1 page holds the requirements of a programme; a service has a description only (packages/db/prisma/schema.prisma:3827)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (1), programmes; entry requirements are not named there as such. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Admissions officer (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "enquirers, applicants, custom field values and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754; apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Admissions officer (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "interviews and open day events (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Admissions officer (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "only because email needs it (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens invoices, payments and refunds (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the work needs. If the college emails outside KEYFLOW, none is enough and the fees clerk makes the invoice"
+  },
+  {
+   "role": "Admissions officer (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "an admission decision should not be handed to AI (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Fees clerk (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "deposit and fee invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029); a grant above the Staff role"
+  },
+  {
+   "role": "Head of the college (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  },
+  {
+   "role": "Head of the college (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting staff (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Any member with crm read sees applicants' notes unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Admit, refuse or put on the waiting list",
+   "approverRole": "Admissions officer within the published requirements; otherwise the head of the college",
+   "moneyLimit": null,
+   "product": "none for admissions; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Admit someone who does not meet the entry requirements",
+   "approverRole": "Head of the college",
+   "moneyLimit": null,
+   "product": "none for admissions; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410)"
+  },
+  {
+   "decision": "Waive or lower a fee, or give a bursary",
+   "approverRole": "Head of the college",
+   "moneyLimit": null,
+   "product": "an invoice can carry a discount (apps/server/src/modules/commerce/dto/create-invoice.dto.ts:65) at revenue write; no award is recorded"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists contact., contact_task. and booking.; they are left out here because other roles share them. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) is emitted when an interview is booked. Nothing in the files read emits an event for an application, a decision or an offer.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications or registration of admissions officers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 10 partial (2627, 2630, 2629, 2632, 2628, 2637, 2631, L-5249, L-6462, L-760); 3 missing (L-5616, L-18634, L-5241). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The seven anchored rows have the same status as in the certified 43-4111.00 (L019c2); the reasons were written again for a college. L-5249 has the same status as in 11-9033.00 (L068c4), L-6462 as in 25-1194.00 (L348), and L-5616 and L-18634 as in 21-1012.00 (L179c2). L-760 and L-5241 have no certified precedent. L-760 is partial because the status and the fee invoice are kept on v1 pages; L-5241 is missing because it is discussion and policy. One difference in access: the certified 11-9033.00 gives the registrar or admissions officer no revenue access; here it is write, because email from KEYFLOW needs it (roleAccess). No new follow-up is drafted. The drafts L002, L004, L006 and L068 were opened in this session; every other follow-up draft (FU-ATLAS-*) is named as the certified dossiers name it and was not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T05:17:06Z",
+  "note": "time this file was built; one product survey served both G033 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
