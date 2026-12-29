@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G039-LEAN-AUTHOR",
+ "batch": "G039",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G039",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-59458508a0827cff",
+   "file": "LEAN-PW-DISC-59458508a0827cff-G039r1.json",
+   "sha256": "5f3a7af958e9c25cddf6f0de2be699bbbd9c2f9258248bb4adf68d1b0a9a2ab6",
+   "branchPath": "wip/G039/r1/LEAN-PW-DISC-59458508a0827cff-G039r1.json",
+   "driveId": "1Lsa-3831gSRVsOu90DY2P3WdEmp_ykWB",
+   "receiptSha256": "a547bb1079a9f69ee2bc1a8d00527e12287743c897269593a3e1bfa30a9eeb39",
+   "receiptFile": "wip/G039/r1/LEAN-PW-DISC-59458508a0827cff-G039r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-94ed5efba77f84fb",
+   "file": "LEAN-PW-DISC-94ed5efba77f84fb-G039r1.json",
+   "sha256": "7076d4243f73fa3e3cb206a627a0262c556b7bd34925cf626f1b5ef7e8477180",
+   "branchPath": "wip/G039/r1/LEAN-PW-DISC-94ed5efba77f84fb-G039r1.json",
+   "driveId": "1OEidchE89wUs1JfYGP32ONd1vwb1oHG5",
+   "receiptSha256": "6200a3c131416c23252ad2d36af642c7ac5fd5fe8580091c56602d32183879d8",
+   "receiptFile": "wip/G039/r1/LEAN-PW-DISC-94ed5efba77f84fb-G039r1-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers; READY for independent review. For the queue owner: HRIS Analyst is an O*NET title of certified 13-1071.00, so HR information systems analyst may be an alias. Reviewer: please test the two covered Founder rows (L-15711, L-15731); certified 11-1011.00 has no product ratings, so Founder was compared with 11-1021.00 (L052c1)."
+}

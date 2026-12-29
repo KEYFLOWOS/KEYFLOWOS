@@ -1,0 +1,477 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G039r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G039",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-94ed5efba77f84fb",
+ "title": "HR information systems analyst",
+ "globalLabel": {
+  "id": "PW-DISC-94ed5efba77f84fb",
+  "title": "HR information systems analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3755 (canonicalCandidate 13-1071.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1071.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 70.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1427"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1071.00 (L046r2, ledgers/CL-LEAN-20261212-A062-r1.json; all admission ledgers were searched and no newer one names it as an occupation) and, for the label-specific duties, 15-1211.00 (L182c1) and 15-1242.00 (L202c1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:75. The 26 tasks of 13-1071.00 are task_statements.csv:1469-1494. O*NET lists 'HRIS Analyst (Human Resources Information System Analyst)' as a job title of this anchor (job_titles.csv:2788), which is a synonym of this label. Near titles under 15-1211.00: Information Systems Analyst (job_titles.csv:4272), Configuration Analyst (job_titles.csv:4252), ERP Specialist (job_titles.csv:4267) and Functional Analyst (job_titles.csv:4268); near under 13-1071.00: HR Tech (job_titles.csv:2787).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Public pages (sba.gov and shrm.org) were tried once each; the session network refused both, so no public page is a source."
+ },
+ "scopeStatement": "ALIAS QUESTION FOR THE OWNER: O*NET files the plain synonym HRIS Analyst under this anchor (job_titles.csv:2788), and the anchor is certified. The label is queued for its own dossier because its work is analysing, setting up and supporting software; 26 anchor tasks name HR software only once (18866). Whether it should be an alias instead is the owner's to settle. READING CHOSEN: an analyst employed by a business in Trinidad and Tobago large enough to have a separate HR or payroll system, who looks after that system and its data, while the business uses KEYFLOW for customers, sales and money. A consultant who does the same for clients would add the client, quote and invoice records of the certified 15-1211.00 dossier. By author judgement a very small business has no such job. KEYFLOW is not an HR information system: a search of apps/web/src, apps/server/src and schema.prisma for HRIS, human resources information and BambooHR finds nothing, and Payroll, Structure, Team performance and Time tracking are hidden in v1 (packages/shared/src/v1-modules.ts:256; packages/shared/src/v1-modules.ts:472; packages/shared/src/v1-modules.ts:535; packages/shared/src/v1-modules.ts:235).",
+ "coreDuties": [
+  {
+   "id": "18866",
+   "duty": "Prepare or maintain employment records related to events, such as hiring, termination, leaves, transfers, or promotions, using human resources management system software.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:1472",
+    "task_ratings.csv:12627"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18863",
+   "duty": "Maintain and update human resources documents, such as organizational charts, employee handbooks or directories, or performance evaluation forms.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:1478",
+    "task_ratings.csv:12681"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "18853",
+   "duty": "Analyze employment-related data and prepare required reports.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:1485",
+    "task_ratings.csv:12744"
+   ],
+   "anchor": "13-1071.00"
+  },
+  {
+   "id": "L-3467",
+   "duty": "Confer with clients regarding the nature of the information processing or computation needs a computer program is to address.",
+   "taskType": "Core",
+   "importance": 3.08,
+   "rows": [
+    "task_statements.csv:2220",
+    "task_ratings.csv:18738"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3467, statement copied exactly (task_statements.csv:2220; importance and type are that occupation's). For this title: asking personnel, payroll and managers what the HR system must do for them."
+  },
+  {
+   "id": "L-3475",
+   "duty": "Assess the usefulness of pre-developed application packages and adapt them to a user environment.",
+   "taskType": "Core",
+   "importance": 3.34,
+   "rows": [
+    "task_statements.csv:2214",
+    "task_ratings.csv:18684"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3475, statement copied exactly (task_statements.csv:2214; importance and type are that occupation's). For this title: judging HR and payroll packages and setting the chosen one up for the employer."
+  },
+  {
+   "id": "L-3470",
+   "duty": "Expand or modify system to serve new purposes or improve work flow.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:2212",
+    "task_ratings.csv:18666"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3470, statement copied exactly (task_statements.csv:2212; importance and type are that occupation's). For this title: changing forms, fields and approval steps in the HR system when a policy or process changes."
+  },
+  {
+   "id": "L-3465",
+   "duty": "Test, maintain, and monitor computer programs and systems, including coordinating the installation of computer programs and systems.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:2205",
+    "task_ratings.csv:18603"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3465, statement copied exactly (task_statements.csv:2205; importance and type are that occupation's). For this title: testing a release, keeping the HR system running and coordinating its installation or upgrade."
+  },
+  {
+   "id": "L-3468",
+   "duty": "Coordinate and link the computer systems within an organization to increase compatibility so that information can be shared.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:2207",
+    "task_ratings.csv:18621"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3468, statement copied exactly (task_statements.csv:2207; importance and type are that occupation's). For this title: making employee data flow between the HR system, payroll, time clocks and sign-in."
+  },
+  {
+   "id": "L-1305",
+   "duty": "Specify users and user access levels for each segment of database.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:2372",
+    "task_ratings.csv:20106"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1242.00 Database Administrators, task 1305, statement copied exactly (task_statements.csv:2372; importance and type are that occupation's). For this title: deciding who may see pay, health or disciplinary fields; the O*NET task was written for database administrators."
+  },
+  {
+   "id": "L-3464",
+   "duty": "Provide staff and users with assistance solving computer-related problems, such as malfunctions and program problems.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:2204",
+    "task_ratings.csv:18594"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3464, statement copied exactly (task_statements.csv:2204; importance and type are that occupation's). For this title: answering staff and managers who are stuck in the HR system."
+  },
+  {
+   "id": "L-3473",
+   "duty": "Train staff and users to work with computer systems and programs.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2213",
+    "task_ratings.csv:18675"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3473, statement copied exactly (task_statements.csv:2213; importance and type are that occupation's). For this title: showing HR staff, managers and employees how to use it."
+  },
+  {
+   "id": "L-3477",
+   "duty": "Develop, document, and revise system design procedures, test procedures, and quality standards.",
+   "taskType": "Core",
+   "importance": 3.21,
+   "rows": [
+    "task_statements.csv:2217",
+    "task_ratings.csv:18711"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3477, statement copied exactly (task_statements.csv:2217; importance and type are that occupation's). For this title: writing down how the system is set up, how a change is tested and how data is entered."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 3 of the 26 tasks of 13-1071.00, those about HR records, documents and data. Left out: the recruiting, interviewing, selecting, orientation, employee-relations, exit, benefits and policy-advice tasks, which are the HR specialist's and are rated in L046r2. Label-specific: eight tasks of 15-1211.00 and one of 15-1242.00, for the system half of the job. Left out from 15-1211.00: 20950 (troubleshooting, close to 3464), 3466 and 3478 (programming), 3474, 3476 and 3484 (designing systems), 3481 (supervising), 3483 (cost-benefit analysis), 3480 (reading) and 3482, 3469, 3471, 3472 and 3479, which sit close to 3467 and 3475.",
+ "tools": [
+  {
+   "category": "Human resources software",
+   "example": "Human resource information system (HRIS)",
+   "row": "software_skills.csv:3575"
+  },
+  {
+   "category": "Human resources software",
+   "example": "Oracle HRIS",
+   "row": "software_skills.csv:3629"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Workday software",
+   "row": "software_skills.csv:3682"
+  },
+  {
+   "category": "Human resources software",
+   "example": "ADP Workforce Now",
+   "row": "software_skills.csv:3521"
+  },
+  {
+   "category": "Time accounting software",
+   "example": "Kronos Workforce Timekeeper",
+   "row": "software_skills.csv:3592"
+  },
+  {
+   "category": "Data base reporting software",
+   "example": "Microsoft SQL Server Reporting Services SSRS",
+   "row": "software_skills.csv:3614"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3605"
+  }
+ ],
+ "toolsNote": "7 of the software rows of 13-1071.00. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Employee record in the HR system",
+   "fields": [
+    "employee number and name",
+    "job, department and manager",
+    "start, transfer and end dates",
+    "pay basis",
+    "leave balance",
+    "who changed what and when"
+   ],
+   "basis": "task 18866; no product record; KEYFLOW holds a membership only (packages/db/prisma/schema.prisma:2222)"
+  },
+  {
+   "name": "Change or support request",
+   "fields": [
+    "who asked and when",
+    "what is wrong or wanted",
+    "module and field",
+    "who approved",
+    "tested by and result",
+    "date live"
+   ],
+   "basis": "tasks 3464, 3470, 3465; no product record a v1 page keeps"
+  },
+  {
+   "name": "Access list",
+   "fields": [
+    "person and role",
+    "fields they may see or change",
+    "who approved",
+    "date given",
+    "date removed"
+   ],
+   "basis": "task 1305; kept in the HR system"
+  },
+  {
+   "name": "Data check",
+   "fields": [
+    "report or rule run",
+    "records that failed",
+    "who corrects them",
+    "date corrected"
+   ],
+   "basis": "tasks 18853, 18866; no product record; author judgement"
+  },
+  {
+   "name": "System procedure",
+   "fields": [
+    "title and system",
+    "steps",
+    "version and date",
+    "approved by"
+   ],
+   "basis": "task 3477; product DocumentInstance (packages/db/prisma/schema.prisma:7063), as text"
+  }
+ ],
+ "journey": [
+  {
+   "step": "HR asks for a change, for example a new leave type",
+   "duty": "L-3467",
+   "decision": {
+    "question": "Can the system do it by configuration?",
+    "branches": [
+     "yes: plan the change",
+     "no: ask the supplier or find a workaround",
+     "it exposes pay or health data: get approval first"
+    ]
+   }
+  },
+  {
+   "step": "The analyst sets up the new fields and steps in a test copy",
+   "duty": "L-3470"
+  },
+  {
+   "step": "Sets who may see and change them",
+   "duty": "L-1305"
+  },
+  {
+   "step": "Tests the change and fixes a date to switch it on",
+   "duty": "L-3465",
+   "decision": {
+    "question": "Did every test pass, including the data sent to payroll?",
+    "branches": [
+     "yes: switch it on",
+     "no: correct it and test again"
+    ]
+   }
+  },
+  {
+   "step": "Writes the procedure down",
+   "duty": "L-3477"
+  },
+  {
+   "step": "Shows HR staff and managers how to use it",
+   "duty": "L-3473"
+  },
+  {
+   "step": "Runs a report to check the records after the first month",
+   "duty": "18853"
+  }
+ ],
+ "journeyNote": "Author judgement. Only the date and the written procedure can be kept in KEYFLOW.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which rules govern employee data, how long employment records must be kept and what an employer must report were not checked against a primary source, so nothing is stated and no law or body is named. O*NET task 18864, on United States employment law, is left out. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "18866",
+   "status": "partial",
+   "product": "The HR system that keeps these records is outside KEYFLOW. For members of the business's own KEYFLOW the Team page logs invitations, removals, role and access changes (apps/web/src/lib/nav-config.ts:288; apps/web/src/app/app/settings/team/page.tsx:148; apps/server/src/modules/identity/identity.controller.ts:1397; apps/server/src/modules/identity/identity.service.ts:1293; apps/server/src/modules/identity/identity.service.ts:1424; apps/server/src/modules/identity/identity.service.ts:1473; apps/server/src/modules/identity/identity.service.ts:1555); removing a member deletes the membership (apps/server/src/modules/identity/identity.service.ts:1417), so only that line remains. Leave can be a Time Off request (apps/web/src/app/app/approvals/page.tsx:416; apps/server/src/modules/approvals/approval.controller.ts:49) at operations write, tied to no balance. Not held: start date, job title, transfer, promotion or reason for leaving (packages/db/prisma/schema.prisma:2222)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; plan items MD-HR-ENGAGEMENTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17240), MD-HR-LEAVE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17333) and S3-E6-HR-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6794); referenced."
+  },
+  {
+   "duty": "18863",
+   "status": "partial",
+   "product": "An Employee Handbook (apps/server/src/modules/documents/document-taxonomy.ts:239), Leave Policy (apps/server/src/modules/documents/document-taxonomy.ts:244) or Performance Review (apps/server/src/modules/documents/document-taxonomy.ts:242) can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21), typed over section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459) and marked Approved with the date (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524). The member list on the Team page is a simple directory (apps/web/src/app/app/settings/team/page.tsx:108; apps/server/src/modules/identity/identity.controller.ts:1390). Not held: the organisational chart (Structure is hidden, packages/shared/src/v1-modules.ts:472) and who has read a document",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L012 amendment (policy acknowledgement); Structure returns by release decision (D-152); referenced."
+  },
+  {
+   "duty": "18853",
+   "status": "partial",
+   "product": "Only a small part of the data is shown: the Team page lists members, their open contact tasks and recent actions (apps/web/src/app/app/settings/team/page.tsx:108; apps/server/src/modules/identity/identity.controller.ts:1390) and an activity list that can be narrowed by module (apps/web/src/app/app/settings/team/page.tsx:148). The analysis is missing within the row, and so is the report: a search of the Team and Reports pages for headcount and turnover finds nothing; Team performance and Payroll are hidden (packages/shared/src/v1-modules.ts:535; packages/shared/src/v1-modules.ts:256)",
+   "followUp": "L046 amendment of L004 draft FU-ATLAS-STAFF-FILE (people report); referenced."
+  },
+  {
+   "duty": "L-3467",
+   "status": "missing",
+   "product": "Asking people what they need is conferring. Around it only: the talk can be a calendar event with a title, times and a description (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166); it names no attendee.",
+   "followUp": "Not drafted: the act is not proposed (rating rule). A meeting with attendees and actions: L013 draft FU-ATLAS-MEETING-SCHEDULE, referenced."
+  },
+  {
+   "duty": "L-3475",
+   "status": "missing",
+   "product": "Assessing a package and setting it up is judgement and configuration in that package. Around it only: a Vendor Evaluation Checklist can be drafted as text (apps/server/src/modules/documents/document-taxonomy.ts:277).",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-3470",
+   "status": "missing",
+   "product": "Changing a system's forms and steps is configuration. The employer's HR system is not KEYFLOW and KEYFLOW holds nothing about it.",
+   "followUp": "The change request with its approver: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST point (3), referenced; the configuring is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-3465",
+   "status": "partial",
+   "product": "Testing, maintaining and monitoring are technical work and missing within the row. Coordinating an installation includes fixing its date, and that is kept in part as a calendar event with title, start, end and description at bookings write (apps/web/src/lib/nav-config.ts:229; apps/web/src/app/app/calendar/create-event-dialog.tsx:166; apps/server/src/modules/calendar/calendar.controller.ts:450); it is private to its maker unless changed when created (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the steps, who does each, the test result and the sign-off",
+   "followUp": "Installation steps, results and sign-off: research draft FU-ATLAS-WORK-ORDER; test cases and runs: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG; referenced."
+  },
+  {
+   "duty": "L-3468",
+   "status": "missing",
+   "product": "Linking systems is integration work. The employer's HR system is not KEYFLOW and KEYFLOW holds nothing about it. Its own connection surfaces are hidden in v1: Connections other than Gmail (packages/shared/src/v1-modules.ts:491), API keys (packages/shared/src/v1-modules.ts:425) and Webhooks (packages/shared/src/v1-modules.ts:438); Payroll is hidden too (packages/shared/src/v1-modules.ts:256).",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-1305",
+   "status": "missing",
+   "product": "Deciding and setting access in the HR system is done in that system. Around it only: KEYFLOW's own access is set per member and module (apps/web/src/app/app/settings/team/page.tsx:240; apps/server/src/modules/identity/identity.controller.ts:1365, team admin), which is not the employer's HR data.",
+   "followUp": "The request for access with its approver: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST point (3), referenced; the configuring is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-3464",
+   "status": "missing",
+   "product": "Helping a user with a problem is support. The product's ticket record, Helpdesk, is hidden (packages/shared/src/v1-modules.ts:189), and a contact note or task needs a customer contact, which a colleague normally is not (packages/db/prisma/schema.prisma:3319).",
+   "followUp": "The request as a record: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST, referenced; the help itself is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-3473",
+   "status": "missing",
+   "product": "Training is teaching. Around it only: the session can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450).",
+   "followUp": "Not drafted: the act is not proposed (rating rule). Who was trained on what and when: G013 draft FU-ATLAS-STAFF-TRAINING-RECORD, referenced."
+  },
+  {
+   "duty": "L-3477",
+   "status": "partial",
+   "product": "Designing the procedures is missing within the row; writing and revising them is kept in part: a procedure can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21), typed over section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459) and marked Approved with the date (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), for example as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) or Change Log Template (apps/server/src/modules/documents/document-taxonomy.ts:234). It has no field for the system it is about (packages/db/prisma/schema.prisma:7063), and the email button on it sends to the member only (apps/server/src/modules/documents/documents.service.ts:822). Not held: test scripts and their results",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION (revisions with a named checker); L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG (test cases); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "HR information systems analyst",
+   "module": "team",
+   "access": "write",
+   "why": "18866, 18853: reads the member list and activity (apps/server/src/modules/identity/identity.controller.ts:1390; apps/server/src/modules/identity/identity.controller.ts:1397) and can invite and remove (apps/server/src/modules/identity/identity.controller.ts:1337; apps/web/src/app/app/settings/team/page.tsx:219; apps/server/src/modules/identity/identity.controller.ts:1378); changing access needs team admin (apps/server/src/modules/identity/identity.controller.ts:1365) and stays with the owner"
+  },
+  {
+   "role": "HR information systems analyst",
+   "module": "operations",
+   "access": "write",
+   "why": "18863, L-3477, 18866: the document generator (apps/server/src/modules/documents/documents.controller.ts:21) and raising a Time Off request (apps/server/src/modules/approvals/approval-request.service.ts:34); the same level also decides other people's requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "HR information systems analyst",
+   "module": "settings",
+   "access": "read",
+   "why": "the generator's door is under Settings (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "HR information systems analyst",
+   "module": "bookings",
+   "access": "write",
+   "why": "L-3465: calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "HR information systems analyst",
+   "module": "revenue",
+   "access": "none",
+   "why": "no duty here needs it; author judgement"
+  },
+  {
+   "role": "HR information systems analyst",
+   "module": "expenses",
+   "access": "none",
+   "why": "no duty here needs it; author judgement"
+  },
+  {
+   "role": "HR manager or owner",
+   "module": "team",
+   "access": "write",
+   "why": "the HR manager invites and removes people (apps/server/src/modules/identity/identity.controller.ts:1337); an owner holds admin (apps/server/src/core/authority/module-vocabulary.ts:128)"
+  },
+  {
+   "role": "HR manager or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles are author judgement. The Staff default gives none on team and settings and read on operations (apps/server/src/core/authority/module-vocabulary.ts:114; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner must set this member by hand.",
+ "approvals": [
+  {
+   "decision": "Switch on a change to the HR system",
+   "approverRole": "HR manager",
+   "moneyLimit": null,
+   "product": "a General request can be filed and decided at operations write (apps/server/src/modules/approvals/approval-request.service.ts:34; apps/server/src/modules/approvals/approval.controller.ts:134), tied to no system"
+  },
+  {
+   "decision": "Give someone sight of pay, health or disciplinary data",
+   "approverRole": "HR manager, never the analyst alone",
+   "moneyLimit": null,
+   "product": "none for the HR system"
+  },
+  {
+   "decision": "Buy or renew HR software",
+   "approverRole": "Owner or finance manager",
+   "moneyLimit": null,
+   "product": "a Purchase Order request (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The router has hints for the prefixes 'employee.' (apps/server/src/modules/flow-signal/flow-router.service.ts:69) and 'hr.' (apps/server/src/modules/flow-signal/flow-router.service.ts:70), both to an HR administrator, not to a systems analyst; no emitter of either was looked for here.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of HR information systems analysts in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered (none); 5 partial (18866, 18863, 18853, L-3465, L-3477); 7 missing (L-3467, L-3475, L-3470, L-3468, L-1305, L-3464, L-3473). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; advising, supporting, configuring, judging and negotiating are missing. The three anchored rows have the same status as in the certified 13-1071.00 (L046r2); row 18863 rests on the same generator, and 18853 on the same Team page. The label-specific rows have the same status as their certified sources: 15-1211.00 (L182c1) and 15-1242.00 (L202c1). One reason differs: 3465 is partial there because an installation visit to a client is a booking; an in-house analyst has no client to book, so here it rests on a calendar event. No new follow-up is drafted for this title.",
+ "timing": {
+  "builtUtc": "2026-12-29T10:57:34Z",
+  "note": "time this file was built; one product survey served both G039 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

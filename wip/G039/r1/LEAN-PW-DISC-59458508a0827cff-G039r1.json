@@ -1,0 +1,605 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G039r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G039",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-59458508a0827cff",
+ "title": "Founder",
+ "globalLabel": {
+  "id": "PW-DISC-59458508a0827cff",
+  "title": "Founder",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1282 (canonicalCandidate 11-1011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-1011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 70.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1158"
+ },
+ "derivedFrom": "New dossier. The certified 11-1011.00 is a depth dossier (CL-ONET-20261209-D107-r7, ledgers/AG-ADMIT-20261210-A010-r1.json, sha256 eb071fe7...), opened from Drive and checked: it models duties and operations and rates no product row, so there is no anchor status to compare. Statuses were compared instead with the certified lean 11-1021.00 (L052c1) and, for the label-specific duties, 13-1199.06 (L021c2), 11-9021.00 (L061c6) and 11-3031.00 (L066c3). The newer certified 11-1021.00 is also a depth dossier (CL-ONET-20261222-D303-r5) with no product rows. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:2. The 31 tasks of 11-1011.00 are task_statements.csv:2-32. No O*NET job title is Founder in the sense of starting a business; the only match is Iron Founder, metal work (job_titles.csv:36990). Nearest owner titles: Agency Owner (job_titles.csv:3, this anchor), Floral Business Owner (job_titles.csv:14389), Funeral Home Owner (job_titles.csv:1824), Van Owner (job_titles.csv:50722) and Restaurateur (job_titles.csv:1364).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Public pages (sba.gov and shrm.org) were tried once each; the session network refused both, so no public page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: a founder is a relationship to a company, not an occupation. This dossier is for the person who started a small business in Trinidad and Tobago, owns it and runs it day to day, alone or with a few workers: KEYFLOW's own main user. WHAT THE OTHER READING WOULD CHANGE: for a founder who now heads a large company, the anchor's board, shareholder, department and public duties would come in, the certified 11-1011.00 would fit almost as it is, and the invoicing, collecting, pricing, rota and hiring rows here would be other people's work. A founder who no longer works in the business has none of these duties. The title does not settle it; the choice is the owner's to confirm. WHAT THE FOUNDER CAN OPEN: the owner role is admin on every module except connect, which is none for every role by default (apps/server/src/core/authority/module-vocabulary.ts:128; apps/server/src/core/authority/module-vocabulary.ts:111); an owner given a narrower map of their own is held to it (docs/reconstruction/BUILD-MAP-001.md:1132). So access never limits a row here; the v1 gate and the plan do. The trade the business is in (cutting hair, repairing cars) is rated in that trade's own dossier.",
+ "coreDuties": [
+  {
+   "id": "8823",
+   "duty": "Direct or coordinate an organization's financial or budget activities to fund operations, maximize investments, or increase efficiency.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:2",
+    "task_ratings.csv:9"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8826",
+   "duty": "Direct, plan, or implement policies, objectives, or activities of organizations or businesses to ensure continuing operations, to maximize returns on investments, or to increase productivity.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:5",
+    "task_ratings.csv:36"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8825",
+   "duty": "Analyze operations to evaluate performance of a company or its staff in meeting objectives or to determine areas of potential cost reduction, program improvement, or policy change.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:8",
+    "task_ratings.csv:63"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8828",
+   "duty": "Direct or coordinate activities of businesses or departments concerned with production, pricing, sales, or distribution of products.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:9",
+    "task_ratings.csv:72"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8831",
+   "duty": "Appoint department heads or managers and assign or delegate responsibilities to them.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:11",
+    "task_ratings.csv:90"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8829",
+   "duty": "Negotiate or approve contracts or agreements with suppliers, distributors, federal or state agencies, or other organizational entities.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:14",
+    "task_ratings.csv:117"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8850",
+   "duty": "Organize or approve promotional campaigns.",
+   "taskType": "Core",
+   "importance": 3.55,
+   "rows": [
+    "task_statements.csv:21",
+    "task_ratings.csv:180"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "L-15725",
+   "duty": "Develop or revise business plans for online business, emphasizing factors such as product line, pricing, inventory, or marketing strategy.",
+   "taskType": "Core",
+   "importance": 3.59,
+   "rows": [
+    "task_statements.csv:1841",
+    "task_ratings.csv:15948"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15725, statement copied exactly (task_statements.csv:1841; importance and type are that occupation's). For this title: the founder writes the plan the business starts from and changes it as the business learns; the O*NET task speaks of an online business, used here for any small business by author judgement."
+  },
+  {
+   "id": "L-20337",
+   "duty": "Apply for and obtain all necessary permits or licenses.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:633",
+    "task_ratings.csv:5130"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9021.00 Construction Managers, task 20337, statement copied exactly (task_statements.csv:633; importance and type are that occupation's). For this title: before trading the founder gets the business its own permits and licences; the O*NET task was written for construction managers, used here by analogy."
+  },
+  {
+   "id": "L-21322",
+   "duty": "Communicate with stockholders or other investors to provide information or to raise capital.",
+   "taskType": "Supplemental",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:282",
+    "task_ratings.csv:2169"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3031.00 Financial Managers, task 21322, statement copied exactly (task_statements.csv:282; importance and type are that occupation's). For this title: the founder reports to and raises money from family, a partner, a lender or an investor; the O*NET task was written for financial managers."
+  },
+  {
+   "id": "L-15711",
+   "duty": "Create or maintain database of customer accounts.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:1835",
+    "task_ratings.csv:15894"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15711, statement copied exactly (task_statements.csv:1835; importance and type are that occupation's). For this title: with no sales staff, the founder keeps the customer list."
+  },
+  {
+   "id": "L-15710",
+   "duty": "Create, manage, or automate orders or invoices, using order management or invoicing software.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:1821",
+    "task_ratings.csv:15768"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15710, statement copied exactly (task_statements.csv:1821; importance and type are that occupation's). For this title: the founder writes the quotes and invoices."
+  },
+  {
+   "id": "L-15731",
+   "duty": "Receive and process payments from customers, using electronic transaction services.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:1820",
+    "task_ratings.csv:15759"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15731, statement copied exactly (task_statements.csv:1820; importance and type are that occupation's). For this title: the founder collects the money and records it."
+  },
+  {
+   "id": "L-20707",
+   "duty": "Set prices or credit terms for goods or services, based on forecasts of customer demand.",
+   "taskType": "Supplemental",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:61",
+    "task_ratings.csv:540"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20707, statement copied exactly (task_statements.csv:61; importance and type are that occupation's). For this title: the founder decides what to charge and how long a customer may take to pay."
+  },
+  {
+   "id": "L-20701",
+   "duty": "Prepare staff work schedules and assign specific duties.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:54",
+    "task_ratings.csv:477"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20701, statement copied exactly (task_statements.csv:54; importance and type are that occupation's). For this title: the founder decides who works when and does what."
+  },
+  {
+   "id": "L-20705",
+   "duty": "Perform personnel functions, such as selection, training, or evaluation.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:57",
+    "task_ratings.csv:504"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20705, statement copied exactly (task_statements.csv:57; importance and type are that occupation's). For this title: the founder hires, trains and judges the first workers without a personnel department."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 7 of the 31 tasks of 11-1011.00. Left out because a small founder has no board, departments or public office: 8824, 8827, 8835, 8840, 8833, 8849, 8843, 8839, 8837, 8830 and 8832, and the Supplemental tasks. 8834 (reports) repeats the pages of 8825 and L-21322, and 8836 (corrective action) those of 8825. Label-specific: nine tasks of other occupations, for what a founder does that a chief executive hands to others: planning, permits, raising money, customers, invoices, collecting, prices, rota and hiring. 11-1021.00 tasks 20702 (suppliers) and 944 (sales floor) are also founder work, rated in L052c1, and are left out to keep the list short.",
+ "tools": [
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:20"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:9"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:36"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:49"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Online advertising reporting software",
+   "row": "software_skills.csv:39"
+  }
+ ],
+ "toolsNote": "6 of the software rows of 11-1011.00. By author judgement a small founder uses the simple ones; the enterprise systems in the list belong to large companies.",
+ "records": [
+  {
+   "name": "Customer",
+   "fields": [
+    "name, phone, email",
+    "what they bought or asked for",
+    "dated notes",
+    "what they owe"
+   ],
+   "basis": "task 15711; product Contact (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "name": "Quote and invoice",
+   "fields": [
+    "customer",
+    "lines with quantity and price",
+    "due date",
+    "sent, accepted, paid",
+    "payments received with method and date"
+   ],
+   "basis": "tasks 15710, 15731; product Quote and Invoice (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "name": "Business plan",
+   "fields": [
+    "what is sold and to whom",
+    "prices",
+    "costs and expected income",
+    "steps and dates",
+    "version and date"
+   ],
+   "basis": "task 15725; product saved plan (apps/server/src/modules/ai/ai.controller.ts:382)"
+  },
+  {
+   "name": "Licence or permit",
+   "fields": [
+    "name and number",
+    "authority",
+    "applied, granted or refused, with date",
+    "expiry date",
+    "copy of the document"
+   ],
+   "basis": "task 20337; product BusinessAsset (packages/db/prisma/schema.prisma:852), with no application status and no file"
+  },
+  {
+   "name": "Expense or supplier bill",
+   "fields": [
+    "supplier",
+    "amount and category",
+    "due date",
+    "paid on, from which account"
+   ],
+   "basis": "task 8823; product (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "name": "Worker",
+   "fields": [
+    "name and contact",
+    "what they do",
+    "start date and pay",
+    "weekly hours",
+    "what they may open in KEYFLOW"
+   ],
+   "basis": "tasks 8831, 20701, 20705; product Membership (packages/db/prisma/schema.prisma:2222) and StaffMember (packages/db/prisma/schema.prisma:3792); no start date or job title"
+  }
+ ],
+ "journey": [
+  {
+   "step": "The founder writes down what the business will sell, to whom and at what price",
+   "duty": "L-15725",
+   "decision": {
+    "question": "Can the plan be paid for from savings and first sales?",
+    "branches": [
+     "yes: start small",
+     "no: look for a partner, lender or investor first"
+    ]
+   }
+  },
+  {
+   "step": "Gets the permits and licences the business itself needs",
+   "duty": "L-20337"
+  },
+  {
+   "step": "Sets the prices and how long customers have to pay",
+   "duty": "L-20707"
+  },
+  {
+   "step": "Adds the customer and sends a quote or invoice",
+   "duty": "L-15710"
+  },
+  {
+   "step": "Collects the money and records it",
+   "duty": "L-15731",
+   "decision": {
+    "question": "Was the invoice paid by its due date?",
+    "branches": [
+     "yes: record it and thank the customer",
+     "part: record the part and agree a date for the rest",
+     "no: send a reminder, then call"
+    ]
+   }
+  },
+  {
+   "step": "Looks at the week: what came in, what went out, who owes",
+   "duty": "8825",
+   "decision": {
+    "question": "Is there more work than the founder can do alone?",
+    "branches": [
+     "yes, and it will last: hire",
+     "yes, but for a short time: pay a contractor",
+     "no: look for more customers"
+    ]
+   }
+  },
+  {
+   "step": "Takes on a worker and gives them only the access the job needs",
+   "duty": "8831"
+  }
+ ],
+ "journeyNote": "Author judgement. The trade work itself happens between the steps and is not shown.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: how a business is registered, which taxes and licences apply, employer duties and rules on raising money were not checked against a primary source, so nothing is stated and no law or body is named. The product carries its own list of start-up steps, which says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63); the conversation screen that shows its readiness panel is not opened by any page (apps/web/src/app/app/onboarding/components/GenesisConversation.tsx:32)."
+ },
+ "productGaps": [
+  {
+   "duty": "8823",
+   "status": "partial",
+   "product": "The money records are kept: expenses (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/client/expenses-ai-chat.ts:129) and supplier bills with their payment (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279; apps/web/src/app/app/expenses/[id]/page.tsx:725) at expenses write, bank reconciliation (apps/web/src/lib/nav-config.ts:253), journals (apps/web/src/lib/nav-config.ts:257) and the Books reports (apps/web/src/app/app/reports/components/report-types.ts:19; apps/web/src/app/app/reports/components/report-types.ts:21). Not held: a budget to fund the work against (Expense budgets are hidden, packages/shared/src/v1-modules.ts:279) and payroll (hidden, packages/shared/src/v1-modules.ts:256). Deciding where the money goes is the founder's own act",
+   "followUp": "Budgets and Payroll return after v1 (D-152, docs/reconstruction/BUILD-MAP-001.md:1159; D-156, docs/reconstruction/BUILD-MAP-001.md:1163); referenced, not drafted."
+  },
+  {
+   "duty": "8826",
+   "status": "partial",
+   "product": "The written half is kept: a policy can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21), typed over section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459) and marked Approved with the date (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), for example a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224), an Approval Matrix (apps/server/src/modules/documents/document-taxonomy.ts:225) or a Mission & Vision Statement (apps/server/src/modules/documents/document-taxonomy.ts:218). Not held: objectives with progress (Goals is hidden, packages/shared/src/v1-modules.ts:627) or a staff member's acknowledgement; the Approval Matrix is text and enforces nothing. Directing and planning are missing within the row",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L012 amendment (policy acknowledgement); Goals returns by release decision (D-152); referenced."
+  },
+  {
+   "duty": "8825",
+   "status": "partial",
+   "product": "The figures to judge the business by are on the Reports page (apps/web/src/lib/nav-config.ts:250): Executive Summary (apps/web/src/app/app/reports/components/report-types.ts:9), revenue by source, contact and product (apps/web/src/app/app/reports/components/report-types.ts:12), Profit & Loss from the ledger (apps/web/src/app/app/reports/components/report-types.ts:19) and top vendors (apps/web/src/app/app/reports/components/expenses-view.tsx:71), most of them beside the period before (apps/web/src/app/app/reports/page.tsx:375). A Weekly Financial Briefing is saved on Mondays and emailed to the owner when the server's email is set up (apps/server/src/modules/commerce/financial-briefing-scheduler.service.ts:263; apps/server/src/modules/commerce/financial-briefing-scheduler.service.ts:249). Not held: targets to compare with (Goals hidden, packages/shared/src/v1-modules.ts:627) and how each worker performed (Team performance hidden, packages/shared/src/v1-modules.ts:535). Judging where to cut or improve is the founder's own",
+   "followUp": "L029 draft FU-ATLAS-REPORT-TABS-TRUTH (Bookings Performance and Marketing ROI figures), referenced; Goals and Team performance return by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "8828",
+   "status": "partial",
+   "product": "The pricing and sales half is held: products (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/hooks/use-products.ts:268) and services (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/app/store/hooks/use-store-data.ts:588) with prices, quotes (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/lib/client/quotes-identity-services.ts:78), invoices (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/lib/client/crm-custom-fields-bookings.ts:661) and stock on the Inventory page (apps/web/src/lib/nav-config.ts:223). Not held: production or distribution; the store checkout and Orders are behind the store switch (packages/shared/src/v1-modules.ts:357). Directing people is missing within the row",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER, L006 draft FU-ATLAS-ORDER-DELIVERY and L002 draft FU-ATLAS-INVOICE-STOCK; referenced."
+  },
+  {
+   "duty": "8831",
+   "status": "partial",
+   "product": "Handing a responsibility over is done in part on Settings > Team (apps/web/src/lib/nav-config.ts:288): the founder invites a person with a role, a level for each module and an approval tier (apps/web/src/app/app/settings/team/page.tsx:192; apps/server/src/modules/identity/identity.controller.ts:1337) and changes them later (apps/web/src/app/app/settings/team/page.tsx:240; apps/server/src/modules/identity/identity.controller.ts:1365), and the page logs each change (apps/server/src/modules/identity/identity.service.ts:1293; apps/server/src/modules/identity/identity.service.ts:1555). Not held: a job title, what the person answers for, or a manager under whom others sit: a membership holds role, access, tier and daily hours (packages/db/prisma/schema.prisma:2222), and Structure is hidden (packages/shared/src/v1-modules.ts:472). Choosing the person is the founder's judgement",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE and plan item MD-HR-ENGAGEMENTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17240); Structure returns by release decision (D-152); referenced."
+  },
+  {
+   "duty": "8829",
+   "status": "partial",
+   "product": "Negotiating is missing within the row; approving is kept in part. A member can file a Purchase Order or Expense request (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval-request.service.ts:26; apps/server/src/modules/approvals/approval.controller.ts:49) and the founder decides it on the Approvals page at operations write (apps/web/src/lib/nav-config.ts:339; apps/web/src/lib/api/approvals.ts:82; apps/server/src/modules/approvals/approval.controller.ts:134). The approver is typed in as a user id (apps/web/src/app/app/approvals/page.tsx:422), and nobody can approve their own request (apps/server/src/modules/approvals/approval-request.service.ts:224), so a founder working alone gets nothing from it. A Vendor Agreement can be drafted as text (apps/server/src/modules/documents/document-taxonomy.ts:274). Not held: the signed contract, its parties, value and end date: Contracts is hidden (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "Contracts returns by release decision (D-152), not drafted; WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN and research draft FU-ATLAS-ESIGN; referenced."
+  },
+  {
+   "duty": "8850",
+   "status": "missing",
+   "product": "No v1 page holds a promotion: Campaigns (packages/shared/src/v1-modules.ts:728), Social (packages/shared/src/v1-modules.ts:756) and Content (packages/shared/src/v1-modules.ts:744) are hidden. Around it only: a discount can be typed on one invoice (apps/web/src/app/app/commerce/invoices/new/page.tsx:87), which changes a price for one customer and organises no campaign",
+   "followUp": "Campaigns and Social return with their modules (D-152; D-407, docs/reconstruction/BUILD-MAP-001.md:1412); referenced, not drafted."
+  },
+  {
+   "duty": "L-15725",
+   "status": "partial",
+   "product": "Settings > Business profile > Intelligence (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:73; apps/web/src/app/app/profile/components/intelligence-tab.tsx:340) takes the founder's answers and has AI write a plan with a canvas, SWOT, financials, roadmap and risks (apps/web/src/app/app/profile/components/business-builder-card.tsx:214; apps/server/src/modules/ai/ai.controller.ts:382, ai write). It is saved with a version number and the older version kept as superseded (apps/server/src/modules/ai/ai.controller.ts:396); the canvas can be edited and saved (apps/web/src/app/app/profile/components/business-builder/results-panel.tsx:407; apps/web/src/app/app/profile/components/business-builder-card.tsx:247; apps/server/src/modules/ai/ai.controller.ts:436), over the same version. A Market Strategy can also be drafted (apps/server/src/modules/documents/document-taxonomy.ts:323). Not held: a plan written without AI, and the plan's figures beside the real ones. Deciding the product line, prices and strategy is the founder's own. Any member can read the saved plan through its route, which asks for no module level (apps/server/src/modules/ai/ai.controller.ts:414)",
+   "followUp": "The open read is recorded as a follow-up in the read census (ai read; docs/reconstruction/REST-READ-SCOPE-CENSUS.md:196); a document written without AI: L247 draft FU-ATLAS-DOCUMENT-WITHOUT-AI; referenced."
+  },
+  {
+   "duty": "L-20337",
+   "status": "partial",
+   "product": "Obtaining is done with the authority; the record of what was obtained is kept in part. A licence can be an Asset Registry entry of type License with number, provider and expiry date (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37; content write by apps/server/src/modules/business-assets/business-assets.controller.ts:19), and the panel lists what expires soon when opened (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:231). The reminder it sets 30 days before (apps/server/src/modules/business-assets/business-assets.service.ts:72) shows only on the hidden Timeline (packages/shared/src/v1-modules.ts:854). A License & Permit Register can be drafted as text (apps/server/src/modules/documents/document-taxonomy.ts:194). Not held: the application, its date, reference and status, or the document itself (packages/db/prisma/schema.prisma:852)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD (documents checklist with status) and L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS part (1) (obligations register with reminders); referenced."
+  },
+  {
+   "duty": "L-21322",
+   "status": "partial",
+   "product": "The information half is kept in part: the accountant export with the statements is downloaded (apps/web/src/app/app/reports/page.tsx:290; apps/server/src/modules/finance/finance.controller.ts:1356) or emailed (apps/web/src/app/app/reports/page.tsx:299; apps/server/src/modules/finance/finance.controller.ts:1486) from the Reports page, and an Investor Update Template (apps/server/src/modules/documents/document-taxonomy.ts:268), Cap Table (apps/server/src/modules/documents/document-taxonomy.ts:269) or Pitch Deck Script (apps/server/src/modules/documents/document-taxonomy.ts:271) can be drafted as text, with no figures taken from the books. Not held: who invested or lent, on what terms, and what each was sent. Raising the money is missing within the row",
+   "followUp": "Not drafted: a shareholder register and capital raising are outside the v1 launch focus (D-263, docs/reconstruction/BUILD-MAP-001.md:1270); the monthly pack is planned, S3-E5-PACK-CONTRACT-DESIGN (docs/reconstruction/PROGRAMME-PLAN-001.json:5818); referenced."
+  },
+  {
+   "duty": "L-15711",
+   "status": "covered",
+   "product": "Customers are contacts on the Customers page (apps/web/src/lib/nav-config.ts:195), added one by one (apps/web/src/app/app/crm/pipeline/hooks/use-contact-actions.ts:162; apps/server/src/modules/crm/crm.controller.ts:617) or from a file (apps/web/src/lib/client/crm-deals-accounts.ts:764) at crm write, with notes (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/crm.controller.ts:1056) and fields the business defines (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47). The Free plan holds 50 contacts (apps/server/src/modules/subscriptions/plans.ts:276)",
+   "followUp": null
+  },
+  {
+   "duty": "L-15710",
+   "status": "partial",
+   "product": "Quotes are a tab of Sales (apps/web/src/app/app/commerce/page.tsx:77; apps/server/src/modules/commerce/commerce.controller.ts:1298); the customer accepts online (apps/web/src/lib/client/quotes-identity-services.ts:252) and the quote becomes an invoice (apps/web/src/lib/client/quotes-identity-services.ts:164). Invoices are created (apps/web/src/lib/client/crm-custom-fields-bookings.ts:661; apps/server/src/modules/commerce/commerce.controller.ts:922), emailed (apps/web/src/lib/client/crm-custom-fields-bookings.ts:546; apps/server/src/modules/commerce/commerce.controller.ts:1783) and chased (apps/web/src/lib/client/crm-custom-fields-bookings.ts:557; apps/server/src/modules/commerce/commerce.controller.ts:1829) at revenue write. Repeating invoices exist but not on the Free plan (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/server/src/modules/subscriptions/plans.ts:279), which also allows 5 invoices a month (apps/server/src/modules/subscriptions/plans.ts:277). Not held: an order between the customer's yes and the invoice (Orders is behind the store switch, packages/shared/src/v1-modules.ts:357)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY (an order between acceptance and invoice); referenced."
+  },
+  {
+   "duty": "L-15731",
+   "status": "covered",
+   "product": "An invoice gets a pay link at revenue write (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:474; apps/server/src/modules/commerce/commerce.controller.ts:2312) that the customer pays online by WiPay, PayPal or Stripe (apps/server/src/modules/payments/payments.controller.ts:71), once the founder has entered the provider's details on Getting paid (apps/web/src/lib/nav-config.ts:284; apps/web/src/app/app/settings/business/payments-tab.tsx:81); without a provider account only money received another way can be recorded, which is one step on the invoice (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029)",
+   "followUp": null
+  },
+  {
+   "duty": "L-20707",
+   "status": "partial",
+   "product": "Prices are kept: per product (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/hooks/use-products.ts:268), per service (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/app/store/hooks/use-store-data.ts:588) and a wholesale price (apps/web/src/app/app/commerce/products/product-wholesale-price.tsx:105; apps/server/src/modules/commerce/commerce.controller.ts:429). A rate calculator turns an income goal and hours into an hourly rate but saves nothing (apps/web/src/app/app/profile/page.tsx:76). Payment terms from Due on Receipt to Net 90 fill one invoice's due date (apps/web/src/app/app/commerce/invoices/new/page.tsx:291). Not held: terms per customer, a credit limit (schema.prisma has no creditLimit field) and a product's cost: that form cannot save, because the page sends POST (apps/web/src/lib/api/product-cost.ts:49) and the server takes PATCH (apps/server/src/modules/commerce/commerce.controller.ts:525). Forecasting demand is the founder's own",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS and the draft FU-ATLAS-COST-PROFILE-SAVE (read through a review that describes the same fault, not opened itself); referenced."
+  },
+  {
+   "duty": "L-20701",
+   "status": "partial",
+   "product": "Each bookable worker has weekly hours (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280; apps/server/src/modules/bookings/bookings.controller.ts:597), a booking must name its worker (apps/web/src/app/app/bookings/components/booking-form.tsx:245), and bookings per worker this week are counted (apps/web/src/app/app/bookings/components/performance-view.tsx:124), all under Schedule at bookings write (apps/web/src/lib/nav-config.ts:229). A business that sells only products has no Schedule hub in its menu (apps/web/src/lib/nav-config.ts:467). Not held: dated shifts, duties other than customer bookings, hours worked (Time tracking hidden, packages/shared/src/v1-modules.ts:235). The Free plan has one bookable worker (apps/server/src/modules/subscriptions/plans.ts:286)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA and L012 draft FU-ATLAS-WORK-ASSIGNMENT; plan item MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364); referenced."
+  },
+  {
+   "duty": "L-20705",
+   "status": "partial",
+   "product": "The paperwork is kept in part: a hire who uses the app is invited (apps/web/src/app/app/settings/team/page.tsx:192; apps/server/src/modules/identity/identity.controller.ts:1337), one who does not is added as a bookable worker (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), and an Employment Offer Letter (apps/server/src/modules/documents/document-taxonomy.ts:238), Job Description (apps/server/src/modules/documents/document-taxonomy.ts:241) or Performance Review (apps/server/src/modules/documents/document-taxonomy.ts:242) can be drafted as text that names no worker record (packages/db/prisma/schema.prisma:7063). Not held: applicants, training given or an evaluation per person (packages/db/prisma/schema.prisma:3792). Interviewing, training and judging are missing within the row",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; plan items MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425) and MD-HR-REVIEWS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17485); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Founder (role Owner)",
+   "module": "crm",
+   "access": "approve",
+   "why": "L-15711: customers (apps/server/src/modules/crm/crm.controller.ts:617); the owner role is admin on this module (apps/server/src/core/authority/module-vocabulary.ts:128)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "revenue",
+   "access": "approve",
+   "why": "8828, L-15710, L-15731, L-20707: prices, quotes, invoices, payments (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "expenses",
+   "access": "approve",
+   "why": "8823: expenses and bills (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "bookings",
+   "access": "approve",
+   "why": "L-20701, L-20705: workers, hours, bookings (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "storefront",
+   "access": "approve",
+   "why": "8828, L-20707: services and stock (apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "analytics",
+   "access": "approve",
+   "why": "8825: Reports needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "operations",
+   "access": "approve",
+   "why": "8826, 8829, L-21322: documents and deciding approval requests (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "content",
+   "access": "approve",
+   "why": "L-20337: Asset Registry entries (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "ai",
+   "access": "approve",
+   "why": "L-15725: the AI business plan (apps/server/src/modules/ai/ai.controller.ts:382)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "team",
+   "access": "approve",
+   "why": "8831, L-20705: inviting is team write, changing access is team admin (apps/server/src/modules/identity/identity.controller.ts:1337; apps/server/src/modules/identity/identity.controller.ts:1365)"
+  },
+  {
+   "role": "Founder (role Owner)",
+   "module": "settings",
+   "access": "approve",
+   "why": "the door to Business profile and Getting paid (apps/web/src/lib/nav-config.ts:282; apps/web/src/lib/nav-config.ts:284)"
+  },
+  {
+   "role": "First employee at a counter or desk",
+   "module": "bookings",
+   "access": "write",
+   "why": "the Front desk choice on the invite form (apps/web/src/app/app/settings/team/page.tsx:26)"
+  },
+  {
+   "role": "First employee at a counter or desk",
+   "module": "crm",
+   "access": "read",
+   "why": "the same choice; the plain Staff choice would also open revenue and expenses to read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Part-time bookkeeper",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Bookkeeper choice (apps/web/src/app/app/settings/team/page.tsx:33)"
+  },
+  {
+   "role": "Part-time bookkeeper",
+   "module": "expenses",
+   "access": "read",
+   "why": "the Bookkeeper choice (apps/web/src/app/app/settings/team/page.tsx:33); entering bills needs write, which the founder sets"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). 'approve' stands for the product's admin level, the top one. The owner also holds admin on projects and automations, whose pages are hidden in v1, and none on connect (apps/server/src/core/authority/module-vocabulary.ts:111). Roles of employees are author judgement.",
+ "approvals": [
+  {
+   "decision": "Buy or pay a supplier above an amount the founder sets",
+   "approverRole": "Founder",
+   "moneyLimit": null,
+   "product": "a Purchase Order or Expense request (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134); a bill can be paid at expenses write without one (apps/web/src/app/app/expenses/[id]/page.tsx:725)"
+  },
+  {
+   "decision": "Give a discount",
+   "approverRole": "Founder",
+   "moneyLimit": null,
+   "product": "a Quote Discount request can be filed (apps/web/src/app/app/approvals/page.tsx:411), but any revenue writer can type a discount"
+  },
+  {
+   "decision": "Hire a worker or widen what a worker can open",
+   "approverRole": "Founder",
+   "moneyLimit": null,
+   "product": "changing access needs team admin (apps/server/src/modules/identity/identity.controller.ts:1365), which the Admin role does not have (apps/server/src/core/authority/module-vocabulary.ts:129)"
+  },
+  {
+   "decision": "Take on a partner, loan or investor",
+   "approverRole": "Founder and any co-founder",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement. In a one-person business there is nobody to approve and the product refuses self-approval, so approvals begin with the first employee.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The router sends events to jobs such as BOOKKEEPER (apps/server/src/modules/flow-signal/flow-router.service.ts:48) and has no hint for an owner or founder in its prefix list (searched by the words owner and founder); in a small business the founder may be all of those jobs.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked. Being a founder is a relationship to a company; whether the business needs a licence depends on its trade."
+ },
+ "productGapsNote": "2 covered (L-15711, L-15731); 13 partial (8823, 8826, 8825, 8828, 8831, 8829, L-15725, L-20337, L-21322, L-15710, L-20707, L-20701, L-20705); 1 missing (8850). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; advising, supporting, configuring, judging and negotiating are missing. Compared with the certified lean 11-1021.00 (L052c1), duties of the same kind have the same status, except 8850 (promotional campaigns): missing here, while the nearest row there, 20706, is partial on a discount and a meeting; a discount on one invoice organises no campaign, and the campaign pages are hidden. L-15711, L-15710 and L-15731 agree with 13-1199.06 (L021c2), L-20337 with 11-9021.00 (L061c6) and L-21322 with 11-3031.00 (L066c3). One fact differs from L021c2: its row 15707 counts a product's cost profile, which cannot be saved on this commit; row L-20707 does not. No new follow-up is drafted: every gap is already held by a draft, a plan item or a ruling.",
+ "timing": {
+  "builtUtc": "2026-12-29T10:57:34Z",
+  "note": "time this file was built; one product survey served both G039 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
