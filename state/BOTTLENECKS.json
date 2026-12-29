@@ -4919,10 +4919,10 @@
   ],
   "certificates": 1909,
   "supersedingRevisions": 921,
-  "reviews": 2562,
-  "holdReviews": 348,
-  "passReviews": 2199,
-  "holdsPerCertificate": 0.182,
+  "reviews": 2564,
+  "holdReviews": 349,
+  "passReviews": 2200,
+  "holdsPerCertificate": 0.183,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -4937,7 +4937,7 @@
    "2026-12-29": 75
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1344,
+   "UNCLASSIFIED": 1350,
    "KL_HONESTY": 126,
    "SETUP_PRESTATE": 89,
    "REPEAT_DECISION": 40,

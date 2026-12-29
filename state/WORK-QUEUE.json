@@ -31,7 +31,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 6,
-    "REVIEW": 6,
+    "REVIEW": 5,
+    "REPAIR": 1,
     "AUTHOR": 359
    },
    "OWNER_BLOCKED": {
@@ -261,38 +262,6 @@
    "queuePosition": 7
   },
   {
-   "id": "G060-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G060",
-   "ids": [
-    "PW-DISC-6e71ab7a8e77fafd",
-    "PW-DISC-73315111f415025c"
-   ],
-   "titles": [
-    "Seamstress",
-    "Merchandiser"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G060-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    59,
-    "G060-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
    "id": "G061-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -322,7 +291,7 @@
     60,
     "G061-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 8
   },
   {
    "id": "G062-LEAN-REVIEW-R1",
@@ -354,7 +323,7 @@
     61,
     "G062-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 9
   },
   {
    "id": "G063-LEAN-REVIEW-R1",
@@ -386,7 +355,7 @@
     62,
     "G063-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 11
+   "queuePosition": 10
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -417,6 +386,37 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 11
+  },
+  {
+   "id": "G060-LEAN-REPAIR-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REPAIR",
+   "batch": "G060",
+   "ids": [
+    "PW-DISC-6e71ab7a8e77fafd",
+    "PW-DISC-73315111f415025c"
+   ],
+   "titles": [
+    "Seamstress",
+    "Merchandiser"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G060-LEAN-REVIEW-R1"
+   ],
+   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    2,
+    1,
+    59,
+    "G060-LEAN-REPAIR-R2"
    ],
    "queuePosition": 12
   },
