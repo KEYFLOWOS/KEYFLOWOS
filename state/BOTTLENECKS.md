@@ -155,7 +155,7 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:07:40Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:07:52Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -168,11 +168,10 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 6 | 9 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 3 open, 4 stale (expired, free to take over), 835 done, 3 released, 2 takeovers.
-- STALE G003-LEAN-REVIEW-R1 (last holder Claude-w2, expired 2026-12-28T23:31:05Z)
+Leases: 4 open, 3 stale (expired, free to take over), 835 done, 3 released, 3 takeovers.
 - STALE IG003-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:19:16Z)
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:30Z)
 - STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:47Z)
-Queue depth: 461 units (461 ready, 0 waiting, 0 owner-blocked); 186 global labels still to author; 0 global labels not on the branch; WIP cap 10 (367 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, IG006-INGEST-RECORD.
+Queue depth: 462 units (462 ready, 0 waiting, 0 owner-blocked); 189 global labels still to author; 0 global labels not on the branch; WIP cap 10 (366 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, IG004-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.
