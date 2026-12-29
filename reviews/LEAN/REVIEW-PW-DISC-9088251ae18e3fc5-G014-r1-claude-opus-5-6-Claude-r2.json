@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9088251ae18e3fc5-G014r1.json",
+  "sha256": "32a379aeedde14f0105803148b5a8b3f770a2a5652d300c2230e771cd0fbc80d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 9 duty rows and 7 tool rows to the pinned CSVs; every path:line cite opened on main af6bc72d. My own search for telecom and number port (tests left out) finds nothing, and the keyword cat does match inside telecommunications by the substring rule (industry-templates.ts:246, 296). The certified dossiers named in productGapsNote were not opened.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row L-2675 is a generous partial: a draft quote and a task titled with what is missing keep the order and the gap, but nothing checks completeness. It holds under LC-D64 because the waiting order is a kept record.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:54:09Z"
+}

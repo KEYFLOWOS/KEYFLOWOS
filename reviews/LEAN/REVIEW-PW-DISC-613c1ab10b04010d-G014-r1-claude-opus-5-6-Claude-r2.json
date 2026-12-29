@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-613c1ab10b04010d-G014r1.json",
+  "sha256": "c26a3ca16251fe3488361ed9d26b402b0e02448e6b929e7ac2d40c767eb60c81"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 10 duty rows and 9 tool rows to the pinned CSVs; every path:line cite opened on main af6bc72d. My own search of apps and packages for legal aid, means test, affidavit, subpoena and caseworker (tests left out) also finds nothing, and logCommunication is called by no page. The certified dossiers named in productGapsNote were not opened.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading (an officer who is not a lawyer) is author judgement, stated plainly with the anchor that would apply otherwise. Acceptable for the title.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row L-9735: a Refer a contact dialog exists (refer-contact-dialog.tsx, crm.controller.ts:466) and logs who referred whom, but no page opens it, so the row is right that a referral is not held.",
+   "fix": "Name it as built but unreachable if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:54:09Z"
+}
