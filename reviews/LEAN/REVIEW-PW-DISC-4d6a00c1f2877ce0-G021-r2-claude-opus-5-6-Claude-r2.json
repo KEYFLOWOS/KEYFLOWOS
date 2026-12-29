@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4d6a00c1f2877ce0-G021r2.json",
+  "sha256": "7cfac57c85b9e214892e4684f986a8d7ba2fac4b89b4bafbfc3d6271fac9ae1f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Re-check of my HOLD on revision 1. Both findings are answered. 1129 is missing, with the invitation and the contact task as around it only, and the reason (no page sends an assignee) is stated with the right cites. 1132 is partial on the policy document that can be drafted and kept, with deciding the policy named as not held. Both name the certified 11-9151.00 status and now equal it. productGapsNote (0 covered, 6 partial, 1 missing) matches the rows.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "LS-18923 now takes the certified partial, on the emailed ask and the gift entered as an invoice, and still says that record is worded as a sale. The 43-5071.00 statement is corrected.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess now gives the coordinator operations write to draft the policy, but keeps settings at none. The document generator sits under Settings > Business profile (apps/web/src/lib/nav-config.ts:279-282), a menu that needs settings read. The status stands, because an owner can open the page.",
+   "fix": "Give the coordinator settings read, or say who drafts the policy, if revised."
+  },
+  {
+   "severity": "note",
+   "text": "I compared revision 2 with revision 1 field by field. Only these rows, productGapsNote, notes.siblings, roleAccess and the revision details changed. Payload sha256 = hand-off; LEAN_OK and LANE_OK.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T13:15:14Z"
+}
