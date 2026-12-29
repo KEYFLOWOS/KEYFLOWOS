@@ -6,6 +6,8 @@ import {
   bindConstitutionalEvidence,
   computeCalibrationMetrics,
   computeSelfModelHash,
+  parseSpatialTopologyManifest,
+  projectSpatialSelfModelEntities,
   reconcileEpistemicClaims,
   sha256Hex,
   type AwarenessDimension,
@@ -55,6 +57,11 @@ function resolveRepoRoot(explicitRoot?: string): string {
     if (
       fs.existsSync(path.join(dir, 'packages', 'shared', 'constitution', 'CONSTITUTION-EVIDENCE-REGISTRY.json'))
     ) {
+      return dir;
+    }
+  }
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'architecture', 'self-model', 'SPATIAL-TOPOLOGY-MANIFEST.json'))) {
       return dir;
     }
   }
@@ -171,57 +178,93 @@ export class KeySelfModelDiscoveryService {
       });
     };
 
-    // 1. STRUCTURAL & SPATIAL: Auto-discover NestJS modules from apps/server/src/modules
+    // 1. STRUCTURAL & SPATIAL: Auto-discover NestJS modules from apps/server/src/modules,
+    // falling back in compiled Docker containers (where src/ is absent) to the SHA-256 verified
+    // architecture/self-model/SPATIAL-TOPOLOGY-MANIFEST.json artifact (SPATIAL-01C).
     try {
       const modulesDir = path.join(repoRoot, 'apps', 'server', 'src', 'modules');
-      if (!fs.existsSync(modulesDir)) {
-        throw new Error('modules directory not found');
-      }
-      const modDirs = fs
-        .readdirSync(modulesDir, { withFileTypes: true })
-        .filter((d) => d.isDirectory())
-        .map((d) => d.name)
-        .sort();
+      if (fs.existsSync(modulesDir)) {
+        const modDirs = fs
+          .readdirSync(modulesDir, { withFileTypes: true })
+          .filter((d) => d.isDirectory())
+          .map((d) => d.name)
+          .sort();
 
-      let structuralCount = 0;
-      for (const modName of modDirs) {
-        const modPath = path.join(modulesDir, modName);
-        const tsFiles = fs
-          .readdirSync(modPath)
-          .filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts') && !f.endsWith('.test.ts'));
-        entities.push({
-          entityKey: `module:${modName}`,
-          entityType: 'NEST_MODULE',
-          dimension: 'STRUCTURAL',
-          label: modName,
-          sourcePath: `apps/server/src/modules/${modName}`,
-          metadata: { fileCount: tsFiles.length },
+        let structuralCount = 0;
+        for (const modName of modDirs) {
+          const modPath = path.join(modulesDir, modName);
+          const tsFiles = fs
+            .readdirSync(modPath)
+            .filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts') && !f.endsWith('.test.ts'));
+          entities.push({
+            entityKey: `module:${modName}`,
+            entityType: 'NEST_MODULE',
+            dimension: 'STRUCTURAL',
+            label: modName,
+            sourcePath: `apps/server/src/modules/${modName}`,
+            metadata: { fileCount: tsFiles.length },
+          });
+          structuralCount++;
+        }
+
+        facets.STRUCTURAL = {
+          status: 'available',
+          entityCount: structuralCount,
+          edgeCount: 0,
+          measuredAt: nowIso,
+        };
+        facets.SPATIAL = {
+          status: 'available',
+          entityCount: structuralCount,
+          edgeCount: 0,
+          measuredAt: nowIso,
+        };
+        rawClaims.push({
+          subjectKey: 'platform:modules',
+          predicate: 'module_count',
+          truthValue: 'TRUE',
+          claimedValue: structuralCount,
+          confidence: 1,
+          provenanceUri: 'file://apps/server/src/modules',
+          provenanceHash: sha256Hex(modDirs.join(',')),
+          observedAt: nowIso,
         });
-        structuralCount++;
+      } else {
+        const manifestPath = path.join(repoRoot, 'architecture', 'self-model', 'SPATIAL-TOPOLOGY-MANIFEST.json');
+        if (!fs.existsSync(manifestPath)) {
+          throw new Error('modules directory and spatial topology manifest not found');
+        }
+        const rawManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as unknown;
+        const manifest = parseSpatialTopologyManifest(rawManifest);
+        const projection = projectSpatialSelfModelEntities(manifest);
+        if (projection.structuralEntityCount === 0) {
+          throw new Error('spatial topology manifest contains no modules');
+        }
+        entities.push(...projection.entities);
+        edges.push(...projection.edges);
+        facets.STRUCTURAL = {
+          status: 'available',
+          entityCount: projection.structuralEntityCount,
+          edgeCount: projection.edgeCount,
+          measuredAt: nowIso,
+        };
+        facets.SPATIAL = {
+          status: 'available',
+          entityCount: projection.spatialEntityCount > 0 ? projection.spatialEntityCount : projection.structuralEntityCount,
+          edgeCount: projection.edgeCount,
+          measuredAt: nowIso,
+        };
+        rawClaims.push({
+          subjectKey: 'platform:modules',
+          predicate: 'module_count',
+          truthValue: 'TRUE',
+          claimedValue: projection.structuralEntityCount,
+          confidence: 1,
+          provenanceUri: 'file://architecture/self-model/SPATIAL-TOPOLOGY-MANIFEST.json',
+          provenanceHash: manifest.contentHash,
+          observedAt: nowIso,
+        });
       }
-
-      facets.STRUCTURAL = {
-        status: 'available',
-        entityCount: structuralCount,
-        edgeCount: 0,
-        measuredAt: nowIso,
-      };
-      facets.SPATIAL = {
-        status: 'available',
-        entityCount: structuralCount,
-        edgeCount: 0,
-        measuredAt: nowIso,
-      };
-      rawClaims.push({
-        subjectKey: 'platform:modules',
-        predicate: 'module_count',
-        truthValue: 'TRUE',
-        claimedValue: structuralCount,
-        confidence: 1,
-        provenanceUri: 'file://apps/server/src/modules',
-        provenanceHash: sha256Hex(modDirs.join(',')),
-        observedAt: nowIso,
-      });
     } catch (err) {
       markUnavailable('STRUCTURAL', err);
       markUnavailable('SPATIAL', err);

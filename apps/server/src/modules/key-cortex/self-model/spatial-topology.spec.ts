@@ -1,4 +1,5 @@
 import * as fs from 'node:fs';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
@@ -16,6 +17,7 @@ import {
   searchSpatialTopology,
   synthesizeSpatialContext,
 } from '@keyflow/shared';
+import { KeySelfModelDiscoveryService } from './key-self-model-discovery.service';
 
 function resolveRepoRoot(): string {
   const candidates = [
@@ -264,5 +266,98 @@ describe('SPATIAL-01 / SPATIAL-02B / SYNTH-01: 3D Omnidirectional Spatial Atlas 
     expect(dockerfile).toContain(
       'COPY --from=builder /app/architecture/LIVING-MEMORY-BASELINE.json  ./architecture/LIVING-MEMORY-BASELINE.json',
     );
+  });
+
+  describe('SPATIAL-01C: KeySelfModelDiscoveryService compiled-container manifest fallback', () => {
+    it('loads STRUCTURAL and SPATIAL facets from SHA-256 verified SPATIAL-TOPOLOGY-MANIFEST.json when apps/server/src/modules is absent', async () => {
+      const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'spatial-01c-prod-'));
+      try {
+        const selfModelDir = path.join(tmpRoot, 'architecture', 'self-model');
+        fs.mkdirSync(selfModelDir, { recursive: true });
+        fs.copyFileSync(manifestPath, path.join(selfModelDir, 'SPATIAL-TOPOLOGY-MANIFEST.json'));
+
+        const discovery = new KeySelfModelDiscoveryService(undefined, undefined);
+        const { snapshotDraft } = await discovery.discover({
+          commitSha: 'spatial-01c-test',
+          createdBy: 'unit-test',
+          repoRoot: tmpRoot,
+        });
+
+        const structural = snapshotDraft.facets.STRUCTURAL;
+        const spatial = snapshotDraft.facets.SPATIAL;
+        expect(structural.status).toBe('available');
+        expect(spatial.status).toBe('available');
+        if (structural.status !== 'available' || spatial.status !== 'available') {
+          throw new Error('Expected STRUCTURAL and SPATIAL facets to be available');
+        }
+        expect(structural.entityCount).toBe(manifest.modules.length);
+        expect(structural.edgeCount).toBeGreaterThan(0);
+        expect(spatial.entityCount).toBe(
+          manifest.webRoutes.length + manifest.prismaModels.length,
+        );
+        expect(spatial.edgeCount).toBeGreaterThan(0);
+        expect(snapshotDraft.unavailableFacets).not.toContain('STRUCTURAL');
+        expect(snapshotDraft.unavailableFacets).not.toContain('SPATIAL');
+        expect(snapshotDraft.edges.some((e) => e.relationType === 'DEPENDS_ON')).toBe(true);
+
+        const moduleClaim = snapshotDraft.epistemicClaims.find(
+          (c) => c.subjectKey === 'platform:modules' && c.predicate === 'module_count',
+        );
+        expect(moduleClaim?.truthValue).toBe('TRUE');
+        expect(moduleClaim?.claimedValue).toBe(manifest.modules.length);
+        expect(moduleClaim?.provenanceUri).toBe(
+          'file://architecture/self-model/SPATIAL-TOPOLOGY-MANIFEST.json',
+        );
+        expect(moduleClaim?.provenanceHash).toBe(manifest.contentHash);
+      } finally {
+        fs.rmSync(tmpRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('negative control (D-141): marks STRUCTURAL and SPATIAL unavailable when both modules dir and manifest are missing', async () => {
+      const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'spatial-01c-missing-'));
+      try {
+        const discovery = new KeySelfModelDiscoveryService(undefined, undefined);
+        const { snapshotDraft } = await discovery.discover({
+          commitSha: 'spatial-01c-missing',
+          createdBy: 'unit-test',
+          repoRoot: tmpRoot,
+        });
+
+        expect(snapshotDraft.facets.STRUCTURAL.status).toBe('unavailable');
+        expect(snapshotDraft.facets.SPATIAL.status).toBe('unavailable');
+        expect(snapshotDraft.unavailableFacets).toContain('STRUCTURAL');
+        expect(snapshotDraft.unavailableFacets).toContain('SPATIAL');
+      } finally {
+        fs.rmSync(tmpRoot, { recursive: true, force: true });
+      }
+    });
+
+    it('negative control (D-141): fails closed and marks STRUCTURAL and SPATIAL unavailable when manifest contentHash is tampered', async () => {
+      const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'spatial-01c-tampered-'));
+      try {
+        const selfModelDir = path.join(tmpRoot, 'architecture', 'self-model');
+        fs.mkdirSync(selfModelDir, { recursive: true });
+        fs.writeFileSync(
+          path.join(selfModelDir, 'SPATIAL-TOPOLOGY-MANIFEST.json'),
+          JSON.stringify({ ...manifest, contentHash: '0'.repeat(64) }),
+          'utf8',
+        );
+
+        const discovery = new KeySelfModelDiscoveryService(undefined, undefined);
+        const { snapshotDraft } = await discovery.discover({
+          commitSha: 'spatial-01c-tampered',
+          createdBy: 'unit-test',
+          repoRoot: tmpRoot,
+        });
+
+        expect(snapshotDraft.facets.STRUCTURAL.status).toBe('unavailable');
+        expect(snapshotDraft.facets.SPATIAL.status).toBe('unavailable');
+        expect(snapshotDraft.unavailableFacets).toContain('STRUCTURAL');
+        expect(snapshotDraft.unavailableFacets).toContain('SPATIAL');
+      } finally {
+        fs.rmSync(tmpRoot, { recursive: true, force: true });
+      }
+    });
   });
 });
