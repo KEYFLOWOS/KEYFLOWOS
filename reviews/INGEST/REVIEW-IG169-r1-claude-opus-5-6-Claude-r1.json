@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG169-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG169",
+ "record": {
+  "file": "scope/ingest/IG169.json",
+  "sha256": "abc7ec5d14987eaf8b21bc32ef74a08135a35ad5d30eb59fcd73f12a1e0ab5da",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-adc3a3cf3914e8ab",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Radiographer -> 29-2034.00 (exact, ALIAS). Agree. The exact title is under 29-2034.00, one other non-residual code (29-2031.00) and a residual one, below the LC-D69 MULTI threshold. Lean-certified, no duty of its own. Checked line by line: 3 of 3 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-adda87ba0c50cd95",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fishmonger -> 51-3021.00 (narrower, NEEDS_DOSSIER). Agree. The seafood counter titles are listed only under 51-3021.00, whose description is cutting for sale in shops. Only Task 8786 of its 11 tasks names fish, so freshness, live shellfish and advice to customers are duties of its own and NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Fishmonger: 51-3022.00 Meat, Poultry, and Fish Cutters and Trimmers names seafood in its description and has tasks on filleting and removing scales; the evidence does not mention it. It is processing-plant work rather than a shop counter, so 51-3021.00 remains the better anchor.",
+   "fix": "None in the record; the lean dossier author should read 51-3022.00 before calling scaling and filleting the label's own duties."
+  },
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
