@@ -260,23 +260,23 @@
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
  },
  "counts": {
-  "units": 598,
-  "ready": 597,
+  "units": 599,
+  "ready": 598,
   "waiting": 0,
   "ownerBlocked": 1,
   "doneBatches": 20,
   "byStatusRole": {
    "READY": {
-    "RECORD": 187,
-    "REVIEW": 51,
-    "REPAIR": 11,
-    "AUTHOR": 348
+    "RECORD": 188,
+    "REVIEW": 56,
+    "REPAIR": 5,
+    "AUTHOR": 349
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 558,
+  "remainingLabels": 559,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -5594,6 +5594,35 @@
    "queuePosition": 180
   },
   {
+   "id": "IG341-INGEST-RECORD",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "RECORD",
+   "batch": "IG341",
+   "ids": [
+    "PW-DISC-f90f3f0591f10963"
+   ],
+   "titles": [
+    "Non-destructive testing technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "IG341-INGEST-REVIEW-R1"
+   ],
+   "why": "reviewed ALIAS label(s): record them in a globalAliasCovered ledger (mapFile = the record; LC-D69g)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    4,
+    340,
+    "IG341-INGEST-RECORD"
+   ],
+   "queuePosition": 181
+  },
+  {
    "id": "IG342-INGEST-RECORD",
    "class": "ingest",
    "kind": "ingest",
@@ -5620,7 +5649,7 @@
     341,
     "IG342-INGEST-RECORD"
    ],
-   "queuePosition": 181
+   "queuePosition": 182
   },
   {
    "id": "IG344-INGEST-RECORD",
@@ -5649,7 +5678,7 @@
     343,
     "IG344-INGEST-RECORD"
    ],
-   "queuePosition": 182
+   "queuePosition": 183
   },
   {
    "id": "IG347-INGEST-RECORD",
@@ -5678,7 +5707,7 @@
     346,
     "IG347-INGEST-RECORD"
    ],
-   "queuePosition": 183
+   "queuePosition": 184
   },
   {
    "id": "IG348-INGEST-RECORD",
@@ -5709,7 +5738,7 @@
     347,
     "IG348-INGEST-RECORD"
    ],
-   "queuePosition": 184
+   "queuePosition": 185
   },
   {
    "id": "IG349-INGEST-RECORD",
@@ -5738,7 +5767,7 @@
     348,
     "IG349-INGEST-RECORD"
    ],
-   "queuePosition": 185
+   "queuePosition": 186
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -5769,7 +5798,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 186
+   "queuePosition": 187
   },
   {
    "id": "IG360-INGEST-RECORD",
@@ -5798,7 +5827,7 @@
     359,
     "IG360-INGEST-RECORD"
    ],
-   "queuePosition": 187
+   "queuePosition": 188
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -5830,7 +5859,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 188
+   "queuePosition": 189
   },
   {
    "id": "G003-LEAN-REVIEW-R1",
@@ -5862,7 +5891,7 @@
     5,
     "G003-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 189
+   "queuePosition": 190
   },
   {
    "id": "IG003-INGEST-REVIEW-R1-REDO2",
@@ -5895,7 +5924,167 @@
     2,
     "IG003-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 190
+   "queuePosition": 191
+  },
+  {
+   "id": "IG028-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG028",
+   "ids": [
+    "PW-DISC-0d15148f3d642378",
+    "PW-DISC-0d58cdce3039b4d5"
+   ],
+   "titles": [
+    "Home care aide",
+    "Vehicle licensing officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG028-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    27,
+    "IG028-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 192
+  },
+  {
+   "id": "IG073-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG073",
+   "ids": [
+    "PW-DISC-227cac71cfa10ade",
+    "PW-DISC-22bc6931dcebe631"
+   ],
+   "titles": [
+    "Store visual merchandiser",
+    "Packaging warehouse attendant"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG073-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    72,
+    "IG073-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 193
+  },
+  {
+   "id": "IG096-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG096",
+   "ids": [
+    "PW-DISC-2d0cea816304353b",
+    "PW-DISC-2d1525c953cb0f74"
+   ],
+   "titles": [
+    "Swimming pool operator",
+    "Goat farmer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG096-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    95,
+    "IG096-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 194
+  },
+  {
+   "id": "IG099-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG099",
+   "ids": [
+    "PW-DISC-2dfc27de465e90e2",
+    "PW-DISC-2e06aaadb8fdce37"
+   ],
+   "titles": [
+    "Plant nursery operator",
+    "Injection moulding operator"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG099-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    98,
+    "IG099-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 195
+  },
+  {
+   "id": "IG107-INGEST-REVIEW-R2",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "REVIEW",
+   "batch": "IG107",
+   "ids": [
+    "PW-DISC-3181fca78edb5175",
+    "PW-DISC-31b219163a2a4840"
+   ],
+   "titles": [
+    "Shop floor supervisor",
+    "Volunteer coordinator"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "IG107-INGEST-REPAIR-R2"
+   ],
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    4,
+    106,
+    "IG107-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 196
   },
   {
    "id": "IG183-INGEST-REVIEW-R1-REDO2",
@@ -5928,7 +6117,7 @@
     182,
     "IG183-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 191
+   "queuePosition": 197
   },
   {
    "id": "IG184-INGEST-REVIEW-R1-REDO2",
@@ -5961,7 +6150,7 @@
     183,
     "IG184-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 192
+   "queuePosition": 198
   },
   {
    "id": "IG192-INGEST-REVIEW-R1-REDO2",
@@ -5994,7 +6183,7 @@
     191,
     "IG192-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 193
+   "queuePosition": 199
   },
   {
    "id": "IG193-INGEST-REVIEW-R1-REDO2",
@@ -6027,7 +6216,7 @@
     192,
     "IG193-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 194
+   "queuePosition": 200
   },
   {
    "id": "IG194-INGEST-REVIEW-R1-REDO2",
@@ -6060,7 +6249,7 @@
     193,
     "IG194-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 195
+   "queuePosition": 201
   },
   {
    "id": "IG195-INGEST-REVIEW-R1-REDO2",
@@ -6093,7 +6282,7 @@
     194,
     "IG195-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 196
+   "queuePosition": 202
   },
   {
    "id": "IG196-INGEST-REVIEW-R1-REDO2",
@@ -6126,7 +6315,7 @@
     195,
     "IG196-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 197
+   "queuePosition": 203
   },
   {
    "id": "IG197-INGEST-REVIEW-R1-REDO2",
@@ -6159,7 +6348,7 @@
     196,
     "IG197-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 198
+   "queuePosition": 204
   },
   {
    "id": "IG198-INGEST-REVIEW-R1-REDO2",
@@ -6192,7 +6381,7 @@
     197,
     "IG198-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 199
+   "queuePosition": 205
   },
   {
    "id": "IG199-INGEST-REVIEW-R1-REDO2",
@@ -6225,7 +6414,7 @@
     198,
     "IG199-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 200
+   "queuePosition": 206
   },
   {
    "id": "IG200-INGEST-REVIEW-R1-REDO2",
@@ -6258,7 +6447,7 @@
     199,
     "IG200-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 201
+   "queuePosition": 207
   },
   {
    "id": "IG201-INGEST-REVIEW-R1-REDO2",
@@ -6291,7 +6480,7 @@
     200,
     "IG201-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 202
+   "queuePosition": 208
   },
   {
    "id": "IG202-INGEST-REVIEW-R1-REDO2",
@@ -6324,7 +6513,7 @@
     201,
     "IG202-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 203
+   "queuePosition": 209
   },
   {
    "id": "IG203-INGEST-REVIEW-R1-REDO2",
@@ -6357,7 +6546,7 @@
     202,
     "IG203-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 204
+   "queuePosition": 210
   },
   {
    "id": "IG204-INGEST-REVIEW-R1-REDO2",
@@ -6390,7 +6579,7 @@
     203,
     "IG204-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 205
+   "queuePosition": 211
   },
   {
    "id": "IG205-INGEST-REVIEW-R1-REDO2",
@@ -6423,7 +6612,7 @@
     204,
     "IG205-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 206
+   "queuePosition": 212
   },
   {
    "id": "IG206-INGEST-REVIEW-R1-REDO2",
@@ -6456,7 +6645,7 @@
     205,
     "IG206-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 207
+   "queuePosition": 213
   },
   {
    "id": "IG207-INGEST-REVIEW-R1-REDO2",
@@ -6489,7 +6678,7 @@
     206,
     "IG207-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 208
+   "queuePosition": 214
   },
   {
    "id": "IG208-INGEST-REVIEW-R1-REDO2",
@@ -6522,7 +6711,7 @@
     207,
     "IG208-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 209
+   "queuePosition": 215
   },
   {
    "id": "IG209-INGEST-REVIEW-R2-REDO2",
@@ -6555,7 +6744,7 @@
     208,
     "IG209-INGEST-REVIEW-R2-REDO2"
    ],
-   "queuePosition": 210
+   "queuePosition": 216
   },
   {
    "id": "IG210-INGEST-REVIEW-R1-REDO2",
@@ -6588,7 +6777,7 @@
     209,
     "IG210-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 211
+   "queuePosition": 217
   },
   {
    "id": "IG211-INGEST-REVIEW-R1-REDO2",
@@ -6621,7 +6810,7 @@
     210,
     "IG211-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 212
+   "queuePosition": 218
   },
   {
    "id": "IG212-INGEST-REVIEW-R1-REDO2",
@@ -6654,7 +6843,7 @@
     211,
     "IG212-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 213
+   "queuePosition": 219
   },
   {
    "id": "IG213-INGEST-REVIEW-R1-REDO2",
@@ -6687,7 +6876,7 @@
     212,
     "IG213-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 214
+   "queuePosition": 220
   },
   {
    "id": "IG214-INGEST-REVIEW-R1-REDO2",
@@ -6720,7 +6909,7 @@
     213,
     "IG214-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 215
+   "queuePosition": 221
   },
   {
    "id": "IG215-INGEST-REVIEW-R1-REDO2",
@@ -6753,7 +6942,7 @@
     214,
     "IG215-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 216
+   "queuePosition": 222
   },
   {
    "id": "IG216-INGEST-REVIEW-R1-REDO2",
@@ -6786,7 +6975,7 @@
     215,
     "IG216-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 217
+   "queuePosition": 223
   },
   {
    "id": "IG217-INGEST-REVIEW-R1-REDO2",
@@ -6819,7 +7008,7 @@
     216,
     "IG217-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 218
+   "queuePosition": 224
   },
   {
    "id": "IG218-INGEST-REVIEW-R1-REDO2",
@@ -6852,7 +7041,7 @@
     217,
     "IG218-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 219
+   "queuePosition": 225
   },
   {
    "id": "IG219-INGEST-REVIEW-R1-REDO2",
@@ -6885,7 +7074,7 @@
     218,
     "IG219-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 220
+   "queuePosition": 226
   },
   {
    "id": "IG220-INGEST-REVIEW-R1-REDO2",
@@ -6918,7 +7107,7 @@
     219,
     "IG220-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 221
+   "queuePosition": 227
   },
   {
    "id": "IG221-INGEST-REVIEW-R1-REDO2",
@@ -6951,7 +7140,7 @@
     220,
     "IG221-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 222
+   "queuePosition": 228
   },
   {
    "id": "IG222-INGEST-REVIEW-R1-REDO2",
@@ -6984,7 +7173,7 @@
     221,
     "IG222-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 223
+   "queuePosition": 229
   },
   {
    "id": "IG223-INGEST-REVIEW-R2-REDO2",
@@ -7017,7 +7206,7 @@
     222,
     "IG223-INGEST-REVIEW-R2-REDO2"
    ],
-   "queuePosition": 224
+   "queuePosition": 230
   },
   {
    "id": "IG224-INGEST-REVIEW-R1-REDO2",
@@ -7050,7 +7239,7 @@
     223,
     "IG224-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 225
+   "queuePosition": 231
   },
   {
    "id": "IG225-INGEST-REVIEW-R2-REDO2",
@@ -7083,7 +7272,7 @@
     224,
     "IG225-INGEST-REVIEW-R2-REDO2"
    ],
-   "queuePosition": 226
+   "queuePosition": 232
   },
   {
    "id": "IG226-INGEST-REVIEW-R1-REDO2",
@@ -7116,7 +7305,7 @@
     225,
     "IG226-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 227
+   "queuePosition": 233
   },
   {
    "id": "IG227-INGEST-REVIEW-R1-REDO2",
@@ -7149,7 +7338,7 @@
     226,
     "IG227-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 228
+   "queuePosition": 234
   },
   {
    "id": "IG228-INGEST-REVIEW-R1-REDO2",
@@ -7182,7 +7371,7 @@
     227,
     "IG228-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 229
+   "queuePosition": 235
   },
   {
    "id": "IG229-INGEST-REVIEW-R1-REDO2",
@@ -7215,7 +7404,7 @@
     228,
     "IG229-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 230
+   "queuePosition": 236
   },
   {
    "id": "IG230-INGEST-REVIEW-R2-REDO2",
@@ -7248,7 +7437,7 @@
     229,
     "IG230-INGEST-REVIEW-R2-REDO2"
    ],
-   "queuePosition": 231
+   "queuePosition": 237
   },
   {
    "id": "IG231-INGEST-REVIEW-R1-REDO2",
@@ -7281,7 +7470,7 @@
     230,
     "IG231-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 232
+   "queuePosition": 238
   },
   {
    "id": "IG232-INGEST-REVIEW-R1-REDO2",
@@ -7314,7 +7503,7 @@
     231,
     "IG232-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 233
+   "queuePosition": 239
   },
   {
    "id": "IG233-INGEST-REVIEW-R1-REDO2",
@@ -7347,7 +7536,7 @@
     232,
     "IG233-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 234
+   "queuePosition": 240
   },
   {
    "id": "IG234-INGEST-REVIEW-R1-REDO2",
@@ -7380,7 +7569,7 @@
     233,
     "IG234-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 235
+   "queuePosition": 241
   },
   {
    "id": "IG235-INGEST-REVIEW-R1-REDO2",
@@ -7413,7 +7602,7 @@
     234,
     "IG235-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 236
+   "queuePosition": 242
   },
   {
    "id": "IG236-INGEST-REVIEW-R1-REDO2",
@@ -7446,71 +7635,39 @@
     235,
     "IG236-INGEST-REVIEW-R1-REDO2"
    ],
-   "queuePosition": 237
+   "queuePosition": 243
   },
   {
-   "id": "IG341-INGEST-REVIEW-R1-REDO2",
+   "id": "IG271-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
    "role": "REVIEW",
-   "batch": "IG341",
+   "batch": "IG271",
    "ids": [
-    "PW-DISC-f90f3f0591f10963",
-    "PW-DISC-f97b51fcb24072b3"
+    "PW-DISC-dbaa0e299ecdce83",
+    "PW-DISC-dbaad75c491b393f"
    ],
    "titles": [
-    "Non-destructive testing technician",
-    "Shellfish farmer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "IG341-INGEST"
-   ],
-   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) (re-issued: IG341-INGEST-REVIEW-R1 was released --done by Claude-Gauss at 2026-12-28T05:16:39Z but its result is not on the branch, or is void under LC-D74; resume from its hand-off)",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "reissueOf": "IG341-INGEST-REVIEW-R1",
-   "rank": [
-    1,
-    4,
-    340,
-    "IG341-INGEST-REVIEW-R1-REDO2"
-   ],
-   "queuePosition": 238
-  },
-  {
-   "id": "IG028-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG028",
-   "ids": [
-    "PW-DISC-0d15148f3d642378",
-    "PW-DISC-0d58cdce3039b4d5"
-   ],
-   "titles": [
-    "Home care aide",
-    "Vehicle licensing officer"
+    "Trade union officer",
+    "Customs examining officer"
    ],
    "revision": 2,
    "status": "READY",
    "dependsOn": [
-    "IG028-INGEST-REVIEW-R1"
+    "IG271-INGEST-REPAIR-R2"
    ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
    "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
     "claudeOnly": true
    },
    "rank": [
-    2,
+    1,
     4,
-    27,
-    "IG028-INGEST-REPAIR-R2"
+    270,
+    "IG271-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 239
+   "queuePosition": 244
   },
   {
    "id": "IG070-INGEST-REPAIR-R2",
@@ -7541,131 +7698,7 @@
     69,
     "IG070-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 240
-  },
-  {
-   "id": "IG073-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG073",
-   "ids": [
-    "PW-DISC-227cac71cfa10ade",
-    "PW-DISC-22bc6931dcebe631"
-   ],
-   "titles": [
-    "Store visual merchandiser",
-    "Packaging warehouse attendant"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG073-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    72,
-    "IG073-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 241
-  },
-  {
-   "id": "IG096-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG096",
-   "ids": [
-    "PW-DISC-2d0cea816304353b",
-    "PW-DISC-2d1525c953cb0f74"
-   ],
-   "titles": [
-    "Swimming pool operator",
-    "Goat farmer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG096-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    95,
-    "IG096-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 242
-  },
-  {
-   "id": "IG099-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG099",
-   "ids": [
-    "PW-DISC-2dfc27de465e90e2",
-    "PW-DISC-2e06aaadb8fdce37"
-   ],
-   "titles": [
-    "Plant nursery operator",
-    "Injection moulding operator"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG099-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    98,
-    "IG099-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 243
-  },
-  {
-   "id": "IG107-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG107",
-   "ids": [
-    "PW-DISC-3181fca78edb5175",
-    "PW-DISC-31b219163a2a4840"
-   ],
-   "titles": [
-    "Shop floor supervisor",
-    "Volunteer coordinator"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG107-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    106,
-    "IG107-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 244
+   "queuePosition": 245
   },
   {
    "id": "IG132-INGEST-REPAIR-R2",
@@ -7696,7 +7729,7 @@
     131,
     "IG132-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 245
+   "queuePosition": 246
   },
   {
    "id": "IG141-INGEST-REPAIR-R2",
@@ -7727,7 +7760,7 @@
     140,
     "IG141-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 246
+   "queuePosition": 247
   },
   {
    "id": "IG155-INGEST-REPAIR-R2",
@@ -7758,7 +7791,7 @@
     154,
     "IG155-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 247
+   "queuePosition": 248
   },
   {
    "id": "IG187-INGEST-REPAIR-R2",
@@ -7788,37 +7821,6 @@
     4,
     186,
     "IG187-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 248
-  },
-  {
-   "id": "IG271-INGEST-REPAIR-R2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REPAIR",
-   "batch": "IG271",
-   "ids": [
-    "PW-DISC-dbaa0e299ecdce83",
-    "PW-DISC-dbaad75c491b393f"
-   ],
-   "titles": [
-    "Trade union officer",
-    "Customs examining officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "IG271-INGEST-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    4,
-    270,
-    "IG271-INGEST-REPAIR-R2"
    ],
    "queuePosition": 249
   },
@@ -17183,6 +17185,33 @@
    "queuePosition": 581
   },
   {
+   "id": "IL341-LEAN-AUTHOR",
+   "class": "lean-ingest",
+   "kind": "lean",
+   "role": "AUTHOR",
+   "batch": "IL341",
+   "ids": [
+    "PW-DISC-f97b51fcb24072b3"
+   ],
+   "titles": [
+    "Shellfish farmer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [],
+   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch) (reviewed NEEDS_DOSSIER labels of scope/ingest/IG341.json, LC-D72j)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    4,
+    3,
+    340,
+    "IL341-LEAN-AUTHOR"
+   ],
+   "queuePosition": 582
+  },
+  {
    "id": "IL342-LEAN-AUTHOR",
    "class": "lean-ingest",
    "kind": "lean",
@@ -17207,7 +17236,7 @@
     341,
     "IL342-LEAN-AUTHOR"
    ],
-   "queuePosition": 582
+   "queuePosition": 583
   },
   {
    "id": "IL343-LEAN-AUTHOR",
@@ -17236,7 +17265,7 @@
     342,
     "IL343-LEAN-AUTHOR"
    ],
-   "queuePosition": 583
+   "queuePosition": 584
   },
   {
    "id": "IL344-LEAN-AUTHOR",
@@ -17263,7 +17292,7 @@
     343,
     "IL344-LEAN-AUTHOR"
    ],
-   "queuePosition": 584
+   "queuePosition": 585
   },
   {
    "id": "IL345-LEAN-AUTHOR",
@@ -17292,7 +17321,7 @@
     344,
     "IL345-LEAN-AUTHOR"
    ],
-   "queuePosition": 585
+   "queuePosition": 586
   },
   {
    "id": "IL346-LEAN-AUTHOR",
@@ -17321,7 +17350,7 @@
     345,
     "IL346-LEAN-AUTHOR"
    ],
-   "queuePosition": 586
+   "queuePosition": 587
   },
   {
    "id": "IL347-LEAN-AUTHOR",
@@ -17348,7 +17377,7 @@
     346,
     "IL347-LEAN-AUTHOR"
    ],
-   "queuePosition": 587
+   "queuePosition": 588
   },
   {
    "id": "IL349-LEAN-AUTHOR",
@@ -17375,7 +17404,7 @@
     348,
     "IL349-LEAN-AUTHOR"
    ],
-   "queuePosition": 588
+   "queuePosition": 589
   },
   {
    "id": "IL350-LEAN-AUTHOR",
@@ -17404,7 +17433,7 @@
     349,
     "IL350-LEAN-AUTHOR"
    ],
-   "queuePosition": 589
+   "queuePosition": 590
   },
   {
    "id": "IL351-LEAN-AUTHOR",
@@ -17433,7 +17462,7 @@
     350,
     "IL351-LEAN-AUTHOR"
    ],
-   "queuePosition": 590
+   "queuePosition": 591
   },
   {
    "id": "IL352-LEAN-AUTHOR",
@@ -17462,7 +17491,7 @@
     351,
     "IL352-LEAN-AUTHOR"
    ],
-   "queuePosition": 591
+   "queuePosition": 592
   },
   {
    "id": "IL354-LEAN-AUTHOR",
@@ -17491,7 +17520,7 @@
     353,
     "IL354-LEAN-AUTHOR"
    ],
-   "queuePosition": 592
+   "queuePosition": 593
   },
   {
    "id": "IL355-LEAN-AUTHOR",
@@ -17520,7 +17549,7 @@
     354,
     "IL355-LEAN-AUTHOR"
    ],
-   "queuePosition": 593
+   "queuePosition": 594
   },
   {
    "id": "IL356-LEAN-AUTHOR",
@@ -17549,7 +17578,7 @@
     355,
     "IL356-LEAN-AUTHOR"
    ],
-   "queuePosition": 594
+   "queuePosition": 595
   },
   {
    "id": "IL357-LEAN-AUTHOR",
@@ -17578,7 +17607,7 @@
     356,
     "IL357-LEAN-AUTHOR"
    ],
-   "queuePosition": 595
+   "queuePosition": 596
   },
   {
    "id": "IL358-LEAN-AUTHOR",
@@ -17607,7 +17636,7 @@
     357,
     "IL358-LEAN-AUTHOR"
    ],
-   "queuePosition": 596
+   "queuePosition": 597
   },
   {
    "id": "IL359-LEAN-AUTHOR",
@@ -17636,7 +17665,7 @@
     358,
     "IL359-LEAN-AUTHOR"
    ],
-   "queuePosition": 597
+   "queuePosition": 598
   },
   {
    "id": "IG282-INGEST-OWNER",
@@ -17663,7 +17692,7 @@
     281,
     "IG282-INGEST-OWNER"
    ],
-   "queuePosition": 598
+   "queuePosition": 599
   }
  ],
  "problems": []

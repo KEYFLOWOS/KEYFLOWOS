@@ -743,12 +743,12 @@
   {
    "batch": "IG028",
    "record": "scope/ingest/IG028.json",
-   "recordSha256": "c87bc152176253e9d07f27907834d28a31c8727620f68af9767a25a23af6c841",
-   "revision": 1,
+   "recordSha256": "39bf333242b037f658ede97f8dcb86b1808cecd6f7d163ca7b9a085c2587e61a",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG028",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-r2",
+   "repairSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -759,11 +759,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG028-INGEST-REPAIR-R2"
+    "IG028-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG029",
@@ -1902,12 +1902,12 @@
   {
    "batch": "IG073",
    "record": "scope/ingest/IG073.json",
-   "recordSha256": "f4fe84cebb3643900fdaab92c312d5cd926de44ff32868160b2ecc8199846e2a",
-   "revision": 1,
+   "recordSha256": "3c715c93eb6d5c78d0d8d6b5dfecf90b57b84c6fddf8bfdad6b7809e34bee179",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG073",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-r2",
+   "repairSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -1918,11 +1918,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG073-INGEST-REPAIR-R2"
+    "IG073-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG074",
@@ -2506,12 +2506,12 @@
   {
    "batch": "IG096",
    "record": "scope/ingest/IG096.json",
-   "recordSha256": "c83b8eb7c169a433d8cb0d0e27fe3b31a18890549017f5cf661fcaeb2a3da56f",
-   "revision": 1,
+   "recordSha256": "0a48acab79d5c4eea1d40c05c12b6670583cee59491e60a6ab26023763380978",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG096",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-r2",
+   "repairSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -2522,11 +2522,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG096-INGEST-REPAIR-R2"
+    "IG096-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG097",
@@ -2582,12 +2582,12 @@
   {
    "batch": "IG099",
    "record": "scope/ingest/IG099.json",
-   "recordSha256": "603612b047a25e57cbf836dd15f845dd7f12ab183f76d721d590a2ea76944b98",
-   "revision": 1,
+   "recordSha256": "924f069e58b15e15e2b34520838055085570e69c68c2cb2b9da57ae3087bb801",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG099",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-r2",
+   "repairSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -2598,11 +2598,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG099-INGEST-REPAIR-R2"
+    "IG099-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG100",
@@ -2787,12 +2787,12 @@
   {
    "batch": "IG107",
    "record": "scope/ingest/IG107.json",
-   "recordSha256": "05a662335afc1b9561a91fcabda0d19f448e0ae276277c1c647467ab24bc980a",
-   "revision": 1,
+   "recordSha256": "3c74cb58232036ef170f6d7e191939db8c447b08f3e0be3845ab5c87be027260",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG107",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-r2",
+   "repairSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -2803,11 +2803,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG107-INGEST-REPAIR-R2"
+    "IG107-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG108",
@@ -7080,12 +7080,12 @@
   {
    "batch": "IG271",
    "record": "scope/ingest/IG271.json",
-   "recordSha256": "dbda3dec2e8a9583e8a75d50fed2dbf07a366459bc26dfacf8bda4763d2bbbee",
-   "revision": 1,
+   "recordSha256": "5cf54fb55db4ea27e83ee84b413bee8dccd8e21b1ff15a91a6eb9d21caf71256",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG271",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-r2",
+   "repairSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -7096,11 +7096,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG271-INGEST-REPAIR-R2"
+    "IG271-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG272",
@@ -8942,9 +8942,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG341-INGEST-REVIEW-R1-REDO2"
+    "IG341-INGEST-RECORD",
+    "IL341-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },

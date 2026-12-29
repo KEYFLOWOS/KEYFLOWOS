@@ -2389,11 +2389,11 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 598,
-   "ready": 597,
+   "units": 599,
+   "ready": 598,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 558,
+   "remainingLabels": 559,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
    "openBatches": 249,
