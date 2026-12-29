@@ -1,0 +1,506 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G037r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G037",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8d78490be07e6fb8",
+ "title": "Retail category manager",
+ "globalLabel": {
+  "id": "PW-DISC-8d78490be07e6fb8",
+  "title": "Retail category manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3560 (canonicalCandidate 13-1022.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1022.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 75.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1406"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1022.00 dossier (L034c2, sha256 9730b577...), the certified 41-1011.00 (L007c2) for tasks 674 and 669, the certified 11-2021.00 depth dossier (D108-r8), which rates no product rows, and the recorded Fresh produce buyer (PW-DISC-a96d82f392b1c037, G005r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Descriptions: occupation_data.csv:63 (this anchor), occupation_data.csv:7 (marketing managers), occupation_data.csv:24 (purchasing managers). Tasks of 13-1022.00: task_statements.csv:1238-1253; of 11-2021.00: task_statements.csv:128-147.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page on buyers and purchasing agents (bls.gov) was tried once; the network settings did not allow it, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person in a supermarket, pharmacy or retail chain who runs one group of goods as a business: decides the range, the price levels, the promotions and the shelf space, agrees terms with suppliers, and answers for the category's sales and margin. FLAG, anchor and alias. The queue anchors this label on 13-1022.00. O*NET lists no title Retail category manager; it lists \"Category Manager\" (11-2021.00, job_titles.csv:237), under that code only, and \"Category Purchasing Manager\" (11-3061.00, job_titles.csv:736). 11-2021.00 is certified (depth, ledgers/AG-ADMIT-20261210-A010-r1.json). By title the label looks like an alias of 11-2021.00, and three of the four label rows come from there. By duties it is not a clean alias: choosing goods, supplier terms and mark-downs are 13-1022.00 tasks, while most of 11-2021.00 is marketing strategy, market research and staff. A third code is near by description: 11-3061.00, also certified, says that it includes retail trade merchandising managers (occupation_data.csv:24), but its tasks manage a purchasing department. The author reads the label as a job across the first two codes; whether to move the anchor, make it an alias or keep this dossier is the queue owner's decision. Not the same job: Procurement category manager (PW-DISC-fd9a36bd37ad7885, scope/ingest/IG353.json), who buys a category of supplies for the firm's own use and is proposed there as an alias of 11-3061.00. A small shop in Trinidad and Tobago seldom has this post; the owner or the buyer does the work. That is author judgement.",
+ "coreDuties": [
+  {
+   "id": "20711",
+   "duty": "Negotiate prices, discount terms, or transportation arrangements with suppliers.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1238",
+    "task_ratings.csv:10575"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "20713",
+   "duty": "Recommend mark-up rates, mark-down rates, or merchandise selling prices.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:1240",
+    "task_ratings.csv:10593"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "20714",
+   "duty": "Obtain information about customer needs or preferences by conferring with sales or purchasing personnel.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:1241",
+    "task_ratings.csv:10602"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "20715",
+   "duty": "Collaborate with vendors to obtain or develop desired products.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:1243",
+    "task_ratings.csv:10620"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "72",
+   "duty": "Consult with store or merchandise managers about budgets or goods to be purchased.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:1245",
+    "task_ratings.csv:10638"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "66",
+   "duty": "Monitor and analyze sales records, trends, or economic conditions to anticipate consumer buying patterns, company sales, and needed inventory.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:1246",
+    "task_ratings.csv:10647"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "20712",
+   "duty": "Examine, select, order, or purchase merchandise consistent with quality, quantity, specification requirements, or other factors, such as environmental soundness.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:1247",
+    "task_ratings.csv:10656"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "79",
+   "duty": "Monitor competitors' sales activities by following their advertisements in newspapers or other media.",
+   "taskType": "Supplemental",
+   "importance": 2.79,
+   "rows": [
+    "task_statements.csv:1253",
+    "task_ratings.csv:10710"
+   ],
+   "anchor": "13-1022.00"
+  },
+  {
+   "id": "L-958",
+   "duty": "Use sales forecasting or strategic planning to ensure the sale and profitability of products, lines, or services, analyzing business developments and monitoring market trends.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:129",
+    "task_ratings.csv:882"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-2021.00 Marketing Managers, task 958, statement copied exactly (task_statements.csv:129; importance and type are that occupation's). For this title: planning the category as a whole, its sales and profit, which is the centre of this job. The anchor only watches sales to decide what to buy."
+  },
+  {
+   "id": "L-950",
+   "duty": "Develop pricing strategies, balancing firm objectives and customer satisfaction.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:133",
+    "task_ratings.csv:918"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-2021.00 Marketing Managers, task 950, statement copied exactly (task_statements.csv:133; importance and type are that occupation's). For this title: setting price levels across the category, own brand against leading brand, rather than recommending one mark-up at a time."
+  },
+  {
+   "id": "L-957",
+   "duty": "Compile lists describing product or service offerings.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:135",
+    "task_ratings.csv:936"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-2021.00 Marketing Managers, task 957, statement copied exactly (task_statements.csv:135; importance and type are that occupation's). For this title: deciding and writing down the range: which items the category carries, adds and drops."
+  },
+  {
+   "id": "L-674",
+   "duty": "Plan and coordinate advertising campaigns and sales promotions and prepare merchandise displays and advertising copy.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12021",
+    "task_ratings.csv:105093"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 674, statement copied exactly (task_statements.csv:12021; importance and type are that occupation's). For this title: promotions, displays and shelf space for the category, agreed with suppliers and store staff. O*NET states it for the shop supervisor; that a category manager plans it is author judgement."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: seven of the ten Core tasks of 13-1022.00 and one Supplemental (79, competitors). Left out as the buyer's, stockroom's or accounts' work: 20710 (placing the purchase), 20716 (inspecting goods), 68 (payment and returns) and 77 (ticket data). Also left out: 19547 (environmental comparison), 78 (which products to advertise, a repeat of L-674), 76 (training clerks) and 20717 (sales meetings). Label-specific: three tasks of 11-2021.00 and one of 41-1011.00; they are what makes this job broader than buying. Left out of 11-2021.00: 951 and 20709 (marketing strategy, a repeat of 958 and 950), 954 (staff), 952, 956 and 19505 (product development), 963 and 965 (market research) and 955 (distributor contracts).",
+ "tools": [
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "JDA Software Group Assortment Planning by Arthur",
+   "row": "software_skills.csv:3082"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Qlik Tech QlikView",
+   "row": "software_skills.csv:3107"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3087"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:3091"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory control systems",
+   "row": "software_skills.csv:3080"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "SAP POS Data Management",
+   "row": "software_skills.csv:3109"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1022.00. Shelf-planning software is usual in large chains by author judgement; it is not an O*NET row of this code.",
+ "records": [
+  {
+   "name": "Category plan",
+   "fields": [
+    "category and period",
+    "role of the category in the shop",
+    "sales and margin target",
+    "items to add and drop",
+    "planned promotions",
+    "approved by"
+   ],
+   "basis": "task 958; no product record"
+  },
+  {
+   "name": "Range list",
+   "fields": [
+    "category and sub-category",
+    "item, brand and pack size",
+    "supplier",
+    "cost and price",
+    "status: core, new, on trial or to drop"
+   ],
+   "basis": "tasks 957, 20712; product: a list of products without category, brand or pack size (packages/db/prisma/schema.prisma:3490)"
+  },
+  {
+   "name": "Price ladder",
+   "fields": [
+    "category",
+    "lowest, middle and top price",
+    "target margin",
+    "competitor's price and date seen",
+    "last changed"
+   ],
+   "basis": "tasks 950, 79, 20713; product: one selling price and one wholesale price per product (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:399; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479)"
+  },
+  {
+   "name": "Promotion plan",
+   "fields": [
+    "items",
+    "offer and dates",
+    "supplier support",
+    "display or shelf space",
+    "sales before, during and after"
+   ],
+   "basis": "task 674; product: a dated banner, featured items and collections on the public page (apps/web/src/app/app/store/components/merchandising-panel.tsx:820; apps/web/src/app/app/store/components/merchandising-panel.tsx:42; apps/web/src/app/app/store/components/merchandising-panel.tsx:243)"
+  },
+  {
+   "name": "Supplier terms",
+   "fields": [
+    "supplier",
+    "cost, rebate and payment terms",
+    "promotion support",
+    "agreed on and until"
+   ],
+   "basis": "task 20711; product: a note on a contact marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Category report",
+   "fields": [
+    "period",
+    "sales, units and margin",
+    "share of shop sales",
+    "stock on hand",
+    "best and worst items"
+   ],
+   "basis": "task 66; product: revenue and units per item only (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Review the category's sales, margin and stock",
+   "duty": "66"
+  },
+  {
+   "step": "Check competitors' prices and ask store staff what customers want",
+   "duty": "79"
+  },
+  {
+   "step": "Set the plan and targets for the category",
+   "duty": "L-958"
+  },
+  {
+   "step": "Agree the buying budget",
+   "duty": "72"
+  },
+  {
+   "step": "Decide the range",
+   "duty": "L-957",
+   "decision": {
+    "question": "Does the item earn its place on the shelf?",
+    "branches": [
+     "yes: keep it",
+     "not sure: keep it on trial with a review date",
+     "no: sell it off and give the space to another item"
+    ]
+   }
+  },
+  {
+   "step": "Choose new items with suppliers",
+   "duty": "20712"
+  },
+  {
+   "step": "Agree cost, terms and promotion support",
+   "duty": "20711",
+   "decision": {
+    "question": "Do the terms leave the target margin?",
+    "branches": [
+     "yes: add or keep the line",
+     "no: ask for a lower cost or more support",
+     "still no: use another supplier or raise the price"
+    ]
+   }
+  },
+  {
+   "step": "Set price levels across the category",
+   "duty": "L-950"
+  },
+  {
+   "step": "Recommend mark-ups and mark-downs on single items",
+   "duty": "20713"
+  },
+  {
+   "step": "Plan the promotion and the display",
+   "duty": "L-674",
+   "decision": {
+    "question": "Did the last promotion bring extra sales?",
+    "branches": [
+     "yes: repeat or extend it",
+     "sales only moved from other items: change the offer",
+     "no: stop it"
+    ]
+   }
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on price marking, price-controlled goods, promotions and competitions, agreements with suppliers on price, and restricted goods such as alcohol, tobacco and medicines were not checked against a primary source, so none is stated. The product's own checklist for a business only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20711",
+   "status": "missing",
+   "product": "negotiating price, discount terms and freight is spoken work and is the duty itself. Around it, not counted: the supplier is a contact marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343), what was agreed can be a note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056) or a custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47), an offer can be put by email at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315) or from the insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201), and a supplier's bill holds a due date for its terms (packages/db/prisma/schema.prisma:4996). No page holds a supplier's price list, discount or freight terms: Suppliers is deferred by the v1 gate (packages/shared/src/v1-modules.ts:679)",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); supplier terms return with Procurement and Suppliers (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "20713",
+   "status": "partial",
+   "product": "the selling price is set on the product at revenue write (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:399; apps/server/src/modules/commerce/commerce.controller.ts:386), with one wholesale price beside it (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479; apps/server/src/modules/commerce/commerce.controller.ts:429). The mark-up behind the price is not kept there: the cost form on the same panel cannot save, because the page sends a POST (apps/web/src/lib/api/product-cost.ts:49) to an address the server serves only as a PATCH (apps/server/src/modules/commerce/commerce.controller.ts:525). A cost per unit reaches a stock record only through the sheet import (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-spreadsheets-tab.tsx:419) and shows on the Inventory page (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:253), not beside the price. Not held: a mark-down with its dates or its old price, and who recommended or agreed it",
+   "followUp": "L025 drafts FU-ATLAS-COST-PROFILE-SAVE and FU-ATLAS-ITEM-SALES-MIX; L005 draft FU-ATLAS-PRICE-LABELS. Referenced. Effective-dated prices: L024 left them undrafted."
+  },
+  {
+   "duty": "20714",
+   "status": "missing",
+   "product": "finding out what customers want by talking to sales or purchasing staff is conferring. Around it, not counted: a note on one customer's contact (apps/server/src/modules/crm/crm.controller.ts:1056). No page collects what customers asked for and could not get",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG. Referenced; not drafted further."
+  },
+  {
+   "duty": "20715",
+   "status": "missing",
+   "product": "working with a vendor to find or develop a product is conferring and design. Around it, not counted: notes on the supplier's contact (apps/server/src/modules/crm/crm.controller.ts:1056). No page holds a product in development, a sample or its approval",
+   "followUp": "Not drafted: suppliers' ranges return with Procurement and Suppliers (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "72",
+   "status": "missing",
+   "product": "consulting on budgets and goods is conferring, and the budget has no reachable page: Expense budgets are deferred by the v1 gate (packages/shared/src/v1-modules.ts:279) and cover expense categories, not goods. A search of the web and server code and the schema for open to buy and purchase budget finds nothing",
+   "followUp": "Not drafted: budgets return in V1.2 and orders return with Procurement and Suppliers (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "66",
+   "status": "partial",
+   "product": "sales by item are on the Reports page as Revenue by Service / Product, with units and revenue for a period, at revenue and analytics read (apps/web/src/lib/nav-config.ts:250; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32), and stock on hand with its reorder level is on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:197) with low and empty items listed (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:572). Not held: sales on unpaid or part-paid invoices, because the report counts paid ones only (apps/server/src/modules/commerce/revenue-reporting.service.ts:667); margin; and weeks of cover. The page's reorder calculator works from monthly figures the user types and saves nothing (apps/web/src/app/app/inventory/components/inventory-risk-replenishment-panel.tsx:348; apps/web/src/app/app/inventory/components/inventory-risk-replenishment-panel.tsx:362), so it is not counted. Economic conditions are read outside KEYFLOW. The report lists items one by one: a product's category can only be Service, Product or Package (packages/db/prisma/schema.prisma:3496), so no page can group or total goods by a retail category such as beverages or hair care",
+   "followUp": "L025 draft FU-ATLAS-ITEM-SALES-MIX; L002 draft FU-ATLAS-INVOICE-STOCK; L191 draft FU-ATLAS-REORDER-SUGGESTION-BASIS. Referenced. G037 draft FU-ATLAS-MERCHANDISE-CATEGORY (sales by category)."
+  },
+  {
+   "duty": "20712",
+   "status": "partial",
+   "product": "the item chosen is kept as a product with name, description, SKU and price at revenue write (apps/web/src/app/app/commerce/page.tsx:561; apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:409), and the reason for the choice can be a note on the supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056). Choosing is judgement and is missing. Not held: the supplier's range with specifications and cost, samples, and the order. Suppliers and purchase orders are deferred by the v1 gate (packages/shared/src/v1-modules.ts:679; packages/shared/src/v1-modules.ts:661)",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); ranges and orders return with Procurement and Suppliers (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "79",
+   "status": "missing",
+   "product": "watching competitors' advertisements and prices is observing and judging outside KEYFLOW. No reachable page keeps a competitor's price with its date: the competitor list belongs to Market strategy, deferred by the v1 gate (packages/shared/src/v1-modules.ts:615)",
+   "followUp": "L094 draft FU-ATLAS-COMPETITOR-WATCH. Referenced."
+  },
+  {
+   "duty": "L-958",
+   "status": "missing",
+   "product": "planning a line of goods and forecasting its sales is planning and judgement, and no page keeps a plan, a target or a forecast for a category. Around it, not counted: item sales in Reports (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37) and a seasonal forecast tool on the same page that works from figures the user types and saves nothing (apps/web/src/app/app/reports/components/revenue-view.tsx:114; apps/web/src/app/app/reports/components/seasonal-forecast-panel.tsx:53). For a category there is nothing to read: a product's category can only be Service, Product or Package (packages/db/prisma/schema.prisma:3496), so no page can group or total goods by a retail category such as beverages or hair care",
+   "followUp": "L203 draft FU-ATLAS-DEMAND-SUPPLY-PLAN; L025 draft FU-ATLAS-ITEM-SALES-MIX. Referenced. G037 draft FU-ATLAS-MERCHANDISE-CATEGORY."
+  },
+  {
+   "duty": "L-950",
+   "status": "missing",
+   "product": "working out a pricing strategy is planning. Its result, a price on each product, is counted once, on row 20713. No page holds a target margin, a price rule for a category or a price test. The rate calculator in Settings > Business profile works out an hourly rate for services from typed figures and does not price goods (apps/web/src/app/app/profile/page.tsx:502)",
+   "followUp": "Not drafted: a pricing policy is the owner's decision (as the certified 41-1011.00 says on its row 669); margin per item: L025 draft FU-ATLAS-ITEM-SALES-MIX. Referenced."
+  },
+  {
+   "duty": "L-957",
+   "status": "partial",
+   "product": "the Products page is the list: each item has a name, description, price and SKU, kept at revenue write (apps/web/src/app/app/commerce/page.tsx:561; apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:409), and the document generator can draft a Product Catalog at operations write, for the owner (apps/server/src/modules/documents/document-taxonomy.ts:301; apps/web/src/app/app/profile/page.tsx:74; apps/server/src/modules/documents/documents.controller.ts:72). Not held: the category an item belongs to, its brand and pack size. A product's category can only be Service, Product or Package (packages/db/prisma/schema.prisma:3496), so no page can group or total goods by a retail category such as beverages or hair care. Named collections can be made on Your page, but they only arrange goods on the public page and do not reach Products or Reports (apps/web/src/app/app/store/components/merchandising-panel.tsx:243; apps/web/src/app/book/[slug]/page.tsx:1668)",
+   "followUp": "G037 draft FU-ATLAS-MERCHANDISE-CATEGORY. L031 draft FU-ATLAS-PARTS-CATALOG. Referenced."
+  },
+  {
+   "duty": "L-674",
+   "status": "partial",
+   "product": "the online half: on Your page, under Merchandising, a user with storefront write picks up to eight featured items (apps/web/src/lib/nav-config.ts:269; apps/web/src/app/app/store/components/merchandising-panel.tsx:42), groups goods in named collections, seasonal ones included (apps/web/src/app/app/store/components/merchandising-panel.tsx:243), and writes a promotion banner with a start and an end date (apps/web/src/app/app/store/components/merchandising-panel.tsx:820; apps/web/src/app/app/store/components/merchandising-panel.tsx:895; apps/web/src/app/app/store/components/merchandising-panel.tsx:904); it is saved (apps/web/src/lib/client/projects-storefront.ts:471; apps/server/src/modules/site/site.controller.ts:226) and shown on the business's public page (apps/web/src/app/book/[slug]/page.tsx:749; apps/web/src/app/book/[slug]/page.tsx:1668), for goods that are listed there (apps/server/src/modules/catalog/catalog.service.ts:262). A collection or spotlight shows a price a hundred times too small (apps/web/src/app/book/[slug]/page.tsx:1700; apps/web/src/app/book/[slug]/page.tsx:1739), while the featured section shows it correctly (apps/web/src/app/book/[slug]/components/featured-section.tsx:177). Not held: shelf space and displays in the shop (a search for planogram finds nothing), a promotion's cost and result, and a price that changes for the promotion. The promo code screen is not on any page: the tab that shows it is used nowhere (apps/web/src/app/app/store/components/performance-tab.tsx:629). Campaigns are deferred by the v1 gate (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "G037 draft FU-ATLAS-PUBLIC-PRICE-HUNDREDTH; L015 draft FU-ATLAS-PROMOTION-REPORT; campaigns return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Retail category manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "keeps the product list and its prices (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/server/src/modules/commerce/commerce.controller.ts:386); it also opens invoices and refunds, which this job does not need"
+  },
+  {
+   "role": "Retail category manager",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Retail category manager",
+   "module": "storefront",
+   "access": "write",
+   "why": "sets up displays and the promotion banner on Your page (apps/web/src/lib/nav-config.ts:269; apps/server/src/modules/site/site.controller.ts:226) and reads stock (apps/web/src/lib/nav-config.ts:223); it also allows stock adjustments (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Retail category manager",
+   "module": "crm",
+   "access": "write",
+   "why": "suppliers as contacts with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Retail category manager",
+   "module": "expenses",
+   "access": "none",
+   "why": "suppliers' bills are entered and paid by others"
+  },
+  {
+   "role": "Retail category manager",
+   "module": "operations",
+   "access": "none",
+   "why": "the owner drafts the generated catalogue"
+  },
+  {
+   "role": "Buyer or accounts clerk",
+   "module": "expenses",
+   "access": "write",
+   "why": "enters suppliers' bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Owner or commercial manager",
+   "module": "operations",
+   "access": "write",
+   "why": "drafts the Product Catalog document (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72); row L-957"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Approve the category plan and targets",
+   "approverRole": "Owner or commercial manager",
+   "moneyLimit": null,
+   "product": "none; no plan record"
+  },
+  {
+   "decision": "Change prices across a category, or sell below cost",
+   "approverRole": "Owner or commercial manager",
+   "moneyLimit": null,
+   "product": "a price change needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:386), one product at a time"
+  },
+  {
+   "decision": "Drop a supplier or a brand",
+   "approverRole": "Owner or commercial manager",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Run a promotion",
+   "approverRole": "Owner or commercial manager",
+   "moneyLimit": null,
+   "product": "publishing a banner needs storefront write only (apps/server/src/modules/site/site.controller.ts:226)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "product."
+ ],
+ "ownedEventsNote": "Ownership is author judgement and shared with whoever keeps the catalogue. product.created is emitted (apps/server/src/modules/catalog/catalog.service.ts:485) and forwarded (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:74). bill. is left to the buyer and accounts.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether a category manager needs a licence in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (20713, 66, 20712, L-957, L-674); 7 missing (20711, 20714, 20715, 72, 79, L-958, L-950). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The five rows shared with the certified 13-1022.00 (L034c2) have its status. 20714, 20715 and 79 are not rated there and are missing under the rule. The rows shared with the Buyer dossier of this batch have the same status in both. L-674 differs on purpose: the certified 41-1011.00 (L007c2) rates it missing and names only campaigns, social posts and store promo codes; it does not mention the Merchandising screen on Your page, which on this main sets up a display and a dated promotion banner. If a reviewer reads the duty as in-store work only, it is missing. L-950 is missing although the certified 41-1011.00 rates the near task 669 (formulate pricing policies) partial on the stored price; here that price is counted once, on row 20713. The recorded Fresh produce buyer says the product page keeps the mark-up; it does not, because the cost form cannot save (row 20713). New drafts, in followups-G037.json: FU-ATLAS-MERCHANDISE-CATEGORY and FU-ATLAS-PUBLIC-PRICE-HUNDREDTH. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T10:50:02Z",
+  "note": "time this file was built; one product survey served both G037 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

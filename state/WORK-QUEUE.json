@@ -14,6 +14,7 @@
    "G033",
    "G035",
    "G036",
+   "G037",
    "IG011",
    "IG052",
    "IG159",
@@ -33,15 +34,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 10,
-    "REVIEW": 3,
+    "REVIEW": 4,
     "REPAIR": 1,
-    "AUTHOR": 383
+    "AUTHOR": 382
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 607,
+  "remainingLabels": 605,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -446,6 +447,38 @@
    "queuePosition": 13
   },
   {
+   "id": "G037-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G037",
+   "ids": [
+    "PW-DISC-6dbd0f28d0d97656",
+    "PW-DISC-8d78490be07e6fb8"
+   ],
+   "titles": [
+    "Buyer",
+    "Retail category manager"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G037-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    36,
+    "G037-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 14
+  },
+  {
    "id": "IG214-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -474,7 +507,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -503,7 +536,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -532,7 +565,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -561,7 +594,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G023-LEAN-AUTHOR",
@@ -590,7 +623,7 @@
     22,
     "G023-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G029-LEAN-AUTHOR",
@@ -619,7 +652,7 @@
     28,
     "G029-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -647,35 +680,6 @@
     1,
     31,
     "G032-LEAN-AUTHOR"
-   ],
-   "queuePosition": 20
-  },
-  {
-   "id": "G037-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G037",
-   "ids": [
-    "PW-DISC-6dbd0f28d0d97656",
-    "PW-DISC-8d78490be07e6fb8"
-   ],
-   "titles": [
-    "Buyer",
-    "Retail category manager"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    36,
-    "G037-LEAN-AUTHOR"
    ],
    "queuePosition": 21
   },

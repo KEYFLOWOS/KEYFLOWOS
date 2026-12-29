@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G037-LEAN-AUTHOR",
+ "batch": "G037",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G037",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-6dbd0f28d0d97656",
+   "file": "LEAN-PW-DISC-6dbd0f28d0d97656-G037r1.json",
+   "sha256": "a794d822f61b566f36ab78084405b4442c62546d30ab511b0dae528d045153d1",
+   "branchPath": "wip/G037/r1/LEAN-PW-DISC-6dbd0f28d0d97656-G037r1.json",
+   "driveId": "1M_ayFKi0RBjnhdV0PpkJfIZ_2r7ZW9VU",
+   "receiptSha256": "6d5d6abbc67faa68e5b4878abdb51372794565e810d7db26063c353b75492cfc",
+   "receiptFile": "wip/G037/r1/LEAN-PW-DISC-6dbd0f28d0d97656-G037r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-8d78490be07e6fb8",
+   "file": "LEAN-PW-DISC-8d78490be07e6fb8-G037r1.json",
+   "sha256": "0e058bd7df1653221e30203799d4de04773c3f17e3a52bf284cea5bb27844aea",
+   "branchPath": "wip/G037/r1/LEAN-PW-DISC-8d78490be07e6fb8-G037r1.json",
+   "driveId": "1fHi1IbSoX-0yH2oKl4UT8Z8kzTzIayn3",
+   "receiptSha256": "77676454920c4c4568eba702c5e3b3b07c6188a3b3dc9ad45ca1502512f6a638",
+   "receiptFile": "wip/G037/r1/LEAN-PW-DISC-8d78490be07e6fb8-G037r1-receipt.json"
+  },
+  {
+   "id": "followups-G037",
+   "file": "followups-G037.json",
+   "sha256": "f848fe87be835c65dc80c412f4f5cd00ee407dfa1e889c9f76a8b298de74f354",
+   "branchPath": "wip/G037/r1/followups-G037.json",
+   "driveId": "1BHgBTiIcEtiJncKgI3h-wMxntd1MZ7H0",
+   "receiptSha256": "62e3a955249b26b2f024756964884f590668f50ae96be7add0532b5436527b8b",
+   "receiptFile": "wip/G037/r1/followups-G037-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers and two follow-up drafts; READY for independent review. For the queue owner: Buyer is an exact O*NET title under five certified codes and looks like an alias of 13-1022.00; Retail category manager looks like 11-2021.00 by title. Reviewer: please test L-674 (partial) and L-950 (missing), which differ from 41-1011.00."
+}

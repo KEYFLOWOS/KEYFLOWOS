@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G037",
+ "rows": [
+  {
+   "id": "FU-ATLAS-MERCHANDISE-CATEGORY",
+   "title": "Merchandise category on a product, and sales by category: Product.category is Service, Product or Package (packages/db/prisma/schema.prisma:3496), so goods cannot be grouped, filtered or reported by a retail category; collections on Your page (apps/web/src/app/app/store/components/merchandising-panel.tsx:243) only arrange the public page",
+   "lane": "server",
+   "size": "M",
+   "priority": "P3",
+   "source": "G037 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G037 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-8d78490be07e6fb8 (Retail category manager) row 66, L-957, L-958",
+   "note": "a business-defined category (and optional parent) on a product, filter on Products, and revenue and units by category beside Revenue by Service / Product. Keep the existing type field as it is. No draft of this name was found in the atlas repository or the other batches' drafts; the L025 FU-ATLAS-ITEM-SALES-MIX and L031 FU-ATLAS-PARTS-CATALOG files were not opened, so check overlap first",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-PUBLIC-PRICE-HUNDREDTH",
+   "title": "Public page shows a price one hundredth of its value in collections (apps/web/src/app/book/[slug]/page.tsx:1700), in spotlights (apps/web/src/app/book/[slug]/page.tsx:1739) and in the product page's price tag for link previews (apps/web/src/app/book/[slug]/product/[productId]/layout.tsx:94): the price is already in dollars, as the featured section shows it (apps/web/src/app/book/[slug]/components/featured-section.tsx:177)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P1",
+   "source": "G037 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G037 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-8d78490be07e6fb8 (Retail category manager) row L-674",
+   "note": "show the price with the shared formatPrice and drop the USD fallback; test that a 150.00 item reads 150.00 in every section. Found by reading the code, not by running it. A search of WORK-LEDGER.json and V1-PLAN-RECUT.json found no row for it",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
