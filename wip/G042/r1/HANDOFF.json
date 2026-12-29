@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G042-LEAN-AUTHOR",
+ "batch": "G042",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G042",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-7dc0a3a88be4b4e9",
+   "file": "LEAN-PW-DISC-7dc0a3a88be4b4e9-G042r1.json",
+   "sha256": "dc3b566abfda19e8e1c982816194f2e54219c578159e2a9ec534c8d1abda7712",
+   "branchPath": "wip/G042/r1/LEAN-PW-DISC-7dc0a3a88be4b4e9-G042r1.json",
+   "driveId": "11esjNrGnRaCrYjGnB4wsMigxOW1WIGfN",
+   "receiptSha256": "f4e6195fbbbbb5b1dc0bd0828c79b91728df89ba2423a1febc080fea048fa9b3",
+   "receiptFile": "wip/G042/r1/LEAN-PW-DISC-7dc0a3a88be4b4e9-G042r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-617aeec3b378f60d",
+   "file": "LEAN-PW-DISC-617aeec3b378f60d-G042r1.json",
+   "sha256": "71d2ed618a9c0b3453be7062a0660bccc2fa7dbe306f46c8e3e416efc98683be",
+   "branchPath": "wip/G042/r1/LEAN-PW-DISC-617aeec3b378f60d-G042r1.json",
+   "driveId": "1AdkpAg-MCO9lQau919vUHfCUtD7u5gPm",
+   "receiptSha256": "4f7816531e9f0e5334a48d40c825ee1df3b44818c74953de86843b4341cb167e",
+   "receiptFile": "wip/G042/r1/LEAN-PW-DISC-617aeec3b378f60d-G042r1-receipt.json"
+  },
+  {
+   "id": "followups-G042",
+   "file": "followups-G042.json",
+   "sha256": "5d78bc3cb121dfc1f790b1eb27ccbe91ec8ea6ca291eb217522c886a535ad4c3",
+   "branchPath": "wip/G042/r1/followups-G042.json",
+   "driveId": "149UVcVFAWl16WGL9fTeBX0SAeMHCwyeG",
+   "receiptSha256": "0926af956e48fc9869d15bfdbb3798ec7748597a9126b41d432f13b7f66cdc94",
+   "receiptFile": "wip/G042/r1/followups-G042-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers and one follow-up draft; READY for independent review. For the queue owner: O*NET lists Mortgage Advisor under 13-2071.00 (certified), not under the queued anchor 13-2072.00; Mortuary assistant is close to Mortician Helper, a title in its anchor. Reviewer: please say whether either is an alias, and test 4499 (partial here) and 20597 (missing here, partial in the anchor) on Mortuary assistant."
+}

@@ -1,0 +1,482 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G042r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G042",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7dc0a3a88be4b4e9",
+ "title": "Mortuary assistant",
+ "globalLabel": {
+  "id": "PW-DISC-7dc0a3a88be4b4e9",
+  "title": "Mortuary assistant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2992"
+ },
+ "relevance": {
+  "tier": "A",
+  "score": 69.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1343"
+ },
+ "anchorOnetCodes": [
+  "39-4021.00"
+ ],
+ "anchorNote": "O*NET 31.0 has no title \"Mortuary Assistant\". Near titles in the anchor: \"Mortician Helper\" (39-4021.00, job_titles.csv:21470), \"Undertaker Assistant\" (39-4021.00, job_titles.csv:21473), \"Funeral Home Assistant\" (39-4021.00, job_titles.csv:21464), \"Removal Technician (Removal Tech)\" (39-4021.00, job_titles.csv:21472). Near titles elsewhere: \"Autopsy Assistant\" (31-9092.00, job_titles.csv:18523), \"Morgue Attendant\" (31-9099.00, job_titles.csv:18696), \"Hospital Mortician\" (39-4031.00, job_titles.csv:21489) and \"Removal Technician (Removal Tech)\" (39-4012.00, job_titles.csv:21457). 31-9099.00 has no task in O*NET 31.0, so nothing can be taken from it. For the queue owner: in a funeral home \"Mortician Helper\" is close to a synonym, and 39-4021.00 is certified (LEAN-39-4021.00-L049r2), so with the autopsy and preparation-room work taken away this label would look like an alias. The queue keeps it separate because it includes morgue and autopsy assistance. That choice is not made here.",
+ "derivedFrom": "New dossier. Compared with the certified 39-4021.00 (L049r2), 39-4011.00 (L106c3), 31-1132.00 (L249) and the recorded Crematorium operator (PW-DISC-66b2d3cde2c0aeef, G028r1), which carries the ratings of 39-4012.00. Every product cite was read again on the commit named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. 39-4021.00 is task_statements.csv:11667-11690. The tasks of 39-4012.00 have no type and no ratings, so those are null on L-23188.",
+  "product": "KEYFLOWOS main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built. The product was read, not run.",
+  "web": "No web page was used; one public careers page on mortuary work was tried and the network refused it."
+ },
+ "scopeStatement": "Reading chosen: a funeral home, not a hospital. Rated for an assistant in the preparation and cold room of a small private funeral home in Trinidad and Tobago, working under an embalmer and the funeral director. The home collects the deceased, keeps them cool, prepares them, and now and then has a pathologist perform an autopsy on its premises. This frame is author judgement and unverified. The other reading, a hospital mortuary, would be mostly autopsy support and body release inside a healthcare business, where D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) keeps clinical records out; the anchored rows 20602, 4525 and 20605 would then need rating again. The reading needs confirming. As in the recorded Crematorium operator dossier, no record about the deceased is counted until the owner answers which data rule applies (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE). Nothing on main is made for this work: a search of apps and packages for mortuar, funeral, deceas, cremat, embalm, morgue and autops finds nothing.",
+ "coreDuties": [
+  {
+   "id": "20597",
+   "duty": "Transport the deceased to the funeral home.",
+   "taskType": "Supplemental",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:11686",
+    "task_ratings.csv:102078"
+   ],
+   "anchor": "39-4021.00"
+  },
+  {
+   "id": "20603",
+   "duty": "Embalm, dress, cosmeticize, and casket the deceased.",
+   "taskType": "Supplemental",
+   "importance": 4.67,
+   "rows": [
+    "task_statements.csv:11683",
+    "task_ratings.csv:102051"
+   ],
+   "anchor": "39-4021.00"
+  },
+  {
+   "id": "20602",
+   "duty": "Perform general maintenance tasks for funeral homes, such as maintaining equipment or caring for funeral grounds.",
+   "taskType": "Core",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:11680",
+    "task_ratings.csv:102024"
+   ],
+   "anchor": "39-4021.00"
+  },
+  {
+   "id": "4525",
+   "duty": "Issue and store funeral equipment.",
+   "taskType": "Core",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:11681",
+    "task_ratings.csv:102033"
+   ],
+   "anchor": "39-4021.00"
+  },
+  {
+   "id": "20605",
+   "duty": "Obtain doctors' signatures on death certificate and complete other paperwork, such as insurance claims forms.",
+   "taskType": "Supplemental",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:11687",
+    "task_ratings.csv:102087"
+   ],
+   "anchor": "39-4021.00"
+  },
+  {
+   "id": "L-4501",
+   "duty": "Wash and dry bodies, using germicidal soap and towels or hot air dryers.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:11646",
+    "task_ratings.csv:101826"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4011.00 Embalmers, task 4501, statement copied exactly (task_statements.csv:11646). Preparing the body before it is dressed. The anchor names embalming and dressing, not washing."
+  },
+  {
+   "id": "L-4509",
+   "duty": "Assist coroners at death scenes or at autopsies, file police reports, and testify at inquests or in court, if employed by a coroner.",
+   "taskType": "Supplemental",
+   "importance": 3.58,
+   "rows": [
+    "task_statements.csv:11653",
+    "task_ratings.csv:101889"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4011.00 Embalmers, task 4509, statement copied exactly (task_statements.csv:11653). The autopsy work that the queue gives as the reason for this dossier. Only the part on assisting at autopsies applies: this assistant is not employed by a coroner and does not testify or file police reports (author judgement)."
+  },
+  {
+   "id": "L-4498",
+   "duty": "Perform special procedures necessary for remains that are to be transported to other states or overseas, or where death was caused by infectious disease.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:11648",
+    "task_ratings.csv:101844"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4011.00 Embalmers, task 4498, statement copied exactly (task_statements.csv:11648). Handling a death from infectious disease, and preparing remains to travel. The assistant helps with it (author judgement)."
+  },
+  {
+   "id": "L-2033",
+   "duty": "Clean and sterilize instruments and dispose of contaminated supplies.",
+   "taskType": "Core",
+   "importance": 4.76,
+   "rows": [
+    "task_statements.csv:10242",
+    "task_ratings.csv:89208"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 31-9092.00 Medical Assistants, task 2033, statement copied exactly (task_statements.csv:10242). Instruments used in autopsy and embalming, and contaminated waste. O*NET files \"Autopsy Assistant\" under this code; the rest of its tasks concern living patients."
+  },
+  {
+   "id": "L-23930",
+   "duty": "Clean and disinfect areas in which bodies are prepared and embalmed.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:11634",
+    "task_ratings.csv:101718"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4011.00 Embalmers, task 23930, statement copied exactly (task_statements.csv:11634). The preparation room. The anchor names cleaning of parlors and chapels only."
+  },
+  {
+   "id": "L-23188",
+   "duty": "Read documentation to confirm the identity of the deceased.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11663"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23188, statement copied exactly (task_statements.csv:11663). Checking identity when the deceased is received, moved and released. O*NET states it for crematories; that a mortuary does the same is author judgement."
+  },
+  {
+   "id": "L-4499",
+   "duty": "Maintain records, such as itemized lists of clothing or valuables delivered with body and names of persons embalmed.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:11645",
+    "task_ratings.csv:101817"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4011.00 Embalmers, task 4499, statement copied exactly (task_statements.csv:11645). Clothing and valuables that arrive with the body."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 5 of the 24 tasks of 39-4021.00. Left out: the 14 tasks of the funeral service and the chapel (4512, 4511, 4514, 4517, 4518, 4513, 4521, 4522, 4519, 4527, 20600, 20601, 4520, 4523) and five done by the office or others (20607, 4516, 4526, 20598, 20599). In a small home the same person may do those too. Label-specific: 7 tasks of three other codes, which put the job in the preparation room and beside the pathologist. No O*NET task names keeping bodies in a cold room or releasing them, so these are in records and journey as author judgement and are not rated. Collecting tissue specimens (31-9092.00 task 2028) was left out: it is stated for living patients.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:25530"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:25532"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Belmar & Associates Mortware",
+   "row": "software_skills.csv:25513"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "HMIS Advantage",
+   "row": "software_skills.csv:25517"
+  }
+ ],
+ "toolsNote": "2 of the 5 software rows of 39-4021.00 and 2 of the 10 of 39-4011.00. O*NET lists software only; the body cooler, lift, table, instruments and protective clothing are not in these files.",
+ "records": [
+  {
+   "name": "Collection",
+   "fields": [
+    "family member who arranged it",
+    "place of collection",
+    "date and time",
+    "assistant",
+    "notes"
+   ],
+   "basis": "task 20597; product Booking (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917)"
+  },
+  {
+   "name": "Identity check (not held)",
+   "fields": [
+    "papers seen",
+    "name on papers agrees with the name band",
+    "band number",
+    "checked by and time"
+   ],
+   "basis": "task 23188; fields are author judgement; waits on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE"
+  },
+  {
+   "name": "Cold room register (not held)",
+   "fields": [
+    "band number",
+    "space",
+    "time in and time out",
+    "released to and signature"
+   ],
+   "basis": "author judgement, no O*NET task; waits on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE"
+  },
+  {
+   "name": "Clothing and valuables",
+   "fields": [
+    "item",
+    "received from",
+    "where kept",
+    "returned to, date and signature"
+   ],
+   "basis": "task 4499; product: free text in the booking notes only (apps/server/src/modules/bookings/bookings.controller.ts:172)"
+  },
+  {
+   "name": "Equipment",
+   "fields": [
+    "name and serial number",
+    "place",
+    "next maintenance date",
+    "faults and readings (not held)"
+   ],
+   "basis": "task 20602; product equipment list (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:230; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260)"
+  },
+  {
+   "name": "Supplies in stock",
+   "fields": [
+    "item",
+    "location",
+    "quantity",
+    "reason for each adjustment"
+   ],
+   "basis": "task 4525; product stock (packages/db/prisma/schema.prisma:5891; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Collect the deceased from the home or hospital",
+   "duty": "20597"
+  },
+  {
+   "step": "Check the papers against the name band on arrival",
+   "duty": "L-23188",
+   "decision": {
+    "question": "Do the papers and the band agree?",
+    "branches": [
+     "yes: place in the cold room",
+     "no: stop and call the funeral director before anything else is done"
+    ]
+   }
+  },
+  {
+   "step": "List the clothing and valuables",
+   "duty": "L-4499"
+  },
+  {
+   "step": "Prepare the room for what happens next",
+   "duty": "L-4509",
+   "decision": {
+    "question": "Is an autopsy to be done first?",
+    "branches": [
+     "yes: set out instruments and help the pathologist",
+     "no: go on to preparation",
+     "not known: wait until the funeral director confirms"
+    ]
+   }
+  },
+  {
+   "step": "Take extra precautions if the death was from an infectious disease",
+   "duty": "L-4498"
+  },
+  {
+   "step": "Wash and dry the body",
+   "duty": "L-4501"
+  },
+  {
+   "step": "Help the embalmer embalm, dress and casket the deceased",
+   "duty": "20603"
+  },
+  {
+   "step": "Sterilize instruments and dispose of contaminated waste",
+   "duty": "L-2033"
+  },
+  {
+   "step": "Clean and disinfect the preparation room",
+   "duty": "L-23930"
+  }
+ ],
+ "journeyNote": "The order and the cold room step are author judgement.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may order or authorise an autopsy, where one may be done, how a death is certified, rules for infectious deaths, clinical waste, mortuary premises and moving remains overseas were not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20597",
+   "status": "missing",
+   "product": "collecting and driving the deceased is a physical act. A booking around it keeps the time, the place of collection and a staff member (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918), not the handling or the hand-over",
+   "followUp": "Not drafted: a physical act with no record of its own. The vehicle: L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L041 amendment. Who released the deceased and to whom: L002 draft FU-ATLAS-ENGAGEMENT-RECORD, waiting on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE, an owner question. Referenced."
+  },
+  {
+   "duty": "20603",
+   "status": "missing",
+   "product": "embalming, dressing and placing in the casket are physical acts, here done under the embalmer; no page keeps a preparation or embalming record",
+   "followUp": "Not drafted: a physical act with no record of its own. The embalming report and register: L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L106 amendment, waiting on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "20602",
+   "status": "partial",
+   "product": "the maintenance dates only. A maintenance job can be a calendar event with a title and description at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). The body cooler, table or lift can also be listed in Settings > Compliance with a next maintenance date (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:230; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260), which only the owner can save (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431), so the funeral director does that part. Not held: what was done, faults, and cooler temperature readings. The maintenance itself is physical",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; G013 draft FU-ATLAS-EQUIPMENT-MAINT-LOG; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo); temperature readings: L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L027 amendment. Referenced."
+  },
+  {
+   "duty": "4525",
+   "status": "partial",
+   "product": "the stored count only. Equipment and supplies can be stock items per location on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/server/src/modules/marketplace/marketplace.controller.ts:191; packages/db/prisma/schema.prisma:5891). The assistant sees the count at storefront read; the funeral director records an issue or return as an adjustment with a reason at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176). Not held: which funeral an item went out for, who has it and whether it came back. Handing it out is physical",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L004 issue-and-return and L035 item-pool amendments. Referenced."
+  },
+  {
+   "duty": "20605",
+   "status": "partial",
+   "product": "the reminder only. The funeral director, who has crm write, can keep a reminder to chase a signature or an insurer's form as a dated contact task made from Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3322), whose title can then be changed on the contact's Tasks page (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:122), at crm write. The assistant's Staff role has crm read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103) and cannot add it. Not held: the certificate or form, its status or a filed copy; the only file choosers on the contact screens are the contact import (apps/web/src/components/contacts/contact-import.tsx:673) and the card scan (apps/web/src/components/contacts/contact-scan-button.tsx:155). Getting the signature is done in person",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L016 amendment (documents checklist); L011 draft FU-ATLAS-RECORD-FILING; both wait on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE for anything about the deceased. Referenced."
+  },
+  {
+   "duty": "L-4501",
+   "status": "missing",
+   "product": "washing and drying the body is a physical act; no page keeps a record of it",
+   "followUp": "Not drafted: a physical act with no record of its own."
+  },
+  {
+   "duty": "L-4509",
+   "status": "missing",
+   "product": "assisting at an autopsy is physical help to the pathologist, and what is found is a medical or legal record. A visit by the pathologist can be a calendar event with a plain title (apps/server/src/modules/calendar/calendar.controller.ts:450), which is only the time. No page keeps who asked for the examination, who authorised it or what was retained",
+   "followUp": "Not drafted: whether KEYFLOW may hold any record about a deceased person is an owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE); no cause of death or finding is proposed here."
+  },
+  {
+   "duty": "L-4498",
+   "status": "missing",
+   "product": "the precautions for an infectious death, and preparation for transport overseas, are physical procedures; no page warns the people who handle the body",
+   "followUp": "Not drafted: a physical act. A precaution flag on the case: L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L106 amendment, waiting on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. A worker's exposure: L003 draft FU-ATLAS-INCIDENT. Referenced."
+  },
+  {
+   "duty": "L-2033",
+   "status": "missing",
+   "product": "cleaning and sterilising instruments and disposing of contaminated waste are physical acts. A waste contractor's charge can be an expense (apps/server/src/modules/expenses/expenses.controller.ts:169), which is not the disposal",
+   "followUp": "L101 draft FU-ATLAS-INSTRUMENT-SET (which cycle, when); L083 draft FU-ATLAS-WASTE-LOAD-DISPOSAL (what was handed over). Referenced."
+  },
+  {
+   "duty": "L-23930",
+   "status": "missing",
+   "product": "cleaning and disinfecting is physical. A calendar event around it (apps/server/src/modules/calendar/calendar.controller.ts:450) holds no list of items and no record of who cleaned what",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L099 amendment. Referenced."
+  },
+  {
+   "duty": "L-23188",
+   "status": "missing",
+   "product": "checking papers against the name band is an act done at the mortuary, and no page keeps the result: a booking has free notes and no identity check or checked-by field",
+   "followUp": "Point (1) of the L354 amendment of L002 draft FU-ATLAS-ENGAGEMENT-RECORD (who checked which papers, and the tag issued), waiting on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "L-4499",
+   "status": "partial",
+   "product": "the list of clothing and valuables only. It can be typed in the notes of the collection booking at bookings write, which the assistant's Staff role has (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/server/src/modules/bookings/bookings.controller.ts:172; packages/db/prisma/schema.prisma:3917; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). The booking's contact is the family member who arranged it (packages/db/prisma/schema.prisma:3900). Not held: each item as its own line, where it is kept, who it was returned to and when, with a signature. The names of persons embalmed are not counted: which data rule covers a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE)",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY with its L106 amendment (personal effects); L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L106 amendment (embalming register), waiting on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Mortuary assistant (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 20597, 20602, 4499: collections, notes and maintenance dates (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Mortuary assistant (member)",
+   "module": "crm",
+   "access": "read",
+   "why": "the family contact; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Mortuary assistant (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "task 4525: sees stock; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Mortuary assistant (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "task 4525: the Inventory page sits in the Sales menu, which needs revenue read (apps/web/src/lib/nav-config.ts:219; apps/web/src/lib/nav-config.ts:223); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It also shows prices and invoices, which the assistant does not need"
+  },
+  {
+   "role": "Funeral director or owner",
+   "module": "bookings",
+   "access": "write",
+   "why": "collections and services (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Funeral director or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "task 20605: families and reminders (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Funeral director or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "task 4525: stock adjustments (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Funeral director or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "waste contractor, supplies and repairs (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Funeral director or owner",
+   "module": "settings",
+   "access": "write",
+   "why": "task 20602: the equipment list, which only the owner can save (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and levels are author judgement, not an O*NET or product fact.",
+ "approvals": [
+  {
+   "decision": "Release the deceased to a family, another funeral home or a crematorium",
+   "approverRole": "Funeral director",
+   "moneyLimit": null,
+   "product": "none of the nine approval types is this one (apps/server/src/modules/approvals/approval-request.service.ts:25)"
+  },
+  {
+   "decision": "Allow an autopsy on the premises",
+   "approverRole": "Funeral director, once the authority to do it has been seen",
+   "moneyLimit": null,
+   "product": "none of the nine approval types is this one (apps/server/src/modules/approvals/approval-request.service.ts:25); who may give that authority is unverified"
+  },
+  {
+   "decision": "Return valuables to a named person",
+   "approverRole": "Funeral director",
+   "moneyLimit": null,
+   "product": "no record of items returned; a General request could be typed (apps/web/src/app/app/approvals/page.tsx:410), tied to no booking"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "booking.created is emitted (apps/server/src/modules/bookings/bookings.service.ts:1953) and forwarded (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). Ownership is author judgement. No event marks a body received, moved or released.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or certification of mortuary staff or mortuaries in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (20602, 4525, 20605, L-4499); 8 missing (20597, 20603, L-4501, L-4509, L-4498, L-2033, L-23930, L-23188). Rating rule (LC-D64): partial only where a reachable page does part of the duty or keeps its own record; physical and checking acts are missing. Difference from the anchor: 39-4021.00 (L049r2) rates 20597 partial on a removal booking; here it is missing, because the later certified dossiers rate the same act missing (39-4011.00 L106c3 task 20257, 39-4012.00 L354r2 task 23191, 31-1132.00 L249 task 19365) and a booking does not do it. 20602, 4525 and 20605 keep the anchor's rating; the anchor sets 20603 aside as physical work and does not rate it. L-23930, L-4498 and L-4499 match 39-4011.00 (L106c3) and L-23188 matches the Crematorium operator dossier. L-4501, L-4509 and L-2033 have no certified lean rating of the same task (31-9092.00 is certified in the depth format, ledger CL-ADMIT-20261211-A011-r1, which was not opened). L-4499 is partial for clothing and valuables, although the Crematorium operator dossier counts no record about a person: the list is of property, and the part naming persons is not counted. A reviewer may prefer missing. No new follow-up is drafted for this label.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:37:32Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

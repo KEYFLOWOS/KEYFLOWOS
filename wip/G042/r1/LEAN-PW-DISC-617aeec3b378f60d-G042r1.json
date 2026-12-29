@@ -1,0 +1,559 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G042r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G042",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-617aeec3b378f60d",
+ "title": "Mortgage adviser",
+ "globalLabel": {
+  "id": "PW-DISC-617aeec3b378f60d",
+  "title": "Mortgage adviser",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1628"
+ },
+ "relevance": {
+  "tier": "A",
+  "score": 68.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1195"
+ },
+ "anchorOnetCodes": [
+  "13-2072.00"
+ ],
+ "anchorNote": "O*NET 31.0 lists \"Mortgage Advisor\" (13-2071.00, job_titles.csv:3990): this title, spelled \"Advisor\", under Credit Counselors and not under the anchor. Also there: \"Mortgage Counselor\" (13-2071.00, job_titles.csv:3991), \"Mortgage Loan Counselor\" (13-2071.00, job_titles.csv:3992) and \"Loan Advisor\" (13-2071.00, job_titles.csv:3988). 13-2071.00 is certified (LEAN-13-2071.00-L098c1). Close titles in the anchor: \"Mortgage Broker\" (13-2072.00, job_titles.csv:4048), \"Mortgage Consultant\" (13-2072.00, job_titles.csv:4050), \"Loan Adviser\" (13-2072.00, job_titles.csv:4030), \"Home Lending Advisor\" (13-2072.00, job_titles.csv:4026) and \"Mortgage Loan Originator\" (13-2072.00, job_titles.csv:4053); \"Mortgage Broker\" (43-4131.00, job_titles.csv:24628) is also filed under 43-4131.00. For the queue owner: by title the label would be an alias of 13-2071.00. By work it is not: that code is mainly about managing debt, and this job finds and arranges a new mortgage. The queue anchor is kept and the choice is not made here.",
+ "derivedFrom": "New dossier. Compared with the certified 13-2072.00 (L053c2), 13-2071.00 (L098c1), 43-4131.00 (L014r2) and 41-9022.00 (L008c1). Every product cite was read again on the commit named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. 13-2072.00 is task_statements.csv:2096-2125; tasks 21635 to 21647 have no type and no ratings, so those are null on 21638 and 21639.",
+  "product": "KEYFLOWOS main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built. The product was read, not run.",
+  "web": "No web page was used; one public careers page on this job was tried and the network refused it."
+ },
+ "scopeStatement": "Reading chosen: an independent adviser or broker, not a lender's employee. Rated for an adviser who owns or works in a small firm in Trinidad and Tobago, acts for the borrower, compares several lenders and arranges the mortgage; the lender decides and lends. The adviser is paid a fee by the client, a commission by the lender, or both. This frame is author judgement and unverified. An adviser employed by a bank would sell that bank's own mortgages and is already described by the certified 13-2072.00 dossier. KEYFLOW has no mortgage, lender or application record; its fit today is the firm's own client contacts, meetings and invoices. Holding clients' finances, and serving regulated financial firms at all, are open owner questions (L009 draft FU-ATLAS-CLIENT-PORTFOLIO, L014 draft FU-ATLAS-LOAN-ACCOUNT), and v1 is aimed at service businesses (D-263, docs/reconstruction/BUILD-MAP-001.md:1270).",
+ "coreDuties": [
+  {
+   "id": "3408",
+   "duty": "Meet with applicants to obtain information for loan applications and to answer questions about the process.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:2096",
+    "task_ratings.csv:17739"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3409",
+   "duty": "Analyze applicants' financial status, credit, and property evaluations to determine feasibility of granting loans.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:2097",
+    "task_ratings.csv:17748"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3410",
+   "duty": "Explain to customers the different types of loans and credit options that are available, as well as the terms of those services.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:2099",
+    "task_ratings.csv:17766"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3411",
+   "duty": "Obtain and compile copies of loan applicants' credit histories, corporate financial statements, and other financial information.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:2103",
+    "task_ratings.csv:17802"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3412",
+   "duty": "Review and update credit and loan files.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:2102",
+    "task_ratings.csv:17793"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3414",
+   "duty": "Compute payment schedules.",
+   "taskType": "Core",
+   "importance": 3.57,
+   "rows": [
+    "task_statements.csv:2109",
+    "task_ratings.csv:17856"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3418",
+   "duty": "Work with clients to identify their financial goals and to find ways of reaching those goals.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:2104",
+    "task_ratings.csv:17811"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3417",
+   "duty": "Handle customer complaints and take appropriate action to resolve them.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:2105",
+    "task_ratings.csv:17820"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "3425",
+   "duty": "Analyze potential loan markets and develop referral networks to locate prospects for loans.",
+   "taskType": "Core",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:2108",
+    "task_ratings.csv:17847"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "21638",
+   "duty": "Confer with underwriters to resolve mortgage application problems.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:2116"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "21639",
+   "duty": "Contact applicants or creditors to resolve questions about applications or to assist with completion of paperwork.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:2117"
+   ],
+   "anchor": "13-2072.00"
+  },
+  {
+   "id": "L-2459",
+   "duty": "Evaluate mortgage options to help clients obtain financing at the best prevailing rates and terms.",
+   "taskType": "Core",
+   "importance": 3.69,
+   "rows": [
+    "task_statements.csv:12369",
+    "task_ratings.csv:108189"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9022.00 Real Estate Sales Agents, task 2459, statement copied exactly (task_statements.csv:12369). Comparing several lenders for the client. An employee of one lender does not do this; the anchor states no comparison between lenders."
+  },
+  {
+   "id": "L-11305",
+   "duty": "Submit loan applications with recommendation for underwriting approval.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:12836",
+    "task_ratings.csv:112347"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4131.00 Loan Interviewers and Clerks, task 11305, statement copied exactly (task_statements.csv:12836). Placing the case with an outside lender, with the adviser's case for approval. The anchor hands applications to the lender's own analysts (task 3416)."
+  },
+  {
+   "id": "L-11306",
+   "duty": "Order property insurance or mortgage insurance policies to ensure protection against loss on mortgaged property.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:12842",
+    "task_ratings.csv:112401"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4131.00 Loan Interviewers and Clerks, task 11306, statement copied exactly (task_statements.csv:12842). Arranging the insurance the lender asks for. That advisers do this as well as the lender's clerks is author judgement."
+  },
+  {
+   "id": "L-18950",
+   "duty": "Create action plans to assist clients in obtaining permanent housing via rent or mortgage programs.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:2091",
+    "task_ratings.csv:17694"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2071.00 Credit Counselors, task 18950, statement copied exactly (task_statements.csv:2091). Planning the steps to a first home, for a client who is not ready to apply. It comes from the code that lists \"Mortgage Advisor\"; the anchor states no such plan. The renting part of the statement does not apply."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 30 tasks of 13-2072.00. Left out because the lender does them: approving loans (3407), sending applications to its credit analysts (3416), checking agreements against its policy (3413), marketing bank products (3421), supervising loan staff, delinquent accounts and credit policy (3422, 3426, 3423, 21636, 21640, 21644, 21646, 21647). Left out as student aid or debt advice: 21635, 21637, 21641, 21642, 21643, 21645. 3415 (keeping up with new loans) matters to an adviser but is personal learning with no record; the certified anchor sets it aside too. Label-specific: 4 tasks of three other codes. Invoicing the client's fee and the lender's commission is real work here, but no O*NET task read for this dossier states it, so it is in records and not rated.",
+ "tools": [
+  {
+   "category": "Financial analysis software",
+   "example": "Calyx Point",
+   "row": "software_skills.csv:5832"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "The Mortgage Office Loan Origination",
+   "row": "software_skills.csv:5908"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Click1003 Online Mortgage Application",
+   "row": "software_skills.csv:5836"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Amortization loan software",
+   "row": "software_skills.csv:5828"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:5886"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:5889"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Zoom",
+   "row": "software_skills.csv:5914"
+  }
+ ],
+ "toolsNote": "7 of the 88 software rows of 13-2072.00 (software_skills.csv:5827-5914). The mortgage programs are United States products; which ones are used in Trinidad and Tobago is unverified.",
+ "records": [
+  {
+   "name": "Client",
+   "fields": [
+    "name, phone and email",
+    "who referred them",
+    "notes of meetings",
+    "follow-up date"
+   ],
+   "basis": "tasks 3408, 3412, 3425; product Contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:635)"
+  },
+  {
+   "name": "Meeting",
+   "fields": [
+    "client",
+    "date and time",
+    "adviser",
+    "place",
+    "status"
+   ],
+   "basis": "task 3408; product Booking (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "name": "Lender options (not held)",
+   "fields": [
+    "lender",
+    "amount and term",
+    "rate and how long it is fixed",
+    "fees and penalties",
+    "date checked"
+   ],
+   "basis": "task 2459; fields are author judgement"
+  },
+  {
+   "name": "Mortgage application (not held)",
+   "fields": [
+    "lender",
+    "amount asked for",
+    "date sent",
+    "documents outstanding",
+    "answer and date",
+    "date the offer ends"
+   ],
+   "basis": "tasks 11305, 21639; fields are author judgement"
+  },
+  {
+   "name": "Advice given (not held as a record)",
+   "fields": [
+    "what the client needs",
+    "what was recommended and why",
+    "date",
+    "client told"
+   ],
+   "basis": "tasks 3418, 2459; a dated note can hold the text; whether a written record is required is unverified"
+  },
+  {
+   "name": "Adviser's invoice",
+   "fields": [
+    "client or lender billed",
+    "fee or commission",
+    "due date",
+    "paid date"
+   ],
+   "basis": "author judgement, no O*NET task cited; product Invoice (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Record the client and who referred them",
+   "duty": "3425"
+  },
+  {
+   "step": "Meet the client and take the details",
+   "duty": "3408"
+  },
+  {
+   "step": "Work out what the client can afford",
+   "duty": "3409",
+   "decision": {
+    "question": "Is the client ready to apply?",
+    "branches": [
+     "yes: compare lenders",
+     "not yet: agree a plan of steps and a date to meet again",
+     "no lender is likely to agree: say so and explain why"
+    ]
+   }
+  },
+  {
+   "step": "Agree a plan with a client who is not ready",
+   "duty": "L-18950"
+  },
+  {
+   "step": "Compare lenders and recommend a mortgage",
+   "duty": "L-2459"
+  },
+  {
+   "step": "Explain the terms and the monthly payments",
+   "duty": "3410"
+  },
+  {
+   "step": "Collect the papers the lender wants",
+   "duty": "3411"
+  },
+  {
+   "step": "Send the application to the lender",
+   "duty": "L-11305",
+   "decision": {
+    "question": "What does the lender answer?",
+    "branches": [
+     "approved: go through the offer with the client",
+     "more information wanted: chase the client",
+     "declined: try another lender or stop"
+    ]
+   }
+  },
+  {
+   "step": "Settle questions with the lender's underwriter",
+   "duty": "21638"
+  },
+  {
+   "step": "Arrange the insurance the lender asks for",
+   "duty": "L-11306"
+  }
+ ],
+ "journeyNote": "The order is author judgement. Completing the purchase is done by the attorneys and the lender and is not shown.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether mortgage advisers or brokers must be licensed or registered, how fees and commission must be disclosed, rules on credit checks, client money, advice records and data protection were not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "3408",
+   "status": "missing",
+   "product": "meeting the client to take details and answer questions is a spoken act. Around it, the meeting is a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) and the client a contact (apps/server/src/modules/crm/crm.controller.ts:617); neither does the interview",
+   "followUp": "Not drafted: a spoken act. A dated set of answers per meeting: L019 draft FU-ATLAS-QUESTIONNAIRE. Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT. Referenced."
+  },
+  {
+   "duty": "3409",
+   "status": "missing",
+   "product": "working out what the client can afford and whether a lender is likely to agree is analysis. Income and debts can be typed in the business's own contact fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), which keep one value per field (packages/db/prisma/schema.prisma:2746) and calculate nothing",
+   "followUp": "Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT. Referenced."
+  },
+  {
+   "duty": "3410",
+   "status": "missing",
+   "product": "explaining kinds of mortgage and their terms is a spoken act, and no page holds a mortgage product, rate or term to explain",
+   "followUp": "draft FU-ATLAS-LENDER-OPTIONS-LIST (followups-G042.json) would hold the terms being explained. Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT."
+  },
+  {
+   "duty": "3411",
+   "status": "missing",
+   "product": "no page fetches a credit history, and papers the client gives cannot be kept on the contact: the only file choosers on the contact screens are the contact import (apps/web/src/components/contacts/contact-import.tsx:673) and the card scan (apps/web/src/components/contacts/contact-scan-button.tsx:155). An email can ask for them, which is not obtaining or compiling them",
+   "followUp": "Documents outstanding by name: G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK. Filed copies: L011 draft FU-ATLAS-RECORD-FILING. Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT. Referenced."
+  },
+  {
+   "duty": "3412",
+   "status": "partial",
+   "product": "the client's contact record only. It is reviewed and updated at crm write, with dated notes (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and the business's own fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861). Not held: a mortgage case with lender, amount, status and dates; a history of earlier figures; any document",
+   "followUp": "G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK; L011 draft FU-ATLAS-RECORD-FILING. Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT. Referenced."
+  },
+  {
+   "duty": "3414",
+   "status": "missing",
+   "product": "no page works out monthly payments from an amount, rate and term. A search of the web app, server, shared package and schema for mortgag, lender, amortis, amortiz, credit bureau and underwriter finds nothing; the loan account in the seeded books is money the business itself owes (apps/server/src/modules/finance/chart-of-accounts-seeder.service.ts:73)",
+   "followUp": "Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT. Referenced."
+  },
+  {
+   "duty": "3418",
+   "status": "missing",
+   "product": "talking through what the client wants and how to get there is conferring; a note (apps/server/src/modules/crm/crm.controller.ts:1056) records it and does no part of it",
+   "followUp": "L009 draft FU-ATLAS-CLIENT-PORTFOLIO (dated financial profile), an owner question first. Referenced."
+  },
+  {
+   "duty": "3417",
+   "status": "partial",
+   "product": "a complaint can be kept as a dated note (apps/server/src/modules/crm/crm.controller.ts:1056) or a contact task (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64) at crm write, and the adviser's own fee returned as a refund at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/web/src/lib/client/expenses-ai-chat.ts:424). Not held: a complaint with a status, action and outcome; Helpdesk is hidden in v1 (packages/shared/src/v1-modules.ts:189). Deciding what is fair is judgement",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG. Referenced."
+  },
+  {
+   "duty": "3425",
+   "status": "partial",
+   "product": "the referral network only. Estate agents, attorneys and developers are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with a relationship type such as Partner or Referral Source (apps/web/src/components/contacts/contact-form.tsx:598; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:11), and a client's contact can name who sent them in Referred By (apps/web/src/components/contacts/contact-form.tsx:635). Not held: how many clients each partner sent or what is owed to them; Referrals are hidden in v1 (packages/shared/src/v1-modules.ts:461). Analysing the market has no page",
+   "followUp": "Referral links return with Referrals and the Contact network by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159); not drafted."
+  },
+  {
+   "duty": "21638",
+   "status": "missing",
+   "product": "conferring with a lender's underwriter to settle a problem is a conversation; the lender can be a contact and the outcome a note (apps/server/src/modules/crm/crm.controller.ts:1056), which is around it",
+   "followUp": "Not drafted: a spoken act. The status of the case: G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK. Referenced."
+  },
+  {
+   "duty": "21639",
+   "status": "partial",
+   "product": "the contacting and the reminder. The adviser can write to a client or lender with an email in the Gmail window at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), opened on a contact from the second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), and keep a reminder as a dated contact task made from Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3322), whose title can then be changed on the contact's Tasks page (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:122), at crm write. Not held: a list of what is still missing from the application. No v1 page shows the reply that comes in. Helping to fill in the form is done with the client",
+   "followUp": "Documents outstanding by name: G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK. Calls and replies on the contact: L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "L-2459",
+   "status": "missing",
+   "product": "comparing lenders' mortgages and judging which suits the client is analysis and advice; no page lists lenders with their rate, term and fees side by side",
+   "followUp": "draft FU-ATLAS-LENDER-OPTIONS-LIST (followups-G042.json), new. Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT."
+  },
+  {
+   "duty": "L-11305",
+   "status": "missing",
+   "product": "sending the application with a recommendation is done on the lender's own form or site. No page holds an application, the lender it went to or the answer, and the Gmail window sends no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117)",
+   "followUp": "G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK (tracking only: KEYFLOW does not lend, score or submit). Whether KEYFLOW serves regulated financial firms, and may hold a client's finances, is an owner question first: L009 draft FU-ATLAS-CLIENT-PORTFOLIO and L014 draft FU-ATLAS-LOAN-ACCOUNT. Referenced."
+  },
+  {
+   "duty": "L-11306",
+   "status": "missing",
+   "product": "arranging property or mortgage insurance is done with the insurer; no page holds a client's policy, insurer or expiry date",
+   "followUp": "L014 draft FU-ATLAS-LOAN-ACCOUNT names the insurance of a mortgaged property; an owner question first. Referenced."
+  },
+  {
+   "duty": "L-18950",
+   "status": "partial",
+   "product": "the steps as separate reminders. Each step can be a contact task at crm write, added by title (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64) or as a dated contact task made from Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3322), whose title can then be changed on the contact's Tasks page (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:122), at crm write; the goal can be a note (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: one plan with the goal, the amount to save, steps in order and progress. Working out the plan is advice",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION and the L098 amendment of L009 draft FU-ATLAS-CLIENT-PORTFOLIO (an action plan with steps). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Mortgage adviser (owner of a small firm)",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 3412, 3417, 3425, 21639, 18950: clients, partners, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Mortgage adviser (owner of a small firm)",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 3408: meetings (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Mortgage adviser (owner of a small firm)",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 21639, 3417: emails and refunds, and the firm's invoices (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Mortgage adviser (owner of a small firm)",
+   "module": "expenses",
+   "access": "write",
+   "why": "the firm's own costs (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Mortgage adviser (owner of a small firm)",
+   "module": "settings",
+   "access": "write",
+   "why": "task 3412: the business's own contact fields are set up under Settings > Custom Fields (apps/web/src/app/app/settings/layout.tsx:28)"
+  },
+  {
+   "role": "Mortgage adviser (employed member)",
+   "module": "crm",
+   "access": "write",
+   "why": "as the owner, for their own clients; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a per-member change"
+  },
+  {
+   "role": "Mortgage adviser (employed member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 3408; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Mortgage adviser (employed member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 21639: sending email needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), which also opens invoices and refunds; without it the owner sends the email (filed as FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874)"
+  },
+  {
+   "role": "Administrator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "books meetings; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Administrator (member)",
+   "module": "crm",
+   "access": "read",
+   "why": "client contact details; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and levels are author judgement. Whether staff other than the adviser may see a client's finances is unverified.",
+ "approvals": [
+  {
+   "decision": "Grant the mortgage",
+   "approverRole": "The lender (outside the business)",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW, and none is proposed"
+  },
+  {
+   "decision": "Send an application to a lender",
+   "approverRole": "The client",
+   "moneyLimit": null,
+   "product": "none of the nine approval types is this one (apps/server/src/modules/approvals/approval-request.service.ts:25), and approvers are members of the business"
+  },
+  {
+   "decision": "Refund or waive the adviser's fee",
+   "approverRole": "Owner of the firm",
+   "moneyLimit": null,
+   "product": "a refund needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233); a Refund request can be filed on the Approvals page (apps/web/src/app/app/approvals/page.tsx:414)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "contact.",
+  "booking."
+ ],
+ "ownedEventsNote": "contact.created (apps/server/src/modules/crm/crm.service.ts:1005) and booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) are emitted and forwarded (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:31; apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). Ownership is author judgement. No event marks an application sent or answered.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of mortgage advisers or brokers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (3412, 3417, 3425, 21639, L-18950); 10 missing (3408, 3409, 3410, 3411, 3414, 3418, 21638, L-2459, L-11305, L-11306). Rating rule (LC-D64): partial only where a reachable page does part of the duty or keeps its own record; advising, analysing and conferring are missing. The nine tasks also rated in the certified 13-2072.00 (L053c2) have the same status here; it does not rate 21638 or 21639. Two texts differ from it: 3425 now names the Referred By field on the contact, and 21639 names a contact link that opens the Gmail window. L-11305 and L-11306 match 43-4131.00 (L014r2) and L-18950 matches 13-2071.00 (L098c1). L-2459 has no certified rating: 41-9022.00 (L008c1) does not rate it. Four anchor rows are not carried because the setting is a broker, not a lender: 3407, 3416, 3413 and 3421. One follow-up is drafted (followups-G042.json).",
+ "timing": {
+  "builtUtc": "2026-12-29T12:37:32Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

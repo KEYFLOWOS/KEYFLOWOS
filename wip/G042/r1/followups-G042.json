@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G042",
+ "rows": [
+  {
+   "id": "FU-ATLAS-LENDER-OPTIONS-LIST",
+   "title": "Comparing outside lenders for a client: no reachable v1 page lists several lenders' offers for one contact with amount, rate, term, fees and the date checked; today it can only be typed in a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "lane": "both",
+   "size": "S",
+   "priority": "P3",
+   "source": "G042 lean global-label dossier (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G042 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-617aeec3b378f60d (Mortgage adviser) rows L-2459, 3410",
+   "note": "Owner question first: whether KEYFLOW serves regulated financial firms (L009 draft FU-ATLAS-CLIENT-PORTFOLIO, L014 draft FU-ATLAS-LOAN-ACCOUNT). If yes, build it with G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK, which tracks one application to one lender and does not list alternatives. Typed by the adviser: KEYFLOW fetches no rates, scores nobody and recommends nothing. The full text of L009 and L014 was not opened here, only the summaries in certified dossiers, so check them first",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
