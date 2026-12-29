@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6484d8a183774d61-G059r1.json",
+  "sha256": "624a865fe73be82ddb13e7cca604c0b16b592827974ebb80bdce0105de92af42"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 51-6052.00, 39-3092.00 and 27-1022.00 (sha256 as certified): the four anchor rows rated there, L-9629 and L-13022 have the same status; L-9621 differs (next note). 12194, 12176, L-9625, L-9632 and L-9623 are not rated there and are hand work, discussion, research or judgement, so missing is right. The selection note accounts for all 22 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-9621 (missing; the certified 39-3092.00 row is partial) weighed as the author asked. Missing is acceptable. The certified row rests only on the bill of a tailor to whom the wardrobe sends the work. For this title the duty is building the costume, the nearest certified row for making, 12184 of 51-6052.00, is missing, and the row still names the bill for work sent out as context. It is a close call, because the O*NET statement also names sending work out; a later author who meets the task in a title that mostly sends work out should rate it partial.",
+   "fix": "None needed; the reason is in the row."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question. I confirm that O*NET lists Costume Seamstress, Technician, Cutter and Draper under 39-3092.00 and no title Costume Maker. I agree that the label is not a plain alias of that code, whose other tasks are mostly dressing performers and keeping stock. This is the queue's own reason (CL-GLOBAL-TITLES-D69-r5.json, R4_AUTHOR_RECHECK). The split from the carnival titles is clear and marked as author judgement.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "12190: setting up the measurement fields needs crm write and the Settings menu, and roleAccess gives the maker both, so the row holds for a maker working alone or under an owner. No licence, flame rule or body is claimed.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:45:42Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-483b6b6354b3da50-G059r1.json",
+  "sha256": "f7ec03b4ede99852a2195550cb2d5f3b8221edbaae6e4b3d4feb257064cfff2c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 11 duty rows and 9 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 15-1299.09, 15-1255.00 and 13-1161.01 (sha256 as certified): L-16155, L-21689, L-21707 and L-21702 have the same status, and 13-1161.01 does not rate 16177, as the dossier says. 11-2021.00 has no lean dossier; 958, 950 and 957 have the status of the recorded Retail category manager (G037r1), and 952, 963 and 956 are missing as evaluation, research and conferring, which is right. The selection note accounts for all 20 anchor tasks. Every server route counted in a partial row has a caller; GET gmail/threads has none, and the dossier says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-21707 (partial; its O*NET words are about web site specifications) weighed as the author asked. Partial is right: a written specification is text the generator can draft (LC-D64), the certified 15-1255.00 rates it partial, and the row says the catalogue has no requirements type. The source line states how the wording differs.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-16177 missing: accepted. The deciding is the duty, and the written text is counted once, in L-21707.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question. I confirm O*NET lists the exact title Product Manager under 11-2021.00 (job_titles.csv:261) and under 27-1021.00 (job_titles.csv:14316). For the software reading the dossier chose, the label is not a plain alias of 11-2021.00, because no task there names requirements, priorities or specifications. For packaged goods it would be. The queue called the title ambiguous (CL-GLOBAL-TITLES-D69-r5.json, R2_AUTHOR_RECHECK), and the dossier states its reading and the others first.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "I repeated the search for user story, product backlog, product roadmap, release plan, acceptance criteria, feature request, survey and questionnaire: nothing found. I also confirm that the product cost form cannot save (POST in apps/web/src/lib/api/product-cost.ts:49, PATCH in commerce.controller.ts:525).",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:45:42Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-78e46446099219c9-G057r1.json",
+  "sha256": "65899985a0eb1e2b3f78e25b4d1d39bcf3676b3cded8096da2166dfcbc7e56dd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 19 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 11-3051.00, 51-1011.00 and 53-1042.01 (sha256 as certified): all six anchor rows they rate and all twelve label rows have the same status. 21334 is not rated there and is directing, so missing is right. The selection note accounts for all 21 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-8454 and L-20155 (partial on free text in calendar events) weighed as the author asked. Partial is right: a roster and an attendance record are records, the certified 51-1011.00 rates both partial, and L-8454 also rests on a booking that names a staff member and refuses a clash. I confirm that the booking form does not require a customer (booking-form.tsx:245).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-17908 (partial on invoicing done by the office) weighed as the author asked. Partial is right: the certified 53-1042.01 rates the task partial on the invoice and receipt, the row and roleAccess both say the office raises them, and bills of lading and weight tickets are listed as not held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question. I confirm O*NET lists Recycling Supervisor under 53-1042.01 (job_titles.csv:50057), which is certified. In my judgement that code is a closer start than the anchor, but the label is not a plain alias of it: roster, attendance, floor safety, crew complaints and requisitions come from 51-1011.00, and that code's collection-route, public education and grant tasks do not fit a plant floor. The dossier treats the title as first-line supervision, which answers the queue's reason (level mismatch). The anchor is as the queue gave it.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "Draft FU-ATLAS-REORDER-LEVEL-FORM: confirmed by reading. The page's add-stock step sends no reorder level (apps/web/src/app/app/inventory/page.tsx:163), and in apps/web/src I found places that show or filter by the level and none that sets it, apart from the spreadsheet import.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:45:42Z"
+}

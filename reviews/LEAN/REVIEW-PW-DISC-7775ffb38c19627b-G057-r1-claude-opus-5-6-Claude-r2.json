@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7775ffb38c19627b-G057r1.json",
+  "sha256": "7766d1a443ecb8778d3bb9143a99e4d8b27b6745b55afd227939e7bc813b2456"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 20 duty rows and 8 tool rows to the pinned CSVs (importance is null where O*NET gives none); every path:line cite resolves on main 9b154444. I opened the certified 11-3051.00, 11-9161.00, 53-5021.00, 11-3051.03 and 51-8011.00 (sha256 as certified): all nine anchor rows they rate and all nine label rows have the same status. 21332 and 21334 are not rated there; both are inspecting or directing, so missing is right. The selection note accounts for all 21 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-23819 and L-23829 (partial on free text in calendar events) weighed as the author asked. Partial is right: keeping a log and setting shifts are record and schedule duties, the certified 53-5021.00 rates both partial, and the rows say what is not held (entries that cannot be changed, a count of persons on board, a bunk per person).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21333 partial beside L-7254 missing: accepted. The first names a procedure to be developed, which the generator can draft; the second is the planning of a response, missing in the certified 11-9161.00 too.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The dossier answers the queue's reason (overall command, safety case, emergency response; CL-GLOBAL-TITLES-D69-r5.json, R1_AUTHOR_PROPOSED) with nine rows of its own. It says KEYFLOW is not an emergency system and that an approval request is not a permit to work, and it names no law, certificate or body. I repeated its search for muster, persons on board, safety case, permit to work, evacuation, offshore, lifeboat and helideck: nothing found.",
+   "fix": "None; keep these statements."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:45:42Z"
+}
