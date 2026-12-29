@@ -1,0 +1,565 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G025r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G025",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-748eb7782fdd31cf",
+ "title": "AI infrastructure engineer",
+ "globalLabel": {
+  "id": "PW-DISC-748eb7782fdd31cf",
+  "title": "AI infrastructure engineer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2496 (canonicalCandidate 15-1244.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1244.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 43.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1290"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 15-1244.00 (L216c1) and, for the label-specific duties, 15-1299.08 (L205c1), 15-1241.00 (L340r2) and 15-1252.00 (L234r2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 20 tasks of 15-1244.00 are task_statements.csv:2430-2449 (occupation_data.csv:122). O*NET has no job title \"AI infrastructure engineer\"; the nearest are Cloud Infrastructure Engineer (job_titles.csv:5448) and Machine Learning Engineer (job_titles.csv:5461), both under 15-1299.08 (occupation_data.csv:137).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Web search returned job postings and guides for this title, but the session's network settings did not allow the pages, so none was opened and none is used as a source."
+ },
+ "scopeStatement": "Rated for an engineer at a small AI services company in Trinidad and Tobago that trains and serves models for clients on its own few GPU servers and on rented cloud accelerators. The engineer designs and builds the cluster and the platform on it, keeps it running, and writes it down; the model developers are other people. KEYFLOW is the company's office system and never touches the cluster. This frame is author judgement (UNVERIFIED). No O*NET task used here names a GPU, an accelerator or a model: that reading of each task is author judgement about the title, stated in the task's source note.",
+ "coreDuties": [
+  {
+   "id": "1322",
+   "duty": "Design, configure, and test computer hardware, networking software and operating system software.",
+   "taskType": "Core",
+   "importance": 3.48,
+   "rows": [
+    "task_statements.csv:2439",
+    "task_ratings.csv:20709"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1318",
+   "duty": "Maintain and administer computer networks and related computing environments, including computer hardware, systems software, applications software, and all configurations.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:2433",
+    "task_ratings.csv:20655"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "15205",
+   "duty": "Diagnose, troubleshoot, and resolve hardware, software, or other network and system problems, and replace defective components when necessary.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:2432",
+    "task_ratings.csv:20646"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1325",
+   "duty": "Monitor network performance to determine whether adjustments are needed and where changes will be needed in the future.",
+   "taskType": "Core",
+   "importance": 3.57,
+   "rows": [
+    "task_statements.csv:2438",
+    "task_ratings.csv:20700"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1323",
+   "duty": "Recommend changes to improve systems and network configurations, and determine hardware or software requirements related to such changes.",
+   "taskType": "Core",
+   "importance": 3.32,
+   "rows": [
+    "task_statements.csv:2442",
+    "task_ratings.csv:20736"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1319",
+   "duty": "Plan, coordinate, and implement network security measures to protect data, software, and hardware.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:2430",
+    "task_ratings.csv:20628"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1330",
+   "duty": "Maintain logs related to network functions, as well as maintenance and repair records.",
+   "taskType": "Core",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:2437",
+    "task_ratings.csv:20691"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1333",
+   "duty": "Coordinate with vendors and with company personnel to facilitate purchases.",
+   "taskType": "Core",
+   "importance": 3.32,
+   "rows": [
+    "task_statements.csv:2443",
+    "task_ratings.csv:20745"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "L-14682",
+   "duty": "Develop system engineering, software engineering, system integration, or distributed system architectures.",
+   "taskType": "Core",
+   "importance": 3.59,
+   "rows": [
+    "task_statements.csv:2782",
+    "task_ratings.csv:23751"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.08 Computer Systems Engineers/Architects, task 14682, statement copied exactly (task_statements.csv:2782; importance and type are that occupation's). For this title: the architecture of a cluster that spreads training and serving over many accelerators. The anchor states designing and configuring hardware and system software (task 1322), not a distributed system architecture."
+  },
+  {
+   "id": "L-18962",
+   "duty": "Design, build, or operate equipment configuration prototypes, including network hardware, software, servers, or server operation systems.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:2320",
+    "task_ratings.csv:19638"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1241.00 Computer Network Architects, task 18962, statement copied exactly (task_statements.csv:2320; importance and type are that occupation's). For this title: a trial node or small rack built to prove a configuration before more is bought. The anchor states no prototypes."
+  },
+  {
+   "id": "L-14669",
+   "duty": "Verify stability, interoperability, portability, security, or scalability of system architecture.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:2771",
+    "task_ratings.csv:23652"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.08 Computer Systems Engineers/Architects, task 14669, statement copied exactly (task_statements.csv:2771; importance and type are that occupation's). For this title: proving that the cluster stays stable and scales as nodes are added. The anchor states no check of an architecture."
+  },
+  {
+   "id": "L-14688",
+   "duty": "Complete models and simulations, using manual or automated tools, to analyze or predict system performance under different operating conditions.",
+   "taskType": "Core",
+   "importance": 3.25,
+   "rows": [
+    "task_statements.csv:2788",
+    "task_ratings.csv:23805"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.08 Computer Systems Engineers/Architects, task 14688, statement copied exactly (task_statements.csv:2788; importance and type are that occupation's). For this title: estimating how long a training job or how many requests a design will carry. The anchor states no modelling or simulation."
+  },
+  {
+   "id": "L-21667",
+   "duty": "Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design.",
+   "taskType": "Core",
+   "importance": 3.56,
+   "rows": [
+    "task_statements.csv:2474",
+    "task_ratings.csv:21024"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1252.00 Software Developers, task 21667, statement copied exactly (task_statements.csv:2474; importance and type are that occupation's). For this title: the software of the machine learning platform, such as job submission, scheduling and model serving. The anchor states installing and maintaining software, not developing it."
+  },
+  {
+   "id": "L-14670",
+   "duty": "Collaborate with engineers or software developers to select appropriate design solutions or ensure the compatibility of system components.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:2774",
+    "task_ratings.csv:23679"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.08 Computer Systems Engineers/Architects, task 14670, statement copied exactly (task_statements.csv:2774; importance and type are that occupation's). For this title: working with the model developers on what the platform must support. The anchor states conferring with network users about problems (task 1324), not joint design."
+  },
+  {
+   "id": "L-14668",
+   "duty": "Document design specifications, installation instructions, and other system-related information.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:2777",
+    "task_ratings.csv:23706"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.08 Computer Systems Engineers/Architects, task 14668, statement copied exactly (task_statements.csv:2777; importance and type are that occupation's). Design specifications and installation instructions as documents. The anchor states logs and repair records (task 1330), not specifications."
+  },
+  {
+   "id": "L-18973",
+   "duty": "Develop procedures to track, project, or report network availability, reliability, capacity, or utilization.",
+   "taskType": "Core",
+   "importance": 3.28,
+   "rows": [
+    "task_statements.csv:2335",
+    "task_ratings.csv:19773"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1241.00 Computer Network Architects, task 18973, statement copied exactly (task_statements.csv:2335; importance and type are that occupation's). For this title: written methods for tracking accelerator use, availability and capacity. The anchor states monitoring (task 1325), not developing the procedures."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 8 of the 20 tasks of 15-1244.00: design and configuration, upkeep, troubleshooting, performance, recommendations, security, logs and purchases. Left out as office or user support that another person does: 15206 (email and virus protection), 1324 (conferring with network users), 1326 (training users), 15208 (voice services) and 1327 (loading tapes and paper). Left out as covered by a closer task: 1320 (master consoles; see 1325), 1329 (equipment performance records; see 1325 and 1323) and 1328 (gathering customer needs; see L-14670). Left out as administration of existing systems, which is the anchor's job: 1317 (backups), 1321 (routine startup and shutdown), 1332 (parts inventory) and 15207 (following new technology). These choices are author judgement. Label-specific: five tasks of 15-1299.08, two of 15-1241.00 and one of 15-1252.00, for designing and building a cluster and its platform. 14679 (configuring servers) is not added because it repeats 1322.",
+ "tools": [
+  {
+   "category": "Application server software",
+   "example": "Kubernetes",
+   "row": "software_skills.csv:11034"
+  },
+  {
+   "category": "Application server software",
+   "example": "Docker",
+   "row": "software_skills.csv:10971"
+  },
+  {
+   "category": "Configuration management software",
+   "example": "IBM Terraform",
+   "row": "software_skills.csv:11019"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Prometheus",
+   "row": "software_skills.csv:11109"
+  },
+  {
+   "category": "Graphical user interface development software",
+   "example": "Grafana Labs Grafana Cloud",
+   "row": "software_skills.csv:10996"
+  },
+  {
+   "category": "Object or component oriented development software",
+   "example": "Python",
+   "row": "software_skills.csv:11112"
+  },
+  {
+   "category": "Operating system software",
+   "example": "Linux",
+   "row": "software_skills.csv:8433"
+  },
+  {
+   "category": "Expert system software",
+   "example": "Ansible software",
+   "row": "software_skills.csv:8338"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Amazon Elastic Compute Cloud EC2",
+   "row": "software_skills.csv:8333"
+  }
+ ],
+ "toolsNote": "Six rows of 15-1299.08 and three of the anchor. Category names are as O*NET files them. A search of the whole software file for Slurm, NVIDIA, CUDA and InfiniBand finds none of them, so the scheduler, drivers and interconnect tools of a GPU cluster have no row and are named only as author judgement.",
+ "records": [
+  {
+   "name": "Cluster design specification",
+   "fields": [
+    "purpose and expected load",
+    "machines, accelerators, network and storage",
+    "software versions",
+    "test results and limits",
+    "version, author and approver"
+   ],
+   "basis": "tasks 14668, 14682; product: a generated document (packages/db/prisma/schema.prisma:7063) with no link to a client or system"
+  },
+  {
+   "name": "Machine record",
+   "fields": [
+    "name, serial number and location",
+    "accelerators and memory",
+    "configuration and each change, with date and person",
+    "warranty and next maintenance",
+    "faults and parts replaced"
+   ],
+   "basis": "tasks 1318, 15205; product: an equipment entry with serial, site, warranty and one next date, saved by the owner only (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125); no configuration or history"
+  },
+  {
+   "name": "Cluster event log",
+   "fields": [
+    "start and end",
+    "system affected",
+    "cause",
+    "action taken and by whom",
+    "jobs or services affected"
+   ],
+   "basis": "task 1330; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Capacity record",
+   "fields": [
+    "period",
+    "accelerator hours available and used",
+    "waiting time for jobs",
+    "limit at which to add capacity"
+   ],
+   "basis": "tasks 1325, 18973; no product record"
+  },
+  {
+   "name": "Purchase request and vendor bill",
+   "fields": [
+    "item or cloud contract",
+    "vendor",
+    "amount and currency",
+    "requested by and approved by",
+    "due date"
+   ],
+   "basis": "task 1333; product: ApprovalRequest (apps/web/src/app/app/approvals/page.tsx:415) and a bill (apps/server/src/modules/expenses/bills.controller.ts:30), not linked to each other"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree with the model developers what the platform must run and how fast",
+   "duty": "L-14670"
+  },
+  {
+   "step": "Estimate the load and decide where to run it",
+   "duty": "L-14688",
+   "decision": {
+    "question": "Buy servers or rent accelerators?",
+    "branches": [
+     "steady use: plan to buy",
+     "short or uneven use: rent",
+     "not clear: build a small trial first"
+    ]
+   }
+  },
+  {
+   "step": "Design the cluster and write the specification",
+   "duty": "L-14668"
+  },
+  {
+   "step": "Ask for the purchase and enter the vendor's bill when it comes",
+   "duty": "1333"
+  },
+  {
+   "step": "Build a trial configuration and test that it is stable and scales",
+   "duty": "L-18962",
+   "decision": {
+    "question": "Does it meet the specification?",
+    "branches": [
+     "yes: build the rest",
+     "no: change the design and test again"
+    ]
+   }
+  },
+  {
+   "step": "Put the platform software in place so that developers can submit jobs and serve models",
+   "duty": "L-21667"
+  },
+  {
+   "step": "Watch performance and use",
+   "duty": "1325",
+   "decision": {
+    "question": "Is a machine failing or the cluster full?",
+    "branches": [
+     "failing: take it out of use and repair it",
+     "full: recommend more capacity",
+     "neither: carry on"
+    ]
+   }
+  },
+  {
+   "step": "Record the fault, change or repair",
+   "duty": "1330"
+  }
+ ],
+ "journeyNote": "Author judgement about trade practice, not O*NET facts. The purchase, the specification and the log can be partly kept in KEYFLOW; every other step is done outside it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether this engineer or an AI services company needs a licence or registration, which data-protection rules apply to client data used in training, and which electrical, import or export rules apply to accelerator hardware were not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1322",
+   "status": "missing",
+   "product": "designing, configuring and testing hardware and system software is technical work on the cluster, outside KEYFLOW, and names no record. A search of the web and server code, the shared package and the Prisma schema for kubernetes, slurm and infiniband finds nothing",
+   "followUp": "The configuration of each machine and the settings changed, dated and by whom: the research draft FU-ATLAS-WORK-ORDER, L080 amendment; referenced. The designing, configuring and testing: not drafted (rating rule)."
+  },
+  {
+   "duty": "1318",
+   "status": "missing",
+   "product": "maintaining and administering the cluster is technical upkeep, and the task names no record. Around it, the business owner can enter a server in Settings > Compliance (apps/web/src/lib/nav-config.ts:292) with a serial number, site, warranty date and one next maintenance date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125), which only the owner can save (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431). That does no part of the upkeep and holds no configuration or maintenance history",
+   "followUp": "Each server with its warranty and maintenance due: planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) and MD-INV-EQUIPMENT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17698, todo); configuration per machine: the research draft FU-ATLAS-WORK-ORDER, L080 amendment; referenced."
+  },
+  {
+   "duty": "15205",
+   "status": "missing",
+   "product": "diagnosing a failed node, link or driver and replacing a part is technical and physical work, and names no record. What was done can be noted, which is rated under 1330",
+   "followUp": "The problem worked from report to fix: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; the machine's repair history: the research draft FU-ATLAS-WORK-ORDER, L080 amendment; referenced."
+  },
+  {
+   "duty": "1325",
+   "status": "missing",
+   "product": "monitoring performance and deciding what to adjust is watching and judgement, done in monitoring tools outside KEYFLOW. The product's own 'Local GPU' label (apps/web/src/components/key/key-tier-badge.tsx:23) says where KEY's AI ran, not how a customer's cluster performs",
+   "followUp": "Capacity readings per system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (3); referenced. The monitoring: not drafted (rating rule)."
+  },
+  {
+   "duty": "1323",
+   "status": "missing",
+   "product": "recommending changes and working out the hardware or software they need is judgement; the task names no written report. The purchase that follows is rated under 1333",
+   "followUp": "The readings behind a recommendation: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (3); referenced. The recommending: not drafted (rating rule)."
+  },
+  {
+   "duty": "1319",
+   "status": "missing",
+   "product": "planning and putting in place security measures on the cluster is technical work, and names no record. A search of the same code for firewall finds nothing",
+   "followUp": "A security event with who was told: planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo); referenced. The security work: not drafted (rating rule)."
+  },
+  {
+   "duty": "1330",
+   "status": "partial",
+   "product": "the log, in part and as free text. An outage, change or repair can be typed into the Notes of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), with its start and end; the Staff role allows this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and other staff then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:49). Afterwards the calendar screens show the text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a later entry is a new event. Where the cluster serves one client, an entry can instead be a dated note on the client's contact, up to 10,000 characters, at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/dto/create-note.dto.ts:6), which the Staff role does not have (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Not held: entries by machine, with cause, systems affected and who made the change as fields, and a repair history per machine",
+   "followUp": "An event log per system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (1); a repair history per machine: the research draft FU-ATLAS-WORK-ORDER, L080 amendment; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) and MD-INV-EQUIPMENT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17698, todo). Referenced."
+  },
+  {
+   "duty": "1333",
+   "status": "partial",
+   "product": "the purchase record, in part. A server, part or cloud contract can be a Purchase Order or Expense request on the Approvals page (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:412; apps/web/src/lib/nav-config.ts:339), which can be made at expenses write (apps/server/src/modules/approvals/approval-request.service.ts:27) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); the vendor's bill is entered on the Expenses page at expenses write (apps/web/src/app/app/expenses/page.tsx:438; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/lib/nav-config.ts:243). The coordinating itself is conversation. Not held: a purchase order sent to the vendor and received against, because Procurement is deferred by the v1 gate (packages/shared/src/v1-modules.ts:661) and not counted; and hours used on a rented accelerator set against the bill",
+   "followUp": "Purchase orders return with the deferred Procurement module (packages/shared/src/v1-modules.ts:661) and are not drafted. A unit ordered for a named client job: L005 draft FU-ATLAS-SPECIAL-ORDER; referenced."
+  },
+  {
+   "duty": "L-14682",
+   "status": "missing",
+   "product": "developing a distributed system architecture is design work, and names no record. Writing the design down is rated under L-14668",
+   "followUp": "Not drafted: a skilled act with no record of its own (rating rule)."
+  },
+  {
+   "duty": "L-18962",
+   "status": "missing",
+   "product": "designing, building and running a trial configuration is technical and physical work, and names no record",
+   "followUp": "The configuration tried and what changed: the research draft FU-ATLAS-WORK-ORDER, L080 amendment; referenced. The prototyping: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-14669",
+   "status": "missing",
+   "product": "verifying stability, security and scalability is testing and analysis on the cluster, and names no record",
+   "followUp": "Test findings issued as a document by version: L036 draft FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment; referenced. The verifying: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-14688",
+   "status": "missing",
+   "product": "modelling and simulating performance is analysis done in other tools, and names no record",
+   "followUp": "Not drafted: a skilled act with no record of its own (rating rule)."
+  },
+  {
+   "duty": "L-21667",
+   "status": "missing",
+   "product": "designing and developing platform software is programming, and names no record. Projects and tasks, where development work could be planned, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:515) and not counted",
+   "followUp": "Not drafted: a skilled act with no record of its own (rating rule). Work planned as tasks waits on the deferred Projects module."
+  },
+  {
+   "duty": "L-14670",
+   "status": "missing",
+   "product": "choosing a design with engineers and developers is conferring and judgement, and names no record. A calendar event can hold the time of a meeting and does no part of it",
+   "followUp": "Not drafted: conferring with no record of its own (rating rule). The specification agreed is rated under L-14668."
+  },
+  {
+   "duty": "L-14668",
+   "status": "partial",
+   "product": "the document. A specification or installation guide can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The nearest types are a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) and a Change Log (apps/server/src/modules/documents/document-taxonomy.ts:234). Not held: a link to the client or the system it describes (the document has no contact, packages/db/prisma/schema.prisma:7063), diagrams and configuration files. Deciding what the specification says is design work",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION with its L048 amendment, and L011 draft FU-ATLAS-RECORD-FILING; referenced."
+  },
+  {
+   "duty": "L-18973",
+   "status": "partial",
+   "product": "the written procedure only. How use, availability and capacity are to be tracked can be written as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224), drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: the measures themselves, or a report of them. A search of the same code for kubernetes and slurm finds nothing that reads a cluster",
+   "followUp": "Availability and capacity readings per system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, points (1) and (3); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "AI infrastructure engineer (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the event log as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "AI infrastructure engineer (employee)",
+   "module": "operations",
+   "access": "write",
+   "why": "specifications and procedures (apps/server/src/modules/documents/documents.controller.ts:21); more than the Staff role's read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner grants it in Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240). It also lets the engineer decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "AI infrastructure engineer (employee)",
+   "module": "settings",
+   "access": "read",
+   "why": "opening Business profile under Settings (apps/web/src/lib/nav-config.ts:282; apps/web/src/lib/nav-config.ts:279); the Staff role gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is granted too"
+  },
+  {
+   "role": "AI infrastructure engineer (employee)",
+   "module": "expenses",
+   "access": "read",
+   "why": "the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); entering bills is left to the owner"
+  },
+  {
+   "role": "AI infrastructure engineer (employee)",
+   "module": "crm",
+   "access": "read",
+   "why": "finding a client; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), and a note on a contact needs write"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "expenses",
+   "access": "write",
+   "why": "purchase requests and vendor bills (apps/server/src/modules/approvals/approval-request.service.ts:27; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding purchase requests (apps/server/src/modules/approvals/approval.controller.ts:134) and, for the owner only, equipment entries (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423)"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "crm",
+   "access": "write",
+   "why": "notes on a client (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Buy a server, accelerator or part, or sign a cloud contract",
+   "approverRole": "Owner or technical lead",
+   "moneyLimit": null,
+   "product": "a Purchase Order or Expense request on the Approvals page (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:412; apps/web/src/lib/nav-config.ts:339), which can be made at expenses write (apps/server/src/modules/approvals/approval-request.service.ts:27) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134). A bill can be entered at expenses write without one (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "decision": "Accept the design specification before building",
+   "approverRole": "Owner or technical lead",
+   "moneyLimit": null,
+   "product": "the document can be marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "decision": "Take the cluster out of service for a change",
+   "approverRole": "Owner or technical lead",
+   "moneyLimit": null,
+   "product": "no approval type is made for it; a General request (apps/web/src/app/app/approvals/page.tsx:410) could ask for it, decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends it. events to an IT support technician (apps/server/src/modules/flow-signal/flow-router.service.ts:74); a search of apps and packages for an emit of an event starting it., network., incident. or server. finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of this work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (1330, 1333, L-14668, L-18973); 12 missing (1322, 1318, 15205, 1325, 1323, 1319, L-14682, L-18962, L-14669, L-14688, L-21667, L-14670). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; designing, building, configuring, monitoring, troubleshooting, testing, analysing, advising and conferring are missing. The eight anchored rows have the same status as in the certified 15-1244.00 (L216c1), and the label-specific rows the same as in L205c1 (14682, 14669, 14688, 14670, 14668), L340r2 (18962, 18973) and L234r2 (21667), all compared by script. The setting differs from the anchor: the systems belong to the engineer's own company rather than to client networks, so the log is held first as calendar events, not as visit bookings. That changes the wording of row 1330 and not its status. Named here and not in the anchor: calendar text cannot be corrected on the calendar screens afterwards, and an event is Private unless Team is chosen. Rows 1318, 15205 and 1330 also name the planned equipment register or the owner-only equipment entry in Settings > Compliance, which the anchor does not mention. No new follow-up is drafted. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; the draft files themselves were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:53:48Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

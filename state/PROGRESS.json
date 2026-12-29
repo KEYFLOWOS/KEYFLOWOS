@@ -12039,10 +12039,10 @@
    "ready": 406,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 627,
+   "remainingLabels": 625,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 15,
+   "openBatches": 16,
    "next": [
     "G016-LEAN-RECORD",
     "G019-LEAN-RECORD",

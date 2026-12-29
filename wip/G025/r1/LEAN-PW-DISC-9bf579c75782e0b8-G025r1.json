@@ -1,0 +1,482 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G025r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G025",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9bf579c75782e0b8",
+ "title": "Network operations centre technician",
+ "globalLabel": {
+  "id": "PW-DISC-9bf579c75782e0b8",
+  "title": "Network operations centre technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4091 (canonicalCandidate 15-1244.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1244.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 43.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1463"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 15-1244.00 (L216c1) and, for the label-specific duties, 15-1231.00 (L427r2) and 15-1232.00 (L196c2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 20 tasks of 15-1244.00 are task_statements.csv:2430-2449 (occupation_data.csv:122). O*NET lists NOC Technician (Network Operations Center Technician) as a job title of 15-1231.00 (job_titles.csv:4525; occupation_data.csv:115; tasks task_statements.csv:2268-2293) and Network Operations Center Technician of 49-2022.00 (job_titles.csv:31439), whose tasks are mostly field installation and repair.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Web search returned job postings and guides for this title, but the session's network settings did not allow the pages, so none was opened and none is used as a source."
+ },
+ "scopeStatement": "Rated for a technician on shifts in the network operations centre of a small managed network provider in Trinidad and Tobago that watches the networks of client businesses. The technician watches the monitors, logs alarms, does the first checks remotely, tells the client and passes on what cannot be fixed. Senior engineers, carriers and field engineers do the rest: they design, install and replace. KEYFLOW is the provider's office system and is not connected to the client networks. This frame is author judgement (UNVERIFIED); in a large telecommunications company the centre has its own ticket and alarm systems (author judgement).",
+ "coreDuties": [
+  {
+   "id": "1320",
+   "duty": "Operate master consoles to monitor the performance of computer systems and networks and to coordinate computer network access and use.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:2436",
+    "task_ratings.csv:20682"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1324",
+   "duty": "Confer with network users about solutions to existing system problems.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:2435",
+    "task_ratings.csv:20673"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1330",
+   "duty": "Maintain logs related to network functions, as well as maintenance and repair records.",
+   "taskType": "Core",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:2437",
+    "task_ratings.csv:20691"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1321",
+   "duty": "Perform routine network startup and shutdown procedures, and maintain control records.",
+   "taskType": "Core",
+   "importance": 3.35,
+   "rows": [
+    "task_statements.csv:2441",
+    "task_ratings.csv:20727"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "L-18995",
+   "duty": "Identify the causes of networking problems, using diagnostic testing software and equipment.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:2271",
+    "task_ratings.csv:19197"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 18995, statement copied exactly (task_statements.csv:2271; importance and type are that occupation's). First-line diagnosis from the alarm, done remotely. The anchor states diagnosing and also replacing components (task 15205), which a field engineer does here."
+  },
+  {
+   "id": "L-19002",
+   "duty": "Troubleshoot network or connectivity problems for users or user groups.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:2275",
+    "task_ratings.csv:19233"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19002, statement copied exactly (task_statements.csv:2275; importance and type are that occupation's). Working a connectivity fault for a site or group of users. The anchor states conferring with users about problems (task 1324), not this fault work for them."
+  },
+  {
+   "id": "L-19010",
+   "duty": "Provide telephone support related to networking or connectivity issues.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:2276",
+    "task_ratings.csv:19242"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19010, statement copied exactly (task_statements.csv:2276; importance and type are that occupation's). Taking calls about faults. The anchor states no telephone support."
+  },
+  {
+   "id": "L-18994",
+   "duty": "Evaluate local area network (LAN) or wide area network (WAN) performance data to ensure sufficient availability or speed, to identify network problems, or for disaster recovery purposes.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:2277",
+    "task_ratings.csv:19251"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 18994, statement copied exactly (task_statements.csv:2277; importance and type are that occupation's). Reading availability and speed figures to spot a problem. The anchor states monitoring to decide on adjustments and future changes (task 1325), which is the engineer's decision here."
+  },
+  {
+   "id": "L-19003",
+   "duty": "Analyze and report computer network security breaches or attempted breaches.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:2270",
+    "task_ratings.csv:19188"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19003, statement copied exactly (task_statements.csv:2270; importance and type are that occupation's). Reporting a suspected attack seen on the monitors. The anchor states planning security measures (task 1319), not reporting breaches."
+  },
+  {
+   "id": "L-19007",
+   "duty": "Document help desk requests and resolutions.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2290",
+    "task_ratings.csv:19368"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19007, statement copied exactly (task_statements.csv:2290; importance and type are that occupation's). The incident ticket: what was reported and how it was resolved. The anchor states network logs and repair records (task 1330), not requests and their resolution."
+  },
+  {
+   "id": "L-19012",
+   "duty": "Run monthly network reports.",
+   "taskType": "Core",
+   "importance": 3.05,
+   "rows": [
+    "task_statements.csv:2293",
+    "task_ratings.csv:19395"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19012, statement copied exactly (task_statements.csv:2293; importance and type are that occupation's). The monthly report on the network. The anchor states no regular report."
+  },
+  {
+   "id": "L-1291",
+   "duty": "Refer major hardware or software problems or defective products to vendors or technicians for service.",
+   "taskType": "Core",
+   "importance": 3.4,
+   "rows": [
+    "task_statements.csv:2302",
+    "task_ratings.csv:19476"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1232.00 Computer User Support Specialists, task 1291, statement copied exactly (task_statements.csv:2302; importance and type are that occupation's). Escalation: passing what the first line cannot fix to a senior engineer, carrier or vendor. This is the closest O*NET task found; a search of the task statements for escalat finds no network task. The anchor states no referral."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 4 of the 20 tasks of 15-1244.00: watching consoles, conferring with users, logs, and startup and shutdown with control records for planned work. Left out because this title does not plan, install or administer: 1319 (planning security), 1317 (backups), 1318 (administering networks), 15206 (email and virus software), 1322 (design and configuration), 1323 (recommending changes), 1328 (requirements), 15207 (new technology), 15208 (voice services), 1326 (training) and 1327 (loading tapes and installing software). Left out as other people's work here: 15205 (its replacing of components is a field engineer's; the remote part is L-18995 and L-19002), 1332 (parts), 1333 (purchases), 1329 (deciding on replacement) and 1325 (deciding on changes; see L-18994). These choices are author judgement. Label-specific: seven tasks of 15-1231.00, where O*NET files NOC Technician, and one of 15-1232.00 for escalation. 18993 and 19008 of 15-1231.00 (documenting support, network activity logs) are not added because they repeat L-19007 and 1330.",
+ "tools": [
+  {
+   "category": "Network monitoring software",
+   "example": "Nagios",
+   "row": "software_skills.csv:8477"
+  },
+  {
+   "category": "Network monitoring software",
+   "example": "Network availability monitoring software",
+   "row": "software_skills.csv:8484"
+  },
+  {
+   "category": "Network monitoring software",
+   "example": "Remote monitoring software",
+   "row": "software_skills.csv:8541"
+  },
+  {
+   "category": "Cloud-based protection or security software",
+   "example": "SolarWinds",
+   "row": "software_skills.csv:6944"
+  },
+  {
+   "category": "Network monitoring software",
+   "example": "Wireshark",
+   "row": "software_skills.csv:6964"
+  },
+  {
+   "category": "Network monitoring software",
+   "example": "Traceroute",
+   "row": "software_skills.csv:6954"
+  },
+  {
+   "category": "Helpdesk or call center software",
+   "example": "BMC Software Remedy IT Service Management Suite",
+   "row": "software_skills.csv:6838"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "ServiceNow",
+   "row": "software_skills.csv:6942"
+  }
+ ],
+ "toolsNote": "Three rows of the anchor and five of 15-1231.00, chosen by author judgement: monitoring, first checks and tickets. Category names are as O*NET files them. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Incident ticket",
+   "fields": [
+    "ticket number and severity",
+    "client, site and device",
+    "alarm or caller, and time opened",
+    "checks done",
+    "cause and fix",
+    "time closed and client told"
+   ],
+   "basis": "tasks 19007, 18995; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) or a task on the contact (apps/server/src/modules/crm/crm.controller.ts:1293); the ticket record is in the deferred Helpdesk (packages/shared/src/v1-modules.ts:189)"
+  },
+  {
+   "name": "Escalation",
+   "fields": [
+    "ticket",
+    "passed to (engineer, carrier or vendor)",
+    "time passed on and time accepted",
+    "case number",
+    "next step if not answered"
+   ],
+   "basis": "task 1291; product: an email from the business's Gmail (apps/server/src/modules/commerce/commerce.controller.ts:1591), not linked to the fault"
+  },
+  {
+   "name": "Network event log",
+   "fields": [
+    "start and end",
+    "client system",
+    "type of event",
+    "sites affected",
+    "entered by"
+   ],
+   "basis": "task 1330; product: a calendar event with start, end, text and who created it (apps/web/src/app/app/calendar/create-event-dialog.tsx:169; apps/server/src/modules/calendar/calendar-query.service.ts:388)"
+  },
+  {
+   "name": "Shift handover",
+   "fields": [
+    "open tickets",
+    "planned work in the next shift",
+    "clients waiting for a call back",
+    "handed over by and to"
+   ],
+   "basis": "author judgement about shift work, not an O*NET task; no product record"
+  },
+  {
+   "name": "Monthly network report",
+   "fields": [
+    "client and month",
+    "availability",
+    "incidents by severity",
+    "longest outage",
+    "recurring faults"
+   ],
+   "basis": "task 19012; product: a generated document (packages/db/prisma/schema.prisma:7063) with no link to the client"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take over the shift: read the open tickets and the planned work",
+   "duty": "1330"
+  },
+  {
+   "step": "Watch the monitors and pick up an alarm or a call",
+   "duty": "1320",
+   "decision": {
+    "question": "Is it a real fault?",
+    "branches": [
+     "yes: open a ticket and set its severity",
+     "planned work: note it and carry on",
+     "false alarm: clear it and note why"
+    ]
+   }
+  },
+  {
+   "step": "Run the first checks remotely",
+   "duty": "L-18995",
+   "decision": {
+    "question": "Can the first line fix it?",
+    "branches": [
+     "yes: fix it and confirm with the client",
+     "no, or not in time: escalate",
+     "looks like an attack: report it as a security event"
+    ]
+   }
+  },
+  {
+   "step": "Pass it to the senior engineer, carrier or vendor and note the time",
+   "duty": "L-1291"
+  },
+  {
+   "step": "Tell the client what is known and when the next update will come",
+   "duty": "1324"
+  },
+  {
+   "step": "Record the cause and the fix and close the ticket",
+   "duty": "L-19007"
+  },
+  {
+   "step": "Hand over what is still open to the next shift",
+   "duty": "1330"
+  }
+ ],
+ "journeyNote": "Author judgement about trade practice, not O*NET facts. The logs, the ticket text and the escalation email can be partly kept in KEYFLOW; the watching, checking and calling are outside it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a managed network provider needs a telecommunications or other licence, whether faults or security breaches must be reported to an authority and how soon, and which labour rules apply to night and shift work were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1320",
+   "status": "missing",
+   "product": "watching consoles and coordinating network access is monitoring, done in tools outside KEYFLOW, and the task names no log (see 1330). A search of the web and server code, the shared package and the Prisma schema for network operations, NOC and SNMP finds nothing",
+   "followUp": "Network events and readings per client system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, points (1) and (3); referenced. The monitoring: not drafted (rating rule)."
+  },
+  {
+   "duty": "1324",
+   "status": "missing",
+   "product": "conferring with users about a fault is conversation, and names no record. The contact holds who to call; what was said can be noted, which is rated under L-19007",
+   "followUp": "The request the conversation is about, with its status: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. The conferring: not drafted (rating rule)."
+  },
+  {
+   "duty": "1330",
+   "status": "partial",
+   "product": "the log, in part and as free text. An outage, its start and end and what was done can be typed into the Notes of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), with its start and end; the Staff role allows this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and other staff then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:49). Afterwards the calendar screens show the text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a later entry is a new event. Repair work done on a visit can be typed into the notes of the booking for a visit at bookings write (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:561; packages/db/prisma/schema.prisma:3917), listed on the client's contact (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:56); an entry can also be a dated note on the client's contact, up to 10,000 characters, at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/dto/create-note.dto.ts:6), which the Staff role does not have (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Not held: entries by client system and device, with cause and sites affected as fields, and logs written by the devices themselves",
+   "followUp": "An event log per client system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (1); a repair history per device: the research draft FU-ATLAS-WORK-ORDER, L080 amendment; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) and MD-INV-EQUIPMENT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17698, todo). Referenced."
+  },
+  {
+   "duty": "1321",
+   "status": "partial",
+   "product": "the control record only; starting and shutting down equipment is technical work. A planned window can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:169) with the steps in its Notes (apps/web/src/app/app/calendar/create-event-dialog.tsx:166), marked done from the event (apps/web/src/app/app/calendar/event-drawer.tsx:327). Not held: each step with who did it and when, a link to the client (the form sends none, apps/web/src/app/app/calendar/create-event-dialog.tsx:166), and the client's agreement to the window",
+   "followUp": "The window per system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L202 amendment, point (2); the steps: its L216 amendment, point (2). Referenced."
+  },
+  {
+   "duty": "L-18995",
+   "status": "missing",
+   "product": "finding the cause of a fault with diagnostic tools is technical work outside KEYFLOW, and names no record. What was found is rated under L-19007",
+   "followUp": "The fault worked from report to fix: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. The diagnosing: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-19002",
+   "status": "missing",
+   "product": "troubleshooting a connection for users is technical work outside KEYFLOW, and names no record. What was done is rated under L-19007",
+   "followUp": "The request with its status and the user told: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. The troubleshooting: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-19010",
+   "status": "missing",
+   "product": "supporting a caller by telephone is conferring, done outside KEYFLOW, and names no record. Calls, as a list of calls to make, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:180) and not counted",
+   "followUp": "The call as a request worked to resolution: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. The support itself: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-18994",
+   "status": "missing",
+   "product": "evaluating performance figures is analysis in monitoring tools outside KEYFLOW, and names no record. A search of the same code for bandwidth and packet loss finds nothing",
+   "followUp": "Availability and capacity readings per client system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, points (1) and (3); referenced. The evaluating: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-19003",
+   "status": "missing",
+   "product": "analysing a breach is investigation, and the report is the message that follows it; the task names no written record. The document catalogue has an Incident Report Template (apps/server/src/modules/documents/document-taxonomy.ts:282), described as for workplace incidents, injuries or property damage",
+   "followUp": "A security event with who was told and when: planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo); per client system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L358 amendment. Referenced."
+  },
+  {
+   "duty": "L-19007",
+   "status": "partial",
+   "product": "the record, in part and as free text. A request and its resolution can be typed into the Notes of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), with its start and end; the Staff role allows this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and other staff then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:49). Afterwards the calendar screens show the text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a later entry is a new event. At crm write, which the Staff role does not have (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), a request can be a task on the client's contact, opened and completed (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:85), with the resolution as a note (apps/server/src/modules/crm/crm.controller.ts:1056). Helpdesk, the product's ticket record, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189) and not counted. Not held: a ticket number, a severity (a task has a priority, but the customer screens set it themselves, apps/web/src/components/contacts/contact-detail-header.tsx:184, and offer no choice), a state between open and done, the person working it (the server takes an assignee, and no customer screen sends one), and counts per client and month",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo), which holds cases with a service target; the return of Helpdesk is decided under R23-HIDDEN-DOMAINS-RULING (docs/reconstruction/PROGRAMME-PLAN-001.json:15793, todo). Referenced."
+  },
+  {
+   "duty": "L-19012",
+   "status": "partial",
+   "product": "the written report only; running it in the monitoring tool is technical work. The month's report can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389), from figures typed in as context (apps/web/src/app/app/profile/components/documents-tab.tsx:291). This needs operations write and Settings, so it is the shift lead's or owner's work; the Staff role has neither (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Not held: availability figures per client, so nothing fills the report in, and a link to the client (packages/db/prisma/schema.prisma:7063)",
+   "followUp": "Availability per month from the event log: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, points (1) and (3); filing against the client: L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-1291",
+   "status": "partial",
+   "product": "sending the problem on, in part. The carrier, vendor or repair firm can be a contact marked Supplier or Contractor (apps/server/src/modules/crm/crm.controller.ts:617; packages/shared/src/contact-relationship.ts:6; packages/shared/src/contact-relationship.ts:9), and the referral an email from the business's Gmail, opened from the contact (apps/web/src/components/contacts/contact-detail-info.tsx:314) and sent at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:1590). The Staff role has revenue read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so on that role the technician escalates outside KEYFLOW, or the owner grants more in Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240). Not held: who is on call, the time passed on and accepted, a second step if nobody answers, the vendor's case number as a field, and a link to the fault. The Escalate action on the server is for approval requests (apps/server/src/modules/approvals/approval.controller.ts:204), not faults",
+   "followUp": "The referral with its case number: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments (L196 point (1)); planned MD-AUTO-ESCALATION-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18186, todo), which moves approvals and cases to the next approver after a set time, and MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo). Referenced. An on-call list is not named in those titles."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "NOC technician (employee, shifts)",
+   "module": "bookings",
+   "access": "write",
+   "why": "log entries, ticket text and planned windows as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450), under Schedule (apps/web/src/lib/nav-config.ts:229); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "NOC technician (employee, shifts)",
+   "module": "crm",
+   "access": "read",
+   "why": "finding the client and who to call; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Notes and tasks on a contact need write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "NOC technician (employee, shifts)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), and it shows sales, which the job does not need; the owner can lower it (apps/web/src/app/app/settings/team/page.tsx:240). Sending email needs write (apps/server/src/modules/commerce/commerce.controller.ts:1590)"
+  },
+  {
+   "role": "NOC technician (employee, shifts)",
+   "module": "settings",
+   "access": "none",
+   "why": "the Staff role gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Shift lead or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "tickets as tasks and notes on the client (apps/server/src/modules/crm/crm.controller.ts:1293; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Shift lead or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "escalation emails to carriers and vendors (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Shift lead or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "monthly reports (apps/server/src/modules/documents/documents.controller.ts:21) and decisions on requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Shift lead or owner",
+   "module": "settings",
+   "access": "read",
+   "why": "opening Business profile under Settings for the reports (apps/web/src/lib/nav-config.ts:282; apps/web/src/lib/nav-config.ts:279)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Start planned work that takes a client's network down",
+   "approverRole": "The client, and the shift lead",
+   "moneyLimit": null,
+   "product": "the client's agreement is given outside KEYFLOW; inside, a General request (apps/web/src/app/app/approvals/page.tsx:410) could ask the shift lead, decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Send a field engineer or call in a senior engineer out of hours",
+   "approverRole": "Shift lead or owner",
+   "moneyLimit": null,
+   "product": "none; a visit is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207), which asks for no approval"
+  },
+  {
+   "decision": "Send the monthly report to the client",
+   "approverRole": "Shift lead or owner",
+   "moneyLimit": null,
+   "product": "the document can be marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends it. events to an IT support technician (apps/server/src/modules/flow-signal/flow-router.service.ts:74); a search of apps and packages for an emit of an event starting it., network., incident. or server. finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing of managed network providers or certification of their technicians in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (1330, 1321, L-19007, L-19012, L-1291); 7 missing (1320, 1324, L-18995, L-19002, L-19010, L-18994, L-19003). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; designing, building, configuring, monitoring, troubleshooting, testing, analysing, advising and conferring are missing. The four anchored rows have the same status as in the certified 15-1244.00 (L216c1), and the label-specific rows the same as in 15-1231.00 (L427r2) and, for 1291, 15-1232.00 (L196c2), all compared by script. One difference in what is held: the anchor's administrator visits clients and is often the owner, so its logs sit in visit bookings and contact notes; this technician works remotely on the Staff role, so the calendar event comes first. That changes the wording of rows 1330 and 1321 and not their status. Named here and not in the anchor: calendar text cannot be corrected on the calendar screens afterwards, and an event is Private unless Team is chosen, so a colleague on the next shift would not see it. The handover between shifts is in the journey but is not a rated duty, because no O*NET task found states it for this work; a search of apps/web/src and the Prisma schema for shift handover, shift log and shift note finds nothing. No new follow-up is drafted. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; the draft files themselves were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:53:50Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
