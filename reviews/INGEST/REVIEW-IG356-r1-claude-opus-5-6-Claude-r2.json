@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG356-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG356",
+ "record": {
+  "file": "scope/ingest/IG356.json",
+  "sha256": "409ae04763f9670898eb80d36b81d71b7bbab5ba1f85e40d8a0894e3d1a1e00c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fe661a571cc89c75",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1081.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Distribution Specialist is under 13-1081.00; no task names food."
+  },
+  {
+   "id": "PW-DISC-fed5704441dd54cc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "25-9031.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Psychometrician is only under residual codes. Task 22444 covers examinations as material, not test design."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
