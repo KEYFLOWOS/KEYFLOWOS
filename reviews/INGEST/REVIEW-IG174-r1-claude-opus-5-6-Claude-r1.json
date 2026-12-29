@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG174-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG174",
+ "record": {
+  "file": "scope/ingest/IG174.json",
+  "sha256": "2a0d169d3541d8143d8bd5a947c7e823ebea7a686840c8a9f242eaadc617d681",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b029cda7710a266d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Occupational rehabilitation counsellor -> 21-1015.00 (narrower, ALIAS). Agree. 'Vocational Rehabilitation Counselor' is listed under 21-1015.00 and one other non-residual code, below the MULTI threshold, and it is a title match, so the LC-D69 SOCIAL pattern does not apply. Return-to-work planning, barriers and placement are the anchor's tasks. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b0c017ca7d49cece",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Enterprise architect -> 15-1243.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under three non-residual codes, the LC-D69 MULTI case, so an alias is refused. 15-1243.00 is defensible as the code where people in the job reported the title. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Enterprise architect: by its tasks 15-1299.08 Computer Systems Engineers/Architects is at least as close as Database Architects, and the record chose 15-1299.08 on tasks for the sister label Solutions architect (IG173). All three codes lead to NEEDS_DOSSIER, so this is not a wrong code.",
+   "fix": "None in the record; the lean dossier author should read the tasks of 15-1299.08 beside 15-1243.00."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
