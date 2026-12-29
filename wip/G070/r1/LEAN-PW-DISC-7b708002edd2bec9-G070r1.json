@@ -1,0 +1,494 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G070r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G070",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7b708002edd2bec9",
+ "title": "School attendance officer",
+ "globalLabel": {
+  "id": "PW-DISC-7b708002edd2bec9",
+  "title": "School attendance officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2896 (canonicalCandidate 21-1021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "21-1021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "47.9",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1333"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 21-1021.00 (L202c2, ledger CL-LEAN-20261217-A311-r1), 21-1092.00 (L105c3, CL-LEAN-20261217-A294-r1), 21-1012.00 (L179c2, CL-LEAN-20261217-A293-r1) and 21-1093.00 (L231r2, CL-LEAN-20261216-A250-r1), and with Safeguarding officer (wip/G023/r1), Education inspector (wip/G052/r1), Municipal inspector (wip/G051/r1) and Student services adviser (wip/G012/r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:280 and occupation_data.csv:285. The 21 tasks of 21-1021.00 are task_statements.csv:5565-5585; the 21 of 21-1092.00 are task_statements.csv:5632-5652. O*NET has no job title School Attendance Officer. It lists \"Attendance Officer\" (21-1092.00, job_titles.csv:10557), \"Truant Officer\" (21-1092.00, job_titles.csv:10608) and \"Attendance Officer\" (13-1199.00, job_titles.csv:3323); 13-1199.00 (occupation_data.csv:89) is an All Other code with no task statements. Near titles: \"Pupil Personnel Worker\" (21-1012.00, job_titles.csv:10074), \"School Social Worker\" (21-1021.00, job_titles.csv:10311), \"School Attendance Secretary\" (43-6014.00, job_titles.csv:25815) and \"Attendance Clerk\" (43-4199.00, job_titles.csv:24871).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once each (fallriverschools.org on the attendance officer, en.wikipedia.org on refugee resettlement); the network settings did not allow either. One web search listed results on attendance officers, but none could be opened, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: the member of staff at a private or church school in Trinidad and Tobago, or shared by a few schools, who reads the registers, finds out why pupils are missing, calls at the home, warns the parents in writing and passes on the cases that do not improve (author judgement, UNVERIFIED). THE OTHER JOB the title can mean is the public officer with legal powers over parents; public bodies wait on an owner ruling (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)), and no rating here decides it. DUPLICATE CHECK: 21-1092.00 Probation Officers is certified and lists Attendance Officer and Truant Officer, but it is not the same job: all but a few of its 21 tasks name offenders, inmates, parole or sentences, and it has nothing on registers, parents, teachers or pupils. What the two share is visiting, warning, keeping a case and going to court. 21-1021.00 names truancy once (task 239) and is counselling and family casework for the rest. So the title keeps duties of its own. Which code should be the anchor is for the queue owner; the queued one is kept. How it differs from near labels: Education inspector (PW-DISC-8385a4221d6d40ee, wip/G052) judges the school, not a pupil's attendance; Safeguarding officer (PW-DISC-7db4e1328285db9b, wip/G023) takes concerns about harm, and an attendance officer who meets one passes it to that person; School counsellor (PW-DISC-bf22b6d6a3d3f7b2, scope/ingest/IG203.json) counsels; School admissions clerk (PW-DISC-3b039cf4b923e458, wip/G029) enrols. The school attendance secretary marks and types the register and does no enforcement. The reason a named child is out of school (illness, trouble at home, bullying, a worry about harm) is kept out of KEYFLOW until the owner rules, as in the certified anchor. Whether schools are in the v1 audience also waits on the owner (L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment).",
+ "coreDuties": [
+  {
+   "id": "239",
+   "duty": "Consult with parents, teachers, and other school personnel to determine causes of problems, such as truancy and misbehavior, and to implement solutions.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:5571",
+    "task_ratings.csv:48402"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "250",
+   "duty": "Serve as liaisons between students, homes, schools, family services, child guidance clinics, courts, protective services, doctors, and other contacts to help children who face problems, such as disabilities, abuse, or poverty.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:5567",
+    "task_ratings.csv:48366"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "242",
+   "duty": "Collect supplementary information needed to assist client, such as employment records, medical records, or school reports.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:5576",
+    "task_ratings.csv:48447"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "237",
+   "duty": "Maintain case history records and prepare reports.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5565",
+    "task_ratings.csv:48348"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "245",
+   "duty": "Refer clients to community resources for services, such as job placement, debt counseling, legal aid, housing, medical treatment, or financial assistance, and provide concrete information, such as where to go and how to apply.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:5573",
+    "task_ratings.csv:48420"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "L-21458",
+   "duty": "Identify compliance issues that require follow-up or investigation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1321"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.00 Compliance Officers, task 21458, statement copied exactly (task_statements.csv:1321; importance and type are that occupation's). For this title: going through the class registers and picking out the pupils whose absences are unexplained, frequent or forming a pattern. Teachers or the office mark the register; this officer reads it."
+  },
+  {
+   "id": "L-3755",
+   "duty": "Visit individuals in homes or attend group meetings to provide information on agency services, requirements, or procedures.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:5656",
+    "task_ratings.csv:49167"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3755, statement copied exactly (task_statements.csv:5656; importance and type are that occupation's). For this title: the home visit: calling at the house of a pupil who is not coming to school, to find out what is wrong and explain what the school expects."
+  },
+  {
+   "id": "L-5606",
+   "duty": "Maintain accurate and complete student records as required by laws, district policies, and administrative regulations.",
+   "taskType": "Core",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:5469",
+    "task_ratings.csv:47484"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1012.00 Educational, Guidance, and Career Counselors and Advisors, task 5606, statement copied exactly (task_statements.csv:5469; importance and type are that occupation's). For this title: the plain part of the attendance record: the pupil, the class, whom to call, the dates absent, and the calls, letters and visits made. The confidential part is task 237."
+  },
+  {
+   "id": "L-21446",
+   "duty": "Warn violators of infractions or penalties.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1309",
+    "task_ratings.csv:11196"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.00 Compliance Officers, task 21446, statement copied exactly (task_statements.csv:1309; importance and type are that occupation's). For this title: the letter to a parent that says how many days were missed, what must change and what follows if it does not."
+  },
+  {
+   "id": "L-21450",
+   "duty": "Report law or regulation violations to appropriate boards or agencies.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:1313",
+    "task_ratings.csv:11232"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.00 Compliance Officers, task 21450, statement copied exactly (task_statements.csv:1313; importance and type are that occupation's). For this title: passing a case that did not improve to the body that deals with school attendance."
+  },
+  {
+   "id": "L-1624",
+   "duty": "Recommend remedial action or initiate court action in response to noncompliance with terms of probation or parole.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:5638",
+    "task_ratings.csv:49005"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1092.00 Probation Officers and Correctional Treatment Specialists, task 1624, statement copied exactly (task_statements.csv:5638; importance and type are that occupation's). For this title: the enforcement step after that: recommending that a parent or pupil be taken to a hearing. O*NET words the task for parole, and lists Attendance Officer and Truant Officer under this code. Who may do it in Trinidad and Tobago is UNVERIFIED."
+  },
+  {
+   "id": "L-5623",
+   "duty": "Prepare reports on students and activities as required by administration.",
+   "taskType": "Core",
+   "importance": 3.54,
+   "rows": [
+    "task_statements.csv:5487",
+    "task_ratings.csv:47646"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1012.00 Educational, Guidance, and Career Counselors and Advisors, task 5623, statement copied exactly (task_statements.csv:5487; importance and type are that occupation's). For this title: attendance figures by class and term for the principal and the board."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 21-1021.00: 5 of 21 tasks. Left out as social work, counselling or placement: 235, 241, 240, 246, 236, 244, 251, 253, 238, 249, 256 and 254. Left out as research, committee or supervising work: 255, 257 and 252. Left out: 243, whose legal work is about abuse and custody. Label-specific: three tasks of 13-1041.00, two of 21-1012.00 and one each of 21-1093.00 and 21-1092.00, copied exactly. Not used from 21-1092.00: 1614 (case folder, near 237), 1618 (background, near 239), 20056 (field visits, near 3755), 1628 (investigating with surveillance and search) and 1629 (testifying, near 1624); the rest is about offenders' treatment, tests, release and placement. 21450 and 1624 are two steps: telling the authority, and asking for a hearing. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Student information systems SIS software",
+   "row": "software_skills.csv:18392"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18386"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18390"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18388"
+  },
+  {
+   "category": "Project management software",
+   "example": "Case management software",
+   "row": "software_skills.csv:18470"
+  }
+ ],
+ "toolsNote": "Four software rows of 21-1021.00 and one of 21-1092.00. The paper class register, the phone and transport are not software. Which programs local schools use for attendance was not checked.",
+ "records": [
+  {
+   "name": "Class register",
+   "fields": [
+    "class and date",
+    "pupil",
+    "present, absent or late",
+    "reason given",
+    "marked by"
+   ],
+   "basis": "tasks 21458, 242; product: none"
+  },
+  {
+   "name": "Attendance follow-up",
+   "fields": [
+    "pupil and class",
+    "parent and phone",
+    "dates absent",
+    "calls, letters and visits with dates",
+    "next step and date"
+   ],
+   "basis": "task 5606; product: a contact with typed notes and a dated task (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); no reason for the absence is typed in"
+  },
+  {
+   "name": "Case history",
+   "fields": [
+    "reasons found",
+    "what was agreed",
+    "who was consulted",
+    "concerns passed on",
+    "result"
+   ],
+   "basis": "task 237; kept outside KEYFLOW until the owner rules; no product record"
+  },
+  {
+   "name": "Warning letter",
+   "fields": [
+    "parent",
+    "days missed and period",
+    "what must change and by when",
+    "what happens next",
+    "date sent and how"
+   ],
+   "basis": "task 21446; product: an email or a WhatsApp message; no letter record"
+  },
+  {
+   "name": "Report to the authority",
+   "fields": [
+    "body and officer",
+    "date sent",
+    "steps already taken",
+    "its reference",
+    "answer"
+   ],
+   "basis": "tasks 21450, 1624; product: a dated note that a report was made, with no child named"
+  },
+  {
+   "name": "Attendance summary",
+   "fields": [
+    "term",
+    "class",
+    "pupils on roll",
+    "attendance rate",
+    "cases opened and closed"
+   ],
+   "basis": "task 5623; product: a generated document whose figures are typed in"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the registers and list absences with no reason",
+   "duty": "L-21458",
+   "decision": {
+    "question": "What do the absences look like?",
+    "branches": [
+     "one or two days: the office calls the parent",
+     "many, or a pattern: open a follow-up",
+     "no contact at all and a worry for the child: tell the safeguarding officer or principal the same day"
+    ]
+   }
+  },
+  {
+   "step": "Write down the dates and call the parent",
+   "duty": "L-5606"
+  },
+  {
+   "step": "Call at the home if nobody answers",
+   "duty": "L-3755"
+  },
+  {
+   "step": "Talk with the parent, the pupil and the teacher about the cause",
+   "duty": "239",
+   "decision": {
+    "question": "Why is the pupil away?",
+    "branches": [
+     "money, transport or meals: send the family to help",
+     "trouble at school: agree changes with the teacher",
+     "illness: ask for what the school needs and stop the warnings",
+     "signs of harm: pass it to the safeguarding officer",
+     "no good reason: warn in writing"
+    ]
+   }
+  },
+  {
+   "step": "Send the family to a service that can help",
+   "duty": "245"
+  },
+  {
+   "step": "Send the warning letter and set the date to look again",
+   "duty": "L-21446",
+   "decision": {
+    "question": "Is attendance better by that date?",
+    "branches": [
+     "yes: thank the parent and close",
+     "partly: agree a new date",
+     "no: ask the principal whether to report it"
+    ]
+   }
+  },
+  {
+   "step": "Report the case to the authority",
+   "duty": "L-21450"
+  },
+  {
+   "step": "Recommend a hearing where the rules allow it",
+   "duty": "L-1624"
+  },
+  {
+   "step": "Report the term's figures to the principal",
+   "duty": "L-5623"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The number of days that starts each step is set by the school or the law and was not checked.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: the ages at which school is required, who may enforce it and with what powers, which body receives a report and after how many days, what notice a parent must get, whether an officer may enter a home or question a child, what must be reported when harm is suspected, and how long a child's record may be kept were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "239",
+   "status": "missing",
+   "product": "talking with parents and teachers about why a pupil stays away, and agreeing what to try, is conferring and judgement; the reason a named child is out of school (illness, trouble at home, bullying, a worry about harm) is kept out of KEYFLOW until the owner rules, as in the certified anchor. Around it only: a meeting can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment; L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question, not answered here); open note rule OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). Referenced."
+  },
+  {
+   "duty": "250",
+   "status": "missing",
+   "product": "going between home, school and other services about one child is the liaison role itself; the reason a named child is out of school (illness, trouble at home, bullying, a worry about harm) is kept out of KEYFLOW until the owner rules, as in the certified anchor. Around it only: each agency can be a contact (rated under 245)",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3), referrals with consent and result; L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question, not answered here); open note rule OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). Referenced."
+  },
+  {
+   "duty": "242",
+   "status": "missing",
+   "product": "gathering a named child's registers, reports and medical notes. No v1 page was found that files a paper against a contact, and the reason a named child is out of school (illness, trouble at home, bullying, a worry about harm) is kept out of KEYFLOW until the owner rules, as in the certified anchor",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment. Referenced."
+  },
+  {
+   "duty": "237",
+   "status": "missing",
+   "product": "the case history holds the reasons, so it stays out: the reason a named child is out of school (illness, trouble at home, bullying, a worry about harm) is kept out of KEYFLOW until the owner rules, as in the certified anchor. A note on a contact is not a safe place for it: every member with crm read or write sees every contact and its notes unless narrowed to 'Only their book' (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), and no single note can be closed to some readers. The plain facts, dates and steps, are rated under L-5606",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question, not answered here); open note rule OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). Referenced."
+  },
+  {
+   "duty": "245",
+   "status": "partial",
+   "product": "the list of where to send a family for bus fare, uniforms, meals, counselling or extra lessons. Each agency is a contact (apps/server/src/modules/crm/crm.controller.ts:617) marked Partner, Community or Referral Source (apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16; packages/shared/src/contact-relationship.ts:11), with tags for what it offers (apps/web/src/components/contacts/contact-form.tsx:509) and a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) on how to apply; its number and address can go to the parent: a WhatsApp message can be opened, ready to edit, from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466) and is then sent by hand in WhatsApp; KEYFLOW keeps no copy. Telling the parent where to go face to face is advice and is missing. Not held: who was referred, the parent's consent and what came of it",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3). Referenced."
+  },
+  {
+   "duty": "L-21458",
+   "status": "missing",
+   "product": "seeing which absences need follow-up is judgement on the register, and no v1 page holds a register to read. A whole-word search of the web app, the shared code and the Prisma schema (tests left out) for attendance, truant, truancy, absentee, absence, pupil and guardian finds nothing. Around it only: the day to look again can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment, attendance per class session. Referenced."
+  },
+  {
+   "duty": "L-3755",
+   "status": "missing",
+   "product": "visiting and explaining are acts done with people. Around it only: a visit agreed with a parent can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with a place (packages/db/prisma/schema.prisma:3918); most such visits are not agreed beforehand. That a visit was made is rated under L-5606",
+   "followUp": "Not drafted: the visit (rating rule)."
+  },
+  {
+   "duty": "L-5606",
+   "status": "partial",
+   "product": "the task is keeping a record, and a page keeps its plain part as text. The parent is a contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754) with fields the school defines, such as pupil and class (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861); the dates absent and each call, letter or visit can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51); the next step can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). A field keeps one current value per contact (packages/db/prisma/schema.prisma:2746), so a second child overwrites the first and last term's class is lost. A pupil can instead be a contact marked Under 18 (packages/shared/src/contact-age-groups.ts:2; apps/web/src/components/contacts/contact-form.tsx:523), but two live contacts may not share an email or a phone (packages/db/prisma/schema.prisma:2667), so brothers and sisters cannot each carry the parent's. Every member with crm read or write sees every contact and its notes unless narrowed to 'Only their book' (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), and no single note can be closed to some readers. Not held: the register itself, a count of days missed, a link from parent to child, and papers. A whole-word search of the web app, the shared code and the Prisma schema (tests left out) for attendance, truant, truancy, absentee, absence, pupil and guardian finds nothing. No reason for an absence goes in",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-21446",
+   "status": "partial",
+   "product": "sending the warning in writing. An email goes out from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no file attached; it opens, for example, from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The officer as set here does not hold revenue, so the school office or principal sends it. For a short notice, a WhatsApp message can be opened, ready to edit, from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466) and is then sent by hand in WhatsApp; KEYFLOW keeps no copy. That it was sent can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51). Deciding to warn is missing. The words are typed each time: no page counts the days missed, numbers the letter, sets the date to improve or proves delivery",
+   "followUp": "L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment, part (7), parents of a class. Referenced."
+  },
+  {
+   "duty": "L-21450",
+   "status": "partial",
+   "product": "the correspondence only. The body can be a contact with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) saying that a report was made and when, with no child named, and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) to chase the answer. An email goes out from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no file attached; it opens, for example, from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The officer as set here does not hold revenue, so the principal sends it, and it should carry no reason or family detail. Which form the body wants was not checked. Not held: the report, its reference and the answer",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT as amended by L084 (a report to an authority); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-1624",
+   "status": "missing",
+   "product": "recommending a hearing or starting court action is a legal act outside KEYFLOW, and its papers name the child. Around it only: a hearing date can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-5623",
+   "status": "partial",
+   "product": "writing and keeping the report. The document generator (Settings > Business profile > Outputs: apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21) drafts it with AI (apps/server/src/modules/documents/documents.service.ts:237) from typed notes; its text is then corrected by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no attendance report; the nearest is the Annual Review Report (apps/server/src/modules/documents/document-taxonomy.ts:235), so the headings must be rewritten. Give it figures only, no child's name: the notes go to an AI model, and any member of the business can read a kept document (docs/reconstruction/REST-READ-SCOPE-CENSUS.md:687). Not held: the figures, which must be counted by hand elsewhere",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience) with its L073 amendment, part (7), counts per programme and term. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "School attendance officer (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows 245, L-5606, L-21446 and L-21450: parents and agencies as contacts, with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only, so it is set per member (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "School attendance officer (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "row L-5623: drafting and correcting the summary (apps/server/src/modules/documents/documents.controller.ts:21); above the Staff preset, and it also opens other operations work (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "School attendance officer (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "row L-5623: the generator sits behind the Settings door (apps/web/src/lib/nav-config.ts:282); the Staff preset gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "School attendance officer (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits and meetings agreed with a parent (apps/server/src/modules/bookings/bookings.controller.ts:207); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "School attendance officer (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "no money duty; email is sent by the office or principal, and the officer writes short notices by WhatsApp; author judgement"
+  },
+  {
+   "role": "School attendance officer (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "notes name children; author judgement. The generator opens with operations write, not with this module"
+  },
+  {
+   "role": "Principal or school office",
+   "module": "revenue",
+   "access": "write",
+   "why": "sends the emails in rows L-21446 and L-21450 (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Principal or school office",
+   "module": "crm",
+   "access": "write",
+   "why": "opens the contact to send from and defines the school's fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Each partial row stands on access the officer holds, except the emails, which the office or principal sends. crm write shows the officer every contact of the school, and shows the officer's notes to every other member with crm access (packages/db/src/crm-access.ts:47). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Send a formal warning to a parent",
+   "approverRole": "Principal",
+   "moneyLimit": null,
+   "product": "none: an email goes out when the person with revenue write presses send"
+  },
+  {
+   "decision": "Report a pupil to the authority or recommend a hearing",
+   "approverRole": "Principal, unless the law gives the officer that power (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none; an approval request of the General kind (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134) can be decided at operations write, but it should not name a child"
+  },
+  {
+   "decision": "Pass on a worry that a child may be harmed",
+   "approverRole": "None needed: it should not wait for approval",
+   "moneyLimit": null,
+   "product": "none, and none proposed: L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no money duty is rated. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for an absence, a home visit or a warning, and no event should carry a child's case.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on an appointment, licence or background check for attendance officers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (245, L-5606, L-21446, L-21450, L-5623); 7 missing (239, 250, 242, 237, L-21458, L-3755, L-1624). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The five anchored rows have the status of the certified 21-1021.00 (L202c2). L-3755, L-5606, L-1624 and L-5623 have the certified status of the code each comes from. 13-1041.00 is certified in depth only, with no statuses: L-21458 is missing as in Education inspector (G052) and L-21450 partial as in Municipal inspector (G051). L-21446 differs from G051, where it is missing: there the warning is a council's formal notice, here it is a school's letter, which can be sent from a page; if the officer acts for a public authority it is missing here too. L-5606 is partial and 237 missing because only the plain facts may be kept, not the case. Each inherited partial was tested against LC-D64 itself: 245, L-21446 and L-21450 because a message can be sent and its date kept, L-5606 and L-5623 because the task is keeping or writing a record. The partial rows are weak: v1 has no register, no pupil record and no count of days missed. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:28:39Z",
+  "note": "time this file was built; one product survey served both G070 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

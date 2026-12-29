@@ -12664,10 +12664,10 @@
    "ready": 359,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 539,
+   "remainingLabels": 537,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 10,
+   "openBatches": 11,
    "next": [
     "G042-LEAN-RECORD",
     "G045-LEAN-RECORD",

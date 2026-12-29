@@ -1,0 +1,508 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G070r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G070",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-99b3db3fe7537707",
+ "title": "Refugee resettlement worker",
+ "globalLabel": {
+  "id": "PW-DISC-99b3db3fe7537707",
+  "title": "Refugee resettlement worker",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3952 (canonicalCandidate 21-1021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "21-1021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "47.9",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1448"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 21-1021.00 (L202c2, ledger CL-LEAN-20261217-A311-r1), 21-1093.00 (L231r2, CL-LEAN-20261216-A250-r1), 43-4061.00 (L108c1, CL-LEAN-20261216-A257-r1) and 27-3091.00 (L250c1, CL-LEAN-20261217-A295-r1), and with Community outreach worker (wip/G066/r1) and Safeguarding officer (wip/G023/r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:280 and occupation_data.csv:286. The 21 tasks of 21-1021.00 are task_statements.csv:5565-5585; the 19 of 21-1093.00 are task_statements.csv:5653-5671. 21-1099.00 (occupation_data.csv:288) is an All Other code with no task statements, so nothing could be taken from it. No job title and no task statement in O*NET names refugees or resettlement. Near titles: \"Caseworker\" (21-1021.00, job_titles.csv:10258), \"Case Aide\" (21-1093.00, job_titles.csv:10612), \"Case Worker\" (21-1099.00, job_titles.csv:10714), \"Settlement Worker\" (21-1099.00, job_titles.csv:10754), \"Settlement Worker\" (21-1029.00, job_titles.csv:10479) and \"Settlement Worker\" (21-1019.00, job_titles.csv:10240); O*NET does not say what a Settlement Worker settles.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once each (fallriverschools.org on the attendance officer, en.wikipedia.org on refugee resettlement); the network settings did not allow either. One web search listed results on attendance officers, but none could be opened, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: the front-line worker of a small charity, church group or social enterprise in Trinidad and Tobago who helps refugee adults and households settle: meets them, finds a home, sorts out school, work and clinic papers, shows them how things work and sends them to other help (author judgement, UNVERIFIED). THE OTHER JOB the title can mean is the officer of a government or international body who decides who is resettled and where; that is a public decision and is not rated (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)). DUPLICATE CHECK: 21-1093.00 Social and Human Service Assistants is certified and is the closest code; four of the duties here are its tasks (3770, 3756, 3761, 3754). It is not plainly the same job: it lists no refugee title, and it has no settling-in plan with the household, no arranging of outside services, no school or job papers and no work across languages and customs. So the dossier is written, and the queued anchor is kept; whether 21-1093.00 should be the anchor is for the queue owner. SAME JOB, still only queued: Refugee caseworker (PW-DISC-bff311e34b40247c, scope/ingest/IG207.json, same anchor) reads as this job under another name and has no finished dossier; its record adds asylum status and its limits, and spotting torture or trafficking, which are met here only as a referral. The reviewer and the queue owner may let one dossier serve both. How it differs from other labels: Community outreach worker (PW-DISC-758d1690f5485e65, wip/G066) tells any neighbour what help exists and follows up briefly, and carries no households; Nonprofit programme officer (PW-DISC-640c634f764bc396, wip/G054) runs the funded programme and its reports; Humanitarian protection officer (PW-DISC-13b1837b1668e9f1, IG042) records abuse and raises it with authorities; Immigration case officer (PW-DISC-8d2cfc3802ee2e37) decides applications; Settlement officer (PW-DISC-d6940003635e5087, IG257) is queued under a billing code. Why a person fled, their immigration status and papers, their health and any harm they suffered are kept out of KEYFLOW until the owner rules (author judgement, following the certified anchor's treatment of case notes about named families). Whether nonprofits' gifts and grants belong in v1 also waits on the owner (L049 draft FU-ATLAS-DONATIONS).",
+ "coreDuties": [
+  {
+   "id": "235",
+   "duty": "Interview clients individually, in families, or in groups, assessing their situations, capabilities, and problems to determine what services are required to meet their needs.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:5566",
+    "task_ratings.csv:48357"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "241",
+   "duty": "Develop and review service plans in consultation with clients and perform follow-ups assessing the quantity and quality of services provided.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:5568",
+    "task_ratings.csv:48375"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "245",
+   "duty": "Refer clients to community resources for services, such as job placement, debt counseling, legal aid, housing, medical treatment, or financial assistance, and provide concrete information, such as where to go and how to apply.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:5573",
+    "task_ratings.csv:48420"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "244",
+   "duty": "Provide, find, or arrange for support services, such as child care, homemaker service, prenatal care, substance abuse treatment, job training, counseling, or parenting classes to prevent more serious problems from developing.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:5575",
+    "task_ratings.csv:48438"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "237",
+   "duty": "Maintain case history records and prepare reports.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5565",
+    "task_ratings.csv:48348"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "254",
+   "duty": "Determine clients' eligibility for financial assistance.",
+   "taskType": "Supplemental",
+   "importance": 3.41,
+   "rows": [
+    "task_statements.csv:5585",
+    "task_ratings.csv:48528"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "L-3770",
+   "duty": "Assist in locating housing for displaced individuals.",
+   "taskType": "Supplemental",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:5662",
+    "task_ratings.csv:49221"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3770, statement copied exactly (task_statements.csv:5662; importance and type are that occupation's). For this title: finding the household's first rooms or house, talking to landlords and getting it ready. Displaced people are this worker's whole caseload."
+  },
+  {
+   "id": "L-9741",
+   "duty": "Prepare applications and forms for applicants for such purposes as school enrollment, employment, and medical services.",
+   "taskType": "Supplemental",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:12743",
+    "task_ratings.csv:111510"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4061.00 Eligibility Interviewers, Government Programs, task 9741, statement copied exactly (task_statements.csv:12743; importance and type are that occupation's). For this title: the first weeks' papers: school places for the children, job applications, registering at a clinic. In O*NET this belongs to eligibility interviewers; here the worker fills in forms that belong to other bodies."
+  },
+  {
+   "id": "L-3756",
+   "duty": "Advise clients regarding food stamps, child care, food, money management, sanitation, or housekeeping.",
+   "taskType": "Core",
+   "importance": 3.4,
+   "rows": [
+    "task_statements.csv:5660",
+    "task_ratings.csv:49203"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3756, statement copied exactly (task_statements.csv:5660; importance and type are that occupation's). For this title: teaching daily life in a new country: money, prices, shopping, child care and rules of the home. The task's food stamps are a United States scheme."
+  },
+  {
+   "id": "L-3761",
+   "duty": "Transport and accompany clients to shopping areas or to appointments, using automobile.",
+   "taskType": "Supplemental",
+   "importance": 2.83,
+   "rows": [
+    "task_statements.csv:5670",
+    "task_ratings.csv:49293"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3761, statement copied exactly (task_statements.csv:5670; importance and type are that occupation's). For this title: meeting people on arrival and going with them to the office, the school, the clinic and the shops until they can go alone."
+  },
+  {
+   "id": "L-9327",
+   "duty": "Identify and resolve conflicts related to the meanings of words, concepts, practices, or behaviors.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:8123",
+    "task_ratings.csv:71172"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3091.00 Interpreters and Translators, task 9327, statement copied exactly (task_statements.csv:8123; importance and type are that occupation's). For this title: noticing when a word, a form or a custom has been misunderstood between the newcomer and an office, a landlord or a neighbour, and putting it right. The interpreting itself is usually done by an interpreter."
+  },
+  {
+   "id": "L-3754",
+   "duty": "Keep records or prepare reports for owner or management concerning visits with clients.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:5655",
+    "task_ratings.csv:49158"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3754, statement copied exactly (task_statements.csv:5655; importance and type are that occupation's). For this title: the plain visit log the coordinator and the funder ask for: who was seen, when, and what was arranged. The confidential part is task 237."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 21-1021.00: 6 of 21 tasks, those that fit adults and whole households. Left out as work with children, parents and schools: 250, 243, 240, 239, 251, 253, 238 and 249. Left out as counselling or arranging medical and psychiatric tests: 236, 256 and 246. Left out: 242 (collecting records, part of 237), 255 (research), 252 (supervising) and 257 (committees and lobbying). Label-specific: four tasks of 21-1093.00, one of 43-4061.00 and one of 27-3091.00, copied exactly. Not used from 21-1093.00: 3753 (near 245), 3755 (near 3756), 3759 (histories, near 235), 3771 (tax and rent forms, near 9741), 3757 (near 3754), 21179 and 21180 (needs and care plans, near 235 and 241), and the tenant, meal and institution tasks. O*NET has no task for meeting people on arrival or for explaining immigration papers; the first is read into 3761 and the second is a referral under 245. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:18385"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18386"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18390"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18388"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:18393"
+  }
+ ],
+ "toolsNote": "Five software rows of 21-1021.00; its medical record, training and student systems are left out. Phones, message apps, translation apps and a vehicle are used in the field; O*NET lists none under this code. Which case system local groups use was not checked.",
+ "records": [
+  {
+   "name": "Household case file",
+   "fields": [
+    "case number",
+    "adults and children",
+    "languages",
+    "needs found",
+    "status and papers",
+    "risks",
+    "restricted readers"
+   ],
+   "basis": "tasks 235, 237; kept outside KEYFLOW until the owner rules; no product record"
+  },
+  {
+   "name": "Settling-in plan",
+   "fields": [
+    "case number",
+    "goal",
+    "step",
+    "who does it",
+    "by when",
+    "done or not"
+   ],
+   "basis": "task 241; product: none"
+  },
+  {
+   "name": "Visit log",
+   "fields": [
+    "date",
+    "case number or name",
+    "kind of contact",
+    "what was arranged",
+    "next step and date"
+   ],
+   "basis": "task 3754; product: a dated note and a dated task on a contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "name": "Agency and provider list",
+   "fields": [
+    "agency",
+    "what it offers",
+    "cost",
+    "languages spoken",
+    "how to apply",
+    "last checked"
+   ],
+   "basis": "tasks 245, 244; product: contacts marked as partners, with tags and notes (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "name": "Housing search",
+   "fields": [
+    "address and landlord",
+    "rent and deposit",
+    "rooms",
+    "viewed on",
+    "offered to",
+    "result"
+   ],
+   "basis": "task 3770; product: none beyond the landlord as a contact"
+  },
+  {
+   "name": "Settling-in money",
+   "fields": [
+    "case number",
+    "what for",
+    "amount",
+    "decided by",
+    "paid on",
+    "receipt"
+   ],
+   "basis": "task 254; product: an expense with a contact (apps/server/src/modules/expenses/expenses.controller.ts:169); no decision or reason"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Meet the household and take them to their first place to stay",
+   "duty": "L-3761"
+  },
+  {
+   "step": "Sit down with them, and an interpreter if needed, and find out what they need",
+   "duty": "235",
+   "decision": {
+    "question": "Is anyone in danger or in need of urgent care?",
+    "branches": [
+     "yes: get help at once and tell the coordinator",
+     "no: go on to the plan",
+     "not sure: ask the coordinator the same day"
+    ]
+   }
+  },
+  {
+   "step": "Agree a plan for the first weeks",
+   "duty": "241"
+  },
+  {
+   "step": "Find a home they can afford",
+   "duty": "L-3770"
+  },
+  {
+   "step": "Arrange language classes, child care, furniture and other services",
+   "duty": "244"
+  },
+  {
+   "step": "Fill in the school, job and clinic forms with them",
+   "duty": "L-9741",
+   "decision": {
+    "question": "Does the form depend on immigration status?",
+    "branches": [
+     "no: fill it in and send it",
+     "yes: send them to a lawyer or the authority first; give no legal advice",
+     "the office refuses: tell the coordinator"
+    ]
+   }
+  },
+  {
+   "step": "Show them how to budget, shop and get around",
+   "duty": "L-3756"
+  },
+  {
+   "step": "Clear up misunderstandings with the landlord, school or employer",
+   "duty": "L-9327"
+  },
+  {
+   "step": "Write up each visit",
+   "duty": "L-3754"
+  },
+  {
+   "step": "Review the plan, and close the case or carry on",
+   "duty": "241",
+   "decision": {
+    "question": "Can the household manage without the worker?",
+    "branches": [
+     "yes: close and say whom to call",
+     "partly: set the next review",
+     "no: ask the coordinator for more time or other help"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The order changes with the household.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who counts as a refugee or asylum seeker, what status and papers they can have, whether they may work, rent, go to school or use public clinics, which body registers or resettles them, who may give immigration advice, what must be reported when a person has been harmed, and what rules cover their personal details were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "235",
+   "status": "missing",
+   "product": "interviewing a newly arrived household and judging what it needs is interviewing and assessment; why a person fled, their immigration status and papers, their health and any harm they suffered are kept out of KEYFLOW until the owner rules (author judgement, following the certified anchor's treatment of case notes about named families). Around it only: the meeting can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469). A whole-word search of the web app, the shared code and the Prisma schema (tests left out) for refugee, asylum, resettlement, interpreter, preferred language, landlord, household, caseload, case file and caseworker finds nothing",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, with its L101 amendment; open note rule OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465); L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question, not answered here). Referenced."
+  },
+  {
+   "duty": "241",
+   "status": "missing",
+   "product": "making a settling-in plan with the household and judging whether the services did their work is planning and evaluation. No v1 page holds a plan with goals, dates and results. Around it only: one next step can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293)",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, with its L101 amendment (a non-clinical plan with review dates). Referenced."
+  },
+  {
+   "duty": "245",
+   "status": "partial",
+   "product": "the list of where to send people, and sending it. Each agency, legal aid office, employer or clinic is a contact (apps/server/src/modules/crm/crm.controller.ts:617) marked Partner, Community or Referral Source (apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16; packages/shared/src/contact-relationship.ts:11), with tags for what it offers (apps/web/src/components/contacts/contact-form.tsx:509) and a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) on how to apply. Its details can go to the newcomer: a WhatsApp message can be opened, ready to edit, from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466) and is then sent by hand in WhatsApp; KEYFLOW keeps no copy. Advice on where to go and how to apply, given face to face, is missing, and advice on immigration papers belongs to a lawyer or the authority. Not held: who was referred, their consent and what came of it",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3), referrals with consent and result. Referenced."
+  },
+  {
+   "duty": "244",
+   "status": "partial",
+   "product": "the finding and arranging, not the service. The provider of a language class, child care, furniture or a job course is a contact marked Partner (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:7); what was agreed with it can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), and the day to check can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). An email goes out from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no file attached; it opens, for example, from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The worker as set here does not hold revenue, so the coordinator sends it. The note is about the provider and names no newcomer. Not held: which household gets which service, from when, and whether it came",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "237",
+   "status": "missing",
+   "product": "the case history carries the person's story and status, so it stays out: why a person fled, their immigration status and papers, their health and any harm they suffered are kept out of KEYFLOW until the owner rules (author judgement, following the certified anchor's treatment of case notes about named families). A note on a contact is not a safe place for it: every member with crm read or write sees every contact and its notes unless narrowed to 'Only their book' (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), and no single note can be closed to some readers. The plain log of visits is rated under L-3754",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION; open note rule OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465); L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question, not answered here). Referenced."
+  },
+  {
+   "duty": "254",
+   "status": "missing",
+   "product": "deciding who may have the charity's settling-in money, or whether a public scheme will pay, is judging a household's means. Around it only: money the charity has decided to give can be an expense with a contact (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; packages/db/prisma/schema.prisma:5007) at expenses write, which the worker is not given here. Not held: the rule for who qualifies, the decision and its reason",
+   "followUp": "L049 draft FU-ATLAS-DONATIONS (whether gifts and grants belong in v1 waits on an owner ruling); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L108 amendment, for public schemes. Referenced."
+  },
+  {
+   "duty": "L-3770",
+   "status": "missing",
+   "product": "looking for a home, viewing it and speaking for the household to a landlord is help given in person. Around it only: a landlord or agency can be a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056). Not held: rooms available, rent, the lease and who lives where. A whole-word search of the web app, the shared code and the Prisma schema (tests left out) for refugee, asylum, resettlement, interpreter, preferred language, landlord, household, caseload, case file and caseworker finds nothing",
+   "followUp": "L039 draft FU-ATLAS-PROPERTY-MANAGEMENT covers letting by a landlord, not this. The help is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-9741",
+   "status": "missing",
+   "product": "filling in a school's, an employer's or a clinic's form is done on that body's own paper or site, and the answers include health and status. No v1 page was found that files a paper against a contact, so copies are not kept either. Around it only: a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) can remind the worker to ask what happened",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-3756",
+   "status": "missing",
+   "product": "showing someone how to budget, shop and run a home is advice and teaching. Around it only: a home visit can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) with a place (packages/db/prisma/schema.prisma:3918)",
+   "followUp": "Not drafted: advice (rating rule). A group session: L002 draft FU-ATLAS-SLOT-CAPACITY with its L003 amendment. Referenced."
+  },
+  {
+   "duty": "L-3761",
+   "status": "missing",
+   "product": "meeting, driving and going with people are physical acts. Around it only: the trip can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and its title should not name the person or the place",
+   "followUp": "Not drafted: a physical act (rating rule)."
+  },
+  {
+   "duty": "L-9327",
+   "status": "missing",
+   "product": "seeing and clearing up a misunderstanding is judgement between people. Around it only: an interpreter can be a contact with the languages as tags (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:509), and an hour with one a booking (apps/server/src/modules/bookings/bookings.controller.ts:207). The language a newcomer speaks has no field of its own; the business can add one (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)",
+   "followUp": "Not drafted: a judgement (rating rule)."
+  },
+  {
+   "duty": "L-3754",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps its plain part as text: a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), saying the date, that a visit was made and what was arranged, with the next step as a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). The contact can carry a case number in a field the business defines (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) instead of anything about status. Every member with crm read or write sees every contact and its notes unless narrowed to 'Only their book' (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), and no single note can be closed to some readers, so nothing that could put the person at risk goes in, an address kept secret included. Not held: a report handed to a named supervisor and marked as read, and counts per household or month",
+   "followUp": "The L231 amendment of L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION (a visit report handed to a named supervisor), and part (4), services counted per programme and period. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Resettlement worker (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "every partial row: agencies, providers and the visit log as contacts, with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only, so it is set per member (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Resettlement worker (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "agreed visits and trips (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); no partial row depends on it; the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Resettlement worker (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "no invoice or payment duty; email is sent by the coordinator, and the worker writes by WhatsApp; author judgement"
+  },
+  {
+   "role": "Resettlement worker (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "the coordinator records money given; author judgement"
+  },
+  {
+   "role": "Resettlement worker (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "notes are about people at risk; author judgement"
+  },
+  {
+   "role": "Resettlement coordinator or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "sends the email in row 244 (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Resettlement coordinator or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "records settling-in money once decided (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Resettlement coordinator or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "reads the visit notes and defines the fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "role": "Resettlement coordinator or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row stands on the worker's own crm access; the email in row 244 adds to it and needs the coordinator. crm access shows every contact and note to other members too (packages/db/src/crm-access.ts:47), which is why the case history stays out. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Give settling-in money to a household",
+   "approverRole": "Coordinator or owner",
+   "moneyLimit": null,
+   "product": "an Expense or General request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to the cost recorded later"
+  },
+  {
+   "decision": "Share a person's details with another agency, a landlord or an employer",
+   "approverRole": "The person themselves",
+   "moneyLimit": null,
+   "product": "none: no consent for sharing was found on the contact pages used here"
+  },
+  {
+   "decision": "Close a case",
+   "approverRole": "Coordinator",
+   "moneyLimit": null,
+   "product": "none: no case is held"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Contacts and notes are shared with other roles, nothing found emits an event for a household settled or a referral made, and no event should carry a person's status.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, registration or background check for resettlement workers in Trinidad and Tobago, or on who may give immigration advice; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (245, 244, L-3754); 9 missing (235, 241, 237, 254, L-3770, L-9741, L-3756, L-3761, L-9327). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The six anchored rows have the status of the certified 21-1021.00 (L202c2). L-3770, L-3756, L-3761 and L-3754 have the certified status of 21-1093.00, and L-9327 that of 27-3091.00. 43-4061.00 rates only its nine Core tasks, so 9741 has no certified status; it is missing like the near task 3771 in 21-1093.00, because the form belongs to another body. L-3754 is partial as in Community outreach worker (G066), and 237 is missing: the plain visit log and the confidential history are different records. Each inherited partial was tested against LC-D64 itself: 245 because the agency list is kept and can be sent, 244 because what was agreed with a provider is kept, L-3754 because the task is keeping a record. The partial rows are weak: they keep contacts, notes and dates, and nothing holds a household, a plan, a home or a service received. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:29:39Z",
+  "note": "time this file was built; one product survey served both G070 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
