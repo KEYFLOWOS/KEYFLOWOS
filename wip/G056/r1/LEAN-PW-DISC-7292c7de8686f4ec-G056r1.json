@@ -1,0 +1,601 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G056r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G056",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7292c7de8686f4ec",
+ "title": "Mobile phone repairer",
+ "globalLabel": {
+  "id": "PW-DISC-7292c7de8686f4ec",
+  "title": "Mobile phone repairer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2395 (canonicalCandidate 49-2011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "49-2011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "60.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1279"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 49-2011.00 (L080c3, ledger CL-LEAN-20261222-A591-r1), 49-2022.00 (L200c2, CL-LEAN-20261217-A305-r1), 49-2097.00 (L109c3, CL-LEAN-20261217-A305-r1), 49-2021.00 (L156c2, CL-LEAN-20261217-A305-r1), 41-2021.00 (L007c1, CL-LEAN-20261217-A302-r1) and 41-2031.00 (L005c1, CL-LEAN-20261217-A292-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:777. The 25 tasks of 49-2011.00 are task_statements.csv:14792-14816; none names a phone as the thing repaired. O*NET lists no title spelled Mobile Phone Repairer, Cell Phone Technician, Phone Repair Technician or Smartphone Repair Technician. Near titles: \"Telephone Repairer\" (49-2022.00, job_titles.csv:31489), \"Telephone Technician (Phone Tech)\" (49-2022.00, job_titles.csv:31492), \"Electronic Equipment Repairer\" (49-2021.00, job_titles.csv:31350). The one O*NET repair task that names telephones is task_statements.csv:14856, in the code for telephone equipment on wired networks.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One web search was run for the cash management title. It returned job advertisements, among them a credit union post titled business cash management specialist. Only the result list was seen: the advertisement page and a public careers page on phone repair were tried once each and the network settings did not allow them. No web page is a source for a duty here."
+ },
+ "scopeStatement": "Reading chosen: a person who repairs customers' mobile phones and tablets in a small shop or kiosk in Trinidad and Tobago, often self-employed and alone at the counter (author judgement, UNVERIFIED). The day is: take the phone in, find the fault, give a price, fit the part, test, hand it back and take the money; accessories are sold beside it. Different from the anchor: the customer's own article is held in the shop, the price is agreed before work, and there are no contract sites, printers or cash machines. Near labels: Computer repair technician (PW-DISC-97b0585fd2a1d719, an alias of the same anchor), Electronics repair technician (PW-DISC-98f3430c05d990a6, an alias of 49-2094.00) and Mobile phone sales adviser (PW-DISC-bdadc16f477041fe, scope/ingest/IG198.json, 41-2031.00), who sells phones and plans and repairs none. None is the same job. The queue's anchor is kept; 49-2022.00 is the only code whose repair task names telephones, but its work is lines, switches and exchanges, so the choice stays with the queue owner. In KEYFLOW a repair is a booking with notes, a customer contact, an invoice with payments, and parts counted by hand. What is missing is the phone itself: no page holds a repair ticket.",
+ "coreDuties": [
+  {
+   "id": "11623",
+   "duty": "Converse with customers to determine details of equipment problems.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:14796",
+    "task_ratings.csv:129861"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11639",
+   "duty": "Disassemble machines to examine parts, such as wires, gears, or bearings for wear or defects, using hand or power tools and measuring devices.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:14797",
+    "task_ratings.csv:129870"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11636",
+   "duty": "Test components or circuits of faulty equipment to locate defects, using oscilloscopes, signal generators, ammeters, voltmeters, or special diagnostic software programs.",
+   "taskType": "Core",
+   "importance": 3.52,
+   "rows": [
+    "task_statements.csv:14807",
+    "task_ratings.csv:129960"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11637",
+   "duty": "Repair, adjust, or replace electrical or mechanical components or parts, using hand tools, power tools, or soldering or welding equipment.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:14799",
+    "task_ratings.csv:129888"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11626",
+   "duty": "Reinstall software programs or adjust settings on existing software to fix machine malfunctions.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:14804",
+    "task_ratings.csv:129933"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11630",
+   "duty": "Operate machines to test functioning of parts or mechanisms.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:14800",
+    "task_ratings.csv:129897"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11627",
+   "duty": "Advise customers concerning equipment operation, maintenance, or programming.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:14794",
+    "task_ratings.csv:129843"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11633",
+   "duty": "Maintain parts inventories and order any additional parts needed for repairs.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:14795",
+    "task_ratings.csv:129852"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11631",
+   "duty": "Maintain records of equipment maintenance work or repairs.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:14798",
+    "task_ratings.csv:129879"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "11638",
+   "duty": "Complete repair bills, shop records, time cards, or expense reports.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:14809",
+    "task_ratings.csv:129978"
+   ],
+   "anchor": "49-2011.00"
+  },
+  {
+   "id": "L-689",
+   "duty": "Receive orders for services, such as rentals, repairs, dry cleaning, and storage.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:12084",
+    "task_ratings.csv:105660"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2021.00 Counter and Rental Clerks, task 689, statement copied exactly (task_statements.csv:12084; importance and type are that occupation's). For this title: taking repair jobs at the counter, by message and through the booking page, and giving each a time. The anchor's worker is mostly sent to machines; here the customer brings the phone in"
+  },
+  {
+   "id": "L-685",
+   "duty": "Receive, examine, and tag articles to be altered, cleaned, stored, or repaired.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:12094",
+    "task_ratings.csv:105750"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2021.00 Counter and Rental Clerks, task 685, statement copied exactly (task_statements.csv:12094; importance and type are that occupation's). For this title: booking the phone in: make, model and IMEI, marks and cracks already there, what was left with it (SIM, case, memory card), the fault, and a tag so that it goes back to the right person. No anchor task covers holding a customer's own article"
+  },
+  {
+   "id": "L-13743",
+   "duty": "Compute cost estimates for labor and materials.",
+   "taskType": "Supplemental",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:15003",
+    "task_ratings.csv:131616"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2097.00 Audiovisual Equipment Installers and Repairers, task 13743, statement copied exactly (task_statements.csv:15003; importance and type are that occupation's). For this title: giving the customer a price for the screen, battery or board work before the phone is opened, and again if more is found. No anchor task names an estimate"
+  },
+  {
+   "id": "L-23516",
+   "duty": "Remove and replace defective components and parts such as conductors, resistors, semiconductors, and integrated circuits, using soldering irons, wire cutters, and hand tools.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:14841"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2021.00 Radio, Cellular, and Tower Equipment Installers and Repairers, task 23516, statement copied exactly (task_statements.csv:14841; importance and type are that occupation's). For this title: work on the phone's main board under a microscope: charging sockets, connectors and chips. The O*NET task is about radio equipment. The anchor's 11637 names soldering; it does not name integrated circuits"
+  },
+  {
+   "id": "L-697",
+   "duty": "Compute sales prices, total purchases, and receive and process cash or credit payment.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:12120",
+    "task_ratings.csv:105984"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2031.00 Retail Salespersons, task 697, statement copied exactly (task_statements.csv:12120; importance and type are that occupation's). For this title: selling cases, chargers, screen protectors and used phones over the same counter, and taking the money for them"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 10 of the anchor's 25 tasks. Left out as office machine, cash machine or contract work: 11625 (travel to customers' premises), 11632 and 11628 (installing and testing new systems), 11634 (upgrades), 11645 (toner), 11643 (cables), 11644 (performance records) and 11641 (copying programs, drawing schematics). Left out as steps inside a kept duty: 11624 and 11629 (assembly) and 11640 (cleaning) in 11637; 11642 (reading schematics), 11635 and 11647 (adjusting and calibrating) in 11636. Left out: 11646 (training new repairers), since the usual shop is one person. Some repairers do call-outs; the anchor's 11625, certified partial as a booked visit, would then apply. Label-specific: five tasks copied exactly from four other O*NET codes, for taking jobs, holding the phone, pricing, board work and counter sales. Buying used phones was not listed: no source shows it is part of this title.",
+ "tools": [
+  {
+   "category": "Program testing software",
+   "example": "Personal computer diagnostic software",
+   "row": "software_skills.csv:29430"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory control system software",
+   "row": "software_skills.csv:29410"
+  },
+  {
+   "category": "Helpdesk or call center software",
+   "example": "Call tracking software",
+   "row": "software_skills.csv:29400"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:29431"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:29402"
+  },
+  {
+   "category": "Transaction security and virus protection software",
+   "example": "Virus detection software",
+   "row": "software_skills.csv:29438"
+  },
+  {
+   "category": "Operating system software",
+   "example": "Microsoft Windows",
+   "row": "software_skills.csv:29427"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29418"
+  }
+ ],
+ "toolsNote": "Eight of the software rows O*NET lists for 49-2011.00, chosen for a phone shop; the ticket, stock and booking programs named there are kinds, not makes. Phone makers' own test and restore programs are not in that list. Hand tools (small screwdrivers, heat mat, suction cup, spudger, microscope, hot air tool, meter) are author judgement and O*NET lists none here.",
+ "records": [
+  {
+   "name": "Repair ticket",
+   "fields": [
+    "ticket or tag number",
+    "customer and phone number to call",
+    "make, model, colour",
+    "IMEI or serial number",
+    "fault as told",
+    "condition and marks on arrival",
+    "items left with it",
+    "price agreed",
+    "ready-by date",
+    "stage"
+   ],
+   "basis": "tasks 685, 689, 11623; product: a booking with one notes field"
+  },
+  {
+   "name": "Customer consent",
+   "fields": [
+    "data may be lost",
+    "water sealing may be lost",
+    "maker's warranty may end",
+    "passcode given or phone unlocked by the customer",
+    "signature and date"
+   ],
+   "basis": "tasks 685, 11626; product: a dated line in the booking notes; the drawn signature is not kept"
+  },
+  {
+   "name": "Bench findings and test",
+   "fields": [
+    "cause found",
+    "parts fitted and grade",
+    "before and after readings",
+    "functions tried, pass or fail",
+    "tested by"
+   ],
+   "basis": "tasks 11639, 11636, 11630; product: booking notes only"
+  },
+  {
+   "name": "Parts stock",
+   "fields": [
+    "part and phone models it fits",
+    "grade",
+    "quantity",
+    "reorder level",
+    "cost",
+    "supplier"
+   ],
+   "basis": "task 11633; product: stock products with quantity and reorder level"
+  },
+  {
+   "name": "Repair bill and payment",
+   "fields": [
+    "parts",
+    "labour",
+    "deposit taken",
+    "payment method",
+    "warranty period on the work"
+   ],
+   "basis": "tasks 11638, 697; product: an invoice with payments; no warranty field"
+  },
+  {
+   "name": "Collection record",
+   "fields": [
+    "date told it is ready",
+    "collected by",
+    "date collected",
+    "phones not collected"
+   ],
+   "basis": "task 685; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Greet the customer and hear what is wrong",
+   "duty": "11623"
+  },
+  {
+   "step": "Look the phone over, note marks and items left, and tag it",
+   "duty": "L-685"
+  },
+  {
+   "step": "Give a price and a ready time",
+   "duty": "L-13743",
+   "decision": {
+    "question": "Does the customer accept the price?",
+    "branches": [
+     "yes: take the job, with a deposit if a part must be ordered",
+     "no: hand the phone back",
+     "price cannot be known until it is opened: agree a fee for looking"
+    ]
+   }
+  },
+  {
+   "step": "Book the repair",
+   "duty": "L-689"
+  },
+  {
+   "step": "Open the phone and test for the cause",
+   "duty": "11636",
+   "decision": {
+    "question": "Is the fault what was priced?",
+    "branches": [
+     "yes: go on",
+     "more damage found: stop, call the customer and give a new price",
+     "not repairable or not worth it: close up and return the phone"
+    ]
+   }
+  },
+  {
+   "step": "Check that the part is in stock",
+   "duty": "11633",
+   "decision": {
+    "question": "Is the right part in stock?",
+    "branches": [
+     "yes: take it and reduce the count",
+     "no: order it and tell the customer the new date"
+    ]
+   }
+  },
+  {
+   "step": "Fit the part",
+   "duty": "11637"
+  },
+  {
+   "step": "Try every function",
+   "duty": "11630",
+   "decision": {
+    "question": "Does the phone work as it should?",
+    "branches": [
+     "yes: tell the customer it is ready",
+     "no: go back to the bench"
+    ]
+   }
+  },
+  {
+   "step": "Explain the repair and how to care for the phone",
+   "duty": "11627"
+  },
+  {
+   "step": "Make the bill, take the payment and hand the phone back",
+   "duty": "11638"
+  },
+  {
+   "step": "Write up the repair",
+   "duty": "11631"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. A board repair adds microscope work after the test step.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a phone repair shop needs a licence or registration, what guarantee must be given on a repair, how long an uncollected phone must be kept and whether it may be sold, what a repairer must do on being handed a phone reported stolen, what privacy duties apply to data seen on a phone, and how old batteries must be thrown away were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "11623",
+   "status": "partial",
+   "product": "what the customer says is wrong can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). The booking the customer makes on the public page sends no notes (apps/web/src/app/book/[slug]/page.tsx:971), so a fault reported that way must be asked for and typed afterwards. Not held: the fault as a field of a job that names the phone, and the call or message itself; the log route for a call has no page that uses it",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (unit with repair history, stages); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "11639",
+   "status": "missing",
+   "product": "opening the phone and looking for a swollen battery, liquid marks, corrosion or a torn cable is hand work and inspection. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: photos of the phone as opened, and a list of findings. The certified anchor does not rate this task",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L057 amendment (typed results per trade); L011 draft FU-ATLAS-RECORD-FILING (a photo filed against a record). Referenced."
+  },
+  {
+   "duty": "11636",
+   "status": "missing",
+   "product": "testing the charging current, screen, battery and board with a meter or a test program is a physical test. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: each reading with pass or fail",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L057 amendment; referenced."
+  },
+  {
+   "duty": "11637",
+   "status": "missing",
+   "product": "fitting a screen, battery, camera or charging port is hand work, and hand work is missing under LC-D64. The certified anchor still rates this task partial, because the job is a booking with an invoice; here the booking is counted once, in row L-689, and the invoice in row 11638. The certified 49-2022.00 rates the repair of faulty telephones (its row 11653) missing on this same ground. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the part fitted, its grade (maker's or copy) and the warranty on it",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 (parts and labour) and L057 (guarantee on the work) amendments; planned H1-E2-WARRANTY-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1720, todo). Referenced."
+  },
+  {
+   "duty": "11626",
+   "status": "missing",
+   "product": "loading the phone's software again, clearing a fault after an update, or moving the customer's data to another phone is technical work done with the maker's tools. The certified anchor rates this task partial because the change can be typed in booking notes; a note is around the work and is not the work, and the certified 49-2022.00 rates its software task (row 11675) missing. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: whether the data was copied first, the customer's agreement that it may be lost, and that a passcode given for testing was removed. A passcode should not be typed in a note that other members can read",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L080 amendment (computers: software and data) and L071 amendment (settings per device); referenced."
+  },
+  {
+   "duty": "11630",
+   "status": "missing",
+   "product": "trying calls, touch, cameras, speaker, charging and signal before the phone goes back is a test. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The owner can have a Quality Control Checklist drafted (apps/server/src/modules/documents/document-taxonomy.ts:302; apps/server/src/modules/documents/documents.controller.ts:72), a form that names no phone. Not held: the check for each phone, with who did it",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (completed-work check); L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "11627",
+   "status": "missing",
+   "product": "telling the customer how to care for the battery, that water sealing may be lost, or that a repair is not worth the price is spoken advice. Around it only: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The v1 contact page also has a WhatsApp link that opens the person's own WhatsApp (apps/web/src/components/contacts/contact-detail-header.tsx:466); nothing is kept",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; referenced."
+  },
+  {
+   "duty": "11633",
+   "status": "partial",
+   "product": "screens, batteries and ports can be stock products counted on the Inventory page at storefront write (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:162; apps/server/src/modules/marketplace/marketplace.controller.ts:191), with a reorder level (packages/db/prisma/schema.prisma:5902). A part fitted is taken off by hand with a manual adjustment (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/server/src/modules/marketplace/marketplace.controller.ts:623), and one broken on the bench as damaged (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646). A supplier's bill or an expense records what was bought at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279; apps/server/src/modules/expenses/expenses.controller.ts:169). Not held: which phone models a part fits and its grade; a part ordered for one waiting customer; and stock leaving by itself, because neither a booking nor an invoice line moves it: an invoice line on a stock product is only checked for whole units (apps/server/src/modules/commerce/commerce.service.ts:947). An order to a supplier is a purchase order, hidden with Procurement (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-CONSUMPTION; L002 draft FU-ATLAS-INVOICE-STOCK; L031 draft FU-ATLAS-PARTS-CATALOG; L005 draft FU-ATLAS-SPECIAL-ORDER. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "11631",
+   "status": "partial",
+   "product": "each repair can be a booking with the work typed in its notes (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), and the customer's Bookings tab shows earlier bookings with their notes (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). Not held: a history by phone. A custom field on the contact could hold one IMEI at a time, since it keeps one value per contact (apps/web/src/components/contacts/contact-form.tsx:861; packages/db/prisma/schema.prisma:2746). The owner alone can save a unit with a serial number and warranty date under Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431); it is a list of the business's own site assets, names no customer and keeps no repair history. The server also has serial and warranty routes (apps/server/src/modules/continental-ops/serial-warranty.controller.ts:56), but no web page calls them. A search of the web app, the shared code, the schema and the bookings, customer, sales and stock server code for IMEI, phone repair, repair ticket, job card, claim tag and passcode finds nothing",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment; planned H1-E2-SERIAL-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1687, todo) and H1-E2-WARRANTY-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1720, todo). Referenced."
+  },
+  {
+   "duty": "11638",
+   "status": "partial",
+   "product": "the repair bill. Marking a booking with a customer completed asks the server to draw up its invoice (apps/web/src/app/app/bookings/page.tsx:565; apps/server/src/modules/bookings/bookings.controller.ts:140; apps/server/src/modules/bookings/bookings.service.ts:742), or the invoice is made from the booking (apps/web/src/app/app/bookings/page.tsx:632; apps/server/src/modules/bookings/bookings.controller.ts:151). It can also be typed line by line, parts and labour, at revenue write (apps/web/src/app/app/commerce/invoices/new/page.tsx:215; apps/server/src/modules/commerce/commerce.controller.ts:922). The payment is recorded on the invoice with its method (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:870). Parts bought are expenses (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243). Not held: the shop's job sheet with the phone on it, and hours per technician (Time tracking is hidden: packages/shared/src/v1-modules.ts:235)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (parts and labour); L001 draft FU-ATLAS-COUNTER-CHECKOUT. Referenced."
+  },
+  {
+   "duty": "L-689",
+   "status": "partial",
+   "product": "a repair is a service with a price and length, booked with a customer, a staff member and a time at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/app/bookings/components/booking-form.tsx:245; apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:207). A customer can book one on the public page (apps/server/src/modules/bookings/bookings.controller.ts:330; apps/web/src/app/book/[slug]/page.tsx:971), and the service can ask for a deposit (apps/web/src/app/app/bookings/components/catalog-capacity/service-policy-editors.tsx:221). Not held: a drop-off with no appointment, whose work takes no set hour. The in-app form will not save without a date, a time, a service and a staff member, so a phone left for two days takes a made-up slot. There is no ready-by date and no stage such as waiting for a part or ready to collect: a booking is only pending, confirmed, completed, cancelled or no-show. No rental or storage order exists; this job has none",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (stages); L004 draft FU-ATLAS-ITEM-CUSTODY (ready date, collection). Referenced."
+  },
+  {
+   "duty": "L-685",
+   "status": "missing",
+   "product": "receiving, looking over and tagging the customer's phone is done by hand, and nothing in v1 records an article held for a customer. Around it only: marks and items left can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The booking has a Capture Client Sign-Off pad, but the drawing stays on the open page and is not sent (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:207); only a line saying the client signed off, with the date, is added to the notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:614). Not held: tag number, IMEI, condition with photos, what was left with the phone, who collected it and when, and phones never collected. A search of the web app, the shared code, the schema and the bookings, customer, sales and stock server code for IMEI, phone repair, repair ticket, job card, claim tag and passcode finds nothing",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY with its L007 (articles left for repair) and L042 (claim check) amendments; the research draft FU-ATLAS-ESIGN. Referenced."
+  },
+  {
+   "duty": "L-13743",
+   "status": "missing",
+   "product": "working out the price from the part, the time and the risk is a judgement, rated missing as in the certified 49-2097.00. The price that comes out of it can be sent as a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669), which the customer accepts by a link (apps/web/src/lib/client/quotes-identity-services.ts:252). Not held: the cost of the part behind the price, the fee for looking when nothing is repaired, and a second price for the same job when more damage is found",
+   "followUp": "L026 draft FU-ATLAS-SOLUTION-QUOTE; L064 draft FU-ATLAS-QUOTE-OPTIONS; the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (the quote on the job). Referenced."
+  },
+  {
+   "duty": "L-23516",
+   "status": "missing",
+   "product": "replacing a chip or connector on the board is fine hand work with a hot air tool and microscope. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The certified 49-2021.00 does not rate this task",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L057 amendment (typed results, guarantee on the work); referenced."
+  },
+  {
+   "duty": "L-697",
+   "status": "partial",
+   "product": "a case or charger is sold as an invoice at revenue write (apps/web/src/app/app/commerce/invoices/new/page.tsx:215; apps/server/src/modules/commerce/commerce.controller.ts:922), with the payment recorded on it (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:870). For a new business this is the only counter sale in v1: the Quick sale screen sells without a named customer and takes the stock down, but it opens only for a business that already has store orders or quick sales (apps/web/src/app/app/commerce/quick-sale/page.tsx:120; apps/server/src/modules/marketplace/marketplace.controller.ts:256; packages/shared/src/v1-modules.ts:357). Not held for a new shop: a sale to a passer-by with no contact made, and stock going down with the sale",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT; L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "bookings",
+   "access": "write",
+   "why": "repairs as bookings, services and notes, rows 11623, 11631 and L-689 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:466; apps/server/src/modules/bookings/bookings.controller.ts:172). A self-employed repairer is the owner and holds every module"
+  },
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "crm",
+   "access": "write",
+   "why": "the customer and dated notes, row 11623 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoices, quotes and payments, rows 11638 and L-697 (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "storefront",
+   "access": "write",
+   "why": "parts and accessories counted, row 11633 (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "expenses",
+   "access": "write",
+   "why": "parts bought, rows 11633 and 11638 (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting a checklist or procedure (apps/server/src/modules/documents/documents.controller.ts:21); also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Mobile phone repairer (owner of the shop)",
+   "module": "settings",
+   "access": "write",
+   "why": "the Settings menu that leads to Business profile and Compliance (apps/web/src/lib/nav-config.ts:282; apps/web/src/lib/nav-config.ts:292)"
+  },
+  {
+   "role": "Employed repairer (Staff role)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the repairs given to them and their notes; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Employed repairer (Staff role)",
+   "module": "crm",
+   "access": "read",
+   "why": "seeing the customer; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A contact note needs a grant of write (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Employed repairer (Staff role)",
+   "module": "revenue",
+   "access": "read",
+   "why": "seeing the price agreed and opening the Sales menu, where Inventory sits (apps/web/src/lib/nav-config.ts:223); taking money needs a grant of write"
+  },
+  {
+   "role": "Employed repairer (Staff role)",
+   "module": "storefront",
+   "access": "read",
+   "why": "seeing parts in stock; taking a part off the count needs write (apps/server/src/modules/marketplace/marketplace.controller.ts:623), given by grant or left to the owner"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done in full by the owner of the shop. An employed repairer on the Staff role alone can do the bookings side only: rows 11623, 11631 and L-689. Splits are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept the price, or a higher price after more damage is found",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "a quote accepted by a link (apps/web/src/lib/client/quotes-identity-services.ts:252); a spoken yes can be typed in the booking notes"
+  },
+  {
+   "decision": "Go ahead where the customer's data may be lost",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "none that keeps a signature; a dated line in the booking notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:614)"
+  },
+  {
+   "decision": "Repair again at no charge, or give money back",
+   "approverRole": "Owner of the shop",
+   "moneyLimit": null,
+   "product": "a refund is recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233); a Refund request can be filed separately on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:414)"
+  },
+  {
+   "decision": "Sell or strip a phone nobody collected",
+   "approverRole": "Owner of the shop",
+   "moneyLimit": null,
+   "product": "none; the law on this was not checked"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "As in the certified anchor; ownership is author judgement. booking.created and booking.completed are emitted (apps/server/src/modules/bookings/bookings.service.ts:1953; apps/server/src/modules/bookings/bookings.service.ts:728). Nothing found emits an event for a phone received, a price agreed, a part awaited, a repair ready or a phone collected.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, registration or certificate for phone repairers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (11623, 11633, 11631, 11638, L-689, L-697); 9 missing (11639, 11636, 11637, 11626, 11630, 11627, L-685, L-13743, L-23516). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Same as the certified 49-2011.00: rows 11623, 11636, 11630, 11627, 11633, 11631 and 11638. Different: 11637 and 11626 are missing here and partial there; each row says why and names the certified row in 49-2022.00 it follows. 11639 is unrated there. L-689, L-685, L-13743 and L-697 match their own certified dossiers; L-23516 is unrated in 49-2021.00. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:14:45Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

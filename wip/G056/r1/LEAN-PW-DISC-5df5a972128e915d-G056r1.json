@@ -1,0 +1,429 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G056r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G056",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5df5a972128e915d",
+ "title": "Cash management specialist",
+ "globalLabel": {
+  "id": "PW-DISC-5df5a972128e915d",
+  "title": "Cash management specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1436 (canonicalCandidate 13-2051.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-2051.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "60",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1175"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 13-2051.00 (L082c2, ledger CL-LEAN-20261217-A266-r1), 41-3031.00 (L009, CL-LEAN-20261212-A024-r1), 43-4141.00 (L040, CL-LEAN-20261212-A055-r1) and 15-1232.00 (L196c2, CL-LEAN-20261217-A293-r1). The certified 11-3031.00 (L066c3), 11-3031.01 (L110c2) and 43-3071.00 (L022) and the Trade finance officer dossier (wip/G021/r2) were read for the choice of reading.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:99. The 26 tasks of 13-2051.00 are task_statements.csv:1972-1997, all analyst-sourced with no type and no importance; none names cash, a bank account or a payment. O*NET lists no title spelled Cash Management Specialist, Cash Management Officer or Treasury Management Specialist. Near titles: \"Cash Management Services Teller\" (43-3071.00, job_titles.csv:24008), \"Treasury Analyst\" (13-2051.00, job_titles.csv:3798) and \"Cash Manager\" (11-3031.00, job_titles.csv:524). The O*NET task closest to selling bank cash services is task_statements.csv:12206, which names check processing services.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One web search was run for the cash management title. It returned job advertisements, among them a credit union post titled business cash management specialist. Only the result list was seen: the advertisement page and a public careers page on phone repair were tried once each and the network settings did not allow them. No web page is a source for a duty here."
+ },
+ "scopeStatement": "TWO READINGS. Chosen: the bank's specialist who sells, sets up and looks after cash management services for business clients: taking in cash and cheques, sending bulk payments, online banking with approvers, and automatic transfers between accounts. Not chosen: the person in a company's own treasury who watches that company's daily cash. Why: (1) O*NET uses the words cash management for a bank service in \"Cash Management Services Teller\" (43-3071.00, job_titles.csv:24008); (2) the two anchor tasks that fit speak of clients; (3) the in-company work is already a label of its own, Treasury analyst (PW-DISC-ff32dc423222da26, scope/ingest/IG357.json, same anchor, dossier needed), whose title O*NET lists under this anchor (\"Treasury Analyst\" (13-2051.00, job_titles.csv:3798)). If the queue owner means the in-company reading, this label is close to a duplicate of Treasury analyst and should be settled with it. O*NET's \"Cash Manager\" (11-3031.00, job_titles.csv:524) is a manager's title and does not settle the reading. The choice is author judgement; job advertisements seen only in a search result list show both uses. Compared with Trade finance officer (PW-DISC-3fcfaaea6f6bf4e8, wip/G021/r2, same anchor): both are bank officers with business clients, and row 21588 is rated partial in both. That officer arranges credit and checks shipping papers for one trade; this one lends nothing and serves the client's everyday money in and out. Other near labels: Insurance treasury analyst (PW-DISC-198f48d21b2f6e96, IG050), Liquidity risk analyst (PW-DISC-d7a409ef8b662a76, IG260), Treasury dealer (PW-DISC-4073cb8f63d5fd1c, an alias of 41-3031.00) and Payments operations specialist (PW-DISC-e12de220d4ee6ec9, IG288); none sells and sets up services for clients. Most of the work fits 41-3031.00 and 43-4141.00 better than the anchor; the queue's anchor is kept and the choice is the queue owner's. A bank would run this work in its own systems. KEYFLOW can keep the client contact, notes, offers and written guides around it. Whether KEYFLOW serves regulated financial businesses waits on the owner ruling named in the L022 draft; no row here decides it.",
+ "coreDuties": [
+  {
+   "id": "21588",
+   "duty": "Develop and maintain client relationships.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1981"
+   ],
+   "anchor": "13-2051.00"
+  },
+  {
+   "id": "21586",
+   "duty": "Create client presentations of plan details.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1979"
+   ],
+   "anchor": "13-2051.00"
+  },
+  {
+   "id": "L-23199",
+   "duty": "Interview clients to determine clients' assets, liabilities, cash flow, insurance coverage, tax status, or financial objectives.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:12188",
+    "task_ratings.csv:106596"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-3031.00 Securities, Commodities, and Financial Services Sales Agents, task 23199, statement copied exactly (task_statements.csv:12188; importance and type are that occupation's). For this title: asking a business how money comes in and goes out: cash and cheque takings, transfers, payroll dates, suppliers, balances left idle. The O*NET task is a financial sales agent's; its words cash flow and financial objectives are the part used"
+  },
+  {
+   "id": "L-23201",
+   "duty": "Determine customers' financial services needs and prepare proposals to sell services that address these needs.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:12194",
+    "task_ratings.csv:106650"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-3031.00 Securities, Commodities, and Financial Services Sales Agents, task 23201, statement copied exactly (task_statements.csv:12194; importance and type are that occupation's). For this title: matching the client to services such as cash collection, night deposit, bulk payments, direct debits, online banking with two approvers and automatic transfers between accounts, and writing the offer with its fees"
+  },
+  {
+   "id": "L-4723",
+   "duty": "Compile information about new accounts, enter account information into computers, and file related forms or other documents.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:12853",
+    "task_ratings.csv:112500"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4141.00 New Accounts Clerks, task 4723, statement copied exactly (task_statements.csv:12853; importance and type are that occupation's). For this title: setting the client up: accounts included, who may enter and who may approve payments, daily limits, forms signed. The O*NET task is a new accounts clerk's; here the account is a service for a company"
+  },
+  {
+   "id": "L-1290",
+   "duty": "Develop training materials and procedures, or train users in the proper use of hardware or software.",
+   "taskType": "Core",
+   "importance": 3.3,
+   "rows": [
+    "task_statements.csv:2304",
+    "task_ratings.csv:19494"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1232.00 Computer User Support Specialists, task 1290, statement copied exactly (task_statements.csv:2304; importance and type are that occupation's). For this title: showing the client's staff how to use the online service, upload a payment file and approve it, and giving them a written guide. The O*NET task is a computer support specialist's"
+  },
+  {
+   "id": "L-4729",
+   "duty": "Investigate and correct errors upon customers' request, according to customer and bank records.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:12859",
+    "task_ratings.csv:112554"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4141.00 New Accounts Clerks, task 4729, statement copied exactly (task_statements.csv:12859; importance and type are that occupation's). For this title: finding out why a deposit is short, a payment file was rejected or a payment went to the wrong account, and having it put right"
+  },
+  {
+   "id": "L-4731",
+   "duty": "Execute wire transfers of funds.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:12860",
+    "task_ratings.csv:112563"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4141.00 New Accounts Clerks, task 4731, statement copied exactly (task_statements.csv:12860; importance and type are that occupation's). For this title: sending a client's transfer or payment file when it cannot be sent online, after checking who asked for it"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 2 of the anchor's 26 tasks, client relationships and client presentations. The other 24 are left out: they value companies and securities, structure debt or capital, follow markets, or advise on and buy investments. 21590 (financial models), 21582 (working with lawyers and accountants) and 21604 (supervising juniors) are possible in a large bank but do not make this job different. 21601 (buying investments for companies) belongs to the in-company reading. Label-specific: six tasks copied exactly from three other O*NET codes, for learning the client's cash cycle, offering services, setting up, training, queries and transfers. Not listed as rows, because they overlap: 43-4141.00 task 4725 (interview for opening accounts) and 43-3071.00 task 2570 (fees and charges).",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:5347"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:5353"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:5362"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:5351"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:5410"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "SunGard BancWare",
+   "row": "software_skills.csv:5425"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Report generation software",
+   "row": "software_skills.csv:5406"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:5450"
+  }
+ ],
+ "toolsNote": "Eight of the software rows O*NET lists for 13-2051.00. The bank's own online banking, payment and core banking systems carry most of the work and are not named in that list; which are used in Trinidad and Tobago was not checked.",
+ "records": [
+  {
+   "name": "Client cash profile",
+   "fields": [
+    "client company and contacts",
+    "how money comes in, by type and day",
+    "payments out and their dates",
+    "accounts held and usual balances",
+    "problems the client wants solved",
+    "date taken"
+   ],
+   "basis": "task 23199; product: contact fields with one current value, and dated notes"
+  },
+  {
+   "name": "Service offer",
+   "fields": [
+    "services offered",
+    "fee for each",
+    "minimum balance or term",
+    "valid until",
+    "accepted by and date"
+   ],
+   "basis": "tasks 23201, 21586; product: a quote with lines"
+  },
+  {
+   "name": "Set-up file",
+   "fields": [
+    "accounts in the service",
+    "users and approvers",
+    "daily and single payment limits",
+    "forms signed",
+    "test payment done",
+    "live date"
+   ],
+   "basis": "task 4723; product: contact fields only"
+  },
+  {
+   "name": "Training record",
+   "fields": [
+    "client staff trained",
+    "date",
+    "topics",
+    "guide given and its version"
+   ],
+   "basis": "task 1290; product: a guide can be drafted; no record of who was trained"
+  },
+  {
+   "name": "Query log",
+   "fields": [
+    "client",
+    "deposit or payment and reference",
+    "what went wrong",
+    "found by and date",
+    "put right on",
+    "told the client on"
+   ],
+   "basis": "task 4729; product: dated notes on the contact"
+  },
+  {
+   "name": "Transfer instruction",
+   "fields": [
+    "who asked and how they were checked",
+    "amount and currency",
+    "from and to",
+    "second approver",
+    "reference"
+   ],
+   "basis": "task 4731; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Meet the business and learn how its money moves",
+   "duty": "L-23199"
+  },
+  {
+   "step": "Choose services that fit and write the offer",
+   "duty": "L-23201"
+  },
+  {
+   "step": "Present the offer to the client",
+   "duty": "21586",
+   "decision": {
+    "question": "Does the client accept the services and fees?",
+    "branches": [
+     "yes: start the set-up",
+     "wants other terms: ask the head of business banking and offer again",
+     "no: note why and set a date to try again"
+    ]
+   }
+  },
+  {
+   "step": "Collect the details, users, approvers and limits",
+   "duty": "L-4723",
+   "decision": {
+    "question": "Are the forms, identity checks and limits complete and agreed?",
+    "branches": [
+     "yes: switch the service on and test it",
+     "something missing: ask the client",
+     "limit above what the specialist may agree: send it to the approver"
+    ]
+   }
+  },
+  {
+   "step": "Train the client's staff and give them the guide",
+   "duty": "L-1290"
+  },
+  {
+   "step": "Send an urgent transfer the client cannot send online",
+   "duty": "L-4731",
+   "decision": {
+    "question": "Is the instruction proved to come from the client?",
+    "branches": [
+     "yes, and a second officer agrees: send it",
+     "not proved: call the client on the number held and do not send",
+     "signs of fraud: stop and report it inside the bank"
+    ]
+   }
+  },
+  {
+   "step": "Trace a short deposit or rejected payment",
+   "duty": "L-4729"
+  },
+  {
+   "step": "Review the services with the client from time to time",
+   "duty": "21588"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In a large bank selling, set-up and support are often separate people.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which approvals a bank officer needs, which identity, fraud and reporting checks apply to business accounts and transfers, which payment schemes and limits are in use, and which rules cover carrying cash were not checked against a primary source, so nothing is stated and no body is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21588",
+   "status": "partial",
+   "product": "the client is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). A review meeting can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) or a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the company with its several people, because Companies is hidden with Advanced CRM (packages/shared/src/v1-modules.ts:124); which bank services it uses; and calls and messages as they happen",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L006 draft FU-ATLAS-CALL-CYCLE; L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "21586",
+   "status": "partial",
+   "product": "the written side. A Proposal Template can be drafted and kept in the document generator under Settings > Business profile > Outputs at operations write (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/document-taxonomy.ts:206), and the priced offer can be a quote with notes at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Not held: slides, a chart of the client's own cash, and a paper filed under the client",
+   "followUp": "L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-23199",
+   "status": "partial",
+   "product": "the answers can be kept: the client company's person is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), with fields the business defines (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/components/contacts/contact-form.tsx:861; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47), or a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Each field holds one current value (packages/db/prisma/schema.prisma:2746), so last year's figure is lost when it is changed. Not held: a dated profile of the client's cash cycle, accounts at other banks and the people met. The interview is spoken",
+   "followUp": "L009 draft FU-ATLAS-CLIENT-PORTFOLIO (owner ruling first); L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "L-23201",
+   "status": "partial",
+   "product": "the offer is a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669), with services and fees as lines, which the client accepts by a link (apps/web/src/lib/client/quotes-identity-services.ts:252). Judging what the client needs is the specialist's. Not held: a fee for each item processed or a fee set against balances, and the offer tied to the needs written on the contact. The deals board is hidden (packages/shared/src/v1-modules.ts:124)",
+   "followUp": "L009 draft FU-ATLAS-CLIENT-PORTFOLIO; the deals board returns with Advanced CRM. Referenced."
+  },
+  {
+   "duty": "L-4723",
+   "status": "partial",
+   "product": "the client's particulars only: the client company's person is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), with fields the business defines (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/components/contacts/contact-form.tsx:861; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47). A Client Onboarding Form can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:210; apps/server/src/modules/documents/documents.controller.ts:72), one form for the business and not one per client. Not held: the bank accounts in the service, users and approvers with limits, identity checks, signed forms and the date it went live. A search of the web app, the shared code, the schema and the finance, sales and customer server code for lockbox, positive pay, remote deposit, sweep account, night deposit, exposure limit and armoured cash pickup finds nothing",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING (owner ruling first), which covers account opening with holders and signatories; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-1290",
+   "status": "partial",
+   "product": "the materials half. A guide can be drafted as a Standard Operating Procedure and kept at operations write (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21). It is a general text about the business's own procedure: no screens, and no copy issued to a client. A training visit can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207), which is around it. Training people is teaching and is not held, nor is who was trained and when",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION; L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+  },
+  {
+   "duty": "L-4729",
+   "status": "partial",
+   "product": "the query and what was found can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), followed up with a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). This is narrower than the certified 43-4141.00, which also counts correcting the business's own invoice; that is not a bank client's account. Not held: a case with a number, a deadline and an outcome, and the bank's record itself, which is corrected in the bank's own system. The bank reconciliation, journals and cash forecast in KEYFLOW are about the business's own money, not a bank client's, so they are not counted",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L022 draft FU-ATLAS-DEPOSIT-TAKING (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-4731",
+   "status": "missing",
+   "product": "KEYFLOW sends no money for a client. A bank transfer in v1 is a method written on a payment of the business's own (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:870). Not held: the instruction, the check back with the client, the second approver and the transfer's reference. A search of the web app, the shared code, the schema and the finance, sales and customer server code for lockbox, positive pay, remote deposit, sweep account, night deposit, exposure limit and armoured cash pickup finds nothing",
+   "followUp": "L022 draft FU-ATLAS-DEPOSIT-TAKING (owner ruling first) with its L040 amendment for wire transfers; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Cash management specialist (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients, fields, notes and follow-ups, rows 21588, L-23199, L-4723 and L-4729 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Cash management specialist (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "review meetings and training visits, row 21588 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Cash management specialist (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "offers as quotes, rows 21586 and L-23201 (apps/server/src/modules/commerce/commerce.controller.ts:1298); a grant above the Staff role. The same access can record payments and refunds on the business's own invoices (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Cash management specialist (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting proposals, forms and guides, rows 21586, L-4723 and L-1290 (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role. The same access can decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Cash management specialist (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to the document generator (apps/web/src/lib/nav-config.ts:282); the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Head of business banking",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests filed on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the member's access above. Defining a new contact field is done under Settings at crm write (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Fees below the standard price list",
+   "approverRole": "Head of business banking",
+   "moneyLimit": null,
+   "product": "a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it is tied to no quote"
+  },
+  {
+   "decision": "A client's payment limits, or a rise in them",
+   "approverRole": "The bank's credit or risk officer",
+   "moneyLimit": null,
+   "product": "none; no page holds a limit"
+  },
+  {
+   "decision": "Release a transfer sent for a client",
+   "approverRole": "A second bank officer",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Who at the client may enter and who may approve payments",
+   "approverRole": "The client company's authorised signatories",
+   "moneyLimit": null,
+   "product": "none; it can be typed as a note"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one, and each bank sets its own. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: contacts, quotes and bookings are shared with other roles. Nothing found emits an event for a service set up, a deposit query or a transfer sent for a client.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration or licences for bank cash management staff in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 7 partial (21588, 21586, L-23199, L-23201, L-4723, L-1290, L-4729); 1 missing (L-4731). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Same as the certified 13-2051.00: 21588 and 21586. The six label rows match their own certified dossiers; L-4729 stands on narrower grounds and says so. The Trade finance officer dossier also rates 21588 partial. 21590 (financial models) is certified partial for the business's own cash forecast; it is not listed, because this specialist works on a client's cash, which no page holds. The bank reconciliation, journals and cash forecast in KEYFLOW are about the business's own money, not a bank client's, so they are not counted. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:14:46Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
