@@ -122,13 +122,13 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T20:30:09Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T21:10:13Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 404 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 279 |
 | Claude-Gauss | claude | active | 0 | 108 | 0 | 4 | 112 |
 | Claude-MIGRATED-TO-atlas-leases | claude | retired | 0 | 0 | 0 | 0 | 0 |
 | Claude-r1 | claude | active | 150 | 0 | 0 | 64 | 214 |
@@ -139,7 +139,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 7 | 2 | 0 | 9 | 18 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 1 |
 
-Leases: 13 open, 201 stale (expired, free to take over), 1393 done, 0 released, 6 takeovers.
+Leases: 11 open, 202 stale (expired, free to take over), 1394 done, 0 released, 6 takeovers.
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:56Z)
 - STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:02Z)
 - STALE IG007-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:13Z)
@@ -341,6 +341,7 @@ Leases: 13 open, 201 stale (expired, free to take over), 1393 done, 0 released, 
 - STALE IG358-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:37Z)
 - STALE IG359-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:31Z)
 - STALE IG360-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:25Z)
+- STALE SEQ-CL (last holder Claude-w2, expired 2026-12-29T21:04:04Z)
 Queue depth: 358 units (357 ready, 0 waiting, 1 owner-blocked); 533 global labels still to author; 0 global labels not on the branch; WIP cap 16 (11 open batches). Next: G001-LEAN-RECORD, G038-LEAN-RECORD, G068-LEAN-RECORD, G022-LEAN-REVIEW-R2, G032-LEAN-REVIEW-R1.
 
 Checks: OK
