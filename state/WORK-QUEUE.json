@@ -32,8 +32,8 @@
   "doneBatches": 29,
   "byStatusRole": {
    "READY": {
-    "RECORD": 6,
-    "REVIEW": 3,
+    "RECORD": 8,
+    "REVIEW": 1,
     "REPAIR": 5,
     "AUTHOR": 392
    },
@@ -45,6 +45,68 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G016-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G016",
+   "ids": [
+    "PW-DISC-6e64e38edc472fef",
+    "PW-DISC-6e2216765f9915d2"
+   ],
+   "titles": [
+    "Adjunct lecturer",
+    "Dairy processing technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G016-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    15,
+    "G016-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
+  {
+   "id": "G019-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G019",
+   "ids": [
+    "PW-DISC-798e29d9dde2282c",
+    "PW-DISC-7ffe74f60fc9eac5"
+   ],
+   "titles": [
+    "Reinsurance technician",
+    "Renewable energy project developer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G019-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    18,
+    "G019-LEAN-RECORD"
+   ],
+   "queuePosition": 2
+  },
   {
    "id": "IG011-INGEST-RECORD",
    "class": "ingest",
@@ -72,7 +134,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 1
+   "queuePosition": 3
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -101,7 +163,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 4
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -132,7 +194,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 5
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -163,7 +225,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 6
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -192,7 +254,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 7
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -223,7 +285,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 8
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -254,70 +316,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G016-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G016",
-   "ids": [
-    "PW-DISC-6e64e38edc472fef",
-    "PW-DISC-6e2216765f9915d2"
-   ],
-   "titles": [
-    "Adjunct lecturer",
-    "Dairy processing technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G016-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    15,
-    "G016-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G019-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G019",
-   "ids": [
-    "PW-DISC-798e29d9dde2282c",
-    "PW-DISC-7ffe74f60fc9eac5"
-   ],
-   "titles": [
-    "Reinsurance technician",
-    "Renewable energy project developer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G019-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    18,
-    "G019-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },
