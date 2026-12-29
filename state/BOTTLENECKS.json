@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T05:30:12Z",
+  "asOf": "2026-12-29T05:30:29Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -188,26 +188,12 @@
    }
   },
   "leases": {
-   "open": 196,
-   "stale": 5,
+   "open": 195,
+   "stale": 7,
    "done": 1250,
-   "released": 2,
+   "released": 1,
    "takeovers": 6,
    "openUnits": [
-    {
-     "unit": "IG010-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:30:14Z"
-    },
-    {
-     "unit": "IG011-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:30:20Z"
-    },
     {
      "unit": "IG012-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
@@ -1565,6 +1551,13 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:09:25Z"
+    },
+    {
+     "unit": "SEQ-CL",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 19,
+     "expiresUtc": "2026-12-29T07:30:29Z"
     }
    ],
    "staleUnits": [
@@ -1602,6 +1595,20 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:30:08Z"
+    },
+    {
+     "unit": "IG010-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:30:14Z"
+    },
+    {
+     "unit": "IG011-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:30:20Z"
     }
    ]
   },
