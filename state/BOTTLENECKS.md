@@ -171,7 +171,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 9 | 12 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 204 open, 0 stale (expired, free to take over), 1246 done, 1 released, 6 takeovers.
+Leases: 202 open, 0 stale (expired, free to take over), 1247 done, 2 released, 6 takeovers.
 Queue depth: 400 units (399 ready, 0 waiting, 1 owner-blocked); 613 global labels still to author; 0 global labels not on the branch; WIP cap 16 (15 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, IG011-INGEST-RECORD, IG052-INGEST-RECORD, IG159-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

@@ -188,19 +188,12 @@
    }
   },
   "leases": {
-   "open": 204,
+   "open": 202,
    "stale": 0,
-   "done": 1246,
-   "released": 1,
+   "done": 1247,
+   "released": 2,
    "takeovers": 6,
    "openUnits": [
-    {
-     "unit": "G031-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T07:03:23Z"
-    },
     {
      "unit": "G033-LEAN-AUTHOR",
      "worker": "Claude-Gauss",
@@ -1614,13 +1607,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:09:25Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 18,
-     "expiresUtc": "2026-12-29T07:03:16Z"
     }
    ],
    "staleUnits": []
