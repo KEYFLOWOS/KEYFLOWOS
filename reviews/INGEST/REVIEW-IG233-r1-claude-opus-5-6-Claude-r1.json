@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG233-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG233",
+ "record": {
+  "file": "scope/ingest/IG233.json",
+  "sha256": "563850b758434df8b915d0a5032131780d535098c4e9eade16b809d1087b9d25",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca96786fe67839de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Analytics engineer -> 15-1243.01 (narrower, NEEDS_DOSSIER). Agree. No such title exists; 15-1243.01 builds and tests warehouse data, and none of its 18 tasks names agreed business measures or serving analysts, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-caea8a215280b8dd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Quantum computing researcher -> 15-1221.00 (narrower, NEEDS_DOSSIER). Agree. The quantum titles are in physics and engineering; 15-1221.00 is the computing research code and none of its 15 tasks names quantum work, so NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
