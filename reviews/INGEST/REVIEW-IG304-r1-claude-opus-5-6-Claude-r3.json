@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG304-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG304",
+ "record": {
+  "file": "scope/ingest/IG304.json",
+  "sha256": "a48fad3d49323990f1fbbdda1f2bd27729128dedab242b8bfea4095a1c2ee154",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e9bcbe8553d577e9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 25-2032.00, 25-1194.00 and 25-2023.00 and two residual codes: MULTI and EDU_LEVEL. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e9be6daf5b43f8aa",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word and incumbent-reported under 19-4042.00, 17-3025.00 and 19-4021.00: the MULTI case. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

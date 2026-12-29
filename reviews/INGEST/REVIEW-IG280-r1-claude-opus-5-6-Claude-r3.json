@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG280-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG280",
+ "record": {
+  "file": "scope/ingest/IG280.json",
+  "sha256": "2b2c4094470073fd1d8daf15b4a5b70aaeb13168ee8ab6462b9998aea0060842",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-de71eddf72332a76",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 45-2093.00 and 45-2091.00. The animal tasks 13410, 13412 and 13419 decide. None of the 19 tasks names milking. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-de817f1843dce727",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 19-1029.04, incumbent-reported, and one other code. Tasks 176, 184 and 193 name aquatic life and marine species. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Milking machine operator: the definition of 45-2093.00 names milking among the duties. The evidence does not mention it. It supports the code, while machine, udder and milk hygiene still go beyond it.",
+   "fix": "Cite the definition in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

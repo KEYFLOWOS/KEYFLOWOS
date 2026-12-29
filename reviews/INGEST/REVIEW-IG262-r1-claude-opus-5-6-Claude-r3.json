@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG262-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG262",
+ "record": {
+  "file": "scope/ingest/IG262.json",
+  "sha256": "9c869133e989d56a632780f475be2e09c630da1ad096b2004b472cf7e8cfd252",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d8b357c74d8124a0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The bare 'Steward' is under three codes. The kitchen side is Tasks 11186, 11188 and 11189. None of the 13 tasks names cabins or serving. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d8ed3f2974f4ecab",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 13-2011.00, incumbent-reported, and one other code, 13-2031.00. The definition names systems of recording costs. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cost accountant: the five cited tasks are general accounting. The definition of 13-2011.00 ('Install or advise on systems of recording costs') is the closest text to the label and is not cited.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

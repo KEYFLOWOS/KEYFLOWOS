@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG263-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG263",
+ "record": {
+  "file": "scope/ingest/IG263.json",
+  "sha256": "cd436719de8f8f4565db0887eda4d1418de42f716739677056dc16b2b5b68586",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d95fc94b9e56dfc9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Finding, documenting and reporting faults is Tasks 14642, 14641 and 14638. None of the 30 tasks names disabled people. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d9d5864ea6a873e6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 13-2022.00, incumbent-reported, and otherwise only the residual 27-1019.00. Task 21547 names art. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

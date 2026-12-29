@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG239-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG239",
+ "record": {
+  "file": "scope/ingest/IG239.json",
+  "sha256": "011695380e43a75625d34747e64c63bfcb62804313c9e931c7648ed53e70db15",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cd345d428571553f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The privacy title is a manager's under 11-9199.02. Records, advice and reports are Tasks 21447, 21448 and 21449. None of the 16 tasks names personal data. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-cd415ba4687ee4c8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Mechanical Drawing Teacher' is under 25-1032.00 only. No level is named and none of the 33 tasks names drawing. NEEDS_DOSSIER as EDU_LEVEL."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

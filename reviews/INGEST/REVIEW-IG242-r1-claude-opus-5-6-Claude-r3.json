@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG242-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG242",
+ "record": {
+  "file": "scope/ingest/IG242.json",
+  "sha256": "ca63bdc5d74bd22e95d0575c71516a9ed901ee30b5d3b8c317763677cb5fa1a6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cf94d34a3005cf20",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The infection control nurse titles are under 19-1041.00 and 29-1141.00. Tasks 15215, 15217 and 5422 are reporting, teaching and tracing. Ward practice is in none of the 16 tasks. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-cfc67dc72ec46006",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Insurance Policy Issue Clerk' is under 43-9041.00 only. Tasks 23319, 23317 and 23318 process policies, and the definition names changes to existing policies. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

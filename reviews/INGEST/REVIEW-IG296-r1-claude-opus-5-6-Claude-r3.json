@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG296-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG296",
+ "record": {
+  "file": "scope/ingest/IG296.json",
+  "sha256": "31dce9f9b89d5683217a2906ede25f384c3596ff4bec8b45f720fd0d52130706",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e4d11c355fe349b4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Land Surveyor' is under three codes, all incumbent-reported. None of the 24 tasks names development. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e4d8efa3b006dc58",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Procurement Officer' is under 43-3061.00 only, a clerk code. Tasks 1143, 1145, 1147 and 1150 are the buyer's work. Public rules are in none of the 19 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG281-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG281",
+ "record": {
+  "file": "scope/ingest/IG281.json",
+  "sha256": "44f5d28207695c867077fb3df4e41bf2a241a746d041de636ba2fda55146c7d6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dea6686e965f7b1e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 43-1011.00 and one other code, 41-1012.00. Tasks 9704 and 9703 name customer service employees and complaints. ALIAS."
+  },
+  {
+   "id": "PW-DISC-deb015f5b5347051",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The bare 'Dispatcher' is incumbent-reported under 51-8012.00, and 'grid' excludes the other dispatchers. Tasks 12304, 12300 and 12299 are the work. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Customer service supervisor: incumbents reported the title under 41-1012.00 too, which the evidence does not say. The clerical code still fits better, because Task 9704 names customer service employees.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

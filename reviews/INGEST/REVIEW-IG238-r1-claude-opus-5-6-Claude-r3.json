@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG238-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG238",
+ "record": {
+  "file": "scope/ingest/IG238.json",
+  "sha256": "fc8360c8f35fb768990bccdd38cacbcdb1fded725f3c85680a641592297873cc",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cd072a4d5f5ba15c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 25-2031.00 and 25-1042.00, and no level is named. None of the 32 tasks names biology. NEEDS_DOSSIER as EDU_LEVEL."
+  },
+  {
+   "id": "PW-DISC-cd29703eb97d7831",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label word for word is under 19-4031.00, with one other code, 19-4042.00. Tasks 1537, 1536 and 1540 are the work. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

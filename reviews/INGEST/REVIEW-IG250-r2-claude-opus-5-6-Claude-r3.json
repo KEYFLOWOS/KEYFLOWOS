@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG250-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG250",
+ "record": {
+  "file": "scope/ingest/IG250.json",
+  "sha256": "9e78a1e7e6f02e0b2b50d62e3d5bf44be509ca3e745d0d6f4cc1970171e88f22",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d37aafcb40977c74",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label word for word is the long form of 'ERP Consultant', under 15-1211.00 only. Tasks 3475, 3473, 3467 and 3465 are fitting a package, training and installation. ALIAS."
+  },
+  {
+   "id": "PW-DISC-d38eecba405122cf",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Health Promotion Specialist' is under 21-1091.00 only, incumbent-reported. Tasks 9217, 20236 and 9229 are the work. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

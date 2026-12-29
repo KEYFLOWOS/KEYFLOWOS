@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG292-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG292",
+ "record": {
+  "file": "scope/ingest/IG292.json",
+  "sha256": "c0e48f119b7ec5a6a32db5890e75784e282b55d20667f6de643a8b337092e779",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e2054628926af035",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The 'AI Specialist' titles are under builder codes 15-1221.00 and 15-1252.00. None of the 20 tasks of 11-2021.00 names artificial intelligence. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e2365edeee2b09fd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title in the singular, under this code only. Tasks 19225, 19218, 19226 and 19228 are the scan. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

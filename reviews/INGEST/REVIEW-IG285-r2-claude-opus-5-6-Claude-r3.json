@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG285-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG285",
+ "record": {
+  "file": "scope/ingest/IG285.json",
+  "sha256": "289af2676004cfd64e9888413ccb55f5ad04c442ba9957bd50cb0ccc299af26c",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dfc18e4492bf6352",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 23221 is dealing in derivatives, and pricing, hedging, watching and reporting are Tasks 23220, 23207, 23193 and 23198. No own duties left. ALIAS."
+  },
+  {
+   "id": "PW-DISC-e074914fbe62f965",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 53-1042.00 and one other code, 11-3071.00. Tasks 8561, 8564 and 8563 lead workers on the floor during a shift. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

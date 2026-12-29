@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG310-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG310",
+ "record": {
+  "file": "scope/ingest/IG310.json",
+  "sha256": "05ba89f07194a80db40eff94adf39c10260bf23975e3f0e55b9f7ab226215186",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ec319b87f38943fd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "All the customs entry, brokerage and compliance specialist titles are under 13-1041.08, and classifying by tariff and computing duty are Tasks 15941 and 15942. The border officers' code does neither. ALIAS."
+  },
+  {
+   "id": "PW-DISC-ec901aa5b4b9f0b5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Performer' is under several codes, and none of the 26 tasks of 27-2042.00 names topical verse, contest or tent. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Customs tariff specialist: 'Tariff Expert' is listed under the residual 23-2099.00 and 'Customs Import Specialist' under 33-3051.04; neither is mentioned. They do not outweigh Tasks 15941 and 15942.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

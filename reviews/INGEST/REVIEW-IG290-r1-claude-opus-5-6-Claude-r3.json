@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG290-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG290",
+ "record": {
+  "file": "scope/ingest/IG290.json",
+  "sha256": "30d9081be1beec87ca150ca8ce04df52ac76fd7fb86288071c2dc80822dc7e3d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e19d8ccc40154cdf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Learning outcomes and institutional reports are Tasks 21041 and 21042. The anchor leads the institution, the label checks it. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e1a4983f19bbff94",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'HVAC Tech' with the long form is under 49-9021.00 only, incumbent-reported. Tasks 23580, 23553 and 23552 are the repair work. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Academic quality assurance officer: Task 5246 'Consult with government regulatory and licensing agencies' is the anchor task nearest to accreditation and is not cited.",
+   "fix": "Cite it in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

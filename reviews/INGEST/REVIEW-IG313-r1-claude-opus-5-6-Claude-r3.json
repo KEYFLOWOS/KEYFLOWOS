@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG313-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG313",
+ "record": {
+  "file": "scope/ingest/IG313.json",
+  "sha256": "f7b1b30fe1ec1224a6f7cae1dc37f6a75b3130830d59153b48b10cb3a01c3ad4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed74b5276be5a71c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Museum Technician (Museum Tech)' is under 25-4013.00 only, incumbent-reported; recording, storing, cleaning and packing are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-ed928ac385e4e9d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The exact title is under 17-2121.00 and 47-2152.00, not the anchor, while 'Piping Drafter' and 'Mechanical Piping Designer' support 17-3013.00. None of its 16 tasks names pipes. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Museum collections technician: Task 3815 (assigning registration numbers and supervising inventory control) is the core of collections work and is not cited. It strengthens the alias.",
+   "fix": "A later revision could cite it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

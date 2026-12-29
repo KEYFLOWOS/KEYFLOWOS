@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG284-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG284",
+ "record": {
+  "file": "scope/ingest/IG284.json",
+  "sha256": "55d10013a8878d8f98ee2827f9a3cb3194b71277dfbbc0c3429fab1f87159af4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-df885ca8c094d365",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Listed under the residual 29-1249.00 and 29-1243.00, which is surgery on children. The method question went to the owner, and LC-D73a answers it with a dossier. The record's code and relation are right."
+  },
+  {
+   "id": "PW-DISC-df89eca9a07dd1a7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Ship Runner' is a shipping clerk. The sales side is Tasks 8115, 8116 and 20267. None of the 18 tasks names ships. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

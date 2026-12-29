@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG248-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG248",
+ "record": {
+  "file": "scope/ingest/IG248.json",
+  "sha256": "e8097b28dde3f149d67438dee6fe81ccdabff3bec3bfcfc64fe5bf5dda2de85d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d23586410421abbf",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Food Safety Coordinator' is under 19-5012.00 only. None of the 26 tasks names tracing or recalls. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d2c3d01e3b8c1176",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 25-2023.00 and 25-1192.00, and no level is named. None of the 31 tasks names food or sewing. NEEDS_DOSSIER as EDU_LEVEL."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Food traceability coordinator: the anchor watches workplaces, so the fit is weak and rests on one title. Relation related with a dossier covers this. The dossier should weigh 13-1041.00 or 19-4013.00 as a second anchor.",
+   "fix": "Weigh a second anchor in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

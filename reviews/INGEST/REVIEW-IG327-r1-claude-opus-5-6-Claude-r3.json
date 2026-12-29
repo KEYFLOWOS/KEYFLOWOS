@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG327-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG327",
+ "record": {
+  "file": "scope/ingest/IG327.json",
+  "sha256": "8c9d229bb1f96ffcd4f6e6e13d08e11e3f3b274975720748e3fb039e21481688",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f36875b221dbda23",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 13-1111.00, whose description includes management consultants; one other listing (19-3032.00). Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-f38e3e0c35e3c980",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 41-3021.00 only, and the code's own title says the same. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Management consultant: the title is incumbent-reported under 19-3032.00 as well, which the evidence does not say. The description of 13-1111.00 names management consultants, which settles it.",
+   "fix": "A later revision could quote the description."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

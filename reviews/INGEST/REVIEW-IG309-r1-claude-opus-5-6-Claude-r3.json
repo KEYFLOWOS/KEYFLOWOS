@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG309-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG309",
+ "record": {
+  "file": "scope/ingest/IG309.json",
+  "sha256": "9f0b6411852e1ed84f3051f2f45317e147113f511d286de1388c9e264ab9785a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eb6e8a1b113421c0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 43-4131.00; one other listing (43-4041.00). Verifying, interviewing, submitting and preparing papers are the cited tasks. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-eb70d73495902567",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Farm Worker' is under 45-2092.00 only. 'Migrant' names the person's situation, not a duty. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Migrant farm worker: LC-D69 refused 'Farm labourer' because it covers crops and livestock. Here O*NET lists 'Farm Worker' under the crop code only, and seasonal migrant work is mainly crop work, so the alias holds.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

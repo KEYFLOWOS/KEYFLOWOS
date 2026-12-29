@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG246-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG246",
+ "record": {
+  "file": "scope/ingest/IG246.json",
+  "sha256": "b90f466db8ffe66207cf92ec471ebf460c4ea924e7275071f2a0e716dbd5c94a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d1b15c1d93b17c6f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Energy Auditor' is under 47-4011.01 only. Tasks 18073, 18078, 18077 and 18087 assess a building's energy use. ALIAS."
+  },
+  {
+   "id": "PW-DISC-d1d227e684f0e1f3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Curator' is under 25-4012.00 only, but the 15 tasks are a museum's and name no data sets. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Building energy assessor: the bare word 'Assessor' is an O*NET title for property tax under 13-2023.00. 'Energy' excludes that reading, so the alias holds.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

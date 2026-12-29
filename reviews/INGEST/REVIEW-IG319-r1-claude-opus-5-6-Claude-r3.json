@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG319-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG319",
+ "record": {
+  "file": "scope/ingest/IG319.json",
+  "sha256": "5ae2171e151e9dbadbab5d22315a96760d5d72426701292b4b85fc626c9f90e4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f00de00ebc8eb759",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label states the level, 'High School Mathematics Teacher' is under 25-2031.00 only, and Task 6640 names mathematics. ALIAS."
+  },
+  {
+   "id": "PW-DISC-f07f467ba81b859f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Line Clearance Trimmer' is under 37-3013.00 only, Task 13116 names clearing branches around power lines and the description names utility rights-of-way. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Secondary mathematics teacher: the bare 'Mathematics Teacher' is under 25-1022.00 (postsecondary) and 'Math Teacher (Mathematics Teacher)' under four codes, which the evidence does not say. The word secondary settles it.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

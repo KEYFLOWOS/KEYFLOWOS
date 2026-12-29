@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG330-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG330",
+ "record": {
+  "file": "scope/ingest/IG330.json",
+  "sha256": "196b041e5f8ac8f2bf967d5376bb8ec3574c037b48fdfb68e8fa226fc2571700",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f4f49f1b45c6d1ad",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'School Guidance Counselor' is under 21-1012.00 only. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-f5120805be528dbf",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Listed only under the residual 15-1299.00, which has no tasks and is only LC-D66a alias-covered, so NEEDS_REVIEW is required. The owner's answer (LC-D73a) gives it a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

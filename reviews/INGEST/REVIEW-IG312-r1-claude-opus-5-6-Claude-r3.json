@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG312-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG312",
+ "record": {
+  "file": "scope/ingest/IG312.json",
+  "sha256": "9294decbf8bf0ff0e037f045edb0d66b993ab8f320dd883e8f3e2c49e46cfd0d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed69784801b9eec4",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Gas Processing Plant Operator' is under 51-8092.00 only and 'Gas Plant Technician' is under it too. Monitoring, compressing, adjusting and recording are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-ed6dd5f03d05b4ab",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The eligibility titles are under 43-4061.00, and interviewing, checking, deciding and reviewing benefits are the cited tasks. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

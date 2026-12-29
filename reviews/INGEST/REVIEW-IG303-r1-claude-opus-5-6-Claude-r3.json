@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG303-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG303",
+ "record": {
+  "file": "scope/ingest/IG303.json",
+  "sha256": "f10841592ed6977427907e071896f31bb6b8d060b799a728d905802f7e13c9fe",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e7dce659ef73492f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Distribution Engineer' is under 17-2071.00 and 17-2141.00. None of the 22 tasks forecasts load or compares network options. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e8cbb6ef0433c1ee",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Mediating between two sides is Tasks 12993 and 12994, and the law and documents are Tasks 20238 and 13003. One kind of dispute, no own duties: ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Industrial relations mediator: the evidence says 'Labor Mediator' is under 13-1075.00. It is also under 23-1022.00, incumbent-reported, which is the strongest support for the chosen code and is not stated.",
+   "fix": "A later revision should correct the sentence."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

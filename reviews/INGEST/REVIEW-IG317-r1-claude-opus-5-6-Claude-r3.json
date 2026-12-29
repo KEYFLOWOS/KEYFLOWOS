@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG317-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG317",
+ "record": {
+  "file": "scope/ingest/IG317.json",
+  "sha256": "ca6f2fcaa01b26a116942fefcf2b6bcbb8bc5f864cbf0de1759c33131993317f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eeb292e5d3c0fa87",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Contract Specialist' is under 13-1023.00 and 'Contracts Specialist' under 23-2011.00. Sales-side terms and claims are not in the 19 tasks. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-eec63a17ca7d1cd9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 12 tasks of 41-9091.00 names handmade goods, makers or commission. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

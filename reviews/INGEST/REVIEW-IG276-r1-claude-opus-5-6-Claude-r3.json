@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG276-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG276",
+ "record": {
+  "file": "scope/ingest/IG276.json",
+  "sha256": "24cd932a24ca517818bc8b99f0717aff2a4af34676e8a426e3a27fcca1a3e1ef",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dd22951e45f31dff",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under 25-2031.00, 25-2022.00 and two residual codes. The label names no level. NEEDS_DOSSIER as EDU_LEVEL."
+  },
+  {
+   "id": "PW-DISC-dd53fac675c664fd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 31 tasks of 51-9061.00 names fuel or ships. Measuring, testing and reporting are Tasks 12474 and 12485. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

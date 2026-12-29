@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG301-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG301",
+ "record": {
+  "file": "scope/ingest/IG301.json",
+  "sha256": "dbe15365729c207f07ae5a034fc33492fe3b99c5a740efd94553d740c1c52a06",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e6b1668275efea22",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Line Cook' is spread over several cook codes and 'Sous Chef' is a rank above. None of the 20 tasks names running one section. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e77dd91fb308835c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Coating Inspector' is under 51-9061.00 only. None of its 31 tasks names coatings, blast profile or dew point. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

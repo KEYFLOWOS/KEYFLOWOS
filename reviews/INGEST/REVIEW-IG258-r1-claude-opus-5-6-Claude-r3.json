@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG258-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG258",
+ "record": {
+  "file": "scope/ingest/IG258.json",
+  "sha256": "7d7805c5e5cbb338d883938524110fbdff83b44df619e5c284b8496e0f03cd3f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d71fb798d0b1dd45",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Nuclear Plant Operator (NPO)' and 'Nuclear Power Reactor Operator' are under 51-8011.00 only, both incumbent-reported. Tasks 19911, 8506 and 8508 run the reactor. ALIAS."
+  },
+  {
+   "id": "PW-DISC-d73624560d397846",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under three codes, none residual. Task 16121 checks the accuracy of data. NEEDS_DOSSIER as MULTI."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Nuclear power plant operator: the head phrase 'Power Plant Operator' is under 51-8013.00 and 51-8013.04 and not under the anchor, which the record does not say. The alias still holds, because O*NET lists the nuclear operator by name, 'Nuclear Plant Operator (NPO)', under this code only.",
+   "fix": "Cite 'Nuclear Plant Operator (NPO)' at the next revision."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

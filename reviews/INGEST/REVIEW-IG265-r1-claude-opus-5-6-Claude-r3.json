@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG265-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG265",
+ "record": {
+  "file": "scope/ingest/IG265.json",
+  "sha256": "1a4881bfe8c6c0a727f34e149faa60cc2fbdba69ae6c4a92ce3cff0ce979f986",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da0d581362a0b0b9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 13-1141.00 and one other code, 11-3111.00. Task 3359 is administering the plans. ALIAS."
+  },
+  {
+   "id": "PW-DISC-da1975c8a2578d94",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under more than twenty codes. No one code covers all sciences. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

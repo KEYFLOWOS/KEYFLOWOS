@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG274-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG274",
+ "record": {
+  "file": "scope/ingest/IG274.json",
+  "sha256": "7344e1872f2ca932822e60941def47519464c810caf3f4ca26a5469abb597a7f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dc32ddaf93602336",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The energy distribution title is under 51-8012.00, the control desk, while Tasks 8416, 8420 and 8413 are field work on the network. Two codes to weigh. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-dc5945e7f9b7f87b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 19-3033.00, incumbent-reported, and 19-3032.00. School and other psychologists have codes of their own, so the label is wider than one code. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

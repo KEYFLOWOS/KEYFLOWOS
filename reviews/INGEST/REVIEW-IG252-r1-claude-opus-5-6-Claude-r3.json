@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG252-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG252",
+ "record": {
+  "file": "scope/ingest/IG252.json",
+  "sha256": "8d79fc19b61999cd59f95b19412732e3e124dc2fa651a61f3b452ea519d4bf6f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d433b0af027197fe",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Accounting Specialist' is under 43-3031.00 only, incumbent-reported. Tasks 2486, 2496 and 2497 are the book side. None of the 28 tasks names reinsurance. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d461f25985347a48",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Claims Auditor' and 'Medical Claims Examiner' are under 13-1031.00 and 'Medical Auditor' under 13-2011.00. Only Task 21439 names overpayments. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Medical claims auditor: Task 21437 'Conduct detailed bill reviews' and the first sentence of the definition ('Review settled claims') describe auditing after the decision and are not cited. Sampling, coding and recovery still go beyond them.",
+   "fix": "Cite them in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

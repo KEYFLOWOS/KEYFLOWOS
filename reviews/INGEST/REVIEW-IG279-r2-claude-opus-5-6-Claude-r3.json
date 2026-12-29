@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG279-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG279",
+ "record": {
+  "file": "scope/ingest/IG279.json",
+  "sha256": "1ae8e7cbfee6b4d969554a836c22e6052e41af6e0910790a4f37732671b91cf5",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ddeb717cc849d300",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Mobile Application Developer' is under 15-1252.00 only. Need, design, test and change are Tasks 21662, 21667, 21669 and 21670. ALIAS."
+  },
+  {
+   "id": "PW-DISC-de54e0f3d48407d7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Learning Support Aide' is under 25-9042.00 only. The anchor's title excludes special education, and 25-9043.00 is cited as second anchor. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

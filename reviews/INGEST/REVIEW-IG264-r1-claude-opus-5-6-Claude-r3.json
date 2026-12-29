@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG264-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG264",
+ "record": {
+  "file": "scope/ingest/IG264.json",
+  "sha256": "71deb7a62ef2c54a8cda7e8bb7f6b3a573dd0d41893ce2755c115e39cfb56f42",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d9e07e128e4d77bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under three codes that are not residual and two residual ones. Tasks 235, 241 and 245 are common to them. NEEDS_DOSSIER as MULTI."
+  },
+  {
+   "id": "PW-DISC-d9e69ad1395b1f5b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 15-1253.00 and one other code, 17-2112.02. Tasks 14638, 14640 and 14652 are test scripts and test software. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Quality assurance automation engineer: Tasks 14659 'Design or develop automated testing tools' and 14650 'Update automated test scripts to ensure currency' name automation directly and are not cited. They make the alias firmer.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

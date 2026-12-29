@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG247-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG247",
+ "record": {
+  "file": "scope/ingest/IG247.json",
+  "sha256": "6a0399b2bcdef7af4f607e42b87fab8fcb7e9572604f650b439c8029b1e6e5d7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d1ffbe00c81d0fb0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 7257, 7260 and 7258 are coordinating the response. Food, shelter and donations are in none of the 23 tasks. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d20e73bd504b2abd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Tower Technician (Tower Tech)' is under 49-2021.00 only, incumbent-reported. Tasks 19401, 19410 and 19408 are the work, and the queue's sector is telecommunications. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Tower maintenance technician: Task 19406 'Perform maintenance or repair work on existing tower equipment' is the label almost word for word and is not cited. 'Cooling Tower Technician' under 49-9041.00 is another reading, which the telecommunications sector excludes.",
+   "fix": "Cite Task 19406 at the next revision."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

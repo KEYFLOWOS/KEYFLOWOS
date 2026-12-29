@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG287-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG287",
+ "record": {
+  "file": "scope/ingest/IG287.json",
+  "sha256": "69cedeca34c443ca81be5fe7d8d15238f3121285fd49ccf637e2949b5c6edf1b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e0bb49ceebe34c3c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Running the business is Tasks 933, 20699, 20703 and 20704. None of the 17 tasks names a social aim. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e107fd8739704dac",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Formulation Scientist' is under 19-2031.00 and 19-1021.00. Task 1506 names formulas. None of the 12 tasks names medicines. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

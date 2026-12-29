@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG241-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG241",
+ "record": {
+  "file": "scope/ingest/IG241.json",
+  "sha256": "3173f9b54b619813cd03f120401a1a10373bc0357179ea63800d82e51488013c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-cdf6700cd7af6e32",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 45-2011.00 and one other code, 45-2041.00. Task 14853 names slaughtering and meat processing plants. ALIAS."
+  },
+  {
+   "id": "PW-DISC-ceac6e3dc597a776",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Food Quality Technician' and the food safety quality assurance title are under 19-4013.00 only. Tasks 7576, 7582 and 7581 are the tests. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

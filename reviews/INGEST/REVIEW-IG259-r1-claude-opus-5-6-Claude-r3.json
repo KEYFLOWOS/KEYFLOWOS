@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG259-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG259",
+ "record": {
+  "file": "scope/ingest/IG259.json",
+  "sha256": "18f99a6159faa2612b261adf296d3ef1498bd247ebc2339cac0e80c92a5564a4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d73a81d0e19f5a76",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label is the short form of the code's own title. The two other listings are moulders and the programmers. LC-D69 kept aliases in this position (Cashier, Surveyor). Tasks 11944, 11934 and 11932 are the work. ALIAS."
+  },
+  {
+   "id": "PW-DISC-d7a2bf0a63418a20",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The apprenticeship titles are under 13-1151.00 and 11-3131.00. None of the 20 tasks names apprentices. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "CNC operator: weighed as a possible HOLD, because the exact title is under two other codes that are not residual (51-4061.00 and 51-9162.00) and incumbents reported it under 51-9162.00 too, which the evidence does not say. It passes because the record names both codes and because the pinned LC-D69 queue keeps ALIAS where the title is the code's own name ('Cashier' on 41-2011.00 Cashiers, also under 41-2012.00 and 43-3071.00).",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

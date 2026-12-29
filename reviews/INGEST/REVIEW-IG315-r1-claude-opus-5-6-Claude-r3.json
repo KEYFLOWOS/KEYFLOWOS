@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG315-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG315",
+ "record": {
+  "file": "scope/ingest/IG315.json",
+  "sha256": "eab417ad760d28a22af8b844b94dd38fd5fd90e09f584b72e9282c7788a9d13f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eddee8edf9206fa9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 27-1012.00; the other listing is residual, and the description names pottery. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-ee01a47671596c34",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Archivist' is under 25-4011.00 only, and appraising, arranging, preserving and access are the cited tasks. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

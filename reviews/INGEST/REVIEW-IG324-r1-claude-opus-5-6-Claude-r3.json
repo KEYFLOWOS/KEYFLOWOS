@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG324-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG324",
+ "record": {
+  "file": "scope/ingest/IG324.json",
+  "sha256": "a7892f6162be838fbe859f1c74ca5671724fea282959c24a56963f1cc82016e0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f1e66d4e5b7251e6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET's wound titles are a nurse practitioner and a physician. None of the 27 tasks of 29-1141.00 names wounds, dressings or ulcers. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f256048b3772a85e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The anchor leads the station's programmes; placing adverts, gap filling and late changes are not in its 23 tasks. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

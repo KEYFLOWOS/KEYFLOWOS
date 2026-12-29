@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG316-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG316",
+ "record": {
+  "file": "scope/ingest/IG316.json",
+  "sha256": "af649b56cc17380dafa8941ac61f5d6d68133f9049c8b8f5ee303778876c0f14",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ee8c95133912925a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Well Services Operator' is under 47-5013.00 only, and circulating, pressure control, recovering lost parts and reports are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-ee9d869e17deed3e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No modeller title for climate, and coupled long-run modelling with uncertainty and downscaling is wider than the anchor's forecasting. NEEDS_DOSSIER is acceptable under 'when in doubt'. See the note."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Climate modeller: the evidence calls the anchor 'mostly the weather forecaster' but leaves out Task 9079 ('Conduct numerical simulations of climate conditions to understand and predict global or regional weather patterns') and Task 19758 ('Estimate or predict the effects of global warming over time for specific geographic regions'). These are climate modelling, and Task 19758 already covers results for one country, which the record calls the label's own. This is close to an alias; no O*NET title matches the label, so the cautious method is kept.",
+   "fix": "The dossier must cite Tasks 9079 and 19758 and state only what goes beyond them."
+  },
+  {
+   "severity": "note",
+   "text": "Well services technician: 'Oil Well Service Operator' is also under 53-7073.00, which the evidence does not say.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG260-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG260",
+ "record": {
+  "file": "scope/ingest/IG260.json",
+  "sha256": "b475e298dbca6a8c66ec0a0b37f1cc6588859becf95fa7e8399b9af79a84e252",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d7a409ef8b662a76",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Risk Analyst' is incumbent-reported under 13-2054.00. Tasks 21614 and 21612 are scenarios and contingency plans. Cash flow and funding are in none of the 30 tasks. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d7bf932845a1db0c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'SPED Coordinator (Special Education Coordinator)' is under 11-9032.00. The anchor runs a school, and a pupil's own plan is in none of the 32 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Special educational needs coordinator: 'Special Education Coordinator' is also listed under 25-9031.00 Instructional Coordinators, which the evidence does not say. It strengthens the refusal of an alias.",
+   "fix": "Name 25-9031.00 in the dossier as a possible second anchor."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

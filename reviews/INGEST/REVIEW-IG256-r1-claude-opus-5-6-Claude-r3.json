@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG256-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG256",
+ "record": {
+  "file": "scope/ingest/IG256.json",
+  "sha256": "2cc66c5ac9faedf8eb70a5f9e75361a6ab8ab476abda336875c7862c5a45bd4b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d5b7731d96a672a6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Business Intelligence Engineer' is under 15-2051.01. Creating, testing, documenting and supporting tools and reports are Tasks 16144, 16145, 16142 and 16134. ALIAS."
+  },
+  {
+   "id": "PW-DISC-d64844a56facc582",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title in the singular, with one other code, 17-2199.08. Tasks 16474, 16482 and 16471 are the design work. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

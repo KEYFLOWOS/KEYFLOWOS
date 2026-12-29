@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG278-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG278",
+ "record": {
+  "file": "scope/ingest/IG278.json",
+  "sha256": "afc87da1ddbae62d8f98a6485968d5d74d10033c419780f279fc7b2d448dfa2b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ddb50b0023bf1da9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 10956 is marking examinations. The same job and anchor as Exam marker (IG191). Trial marking and agreement between markers are in none of the 20 tasks. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-ddca93cb578c2a23",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Deeds Recorder' and 'Deeds Register' are under 43-4031.00 only. None of the 29 tasks names deeds or land. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Deeds clerk: 'Recorder of Deeds' and 'Register of Deeds' are listed under the residual 43-4199.00 and are not mentioned. The anchor is still the better choice.",
+   "fix": "Name them in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

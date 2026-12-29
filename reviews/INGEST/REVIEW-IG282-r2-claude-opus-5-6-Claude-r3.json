@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG282-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG282",
+ "record": {
+  "file": "scope/ingest/IG282.json",
+  "sha256": "d0a4d8320c556d39b173f8c2b1d064d723a0190587a95e1ee9bd205b6c33c2fb",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-deed445a15dd9588",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'KYC Analyst (Know Your Customer Analyst)' is under 13-2061.00 only, but the 17 tasks examine institutions and name no customer. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-deff6b3b7571fcc5",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Not agreed: see finding 1. The head title 'Laboratory Analyst' is listed under two other codes and not under the anchor, and the record does not say so."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Water treatment laboratory analyst: wrong method. O*NET 31.0 lists the head phrase 'Laboratory Analyst' under 19-4099.01 Quality Control Analysts (job_titles.csv:9793) and, as 'Laboratory Analyst (Lab Analyst)', under 19-4031.00 Chemical Technicians (job_titles.csv:9337), and not under the anchor 19-4042.00. That is the LC-D69 HEAD_PHRASE pattern: a head title under one or two other codes and not under the anchor. The doubt is real here: 'Water Analyst' is under 19-4031.00 as well as the anchor, and testing water inside a treatment plant can be control of the plant's process, while the anchor's definition is to monitor the environment and investigate sources of pollution. The evidence names none of these listings. The comparison with Wastewater laboratory technician (IG072) does not carry over, because 'Lab Technician (Laboratory Technician)' is listed under this anchor.",
+   "fix": "Keep 19-4042.00 and narrower, change proposedMethod to NEEDS_DOSSIER, and give aliasRefused naming 19-4031.00 and 19-4099.01."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

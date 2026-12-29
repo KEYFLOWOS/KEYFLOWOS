@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG270-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG270",
+ "record": {
+  "file": "scope/ingest/IG270.json",
+  "sha256": "37f8ad9a20403ddee7579fd5136f0c383eb635ba4826e06bfadb0c38d025c236",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-db325234331c221b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Pension Administrator (Pension Admin)' is under 13-1141.00 only. Task 3359 administers plans for an employer. Members, transfers and payments are in none of the 22 tasks, as for Pension administration officer in LC-D69. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-db46c585c45d00e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Grants Specialist' is under 13-1131.00 only. Task 18925 prepares material for funders. None of the 28 tasks names researchers. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "University grants officer: 'Grants Administrator' is under 13-1199.00 and 43-4061.00 as well as 11-9039.00, which the evidence leaves out. It strengthens the reason to refuse an alias.",
+   "fix": "Correct it in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

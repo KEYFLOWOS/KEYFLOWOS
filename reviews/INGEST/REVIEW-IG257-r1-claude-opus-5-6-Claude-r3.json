@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG257-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG257",
+ "record": {
+  "file": "scope/ingest/IG257.json",
+  "sha256": "9e7eff20294ffa84f5b10f585aaabb1aae3bd544617e007ccfe000fc88e09faf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d668727b9c34a72d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The same anchor as Turnaround planner (IG193). Replanning and coordination are Tasks 11365, 11366 and 11364. None of the 17 tasks names a shutdown. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d6940003635e5087",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The settlement titles are spread over billing, title search and social service codes, and the meaning is open. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

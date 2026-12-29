@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG261-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG261",
+ "record": {
+  "file": "scope/ingest/IG261.json",
+  "sha256": "e6e267490e4e4a579efa9432c463106a456a3bc88d2874d67350122074e3db00",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d7decd30f7c6f1b2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under four codes, none residual, and no level is named. NEEDS_DOSSIER as MULTI and EDU_LEVEL."
+  },
+  {
+   "id": "PW-DISC-d7e343ef18e2483d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Purchasing Coordinator' is under three codes. Tasks 1143, 1144 and 1150 are buying. Buying abroad is in none of the 19 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Import purchasing coordinator: 'Import Coordinator' is under 11-3071.00 and 13-1041.08 as well as 43-5011.00, which the evidence leaves out. And the MULTI sentence is about the head title 'Purchasing Coordinator', since the label itself is not listed. Neither changes the method.",
+   "fix": "Correct both in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

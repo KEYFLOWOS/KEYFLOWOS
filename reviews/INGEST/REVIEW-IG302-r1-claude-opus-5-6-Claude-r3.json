@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG302-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG302",
+ "record": {
+  "file": "scope/ingest/IG302.json",
+  "sha256": "b07911bc46d5257e63fb8a35fb9610855765591b40cf782c4fa039bc25a4a2db",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e780e91cd41960df",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The label names no level, and none of the 22 tasks of 13-1081.00 names armed forces or ammunition. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e7d3c94dd1a4796d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Scenic Artist' is under 27-1013.00 only. None of its 28 tasks names stage cloths or scaling up a designer's drawing. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

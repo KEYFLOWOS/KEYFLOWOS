@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG277-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG277",
+ "record": {
+  "file": "scope/ingest/IG277.json",
+  "sha256": "14414b200e8d004537c935c442220f4149935067443297c326193d27e206d484",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dd5564d9bcf7a527",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Vendor' and 'Street Vendor' are under 41-9091.00. Stand, stock, supplies and payment are Tasks 13241, 13242, 13240 and 13231. ALIAS."
+  },
+  {
+   "id": "PW-DISC-ddb05dd96e7071d5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Child Protection Specialist' and 'Child Welfare Caseworker' are under 21-1021.00 only. Investigation is Task 259 of 21-1022.00, the second anchor. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

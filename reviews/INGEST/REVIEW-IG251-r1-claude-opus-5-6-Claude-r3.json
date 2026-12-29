@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG251-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG251",
+ "record": {
+  "file": "scope/ingest/IG251.json",
+  "sha256": "2d4e14a8b86cf3fc9e2814909658f603d07593c0f31d651bfbc579fbe4d1adfe",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d3b97ee2f4fe8eac",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The geography titles are all under 25-1064.00, higher education. Tasks 6640, 6643 and 6642 are school teaching. No level is named and none of the 32 tasks names geography. NEEDS_DOSSIER as EDU_LEVEL."
+  },
+  {
+   "id": "PW-DISC-d3f07cb85a0ee329",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Architect' is under 17-1011.00 only. Design, drawings and site visits are Tasks 19596, 20479 and 20484. Heritage consent and old methods are in none of the 25 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

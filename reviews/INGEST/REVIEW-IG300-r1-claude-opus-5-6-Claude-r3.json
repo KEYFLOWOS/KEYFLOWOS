@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG300-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG300",
+ "record": {
+  "file": "scope/ingest/IG300.json",
+  "sha256": "189083a8dffb2773cfbdc38490dec0fa0d20b5d0e7ec30573b9adf72b220ab56",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e695b08bc12f1489",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 25 tasks of 15-1243.00 names business ownership of data meaning, access and quality. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e6ae6dc694a42f2e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 19-1013.00 and one other code (45-2092.00). Experiments, advice, pest control and reporting are the cited tasks. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Horticulturist: the second listing is a farmworker code, so level is a fair question, as for Greenhouse grower in LC-D69. The word names a trained specialist, not a grower, and the title is under one other code only, so the alias holds.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

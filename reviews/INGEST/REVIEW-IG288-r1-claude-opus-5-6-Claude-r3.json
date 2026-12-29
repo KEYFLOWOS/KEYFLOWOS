@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG288-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG288",
+ "record": {
+  "file": "scope/ingest/IG288.json",
+  "sha256": "40d2373bfc1ced51c7c9f57811400374ba78188a78f90f0d5b228f3231e6c3e0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e12de220d4ee6ec9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Payment Processor' is under 43-3031.00 only. Checking and reconciling are Tasks 2486 and 2496. None of the 28 tasks names payment systems. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e16a1a9e298e7cd8",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Tasks 1263, 1266 and 1265 touch reinsurance on single risks. None of the 7 tasks names a treaty. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

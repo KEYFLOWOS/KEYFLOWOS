@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG293-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG293",
+ "record": {
+  "file": "scope/ingest/IG293.json",
+  "sha256": "d1d0083cc0b7fd3f98cb5e708030a2e9a5107de765efe6d4340250c6c647de83",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e2cf726306dceff1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Product Manager' is under 11-2021.00 and 27-1021.00. Tasks 952, 950, 951 and 956 fit. None of the 20 tasks names insurance. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e40379d896a5c3ce",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 741 plans, describes, arranges and sells itinerary packages, and wishes, cost and bookings are Tasks 738, 739 and 740. No own duties left. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

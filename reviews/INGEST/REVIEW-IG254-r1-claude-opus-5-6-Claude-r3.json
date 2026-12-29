@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG254-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG254",
+ "record": {
+  "file": "scope/ingest/IG254.json",
+  "sha256": "cc67ced22063275413b4d6a6d0d2b1c87ed4bd2374885488c4caa45ebe52a829",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d4f2b2bc46bff194",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Field Clerk' is under 43-9061.00 and 43-3031.00. Records and filing are Tasks 828, 831 and 832. None of the 20 tasks names a rig. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d530f4ccdbbb30ad",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 17 tasks of 15-1252.00 names disabled people, and software or buildings is open. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

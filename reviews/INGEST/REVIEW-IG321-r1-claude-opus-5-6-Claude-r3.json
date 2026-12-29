@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG321-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG321",
+ "record": {
+  "file": "scope/ingest/IG321.json",
+  "sha256": "aa807f9b442586cc28bafc8c92da2bfef4eedcf0b2384e42a1a3b3998f758daf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f0b8fc74e73324b0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Town Planner' is under 19-3051.00 only, and policy, recommending on proposals, field studies and hearings are the cited tasks. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-f10c76d55a919bd3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 14 tasks of 19-3094.00 names a posting abroad, visas or negotiating for a state. Related, NEEDS_DOSSIER. Same anchor as Diplomat (IG119), which is consistent."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG286-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG286",
+ "record": {
+  "file": "scope/ingest/IG286.json",
+  "sha256": "eea4b1c3946dccc967faafb5b36d96fccd1e136d1959738425d21bcdfd98d0fb",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e085d5de7640e10d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Election Clerk' is under 43-9061.00 and otherwise only the residual 43-4199.00. None of the 20 tasks names voting. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e08bb5eb2f30138e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under three codes, none residual. Tasks 11368 and 11371 keep and report stock. NEEDS_DOSSIER as MULTI."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Polling station officer: 'Poll Watcher' is under the residual 43-9199.00 and is not mentioned. It watches the poll and does not run it, so the anchor is not affected.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

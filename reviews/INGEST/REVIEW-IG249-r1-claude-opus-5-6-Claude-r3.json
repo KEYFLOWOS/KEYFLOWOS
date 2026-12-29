@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG249-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG249",
+ "record": {
+  "file": "scope/ingest/IG249.json",
+  "sha256": "c0b982c6f0cbc4ccf20a13a0c5a3fc9aa7cf9c50fc2b4a0af0d86706830e90a8",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d2c6ded3a6e1c6a6",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 17-2131.00, incumbent-reported, and one other code, 19-2032.00. The definition says it includes metallurgists. ALIAS."
+  },
+  {
+   "id": "PW-DISC-d2e9e6f76f47ffcc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Securities Settlement Processor' is under 43-4011.00 only. None of the 10 tasks names failed trades or custodians. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Metallurgist: the definition of 17-2131.00 says 'Includes metallurgists and metallurgical engineers'. That settles the code more firmly than the cited tasks and is not mentioned.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

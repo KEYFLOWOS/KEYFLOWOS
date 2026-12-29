@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG325-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG325",
+ "record": {
+  "file": "scope/ingest/IG325.json",
+  "sha256": "f03c3a16f294e998329b6b5279b8de9c074c79472644bdf55e9969051c14cfc0",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f26f4ed16dd8abed",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 17-2031.00, whose title it is; the other listing is residual. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-f289be79fe16caee",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 16 tasks of 13-1041.00 names consumers, prices or false advertising. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

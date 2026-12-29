@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG322-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG322",
+ "record": {
+  "file": "scope/ingest/IG322.json",
+  "sha256": "6c477442e02df2c45fb482deec9ff0732993901e7e63548d39e5289e7d2ea05c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f116c9958a0459fb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Proctor titles are spread over 25-9044.00, 25-9042.00 and 43-9061.00, and only Task 10960 of 20 names examinations being watched. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f142e6154133ab07",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Only Task 23542 of 30 names hybrids, and none names high voltage, inverters or charging. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG314-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG314",
+ "record": {
+  "file": "scope/ingest/IG314.json",
+  "sha256": "91d0828cfe0808035eb271fc0e8046297260f44e71f4fcc66b6c7e04ea4e331e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ed954f1f8042fda9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 2373 is respite care almost word for word (care of individuals or families during incapacitation or family disruption, with companionship and personal care). ALIAS."
+  },
+  {
+   "id": "PW-DISC-edd4c6cfec980c4f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'School Administrator (School Admin)' is under 11-9032.00 only, incumbent-reported. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Respite care worker: the bare 'Care Worker' is listed under 31-1121.00 Home Health Aides only, and 'Direct Care Worker' under 31-1121.00 and 31-1133.00 as well as the anchor; the evidence does not say so. Task 2373 is in the anchor alone, which settles it.",
+   "fix": "A later revision should name 31-1121.00 and say why it is rejected."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

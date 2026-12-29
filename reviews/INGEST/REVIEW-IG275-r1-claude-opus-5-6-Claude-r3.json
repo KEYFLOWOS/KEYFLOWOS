@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG275-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG275",
+ "record": {
+  "file": "scope/ingest/IG275.json",
+  "sha256": "724cfda5821770bf2d2dcab18711d12c4b976f246dc60dc71ab27b3aca57e0d5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dcc8d34ec4e0e6d2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The teaching side is Tasks 6640, 6641 and 6642. None of the 32 tasks names leading teachers. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-dd1df687a2068237",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Production Supervisor' is incumbent-reported under 51-1011.00. Tasks 8454, 8455 and 8459 run a workshop. None of the 20 tasks names costumes. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

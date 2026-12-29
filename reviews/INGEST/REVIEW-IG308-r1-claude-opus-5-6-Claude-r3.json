@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG308-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG308",
+ "record": {
+  "file": "scope/ingest/IG308.json",
+  "sha256": "0657fec8e26b83ef50b3fddfbc4a68f5f3cd18deaf8bd196a0197a11b627f123",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-eb547ff6f05f0f42",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Leasing Manager' and 'Commercial Property Manager' are under 11-9141.00 only, both incumbent-reported. Finding tenants, showing and negotiating leases are the cited tasks. ALIAS."
+  },
+  {
+   "id": "PW-DISC-eb5d057f882b9502",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Claims titles stop at specialist and supervisor (13-1031.00, 43-1011.00). None of the 17 tasks of 11-3031.00 names claims. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG255-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG255",
+ "record": {
+  "file": "scope/ingest/IG255.json",
+  "sha256": "7a85780d87bfd25d502a1e8d20e64a8d0cb639717fd7dfe0b1fa46f654583e6b",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d5700719bae40b0e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The bare 'Research Technician' is under seven other codes. The science is not named. Tasks 3741 and 3749 are helping with research. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d5901b3542c0896e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 3502 names pension plans and Task 3501 retirement rates. 'Actuary' is under 15-2011.00 only. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

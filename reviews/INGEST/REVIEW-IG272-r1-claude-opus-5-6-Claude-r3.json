@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG272-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG272",
+ "record": {
+  "file": "scope/ingest/IG272.json",
+  "sha256": "cbde6a77d1c932f19a955d774ed8cbb696851757631e583892ad482a7256c6b4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dbb95993043d5971",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Machine Learning Engineer' is under three codes, none residual. None of the 28 tasks names machine learning. Running systems is Tasks 14675, 14676 and 14678. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-dbe1dbcaa6dc1afb",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Hotel Reservation Agent' is under 43-4181.00 and one other code, and 'Reservations Agent' under 43-4181.00 only. Task 9750 names accommodations. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG297-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG297",
+ "record": {
+  "file": "scope/ingest/IG297.json",
+  "sha256": "91da59f8aafdab410f15903746c121d268214c8c55abb9d4419ea438596d35d9",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e561fbfa2e8b6d8a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Planning and replanning under shortage are Tasks 11375 and 11365. None of the 17 tasks names ships or cranes. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e589f027b8f74cc7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The definition names protecting wetlands and rangelands, and Tasks 7039, 7032 and 7042 cover planting, herbicide and site preparation. Dunes, mines and native plants are in no task. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

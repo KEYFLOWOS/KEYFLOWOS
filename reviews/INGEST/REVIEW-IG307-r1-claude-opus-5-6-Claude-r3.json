@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG307-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG307",
+ "record": {
+  "file": "scope/ingest/IG307.json",
+  "sha256": "dc9b1605b7f88dc071b3342c4294c598d3d84daf94c2c5bc7276b7d20cd5bda2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ea4c6dbfa557e674",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The title is under 13-1199.06 and a residual code, for two different jobs. None of the 24 tasks of 41-2031.00 buys for a client. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-ea79a11e03fa71d8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The electrocardiogram technician titles are under 29-2031.00 only, and Tasks 4132, 4135, 4133 and 4127 are the job. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG305-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG305",
+ "record": {
+  "file": "scope/ingest/IG305.json",
+  "sha256": "3714344934d0876ecd2915aa788219f0e37f88b288116a31e043e83340ff6d85",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e9d063545c9be2a7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Deciding credit limits and preventing arrears are not in the 15 tasks of 43-3011.00, which collect debts. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-ea2afec607936f12",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Arranger' and 'Music Arranger' are under 27-2041.00. None of its 30 tasks names the steelpan, panyard or teaching by ear. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Steelpan arranger: Task 22564 ('Arrange music composed by others, changing the music to achieve desired effects') is the central task and is not cited. It confirms the anchor.",
+   "fix": "The dossier must cite Task 22564."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG268-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG268",
+ "record": {
+  "file": "scope/ingest/IG268.json",
+  "sha256": "ed098e290c51b023f8904aa7a7f98cc9f1689face7b2cac86272fd90f5c4a87d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da9cd166848ace69",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Export Documents Clerk' is under 43-3031.00 only, and 'Export Clerk' under both codes. Tasks 17687 and 17701 are the shipping and customs papers. Letters of credit are in none of the 31 tasks. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-daa6bba9fe959dab",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Digital Librarian' is under 25-4022.00 and 'Digital Asset Archivist' under 25-4011.00. None of the 30 tasks names usage rights or versions. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Export documentation clerk: aliasRefused says none of the 31 tasks names origin papers, but Task 17687, quoted in the same record, names 'certificates of origin'. The method still stands on the letters of credit and on the title under the other code.",
+   "fix": "Drop origin papers from the list of own duties in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

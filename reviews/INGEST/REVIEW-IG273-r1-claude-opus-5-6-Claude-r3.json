@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG273-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG273",
+ "record": {
+  "file": "scope/ingest/IG273.json",
+  "sha256": "ce126721bbde890c5a6ee69664720db69ac01435d513352789bbeba46c79179a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-dc100874c9f13854",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Claims Examiner' is under 13-1031.00 only. Which benefit is meant is open. Tasks 9736, 9744 and 9735 decide entitlement. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-dc23a7a4e96d7ca6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Development Officer' is a fundraiser. None of the 16 tasks of 11-9151.00 names other countries. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

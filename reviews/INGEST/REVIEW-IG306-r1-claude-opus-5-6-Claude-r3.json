@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG306-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG306",
+ "record": {
+  "file": "scope/ingest/IG306.json",
+  "sha256": "3087f74b5095aed8854b89734c8212b3540b771866a5157c67e17a16bb280e11",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ea3e51089c40c82b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title; 13-1199.05 is the nearest code. Its 14 tasks set and track sustainability work in general, and Task 15978 only collects information on waste streams. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-ea4bba27b6146525",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Exhibit Designer' is under 27-1027.00 only and is in the code's title. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Circular economy specialist: the evidence names no Task ID at all, unlike every other record I read. I checked the 14 tasks myself: Tasks 15981, 15979, 15969 and 15978 are the nearest, and none covers take-back, repair or resale.",
+   "fix": "The dossier or a later revision should cite them."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

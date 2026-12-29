@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG289-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG289",
+ "record": {
+  "file": "scope/ingest/IG289.json",
+  "sha256": "2244c9eb3d3bb557469dbfee2a670ecdba07df46598777380470ae7a95988826",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e17d7f128a0efceb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under four codes, none residual. Tasks 4722, 4725 and 4723 open accounts. NEEDS_DOSSIER as MULTI."
+  },
+  {
+   "id": "PW-DISC-e184f5f5da54cf5a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title in the singular, under 29-1141.03 only. Tasks 18334, 18327, 18330 and 18344 are the bedside work. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Personal banker: incumbents reported the title under 41-3031.00 as well as 43-4141.00, so that is not what sets the chosen code apart. The account-opening tasks are.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

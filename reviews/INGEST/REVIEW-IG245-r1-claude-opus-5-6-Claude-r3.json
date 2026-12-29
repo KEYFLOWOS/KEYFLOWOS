@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG245-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG245",
+ "record": {
+  "file": "scope/ingest/IG245.json",
+  "sha256": "cbaab139349d76482b7154b9254ca63dd8dbc532e67cb329b80936bbaa9ac290",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d156dde120ef15db",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The banquet titles are under food service codes. Tasks 1209, 1214 and 1211 are coordinating an event. None of the 21 tasks names a menu or seating. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-d1623716f5e571a1",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Farm Machinery Mechanic' is under 49-3041.00 only. Tasks 13750, 13751, 13752 and 13754 are the work. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

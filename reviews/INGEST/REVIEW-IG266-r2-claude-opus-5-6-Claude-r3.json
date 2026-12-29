@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG266-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG266",
+ "record": {
+  "file": "scope/ingest/IG266.json",
+  "sha256": "dd06a0590ae94bf4875045513c28383cdb796ec5c70b4524e4b4823f56597c0f",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-da38927b6823b7ef",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Task 7785 names problems of the lung and Task 7799 is advice to other doctors. LC-D69 aliases the sister specialties to this code. ALIAS."
+  },
+  {
+   "id": "PW-DISC-da5e056e1dfd83ed",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The same title in the singular is under 51-4021.00 only. Tasks 8477, 8476, 8486 and 8473 run the line. ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pulmonologist: the evidence does not say that O*NET lists 'Pulmonologist' word for word under 29-1216.00 and otherwise only under the residual 29-1229.00. That is the strongest support for the code and the alias.",
+   "fix": "Add the listing at the next revision."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

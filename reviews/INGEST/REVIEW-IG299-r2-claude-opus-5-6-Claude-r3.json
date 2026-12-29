@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG299-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG299",
+ "record": {
+  "file": "scope/ingest/IG299.json",
+  "sha256": "70631a4c4b1cfc633111c8aa718da6900a2b9810f6ded69805c1887d17da11e7",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e5e32e63ff609e18",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Home visits, advice, referral and help with applications are Tasks 19025, 19020, 19036 and 19039. None of the 29 tasks names disability, therapy or aids. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e657af0d8663338f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed word for word under four codes, none residual. Tasks 6126 and 6145, teaching beside patients, decide for 25-1072.00. NEEDS_DOSSIER as MULTI."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

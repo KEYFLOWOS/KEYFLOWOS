@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG328-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG328",
+ "record": {
+  "file": "scope/ingest/IG328.json",
+  "sha256": "7e078e30721f843b2c1465b20b6677d12bd1eb8e076555efd908b2e31be241fc",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f44b49f062202108",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 8 tasks of 51-8031.00 names ships or ballast. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f47a73386767a4f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The label covers every rank on board, the code only deck and engine ratings. Broader, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

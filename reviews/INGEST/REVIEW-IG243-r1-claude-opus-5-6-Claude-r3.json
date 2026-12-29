@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG243-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG243",
+ "record": {
+  "file": "scope/ingest/IG243.json",
+  "sha256": "1f04a18c70d0c6f1d5b03db73b1b8bf665877dd2d1e5641a916b2c88fe8303c5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-d0145e7996d6e33f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 25-1194.00 and 25-2032.00, incumbent-reported under both, and no level is named. NEEDS_DOSSIER as EDU_LEVEL."
+  },
+  {
+   "id": "PW-DISC-d038ca250906653a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 51-6041.00 and 51-6042.00, incumbent-reported under both. Craft worker or factory operator is open. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG283-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG283",
+ "record": {
+  "file": "scope/ingest/IG283.json",
+  "sha256": "c1511df2f1897b50d6f79a81fc4c9ad8961c0253e7f18425189f1a37ad2482fa",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-df27287b8d2b3a12",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The label names no level and O*NET has a code for each. Tasks 6790, 6795, 6798 and 6785 are common to all levels. NEEDS_DOSSIER as EDU_LEVEL."
+  },
+  {
+   "id": "PW-DISC-df585d04b51ecf74",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Fish Inspector' is under 45-2011.00 only, 'Fish Warden' under 33-3031.00. Licences, nets and boats are in none of the 22 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Special education teacher: the evidence lists the bare title only under 25-2051.00 and 25-2059.00. 'SPED Teacher (Special Education Teacher)' is under 25-2055.00, 25-2056.00, 25-2057.00 and 25-2058.00, incumbent-reported in all four, which supports the anchor better than anything cited.",
+   "fix": "Cite it in the dossier."
+  },
+  {
+   "severity": "note",
+   "text": "Fisheries inspector: Task 14846, the anchor task that names fish operations, is not cited.",
+   "fix": "Cite it in the dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

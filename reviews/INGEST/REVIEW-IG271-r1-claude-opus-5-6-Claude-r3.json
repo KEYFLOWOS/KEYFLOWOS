@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG271-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG271",
+ "record": {
+  "file": "scope/ingest/IG271.json",
+  "sha256": "dbda3dec2e8a9583e8a75d50fed2dbf07a366459bc26dfacf8bda4763d2bbbee",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-dbaa0e299ecdce83",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Union Representative' is under 13-1075.00 only. The 28 tasks are mostly the employer's side and name no members or strike. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-dbaad75c491b393f",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Not agreed: see finding 1. 'Customs Examiner' and the head title 'Examining Officer' are each listed only under another code."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Customs examining officer: wrong method. O*NET 31.0 lists the head phrase 'Examining Officer' only under 13-2061.00 Financial Examiners, incumbent-reported, and not under the anchor 33-3051.04. That is the LC-D69 HEAD_PHRASE pattern, and the evidence does not mention it. The nearest title in words, 'Customs Examiner', is listed only under 13-2081.00 (job_titles.csv:4078). The evidence admits this and answers that the anchor inspects the goods, but an examining officer may also be the one who examines entries and duty on paper and is not a uniformed border officer. With two title signals pointing elsewhere, the LC-D69 standard is to drop the alias when in doubt.",
+   "fix": "Keep 33-3051.04 as the anchor, change proposedMethod to NEEDS_DOSSIER, and give aliasRefused naming 13-2081.00 and 13-2061.00."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

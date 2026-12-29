@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG298-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG298",
+ "record": {
+  "file": "scope/ingest/IG298.json",
+  "sha256": "d810c958c3d525d763fa1c4ea1714247dde093667d468b63b297d4e340daf148",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e5906465b277efc7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Digital Marketing Manager' is under 11-2021.00 only. None of the 20 tasks names partners or commission. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e5aee149885a6eb9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The cash side matches Tasks 2551, 2550 and 2549, but none of the 28 tasks names electronic money or commission. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG326-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG326",
+ "record": {
+  "file": "scope/ingest/IG326.json",
+  "sha256": "15d20695e0f35c5cbc4fab5234d52d9b8018e258221d7d4f96cac36cc493e116",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f2bf683da9f3d8f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Publisher' is under a residual code and 43-9031.00. None of the 22 tasks of 27-3041.00 names print runs, prices or sales. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f3341b48c65dfb5b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 39-2021.00 and 33-9011.00. None of the 22 tasks of 39-2021.00 names wild animals, release or permits, which are its own duties. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wildlife rehabilitator: aliasRefused says the title is under 'two or more other codes', but O*NET lists it under one other, 33-9011.00, as the evidence itself shows. MULTI does not apply. The refusal rests on the label's own duties, which are given.",
+   "fix": "The dossier or a later revision should correct the sentence."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG320-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG320",
+ "record": {
+  "file": "scope/ingest/IG320.json",
+  "sha256": "0ccd0c190b50b9c6d1aac31f15568e097d99eed5f82a2ac04032cac27b48ca5d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f0945dc7e0c73b19",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 25-2031.00, 25-2022.00 and 25-1125.00: MULTI and EDU_LEVEL. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-f094a2e676a8f0bd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Grants Administrator' and 'Grants Officer' are under 43-4061.00, otherwise residual. Its 17 tasks decide benefits for people, not project awards. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}

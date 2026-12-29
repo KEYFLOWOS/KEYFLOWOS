@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG295-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG295",
+ "record": {
+  "file": "scope/ingest/IG295.json",
+  "sha256": "3280ff586ed28e59f4ed6010e3054b0317712221be84c370ca9580d021a9ed29",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-e49c7223b8396ad4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 30 tasks of 13-2011.00 names prices inside a group. Tax and dispute work are Tasks 21526 and 21528. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-e4c58b41e3a46b04",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Assessing damage, checking cover, reporting and negotiating are Tasks 21420, 21417, 21418 and 21445. The name is another word for the claims adjuster. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:03:45Z"
+}
