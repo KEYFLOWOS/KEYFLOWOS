@@ -30,8 +30,8 @@
   "doneBatches": 58,
   "byStatusRole": {
    "READY": {
-    "RECORD": 6,
-    "REVIEW": 5,
+    "RECORD": 8,
+    "REVIEW": 3,
     "REPAIR": 1,
     "AUTHOR": 359
    },
@@ -230,6 +230,68 @@
    "queuePosition": 6
   },
   {
+   "id": "G061-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G061",
+   "ids": [
+    "PW-DISC-6760c40da06117a3",
+    "PW-DISC-9337be5c6ff79ab5"
+   ],
+   "titles": [
+    "Sales operations analyst",
+    "Aircraft maintenance planner"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G061-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    60,
+    "G061-LEAN-RECORD"
+   ],
+   "queuePosition": 7
+  },
+  {
+   "id": "G063-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G063",
+   "ids": [
+    "PW-DISC-9554f19c85028e41",
+    "PW-DISC-9cde7dd490c4fc16"
+   ],
+   "titles": [
+    "Festival producer",
+    "DJ"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G063-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    62,
+    "G063-LEAN-RECORD"
+   ],
+   "queuePosition": 8
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -259,39 +321,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G061-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G061",
-   "ids": [
-    "PW-DISC-6760c40da06117a3",
-    "PW-DISC-9337be5c6ff79ab5"
-   ],
-   "titles": [
-    "Sales operations analyst",
-    "Aircraft maintenance planner"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G061-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    60,
-    "G061-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G062-LEAN-REVIEW-R1",
@@ -322,38 +352,6 @@
     1,
     61,
     "G062-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 9
-  },
-  {
-   "id": "G063-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G063",
-   "ids": [
-    "PW-DISC-9554f19c85028e41",
-    "PW-DISC-9cde7dd490c4fc16"
-   ],
-   "titles": [
-    "Festival producer",
-    "DJ"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G063-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    62,
-    "G063-LEAN-REVIEW-R1"
    ],
    "queuePosition": 10
   },
