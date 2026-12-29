@@ -685,7 +685,23 @@
   "CL-GALIAS-20261229-A656-r1.json",
   "CL-GALIAS-20261229-A657-r2.json",
   "CL-GALIAS-20261229-A658-r1.json",
-  "CL-GALIAS-20261229-A659-r1.json"
+  "CL-GALIAS-20261229-A659-r1.json",
+  "CL-GALIAS-20261229-A660-r1.json",
+  "CL-GALIAS-20261229-A661-r1.json",
+  "CL-GALIAS-20261229-A662-r1.json",
+  "CL-GALIAS-20261229-A663-r1.json",
+  "CL-GALIAS-20261229-A664-r1.json",
+  "CL-GALIAS-20261229-A665-r1.json",
+  "CL-GALIAS-20261229-A666-r1.json",
+  "CL-GALIAS-20261229-A667-r1.json",
+  "CL-GALIAS-20261229-A668-r1.json",
+  "CL-GALIAS-20261229-A669-r1.json",
+  "CL-GALIAS-20261229-A670-r1.json",
+  "CL-GALIAS-20261229-A671-r1.json",
+  "CL-LEAN-20261229-A672-r1.json",
+  "CL-LEAN-20261229-A673-r1.json",
+  "CL-LEAN-20261229-A674-r1.json",
+  "CL-LEAN-20261229-A675-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -877,11 +893,11 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 919,
+  "covered": 926,
   "denominator": 2211,
-  "percent": 41.5649,
+  "percent": 41.8815,
   "onet": 901,
-  "global": 18,
+  "global": 25,
   "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"
  },
  "v1_scopeExclusions": {
@@ -984,9 +1000,9 @@
  },
  "v1_globalAliasCovered": {
   "standard": "LC-D69g alias of a global label (PW-DISC id, queue method ALIAS) to the breadth-, lean- or depth-certified O*NET code it equals or narrows; not a dossier; each label once; separate from breadth, depth, lean and v1_aliasCovered",
-  "covered": 270,
+  "covered": 286,
   "denominator": 2211,
-  "percent": 12.2117,
+  "percent": 12.9353,
   "alsoInV1Breadth": 254,
   "additive": "NOT_ADDITIVE: a label already breadth-admitted counts in v1 too; never add this figure to v1, v1_inScope or any other figure (the queue's countsInV1AtScoping marks 439 such alias labels)",
   "queueAliasLabels": 261,
@@ -1009,7 +1025,7 @@
    "NEEDS_DOSSIER": 450,
    "NEEDS_REVIEW": 0
   },
-  "aliasRecorded": 9,
+  "aliasRecorded": 25,
   "leanCertified": 0,
   "records": [
    "IG001",
@@ -6868,6 +6884,134 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A660-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A661-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A662-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A663-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A664-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A665-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A666-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A667-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A668-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A669-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A670-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A671-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A672-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A673-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A674-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A675-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -9336,10 +9480,16 @@
   "PW-DISC-4978726ccd44a4d1",
   "PW-DISC-55874adc561dbc71",
   "PW-DISC-5a8cd4e2daa52e61",
+  "PW-DISC-613c1ab10b04010d",
+  "PW-DISC-68cce4d5832113ce",
   "PW-DISC-6b0061928be01e88",
+  "PW-DISC-6ce7b172203a3a5b",
+  "PW-DISC-8297b366a057da26",
+  "PW-DISC-9088251ae18e3fc5",
   "PW-DISC-9364b087b54be753",
   "PW-DISC-9a5ddf451d364207",
   "PW-DISC-9c0dbd8d86f7b386",
+  "PW-DISC-9d2884d68a5db49c",
   "PW-DISC-a1dc033551e335b8",
   "PW-DISC-a3f2351b42edd9aa",
   "PW-DISC-a45d49f7c9f64065",
@@ -9350,6 +9500,7 @@
   "PW-DISC-a772fe2de30f615e",
   "PW-DISC-a8507566c58cb8ad",
   "PW-DISC-a86e31a4ebc00a74",
+  "PW-DISC-a96d82f392b1c037",
   "PW-DISC-a9b92097dfe568d6"
  ],
  "aliasCoveredIds": [
@@ -9436,6 +9587,11 @@
   "PW-DISC-046fb2992a97b360",
   "PW-DISC-050c0f302098a117",
   "PW-DISC-05ec67ca6e5b3188",
+  "PW-DISC-1d437f8d43ba1dbd",
+  "PW-DISC-1f755f3d3562b016",
+  "PW-DISC-1f868c2a2be580b8",
+  "PW-DISC-1fe8804c63071637",
+  "PW-DISC-20c9abc854f258ac",
   "PW-DISC-38abcea5537b8a49",
   "PW-DISC-38ad020ad0bc3363",
   "PW-DISC-3ae1e06682ad4720",
@@ -9698,7 +9854,18 @@
   "PW-DISC-9c735eb7031b0e53",
   "PW-DISC-9c98bd1bbec6422d",
   "PW-DISC-9c9a1f0476157253",
-  "PW-DISC-9c9b7af9a81290b3"
+  "PW-DISC-9c9b7af9a81290b3",
+  "PW-DISC-f7b0bf6789c6a48c",
+  "PW-DISC-f7c14e720464402c",
+  "PW-DISC-f8118a24f5386569",
+  "PW-DISC-f83c5df025a3f99d",
+  "PW-DISC-f84ce425dbff5985",
+  "PW-DISC-f90f3f0591f10963",
+  "PW-DISC-fa0f790b5da95736",
+  "PW-DISC-fb5864373b18cb6f",
+  "PW-DISC-fbc17583718806c0",
+  "PW-DISC-fbde072d63d41bee",
+  "PW-DISC-fc37c7e4b889adec"
  ],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",

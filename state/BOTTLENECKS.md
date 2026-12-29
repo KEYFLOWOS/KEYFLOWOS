@@ -46,7 +46,7 @@ Little's law: 14 batches over 50.78 h, throughput 6.617 batches/day, lead time m
 | findings_per_batch_moderate | findings_mean | <= 30 | 10 | 22.57 | REPORT_ONLY | W1+W2 |
 | hours_first_review_to_ledger_p50 | hours_p50 | <= 6 | 1 | 2.37 | REPORT_ONLY | W3: recorder ready when both keys pass |
 | hours_first_review_to_ledger_p95 | hours_p95 | <= 48 | 4 | 31.6 | REPORT_ONLY | W3 |
-| lean_dossiers_per_day | new_lean_certificates_per_day | >= 0 | 60 | 2.57 | REPORT_ONLY | LC-D65 continue until 100% |
+| lean_dossiers_per_day | new_lean_certificates_per_day | >= 0 | 60 | 3.57 | REPORT_ONLY | LC-D65 continue until 100% |
 | recorder_stops_per_batch | reopens_after_both_keys_mean | <= 1 | 0 | 0.14 | REPORT_ONLY | W3 |
 | review_rounds_per_batch_max | rounds_max_without_owner_decision | <= 5 | 3 | 4 | REPORT_ONLY | W1: D311 lessons in the author brief |
 | revisions_per_batch_p50 | revisions_p50 | <= 6 | 3 | 4 | REPORT_ONLY | W1+W2 |
@@ -62,7 +62,7 @@ Pinning: boundHistory[0], direction and target of every metric must match LEDGER
 
 TIER_2 human fence (148 paths/prefixes) derived from: tools/prepush.sh; PROTOCOL.md; .github/workflows/*.yml; decisions/ENFORCEMENT.json (enforcedBy); their local imports (transitive); fixed roots: PROTOCOL.md, decisions/, scope/, schemas/, corpus/, ledgers/, .github/workflows/, tools/prepush.sh, config/bottleneck-, config/DOSSIER-BOTTLENECK-LEDGER.json, REVIEWER_BRIEF. Plus every file whose name contains BRIEF (authoring/ATTACKER_BRIEF.md, authoring/LEAN_BRIEF.md, authoring/REVIEWER_BRIEF.md). TIER_2 by WHICH file (fenced path, gate stem, any *BRIEF* file or brief name, PROTOCOL as a whole) or by WHAT it changes (review keys/counts, attack rounds, admission/certification, denominators/universe, decisions, skipping or loosening a gate), matched in target and action. TIER_0 only for: state/BOTTLENECKS.md, state/BOTTLENECKS.json, state/PROGRESS.md, state/PROGRESS.json. Full list in BOTTLENECKS.json (tier2Fence.paths).
 
-Tightening candidates (anti-loosening: bounds only tighten): depth_batches_per_day 0 -> 1.8; findings_per_batch_critical 3 -> 1.881; findings_per_batch_major 15 -> 12.419; findings_per_batch_moderate 30 -> 24.827; hours_first_review_to_ledger_p50 6 -> 2.607; hours_first_review_to_ledger_p95 48 -> 34.76; lean_dossiers_per_day 0 -> 2.313; recorder_stops_per_batch 1 -> 0.154; review_rounds_per_batch_max 5 -> 4.4; revisions_per_batch_p50 6 -> 4.4; test_hermeticity_fixes_per_week 3 -> 1.804.
+Tightening candidates (anti-loosening: bounds only tighten): depth_batches_per_day 0 -> 1.8; findings_per_batch_critical 3 -> 1.881; findings_per_batch_major 15 -> 12.419; findings_per_batch_moderate 30 -> 24.827; hours_first_review_to_ledger_p50 6 -> 2.607; hours_first_review_to_ledger_p95 48 -> 34.76; lean_dossiers_per_day 0 -> 3.213; recorder_stops_per_batch 1 -> 0.154; review_rounds_per_batch_max 5 -> 4.4; revisions_per_batch_p50 6 -> 4.4; test_hermeticity_fixes_per_week 3 -> 1.804.
 
 ## Top 5 recurring defect patterns
 
@@ -139,11 +139,11 @@ Process friction in review notes: STALE_CONTROLS_FIXTURES 5 notes (D307).
 
 ## Lean pipeline (author -> lean_check -> review -> record)
 
-1,840 lean certificates (921 superseding revisions); 2,486 reviews, 345 HOLD (0.188 holds per certificate). Top hold patterns: UNCLASSIFIED 1328, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
+1,847 lean certificates (921 superseding revisions); 2,486 reviews, 345 HOLD (0.187 holds per certificate). Top hold patterns: UNCLASSIFIED 1328, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
 
 ## Alias pipeline (map -> review rounds -> record)
 
-Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES-D69-r5.json, CL-ONET-ALLOTHER-ALIASES-20261222-r4.json. Map reviews: REVIEW-CL-ONET-ALLOTHER-ALIASES-20261222-r4-lean.json PASS, REVIEW-GALIAS-r1.json HOLD, REVIEW-GALIAS-r2.json HOLD, REVIEW-GALIAS-r3.json HOLD, REVIEW-GALIAS-r4.json PASS, REVIEW-GALIAS-r5.json PASS, REVIEW-LC-D69-test-hermetic-galias-r1.json None (3 HOLD). Recordings: CL-ALIAS-20261222-A567-r1.json (74), CL-GALIAS-20261224-A639-r1.json (261), CL-GALIAS-20261229-A653-r1.json (1), CL-GALIAS-20261229-A654-r1.json (2), CL-GALIAS-20261229-A655-r1.json (1), CL-GALIAS-20261229-A656-r1.json (1), CL-GALIAS-20261229-A657-r2.json (2), CL-GALIAS-20261229-A658-r1.json (1), CL-GALIAS-20261229-A659-r1.json (1).
+Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES-D69-r5.json, CL-ONET-ALLOTHER-ALIASES-20261222-r4.json. Map reviews: REVIEW-CL-ONET-ALLOTHER-ALIASES-20261222-r4-lean.json PASS, REVIEW-GALIAS-r1.json HOLD, REVIEW-GALIAS-r2.json HOLD, REVIEW-GALIAS-r3.json HOLD, REVIEW-GALIAS-r4.json PASS, REVIEW-GALIAS-r5.json PASS, REVIEW-LC-D69-test-hermetic-galias-r1.json None (3 HOLD). Recordings: CL-ALIAS-20261222-A567-r1.json (74), CL-GALIAS-20261224-A639-r1.json (261), CL-GALIAS-20261229-A653-r1.json (1), CL-GALIAS-20261229-A654-r1.json (2), CL-GALIAS-20261229-A655-r1.json (1), CL-GALIAS-20261229-A656-r1.json (1), CL-GALIAS-20261229-A657-r2.json (2), CL-GALIAS-20261229-A658-r1.json (1), CL-GALIAS-20261229-A659-r1.json (1), CL-GALIAS-20261229-A660-r1.json (1), CL-GALIAS-20261229-A661-r1.json (2), CL-GALIAS-20261229-A662-r1.json (1), CL-GALIAS-20261229-A663-r1.json (1), CL-GALIAS-20261229-A664-r1.json (2), CL-GALIAS-20261229-A665-r1.json (1), CL-GALIAS-20261229-A666-r1.json (2), CL-GALIAS-20261229-A667-r1.json (1), CL-GALIAS-20261229-A668-r1.json (1), CL-GALIAS-20261229-A669-r1.json (1), CL-GALIAS-20261229-A670-r1.json (2), CL-GALIAS-20261229-A671-r1.json (1).
 
 ## Limits
 
@@ -162,16 +162,16 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
 | Claude | claude | active | 639 | 2076 | 134 | 2027 | 590 |
-| Claude-Gauss | claude | active | 0 | 13 | 0 | 4 | 17 |
+| Claude-Gauss | claude | active | 0 | 20 | 0 | 4 | 24 |
 | Claude-r1 | claude | active | 0 | 0 | 0 | 1 | 1 |
-| Claude-r2 | claude | active | 10 | 0 | 0 | 0 | 10 |
-| Claude-r3 | claude | active | 0 | 0 | 0 | 5 | 5 |
+| Claude-r2 | claude | active | 10 | 0 | 0 | 19 | 29 |
+| Claude-r3 | claude | active | 16 | 0 | 0 | 5 | 21 |
 | Claude-w1 | claude | active | 2 | 3 | 0 | 0 | 5 |
 | Claude-w2 | claude | active | 3 | 0 | 0 | 6 | 9 |
 | Claude-w3 | claude | active | 1 | 2 | 0 | 9 | 12 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
 Leases: 220 open, 0 stale (expired, free to take over), 1017 done, 2 released, 6 takeovers.
-Queue depth: 603 units (602 ready, 0 waiting, 1 owner-blocked); 631 global labels still to author; 0 global labels not on the branch; WIP cap 16 (210 open batches). Next: G003-LEAN-RECORD, G005-LEAN-RECORD, G010-LEAN-RECORD, G014-LEAN-RECORD, G015-LEAN-RECORD.
+Queue depth: 587 units (586 ready, 0 waiting, 1 owner-blocked); 631 global labels still to author; 0 global labels not on the branch; WIP cap 16 (194 open batches). Next: G003-LEAN-RECORD, G010-LEAN-RECORD, IG003-INGEST-RECORD, IG008-INGEST-RECORD, IG011-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

@@ -131,10 +131,10 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 13,
+     "recordsAuthored": 20,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 17
+     "last7d": 24
     },
     "Claude-r1": {
      "ledgersRecorded": 0,
@@ -147,15 +147,15 @@
      "ledgersRecorded": 10,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 0,
-     "last7d": 10
+     "reviews": 19,
+     "last7d": 29
     },
     "Claude-r3": {
-     "ledgersRecorded": 0,
+     "ledgersRecorded": 16,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 5,
-     "last7d": 5
+     "last7d": 21
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
@@ -1738,20 +1738,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 603,
-   "ready": 602,
+   "units": 587,
+   "ready": 586,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 631,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 210,
+   "openBatches": 194,
    "next": [
     "G003-LEAN-RECORD",
-    "G005-LEAN-RECORD",
     "G010-LEAN-RECORD",
-    "G014-LEAN-RECORD",
-    "G015-LEAN-RECORD"
+    "IG003-INGEST-RECORD",
+    "IG008-INGEST-RECORD",
+    "IG011-INGEST-RECORD"
    ]
   }
  },
@@ -3523,7 +3523,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 2.57,
+    "measured": 3.57,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3614,8 +3614,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 2.313,
-    "measured": 2.57,
+    "suggested": 3.213,
+    "measured": 3.57,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -4993,12 +4993,12 @@
    "review",
    "record"
   ],
-  "certificates": 1840,
+  "certificates": 1847,
   "supersedingRevisions": 921,
   "reviews": 2486,
   "holdReviews": 345,
   "passReviews": 2126,
-  "holdsPerCertificate": 0.188,
+  "holdsPerCertificate": 0.187,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -5010,7 +5010,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 6
+   "2026-12-29": 13
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1328,
@@ -5131,6 +5131,90 @@
     "ts": "2026-12-29T02:35:42Z",
     "kind": "globalAliasCovered",
     "map": "scope/ingest/IG013.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A660-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG060.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A661-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG066.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A662-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG067.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A663-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG068.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A664-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG336.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A665-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG338.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A666-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG339.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A667-r1.json",
+    "ts": "2026-12-29T02:49:04Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG341.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A668-r1.json",
+    "ts": "2026-12-29T02:49:05Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG344.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A669-r1.json",
+    "ts": "2026-12-29T02:49:05Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG347.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A670-r1.json",
+    "ts": "2026-12-29T02:49:05Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG348.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A671-r1.json",
+    "ts": "2026-12-29T02:49:05Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG349.json",
     "entries": 1
    }
   ]
