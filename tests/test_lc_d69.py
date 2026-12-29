@@ -12,13 +12,14 @@ breadth-, lean- or depth-certified at replay; needs-dossier labels, excluded cod
 
 Hermetic: sandboxes copy the branch and drop every ledger dated from LC-D69 (the pre-D69 state), then record synthetic
 ledgers and replay with tools/atlas_state.py."""
-import csv, hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+import atexit, csv, hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import atlas_state, lane_check, lean_check  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import d69_prefix  # noqa: E402  (LC-D72: sandbox prefix pin)
+import sandbox_pool  # noqa: E402  (LC-D76: pooled sandboxes)
 
 TS = "2026-12-24T12:00:00Z"
 TS_PRE = "2026-12-22T23:00:00Z"
@@ -30,24 +31,37 @@ def load(p):
         return json.load(f)
 
 
+def make_box(d):
+    """The pristine Box sandbox: branch parts copied, MANIFEST rewound to before LC-D69, re-pinned, replayed."""
+    for sub in ("tools", "ledgers", "state", "scope", "reviews", "decisions", "research"):
+        if os.path.isdir(os.path.join(ROOT, sub)):
+            shutil.copytree(os.path.join(ROOT, sub), os.path.join(d, sub), symlinks=True)
+    m = load(os.path.join(d, "ledgers", "MANIFEST.json"))
+    m["order"] = [e for e in m["order"]
+                  if str(load(os.path.join(d, "ledgers", e["file"])).get("timestampUtc") or "") < atlas_state.LC_D69_FROM]
+    with open(os.path.join(d, "ledgers", "MANIFEST.json"), "w") as f:
+        json.dump(m, f, indent=1)
+    d69_prefix.repin_d72(d)  # LC-D72: the rewound sandbox is its own pre-D72 history
+    r = subprocess.run([sys.executable, "tools/atlas_state.py"], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+_BOX_POOL = []
+
+
 class Box:
+    """LC-D76 (speed, same coverage): the pristine sandbox is built once per process (make_box) and every Box gets a
+    directory restored byte for byte to it (tests/sandbox_pool.py), not a new copy, rewind and replay."""
     def __init__(self):
-        self.d = tempfile.mkdtemp(prefix="lcd69-")
-        for sub in ("tools", "ledgers", "state", "scope", "reviews", "decisions", "research"):
-            if os.path.isdir(os.path.join(ROOT, sub)):
-                shutil.copytree(os.path.join(ROOT, sub), os.path.join(self.d, sub), symlinks=True)
-        m = load(self.p("ledgers", "MANIFEST.json"))
-        m["order"] = [e for e in m["order"]
-                      if str(load(self.p("ledgers", e["file"])).get("timestampUtc") or "") < atlas_state.LC_D69_FROM]
-        with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
-            json.dump(m, f, indent=1)
-        d69_prefix.repin_d72(self.d)  # LC-D72: the rewound sandbox is its own pre-D72 history
+        if not _BOX_POOL:
+            _BOX_POOL.append(sandbox_pool.Pool(make_box, prefix="lcd69-"))
+            atexit.register(_BOX_POOL[0].close)
+        self.d = _BOX_POOL[0].get()
         self.n = 900
-        rc, out, self.base = self.replay()
-        assert rc == 0, out
+        self.base = load(self.p("state", "ATLAS-STATE.json"))
 
     def close(self):
-        shutil.rmtree(self.d, ignore_errors=True)
+        _BOX_POOL[0].put(self.d)
 
     def p(self, *a):
         return os.path.join(self.d, *a)

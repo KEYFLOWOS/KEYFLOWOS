@@ -46,6 +46,9 @@ def norm(ts):
     return t.astimezone(timezone.utc).strftime(FMT)
 
 
+_ROLE_KEY_SET = frozenset(k for k, _v in ROLE_KEYS)
+
+
 def walk(o, key, out):
     if isinstance(o, dict):
         for k, v in o.items():
@@ -53,7 +56,7 @@ def walk(o, key, out):
     elif isinstance(o, list):
         for v in o:
             walk(v, key, out)
-    elif isinstance(o, str) and key in dict(ROLE_KEYS):
+    elif isinstance(o, str) and key in _ROLE_KEY_SET:
         out.append((key, o))
 
 

@@ -7,8 +7,8 @@ pushing it with tools/sync_push.sh (which runs the full tools/prepush.sh, tests/
 
   IngestEndToEnd   one real 2-label pair of the pinned LC-D72j ingest queue (IG003: Butcher, Artificial insemination
                    technician): register three workers, claim, classify (scope/ingest/IG003.json), PUSH (full prepush);
-                   independent review (reviews/INGEST), push; record the reviewed ALIAS label (SEQ-CL mutex, ledger
-                   number from tools/ledger_seq.py, CL-GALIAS ledger whose mapFile is the record), PUSH (full prepush).
+                   independent review (reviews/INGEST), push; record the reviewed ALIAS label (ledger number by
+                   tools/ledger_seq.py reserve, LC-D76: SEQ-CL never held; CL-GALIAS ledger whose mapFile is the record), PUSH (full prepush).
                    The ALIAS counts in v1_globalAliasCovered, the NEEDS_DOSSIER label becomes lean batch IL003, the
                    D69 queue and globals.json are byte-identical, notYetOnBranch falls by 2.
   Sweep            every other unit type, from the documented outputs of its template:
@@ -53,6 +53,68 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+# LC-D76 (the pre-existing fast-mode failure): the seed is this checkout, i.e. the live branch, and every unit this flow
+# drives (IG003 classified afresh, the independent re-review of Gauss's IG001 r1 / IG045 r2, the lean batches IL003 /
+# IL001 of their NEEDS_DOSSIER labels) has since been done for real by the workforce, so the queue no longer offered them
+# (IG003-INGEST missing; StopIteration on the IG001 re-review). rewind() takes exactly that later work back out of the
+# seed, the way the branch looked before it: the pair's record and reviews (FRESH), or the reviews by anyone but the
+# record's author (REREVIEW: the author's own reviews stay, void under LC-D74), every ledger that recorded one of those
+# pairs' labels (alias or lean; only ledgers after the pinned pre-D74 MANIFEST prefix, which are not pinned) and the
+# lean reviews of those labels. Nothing else changes, so the flow is again what it proves, whatever the branch has done.
+FRESH, REREVIEW = (PAIR,), ("IG001", "IG045")
+
+
+def rewind(seed):
+    """Rewind the seed for FRESH and REREVIEW (see above). Returns the removed review paths (for the history re-pin)."""
+    sys.path.insert(0, os.path.join(seed, "tools"))
+    import atlas_state, ingest as I  # noqa: E402
+    q = rj(os.path.join(seed, *I.QUEUE))
+    ql = q.get("labels") if isinstance(q, dict) else q
+    labels = {x["id"] for x in ql if x.get("ingestBatch") in FRESH + REREVIEW}
+    assert labels, "REWIND: no labels for the rewound pairs in the ingest queue"
+    gone = []
+    for b in FRESH:
+        if os.path.exists(os.path.join(seed, "scope", "ingest", f"{b}.json")):
+            os.remove(os.path.join(seed, "scope", "ingest", f"{b}.json"))
+    rdir = os.path.join(seed, "reviews", "INGEST")
+    for f in sorted(os.listdir(rdir)):
+        m = re.match(r"REVIEW-(IG\d{3})-", f)
+        if not m or m.group(1) not in FRESH + REREVIEW:
+            continue
+        if m.group(1) in REREVIEW:
+            au = rj(os.path.join(seed, "scope", "ingest", f"{m.group(1)}.json")).get("authorWorker")
+            if rj(os.path.join(rdir, f)).get("reviewerWorker") == au:
+                continue
+        os.remove(os.path.join(rdir, f))
+        gone.append(f"reviews/INGEST/{f}")
+    ldir = os.path.join(seed, "reviews", "LEAN")
+    for f in sorted(os.listdir(ldir)):
+        if any(f.startswith(f"REVIEW-{i}-") for i in labels):
+            os.remove(os.path.join(ldir, f))
+            gone.append(f"reviews/LEAN/{f}")
+    man = rj(os.path.join(seed, "ledgers", "MANIFEST.json"))
+    npin = len(rj(os.path.join(seed, *atlas_state.LC_D74_PREFIX))["entries"])
+    keep = []
+    for k, e in enumerate(man["order"]):
+        d = rj(os.path.join(seed, "ledgers", e["file"]))
+        ids = {x.get("id") for x in d.get("leanCertified") or [] if isinstance(x, dict)}
+        for _sc, blk in atlas_state.galias_blocks(d):
+            ids |= {x.get("globalId") for x in blk.get("labels") or [] if isinstance(x, dict)}
+        if ids & labels:
+            assert k >= npin, f"REWIND: {e['file']} records a rewound label inside the pinned pre-D74 prefix"
+            os.remove(os.path.join(seed, "ledgers", e["file"]))
+            continue
+        keep.append(e)
+    man["order"] = keep
+    with open(os.path.join(seed, "ledgers", "MANIFEST.json"), "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    sys.path.remove(os.path.join(seed, "tools"))
+    for mod in ("atlas_state", "ingest", "worker", "lease", "work_queue"):
+        sys.modules.pop(mod, None)
+    return set(gone)
+
+
 def rj(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -69,12 +131,14 @@ class Repo:
             src = os.path.join(ROOT, rel)
             if not os.path.isfile(src) or rel.startswith(("wip/", "leases/")):  # no stray local work or leases in the seed
                 continue
-            if rel == f"scope/ingest/{PAIR}.json" or rel.startswith(f"reviews/INGEST/REVIEW-{PAIR}-"):
-                continue  # LC-D74: the branch now holds Claude-Gauss's record of this pair; the e2e classifies it afresh
             dst = os.path.join(seed, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
-        d69_prefix.repin_review_history(seed, drop=lambda f: f.startswith(f"reviews/INGEST/REVIEW-{PAIR}-"))   # LC-D74 r2: the seed deliberately drops the IG003 review history files
+        dropped = rewind(seed)
+        d69_prefix.repin_review_history(seed, drop=lambda f: f in dropped)   # the seed deliberately drops those review files
+        for _ in range(2):   # the derived files of the rewound seed (the replay, queue, audit, progress, bottlenecks)
+            for c in REBUILD:
+                subprocess.run([sys.executable, *c.split()], cwd=seed, capture_output=True, text=True, check=True)
         self.git(seed, "init", "-q", "-b", "atlas-coordination")
         self.git(seed, "add", "-A")
         self.git(seed, "commit", "-q", "-m", "e2e seed")
@@ -82,6 +146,10 @@ class Repo:
         self.git(self.t, "clone", "-q", "-b", "atlas-coordination", "origin.git", "work")
         shutil.rmtree(seed)
         self.w = os.path.join(self.t, "work")
+        # LC-D76a r2: the cutover (fence holder registered, SEQ-* and the queue fenced in the old lease path) happens with
+        # the first lease push of the new tools; do it up front so the flow starts from a cut-over branch
+        self.py("tools/lease.py migrate --worker Claude")
+        self.git(self.w, "pull", "-q", "--ff-only", "origin", "atlas-coordination")
 
     def close(self):
         shutil.rmtree(self.t, ignore_errors=True)
@@ -148,6 +216,8 @@ class Repo:
             out = r.stdout + r.stderr
             assert r.returncode == 0 and "PREPUSH_OK" in out and "SYNC_PUSH_OK" in out, out[-4000:]
             return out
+        # a unit's first claim fences it in the old lease path (LC-D76a r2): those leases/-only commits rebase cleanly
+        self.git(self.w, "pull", "-q", "--rebase", "origin", "atlas-coordination")
         for _ in range(2):
             for c in REBUILD:
                 self.py(c, worker)
@@ -159,6 +229,11 @@ class Repo:
             self.git(self.w, "commit", "-q", "-m", f"Regenerate derived files\n\nAtlas-Worker: {worker}")
         self.git(self.w, "push", "-q", "origin", "atlas-coordination")
         return "FAST_GATES_OK"
+
+    def lease_doc(self, unit):
+        """LC-D76a: a lease as pushed to the lease ref refs/heads/atlas-leases (leases never go to atlas-coordination)."""
+        self.git(self.w, "fetch", "-q", "origin", "+refs/heads/atlas-leases:refs/remotes/origin/atlas-leases")
+        return json.loads(self.git(self.w, "show", "refs/remotes/origin/atlas-leases:leases/" + unit + ".json").stdout)
 
     def lease(self, args, worker):
         return self.py(f"tools/lease.py {args}", worker)
@@ -261,7 +336,9 @@ class IngestEndToEnd(unittest.TestCase):
         self.assertEqual(prog["bySource"]["global"]["notYetOnBranch"]["value"], g0 - 2)
         gi = r.state()["v1_globalIngest"]   # LC-D74: the branch holds Claude-Gauss's other 359 records, so every pair is classified
         self.assertEqual(gi["classified"], gi["queueLabels"])
-        self.assertEqual(gi["reviewed"], 0)   # and none of them is reviewed (Gauss's self-reviews are void)
+        # classifying reviews nothing: as many reviewed as on the branch (Gauss's self-reviews are void; independent
+        # re-reviews by other workers have landed since this line said 0)
+        self.assertEqual(gi["reviewed"], self.base_state["v1_globalIngest"]["reviewed"])
 
     def ingest_review(self, r):
         self.assertIn("ROLE_CONFLICT", r.refused(f"{PAIR}-INGEST-REVIEW-R1", A, session(A, "ingest")))
@@ -289,9 +366,11 @@ class IngestEndToEnd(unittest.TestCase):
         self.assertIn("ROLE_CONFLICT", r.refused(f"{PAIR}-INGEST-RECORD", B, session(B, "review")))
         self.assertIn("ROLE_CONFLICT", r.refused(f"{PAIR}-INGEST-RECORD", A, session(A, "ingest")))
         tok = r.claim(f"{PAIR}-INGEST-RECORD", C, session(C, "record"))
-        s = r.claim("SEQ-CL", C, session(C, "record"), ttl=60)
-        n = r.py(f"tools/ledger_seq.py next CL --worker {C} --token {s}", C).stdout.strip()
+        # LC-D76: the number by reservation (one push; SEQ-CL is left released in the same commit, never held)
+        n = r.py(f"tools/ledger_seq.py reserve CL --worker {C} --session {session(C, 'record')} --model {MODEL[C]}", C).stdout.split()[2]
         self.assertRegex(n, r"^A\d{3,}$")
+        r.git(r.w, "pull", "-q", "--ff-only", "origin", "atlas-coordination")
+        self.assertEqual(r.lease_doc("SEQ-CL")["state"], "RELEASED")    # LC-D76a: on the lease ref, never the branch
         ts = r.now()
         name = f"CL-GALIAS-{ts[:10].replace('-', '')}-{n}-r1.json"
         rec_rel = f"scope/ingest/{PAIR}.json"
@@ -315,13 +394,14 @@ class IngestEndToEnd(unittest.TestCase):
         self.assertIn(BUTCHER, st["globalAliasCoveredIds"])
         self.assertEqual(st["v1_globalAliasCovered"]["covered"], self.base_state["v1_globalAliasCovered"]["covered"] + 1)
         r.push(C, f"{PAIR}-INGEST-RECORD: {name}", full=True)
-        r.lease(f"release SEQ-CL --worker {C} --token {s}", C)
         r.lease(f"release {PAIR}-INGEST-RECORD --worker {C} --token {tok} --done --note {name}", C)
         q = r.queue()
         self.assertFalse([u for u in q if u.startswith(f"{PAIR}-INGEST")], [u for u in q if u.startswith(PAIR)])
         gi = r.state()["v1_globalIngest"]
-        self.assertEqual((gi["classified"], gi["reviewed"], gi["aliasRecorded"]), (gi["queueLabels"], 2, 1))
-        self.assertEqual(gi["reviewedByMethod"], {"ALIAS": 1, "NEEDS_DOSSIER": 1, "NEEDS_REVIEW": 0})
+        self.assertEqual((gi["classified"], gi["reviewed"], gi["aliasRecorded"]), (gi["queueLabels"], self.base_state["v1_globalIngest"]["reviewed"] + 2,
+                                                                                  self.base_state["v1_globalIngest"]["aliasRecorded"] + 1))
+        b0 = self.base_state["v1_globalIngest"]["reviewedByMethod"]
+        self.assertEqual(gi["reviewedByMethod"], {"ALIAS": b0["ALIAS"] + 1, "NEEDS_DOSSIER": b0["NEEDS_DOSSIER"] + 1, "NEEDS_REVIEW": b0["NEEDS_REVIEW"]})
 
     def ingest_rereview_gauss(self, r):
         """LC-D74 r2: the re-check the owner asked for, as ingest-review.txt says: an independent worker on Gauss's own
@@ -445,8 +525,8 @@ class IngestEndToEnd(unittest.TestCase):
         self.assertIn("ROLE_CONFLICT", r.refused(f"{b}-LEAN-RECORD", B, session(B, "lean-review")))
         self.assertIn("ROLE_CONFLICT", r.refused(f"{b}-LEAN-RECORD", A, session(A, "lean-record")))   # the author/repairer neither
         tok = r.claim(f"{b}-LEAN-RECORD", C, session(C, "lean-record"))
-        s = r.claim("SEQ-CL", C, session(C, "lean-record"), ttl=60)
-        n = r.py(f"tools/ledger_seq.py next CL --worker {C} --token {s}", C).stdout.strip()
+        n = r.py(f"tools/ledger_seq.py reserve CL --worker {C} --session {session(C, 'lean-record')} --model {MODEL[C]}", C).stdout.split()[2]
+        r.git(r.w, "pull", "-q", "--ff-only", "origin", "atlas-coordination")
         ts = r.now()
         name = f"CL-LEAN-{ts[:10].replace('-', '')}-{n}-r1.json"
         before = r.state()["v1_leanCertified"]["covered"]
@@ -466,10 +546,9 @@ class IngestEndToEnd(unittest.TestCase):
         self.assertEqual(st["checks"]["errors"], [])
         self.assertIn(AIT, st["leanCertifiedIds"])
         r.push(C, f"{b}-LEAN-RECORD {name}", full=False)
-        r.lease(f"release SEQ-CL --worker {C} --token {s}", C)
         r.lease(f"release {b}-LEAN-RECORD --worker {C} --token {tok} --done --note {name}", C)
         self.assertFalse([u for u in r.queue() if u.startswith(b)])
-        self.assertEqual(r.state()["v1_globalIngest"]["leanCertified"], 1)
+        self.assertEqual(r.state()["v1_globalIngest"]["leanCertified"], self.base_state["v1_globalIngest"]["leanCertified"] + 1)
 
     def sweep_depth(self, r):
         """depth-author/attack/repair/review-key/delta outputs (files as the templates name them) pass every gate and
@@ -574,7 +653,15 @@ class IngestEndToEnd(unittest.TestCase):
     def sweep_alias(self, r):
         q = r.queue()
         ga = [u for u in q.values() if u["kind"] == "alias"]
-        self.assertTrue(ga and all(u["status"] == "OWNER_BLOCKED" for u in ga))
+        self.assertTrue(all(u["status"] == "OWNER_BLOCKED" for u in ga))
+        if not ga:   # LC-D76: the branch may have no owner question left (LC-D75a unblocked the last one): make one
+            out = r.py(["-c", "import sys,json;sys.path.insert(0,'tools');import work_queue as Q;d=Q.collect();"
+                              "b=next(k for k,v in sorted(d['ingest'].items()) if v['state']=='REVIEWED');"
+                              "d['ingest'][b]['labels'][0]['method']='NEEDS_REVIEW';"
+                              "u=[x for x in Q.derive(d)[0] if x['kind']=='alias'];"
+                              f"print(json.dumps([(x['id'],x['status'],Q.check_eligible(x,'{A}','{session(A, 'x')}','{MODEL[A]}',d)) for x in u]))"]).stdout
+            got = json.loads(out)
+            self.assertTrue(got and all(st == "OWNER_BLOCKED" and not el[0] and "OWNER_BLOCKED" in el[1] for _i, st, el in got), got)
         for u in ga:
             out = r.py(f"tools/work_queue.py eligible {u['id']} --worker {A} --session {session(A, 'x')}", check=False)
             self.assertNotEqual(out.returncode, 0)

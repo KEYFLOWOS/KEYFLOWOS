@@ -864,6 +864,19 @@
     "tests/test_lc_d75.py"
    ],
    "note": "LC-D75a: tools/atlas_state.py D75_OWNER_DOSSIER names Plastic surgeon (PW-DISC-9d2884d68a5db49c); global_queue() reads that NEEDS_REVIEW label of the pinned LC-D69 queue as NEEDS_DOSSIER (owner_dossier_entry; the queue file and LC_D69G_QUEUE_SHA256 unchanged, raw=True gives the pinned counts), so apply_galias refuses it as an alias (GALIAS_NEEDS_DOSSIER) and global_lean_errors accepts its lean dossier in the Claude lane from LC_D75_FROM (LC_D75_BEFORE_DECISION before). tools/work_queue.py global_batches gives it its own batch G107 after G001-G106 (which keep their numbers and labels) and offers G107-LEAN-AUTHOR instead of the OWNER_BLOCKED GALIAS-9D2884D68A5DB49C unit; pick() does not hold that one AUTHOR unit back by the WIP cap (eligibility ownerDecision); LC-D74 independence applies to its review and record. tools/lane_check.py global_queue_labels applies the same override (its dossier is in lane). tools/atlas_state.py --check and tools/lane_check.py --check refuse a decision file that is missing or names other labels (LC_D75_OWNER_DOSSIER). Tests: tests/test_lc_d75.py."
+  },
+  "CL-OWNER-DECISION-20261229-D76-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tools/work_queue.py",
+    "runbooks/templates/lean-record-batch.txt",
+    "tools/lease.py",
+    "tools/ledger_seq.py",
+    "tools/sync_push.py",
+    "tools/prepush.sh",
+    "tests/test_lc_d76.py"
+   ],
+   "note": "LC-D76a: tools/atlas_state.py LC_D76_MAX_BATCHES = 10, ledger_batches()/lc_d76_batch_errors() (LC_D76_BATCH_CAP over lean and ingest batches together; LC_D76_BATCH_UNNAMED, LC_D76_BATCH_SIZE for lean batches of more than 2 labels; globalAliasCoveredBatches only from LC_D76_FROM (LC_D76_BEFORE_DECISION), only reviewed ingest records (LC_D76_INGEST_ONLY), each once (LC_D76_BATCH_DUPLICATE)); apply_galias() validates each ingest block on its own (ingest_map_errors: REVIEWED record, PASS review on its sha256, three sessions); role_sessions() gives every lean entry and every ingest block its own scope with the recorder in it, so lc_d74_errors() refuses a self-reviewed batch and a recorder who authored, repaired or reviewed any batch (LC_D74_SAME_WORKER); _replay() rolls a batch ledger back entirely when any of its batches fails (LC_D76_LEDGER_REFUSED); d76_errors() requires this decision file with maxBatchesPerLedger 10 (LC_D76_DECISION_MISSING). tools/work_queue.py next --record-batch N (at most 10) offers eligible lean and ingest RECORD units with runbooks/templates/lean-record-batch.txt. Same build (throughput, coordinator brief): leases moved to refs/heads/atlas-leases (tools/lease.py cas_lease, live_view, --check-diff LEASE_ON_MAIN in tools/prepush.sh; tools/ledger_seq.py reserve on the lease ref), so lease operations never move atlas-coordination. Tests: tests/test_lc_d76.py."
   }
  }
 }

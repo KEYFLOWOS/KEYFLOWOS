@@ -419,10 +419,32 @@ class Recording(unittest.TestCase):
 
 
 class Onboarding(unittest.TestCase):
+    # LC-D76 r3 (worker report, urgent): these used to need a FREE unit in the LIVE queue (Q.collect() / work_queue.py next
+    # on the checkout): once every unit was leased and the open-batch cap reached, they failed in every worker's prepush
+    # and no push could land (a branch-wide deadlock). They now judge the branch's queue with no leases and no cap (the
+    # brief and the CLI are what is tested, not who holds what right now), fall back to a fixture unit when the queue
+    # itself is empty, and test_fully_leased_at_cap_queue checks the fully leased, at-cap case itself.
+
+    @staticmethod
+    def free_view(data):
+        """The branch's queue data with every unit free (no leases)."""
+        return dict(data, leases={})
+
     @NoNetwork()
     def test_next_output_on_the_branch(self):
-        data = Q.collect()
-        got, _sk = Q.pick("Claude", "session_live/author-g", "claude-opus-5-6", data, at="2026-12-28T00:00:00Z")
+        data = self.free_view(Q.collect())
+        real = Q.wip_cap
+        Q.wip_cap = lambda _ws: 10 ** 6                       # the open-batch cap is live state too
+        try:
+            got, _sk = Q.pick("Claude", "session_live/author-g", "claude-opus-5-6", data, at="2026-12-28T00:00:00Z")
+        finally:
+            Q.wip_cap = real
+        if not got:                                            # the queue itself is finished: a fixture unit
+            lean = [{"id": "PW-DISC-" + "a" * 16, "title": "a", "method": "NEEDS_DOSSIER", "needsDossier": True, "priorityRank": 1,
+                     "proposedBatch": None, "sectors": [], "anchors": []}]
+            data = dict(data, queue=lean, scopes=[], onetLane=[], ingestQueue=[], evidence={"handoffs": [], "audits": [],
+                                                                                             "depthReviews": [], "leanReviews": []})
+            got, _sk = Q.pick("Claude", "session_live/author-g", "claude-opus-5-6", data, at="2026-12-28T00:00:00Z")
         self.assertTrue(got)
         u = got[0]
         text = Q.brief(u, "Claude", "session_live/author-g", "claude-opus-5-6", data)
@@ -433,11 +455,35 @@ class Onboarding(unittest.TestCase):
 
     def test_cli_next_and_unregistered(self):
         r = subprocess.run([sys.executable, "tools/work_queue.py", "next", "--worker", "Claude", "--session", "session_live/t"], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertTrue(r.stdout.startswith("NEXT "), r.stdout[:200])
+        # NEXT when a unit is free, NOTHING_ELIGIBLE (exit 3) when every unit is leased or the cap is reached: both are
+        # correct answers on a live branch, never a crash
+        self.assertIn(r.returncode, (0, 3), r.stdout[-500:] + r.stderr[-500:])
+        self.assertTrue(r.stdout.startswith("NEXT ") if r.returncode == 0 else "NOTHING_ELIGIBLE for Claude" in r.stdout, r.stdout[:300])
         r = subprocess.run([sys.executable, "tools/work_queue.py", "next", "--worker", "Claude-nobody"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
         self.assertIn("UNREGISTERED_WORKER", r.stdout)
+
+    def test_fully_leased_at_cap_queue(self):
+        """The deadlock case: every unit of the branch's queue leased by someone else and the open-batch cap reached.
+        next answers NOTHING_ELIGIBLE (never an error), and the brief of a unit still renders."""
+        data = Q.collect()
+        units = Q.derive(data)[0]
+        lz = {u["id"]: {"state": "HELD", "worker": "Claude-someone-else", "session": "sess-x/y", "model": "claude-opus-5-6",
+                        "expiresUtc": "2999-01-01T00:00:00Z", "token": 1, "role": u["role"]} for u in units}
+        real_inel, real_cap = Q.holder_ineligible, Q.wip_cap
+        Q.holder_ineligible = lambda *_a: False
+        Q.wip_cap = lambda _ws: 0
+        try:
+            got, skipped = Q.pick("Claude", "session_live/t", "claude-opus-5-6", dict(data, leases=lz), at="2026-12-28T00:00:00Z")
+        finally:
+            Q.holder_ineligible, Q.wip_cap = real_inel, real_cap
+        self.assertEqual(got, [])
+        if units:   # review r3 backlog: the old assert ended in "or x" (always true); every skip names the lease or the cap
+            self.assertTrue(skipped)
+            bad = [x for x in skipped if "leased by Claude-someone-else" not in x and "WIP cap" not in x]
+            self.assertEqual(bad, [], bad[:3])
+            text = Q.brief(units[0], "Claude", "session_live/t", "claude-opus-5-6", data)
+            self.assertIn(units[0]["id"], text)
 
     def test_queue_file_current_and_deterministic(self):
         want = json.dumps(Q.doc(Q.collect()), indent=1, ensure_ascii=False) + "\n"
@@ -569,8 +615,11 @@ class SeqMutexNeverBricked(unittest.TestCase):
             for ln in t.splitlines():
                 if "release SEQ-CL" in ln or "release SEQ-" in ln:
                     self.assertNotIn(" --done", ln.replace("WITHOUT --done", "").replace("without --done", ""), ln)
-        rec = Q._rt(os.path.join(ROOT, "runbooks", "templates", "depth-record.txt")) + Q._rt(os.path.join(ROOT, "runbooks", "templates", "lean-record.txt"))
-        self.assertEqual(rec.count("release SEQ-CL --worker {{WORKER}} --token S\n"), 2)
+        # LC-D76: the record templates take the number by reservation (SEQ-CL released in the same push), never a hold
+        for n in ("depth-record.txt", "lean-record.txt", "ingest-record.txt"):
+            rec = Q._rt(os.path.join(ROOT, "runbooks", "templates", n))
+            self.assertIn("python3 tools/ledger_seq.py reserve CL --worker {{WORKER}} --session {{SESSION}}", rec, n)
+            self.assertNotIn("claim SEQ-CL", rec, n)
 
 
 class HandoffNeverLosesFiles(unittest.TestCase):

@@ -1347,8 +1347,10 @@ class PushContention(unittest.TestCase):
         self.assertNotIn("STUCK", out)
         self.assertIn("dropped 2 regenerate-only commit(s)", out)
         runs = self.runs()
-        self.assertEqual(runs.count("full"), 1, (runs, out))                  # lease-only races never repeat the full prepush
+        # LC-D76 r4: every round after a lost race is a full prepush (the fetch moved origin/atlas-coordination: a new key)
         self.assertIn("lost the push race", out)                               # it did lose at least once while peers pushed
+        self.assertEqual(runs.count("fast"), 0, (runs, out))
+        self.assertEqual(runs.count("full"), out.count("lost the push race") + 1, (runs, out))
         git(self.me, "fetch", "-q", "origin")
         log = git(self.me, "log", "--format=%s", "origin/atlas-coordination").stdout.splitlines()
         self.assertEqual(log.count("review X"), 1)
@@ -1363,35 +1365,39 @@ class PushContention(unittest.TestCase):
 
     @NoNetwork()
     def test_cached_prepush_soundness(self):
-        """A full run caches the key; leases/, wip/, derived files and another worker's entry keep it; tools/, tests/,
-        ledgers/, reviews/, scope/, decisions/, one's own entry and real edits to partly derived files change it."""
+        """LC-D76 r4: the fast-path key changes with ANY file (leases/, wip/, derived files and another worker's entry
+        too: nothing is left out any more), with HEAD or any ref, and with the environment; the same checkout, refs and
+        environment give the same key."""
         with env(KF_WORKER="Claude-me"):
             k0 = SP.cache_key(self.me)
-            same = [("leases/L9.json", "{}"), ("wip/G1/r1/HANDOFF.json", "{}"), ("state/SUMMARY.json", "{}"),
-                    ("constitution/INGESTION-STATE.json", "{}"), ("config/workers/Claude-peer.json", '{"name": "Claude-peer", "x": 1}'),
-                    ("config/DOSSIER-BOTTLENECK-LEDGER.json", '{"bounds": [1], "latestMeasured": {"m": 2}}'),
-                    ("constitution/chapters/C02.md", "head\n<!-- LC-LIVE:BEGIN:X -->\nv2\n<!-- LC-LIVE:END:X -->\ntail\n")]
-            changed = [("tools/gate.py", "X = 2\n"), ("tests/t.py", "1\n"), ("ledgers/L.json", "{}"), ("reviews/R.json", "{}"),
-                       ("scope/S.json", "{}"), ("decisions/D.json", "{}"), ("config/workers/Claude-me.json", '{"name": "Claude-me", "x": 1}'),
-                       ("config/DOSSIER-BOTTLENECK-LEDGER.json", '{"bounds": [2], "latestMeasured": {"m": 1}}'),
-                       ("constitution/chapters/C02.md", "HEAD EDIT\n<!-- LC-LIVE:BEGIN:X -->\nv1\n<!-- LC-LIVE:END:X -->\ntail\n")]
-            for path, body in same + changed:
+            self.assertEqual(SP.cache_key(self.me), k0)
+            changed = [("leases/L9.json", "{}"), ("wip/G1/r1/HANDOFF.json", "{}"), ("state/SUMMARY.json", "{}"),
+                       ("constitution/INGESTION-STATE.json", "{}"), ("config/workers/Claude-peer.json", '{"name": "Claude-peer", "x": 1}'),
+                       ("config/DOSSIER-BOTTLENECK-LEDGER.json", '{"bounds": [1], "latestMeasured": {"m": 2}}'),
+                       ("constitution/chapters/C02.md", "head\n<!-- LC-LIVE:BEGIN:X -->\nv2\n<!-- LC-LIVE:END:X -->\ntail\n"),
+                       ("tools/gate.py", "X = 2\n"), ("tests/t.py", "1\n"), ("ledgers/L.json", "{}"), ("reviews/R.json", "{}"),
+                       ("scope/S.json", "{}"), ("decisions/D.json", "{}"), ("config/workers/Claude-me.json", '{"name": "Claude-me", "x": 1}')]
+            for path, body in changed:
                 p = os.path.join(self.me, *path.split("/"))
                 old = open(p).read() if os.path.exists(p) else None
                 wr(p, body)
-                k = SP.cache_key(self.me)
-                if (path, body) in same:
-                    self.assertEqual(k, k0, path)
-                else:
-                    self.assertNotEqual(k, k0, path)
+                self.assertNotEqual(SP.cache_key(self.me), k0, path)
                 if old is None:
                     os.remove(p)
+                    d = os.path.dirname(p)
+                    while d != self.me and not os.listdir(d):
+                        os.rmdir(d)
+                        d = os.path.dirname(d)
                 else:
                     wr(p, old)
-            self.assertEqual(SP.cache_key(self.me), k0)
-        with env(KF_WORKER=""):
-            wr(os.path.join(self.me, "config", "workers", "Claude-peer.json"), '{"changed": true}')
-            self.assertNotEqual(SP.cache_key(self.me, me=""), k0)              # without KF_WORKER every entry counts
+                self.assertEqual(SP.cache_key(self.me), k0, path)
+            head = git(self.me, "rev-parse", "HEAD").stdout.strip()
+            for ref in ("refs/remotes/origin/atlas-coordination", "refs/heads/atlas-leases", "refs/remotes/origin/atlas-leases"):
+                git(self.me, "update-ref", ref, git(self.me, "commit-tree", "-p", head, "-m", ref,
+                                                    git(self.me, "rev-parse", "HEAD^{tree}").stdout.strip()).stdout.strip())
+                self.assertNotEqual(SP.cache_key(self.me), k0, ref)
+        with env(KF_WORKER="Claude-other"):
+            self.assertNotEqual(SP.cache_key(self.me), SP.cache_key(self.me, files=["x"]))
 
     @NoNetwork()
     def test_incoming_tools_change_forces_a_full_prepush(self):
@@ -1411,10 +1417,14 @@ class PushContention(unittest.TestCase):
         git(self.me, "fetch", "-q", "origin")
         self.assertIn("X = 99", git(self.me, "show", "origin/atlas-coordination:tools/gate.py").stdout)
         runs = self.runs()
-        # the round that ran on the new tools/gate.py was a full one (the cache never covers a tools/ change)
+        # every round is a full one (LC-D76 r4: incoming commits move origin/atlas-coordination, a new key each time)
+        self.assertEqual(runs.count("fast"), 0, (runs, out))
         self.assertGreaterEqual(runs.count("full"), 2 if "lost the push race" in out else 1, (runs, out))
-        k = SP.cache_key(self.me, me="Claude-me")
-        self.assertTrue(SP.cache_match(k, self.me))                           # the pushed tree was fully checked
+        # the last full run was recorded, but the pushed tip is NOT covered by it: the regenerate commit and the push
+        # moved HEAD and origin/atlas-coordination after the check, so the next prepush is a full run again
+        self.assertTrue(SP.cache_load(self.me)["runs"])
+        with env(**GIT_ENV, KF_WORKER="Claude-me", KF_SYNC_BACKOFF="0.3", KF_SYNC_BACKOFF_MAX="1", KF_SYNC_ROUNDS="25"):
+            self.assertFalse(SP.cache_match(SP.cache_key(self.me), self.me))
 
     @NoNetwork()
     def test_real_conflict_aborts_cleanly(self):

@@ -1,0 +1,35 @@
+BATCH RECORD (LC-D76a, owner 2026-12-29: up to {{MAX}} batches per ledger): units {{UNITS}} - batches {{BATCHES}} - labels {{IDS}}
+  lean batches: {{LEAN_BATCHES}}    ingest records: {{INGEST_RECORDS}}
+One ledger records up to {{MAX}} independently reviewed batches, lean (G*/IL*) and ingest (IG*) together. Nothing about a
+batch changes: each batch is still at most 2 labels, with its own author(s), its own PASS review(s) on its own current
+payloads or record, and its own RECORD unit; you are independent (LC-D74: a different WORKER) of every author, repairer
+and reviewer of EVERY batch you put in the ledger. tools/atlas_state.py judges each batch on its own (LC_D74_SAME_WORKER
+per batch; LC_D76_BATCH_UNNAMED / LC_D76_BATCH_SIZE / LC_D76_BATCH_CAP), and ONE BAD BATCH FAILS THE WHOLE LEDGER
+(LC_D76_LEDGER_REFUSED: nothing in it is recorded). So if any one batch fails a precondition, leave it out (release its
+unit without --done) and record the others.
+ 0. Claim every unit you will record (one claim each; skip any that says LEASE_HELD / ROLE_CONFLICT):
+      python3 tools/lease.py claim <UNIT> --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}} --ttl-min 120   -> token N(UNIT)
+    (LC-D76a: claims go to the lease ref refs/heads/atlas-leases. LEASE_HELD by Claude-MIGRATED-TO-atlas-leases: pull to
+    get the new tools, then claim again.)
+    Preconditions per lean batch, exactly as runbooks/templates/lean-record.txt: every label PASS on the payload sha256
+    named in wip/<batch>/r<rev>/HANDOFF.json; python3 tools/lean_check.py --onet <csv dir> <payload> -> LEAN_OK; payload and
+    review uploaded with receipts. Per ingest record, exactly as runbooks/templates/ingest-record.txt: python3
+    tools/ingest.py show <IGnnn> says REVIEWED; every label you record is ALIAS with a certified onetCode.
+ 1. ONE ledger number for the whole ledger, by reservation (SEQ-CL is never held across your push):
+      python3 tools/ledger_seq.py reserve CL --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}}   -> RESERVED CL A<n>
+ 2. Write ONE ledger ledgers/CL-LEAN-<YYYYMMDD>-A<n>-r1.json (CL-GALIAS-... when it records ingest records only) as in
+    lean-record.txt / ingest-record.txt (workerName "Claude", recorderSession "{{SESSION}}", timestampUtc now, NO "combined"):
+    - lean batches: "batches": [<every lean batch>] instead of "batch", and one leanCertified entry per label whose
+      "authorBatch" names ITS batch (required: the gate reads that batch's hand-offs for its authors and repairers), with
+      that batch's authorSession, payload {file, sha256, driveFileId, receiptSha256}, leanCheck "LEAN_OK" and review
+      {session, model, result "PASS", file, sha256, branchPath};
+    - ingest records: "globalAliasCoveredBatches": [one block per record, each exactly the globalAliasCovered block of
+      ingest-record.txt: {mapFile "scope/ingest/IG<nnn>.json", mapSha256, mapAuthorSession, review {file, sha256, session,
+      model, result "PASS"}, labels [{globalId, onetCode, canonicalLedger}]}];
+    exactIdList = every label; counts/baseline cover the whole ledger. At most {{MAX}} batches in all.
+ 3. Upload the ledger to {{DRIVE}}, read back, receipt; copy byte-exact to ledgers/; append it to ledgers/MANIFEST.json;
+    python3 tools/atlas_state.py -> errors 0 and every recorded label in leanCertifiedIds / globalAliasCoveredIds.
+ 4. KF_WORKER={{WORKER}} tools/sync_push.sh (a lost race is renumbered by tools/ledger_seq.py resolve-rebase: re-upload the
+    renumbered ledger with a new receipt and fix its driveId; RECORD_RACE_NEEDS_REDO = re-record).
+ 5. Release EVERY recorded unit WITH --done (each with its own token):
+      python3 tools/lease.py release <UNIT> --worker {{WORKER}} --token N(UNIT) --done --note "<ledger + sha256>"

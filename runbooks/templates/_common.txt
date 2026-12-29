@@ -7,15 +7,20 @@ LC-D72 house rules for this unit (runbooks/JOIN.md has the full list; PROTOCOL.m
  1. Claim before you work, from a clean, pushed checkout (ATLAS = your own clone of atlas-coordination; never main):
       python3 tools/lease.py claim {{UNIT}} --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}} --ttl-min 120
     It prints "token N": keep N. LEASE_HELD / ROLE_CONFLICT / SAME_MODEL = not yours: run work_queue.py next again.
+    LEASE_HELD by Claude-MIGRATED-TO-atlas-leases = your lease tools predate LC-D76a: if you see MIGRATED-TO-atlas-leases,
+    pull to get the new tools (git pull --rebase or tools/sync_push.sh), then claim again (runbooks/JOIN.md). Run
+    python3 tools/lease.py from your own checkout only (never a tools/ copy with KF_ROOT): fences are never taken over.
  2. Heartbeat before the TTL runs out (at most 360 min):  python3 tools/lease.py heartbeat {{UNIT}} --worker {{WORKER}} --token N
-    (it works while your own commit still waits for tools/sync_push.sh: it pushes from a temporary worktree)
+    (LC-D76a: claim, heartbeat and release push only to the lease ref refs/heads/atlas-leases - a unit's first claim also
+    adds its one-off cutover fence to atlas-coordination - so they work while your own commit still waits for
+    tools/sync_push.sh and do not make anyone's push lose a race)
  3. Work in progress is shared, never only in a private scratch dir: write it under {{WIP}}/ with a HANDOFF.json
     (schema peopleworks.atlas.wip-handoff.v1: unit, batch, revision, role, worker, session, model, status IN_PROGRESS or
     READY, payloads [{id, file, sha256, branchPath or driveId + receiptSha256}], note) and record it on the lease:
       python3 tools/lease.py handoff {{UNIT}} --worker {{WORKER}} --token N --path {{WIP}} [--drive NAME:DRIVEID:RECEIPTSHA256] --note "where I am"
     Hand off at least every hour and before you stop for any reason, so any worker can resume from the lease. handoff
-    commits and pushes the wip/ files itself (do not commit them first; unpushed commits of only those files are folded
-    in); review files go through tools/sync_push.sh. If handoff fails (FETCH_FAILED, a lost race) your files stay
+    commits and pushes the wip/ files to the branch itself (do not commit them first; unpushed commits of only those files
+    are folded in), then the lease to the lease ref; review files go through tools/sync_push.sh. If handoff fails (FETCH_FAILED, a lost race) your files stay
     untouched in your working tree: fix the cause and run it again.
     Big payloads may live in your own Drive folder {{DRIVE}} with a receipt and readback; name them in HANDOFF.json.
  4. Owner decisions are recorded only in a live session with the owner. You never record one, never decide for the
@@ -25,7 +30,8 @@ LC-D72 house rules for this unit (runbooks/JOIN.md has the full list; PROTOCOL.m
  6. Push only with tools/sync_push.sh (it runs tools/prepush.sh: PREPUSH_OK or no push), KF_WORKER={{WORKER}}.
  7. Finish: python3 tools/lease.py release {{UNIT}} --worker {{WORKER}} --token N --done --note "<files + sha256>"
     Stopping early: release WITHOUT --done after a hand-off, so the next worker resumes. --done only after the result
-    is pushed. The ledger-number mutex SEQ-CL is never released with --done.
+    is pushed. Ledger numbers come from tools/ledger_seq.py reserve (LC-D76), which never leaves SEQ-CL held; if you
+    ever hold SEQ-CL the old way, release it WITHOUT --done right after choosing the number.
  8. LC-D74 independence is by WORKER IDENTITY: a role you may not hold in {{BATCH}} (author/repair vs attack/review/
     record, attacker vs review/record, reviewer vs record, both review keys) stays refused under ANY session id of yours:
     '<your root>/<role>-<unit>' labels and your other registered roots are you. Never take such a unit under another

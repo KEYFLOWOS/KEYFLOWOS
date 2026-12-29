@@ -5,13 +5,13 @@ import copy, hashlib, json, os, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import d69_prefix  # noqa: E402
+import sandbox_pool  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = []
 
 
-def sandbox():
-    d = tempfile.mkdtemp(prefix="orch-")
+def make_sandbox(d):
     # config (the LC-D72 worker registry) and research (relevance.csv for LC-D72j ingest records) are inputs of
     # tools/atlas_state.py too: without them the sandbox replay of a ledger recorded after LC-D72 differs (LC-D72 r3)
     for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions", "reviews", "evals", "library", "constitution", "runbooks", "tests", "config", "research"):
@@ -20,7 +20,22 @@ def sandbox():
     for f in ("PROTOCOL.md", "README.md"):
         if os.path.exists(os.path.join(ROOT, f)):
             shutil.copy(os.path.join(ROOT, f), d)
-    return d
+
+
+_POOL = []
+
+
+def sandbox():
+    """A pristine copy of the branch parts above. LC-D76 (speed, same coverage): copied once, then every case gets a
+    directory restored byte for byte to that copy (tests/sandbox_pool.py) instead of a new 105 MB copy."""
+    if not _POOL:
+        _POOL.append(sandbox_pool.Pool(make_sandbox, prefix="orch-"))
+    return _POOL[0].get()
+
+
+def release(d):
+    """Give a sandbox() directory back (it is restored before its next use)."""
+    _POOL[0].put(d)
 
 
 def run(d, *args):
@@ -68,7 +83,7 @@ def case(name):
             except Exception as e:  # noqa: BLE001
                 ok, why = False, f"exception {e!r}"
             finally:
-                shutil.rmtree(d, ignore_errors=True)
+                release(d)
             RESULTS.append((name, ok, why))
         return go
     return wrap
@@ -774,7 +789,7 @@ def t_d36_all_claude(d):
             add_ledger(dd, f"CL-ADMIT-TEST-A{n}-r1.json", {"workerName": "Claude", "timestampUtc": ts, "recorderSession": recorder, "depthCertified": [x]})
             return replay_errors(dd)
         finally:
-            shutil.rmtree(dd, ignore_errors=True)
+            release(dd)
     i = ids[0]
     ok = try_(950, rec(i))
     same_model = try_(951, rec(i, keys={"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64}, {"session": "S-rev2", "model": "opus", "result": "PASS", "sha256": "c" * 64}]}))
@@ -950,7 +965,7 @@ def t_d52_lean_ledger(d):
             out = replay_errors(dd)
             return out, state(dd)["v1_leanCertified"]["covered"], state(dd)["v1"]["covered"]
         finally:
-            shutil.rmtree(dd, ignore_errors=True)
+            release(dd)
     ok, n_ok, v1_ok = run_(990, ent())
     base_v1 = state(d)["v1"]["covered"]
     base_lean = state(d)["v1_leanCertified"]["covered"]
@@ -989,7 +1004,7 @@ def t_d52_lean_supersede(d):
             add_ledger(dd, "CL-LEAN-TEST-A997-r1.json", {"workerName": "Claude", "timestampUtc": "2026-12-12T03:00:00Z", "recorderSession": "S-recorder", "leanCertified": [second]})
             return replay_errors(dd), state(dd)["v1_leanCertified"]["covered"]
         finally:
-            shutil.rmtree(dd, ignore_errors=True)
+            release(dd)
     base = state(d)["v1_leanCertified"]["covered"]
     good = {"file": first, "payloadSha256": a, "reason": "v1 visibility corrected"}
     ok, n = run_(ent(b, hb, "RB.json", supersedes=good))
@@ -1148,7 +1163,7 @@ def t_freeze_malformed(d):
             add_ledger(dd, "CG-FREEZE-TEST-A996-r1.json", f)
             got.append(code in replay_errors(dd) and not state(dd)["depthFrozen"])
         finally:
-            shutil.rmtree(dd, ignore_errors=True)
+            release(dd)
     return all(got), f"refused: {got}"
 
 
@@ -1182,7 +1197,7 @@ def t_freeze_lift_same_sha(d):
         add_ledger(dd, "AG-ADMIT-TEST-A999-r1.json", lift(sha=None))
         no_sha = "FREEZE_LIFT_NO_PAYLOAD_SHA" in replay_errors(dd) and len(state(dd)["depthFrozen"]) == 2
     finally:
-        shutil.rmtree(dd, ignore_errors=True)
+        release(dd)
     return same_sha and same_rev and no_sha, f"same sha refused {same_sha}; same revision refused {same_rev}; no sha refused {no_sha}"
 
 
@@ -1199,7 +1214,7 @@ def t_freeze_lift_self(d):
         add_ledger(dd, "CG-ADMIT-TEST-A989-r1.json", lift(reviewer="Antigravity", recorder="ChatGPT"))
         rec = "FREEZE_LIFT_BY_FREEZER" in replay_errors(dd) and len(state(dd)["depthFrozen"]) == 2
     finally:
-        shutil.rmtree(dd, ignore_errors=True)
+        release(dd)
     return rv and rec, f"refused as reviewer {rv}, as recorder {rec}"
 
 
@@ -2240,10 +2255,48 @@ def t_d33_absorption(d):
     return ok, f"spoof={rc1}, missing_rec={rc2}, valid={rc3}"
 
 
+@case("LC-D76: a pooled sandbox is restored byte for byte to a fresh copy (tests/sandbox_pool.py), whatever the case did")
+def t_sandbox_pool_restores_pristine(d):
+    fresh = tempfile.mkdtemp(prefix="orch-fresh-")
+    try:
+        os.rmdir(fresh)
+        shutil.copytree(_POOL[0].template, fresh)    # a fresh copy of the pristine sandbox (the branch as first copied:
+        want = sandbox_pool.tree_digest(fresh)       # a later copy of ROOT may differ only by __pycache__ written since)
+        if sandbox_pool.tree_digest(d) != want:
+            return False, "a handed-out sandbox differs from a fresh copy"
+        with open(os.path.join(d, "ledgers", "MANIFEST.json"), "a") as f:       # change (same name), add, remove, chmod,
+            f.write(" ")                                                          # replace a file by a directory, add a dir
+        open(os.path.join(d, "tools", "new.py"), "w").write("x")
+        os.remove(os.path.join(d, "PROTOCOL.md"))
+        shutil.rmtree(os.path.join(d, "schemas"))
+        os.chmod(os.path.join(d, "README.md"), 0o600)
+        os.makedirs(os.path.join(d, "state", "x", "y"))
+        first = sorted(os.listdir(os.path.join(d, "reviews")))[0]
+        p = os.path.join(d, "reviews", first)
+        (shutil.rmtree if os.path.isdir(p) else os.remove)(p)
+        os.makedirs(p if not os.path.exists(p) else p + "-x")
+        # LC-D76 r3: the same size and the mtime put back (a stat signature cannot see it; restore compares content)
+        q = os.path.join(d, "config", "workers", sorted(os.listdir(os.path.join(d, "config", "workers")))[0])
+        st = os.stat(q)
+        with open(q, "r+b") as f:
+            b = f.read()
+            f.seek(0)
+            f.write(bytes([b[0] ^ 1]) + b[1:])
+        os.utime(q, ns=(st.st_atime_ns, st.st_mtime_ns))
+        os.chmod(os.path.join(d, "decisions"), 0o555)       # LC-D76 r4: directory modes are put back too
+        os.chmod(os.path.join(d, "config"), 0o700)
+        _POOL[0].restore(d)
+        return sandbox_pool.tree_digest(d) == want, "restored tree digest equals a fresh copy's"
+    finally:
+        shutil.rmtree(fresh, ignore_errors=True)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("t_"):
             fn()
+    if _POOL:
+        _POOL[0].close()
     bad = 0
     for name, ok, why in RESULTS:
         print(("PASS " if ok else "FAIL ") + name + " - " + why)

@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.review.v1",
+ "review": "LC-D76 round 3",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patch": "/home/user/work/d76/d76-r3.patch",
+ "patchSha256": "dcbbd3bf0e3f53cf030b2e3a792f350cebb83e8a1514c528c2163685bfd7b628",
+ "base": "7baff31f3a0ec12dd556ab79af5c711e5dce6c46",
+ "testedOn": "origin/atlas-coordination b6c9d9cd (patch applies clean, no rebase)",
+ "result": "HOLD",
+ "delta": {
+  "priorReview": "REVIEW-LC-D76-r2"
+ },
+ "findings": [
+  {
+   "severity": "HIGH",
+   "tag": "[SWEEP:per-test-cache] UNTRACED_CHILD_FALSE_PASS",
+   "text": "tools/sync_push.py TRACER_SRC judges a child 'traced' from its environment (KF_TRACE_OUT and PYTHONPATH), not from whether it can run the tracer. git, grep, bash, or python -I inheriting the environment with cwd in the checkout are recorded as their cwd only, so what they read (files, refs) is not in the key. Paths opened through a symlink made by os.symlink are not recorded either (abspath, no hook). Reproduced in a fixture repo with KF_PREPUSH_CACHE=1: test PASSes, data/x.txt changed to failing content, run_tests prints TEST_CACHED rc 0, while uncached it FAILs (grep child; git show of a moved remote ref; python -I child; symlinked dir). On the real branch test_lc_d71, d72 and d74 open .git through git children but are not keyed '*': all three stay cached after origin/atlas-coordination is moved, contrary to DELTA-r3 ('a test that reads .git is keyed on HEAD, every ref'). No current-suite file-content false PASS was found (strace of the 18 non-'*' files: no untraced top-level path; test_lc_d76 stats its symlinked roots by hand).",
+   "fix": "Treat a child as traced only when it is a Python interpreter without -I/-E/-S (better: the child's tracer confirms it loaded), else '*' (which covers git state); record os.symlink sources. Add tests for a non-python child, -I, and a ref read. Not tried."
+  }
+ ],
+ "backlog": [
+  "Env outside env_digest (ONET_TASKS, LEDGER_BASE_REF) leaves all 21 files cached when changed",
+  "tests/test_lc_d72.py test_fully_leased_at_cap_queue: last assert is vacuous ('... or x')",
+  "sync_push.py cache_key/cache-match/cache-save are no longer used by prepush.sh; module doc step 4 still describes that fast path",
+  "r2 backlog still open: independence_audit/workforce read only branch leases/; ledgers/ not in INVALIDATE_ROOTS; lease ref has no CI or protection; labels are not authentication"
+ ],
+ "verified": [
+  "full tools/prepush.sh on b6c9d9cd + patch: PREPUSH_OK, 21 run, 0 cached, 404 s (includes tests/test_lc_d76.py: batch-ledger, cutover, concurrent migration)",
+  "full prepush with all 383 non-DONE queue units leased to another worker, at cap: PREPUSH_OK, 21 run",
+  "test_perf_d76 10/10; r2 stale-id repro 0/10 stale with content ids; the deterministic old-key false PASS test is in test_perf_d76",
+  "same-size, mtime-restored change to a tool, test, scope or decisions file: 0 of 21 cached; ledger/review/config/leases/runbooks/research changes re-run their readers",
+  "real branch, genuine 7baff31f/b6c9d9cd tools: live old SEQ-CL and G051 holds block new reserve/claim; old claim of a ref-held unit refused; KF_ROOT stale-tools claim refused, release of the fence under its label GATE_FAILED, stale ledger_seq next refused; origin unchanged by the refusals; old release of SEQ-CL honoured, new reserve then A886; lease.py --check OK",
+  "prepush.sh runs every base tools/ check, now unconditionally (old fast path removed); no gate weakened found; atlas_state replay inputs observed under audit hook are all in the replay-cache key"
+ ]
+}

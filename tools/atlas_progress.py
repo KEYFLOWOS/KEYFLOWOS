@@ -129,6 +129,8 @@ def collect():
         for x in (ld or {}).get("depthCertified") or []:
             if x.get("id") == code:
                 depth_batch[code] = x.get("authorBatch")
+    import bottleneck_engine as be  # lazy, as before; one engine collection serves the velocity and workforce blocks
+    _be = be.collect()
     return {
         "denominatorV1": man["denominators"]["v1"],
         "baselineIds": sorted(baseline_ids),
@@ -149,8 +151,8 @@ def collect():
                   "noTaskAlias": set(atlas_state.alias_holding(alias, lean, depth)),
                   "globalAlias": set(atlas_state.galias_holding(galias, admitted, lean, depth, baseline_ids, excl))},
         "replayErrors": list(errors),
-        "velocity": velocity_snapshot(),
-        "workforce": workforce_snapshot(),
+        "velocity": velocity_snapshot(_be),
+        "workforce": _be["workforce"],  # LC-D76: the engine's own workforce.snapshot(ROOT), computed once (same root, deterministic)
     }
 
 
@@ -160,11 +162,11 @@ def workforce_snapshot():
     return workforce.snapshot(ROOT)
 
 
-def velocity_snapshot():
+def velocity_snapshot(data=None):
     """LC-D71c: the bottleneck engine's breach rows (report-only time/throughput limits and any blocking count breach),
     shown in the counter so a breach is seen where progress is read. Never a counter error."""
     import bottleneck_engine as be  # lazy: the engine is only needed for this block
-    data = be.collect()
+    data = data if data is not None else be.collect()
     batches = be.window_batches(data)
     measured = be.measure(data, batches)
     lg = data.get("ledger") or {}

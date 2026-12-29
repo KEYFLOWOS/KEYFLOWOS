@@ -54,8 +54,9 @@ def prepush_checks():
     """The tools/ checks of tools/prepush.sh, in order (read from the script, so this sweep never drifts from it)."""
     with open(os.path.join(ROOT, "tools", "prepush.sh"), encoding="utf-8") as f:
         src = f.read()
-    m = re.search(r'for c in ((?:"[^"]+"\s*(?:\\\n\s*)?)+); do\n\s*# PYTHONPATH', src)
-    assert m, "the check loop of tools/prepush.sh moved: update prepush_checks()"
+    # LC-D76: the checks run in parallel: `python3 tools/sync_push.py run-parallel -j "$jobs" -- "<check>" ...`
+    m = re.search(r'run-parallel -j "\$jobs" -- ((?:"[^"]+"\s*(?:\\\n\s*)?)+)\n', src)
+    assert m, "the check list of tools/prepush.sh moved: update prepush_checks()"
     return re.findall(r'"([^"]+)"', m.group(1))
 
 

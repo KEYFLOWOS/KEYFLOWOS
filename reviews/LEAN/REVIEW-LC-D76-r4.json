@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.review.v1",
+ "review": "LC-D76 round 4",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patch": "/home/user/work/d76/d76-r4.patch",
+ "patchSha256": "e30291d9f9cabf15f2615a54027380300b24a91b5cbd9dbcac5e8140311840ab",
+ "base": "b6c9d9cd0f82a040c038bb83014ecf6d151639e6",
+ "testedOn": "origin/atlas-coordination 2fbaca95 (applies clean, no rebase)",
+ "result": "PASS",
+ "delta": {
+  "priorReview": "REVIEW-LC-D76-r3"
+ },
+ "findings": [],
+ "backlog": [
+  "Fast-path key: in a linked git worktree .git/config and .git/info are in the common dir and not hashed (reproduced: config change keeps the key); use rev-parse --git-common-dir",
+  "Fast-path key leaves out: content behind a symlink pointing outside the checkout (none tracked), sourceless .pyc, empty directories, files outside the checkout; a change reverted while tests run is not seen",
+  "ReplayCache input test hooks only open/process events, not stat/exists (reviewer stat probe on the real branch: nothing outside the keyed set)",
+  "CI (atlas-check.yml) does not run tests/test_lc_d76.py, tests/test_perf_d76.py or lease.py --check-diff",
+  "Carried from r2/r3: independence_audit/workforce read only branch leases/; lease ref has no CI or protection; labels are not authentication"
+ ],
+ "verified": [
+  "full tools/prepush.sh on 2fbaca95 + patch: PREPUSH_OK, 21 run incl. tests/test_lc_d76.py, 839 s",
+  "fully leased, at-cap throwaway origin (367+ units on the lease ref, work_queue next: NOTHING_ELIGIBLE/WIP_CAP): PREPUSH_OK 21 run 664 s; fast path 29 s",
+  "r3 cases (grep child, python -I child, read through os.symlink, git show of a moved remote ref): each caches a PASS, then FAILS twice after the change",
+  "fast-path key changes on ignored, untracked, nested-repo, skip-worktree and assume-unchanged edits, tag/replace refs, git config and info",
+  "replay cache: stat+open probe on the real branch found no input outside the keyed set; mutations (drop reviews root, add unkeyed read, ignore ledger bytes) each fail ReplayCache; unmutated 8/8 OK",
+  "cutover: base-commit lease tool claiming a ref-held unit gets LEASE_HELD from the fence, origin unchanged",
+  "r3->r4 diff: lease.py docstring only, atlas_state.py unchanged (batch ledger); at-cap test assert strengthened; prepush tools/ checks unchanged",
+  "CI tests not in prepush (d54, d56, clause_extractor, enforcement_audit, mutation_check, atlas_controls, living_loop_e2e, pr_merge_gate): pass"
+ ],
+ "notRun": [
+  "tests/test_lc_d72_e2e.py",
+  "tests/test_lc_d74_sweep.py (not a prepush or CI gate)"
+ ]
+}

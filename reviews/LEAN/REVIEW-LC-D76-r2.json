@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.review.v1",
+ "review": "LC-D76 round 2",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patch": "/home/user/work/d76/d76-r2.patch",
+ "patchSha256": "093d98889187eda4781da8c3190ab00223230a1d2b89d25cd69ed66d324eeb14",
+ "base": "7baff31f3a0ec12dd556ab79af5c711e5dce6c46",
+ "result": "HOLD",
+ "delta": {
+  "priorReview": "REVIEW-LC-D76-r1"
+ },
+ "findings": [
+  {
+   "severity": "HIGH",
+   "tag": "[REGRESSION] TEST_CACHE_STALE_INDEX",
+   "text": "tools/sync_push.py tree_rows() (new in this patch) copies .git/index by read/write, so the copy gets a new mtime. That defeats git's racy-index check: a file rewritten with the same size in the same second as its index entry keeps its OLD blob id. Effects, both reproduced: (1) false cached PASS: in the TestCache fixture data/x.txt was changed to failing content and run_tests printed TEST_CACHED, rc 0; (2) the test_perf_d76 flake: TestCache.test_skip_only_while_inputs_unchanged line 255 failed in 1 of 10 full runs and 3 of 13 tight-loop iterations (spurious TEST_CACHE_NOT_SAVED), which can block a valid push. This explains the builder's unexplained failure as far as the symptom matches (their test name was not captured). Stale ids: 10/10 in a direct repro (/home/user/work/d76/tmp/racy.py <tools dir>). Fix: copy the index preserving mtime (shutil.copy2) in tree_rows; tried on a scratch copy: 0/10 stale, 0/150 test failures. Add a deterministic same-second/same-size test."
+  }
+ ],
+ "verified": [
+  "patch applies on origin/atlas-coordination 7baff31f; full tools/prepush.sh PREPUSH_OK, 21 run, 0 cached, 1955 s on a loaded 2-core box (includes tests/test_lc_d76.py and test_perf_d76.py)",
+  "r1 case 1 with real 7baff31f tools on a throwaway copy of the real branch: old claim of ADHOC-X held on atlas-leases refused (LEASE_HELD by fence holder); genuine old checkout refused on queue unit IG159-INGEST-RECORD held on the ref",
+  "r1 case 2: reservation refused while old-tool SEQ-CL held; old next and release worked; later reservations took A867/A868; old and new SEQ-CL claims then refused",
+  "old-tool heartbeat and release of a pre-cutover lease honoured; no double claim",
+  "3 concurrent migrate runs: one registry commit, one fence commit (398 units), 4th run no-op; queue unit added after cutover fenced and refused to an old checkout",
+  "after cutover and regeneration the 16 tools checks run all passed"
+ ],
+ "backlog": [
+  "A process with the OLD work_queue on sys.path (old lease.py run from another directory with KF_ROOT) takes over a fence (history INELIGIBLE_TAKEN_OVER, UNREGISTERED_WORKER) and claimed IG160-INGEST-RECORD while another worker held it on the ref. Reproduced; genuine checkout invocation is refused. The builder lists this limit; no worker log shows KF_ROOT use. Tell old workers to run only python3 tools/lease.py from their checkout.",
+  "Worker report A638 (ingest ledger citing a depth ledger passes atlas_state, fails tests/test_lc_d69_depth.py replay): pre-existing; test and atlas_state certification rule unchanged by the patch, ingest-record template still says 'the ledger certifying onetCode now'. Prefer the lean ledger / fix template.",
+  "sync_push.py fast-path input key copies the index the same way (already on base); fix together",
+  "independence_audit and derived WORK-QUEUE/workforce figures read only branch leases/, not atlas-leases",
+  "r1 backlog still open: claim eligibility judged on a lagging checkout; ledgers/ not in INVALIDATE_ROOTS; resolve-rebase does not record lastIssued; lease ref has no CI/protection"
+ ]
+}

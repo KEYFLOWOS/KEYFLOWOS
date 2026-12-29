@@ -162,11 +162,12 @@ def doc(data=None, root=None):
         active = b in names
         checked.append({"batch": b, "status": "AFFECTED" if c else ("independent" if active else "no work on the branch yet"),
                         "unitsNow": sorted(by_batch.get(b, [])), **batch_void(b, data)})
-    leases = []
+    leases, units = [], None
     for uid, lz in sorted(data["leases"].items()):
         if lz.get("state") != "HELD" or L.special(uid):
             continue
-        bad, why = Q.lease_holder_ineligible(uid, data=data)
+        units = Q.derive(data)[0] if units is None else units   # LC-D76: derived once, not once per held lease
+        bad, why = Q.lease_holder_ineligible(uid, data=data, units=units)
         if bad:
             leases.append({"unit": uid, "holder": lz.get("worker"), "session": lz.get("session"), "token": lz.get("token"),
                            "why": why, "action": "an eligible worker may take it over (tools/lease.py claim: INELIGIBLE_TAKEN_OVER)"})

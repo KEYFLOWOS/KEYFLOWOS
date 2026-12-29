@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.review.v1",
+ "review": "LC-D76 round 1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patch": "/home/user/work/d76/d76.patch",
+ "patchSha256": "30fc22e64da157129353c32f09fe6fc6a2e6b5ad275fcc3035ea4e57a8cf9246",
+ "base": "7baff31f3a0ec12dd556ab79af5c711e5dce6c46",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "CRITICAL",
+   "tag": "LEASE_TRANSITION_DOUBLE_CLAIM",
+   "text": "Old tools do not fail safely. They read and write only leases/ on atlas-coordination and never see refs/heads/atlas-leases. A stale checkout's claim fast-forwards to the patched branch but still runs the old code already loaded; with unpushed work, isolated heartbeats keep running old scripts until it pulls. Reproduced with a throwaway local origin: a patched Claude-r2 claimed ADHOC-X (on the ref), then a stale Claude-r1 claimed ADHOC-X: CLAIMED and pushed, so both hold it. The next patched lease push migrated r1's copy over r2's in the ref, so r2's lease was lost. Nothing refuses the old write (check-diff exists only in the new prepush). Fix direction (not tested): make the branch refuse old lease writes, e.g. a tombstone in leases/ that the old check() rejects (old gate then says GATE_FAILED) and the new code ignores, or an explicit stop-and-pull cutover of all workers; add a test running the base lease.py against the migrated repo."
+  },
+  {
+   "severity": "CRITICAL",
+   "tag": "LEASE_MERGE_TOKEN_DROPS_HOLD",
+   "text": "merge_newest ranks by fencing token first, but the ref and the legacy files count tokens independently. Each reservation raises SEQ-CL's ref token. Reproduced: after two reservations (ref token 22, RELEASED), a stale old-tool recorder claimed SEQ-CL on the branch (token 21, HELD). Patched tools showed SEQ-CL RELEASED and reserved A869 while it was held; once that clone had the new code, ledger_seq next refused its own hold (LEASE_NOT_HELD), so the lease was lost. The same applies to any unit whose ref token is higher than the legacy one. A live legacy HELD lease must not be outranked by a released ref copy just on token."
+  }
+ ],
+ "checked": [
+  "decision file: question, answer, option description verbatim; recordedBy has 'live session'; ENFORCEMENT entry; no principleOnly",
+  "batch gate and rollback read; no defect found",
+  "tools/prepush.sh PREPUSH_OK (21 test files run, 0 cached, incl. tests/test_lc_d76.py), 5m52s",
+  "KF_E2E_FAST=1 tests/test_lc_d72_e2e.py OK (216 s); seed rewind weakens no gate that I found",
+  "LC-D74 atlas_state gate reads wip hand-offs, not leases",
+  "cache: only INGESTION-STATE updatedUtc is dropped from keys",
+  "reservation is compare-and-swap; duplicate numbers still refused by the gate"
+ ],
+ "backlog": [
+  "cas_lease judges claim eligibility on the un-updated checkout (old cas_commit fast-forwarded first)",
+  "lease.py list/show/verify --fetch refresh the ref but not the branch's legacy leases",
+  "ledgers/ is not in INVALIDATE_ROOTS: only tests traced as reading it re-run; test-cache keys also ignore git refs",
+  "ledger_seq resolve-rebase does not record a renumbered number in lastIssued",
+  "the lease ref has no CI check or protection",
+  "derived WORK-QUEUE / workforce figures show the frozen legacy leases"
+ ]
+}

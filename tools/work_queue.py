@@ -3,9 +3,11 @@
 
   python3 tools/work_queue.py build                 write state/WORK-QUEUE.json (prepush and every lease change)
   python3 tools/work_queue.py --check               QUEUE_OK, or WORK_QUEUE_STALE / problems (CI)
-  python3 tools/work_queue.py next --worker NAME [--session S] [--model M] [--n 1]
+  python3 tools/work_queue.py next --worker NAME [--session S] [--model M] [--n 1] [--fetch]
         the next unit this worker may take, with the exact brief (runbooks/templates/) and the commands to claim,
-        hand off, check, push and release it
+        hand off, check, push and release it. LC-D76: units you already hold (any of your sessions) are listed as HELD,
+        never as NEXT; leases are read as pushed (origin/<branch>; --fetch fetches first), and a checkout behind origin
+        is told to pull (STALE_CHECKOUT). --record-batch N: up to N (at most 10) lean and ingest RECORD units for one ledger (LC-D76a)
   python3 tools/work_queue.py list [--all]          the queue (READY / WAITING / OWNER_BLOCKED), with live leases
   python3 tools/work_queue.py eligible UNIT --worker NAME [--session S] [--model M]
 
@@ -50,7 +52,7 @@ root and registry entry), not by session id; a lean or ingest review counts only
 author/repair session; a live lease held by a worker no longer eligible does not block an eligible one. `next` rotates
 among the top eligible units of the best stage per worker (rotation_key), so workers asking together get different units.
 New authoring stops while open batches >= 2 x active Claude workers (at least 2; never idle, LC-D21)."""
-import glob, hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.environ.get("KF_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -79,6 +81,7 @@ TEMPLATES = ("runbooks", "templates")
 GLOBAL_TOTAL = 1195
 INGEST_QUEUE = I.QUEUE                 # LC-D72j: pinned, unclassified; an edit grants nothing (pinned in tools/ingest.py)
 INGEST_QUEUE_SHA256 = I.QUEUE_SHA256
+RECORD_BATCH_MAX = 10   # LC-D76a: batches one ledger may record (tools/atlas_state.py LC_D76_MAX_BATCHES)
 STAGE = {"RECORD": 0, "DELTA": 1, "REVIEW": 1, "REPAIR": 2, "ATTACK": 3, "AUTHOR": 4, "INGEST": 5, "ALIAS": 6}
 CLASS = {"depth": 0, "lean-global": 1, "lean-onet": 2, "lean-ingest": 3, "ingest": 4, "alias": 5}
 MAX_ROUND, MAX_ATTACK = 5, 3
@@ -685,7 +688,12 @@ def pick(worker, session, model, data, n=1, at=None, rotate=True):
         if (lz or {}).get("state") == "DONE":  # never offer a DONE unit (derive re-issues it; belt and braces)
             skipped.append(f"{u['id']}: lease DONE")
             continue
-        if L.live(lz, at) and not (lz.get("worker") == worker and lz.get("session") == session):
+        if L.live(lz, at) and lz.get("worker") == worker:
+            # LC-D76 (workers' SYSTEM_ISSUES 2026-12-28): a unit this worker already holds (any of its sessions) is never
+            # offered again as NEXT; `next` lists it as HELD (held_by_me) so the worker resumes it instead of re-claiming
+            skipped.append(f"{u['id']}: held by you ({lz.get('session')}, token {lz.get('token')}, until {lz.get('expiresUtc')})")
+            continue
+        if L.live(lz, at):
             if not holder_ineligible(u, lz, data):
                 skipped.append(f"{u['id']}: leased by {lz.get('worker')} until {lz.get('expiresUtc')}")
                 continue
@@ -707,6 +715,40 @@ def pick(worker, session, model, data, n=1, at=None, rotate=True):
         rest = [u for u in out if u not in top]
         out = sorted(top, key=lambda u: rotation_key(worker, session, u["id"])) + rest
     return out[:n], skipped
+
+
+def held_by_me(worker, data, at=None):
+    """LC-D76: the live leases this worker holds (any session), unit id -> lease; `next` prints them as HELD, never NEXT."""
+    at = at or L.now()
+    return {uid: lz for uid, lz in sorted(data["leases"].items()) if L.live(lz, at) and lz.get("worker") == worker}
+
+
+def origin_leases(root=None, branch=None):
+    """LC-D76/LC-D76a: the leases in force, unit id -> lease: tools/lease.py pushed_view (the lease ref
+    refs/remotes/origin/atlas-leases and the old path leases/ of origin/<branch>, as last fetched, resolved by the
+    LC-D76a r2 cutover rules). A lease is in force only once
+    pushed, and a checkout that has not fetched since a peer's claim or release shows stale leases (workers'
+    SYSTEM_ISSUES: `next` offered units leased seconds earlier by peers). {} when there is no such ref (tests, CI)."""
+    return L.pushed_view(root or ROOT, branch)
+
+
+def fresh_leases(local, pushed):
+    """LC-D76: the newer of each lease: the pushed copy wins unless the local one carries a higher fencing token (a local
+    claim that is not pushed is not in force, and the queue never offers on the strength of one)."""
+    out = dict(local)
+    for uid, d in pushed.items():
+        lo = out.get(uid)
+        if lo is None or int(d.get("fencing") or d.get("token") or 0) >= int(lo.get("fencing") or lo.get("token") or 0):
+            out[uid] = d
+    return out
+
+
+def behind_origin(root=None, branch=None):
+    """Commits on origin/<branch> (as last fetched) that the checkout does not have (0 when unknown)."""
+    import subprocess
+    root, branch = root or ROOT, branch or os.environ.get("KF_BRANCH", "atlas-coordination")
+    r = subprocess.run(["git", "rev-list", "--count", f"HEAD..origin/{branch}"], cwd=root, capture_output=True, text=True)
+    return int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else 0
 
 
 def block_summary(worker, session, model, data, skipped, at=None):
@@ -739,11 +781,15 @@ def block_summary(worker, session, model, data, skipped, at=None):
     return lines
 
 
-def lease_holder_ineligible(uid, root=None, data=None):
-    """(True, reason) when the live holder of unit uid may no longer hold it under the current rules (LC-D74)."""
+def lease_holder_ineligible(uid, root=None, data=None, units=None):
+    """(True, reason) when the live holder of unit uid may no longer hold it under the current rules (LC-D74). units:
+    derive(data)[0] when the caller already has it (LC-D76: tools/independence_audit.py asks for every held lease)."""
+    cur = L.load(uid, root)
+    if L.is_fence(cur) or L.fence_void(cur):
+        return False, ""  # LC-D76a r2/r3: a cutover fence is never taken over (an old lease tool asks this before claiming)
     data = data or collect(root)
     lz = data["leases"].get(uid)
-    u = next((x for x in derive(data)[0] if x["id"] == uid), None)
+    u = next((x for x in (derive(data)[0] if units is None else units) if x["id"] == uid), None)
     if not u or not lz:
         return False, ""
     ok, why = check_eligible(u, lz.get("worker"), lz.get("session"), lz.get("model"), dict(data, leases={
@@ -786,10 +832,36 @@ def main(argv):
         return 2
     cmd = argv[0]
     if cmd == "build":
+        # LC-D76a r3: every lease tool (old ones too) runs this as its "regenerate" step on the checkout it writes to,
+        # after writing a lease and before its commit and gate: an old tool's write over a fence is refused here
+        tops = []  # the checkout it builds (KF_ROOT) and the one it runs in (an old tool's temporary worktree)
+        for d in (ROOT, os.getcwd()):
+            t = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=d, capture_output=True, text=True).stdout.strip()
+            if t and os.path.realpath(t) not in [os.path.realpath(x) for x in tops]:
+                tops.append(t)
+        bad = [m for t in tops for m in L.fence_guard(t)]
+        if bad:
+            print("\n".join(bad))
+            return 1
         d = build()
         print(f"WORK_QUEUE_BUILT {d['counts']['units']} units ({d['counts']['ready']} ready, {d['counts']['ownerBlocked']} owner-blocked)")
         return 0
+    if cmd in ("next", "list", "eligible") and "--fetch" in argv:
+        b = os.environ.get("KF_BRANCH", "atlas-coordination")
+        if subprocess.run(["git", "fetch", "-q", "origin", b], cwd=ROOT, capture_output=True, timeout=120).returncode != 0:
+            print(f"FETCH_FAILED origin {b}: using the leases as last fetched")
+        L.fetch_leases(ROOT)  # LC-D76a: the lease ref (absent until the first lease push creates it)
     data = collect()
+    # LC-D76: leases as pushed override a stale local view, so a unit a peer claimed or released since your last pull is
+    # judged as it stands; a checkout behind origin is told to pull (hand-offs and reviews too). LC-D76a: "as pushed" is
+    # the lease ref refs/heads/atlas-leases over the frozen legacy leases/ of the branch (tools/lease.py pushed_view)
+    # LC-D76a r2: the leases in force decide (tools/lease.py live_view: an old tool's lease in the old path stays
+    # authoritative while live, a cutover fence stands for the ref copy); never a token race between the two places
+    data["leases"] = L.live_view(ROOT)
+    nb = behind_origin()
+    if nb and cmd in ("next", "list", "eligible"):
+        print(f"STALE_CHECKOUT {nb} commit(s) behind origin: leases are read from origin, but pull (git pull --rebase or "
+              "tools/sync_push.sh) before you claim so hand-offs and reviews are current too", file=sys.stderr)
     if cmd == "list":
         at = L.now()
         units, _d, _p = derive(data)
@@ -811,9 +883,31 @@ def main(argv):
         ok, why = eligibility(argv[1], wk, session, model, data=data)
         print(why)
         return 0 if ok else 1
+    if cmd == "next" and "--record-batch" in argv:
+        # LC-D76/LC-D76a: up to N (at most 10) eligible lean and ingest RECORD units for one ledger
+        # (runbooks/templates/lean-record-batch.txt; tools/atlas_state.py LC_D76_MAX_BATCHES)
+        want = max(1, min(RECORD_BATCH_MAX, int(opt("--record-batch", 4))))
+        got, _sk = pick(wk, session, model, data, 10 ** 4, rotate=False)
+        rec = [u for u in got if u["role"] == "RECORD" and u["kind"] in ("lean", "ingest")][:want]
+        if not rec:
+            print("NOTHING_ELIGIBLE for a batch record (no lean or ingest RECORD unit this worker may take)")
+            return 3
+        print("NEXT_BATCH " + " ".join(u["id"] for u in rec))
+        lean_u, ing_u = [u for u in rec if u["kind"] == "lean"], [u for u in rec if u["kind"] == "ingest"]
+        m = {"UNITS": " ".join(u["id"] for u in rec), "BATCHES": " ".join(u["batch"] for u in rec),
+             "LEAN_BATCHES": " ".join(u["batch"] for u in lean_u) or "(none)",
+             "INGEST_RECORDS": " ".join("/".join(I.REC_DIR + (u["batch"] + ".json",)) for u in ing_u) or "(none)",
+             "IDS": " ".join(i for u in rec for i in u["ids"]), "WORKER": wk, "SESSION": session, "MAX": str(RECORD_BATCH_MAX),
+             "MODEL": model or "claude-?", "DRIVE": e.get("driveFolder") or f"{wk}/"}
+        print(fill(_rt(P(*TEMPLATES, "lean-record-batch.txt")), m))
+        return 0
     if cmd == "next":
         got, skipped = pick(wk, session, model, data, int(opt("--n", 1)))
+        held = [f"HELD {uid}  (your lease: session {lz.get('session')}, token {lz.get('token')}, until {lz.get('expiresUtc')}): "
+                "finish or release it; it is not offered again" for uid, lz in held_by_me(wk, data).items()]
         if not got:
+            for h in held:
+                print(h)
             print("NOTHING_ELIGIBLE for " + wk + " (" + session + ", " + str(model) + ")")
             for s in block_summary(wk, session, model, data, skipped):
                 print("  " + s)
@@ -836,6 +930,10 @@ def main(argv):
                     print(f"  drive  {f['name']}  id {f['driveId']}  receipt {f['receiptSha256']}  (folder {h.get('driveFolder')})")
             print("=" * 100)
             print(brief(u, wk, session, model, data))
+        if held:
+            print("=" * 100)
+            for h in held:
+                print(h)
         return 0
     print(__doc__)
     return 2

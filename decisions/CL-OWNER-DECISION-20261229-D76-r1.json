@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D76",
+ "decisionId": "CL-OWNER-DECISION-20261229-D76-r1",
+ "timestampUtc": "2026-12-29T10:06:00Z",
+ "timestampNote": "The owner answered a choice card live in the coordinator Claude session on 2026-12-29 (America/Port_of_Spain). The exact minute was not relayed; 06:06 America/Port_of_Spain (10:06Z) is when the coordinator's verbatim record reached this build, so it is an upper bound of the ruling time (tools/atlas_state.py LC_D76_FROM).",
+ "recordedBy": "Claude (the coordinator account), from a live session with the owner (not an unattended run): the owner chose the answer below on a choice card in the coordinator Claude session; the LC-D76 build agent of that live session wrote this file from the coordinator's verbatim record of the question, the answer and the option description",
+ "channel": "live, choice card in the coordinator Claude session",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-29 America/Port_of_Spain (live, choice card)",
+   "timeUtc": "2026-12-29T10:06:00Z",
+   "question": "Recording is the bottleneck: dozens of checked batches are waiting, and each needs its own record and a 10–25 minute save. Should one record cover several independently checked batches at once (each still at most 2 titles, each with its own author and checker, and a recorder who is neither)?",
+   "verbatim": "Yes, up to 10 per record (Recommended)",
+   "optionDescription": "Clears the backlog about 10x faster; every batch is still checked separately."
+  }
+ ],
+ "decisions": {
+  "LC-D76a": "One ledger may record up to 10 independently reviewed batches, lean (G*/IL*: leanCertified entries, each naming its authorBatch) and ingest (IG*: globalAliasCoveredBatches, a list of globalAliasCovered-shaped blocks, one per reviewed ingest record scope/ingest/IG<nnn>.json). Each batch is at most 2 labels and keeps its own author and reviewer(s). The recorder is independent of every author, reviewer and repairer of every batch in the ledger (LC-D74 worker identity). tools/atlas_state.py validates each batch separately (each batch is its own LC-D74 scope, each ingest block its own LC-D72j/LC-D69g map check); one bad batch fails the whole ledger: nothing in it is recorded (LC_D76_LEDGER_REFUSED). More than 10 batches is refused (LC_D76_BATCH_CAP)."
+ },
+ "maxBatchesPerLedger": 10,
+ "implementationNote": "Build choices, not part of the owner's words: (1) the batch ledger is one MANIFEST entry and one ledger number (tools/ledger_seq.py reserve); (2) tools/work_queue.py next --record-batch N offers up to min(N, 10) eligible lean and ingest RECORD units with runbooks/templates/lean-record-batch.txt; (3) an ingest batch block is accepted only from LC_D76_FROM (LC_D76_BEFORE_DECISION); (4) the lean multi-batch form already accepted before this decision (CL-LEAN A259/A260 precedent, LC-D76 tooling) is unchanged apart from the cap.",
+ "notChanged": [
+  "Every counting rule, denominator and scope; what a label counts as (lean certificate, global alias) is unchanged",
+  "Per batch: at most 2 labels (LC-D20, LC-D69a), one independent PASS review (LC-D52a / LC-D69g / LC-D72j) on the current payload or record",
+  "LC-D74 independence by worker identity, now judged per batch with the recorder in every batch",
+  "One-batch ledgers (globalAliasCovered, a single lean batch) are recorded exactly as before"
+ ],
+ "workerName": "Claude"
+}

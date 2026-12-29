@@ -314,10 +314,11 @@ def collect(root=None):
             b["ownerDecision"] = b["ownerDecision"] or x.get("ownerDecision")
         for x in d.get("leanCertified") or []:
             lean_entries.append({"ledger": e["file"], "ts": ts, "id": x.get("id"), "supersedes": bool(x.get("supersedes"))})
-        for k in ("aliasCovered", "globalAliasCovered"):
-            if isinstance(d.get(k), dict):
-                alias_ledgers.append({"ledger": e["file"], "ts": ts, "kind": k, "map": d[k].get("mapFile"),
-                                      "entries": len(d[k].get("codes") or d[k].get("labels") or [])})
+        blocks = [(k, d[k]) for k in ("aliasCovered", "globalAliasCovered") if isinstance(d.get(k), dict)]
+        blocks += [("globalAliasCovered", b) for b in (d.get("globalAliasCoveredBatches") or []) if isinstance(b, dict)]  # LC-D76a
+        for k, b in blocks:
+            alias_ledgers.append({"ledger": e["file"], "ts": ts, "kind": k, "map": b.get("mapFile"),
+                                  "entries": len(b.get("codes") or b.get("labels") or [])})
     audits = []
     for f in sorted(glob.glob(R("reviews", "attacks", "AUDIT-A*-D*-r*.json"))):
         m = AUDIT_RE.match(os.path.basename(f))

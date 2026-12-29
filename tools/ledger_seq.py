@@ -4,10 +4,21 @@
 Every Claude-lane ledger (CL-ADMIT, CL-LEAN, CL-ALIAS, CL-GALIAS, ...) shares one number series A<n> under the prefix CL.
 Two recorders that both take "highest + 1" at once would write two ledgers with the same number.
 
-1. Recorder mutex (the normal path). Before choosing a number, the recorder claims the lease SEQ-CL
-   (python3 tools/lease.py claim SEQ-CL --worker W --session S --ttl-min 60) and asks this tool for the number with its
-   fencing token; it releases SEQ-CL after the push. Only one worker can hold SEQ-CL, so only one number is handed out.
-     python3 tools/ledger_seq.py next CL --worker W --token N        prints e.g. A644 (refused without the live lease)
+1. Reservation (the normal path, LC-D76). SEQ-CL is a mutex only for the instant of choosing a number: one
+   compare-and-swap push of leases/SEQ-CL.json (to the lease ref refs/heads/atlas-leases, LC-D76a; never the branch)
+   takes the next free number, records it in the lease (lastIssued) and leaves the mutex RELEASED in the same commit, so no recorder ever holds SEQ-CL across its prepush or push (the old
+   flow held it 30-60 min while every other recorder waited). A lost push re-reads origin and takes the next number.
+   It never touches the branch or your checkout, so it works while your own commits wait for their push.
+     python3 tools/ledger_seq.py reserve CL --worker W --session S [--model M]     prints e.g. RESERVED CL A651 ...
+   The legacy hold still works (python3 tools/lease.py claim SEQ-CL ... then
+     python3 tools/ledger_seq.py next CL --worker W --token N        prints e.g. A644, refused without the live lease)
+   and a reservation is refused while someone holds SEQ-CL that way (LEASE_HELD): release it right after `next`.
+   LC-D76a r2 (safe cutover): an old-tool recorder's SEQ-CL hold in the old path leases/ on the branch counts too (a
+   reservation is refused while it is live; its release there is honoured); the first reservation after it fences
+   SEQ-CL in the old path, so an old `lease.py claim SEQ-CL` / `ledger_seq.py next` is refused from then on
+   (LEASE_HELD by Claude-MIGRATED-TO-atlas-leases: pull to get the new tools).
+   Numbers already reserved are never handed out again (next_free counts lastIssued); a reserved number that is never
+   used leaves a gap, which is allowed (only duplicates are refused).
 2. Lost race repair (the fallback, run by tools/sync_push.sh). If a pull --rebase still meets another recorder's
    ledger (both appended to ledgers/MANIFEST.json, or both wrote the same ledger file name), this renumbers OUR
    not-yet-pushed ledger to the next free number (file name, admissionId/reversalId/freezeId/ledgerId, ledgerSequence,
@@ -55,12 +66,69 @@ def numbers(files, prefix):
     return out
 
 
+def last_issued(root=None, prefix="CL"):
+    """LC-D76: the highest number reserved through the SEQ-<prefix> lease (0 when none). LC-D76a: read through
+    tools/lease.py load, so inside a lease push it is the lease in force (tools/lease.py resolve)."""
+    import lease as L  # noqa: E402
+    try:
+        v = ((L.load(f"SEQ-{prefix}", root or ROOT) or {}).get("lastIssued") or {}).get(prefix)
+    except (OSError, ValueError, AttributeError):
+        return 0
+    return v if isinstance(v, int) and v > 0 else 0
+
+
+def origin_numbers(root=None, prefix="CL"):
+    """LC-D76a: the numbers of the ledgers on origin/<branch> as last fetched (a reservation runs in your checkout,
+    which may be behind origin)."""
+    b = os.environ.get("KF_BRANCH", "atlas-coordination")
+    r = git(root or ROOT, "ls-tree", "--name-only", f"origin/{b}", "ledgers/", check=False)
+    return numbers(r.stdout.split(), prefix) if r.returncode == 0 else set()
+
+
 def next_free(root=None, prefix="CL"):
     root = root or ROOT
     files = os.listdir(os.path.join(root, "ledgers"))
     man = _rj(os.path.join(root, "ledgers", "MANIFEST.json"))
-    used = numbers(files, prefix) | numbers([e["file"] for e in man["order"]], prefix)
-    return max(used or {0}) + 1
+    used = numbers(files, prefix) | numbers([e["file"] for e in man["order"]], prefix) | origin_numbers(root, prefix)
+    return max(max(used or {0}), last_issued(root, prefix)) + 1
+
+
+def reserve_apply(root, prefix, worker, session, model=None, at=None):
+    """LC-D76: take the next free number and leave SEQ-<prefix> RELEASED, in one file change (the caller commits and
+    pushes it as one compare-and-swap). Returns (ok, message, number)."""
+    import lease as L  # noqa: E402
+    at = at or L.now()
+    unit = f"SEQ-{prefix}"
+    ok, why = L.holder_ok(root, worker, session, model)
+    if not ok:
+        return False, why, None
+    cur = L.load(unit, root) or {}
+    if L.live(cur, at) and not (cur.get("worker") == worker and cur.get("session") == session):
+        return False, (f"LEASE_HELD {unit} by {cur.get('worker')} session {cur.get('session')} until {cur.get('expiresUtc')} "
+                       "(a recorder in the old hold-through-push flow; it releases after its push, or the lease expires)"), None
+    n = next_free(root, prefix)
+    token = max(int(cur.get("fencing") or 0), int(cur.get("token") or 0)) + 1
+    hist = list(cur.get("history") or [])
+    hist.append({"worker": worker, "session": session, "model": model, "role": "RECORD", "token": token, "sinceUtc": at,
+                 "endUtc": at, "end": "RESERVED", "number": f"A{n:03d}",
+                 "note": "LC-D76 reservation: the mutex was held only for this compare-and-swap push"})
+    issued = dict(cur.get("lastIssued") or {})
+    issued[prefix] = n
+    d = {"schema": L.SCHEMA, "unit": unit, "state": "RELEASED", "worker": worker, "session": session, "model": model,
+         "role": "RECORD", "token": token, "fencing": token, "sinceUtc": at, "heartbeatUtc": at, "expiresUtc": L.plus(at, 1),
+         "ttlMin": 1, "releasedUtc": at, "handoff": cur.get("handoff") or {"branchPaths": [], "driveFiles": [], "note": "", "atUtc": None},
+         "history": hist, "lastIssued": issued, "rule": L.RULE}
+    L.save(d, root)
+    return True, f"RESERVED {prefix} A{n:03d} ({unit} token {token}; released in the same push)", n
+
+
+def reserve(prefix, worker, session, model=None, root=None):
+    """Reserve a number: one compare-and-swap push of SEQ-<prefix> to the lease ref (LC-D76a, tools/lease.py
+    cas_lease). The branch and your checkout are untouched, so it works while your own commits wait. Returns (ok, msg)."""
+    import lease as L  # noqa: E402
+    root = root or ROOT
+    return L.cas_lease(root, lambda: reserve_apply(root, prefix, worker, session, model)[:2],
+                       f"LC-D76 reserve ledger number {prefix} by {worker}", worker=worker)
 
 
 def renumber_doc(d, old, new):
@@ -103,7 +171,13 @@ def resolve(root=None, replay=True):
         if m:
             used = numbers(up_files, m.group(1)) | numbers([x["file"] for x in order], m.group(1))
             if int(m.group(4)) in used or old in up_files:
-                n = max(used) + 1
+                try:  # LC-D76: never take a number upstream has reserved for another recorder (LC-D76a: the lease ref)
+                    import lease as L  # noqa: E402
+                    L.fetch_leases(root)
+                    li = ((L.live_view(root).get(f"SEQ-{m.group(1)}") or {}).get("lastIssued") or {}).get(m.group(1))
+                except (ValueError, AttributeError):
+                    li = None
+                n = max(max(used), li if isinstance(li, int) else 0) + 1
                 name = f"{m.group(1)}-{m.group(2)}-{m.group(3)}-A{n:03d}-{m.group(5)}.json"
                 d = renumber_doc(json.loads(raw), old, name)
                 d["renumbered"] = {"from": old, "fromSha256": e["sha256"], "rule": "LC-D72d",
@@ -175,16 +249,36 @@ def main(argv):
         ok, msg = resolve(replay="--no-replay" not in argv)
         print(msg)
         return 0 if ok else 2
+    if argv[:1] == ["reserve"] and len(argv) >= 2:
+        opt = lambda k: argv[argv.index(k) + 1] if k in argv and argv.index(k) + 1 < len(argv) else None  # noqa: E731
+        wk, ses = opt("--worker"), opt("--session")
+        me = os.environ.get("KF_WORKER")
+        if me and wk and me != wk:
+            print(f"WORKER_MISMATCH: KF_WORKER is {me} but --worker is {wk}; a worker acts only for itself")
+            return 1
+        if not wk or not ses:
+            print("usage: ledger_seq.py reserve CL --worker W --session S [--model M]")
+            return 2
+        if "--no-push" in argv:
+            ok, msg, _n = reserve_apply(ROOT, argv[1], wk, ses, opt("--model"))
+            msg += " (LOCAL ONLY: not in force until pushed)"
+        else:
+            ok, msg = reserve(argv[1], wk, ses, opt("--model"))
+        print(msg)
+        return 0 if ok else 1
     if argv[:1] == ["next"] and len(argv) >= 2:
         prefix = argv[1]
         wk = argv[argv.index("--worker") + 1] if "--worker" in argv else None
         tok = argv[argv.index("--token") + 1] if "--token" in argv else None
         import lease  # noqa: E402
-        ok, why = lease.verify(f"SEQ-{prefix}", wk, int(tok) if tok and tok.isdigit() else None)
+        lease.fetch_leases(ROOT)
+        with lease.lease_dir(lease.live_view(ROOT)):  # LC-D76a: the lease in force (lease ref over the legacy file)
+            ok, why = lease.verify(f"SEQ-{prefix}", wk, int(tok) if tok and tok.isdigit() else None)
+            nxt = next_free(prefix=prefix) if ok else None
         if not ok:
             print(f"SEQ_LEASE_REQUIRED: {why}\n  claim it first: python3 tools/lease.py claim SEQ-{prefix} --worker {wk} --session <your session> --ttl-min 60")
             return 1
-        print(f"A{next_free(prefix=prefix):03d}")
+        print(f"A{nxt:03d}")
         return 0
     print(__doc__)
     return 2

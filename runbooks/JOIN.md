@@ -29,26 +29,46 @@ export KF_WORKER=Claude-<handle>
 
 ```bash
 git pull --rebase origin atlas-coordination
-python3 tools/work_queue.py next --worker Claude-<handle> --session <session for this role> --model claude-<model>
+python3 tools/work_queue.py next --fetch --worker Claude-<handle> --session <session for this role> --model claude-<model>
 ```
 
 It prints one unit (or `NOTHING_ELIGIBLE` with the reasons) and the exact brief, generated from `runbooks/templates/`.
 Then, in order:
 
 1. **Claim**: `python3 tools/lease.py claim <UNIT> --worker ... --session ... --model ... --ttl-min 120` gives `token N`.
+   LC-D76a: leases live on their own ref, `refs/heads/atlas-leases` (never on `atlas-coordination`): claim, heartbeat and
+   release push one commit there (a plain push is the compare-and-swap; a lost race re-reads and says `LEASE_HELD` or
+   retries), so heartbeats, releases and reservations never move the main branch and never make anyone's
+   `sync_push.sh` lose a race (a unit's first claim after the cutover adds its one-off fence there, see below).
+   `lease.py list --fetch` (or `work_queue.py next --fetch`) shows the leases in force. Never commit `leases/` to the
+   branch (prepush: `LEASE_ON_MAIN`) and never remove a fence there (`LEASE_FENCE_REMOVED`).
+   **If you see `MIGRATED-TO-atlas-leases`, pull to get the new tools** (`git pull --rebase` or `tools/sync_push.sh`):
+   `LEASE_HELD <UNIT> by Claude-MIGRATED-TO-atlas-leases` (or `SEQ_LEASE_REQUIRED ... Claude-MIGRATED-TO-atlas-leases`)
+   means you are running the lease tools from before LC-D76a. That unit's lease now lives on `refs/heads/atlas-leases`
+   and the file in `leases/` on the branch is a cutover fence (LC-D76a r2) that keeps old tools from claiming it again.
+   Do not work around it. A lease you took with the old tools before the cutover stays valid where it is (heartbeat,
+   hand off and release it as before, with old or new tools) until you release it or it expires; new tools never
+   claim or reserve over it.
+   Run the lease tools only as `python3 tools/lease.py ...` from your own, up-to-date checkout - never a copy of
+   `tools/` kept elsewhere with `KF_ROOT` pointing at a checkout. Fences are never taken over (LC-D76a r3): an old tool's
+   write over a fence is refused before it is pushed (`GATE_FAILED ... LEASE_UNREGISTERED ... REFUSED-fence-of-
+   MIGRATED-TO-atlas-leases`, prepush `LEASE_FENCE_OVERWRITE`), and one that reached the branch anyway counts for
+   nothing (`LEASE_FENCE_VOID`; `python3 tools/lease.py migrate` puts the fence back).
    A lost race prints `LEASE_HELD`: ask `next` again. Never work on a unit you do not hold. `next` never offers a unit
    whose lease is DONE; one released `--done` without its result is re-issued as `<UNIT>-REDO2`.
 2. **Work** exactly as the brief says. Heartbeat before the TTL ends (`lease.py heartbeat <UNIT> --worker ... --token N`; at most 360 min).
 3. **Share work in progress**: write it under `wip/<batch>/r<N>/` with `HANDOFF.json` (do not commit it yourself), or keep big payloads in your Drive
    folder with receipts named in `HANDOFF.json`; then `lease.py handoff <UNIT> ... --path wip/<batch>/r<N>`. Do this at
    least hourly and before you stop. Nothing lives only in a private scratch directory. `handoff` commits and pushes the
-   `wip/` files itself (unpushed commits of only those files are folded in; reviews go through `sync_push.sh`); if it
+   `wip/` files to the branch itself, then the lease to the lease ref (unpushed commits of only those files are folded in; reviews go through `sync_push.sh`); if it
    fails (no network, lost race) your files stay untouched: retry.
 4. **Check and push**: `KF_WORKER=Claude-<handle> tools/sync_push.sh` (runs `tools/prepush.sh`; no `PREPUSH_OK`, no push).
-   LC-D74: the first round runs the full prepush (minutes); after a lost race whose incoming commits touch only leases,
-   wip, derived files or other workers' entries, the next round runs only the fast checks (seconds). It retries up to
+   LC-D76: the checks and tests run in parallel; a peer's lease change no longer touches the branch at all (LC-D76a),
+   and derived files are rebuilt after the rebase, before the tests and the push. Tests are skipped only when a full
+   run already passed on exactly the same checkout, refs and environment (LC-D76 r4); any change, including a fetch
+   after a lost race, is a full run. It retries up to
    12 rounds with jittered backoff and never leaves derived files dirty or a rebase unmerged. Your lease heartbeat
-   works while it waits (`lease.py heartbeat` pushes from a temporary worktree).
+   works while it waits (it pushes to the lease ref).
 5. **Release**: `lease.py release <UNIT> --worker ... --token N --done --note "<files + sha256>"`. If you must stop early,
    hand off and release without `--done`; the next worker resumes from your hand-off. An expired lease is taken over
    automatically by the next eligible worker.
@@ -68,9 +88,15 @@ Then, in order:
 - **Owner decisions are recorded only live**, by the Claude session the owner is talking to. Never record one, never
   decide for the owner; send `DECISION_NEEDED` and do other work. Scope, denominators, counting rules, new authority
   categories, anything on `main` or production, deleting or overwriting a receipt: owner only (PROTOCOL 7).
-- **Ledger numbers**: never "highest + 1" by hand. Hold `SEQ-CL` (`lease.py claim SEQ-CL`) and use
-  `tools/ledger_seq.py next CL`. `sync_push.sh` renumbers your unpushed ledger if another recorder still won the race.
-  Release `SEQ-CL` **without** `--done` after your push: it is a mutex, never DONE (`lease.py` ignores `--done` on it).
+- **Batch recording (LC-D76a, owner 2026-12-29)**: one ledger may record up to 10 independently reviewed batches,
+  lean (G*/IL*) and ingest (IG*): `work_queue.py next --record-batch 10` and `runbooks/templates/lean-record-batch.txt`.
+  Each batch stays at most 2 labels with its own author and reviewer(s); you, the recorder, are independent of every
+  author, reviewer and repairer of every batch; one bad batch fails the whole ledger (`LC_D76_LEDGER_REFUSED`).
+- **Ledger numbers**: never "highest + 1" by hand. `python3 tools/ledger_seq.py reserve CL --worker ... --session ...`
+  (LC-D76) takes the next number in one push and leaves `SEQ-CL` released in the same commit, so no recorder holds it
+  across its prepush or push. `sync_push.sh` renumbers your unpushed ledger if another recorder still won the race.
+  If you ever hold `SEQ-CL` the old way (`lease.py claim SEQ-CL` + `ledger_seq.py next CL`), release it **without**
+  `--done` right after choosing the number: it is a mutex, never DONE (`lease.py` ignores `--done` on it).
 - **Git**: never force-push, never rewrite pushed history, never edit a peer's registry entry, lease, files or Drive
   folder. `worker.py` changes only the entry of `KF_WORKER`; prepush and CI refuse a commit that changes another
   worker's entry unless signed by it or citing a recorded owner decision (`WORKER_PEER_EDIT_COMMIT`). Names and

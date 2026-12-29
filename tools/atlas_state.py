@@ -27,7 +27,7 @@ Ledger kinds, told apart by their "schema" field:
   paired names (LC-D68b)         a register name counts in v2 when breadth-admitted (old rule), else when its code is in
       leanCertifiedIds, else in aliasCoveredIds; pairedNamesCoveredBy shows which rule counted it. Each name counts once.
 """
-import glob, hashlib, json, os, re, sys
+import copy, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -150,15 +150,28 @@ LC_D69_SCOPE = ("scope", "CL-DEPTH-REOPEN-D69-r1.json")
 LC_D69_SCOPE_SHA256 = "f0f7f68cfea9b1f5c62115638a0f4fab0f7d0a7281fe7d711c329e6d6feda9ad"
 
 
+_SCOPE_MEMO = {}  # LC-D76: pinned files read once per replay (filled only while replay() runs; cleared before and after)
+
+
 def _pinned_scope(path, want):
+    fp = P(*path)
+    mk = None
+    if _SCOPE_MEMO.get("on"):
+        # LC-D76 r3: one replay reads each pinned file ONCE (a snapshot), keyed by path and pin only. It used to be keyed by
+        # a stat signature (size, mtime_ns, inode), which cannot see a same-size rewrite with the mtime put back; the
+        # replay cache re-hashes every input after the replay and keeps nothing if any of them changed meanwhile.
+        mk = (fp, want)
+        if mk in _SCOPE_MEMO:
+            return _SCOPE_MEMO[mk]
     try:
-        with open(P(*path), "rb") as f:
+        with open(fp, "rb") as f:
             raw = f.read()
     except OSError:
         return None
-    if sha(raw) != want:
-        return None
-    return json.loads(raw)
+    out = json.loads(raw) if sha(raw) == want else None
+    if mk is not None:
+        _SCOPE_MEMO[mk] = out
+    return out
 
 
 def lc_d68_scope():
@@ -379,11 +392,8 @@ def role_sessions(d):
                 out.append((sc, "reviewer", rv["session"]))
             if isinstance(rec, str) and any(o[0] == sc for o in out):
                 out.append((sc, "recorder", rec))
-    for k in ("aliasCovered", "globalAliasCovered"):
-        b = d.get(k)
-        if not isinstance(b, dict):
-            continue
-        sc = k
+    blocks = [("aliasCovered", d["aliasCovered"])] if isinstance(d.get("aliasCovered"), dict) else []
+    for sc, b in blocks + galias_blocks(d):  # LC-D76a: each ingest batch of a batch ledger is its own scope
         au = b.get("mapAuthorSession")
         if not isinstance(au, str) and isinstance(b.get("mapFile"), str):
             _r, m = load_json(os.path.realpath(P(b["mapFile"])))
@@ -428,6 +438,115 @@ def lc_d74_errors(fname, d, reg):
                     errs.append(f"LC_D74_SAME_WORKER {fname}: {sc} {ra} {sa} and {rb} {sb} are one worker ({why}); "
                                 "LC-D74: independent roles need different session roots and different registered workers")
     return errs
+
+
+# LC-D76a (owner, live 2026-12-29 America/Port_of_Spain, in the coordinator session): batch recording. One ledger may
+# record up to LC_D76_MAX_BATCHES independently reviewed batches - lean (G*/IL*: leanCertified entries, each naming its
+# authorBatch) and ingest (IG*: globalAliasCoveredBatches, a list of globalAliasCovered-shaped blocks whose mapFile is a
+# reviewed ingest record). Each batch is at most 2 labels and keeps its own author and reviewer(s); the recorder is
+# independent (LC-D74 worker identity) of every author, reviewer and repairer of every batch (role_sessions gives each
+# batch its own scope, each including the recorder); every batch is validated on its own, and a ledger with any batch
+# error records nothing at all (LC_D76_LEDGER_REFUSED; _replay rolls the whole ledger back).
+LC_D76_FROM = "2026-12-29T10:06:00Z"   # upper bound of the owner's live LC-D76 ruling (06:06 America/Port_of_Spain)
+LC_D76_DECISION = ("decisions", "CL-OWNER-DECISION-20261229-D76-r1.json")
+LC_D76_MAX_BATCHES = 10
+GALIAS_BATCHES = "globalAliasCoveredBatches"
+INGEST_MAP_RX = re.compile(r"scope/ingest/(IG\d{3})\.json")
+
+
+def galias_blocks(d):
+    """[(scope, block)] of a ledger's global-alias blocks: globalAliasCovered, then each globalAliasCoveredBatches entry
+    (scope globalAliasCoveredBatches:<IGnnn>, or :<index> for a malformed one)."""
+    out = []
+    if isinstance(d.get("globalAliasCovered"), dict):
+        out.append(("globalAliasCovered", d["globalAliasCovered"]))
+    bs = d.get(GALIAS_BATCHES)
+    for n, blk in enumerate(bs if isinstance(bs, list) else []):
+        if isinstance(blk, dict):
+            m = INGEST_MAP_RX.fullmatch(str(blk.get("mapFile") or ""))
+            out.append((f"{GALIAS_BATCHES}:{m.group(1) if m else n}", blk))
+    return out
+
+
+def ledger_batches(d):
+    """(lean batches, ingest batches) a ledger records: the distinct authorBatch of its leanCertified entries (the
+    top-level batch when none is named), and one per global-alias block (its IG<nnn>, else the block's scope)."""
+    xs = [x for x in d.get("leanCertified") or [] if isinstance(x, dict)]
+    lean = sorted({x["authorBatch"] for x in xs if isinstance(x.get("authorBatch"), str) and x["authorBatch"].strip()})
+    if xs and not lean:
+        lean = [str(d.get("batch") or "?")]
+    ing = []
+    for sc, blk in galias_blocks(d):
+        m = INGEST_MAP_RX.fullmatch(str(blk.get("mapFile") or ""))
+        ing.append(m.group(1) if m else sc)
+    return lean, ing
+
+
+def is_batch_ledger(d):
+    lean, ing = ledger_batches(d)
+    return len(lean) + len(ing) > 1 or GALIAS_BATCHES in d
+
+
+def lc_d76_batch_errors(fname, d):
+    """LC-D76 (tooling) / LC-D76a (owner): the batch-record form. One lean ledger may record several independently
+    reviewed batches, as the lean lane did before the queue (CL-LEAN A259/A260). In that form (entries of more than one
+    batch, or no top-level "batch"), every leanCertified entry names its own authorBatch - the LC-D74 gate reads that
+    batch's hand-offs for its authors and repairers, so an unnamed batch would hide them (LC_D76_BATCH_UNNAMED) - and no
+    batch has more than 2 labels (LC-D20/LC-D69a; LC_D76_BATCH_SIZE). LC-D76a: at most LC_D76_MAX_BATCHES batches, lean
+    and ingest together (LC_D76_BATCH_CAP); globalAliasCoveredBatches (dated from LC-D76a, LC_D76_BEFORE_DECISION) is a
+    list of blocks shaped like globalAliasCovered, each recording one reviewed ingest record scope/ingest/IG<nnn>.json
+    (LC_D76_INGEST_ONLY), each record once per ledger (LC_D76_BATCH_DUPLICATE). A one-batch ledger is unchanged.
+    Independence is judged per batch (lc_d74_errors over role_sessions), so the recorder must be independent of every
+    batch it records."""
+    errs = []
+    lean, ing = ledger_batches(d)
+    if len(lean) + len(ing) > LC_D76_MAX_BATCHES:
+        errs.append(f"LC_D76_BATCH_CAP {fname}: {len(lean) + len(ing)} batches ({len(lean)} lean, {len(ing)} ingest); one ledger "
+                    f"records at most {LC_D76_MAX_BATCHES} (LC-D76a)")
+    if GALIAS_BATCHES in d:
+        bs = d.get(GALIAS_BATCHES)
+        if str(d.get("timestampUtc") or "") < LC_D76_FROM:
+            errs.append(f"LC_D76_BEFORE_DECISION {fname}: {GALIAS_BATCHES} is recorded only from LC-D76a ({LC_D76_FROM})")
+        if not isinstance(bs, list) or not bs or not all(isinstance(x, dict) for x in bs):
+            errs.append(f"LC_D76_BATCH_SHAPE {fname}: {GALIAS_BATCHES} is a non-empty list of globalAliasCovered-shaped blocks")
+        else:
+            seen = set()
+            top = d.get("globalAliasCovered") if isinstance(d.get("globalAliasCovered"), dict) else {}
+            if top.get("mapFile"):
+                seen.add(top.get("mapFile"))
+            for blk in bs:
+                mf = str(blk.get("mapFile") or "")
+                if not INGEST_MAP_RX.fullmatch(mf):
+                    errs.append(f"LC_D76_INGEST_ONLY {fname}: {GALIAS_BATCHES} block {mf or '?'} must name a reviewed ingest record "
+                                "scope/ingest/IG<nnn>.json (LC-D76a)")
+                elif mf in seen:
+                    errs.append(f"LC_D76_BATCH_DUPLICATE {fname}: {mf} recorded twice in one ledger")
+                seen.add(mf)
+    xs = [x for x in d.get("leanCertified") or [] if isinstance(x, dict)]
+    if not xs:
+        return errs
+    named = {x.get("authorBatch") for x in xs if isinstance(x.get("authorBatch"), str) and x.get("authorBatch").strip()}
+    top = d.get("batch") if isinstance(d.get("batch"), str) and d.get("batch").strip() else None
+    if top and named <= {top}:
+        return errs
+    errs += [f"LC_D76_BATCH_UNNAMED {fname}: {x.get('id')} a ledger recording several batches names each entry's authorBatch"
+             for x in xs if not (isinstance(x.get("authorBatch"), str) and x.get("authorBatch").strip())]
+    per = {}
+    for x in xs:
+        if isinstance(x.get("authorBatch"), str):
+            per.setdefault(x["authorBatch"], set()).add(x.get("id"))
+    errs += [f"LC_D76_BATCH_SIZE {fname}: batch {b} has {len(ids)} labels; a batch is at most 2 (LC-D20, LC-D69a)"
+             for b, ids in sorted(per.items()) if len(ids) > 2]
+    return errs
+
+
+def d76_errors(root=None):
+    """LC-D76a: the decision file must exist, be LC-D76 and carry LC-D76a with this cap (LC_D76_DECISION_MISSING)."""
+    _, d = load_json(P(*LC_D76_DECISION) if root is None else os.path.join(root, *LC_D76_DECISION))
+    if not isinstance(d, dict) or d.get("alias") != "LC-D76" or "LC-D76a" not in (d.get("decisions") or {}) \
+            or d.get("maxBatchesPerLedger") != LC_D76_MAX_BATCHES:
+        return [f"LC_D76_DECISION_MISSING {'/'.join(LC_D76_DECISION)}: missing, not LC-D76, or without LC-D76a / maxBatchesPerLedger {LC_D76_MAX_BATCHES}"]
+    return []
 
 
 def ledger_sessions(o, key=None, out=None):
@@ -511,8 +630,8 @@ def excluded_errors(fname, d, excl, d69=None):
     ids = [x.get("id") for k in ("admitted", "depthCertified", "leanCertified") for x in (d.get(k) or []) if isinstance(x, dict)]
     ac = d.get("aliasCovered") if isinstance(d.get("aliasCovered"), dict) else {}
     ids += [x.get("onetCode") for x in (ac.get("codes") or []) if isinstance(x, dict)]
-    ga = d.get("globalAliasCovered") if isinstance(d.get("globalAliasCovered"), dict) else {}
-    ids += [x.get("onetCode") for x in (ga.get("labels") or []) if isinstance(x, dict)]  # LC-D69g
+    for _sc, ga in galias_blocks(d):  # LC-D69g; LC-D76a: every block of a batch ledger
+        ids += [x.get("onetCode") for x in (ga.get("labels") or []) if isinstance(x, dict)]
     return [f"EXCLUDED_V1 {fname}: {i} is excluded for v1 ({excl[i].get('followUp')}; LC-D55b/LC-D69c)" for i in ids if isinstance(i, str) and i in excl]
 
 
@@ -964,66 +1083,76 @@ def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, er
     Any block-level error records nothing. galias = {"labels": id -> {onetCode, canonicalLedger, file}, "own": ids}."""
     galias["own"].update(k for k in lean if k.startswith("PW-"))
     b = d.get("globalAliasCovered")
-    if b is None:
-        return
-    if not isinstance(b, dict):
+    if b is not None and not isinstance(b, dict):
         errors.append(f"GALIAS_FIELDS_MISSING {fname}: globalAliasCovered must be an object")
         return
+    blocks = [(fname, b)] if b is not None else []
+    if isinstance(d.get(GALIAS_BATCHES), list):  # LC-D76a: each ingest batch on its own (shape: lc_d76_batch_errors)
+        blocks += [(f"{fname} [{sc.split(':', 1)[1]}]", blk) for sc, blk in galias_blocks(d) if sc != "globalAliasCovered"]
+    for where, blk in blocks:
+        _apply_galias_block(fname, where, d, blk, galias, admitted, lean, depth, baseline_ids, excl, errors)
+
+
+def _apply_galias_block(fname, where, d, b, galias, admitted, lean, depth, baseline_ids, excl, errors):
+    """One global-alias block of ledger fname (where = fname, or fname [IG<nnn>] for a block of a batch ledger)."""
     ing = str(b.get("mapFile") or "").startswith("scope/ingest/")  # LC-D72j: the map is a reviewed ingest record
     if ing:
-        errs, entries = ingest_map_errors(fname, d, b)
+        errs, entries = ingest_map_errors(where, d, b)
+    elif where != fname:
+        errors.append(f"LC_D76_INGEST_ONLY {where}: a {GALIAS_BATCHES} block records a reviewed ingest record only")
+        return
     else:
         errs, entries = map_block_errors(fname, d, b, "GALIAS", LC_D69_FROM, GALIAS_MAP_SCHEMA, "LC-D69g", "labels", "globalId")
     q = global_queue()
     rvm = str((b.get("review") or {}).get("model") or "") if isinstance(b.get("review"), dict) else ""
     if not errs and (d.get("workerName") != "Claude" or not rvm.startswith("claude-")):
-        errs.append(f"GALIAS_LANE {fname}: global aliases are recorded in the Claude lane: workerName Claude and a claude-* reviewer model")
+        errs.append(f"GALIAS_LANE {where}: global aliases are recorded in the Claude lane: workerName Claude and a claude-* reviewer model")
     if not errs and ing:
         if q is None:
-            errs.append(f"GALIAS_QUEUE_ALTERED {fname}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
+            errs.append(f"GALIAS_QUEUE_ALTERED {where}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
         else:
             ie = {i: v for i, v in ingest_entries().items() if v.get("recordFile") == b["mapFile"]}
             q = dict(q, **{i: v for i, v in ie.items() if i not in q})
     elif not errs:
         _, m = load_json(os.path.realpath(P(b["mapFile"])))
         if q is None:
-            errs.append(f"GALIAS_QUEUE_ALTERED {fname}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
+            errs.append(f"GALIAS_QUEUE_ALTERED {where}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
         elif m.get("queueFile") != "/".join(LC_D69G_QUEUE) or m.get("queueSha256") != LC_D69G_QUEUE_SHA256:
-            errs.append(f"GALIAS_MAP_QUEUE {fname}: the map must name queueFile {'/'.join(LC_D69G_QUEUE)} and its pinned sha256")
+            errs.append(f"GALIAS_MAP_QUEUE {where}: the map must name queueFile {'/'.join(LC_D69G_QUEUE)} and its pinned sha256")
     if errs:
         errors.extend(errs)
         return
     seen, labels = set(), galias["labels"]
     for x in b["labels"]:
         if not isinstance(x, dict) or not all(_str(x.get(k)) for k in ("globalId", "onetCode", "canonicalLedger")):
-            errors.append(f"GALIAS_FIELDS_MISSING {fname}: {str(x)[:60]} needs string globalId, onetCode and canonicalLedger")
+            errors.append(f"GALIAS_FIELDS_MISSING {where}: {str(x)[:60]} needs string globalId, onetCode and canonicalLedger")
             continue
         i, c, cl = x["globalId"], x["onetCode"], x["canonicalLedger"]
         e, ql = entries.get(i), q.get(i)
         certified = cl in (lean.get(c), depth.get(c), admitted.get(c)) or (cl == "BASELINE" and c in baseline_ids)
         if i in seen:
-            errors.append(f"GALIAS_DUPLICATE {fname}: {i} listed twice")
+            errors.append(f"GALIAS_DUPLICATE {where}: {i} listed twice")
         elif ql is None or (ing and ql.get("source") != "ingest"):
-            errors.append(f"GALIAS_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)}"
+            errors.append(f"GALIAS_NOT_QUEUED {where}: {i} is not in {'/'.join(LC_D69G_QUEUE)}"
                           + (f" nor a label of the reviewed record {b['mapFile']}" if ing else ""))
         elif ql.get("needsDossier") is not False:
-            errors.append(f"GALIAS_NEEDS_DOSSIER {fname}: {i} is marked needs-dossier ({ql.get('semanticRelation')}); it is never an alias")
+            errors.append(f"GALIAS_NEEDS_DOSSIER {where}: {i} is marked needs-dossier ({ql.get('semanticRelation')}); it is never an alias")
         elif ql.get("method") != "ALIAS" or ql.get("recordable") is False:
-            errors.append(f"GALIAS_NOT_RECORDABLE {fname}: {i} has method {ql.get('method')} ({str(ql.get('reviewNote') or '')[:80]})")
+            errors.append(f"GALIAS_NOT_RECORDABLE {where}: {i} has method {ql.get('method')} ({str(ql.get('reviewNote') or '')[:80]})")
         elif c not in (ql.get("anchorOnetCodes") or []):
-            errors.append(f"GALIAS_NOT_ANCHOR {fname}: {i} maps to {c}, not its anchor {ql.get('anchorOnetCodes')}")
+            errors.append(f"GALIAS_NOT_ANCHOR {where}: {i} maps to {c}, not its anchor {ql.get('anchorOnetCodes')}")
         elif excl and c in excl:
-            errors.append(f"EXCLUDED_V1 {fname}: {i} maps to {c}, excluded for v1 (LC-D69c)")
+            errors.append(f"EXCLUDED_V1 {where}: {i} maps to {c}, excluded for v1 (LC-D69c)")
         elif e is None:
-            errors.append(f"GALIAS_NOT_IN_MAP {fname}: {i}")
+            errors.append(f"GALIAS_NOT_IN_MAP {where}: {i}")
         elif e.get("onetCode") != c or (not ing and e.get("canonicalLedger") != cl):
-            errors.append(f"GALIAS_CANONICAL_MISMATCH {fname}: {i} map says {e.get('onetCode')} via {e.get('canonicalLedger')}")
+            errors.append(f"GALIAS_CANONICAL_MISMATCH {where}: {i} map says {e.get('onetCode')} via {e.get('canonicalLedger')}")
         elif not certified:
-            errors.append(f"GALIAS_CANONICAL_UNCERTIFIED {fname}: {i} code {c} is not breadth-, lean- or depth-certified by {cl} at this point")
+            errors.append(f"GALIAS_CANONICAL_UNCERTIFIED {where}: {i} code {c} is not breadth-, lean- or depth-certified by {cl} at this point")
         elif i in galias["own"]:
-            errors.append(f"GALIAS_ALREADY_CERTIFIED {fname}: {i} has its own lean dossier")
+            errors.append(f"GALIAS_ALREADY_CERTIFIED {where}: {i} has its own lean dossier")
         elif i in labels and galias_holds(labels[i], admitted, lean, depth, baseline_ids):
-            errors.append(f"GALIAS_DOUBLE {fname}: {i} already alias-covered in {labels[i]['file']}")
+            errors.append(f"GALIAS_DOUBLE {where}: {i} already alias-covered in {labels[i]['file']}")
         else:
             labels[i] = {"onetCode": c, "canonicalLedger": cl, "file": fname}
         seen.add(i)
@@ -1108,7 +1237,169 @@ def galias_holding(galias, admitted, lean, depth, baseline_ids, excl):
                   if galias_holds(a, admitted, lean, depth, baseline_ids) and i not in own and a["onetCode"] not in (excl or {}))
 
 
-def replay(man, alias=None, galias=None):
+# LC-D76 (throughput, tooling only: no counting rule changes): incremental replay. The replay state after the first k
+# MANIFEST entries is cached on disk, keyed by a hash chain over (a) the bytes of every file the replay can read
+# besides the ledgers - tools/, scope/ (pinned scopes and ingest records), decisions/, reviews/, wip/, config/workers/,
+# research/, schemas/ -, (b) this module's constants, the pinned prefix positions and the manifest's baseline,
+# denominators and ratified readmissions, and (c) for each of the k entries its file name, manifest sha256, the sha256
+# of the file as it is NOW on disk (a ledger whose bytes differ from the manifest ends the cacheable prefix, so the
+# replay itself reports HASH_MISMATCH) and the bytes of any mapFile it names. Only the ledgers after the longest cached
+# prefix are replayed. Any change to any of those inputs is a different key, so a cached result can never stand in for
+# a replay of different inputs; a corrupt or foreign cache file is ignored (full replay). Only the command line
+# (python3 tools/atlas_state.py [--check], a fresh process running this file's own functions) uses the cache: a caller
+# that imports this module (tools/atlas_progress.py patches apply_galias; tests patch functions) always gets a full
+# replay. KF_REPLAY_CACHE=0 turns it off; KF_REPLAY_CACHE=<dir> moves it (default $TMPDIR/kf-replay-cache-<uid>, shared
+# by every sandbox copy of the branch: the key is content, never a path).
+REPLAY_CACHE_VERSION = 1
+REPLAY_INPUT_ROOTS = ("tools", "scope", "decisions", "reviews", "wip", os.path.join("config", "workers"), "research", "schemas")
+REPLAY_CACHE_KEEP = 256
+_REPLAY_STATS = {"hit": 0, "miss": 0, "replayed": 0, "prefix": 0}
+
+
+def _replay_cache_dir():
+    v = os.environ.get("KF_REPLAY_CACHE", "")
+    if v == "0":
+        return None
+    if v and v != "1":
+        return v
+    import tempfile
+    return os.path.join(tempfile.gettempdir(), f"kf-replay-cache-{os.getuid() if hasattr(os, 'getuid') else 0}")
+
+
+def _stable(v):
+    """A process-independent repr (sets are sorted: their order depends on PYTHONHASHSEED)."""
+    if isinstance(v, (set, frozenset)):
+        return "{" + ",".join(sorted(_stable(x) for x in v)) + "}"
+    if isinstance(v, (list, tuple)):
+        return "[" + ",".join(_stable(x) for x in v) + "]"
+    if isinstance(v, dict):
+        return "{" + ",".join(f"{_stable(k)}:{_stable(x)}" for k, x in v.items()) + "}"
+    return repr(v)
+
+
+def _constants_digest():
+    """sha256 over this module's constants (every public non-callable global but ROOT, which is a path, not content)."""
+    h = hashlib.sha256()
+    for k, v in sorted(vars(sys.modules[__name__]).items()):
+        if k.startswith("_") or k == "ROOT" or callable(v) or type(v).__name__ == "module":
+            continue
+        h.update(f"{k}={_stable(v)}\n".encode())
+    return h.hexdigest()
+
+
+def _replay_inputs_digest():
+    """sha256 over (path, sha256 of bytes) of every file under REPLAY_INPUT_ROOTS (sorted walk, __pycache__ skipped)."""
+    h = hashlib.sha256()
+    cut = len(os.path.join(ROOT, ""))
+    for r in REPLAY_INPUT_ROOTS:
+        base = P(r)
+        seen = set()
+        # LC-D76 r3: symlinked directories are followed (open() follows them, so the replay reads through them; a
+        # sandbox may link parts of the branch), each real directory once
+        for dp, dn, fn in os.walk(base, followlinks=True):
+            real = os.path.realpath(dp)
+            if real in seen:
+                dn[:] = []
+                continue
+            seen.add(real)
+            dn[:] = sorted(x for x in dn if x != "__pycache__")
+            for f in sorted(fn):
+                fp = os.path.join(dp, f)
+                try:
+                    with open(fp, "rb") as fh:
+                        b = fh.read()
+                except OSError:
+                    b = b"\0UNREADABLE"
+                h.update(f"{fp[cut:]}\0{len(b)}\0".encode())
+                h.update(b)
+    return h.hexdigest()
+
+
+def _map_bytes_digest(d):
+    h = hashlib.sha256()
+    for k in ("aliasCovered", "globalAliasCovered"):
+        b = d.get(k) if isinstance(d, dict) else None
+        if isinstance(b, dict) and isinstance(b.get("mapFile"), str):
+            try:
+                with open(os.path.realpath(P(b["mapFile"])), "rb") as fh:
+                    h.update(k.encode() + b"\0" + hashlib.sha256(fh.read()).digest())
+            except (OSError, ValueError):
+                h.update(k.encode() + b"\0MISSING")
+    return h.hexdigest()
+
+
+def _replay_chain(man, head):
+    """[key after 0 entries, after 1, ...] up to the first entry whose file is missing or differs from its manifest
+    sha256 (the replay must report that one itself)."""
+    keys = [head]
+    for ent in man["order"]:
+        try:
+            with open(P("ledgers", ent["file"]), "rb") as fh:
+                raw = fh.read()
+        except (OSError, TypeError, KeyError):
+            break
+        if sha(raw) != ent.get("sha256"):
+            break
+        try:  # only a ledger that names a mapFile can depend on one (a cheap byte test before parsing)
+            md = _map_bytes_digest(json.loads(raw)) if b'"mapFile"' in raw else ""
+        except ValueError:
+            break
+        keys.append(sha(f"{keys[-1]}|{ent['file']}|{ent['sha256']}|{ent.get('duplicateOf')}|{md}".encode()))
+    return keys
+
+
+def _replay_cache_load(cdir, keys):
+    import pickle
+    for k in range(len(keys) - 1, 0, -1):
+        fp = os.path.join(cdir, keys[k] + ".pkl")
+        if not os.path.exists(fp):
+            continue
+        try:
+            with open(fp, "rb") as fh:
+                blob = fh.read()
+            digest, body = blob[:64].decode(), blob[64:]
+            if digest != sha(body):
+                continue
+            snap = pickle.loads(body)
+            if snap.get("key") != keys[k] or snap.get("k") != k or snap.get("version") != REPLAY_CACHE_VERSION:
+                continue
+            os.utime(fp)
+            return k, snap
+        except Exception:  # noqa: BLE001  (a corrupt or foreign cache file is ignored: full replay)
+            continue
+    return 0, None
+
+
+def _replay_cache_save(cdir, key, k, snap):
+    import pickle
+    try:
+        os.makedirs(cdir, mode=0o700, exist_ok=True)
+        body = pickle.dumps(dict(snap, key=key, k=k, version=REPLAY_CACHE_VERSION), protocol=pickle.HIGHEST_PROTOCOL)
+        tmp = os.path.join(cdir, f".{key}.{os.getpid()}.tmp")
+        with open(tmp, "wb") as fh:
+            fh.write(sha(body).encode() + body)
+        os.replace(tmp, os.path.join(cdir, key + ".pkl"))
+        files = sorted((e for e in os.scandir(cdir) if e.name.endswith(".pkl")), key=lambda e: e.stat().st_mtime)
+        for e in files[:-REPLAY_CACHE_KEEP]:
+            try:
+                os.remove(e.path)
+            except OSError:
+                pass
+    except OSError:
+        pass
+
+
+def replay(man, alias=None, galias=None, cache=False):
+    """cache=True only from main() (LC-D76): see REPLAY_CACHE_VERSION."""
+    _SCOPE_MEMO.clear()
+    _SCOPE_MEMO["on"] = True
+    try:
+        return _replay(man, alias, galias, cache)
+    finally:
+        _SCOPE_MEMO.clear()
+
+
+def _replay(man, alias=None, galias=None, cache=False):
     _INGEST_CACHE.clear()  # LC-D72j: ingest records are read afresh for every replay
     alias = {"codes": {}, "own": set()} if alias is None else alias  # LC-D66a, filled in place (see apply_alias)
     galias = {"labels": {}, "own": set()} if galias is None else galias  # LC-D69g, filled in place (see apply_galias)
@@ -1134,13 +1425,39 @@ def replay(man, alias=None, galias=None):
     npre73 = d74_prefix(man["order"], errors)  # LC-D74
     reg72 = d72_registry() if len(man["order"]) > min(npre72, npre73) else (None, None)
     seen_seq = {}
+    # LC-D76 incremental replay (see REPLAY_CACHE_VERSION above): resume after the longest cached prefix
+    cdir = _replay_cache_dir() if cache else None
+    keys, start = [], 0
+    if cdir:
+        head_errors = list(errors)
+        head = sha(json.dumps([REPLAY_CACHE_VERSION, _replay_inputs_digest(), _constants_digest(), npre, npre72, npre73,
+                               base, man.get("denominators"), man.get("ratifiedReadmissions"), head_errors,
+                               sys.version_info[:2]], sort_keys=True, default=str).encode())
+        keys = _replay_chain(man, head)
+        start, snap = _replay_cache_load(cdir, keys)
+        if snap:
+            (admitted, history, errors, warnings, lean, lean_sha, depth, cert, frozen, reversed_ever, count, seen_seq) = (
+                snap[x] for x in ("admitted", "history", "errors", "warnings", "lean", "lean_sha", "depth", "cert", "frozen",
+                                  "reversed_ever", "count", "seen_seq"))
+            alias.clear()
+            alias.update(snap["alias"])
+            galias.clear()
+            galias.update(snap["galias"])
+        _REPLAY_STATS["hit" if snap else "miss"] += 1
+        _REPLAY_STATS["prefix"], _REPLAY_STATS["replayed"] = start, len(man["order"]) - start
     for i, ent in enumerate(man["order"]):
+        if i < start:
+            continue
         raw = open(P("ledgers", ent["file"]), "rb").read()
         got = sha(raw)
         if got != ent["sha256"]:
             errors.append(f"HASH_MISMATCH {ent['file']} manifest={ent['sha256'][:12]} file={got[:12]}")
             continue
         d = json.loads(raw)
+        batch76 = i >= npre73 and d.get("schema") != FREEZE_SCHEMA and not ent.get("duplicateOf") and is_batch_ledger(d)
+        if batch76:  # LC-D76a: a batch ledger is all or nothing (rolled back below if any of its batches fails)
+            nerr76 = len(errors)
+            snap76 = copy.deepcopy((admitted, lean, lean_sha, depth, cert, frozen, reversed_ever, alias, galias))
         post = i >= npre
         d69 = is_d69(d, post)
         errors.extend(position_errors(ent["file"], d, post))
@@ -1148,6 +1465,7 @@ def replay(man, alias=None, galias=None):
             errors.extend(lc_d72_errors(ent["file"], d, seen_seq, reg72))
         if i >= npre73:
             errors.extend(lc_d74_errors(ent["file"], d, reg72))
+            errors.extend(lc_d76_batch_errors(ent["file"], d))  # LC-D76 batch-record form
         m72 = LEDGER_SEQ_RX.match(ent["file"])
         if m72:
             seen_seq.setdefault((m72.group(1), int(m72.group(2))), ent["file"])
@@ -1274,11 +1592,40 @@ def replay(man, alias=None, galias=None):
             declared = d["after"].get("combined")
         if declared is not None and declared != count:
             errors.append(f"COUNT_DISAGREES {ent['file']}: ledger says {declared}, replay says {count}")
+        if batch76 and any(ent["file"] in e for e in errors[nerr76:]):
+            bad = sorted({e.split(" ", 1)[0] for e in errors[nerr76:] if ent["file"] in e})
+            admitted, lean, lean_sha, depth, cert, frozen, reversed_ever, a76, g76 = snap76
+            alias.clear()
+            alias.update(a76)
+            galias.clear()
+            galias.update(g76)
+            count = base["combined"] + len(admitted)
+            errors.append(f"LC_D76_LEDGER_REFUSED {ent['file']}: a batch failed ({', '.join(bad[:6])}); one bad batch fails the "
+                          "whole ledger, so nothing in it is recorded (LC-D76a)")
+            adm, rev, lifted = [], [], []
         h = {"file": ent["file"], "before": before, "after": count, "admitted": len(adm),
              "reversed": len(rev), "declaredAfter": declared, "admittedIds": adm}
         if lifted:
             h["depthFreezeLifted"] = sorted(lifted)
         history.append(h)
+    if os.environ.get("KF_REPLAY_STATS"):  # profiling aid: one line per replay (cache hit/miss, ledgers replayed)
+        try:
+            with open(os.environ["KF_REPLAY_STATS"], "a") as fh:
+                fh.write(f"{'hit' if start else ('miss' if cdir else 'off')} prefix={start} replayed={len(man['order']) - start} root={ROOT}\n")
+        except OSError:
+            pass
+    if cdir and len(keys) - 1 > start:
+        k = len(keys) - 1  # the cacheable prefix (all of it unless a ledger's bytes differ from the manifest)
+        # LC-D76 r3: saved only if every input still hashes to the key it was replayed under (an input rewritten while
+        # the replay ran would otherwise store this result under the key of inputs it was not computed from)
+        if k == len(man["order"]) and _replay_chain(man, sha(json.dumps([REPLAY_CACHE_VERSION, _replay_inputs_digest(), _constants_digest(),
+                                                                       npre, npre72, npre73, base, man.get("denominators"),
+                                                                       man.get("ratifiedReadmissions"), head_errors, sys.version_info[:2]],
+                                                                      sort_keys=True, default=str).encode())) == keys:
+            _replay_cache_save(cdir, keys[k], k, {
+                "admitted": admitted, "history": history, "errors": errors, "warnings": warnings, "lean": lean,
+                "lean_sha": lean_sha, "depth": depth, "cert": cert, "frozen": frozen, "reversed_ever": reversed_ever,
+                "count": count, "seen_seq": seen_seq, "alias": alias, "galias": galias})
     return admitted, count, history, errors, warnings, depth, frozen, lean
 
 
@@ -1370,12 +1717,13 @@ def paired(admitted, lean=(), aliased=()):
     return len(reg), cov, by
 
 
-def build():
+def build(cache=False):
     man = load_manifest()
     alias = {"codes": {}, "own": set()}
     galias = {"labels": {}, "own": set()}
-    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias, galias)
+    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias, galias, cache=cache)
     errors = errors + d75_errors()  # LC-D75a: the decision file names exactly the owner-ruled label
+    errors = errors + d76_errors()  # LC-D76a: the batch-record decision and its cap
     aliased = alias_holding(alias, lean, depth)
     n_pairs, cov, cov_by = paired(admitted, lean, aliased)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
@@ -1458,7 +1806,7 @@ def ingest_summary(galiased, lean):
 
 
 def main():
-    state = build()
+    state = build(cache=__name__ == "__main__")
     out = json.dumps(state, indent=1, ensure_ascii=False) + "\n"
     path = P("state", "ATLAS-STATE.json")
     for e in state["checks"]["errors"]:

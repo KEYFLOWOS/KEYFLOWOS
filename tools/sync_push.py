@@ -16,39 +16,44 @@ pull refused. Each round now:
      (a hand edit outside those blocks is a real change and is kept).
   3. Rebase onto origin. A ledger conflict is a lost recording race (tools/ledger_seq.py resolve-rebase renumbers your
      unpushed ledger); a lease conflict or any other real conflict aborts the rebase (nothing is left unmerged) and stops.
-  4. tools/prepush.sh with KF_PREPUSH_CACHE=1: it always regenerates; it runs the FULL check list unless a full run
-     already passed on exactly the same tree of non-fast files (cache in .git/, see cache_key), in which case it runs
-     the fast checks only (every tools/ check, which replays every ledger and record, plus the tests that read live
-     branch state). Fast files = derived files, leases/, wip/ and OTHER workers' config/workers/<name>.json. So after a
-     lost race whose incoming commits touch only those, the next round takes seconds; any change to tools/, tests/,
-     ledgers/, scope/, decisions/, reviews/, research/, runbooks/, your own registry entry or any other file forces a
-     full prepush.
+  4. tools/prepush.sh with KF_PREPUSH_CACHE=1: it always regenerates and always runs every tools/ check (which replays
+     every ledger and record). The test files are skipped only on the whole-run fast path (LC-D76 r4, cache_key): a
+     full run of every test file already PASSED, less than KF_PREPUSH_FAST_TTL seconds ago (1800), on exactly the same
+     key = the sha256 of EVERY file in the working tree (tracked, untracked and ignored, derived files included), HEAD,
+     every ref (atlas-coordination, origin/atlas-coordination, atlas-leases, origin/*, ...), the index and the git
+     config, and the environment. Any difference is a full run of every test file; nothing is skipped in part. So after
+     a lost race (the fetch moves origin/atlas-coordination) the next round is always a full run.
   5. Commit the regenerated files (one "Regenerate derived constitution files" commit at the tip) and push. A lost push
      sleeps a jittered exponential backoff and starts the next round (which drops that commit again).
 Never force-pushes, never rewrites pushed history, never creates or pushes a merge commit (unpushed merges stop it:
 SYNC_PUSH_MERGE_COMMIT; linearise them first), and never destroys an uncommitted edit: every round (and again after
 prepush) it stops with SYNC_PUSH_DIRTY if a tracked file other than a derived one has uncommitted changes, and it
 moves HEAD with git reset --keep, which refuses rather than overwrite (LC-D74 r2); a commit made while prepush ran
-stops it too (SYNC_PUSH_HEAD_MOVED, LC-D74 r3: never pushed unchecked). Lease heartbeats work while your commit waits (tools/lease.py
-heartbeat commits from a temporary worktree).
+stops it too (SYNC_PUSH_HEAD_MOVED, LC-D74 r3: never pushed unchecked). LC-D76a: leases live on refs/heads/atlas-leases
+(tools/lease.py), so lease heartbeats, releases and reservations never move atlas-coordination and never make a push
+lose (only a unit's first claim after the cutover adds its one-off fence in leases/, a fast path: LC-D76a r2);
+derived files are rebuilt after the rebase and before the tests and the push (prepush), so a peer's regenerate-only
+commit never conflicts. LC-D76 r4: the per-test cache (r1-r3) is gone - it could not see what untraced children (git,
+grep, python -I) read; only the whole-run fast path above is left, which needs no tracing.
 
 usage
   tools/sync_push.sh                         (KF_WORKER=<your worker name>)
-  python3 tools/sync_push.py cache-key       the prepush cache key of the working tree
-  python3 tools/sync_push.py cache-match     exit 0 when a full prepush already passed on this key
-  python3 tools/sync_push.py cache-save KEY  record a passing full prepush (tools/prepush.sh does this)
-  python3 tools/sync_push.py run-parallel [-j N] -- FILE...   run python files in parallel (prepush's test files)
+  python3 tools/sync_push.py cache-key       the whole-run fast-path key of the checkout (see cache_key)
+  python3 tools/sync_push.py cache-match     exit 0 when a full run already passed on this key within the TTL
+  python3 tools/sync_push.py cache-save KEY  record a passing full run, only if the key is still KEY
+  python3 tools/sync_push.py run-parallel [-j N] -- FILE...   run python files in parallel
+  python3 tools/sync_push.py run-tests [-j N] -- FILE...      prepush's test files in parallel (at most nproc); with
+        KF_PREPUSH_CACHE=1 all of them are skipped when a full run of the same files passed on the same key (fast path)
 Env: KF_BRANCH (atlas-coordination), KF_SYNC_ROUNDS (12), KF_SYNC_BACKOFF (base seconds, 3), KF_SYNC_BACKOFF_MAX (60),
 KF_PREPUSH (prepush command, tests), KF_WORKER."""
-import concurrent.futures, hashlib, json, os, random, re, subprocess, sys, time
+import concurrent.futures, hashlib, json, os, random, re, stat, subprocess, sys, threading, time
 
 ROOT = os.environ.get("KF_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PURE_DERIVED = ("state", "config/WORKERS.json", "constitution/INGESTION-STATE.json", "constitution/RULES-LEDGER.jsonl",
                 "constitution/POLICY-PACK.json", "constitution/ONTOLOGY.json", "constitution/MECHANISM-MAP.json")
 LEDGER = "config/DOSSIER-BOTTLENECK-LEDGER.json"
 CHAPTERS = "constitution/chapters/"
-FAST_ROOTS = ("leases/", "wip/")
-CACHE = "kf-prepush-cache.json"
+CACHE = "kf-prepush-fast.json"    # LC-D76 r4 (a new name: entries of the old key, which skipped files, are never read)
 CACHE_KEEP = 32
 REGEN_MSG = "Regenerate derived constitution files"
 LIVE_RX = re.compile(r"<!-- LC-LIVE:BEGIN:([A-Z0-9-]+) -->.*?<!-- LC-LIVE:END:\1 -->", re.S)
@@ -95,44 +100,161 @@ def show(ref, p, root=None):
     return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
 
 
-def is_fast_path(p, me):
-    """A path whose change alone never needs the full prepush (see the module doc, step 4)."""
-    if is_pure(p) or p.startswith(FAST_ROOTS):
-        return True
-    m = re.fullmatch(r"config/workers/([^/]+)\.json", p)
-    return bool(m and me and m.group(1) != me)
+# --------------------------------------------------------------------------------------------- content of the checkout (LC-D76 r3)
+#
+# Review r2 TEST_CACHE_STALE_INDEX: the cache keys used to take each file's id from `git add -A` on a copy of the index,
+# i.e. from git's stat cache: git re-hashes a file only when its stat (size, mtime, ctime, inode at second resolution)
+# differs from the index entry and the entry is not "racily clean" (mtime >= the index file's own mtime). The copy got a
+# new mtime, so a file rewritten with the same size in the same second as its entry kept its OLD blob id: a false cached
+# PASS, and spurious TEST_CACHE_NOT_SAVED (a test_perf_d76 flake). Copying the index with its mtime (copy2) narrows that
+# to what git itself trusts, but a stat signature is still not the content (core.trustctime=false plus an mtime put back
+# by cp -p, rsync -t, tar or os.utime fools it deterministically). Every key that decides a cached PASS is therefore
+# taken over the bytes: git only LISTS the paths (ls-files reads no content and vouches for none), and each file is
+# hashed with sha256 as it is now. 150 MB / 9000 files take ~0.3 s.
 
-
-# --------------------------------------------------------------------------------------------- prepush cache
-
-def cache_key(root=None, me=None):
-    """sha256 over (path, content id) of every file in the working tree (tracked and untracked, .gitignore honoured)
-    except the fast paths; the partially derived files enter by their non-derived part only."""
-    root = root or ROOT
-    me = os.environ.get("KF_WORKER") if me is None else me
-    gd = git("rev-parse", "--absolute-git-dir", root=root).stdout.strip()
-    tmp = os.path.join(gd, f"kf-key-index-{os.getpid()}")
+def _file_digest(fp):
+    """sha256 content id of one path (None when it does not exist): 'x:' + sha256 for an executable file, 'l:' + sha256 of
+    the target for a symlink, 'd:' + a digest of every file under a directory (a nested repository), and a never-matching
+    id for a file that cannot be read (it can never stand in for a cached PASS)."""
     try:
-        if os.path.exists(os.path.join(gd, "index")):
-            with open(os.path.join(gd, "index"), "rb") as s, open(tmp, "wb") as d:
-                d.write(s.read())
-        env = dict(os.environ, GIT_INDEX_FILE=tmp)
-        git("add", "-A", "--", ".", root=root, env=env)
-        rows = git("ls-files", "-s", root=root, env=env).stdout.splitlines()
-    finally:
-        if os.path.exists(tmp):
-            os.remove(tmp)
+        st = os.lstat(fp)
+    except FileNotFoundError:
+        return None
+    except OSError:
+        return "unreadable:" + os.urandom(16).hex()
+    if stat.S_ISLNK(st.st_mode):
+        return "l:" + hashlib.sha256(os.fsencode(os.readlink(fp))).hexdigest()
+    if stat.S_ISDIR(st.st_mode):
+        return "d:" + path_digest(fp)
     h = hashlib.sha256()
-    for meta, p in sorted((ln.split("\t", 1) for ln in rows), key=lambda r: r[1]):
-        if is_fast_path(p, me):
+    try:
+        with open(fp, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+    except OSError:
+        return "unreadable:" + os.urandom(16).hex()
+    return ("x:" if st.st_mode & 0o111 else "") + h.hexdigest()
+
+
+def path_digest(fp):
+    """sha256 over every file under fp (or fp itself), by relative path and content, ignoring nothing (symlinked
+    directories are followed once; a cycle is cut). ABSENT when fp does not exist."""
+    if not os.path.lexists(fp):
+        return "ABSENT"
+    if not os.path.isdir(fp):
+        return hashlib.sha256(f"F {_file_digest(fp)}\n".encode()).hexdigest()
+    h, seen = hashlib.sha256(), set()
+    for dp, dn, fn in os.walk(fp, followlinks=True):
+        real = os.path.realpath(dp)
+        if real in seen:
+            dn[:] = []
             continue
-        if is_partial(p):
-            with open(os.path.join(root, p), encoding="utf-8", errors="replace") as f:
-                cid = hashlib.sha256(normalized(p, f.read()).encode()).hexdigest()
-        else:
-            cid = meta.split()[1]
+        seen.add(real)
+        dn.sort()
+        rel = os.path.relpath(dp, fp)
+        for n in sorted(fn):
+            h.update(f"{rel}/{n}\t{_file_digest(os.path.join(dp, n))}\n".encode())
+        for n in dn:
+            if os.path.islink(os.path.join(dp, n)):
+                h.update(f"{rel}/{n}\tl:{os.readlink(os.path.join(dp, n))}\n".encode())
+    return h.hexdigest()
+
+
+def content_rows(root=None, ignored=True):
+    """[(path, content id)] of every file in the working tree, sorted by path: tracked, untracked and (LC-D76 r4, by
+    default) ignored ones too - a test or a check can read a file .gitignore leaves out -, everything but .git/ itself
+    and compiled python. With ignored=False the committed .gitignore files are honoured. git lists the paths; the ids
+    are sha256 of the bytes (_file_digest), never git's stat cache. A tracked file deleted from the working tree is not
+    in the tree (and so changes the key)."""
+    root = root or ROOT
+    excl = [] if ignored else ["--exclude-per-directory=.gitignore"]
+    r = subprocess.run(["git", "-c", "core.excludesFile=" + os.devnull, "ls-files", "-z", "--cached", "--others", *excl],
+                       cwd=root, capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"git ls-files: {r.stderr.decode('utf-8', 'replace').strip()[:400]}")
+    paths = sorted({os.fsdecode(p).rstrip("/") for p in r.stdout.split(b"\0") if p})
+    # compiled python (__pycache__/, *.pyc) is a by-product of the source (which is in the key), rewritten by any import
+    # whose source mtime differs (a fresh checkout): never an input. A tracked tools/__pycache__/*.pyc used to change the
+    # key during the very first prepush of each clone (never saved, every run full). No .pyc is tracked (test_lc_d76).
+    paths = [p for p in paths if "__pycache__/" not in p + "/" and not p.endswith(".pyc")]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(2, min(8, 2 * (os.cpu_count() or 1)))) as ex:
+        ids = list(ex.map(lambda p: _file_digest(os.path.join(root, p)), paths))
+    return [(p, c) for p, c in zip(paths, ids) if c is not None]
+
+
+# What a test (or a check) can see besides the checkout's files. LC-D76 r4: the WHOLE environment (it used to be KF_*,
+# PYTHON*, GIT_*, locale and a few names: review r3 backlog, ONET_TASKS, LEDGER_BASE_REF, LC_DRAFT_CAP were left out),
+# but the fast path's own switches and the shell's bookkeeping (_, OLDPWD, SHLVL: bash sets SHLVL differently inside
+# $(...)), plus the interpreter, git, and the git configuration files git reads outside a repository. Any change is a
+# full run.
+ENV_IGNORED = ("KF_PREPUSH_CACHE", "KF_PREPUSH_FAST_TTL", "_", "OLDPWD", "SHLVL")
+
+
+def env_digest(environ=None):
+    e = os.environ if environ is None else environ
+    h = hashlib.sha256()
+    for k in sorted(e):
+        if k not in ENV_IGNORED:
+            h.update(f"{k}={e[k]}\0".encode("utf-8", "surrogateescape"))
+    h.update(f"python {sys.executable} {sys.version}\0".encode())
+    try:
+        gv = subprocess.run(["git", "--version"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        gv = "no git"
+    h.update(f"{gv}\0".encode())
+    home, xdg = e.get("HOME") or os.path.expanduser("~"), e.get("XDG_CONFIG_HOME")
+    for p in (e.get("GIT_CONFIG_GLOBAL"), os.path.join(home, ".gitconfig"), os.path.join(xdg or os.path.join(home, ".config"), "git", "config"),
+              e.get("GIT_CONFIG_SYSTEM") or "/etc/gitconfig"):
+        if p:
+            h.update(f"{p} {path_digest(p)}\0".encode())
+    return h.hexdigest()
+
+
+def git_state_digest(root=None):
+    """sha256 over what a test or a check that reads .git can see besides the working tree: HEAD (its commit and the
+    branch it names), EVERY ref with its commit id - local and remote-tracking: atlas-coordination,
+    origin/atlas-coordination, atlas-leases, origin/atlas-leases, origin/main, ... (a fetch, a lease push or a commit
+    changes them) -, the pseudo-refs (ORIG_HEAD, MERGE_HEAD, ...), the index's entries, the repository config and
+    .git/info/ (excludes, attributes). FETCH_HEAD is left out: git rewrites it on every fetch (the tests' own fetches of
+    the lease ref empty it), no tool or test reads it, and a fetch that brings anything moves a ref, which is in here."""
+    root = root or ROOT
+    h = hashlib.sha256()
+    for args in (("rev-parse", "HEAD"), ("symbolic-ref", "-q", "HEAD"), ("for-each-ref", "--format=%(objectname) %(refname)"),
+                 ("ls-files", "-s", "-z")):
+        r = subprocess.run(["git", *args], cwd=root, capture_output=True)
+        h.update(b" ".join(map(os.fsencode, args)) + b"\0" + r.stdout + b"\0" + str(r.returncode).encode())
+    gd = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=root, capture_output=True, text=True).stdout.strip()
+    if gd:
+        for n in ("config", "info", "ORIG_HEAD", "MERGE_HEAD", "REBASE_HEAD", "CHERRY_PICK_HEAD", "shallow"):
+            h.update(f"{n} {path_digest(os.path.join(gd, n))}\n".encode())
+    else:
+        h.update(b"no git dir")
+    return h.hexdigest()
+
+
+# --------------------------------------------------------------------------------------------- whole-run fast path (LC-D76 r4)
+#
+# Review r3 UNTRACED_CHILD_FALSE_PASS: the per-test cache keyed each test file on the top-level paths it was traced
+# reading, and a child the tracer could not see into (git, grep, bash, python -I, a read through a symlink) left inputs
+# out of the key. Decision r4: no partial skipping at all. The only cache left in prepush is this one: the test files are
+# skipped only when a FULL run of all of them passed on exactly the same key, and the key needs no tracing because it
+# covers everything a test can read in the checkout and its git state: every file of the working tree (tracked,
+# untracked and ignored, derived files included; content_rows), git_state_digest (HEAD, every ref, the index, the git
+# config) and env_digest (interpreter, git, KF_*/PYTHON*/GIT_*/locale variables, PATH, HOME, TMPDIR, git config files).
+# Wall-clock time is the one input not hashed (lease liveness is judged against it): a recorded pass counts for
+# KF_PREPUSH_FAST_TTL seconds only (default 1800). The tools/ checks always run, fast path or not.
+
+def cache_key(root=None, files=()):
+    """The whole-run fast-path key: sha256 over the test files of the run, every file in the working tree by content
+    (content_rows), the git state (git_state_digest) and the environment (env_digest). Any difference = a full run."""
+    root = root or ROOT
+    h = hashlib.sha256(b"kf-prepush-fast-path v2 (LC-D76 r4)\n")
+    for f in files:
+        h.update(f"run {f}\n".encode())
+    for p, cid in content_rows(root, ignored=True):
         h.update(f"{p}\t{cid}\n".encode())
-    h.update(f"python {sys.version_info[:2]}\n".encode())
+    h.update(f"git {git_state_digest(root)}\n".encode())
+    h.update(f"env {env_digest()}\n".encode())
     return h.hexdigest()
 
 
@@ -144,22 +266,37 @@ def cache_load(root=None):
     try:
         with open(_cache_path(root), encoding="utf-8") as f:
             d = json.load(f)
-        return d if isinstance(d, dict) and isinstance(d.get("keys"), list) else {"keys": []}
+        runs = d.get("runs") if isinstance(d, dict) else None
+        return {"runs": [r for r in runs if isinstance(r, dict)]} if isinstance(runs, list) else {"runs": []}
     except (OSError, ValueError):
-        return {"keys": []}
+        return {"runs": []}
 
 
 def cache_save(key, root=None):
     d = cache_load(root)
-    d["keys"] = ([k for k in d["keys"] if k != key] + [key])[-CACHE_KEEP:]
-    d["rule"] = ("keys of trees on which a FULL tools/prepush.sh passed (tools/sync_push.py cache_key); a match lets "
-                 "prepush run only its fast checks. Local to this clone, never committed.")
-    with open(_cache_path(root), "w", encoding="utf-8") as f:
+    d["runs"] = ([r for r in d["runs"] if r.get("key") != key] + [{"key": key, "at": time.time()}])[-CACHE_KEEP:]
+    d["rule"] = ("LC-D76 r4: keys (tools/sync_push.py cache_key: every file of the working tree by content, HEAD, every "
+                 "ref, the index, the git config and the environment) on which a FULL run of every prepush test file "
+                 "passed; a match within KF_PREPUSH_FAST_TTL seconds skips the test files (the tools/ checks always run). "
+                 "Local to this clone, never committed.")
+    p = _cache_path(root)
+    tmp = f"{p}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(d, f, indent=1)
+    os.replace(tmp, p)
 
 
-def cache_match(key, root=None):
-    return key in cache_load(root)["keys"]
+def cache_match(key, root=None, now=None):
+    now = time.time() if now is None else now
+    ttl = float(os.environ.get("KF_PREPUSH_FAST_TTL", "1800"))
+    for r in cache_load(root)["runs"]:
+        try:
+            age = now - float(r.get("at"))
+        except (TypeError, ValueError):
+            continue
+        if r.get("key") == key and 0 <= age <= ttl:
+            return True
+    return False
 
 
 def run_parallel(files, jobs):
@@ -183,6 +320,52 @@ def run_parallel(files, jobs):
             print(f"PREPUSH_FAIL {f}")
             print("\n".join(out.rstrip().splitlines()[-5:]))
             return 1
+    return 0
+
+
+def run_tests(files, jobs, use_cache, root=None):
+    """Run prepush's test files, at most jobs at once (slowest-known first, as listed); on the first failure the files
+    not started yet are skipped; prints TEST_OK/TEST_FAIL per file, then PREPUSH_FAIL <file> and the tail of its output,
+    like prepush. LC-D76 r4 whole-run fast path: with use_cache (KF_PREPUSH_CACHE=1) every file is skipped (TEST_CACHED)
+    when a full run of the same files passed on the same cache_key within the TTL; otherwise every file runs. A passing
+    full run is recorded only if the key is unchanged after it (nothing in the checkout, its refs or the environment
+    changed while the tests ran). Failures are never recorded. Returns 0 or 1."""
+    root = root or ROOT
+    jobs = max(1, min(jobs, os.cpu_count() or 1))
+    t_all = time.time()
+    key = cache_key(root, files)
+    if use_cache and cache_match(key, root):
+        for f in files:
+            print(f"TEST_CACHED {f}", flush=True)
+        print(f"TESTS_OK 0 run, {len(files)} cached (fast path: a full run passed on the same checkout, refs and environment; "
+              f"{time.time() - t_all:.0f}s)", flush=True)
+        return 0
+    pp = os.environ.get("PYTHONPATH")
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(["."] + ([pp] if pp else [])))
+    failed, lock = [], threading.Lock()
+
+    def one(f):
+        if failed:
+            return f, None, ""
+        t0 = time.time()
+        r = subprocess.run([sys.executable, *f.split()], cwd=root, capture_output=True, text=True, env=env)
+        if r.returncode != 0:
+            failed.append(f)
+        with lock:
+            print(f"TEST_{'OK' if r.returncode == 0 else 'FAIL'} {f} {time.time() - t0:.0f}s", flush=True)
+        return f, r.returncode, r.stdout + r.stderr
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as ex:
+        results = list(ex.map(one, files))
+    for f, rc, out in results:
+        if rc not in (0, None):
+            print(f"PREPUSH_FAIL {f}")
+            print("\n".join(out.rstrip().splitlines()[-5:]))
+            return 1
+    if cache_key(root, files) == key:
+        cache_save(key, root)
+    else:
+        print("FAST_PATH_NOT_SAVED: the checkout, a ref or the environment changed while the tests ran", flush=True)
+    print(f"TESTS_OK {len(files)} run, 0 cached ({time.time() - t_all:.0f}s)", flush=True)
     return 0
 
 
@@ -435,7 +618,7 @@ def sync(root=None, rounds=None):
             return 0
         wait = min(cap_s, base_s * 2 ** (n - 1)) * random.uniform(0.5, 1.5)
         log(f"SYNC_PUSH round {n}: lost the push race ({mode} prepush {time.time() - t0:.0f}s); retrying in {wait:.0f}s. Your lease "
-            "heartbeats still work meanwhile (tools/lease.py heartbeat uses a temporary worktree).")
+            "heartbeats still work meanwhile (they push to the lease ref, never to the branch).")
         time.sleep(wait)
     base = git("merge-base", "HEAD", f"origin/{branch}", root=root).stdout.strip()
     try:
@@ -454,8 +637,15 @@ def main(argv):
     if argv[:1] == ["cache-match"]:
         return 0 if cache_match(cache_key()) else 1
     if argv[:1] == ["cache-save"] and len(argv) == 2:
-        cache_save(argv[1])
+        if cache_key() == argv[1]:
+            cache_save(argv[1])
+        else:
+            print("FAST_PATH_NOT_SAVED: the checkout, a ref or the environment changed since the key was taken")
         return 0
+    if argv[:1] == ["run-tests"]:
+        j = int(argv[argv.index("-j") + 1]) if "-j" in argv else (os.cpu_count() or 1)
+        files = argv[argv.index("--") + 1:] if "--" in argv else []
+        return run_tests(files, j, os.environ.get("KF_PREPUSH_CACHE") == "1")
     if argv[:1] == ["run-parallel"]:
         j = int(argv[argv.index("-j") + 1]) if "-j" in argv else (os.cpu_count() or 1)
         files = argv[argv.index("--") + 1:] if "--" in argv else []

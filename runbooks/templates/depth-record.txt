@@ -4,7 +4,10 @@ Preconditions: both keys PASS on the SAME payload sha256, different sessions and
 (python3 tools/check_review.py reviews/LC-D36/REVIEW-{{BATCH}}-r{{REV}}-*.json -> REVIEW_CHECK_OK); the final audit passes
 tools/check_audit.py (FIT, or NOT_FIT that is the priorHold of review round 2 under LC-D38c); depth_check DEPTH_OK;
 reviewRound 6+ cites an owner decision; breadth entries only as the scope allows (breadthAdmit).
- 1. Ledger number: lease SEQ-CL + python3 tools/ledger_seq.py next CL --worker {{WORKER}} --token S (never by hand).
+ 1. Ledger number (never by hand; LC-D76: SEQ-CL is held only for the reservation push):
+      python3 tools/ledger_seq.py reserve CL --worker {{WORKER}} --session {{SESSION}} --model {{MODEL}}   -> RESERVED CL A<n>
+    (LC-D76: one push takes the number and leaves SEQ-CL released in the same commit; you never hold SEQ-CL across your
+    prepush or push. Reserve only when the ledger is ready to write; a number you do not use is just a gap.)
  2. ledgers/CL-ADMIT-<YYYYMMDD>-A<n>-r1.json (schema peopleworks.atlas.two-key-admission-ledger.v1; model the D307-D313
     ledgers, e.g. ledgers/CL-ADMIT-20261225-A643-r1.json): program LC-D36, workerName Claude, recorderSession "{{SESSION}}",
     per entry authorSession, authorBatch, authorPayloadSha256, attackAudit {file, sha256, auditorSession, auditorModel,
@@ -13,6 +16,4 @@ reviewRound 6+ cites an owner decision; breadth entries only as the scope allows
     both reviewers and you are five different WORKERS (LC-D74 session roots and registry entries; LC_D74_SAME_WORKER).
  3. Upload, read back, receipt; copy to ledgers/, append to MANIFEST; python3 tools/atlas_state.py -> errors 0;
     scope/DEPTH-CLAIMS.json status CERTIFIED; KF_WORKER={{WORKER}} tools/sync_push.sh.
- 4. Release the mutex WITHOUT --done (SEQ-CL is never DONE; every later recorder needs it):
-      python3 tools/lease.py release SEQ-CL --worker {{WORKER}} --token S
-    then this unit WITH --done:  python3 tools/lease.py release {{UNIT}} --worker {{WORKER}} --token N --done --note "<ledger + sha256>"
+ 4. Release this unit WITH --done (there is no SEQ-CL lease to release: the reservation left it released):  python3 tools/lease.py release {{UNIT}} --worker {{WORKER}} --token N --done --note "<ledger + sha256>"
