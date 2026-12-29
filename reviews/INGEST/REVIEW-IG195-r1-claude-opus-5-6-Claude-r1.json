@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG195-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG195",
+ "record": {
+  "file": "scope/ingest/IG195.json",
+  "sha256": "78c8bcd2ff0da87faf4e7f6887a34c5388cec9dfa6613cbe768f5ceff60793f9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bc1ffd493c7fdd69",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Power systems protection technician -> 49-2095.00 (exact, ALIAS). Agree. The relay titles are under 49-2095.00, whose own title names relay repairers; testing, fault finding and records are its tasks. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 6 of 6 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-bcd252c90309d9d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Vendor relationship manager -> 11-3061.00 (narrower, NEEDS_DOSSIER). Agree. 'Vendor Manager' is listed only under 11-3061.00. Its 18 tasks locate vendors, negotiate and settle grievances, but none names service levels, supplier scoring or exit planning, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:33:09Z"
+}
