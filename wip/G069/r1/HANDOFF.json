@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G069-LEAN-AUTHOR",
+ "batch": "G069",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-64e9b3cf4e74eac8",
+   "file": "LEAN-PW-DISC-64e9b3cf4e74eac8-G069r1.json",
+   "sha256": "b3b164cac4224302c2ac491e6bbf8349ec956ecea6fbb7a40a296cbb4c319632",
+   "branchPath": "wip/G069/r1/LEAN-PW-DISC-64e9b3cf4e74eac8-G069r1.json",
+   "driveId": "13ozSlIB2zrqcBW6kuy53WJSf90SeLcaq",
+   "receiptSha256": "58bc1eaedb48aa8f44eb1d29e39864f01446e52c9fa828f453137fc9dd762259",
+   "receiptFile": "wip/G069/r1/LEAN-PW-DISC-64e9b3cf4e74eac8-G069r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-6e2714cc9e924301",
+   "file": "LEAN-PW-DISC-6e2714cc9e924301-G069r1.json",
+   "sha256": "79f68517fd0bbd864e1744d7e2f4f35648c90f4de56a6537bd25a6b7b630a550",
+   "branchPath": "wip/G069/r1/LEAN-PW-DISC-6e2714cc9e924301-G069r1.json",
+   "driveId": "1dJA4AXnjL-KK0Ar6GH2rGV_SEPZ6VtGF",
+   "receiptSha256": "e389eff7e8fc218bde16eb537276f7250939ea9022ba1f9bd16b7a345dec8ca1",
+   "receiptFile": "wip/G069/r1/LEAN-PW-DISC-6e2714cc9e924301-G069r1-receipt.json"
+  },
+  {
+   "id": "followups-G069",
+   "file": "followups-G069.json",
+   "sha256": "60dd59ef2c49aedd864920799e11773a8ec39e7badd8ad8c9c60e8aeebe9caed",
+   "branchPath": "wip/G069/r1/followups-G069.json",
+   "driveId": "1J--SaMQfZr-X_MCA4B_6B6njgfVXuEEn",
+   "receiptSha256": "ac44795abf6ee06c7932a06a17b0146f5bce4e66648a3bb190e1de86b27dbdfe",
+   "receiptFile": "wip/G069/r1/followups-G069-receipt.json"
+  }
+ ],
+ "note": "For the reviewer. Foster care coordinator: please judge first whether it is the same job as its anchor 21-1021.00 (O*NET lists Foster Care Worker there; 8 of 13 duties are the anchor's); it was written because finding, preparing and registering carers falls outside. Read as running a pool of foster homes for a private charity. Customer relationship management administrator is read as the in-house administrator whose CRM is KEYFLOW itself, so 1305 and L-1296 are partial here and missing in the certified 15-1242.00. Weigh also L-18464 missing here and partial in 11-9151.00. One new follow-up draft, not checked against every older draft for overlap."
+}

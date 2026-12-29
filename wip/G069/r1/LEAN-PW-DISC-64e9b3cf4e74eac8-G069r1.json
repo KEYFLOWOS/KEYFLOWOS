@@ -1,0 +1,496 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G069r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-64e9b3cf4e74eac8",
+ "title": "Customer relationship management administrator",
+ "globalLabel": {
+  "id": "PW-DISC-64e9b3cf4e74eac8",
+  "title": "Customer relationship management administrator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1804 (canonicalCandidate 15-1242.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1242.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "48.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1215"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 15-1242.00 (L202c1, ledger CL-LEAN-20261217-A293-r1), 15-1211.00 (L182c1) and 15-1232.00 (L196c2) from the same ledger, 43-9021.00 (L184r2, CL-LEAN-20261214-A200-r1), 15-2051.01 (L198c2, CL-LEAN-20261217-A308-r1) and 11-3021.00 (L057c2, CL-LEAN-20261217-A292-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:119. Its 18 tasks are task_statements.csv:2369-2386. Title search: only two titles hold CRM, customer relationship or Salesforce, and both are other jobs: \"Salesforce Developer\" (15-1254.00, job_titles.csv:5099), who writes code, and \"Customer Relationship Specialist\" (43-3071.00, job_titles.csv:24013), a bank teller. Near titles: \"Application Systems Administrator\" (15-1244.00, job_titles.csv:4815), \"Information Systems Administrator\" (15-1244.00, job_titles.csv:4821), \"SharePoint Administrator\" (15-1299.01, job_titles.csv:5230), \"Business Systems Analyst\" (15-1211.00, job_titles.csv:4241) and \"IS Admin (Information Systems Administrator)\" (15-1242.00, job_titles.csv:4731).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on customer relationship management and on foster care); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: the person inside a small or medium business in Trinidad and Tobago who looks after the program that holds its customers: users and access, fields, clean data, reports and help for staff. The program is taken to be KEYFLOW itself, because a business that uses KEYFLOW keeps its customers there (author judgement, UNVERIFIED). THE OTHER JOB the title can mean is an administrator of another CRM product, such as Salesforce, in-house or for clients; there rows 1305, 1315 and L-1296, L-11402 and L-11405 would follow the certified statuses for a client's system or fall away, as the G-batch dossier for HR information systems analyst rates 1305 missing. No code fits closely: O*NET lists no such title, and 15-1232.00 with 15-1211.00 describe the configuring better than 15-1242.00; the queued anchor is kept. How it differs from near labels: Database administrator (PW-DISC-4e182a70b0ecd2de, same anchor) runs the database under an application and not the application. Learning management system administrator (PW-DISC-7e5f7a7de31efb35, 15-1244.00, queued) does the same kind of work on courses and learners; the two share the way of working and no record, so they are not duplicates. Systems administrator (PW-DISC-6966dc51d01bff35) and Storage administrator (PW-DISC-7564c2a3100a57de) run servers and storage. No-code application builder (PW-DISC-394184954829988d, scope/ingest) makes new applications. Software configuration manager (PW-DISC-8d2bd6a40f92d072, scope/ingest) controls versions of code. Selling and answering customers belong to the staff who use the CRM.",
+ "coreDuties": [
+  {
+   "id": "1305",
+   "duty": "Specify users and user access levels for each segment of database.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:2372",
+    "task_ratings.csv:20106"
+   ],
+   "anchor": "15-1242.00"
+  },
+  {
+   "id": "21651",
+   "duty": "Test changes to database applications or systems.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:2373",
+    "task_ratings.csv:20115"
+   ],
+   "anchor": "15-1242.00"
+  },
+  {
+   "id": "1303",
+   "duty": "Train users and answer questions.",
+   "taskType": "Core",
+   "importance": 3.56,
+   "rows": [
+    "task_statements.csv:2375",
+    "task_ratings.csv:20133"
+   ],
+   "anchor": "15-1242.00"
+  },
+  {
+   "id": "21650",
+   "duty": "Provide technical support to junior staff or clients.",
+   "taskType": "Core",
+   "importance": 3.46,
+   "rows": [
+    "task_statements.csv:2376",
+    "task_ratings.csv:20142"
+   ],
+   "anchor": "15-1242.00"
+  },
+  {
+   "id": "1298",
+   "duty": "Develop standards and guidelines for the use and acquisition of software and to protect vulnerable information.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2378",
+    "task_ratings.csv:20160"
+   ],
+   "anchor": "15-1242.00"
+  },
+  {
+   "id": "1315",
+   "duty": "Revise company definition of data as defined in data dictionary.",
+   "taskType": "Supplemental",
+   "importance": 2.7,
+   "rows": [
+    "task_statements.csv:2386",
+    "task_ratings.csv:20232"
+   ],
+   "anchor": "15-1242.00"
+  },
+  {
+   "id": "L-1296",
+   "duty": "Modify and customize commercial programs for internal needs.",
+   "taskType": "Supplemental",
+   "importance": 2.89,
+   "rows": [
+    "task_statements.csv:2309",
+    "task_ratings.csv:19539"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1232.00 Computer User Support Specialists, task 1296, statement copied exactly (task_statements.csv:2309; importance and type are that occupation's). For this title: setting up the CRM without writing code: adding fields, choices and help text so the records fit how the firm sells and serves. The anchor's tasks change databases, not an application's own settings."
+  },
+  {
+   "id": "L-3471",
+   "duty": "Interview or survey workers, observe job performance, or perform the job to determine what information is processed and how it is processed.",
+   "taskType": "Supplemental",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:2222",
+    "task_ratings.csv:18756"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3471, statement copied exactly (task_statements.csv:2222; importance and type are that occupation's). For this title: sitting with sales, bookings and front desk staff to see what they write down about a customer and what they leave out, before changing a screen."
+  },
+  {
+   "id": "L-3470",
+   "duty": "Expand or modify system to serve new purposes or improve work flow.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:2212",
+    "task_ratings.csv:18666"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3470, statement copied exactly (task_statements.csv:2212; importance and type are that occupation's). For this title: building the rules that move work along: who gets a new enquiry, when a reminder goes out, what happens when a customer changes stage."
+  },
+  {
+   "id": "L-3468",
+   "duty": "Coordinate and link the computer systems within an organization to increase compatibility so that information can be shared.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:2207",
+    "task_ratings.csv:18621"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3468, statement copied exactly (task_statements.csv:2207; importance and type are that occupation's). For this title: joining the CRM to the website form, email, the phone or WhatsApp line and the accounts package so that a customer is typed in once."
+  },
+  {
+   "id": "L-11402",
+   "duty": "Compile, sort, and verify the accuracy of data before it is entered.",
+   "taskType": "Core",
+   "importance": 4.72,
+   "rows": [
+    "task_statements.csv:13241",
+    "task_ratings.csv:115992"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-9021.00 Data Entry Keyers, task 11402, statement copied exactly (task_statements.csv:13241; importance and type are that occupation's). For this title: getting customer lists out of spreadsheets, phones and the old system ready to load: one row per customer, right columns, no repeats. In O*NET this is a data entry keyer's task."
+  },
+  {
+   "id": "L-11405",
+   "duty": "Locate and correct data entry errors, or report them to supervisors.",
+   "taskType": "Core",
+   "importance": 4.82,
+   "rows": [
+    "task_statements.csv:13240",
+    "task_ratings.csv:115983"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-9021.00 Data Entry Keyers, task 11405, statement copied exactly (task_statements.csv:13240; importance and type are that occupation's). For this title: keeping the customer list clean after loading: wrong emails and phone numbers, missing details and the same customer twice. In O*NET this is a data entry keyer's task; here it covers the whole list and every user's entries."
+  },
+  {
+   "id": "L-16150",
+   "duty": "Generate standard or custom reports summarizing business, financial, or economic data for review by executives, managers, clients, and other stakeholders.",
+   "taskType": "Core",
+   "importance": 4.64,
+   "rows": [
+    "task_statements.csv:2916",
+    "task_ratings.csv:24957"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.01 Business Intelligence Analysts, task 16150, statement copied exactly (task_statements.csv:2916; importance and type are that occupation's). For this title: the reports and lists managers ask for from the CRM, such as new customers, sources, lost customers and who follows up."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 15-1242.00: 6 of 18 tasks. Left out as work on the database itself: 1299, 21649, 1300, 1313, 1306, 1311, 21648, 1309 and 1314. Left out as the software maker's or the IT manager's in this setting: 1301 (its part on who sees what is row 1305), 1302 and 1312. Label-specific: three tasks of 15-1211.00, two of 43-9021.00, one of 15-1232.00 and one of 15-2051.01, copied exactly. Not used: 3475 of 15-1211.00 (near 1296), 3473 (near 1303), 3464 (near 21650) and 1290 of 15-1232.00 (guides, near 1298). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:7801"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:7711"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:7733"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Microsoft Power BI",
+   "row": "software_skills.csv:7715"
+  },
+  {
+   "category": "Content workflow software",
+   "example": "Atlassian JIRA",
+   "row": "software_skills.csv:7591"
+  }
+ ],
+ "toolsNote": "Five software rows of 15-1242.00, which include Salesforce. The rest are mostly database software. Which CRM programs local firms use was not checked.",
+ "records": [
+  {
+   "name": "User access list",
+   "fields": [
+    "person",
+    "role",
+    "level for each area",
+    "own customers only or all",
+    "given by and date",
+    "last reviewed"
+   ],
+   "basis": "task 1305; product: levels per member on Settings > Team (apps/server/src/modules/identity/identity.controller.ts:1365); no review date"
+  },
+  {
+   "name": "Field list",
+   "fields": [
+    "field name",
+    "meaning",
+    "type and choices",
+    "required or not",
+    "who asked for it",
+    "date changed"
+   ],
+   "basis": "tasks 1315, 1296; product: custom field definitions (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); no history of changes"
+  },
+  {
+   "name": "Change request",
+   "fields": [
+    "what is asked and why",
+    "who asked",
+    "tested by",
+    "agreed by",
+    "date live"
+   ],
+   "basis": "tasks 3470, 21651; product: none"
+  },
+  {
+   "name": "Import sheet",
+   "fields": [
+    "source file",
+    "rows in",
+    "rows loaded",
+    "repeats found",
+    "rows refused and why"
+   ],
+   "basis": "task 11402; product: an import with a check of the first rows (apps/web/src/components/contacts/contact-import.tsx:455)"
+  },
+  {
+   "name": "Data check",
+   "fields": [
+    "date",
+    "kind of fault",
+    "customer",
+    "fixed, merged or left",
+    "by whom"
+   ],
+   "basis": "task 11405; product: Data quality and Duplicates pages (apps/web/src/app/app/crm/data-quality/page.tsx:37; apps/web/src/app/app/crm/duplicates/page.tsx:120)"
+  },
+  {
+   "name": "Customer report",
+   "fields": [
+    "question asked",
+    "period",
+    "figures",
+    "sent to"
+   ],
+   "basis": "task 16150; product: ready-made reports (apps/web/src/app/app/reports/components/report-types.ts:8)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Listen to what a team needs and watch how they enter a customer",
+   "duty": "L-3471"
+  },
+  {
+   "step": "Decide how to meet the need",
+   "duty": "L-1296",
+   "decision": {
+    "question": "Does the CRM already hold this?",
+    "branches": [
+     "yes: show the team where, and change nothing",
+     "no, and one field would do: add the field with its meaning",
+     "no, and it needs a rule or a link to another system: write it up for the owner to agree"
+    ]
+   }
+  },
+  {
+   "step": "Write the meaning of the new field in the field list",
+   "duty": "1315"
+  },
+  {
+   "step": "Try the change on a test customer",
+   "duty": "21651",
+   "decision": {
+    "question": "Does it work for each kind of user?",
+    "branches": [
+     "yes: tell the staff and turn it on",
+     "no: take it back and fix it"
+    ]
+   }
+  },
+  {
+   "step": "Set who can see and change it",
+   "duty": "1305"
+  },
+  {
+   "step": "Prepare and load the list of customers",
+   "duty": "L-11402"
+  },
+  {
+   "step": "Check the list for wrong and repeated customers",
+   "duty": "L-11405"
+  },
+  {
+   "step": "Show staff the change and answer questions",
+   "duty": "1303"
+  },
+  {
+   "step": "Send managers the monthly customer report",
+   "duty": "L-16150"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what the rules on personal data ask of a business that keeps a customer list, how long records may be kept, when a customer must agree to messages, and whether lists may be held on servers abroad were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1305",
+   "status": "partial",
+   "product": "setting who can see and change customer records in the business's own KEYFLOW. On Settings > Team (apps/web/src/lib/nav-config.ts:288) each member has none, read, write or admin for each module, saved at team admin (apps/web/src/app/app/settings/team/page.tsx:243; apps/server/src/modules/identity/identity.controller.ts:1365; apps/server/src/modules/identity/identity.controller.ts:1364); for customers, a member's view can be limited to their own book, with a separate choice for what they can edit (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:288). Members are invited and removed at team write (apps/server/src/modules/identity/identity.controller.ts:1337; apps/server/src/modules/identity/identity.controller.ts:1378), and an activity tab lists what members did (apps/web/src/app/app/settings/team/page.tsx:554). This differs from the certified anchor, where the row is missing because the users and segments are in a client's database outside KEYFLOW; the certified 11-3021.00 row 966 is partial on this same page. The Admin role has team write only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:101), so the owner must give this person team admin. Not held: access to a single field or to one list of customers, and a dated review of who has access",
+   "followUp": "L057 draft FU-ATLAS-MEMBER-SIGN-IN-SECURITY, part (4), an access review. Referenced."
+  },
+  {
+   "duty": "21651",
+   "status": "missing",
+   "product": "trying a change before staff see it is testing. No page was found that opens a test copy of a business or records a test. Around it only: a new field can be added and archived again",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment, point (3), the change request. The testing is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "1303",
+   "status": "missing",
+   "product": "showing staff how to use the CRM and answering their questions is teaching. The written guide is rated in row 1298",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, for who was trained and when. The teaching is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21650",
+   "status": "missing",
+   "product": "helping a user who is stuck is the help itself. Not held: a request with its state and answer; Support is hidden in v1 (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment. Referenced."
+  },
+  {
+   "duty": "1298",
+   "status": "partial",
+   "product": "the written guidelines. Rules on how a customer is named, which fields must be filled and who may export the list can be a Standard Operating Procedure or a Data Handling Policy (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:254) in the document generator under Settings > Business profile > Outputs, drafted with AI at operations write (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Deciding the rules is judgement and is missing. Not held: who has read them, and a link from the rule to the field it is about",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "1315",
+   "status": "partial",
+   "product": "the list of what each added field means. The Custom Fields page in Settings (apps/web/src/app/app/settings/layout.tsx:28) adds, changes, archives and restores a field on the contact at crm write (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/app/app/settings/custom-fields/page.tsx:170; apps/web/src/app/app/settings/custom-fields/page.tsx:196; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm-custom-fields.controller.ts:58), with nine types, choices for a list, help text and an order (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3); the field then shows on the contact form (apps/web/src/components/contacts/contact-form.tsx:861); the help text holds the meaning, and it can be revised there. Not held: the meaning of the built-in fields, and who changed a definition and when. The certified anchor is partial on a generated document; here the page that holds the fields does more of the duty",
+   "followUp": "New draft FU-ATLAS-CUSTOM-FIELD-SETUP (followups-G069.json), points (1) and (5)."
+  },
+  {
+   "duty": "L-1296",
+   "status": "partial",
+   "product": "adapting the CRM to the business without code. The Custom Fields page in Settings (apps/web/src/app/app/settings/layout.tsx:28) adds, changes, archives and restores a field on the contact at crm write (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/app/app/settings/custom-fields/page.tsx:170; apps/web/src/app/app/settings/custom-fields/page.tsx:196; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm-custom-fields.controller.ts:58), with nine types, choices for a list, help text and an order (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3); the field then shows on the contact form (apps/web/src/components/contacts/contact-form.tsx:861). This differs from the certified 15-1232.00, where the row is missing because the programs are a client's; that file already names these same settings as configuration of KEYFLOW itself. Not held: new customer stages, as the four statuses are fixed (apps/web/src/lib/crm-constants.ts:1); a real check on a field marked required, which only shows a star (apps/web/src/components/contacts/contact-custom-fields.tsx:153); and a change of type, because the edit form sends the type (apps/web/src/app/app/settings/custom-fields/page.tsx:161) but the server's update does not take it (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:56; apps/server/src/app-bootstrap.ts:11) and the page still says the field was updated (apps/web/src/app/app/settings/custom-fields/page.tsx:172)",
+   "followUp": "New draft FU-ATLAS-CUSTOM-FIELD-SETUP (followups-G069.json), points (1) and (2)."
+  },
+  {
+   "duty": "L-3471",
+   "status": "missing",
+   "product": "asking staff and watching how they work is done in person",
+   "followUp": "Not drafted: the act is human (rating rule)."
+  },
+  {
+   "duty": "L-3470",
+   "status": "missing",
+   "product": "the rules that move work along have no v1 page: Flows and automations are hidden (packages/shared/src/v1-modules.ts:820), and so are Sequences (packages/shared/src/v1-modules.ts:142) and the Deals board (packages/shared/src/v1-modules.ts:124). Adding a field is rated in row L-1296 and moves no work. Around it only: a guideline for staff to follow by hand (row 1298)",
+   "followUp": "Automations and the Deals board come back by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). A change with its reason and approver: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment, point (3). Referenced."
+  },
+  {
+   "duty": "L-3468",
+   "status": "missing",
+   "product": "joining systems is technical work. The Integrations page (apps/web/src/lib/nav-config.ts:294) shows Gmail only in v1 (packages/shared/src/v1-modules.ts:508); other connections, API keys and webhooks are hidden (packages/shared/src/v1-modules.ts:491; packages/shared/src/v1-modules.ts:425; packages/shared/src/v1-modules.ts:438)",
+   "followUp": "These connections return after v1 by the release list above. Not drafted."
+  },
+  {
+   "duty": "L-11402",
+   "status": "partial",
+   "product": "checking a customer list before it goes in. The import on the contacts page (apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363) gives a template (apps/web/src/components/contacts/contact-import.tsx:530), shows the columns against KEYFLOW's fields (apps/web/src/components/contacts/contact-import.tsx:795) and looks for customers already there by email or phone (apps/web/src/components/contacts/contact-import.tsx:448). Three limits: the check reads the first 100 rows only (apps/web/src/components/contacts/contact-import.tsx:455); the column choices are not sent, only the file is (apps/web/src/components/contacts/contact-import.tsx:488; apps/web/src/lib/client/crm-deals-accounts.ts:773), and the server picks the columns by their names (apps/server/src/modules/crm/crm-import.service.ts:571; apps/server/src/modules/crm/crm-import.service.ts:767); and no column can fill a custom field. The file is loaded at crm write (apps/server/src/modules/crm/crm.controller.ts:1506). Compiling and sorting the list is done in a spreadsheet",
+   "followUp": "L184 draft FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED; planned H1-BETA-IMPORT-BATCH-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:4182, todo) and H1-BETA-IMPORT-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:4289, todo). Custom fields as import columns: New draft FU-ATLAS-CUSTOM-FIELD-SETUP (followups-G069.json), point (3)."
+  },
+  {
+   "duty": "L-11405",
+   "status": "partial",
+   "product": "finding and fixing wrong records. The Data quality page (apps/web/src/lib/nav-config.ts:206) scans the contacts at crm write (apps/web/src/app/app/crm/data-quality/page.tsx:164; apps/server/src/modules/crm/crm.controller.ts:979) for a bad email, a bad phone number, a missing detail, old details and a likely repeat (apps/web/src/app/app/crm/data-quality/page.tsx:37), and applies a fix (apps/web/src/app/app/crm/data-quality/page.tsx:186; apps/server/src/modules/crm/crm.controller.ts:987). The Duplicates page (apps/web/src/lib/nav-config.ts:207) joins two contacts at crm write (apps/web/src/app/app/crm/duplicates/page.tsx:120; apps/server/src/modules/crm/crm.controller.ts:827) and can undo it (apps/web/src/app/app/crm/duplicates/page.tsx:135). Not held: a check on custom fields, since the needed details are a fixed list by relationship type (apps/server/src/modules/crm/crm-data-quality.util.ts:337); and the link from a likely repeat opens the whole Duplicates list, because that page does not read the pair it is sent (apps/web/src/app/app/crm/data-quality/page.tsx:182; apps/web/src/app/app/crm/duplicates/page.tsx:43)",
+   "followUp": "New draft FU-ATLAS-CUSTOM-FIELD-SETUP (followups-G069.json), points (2) and (4)."
+  },
+  {
+   "duty": "L-16150",
+   "status": "partial",
+   "product": "ready-made reports, not custom ones. The Reports page (apps/web/src/lib/nav-config.ts:250) needs revenue read and analytics read, and has a Client Portfolio tab among others (apps/web/src/app/app/reports/components/report-types.ts:8; apps/web/src/app/app/reports/components/report-types.ts:15), a choice of dates (apps/web/src/app/app/reports/components/report-types.ts:27) and PDF and CSV files (apps/web/src/app/app/reports/page.tsx:274; apps/web/src/app/app/reports/page.tsx:282); the plan sets a monthly limit, 2 on Free (apps/server/src/modules/reports/reports.controller.ts:224; apps/server/src/modules/subscriptions/plans.ts:368). The customer list can be exported from the contacts page (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:70), without custom fields (apps/web/src/lib/contacts-export.ts:5). A contact list shows how many people are on it (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:712). Not held: a report built from chosen fields, saved and sent on a set day",
+   "followUp": "L198 draft FU-ATLAS-REPORT-DEFINITION-DELIVERY; L146 draft FU-ATLAS-DATA-EXPORT-GAPS (custom fields in exports); L091 draft FU-ATLAS-CONTACT-FIELD-FILTER. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "CRM administrator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows 1315, L-1296, L-11402 and L-11405: fields, import, data checks and merging (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm.controller.ts:1506; apps/server/src/modules/crm/crm.controller.ts:979; apps/server/src/modules/crm/crm.controller.ts:827)"
+  },
+  {
+   "role": "CRM administrator (member)",
+   "module": "team",
+   "access": "write",
+   "why": "row 1305: needs team admin, one level above write, which this dossier form cannot show; it changes a member's levels (apps/server/src/modules/identity/identity.controller.ts:1365; apps/server/src/modules/identity/identity.controller.ts:1364); the Admin role has team write only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:101), so the owner grants it"
+  },
+  {
+   "role": "CRM administrator (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the door to Custom Fields and to the document generator (apps/web/src/app/app/settings/layout.tsx:28; apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "CRM administrator (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "row 1298: drafts and edits the guidelines (apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "CRM administrator (member)",
+   "module": "analytics",
+   "access": "read",
+   "why": "row L-16150: opens Reports (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "CRM administrator (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "row L-16150: the client figures are money figures (apps/web/src/lib/nav-config.ts:250); no money is entered"
+  },
+  {
+   "role": "Owner",
+   "module": "team",
+   "access": "write",
+   "why": "holds team admin, grants it, and reviews who has access"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff preset gives no settings or team access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this person is an Admin with team admin added, or a member with these levels set one by one (apps/web/src/app/app/settings/team/page.tsx:240). Team admin is wide: it changes levels in every module and not only for customers. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Give a person access to all customers, or to export them",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "none: the change is made directly on Settings > Team (apps/server/src/modules/identity/identity.controller.ts:1365)"
+  },
+  {
+   "decision": "Add, change or remove a field used by several teams",
+   "approverRole": "Owner or the manager of the team",
+   "moneyLimit": null,
+   "product": "none: a field is changed at once by any member with crm write"
+  },
+  {
+   "decision": "Merge or delete customers in bulk",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "none; a merge can be undone from the page just after it is made (apps/web/src/app/app/crm/duplicates/page.tsx:135)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: contacts are shared with every role that serves customers, and the custom field routes were not found to emit an event.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or certificate for this work in Trinidad and Tobago; software makers sell certificates for their own products, which was not checked either; no body is named."
+ },
+ "productGapsNote": "0 covered; 7 partial (1305, 1298, 1315, L-1296, L-11402, L-11405, L-16150); 6 missing (21651, 1303, 21650, L-3471, L-3470, L-3468). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Four of the six anchored rows and six of the seven borrowed rows have their certified status. Two rows differ, for one reason: 1305 and L-1296 are missing where the system belongs to a client, and partial here because the system is the business's own KEYFLOW and its pages do part of the work. Each inherited partial was tested against LC-D64: 1298 and 1315 because the text is kept on a page, L-11402 and L-11405 because the pages do part of the check, and L-16150 because a page makes the report. One new follow-up is drafted: FU-ATLAS-CUSTOM-FIELD-SETUP, on fields a business adds itself. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:31:35Z",
+  "note": "time this file was built; one product survey served both G069 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

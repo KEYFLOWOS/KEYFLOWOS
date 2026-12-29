@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G069",
+ "rows": [
+  {
+   "id": "FU-ATLAS-CUSTOM-FIELD-SETUP",
+   "title": "Fields a business adds to its customers: edits that do not take, required fields that are not checked, and no way to load them. The edit form sends a new type (apps/web/src/app/app/settings/custom-fields/page.tsx:161), the server's update does not accept one (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:56; apps/server/src/app-bootstrap.ts:11), and the page says the field was updated (apps/web/src/app/app/settings/custom-fields/page.tsx:172)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P3",
+   "source": "G069 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G069 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-64e9b3cf4e74eac8 (Customer relationship management administrator) rows 1315, L-1296, L-11402, L-11405",
+   "note": "(1) Lock type and machine name when a field is edited, or change them safely; today both are sent and dropped. (2) Check a field marked required when a contact is saved, and in the Data quality scan; today it shows a star only (apps/web/src/components/contacts/contact-custom-fields.tsx:153) and the scan uses a fixed list (apps/server/src/modules/crm/crm-data-quality.util.ts:337). (3) Let an import column fill a custom field; build with planned H1-BETA-IMPORT-BATCH-SERVER and L184 draft FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED. (4) Open the chosen pair from Data quality: its link sends the two ids (apps/web/src/app/app/crm/data-quality/page.tsx:182) and the Duplicates page reads only an import id (apps/web/src/app/app/crm/duplicates/page.tsx:43). (5) Keep who changed a field definition and when. Custom fields in exports are in L146 draft FU-ATLAS-DATA-EXPORT-GAPS and filtering by them in L091 draft FU-ATLAS-CONTACT-FIELD-FILTER; not repeated here. Checked: WORK-LEDGER and PROGRAMME-PLAN titles for custom field, and the G-batch follow-up files; the L-batch files are on Drive and were not opened. Read in code, not run",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

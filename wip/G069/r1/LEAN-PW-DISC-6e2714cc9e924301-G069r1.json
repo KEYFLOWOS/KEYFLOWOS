@@ -1,0 +1,504 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G069r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G069",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6e2714cc9e924301",
+ "title": "Foster care coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-6e2714cc9e924301",
+  "title": "Foster care coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2183 (canonicalCandidate 21-1021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "21-1021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "47.9",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1256"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 21-1021.00 (L202c2, ledger CL-LEAN-20261217-A311-r1) and 11-9151.00 (L078c3, CL-LEAN-20261217-A310-r1), and for task 1134 with G054 and G066. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:280 and occupation_data.csv:48. The 21 tasks of 21-1021.00 are task_statements.csv:5565-5585; the 16 of 11-9151.00 are task_statements.csv:971-986. Title search: Foster Care Coordinator is not listed. The queue's reason names a head phrase: it is \"Care Coordinator\" (11-9111.00, job_titles.csv:1501), a health services title, and not this job. Nearest titles: \"Foster Care Social Worker\" (21-1021.00, job_titles.csv:10297), \"Foster Care Worker\" (21-1021.00, job_titles.csv:10298), \"Adoption Coordinator\" (21-1021.00, job_titles.csv:10250), \"Foster Care Case Manager\" (11-9151.00, job_titles.csv:1749) and \"Family Services Coordinator\" (11-9151.00, job_titles.csv:1746).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on customer relationship management and on foster care); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: a worker in a private children's charity or church body in Trinidad and Tobago who builds and looks after a group of foster homes: finds carers, prepares them, keeps the register, matches a home to a request and supports the home afterwards (author judgement; whether private bodies may do this there was not checked, UNVERIFIED). THE OTHER JOB the title can mean is a caseworker who carries children's cases; that is the anchor 21-1021.00 itself. ALIAS QUESTION for the queue owner: the label may be an alias of 21-1021.00. O*NET lists Foster Care Worker and Foster Care Social Worker under it, the certified file already rates placing children (251), advising foster parents (253) and judging foster homes (249), and the queue refused the alias on the phrase Care Coordinator, which belongs to health services (11-9111.00) and does not fit. The dossier is written because something real falls outside: finding, signing up, preparing and keeping a register of carers, which are 11-9151.00 tasks, and 8 of the 13 duties here are the anchor's. How it differs from near labels: Child protection caseworker (PW-DISC-ddb05dd96e7071d5, scope/ingest/IG277.json) looks into harm; Family support worker (PW-DISC-864315d474c93b72, an alias of 21-1021.00) helps birth families at home; Social worker (PW-DISC-d9e07e128e4d77bd, IG264) is the wider job; Residential youth care worker (PW-DISC-397b1edf5713825f, IG125) looks after children in a home; Safeguarding officer (PW-DISC-7db4e1328285db9b, G023) handles concerns; Nonprofit programme officer (PW-DISC-640c634f764bc396, G054) runs a funded programme. Government child services are outside this reading (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE, an owner ruling first).",
+ "coreDuties": [
+  {
+   "id": "237",
+   "duty": "Maintain case history records and prepare reports.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5565",
+    "task_ratings.csv:48348"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "241",
+   "duty": "Develop and review service plans in consultation with clients and perform follow-ups assessing the quantity and quality of services provided.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:5568",
+    "task_ratings.csv:48375"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "250",
+   "duty": "Serve as liaisons between students, homes, schools, family services, child guidance clinics, courts, protective services, doctors, and other contacts to help children who face problems, such as disabilities, abuse, or poverty.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:5567",
+    "task_ratings.csv:48366"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "245",
+   "duty": "Refer clients to community resources for services, such as job placement, debt counseling, legal aid, housing, medical treatment, or financial assistance, and provide concrete information, such as where to go and how to apply.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:5573",
+    "task_ratings.csv:48420"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "244",
+   "duty": "Provide, find, or arrange for support services, such as child care, homemaker service, prenatal care, substance abuse treatment, job training, counseling, or parenting classes to prevent more serious problems from developing.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:5575",
+    "task_ratings.csv:48438"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "251",
+   "duty": "Place children in foster or adoptive homes, institutions, or medical treatment centers.",
+   "taskType": "Supplemental",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:5577",
+    "task_ratings.csv:48456"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "253",
+   "duty": "Recommend temporary foster care and advise foster or adoptive parents.",
+   "taskType": "Supplemental",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:5578",
+    "task_ratings.csv:48465"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "249",
+   "duty": "Evaluate personal characteristics and home conditions of foster home or adoption applicants.",
+   "taskType": "Supplemental",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:5580",
+    "task_ratings.csv:48483"
+   ],
+   "anchor": "21-1021.00"
+  },
+  {
+   "id": "L-1135",
+   "duty": "Recruit, interview, and hire or sign up volunteers and staff.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:978",
+    "task_ratings.csv:8235"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1135, statement copied exactly (task_statements.csv:978; importance and type are that occupation's). For this title: finding people willing to foster, answering their first questions, meeting them and signing them up. In O*NET this is about volunteers and staff; foster carers are neither, but the steps are the same."
+  },
+  {
+   "id": "L-18464",
+   "duty": "Implement and evaluate staff, volunteer, or community training programs.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:980",
+    "task_ratings.csv:8253"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 18464, statement copied exactly (task_statements.csv:980; importance and type are that occupation's). For this title: the preparation course before a home is approved and the sessions carers attend afterwards."
+  },
+  {
+   "id": "L-1128",
+   "duty": "Prepare and maintain records and reports, such as budgets, personnel records, or training manuals.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:975",
+    "task_ratings.csv:8208"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1128, statement copied exactly (task_statements.csv:975; importance and type are that occupation's). For this title: the register of foster homes, the carers' handbook and the counts the board asks for. The anchor's record task, 237, is about the child's case."
+  },
+  {
+   "id": "L-1127",
+   "duty": "Establish and maintain relationships with other agencies and organizations in community to meet community needs and to ensure that services are not duplicated.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:977",
+    "task_ratings.csv:8226"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1127, statement copied exactly (task_statements.csv:977; importance and type are that occupation's). For this title: keeping in touch with the agencies that ask for homes, with schools, health centres and other children's homes, so a place can be found fast."
+  },
+  {
+   "id": "L-1134",
+   "duty": "Speak to community groups to explain and interpret agency purposes, programs, and policies.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:982",
+    "task_ratings.csv:8271"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1134, statement copied exactly (task_statements.csv:982; importance and type are that occupation's). For this title: talks at churches, workplaces and community meetings to explain what fostering is and who can do it."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 21-1021.00: 8 of 21 tasks. Left out as the caseworker's: 235, 243, 240, 236, 242 and 254. Left out as school work: 239 and 238. Left out as not this job: 246 (tests, arranged by the caseworker), 255, 252, 256 and 257. Label-specific: five tasks of 11-9151.00, copied exactly. Not used from 11-9151.00: 1129 and 1130 (directing and judging staff), 1131, 1132, 1137, 1138, 1139 and 1136 (the manager's), 1133, 18463 (near 245) and 1141 (fundraising). The allowance paid to carers has no task in either code and is under approvals. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18386"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18390"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18388"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:18389"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:18385"
+  }
+ ],
+ "toolsNote": "Five software rows of 21-1021.00; its health record and school record software is left out. Which programs local children's bodies use was not checked.",
+ "records": [
+  {
+   "name": "Register of foster homes",
+   "fields": [
+    "carer and address",
+    "date approved and by whom",
+    "number and ages approved for",
+    "spare beds",
+    "next review date",
+    "training done"
+   ],
+   "basis": "tasks 1128, 249; product: a contact with added fields (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); one current value per field"
+  },
+  {
+   "name": "Carer enquiry",
+   "fields": [
+    "name and how to reach them",
+    "where they heard of us",
+    "first questions",
+    "information meeting date",
+    "next step"
+   ],
+   "basis": "task 1135; product: a contact with notes (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Request for a home",
+   "fields": [
+    "agency asking and officer",
+    "date and time",
+    "number and ages, no names",
+    "how long",
+    "homes asked",
+    "answer"
+   ],
+   "basis": "tasks 251, 1127; product: none"
+  },
+  {
+   "name": "Child's placement file",
+   "fields": [
+    "kept outside KEYFLOW"
+   ],
+   "basis": "tasks 237, 241, 251; product: none, by the rule stated in row 237"
+  },
+  {
+   "name": "Training attendance",
+   "fields": [
+    "session and date",
+    "carers present",
+    "topic",
+    "finished or not"
+   ],
+   "basis": "task 18464; product: none that lists who came"
+  },
+  {
+   "name": "Support arranged",
+   "fields": [
+    "carer",
+    "kind of help",
+    "provider",
+    "date agreed",
+    "date checked"
+   ],
+   "basis": "tasks 244, 245; product: a dated note and a dated task on the carer (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Speak at a community meeting about fostering",
+   "duty": "L-1134"
+  },
+  {
+   "step": "Take the details of people who come forward and meet them",
+   "duty": "L-1135"
+  },
+  {
+   "step": "Run the preparation course",
+   "duty": "L-18464"
+  },
+  {
+   "step": "Visit the home and judge if it is suitable",
+   "duty": "249",
+   "decision": {
+    "question": "Is this home suitable?",
+    "branches": [
+     "yes: send it to the person who approves homes",
+     "not yet: say what must change and visit again",
+     "no: tell the person with care, and close the enquiry"
+    ]
+   }
+  },
+  {
+   "step": "Add the approved home to the register",
+   "duty": "L-1128"
+  },
+  {
+   "step": "Take a request for a home and look for a match",
+   "duty": "251",
+   "decision": {
+    "question": "Is there a home that fits?",
+    "branches": [
+     "yes: ask the carer, and the authority decides",
+     "only for a short time: agree an end date",
+     "no: tell the agency at once so it can look elsewhere",
+     "a child may be in danger now: the authority is called first"
+    ]
+   }
+  },
+  {
+   "step": "Arrange help for the home, such as child care or a weekend of relief",
+   "duty": "244"
+  },
+  {
+   "step": "Visit and review how the stay is going",
+   "duty": "241"
+  },
+  {
+   "step": "Write up the file outside KEYFLOW",
+   "duty": "237"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may place a child in foster care, who approves a foster home and for how long, what checks a carer needs, whether a private body may do this work, what must be reported and to whom, what allowance is paid, and how records about children must be kept were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "237",
+   "status": "missing",
+   "product": "this record is the child's case. Nothing about a named child goes into a contact, note, tag, task or booking: the certified 21-1021.00 keeps every case, assessment, health and safeguarding record about a named child or family out of KEYFLOW, from the rulings on health records (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401) and the open question on who may read notes (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465). A whole-word search of the app pages, web components, shared and schema code (tests left out) for foster, adoptive, respite, social worker, caseworker, home study and safeguarding finds nothing. The register of foster homes is a different record, rated in row L-1128",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (an owner question on a non-clinical case status and plan); WORK-LEDGER OQ-A2-03 (open, docs/reconstruction/WORK-LEDGER.json:9465). The child's record itself is not drafted, kept out by ruling. Referenced."
+  },
+  {
+   "duty": "241",
+   "status": "missing",
+   "product": "making and reviewing the plan for a child in a home is planning and judgement about a named child. Nothing about a named child goes into a contact, note, tag, task or booking: the certified 21-1021.00 keeps every case, assessment, health and safeguarding record about a named child or family out of KEYFLOW, from the rulings on health records (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401) and the open question on who may read notes (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465). Around it only: the day of a review with a carer can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), with no reason written",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment (an owner question on a non-clinical case status and plan); WORK-LEDGER OQ-A2-03 (open, docs/reconstruction/WORK-LEDGER.json:9465). The child's record itself is not drafted, kept out by ruling. Referenced."
+  },
+  {
+   "duty": "250",
+   "status": "missing",
+   "product": "passing word between the carer, the birth family, the school and the authority is the go-between role itself, about a named child. Around it only: each agency can be a contact, rated in rows 245 and L-1127",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3), with its L101 amendment; planned S3-E7-CONSENT-LEDGER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:5302, todo). Referenced."
+  },
+  {
+   "duty": "245",
+   "status": "partial",
+   "product": "the referral of the carer. Each agency is a contact marked Referral Source, Partner or Community (apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:11; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16) with what it offers and how to apply in a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), and which carer was sent where can be a dated note on the carer's contact. An email goes out from the organisation's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient; it opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The coordinator as set here does not hold revenue, so the manager sends it. The advice is missing. Nothing about a named child goes into a contact, note, tag, task or booking: the certified 21-1021.00 keeps every case, assessment, health and safeguarding record about a named child or family out of KEYFLOW, from the rulings on health records (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401) and the open question on who may read notes (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465), so a referral of the child is not written here. Not held: consent to share, and whether the carer was helped",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3), with its L101 amendment; planned S3-E7-CONSENT-LEDGER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:5302, todo). Referenced."
+  },
+  {
+   "duty": "244",
+   "status": "partial",
+   "product": "the arranging of help for the foster home, such as child care, a parenting class or a weekend's relief. The provider is a contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593), what was agreed is a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), and the day to check it began is a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). An email goes out from the organisation's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient; it opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The coordinator as set here does not hold revenue, so the manager sends it. Giving the service is missing. Nothing about a named child goes into a contact, note, tag, task or booking: the certified 21-1021.00 keeps every case, assessment, health and safeguarding record about a named child or family out of KEYFLOW, from the rulings on health records (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401) and the open question on who may read notes (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465). Not held: a link between the carer and the provider, and hours used",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "251",
+   "status": "missing",
+   "product": "placing a child is a decision and an act made with the authority, the carer and the child. Around it only: a carer's contact can show district and spare beds in added fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), but the contacts search does not read those fields. Nothing about a named child goes into a contact, note, tag, task or booking: the certified 21-1021.00 keeps every case, assessment, health and safeguarding record about a named child or family out of KEYFLOW, from the rulings on health records (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401) and the open question on who may read notes (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465). Not held: a list of free places, a match and its reasons, start and end of a stay",
+   "followUp": "L091 draft FU-ATLAS-CONTACT-FIELD-FILTER; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (1). The placement is not drafted (rating rule and ruling). Referenced."
+  },
+  {
+   "duty": "253",
+   "status": "missing",
+   "product": "recommending foster care and advising carers is judgement and talk",
+   "followUp": "Not drafted: advice (rating rule)."
+  },
+  {
+   "duty": "249",
+   "status": "missing",
+   "product": "judging a person and a home is evaluation. Around it only: the visit can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with the address (packages/db/prisma/schema.prisma:3918). What was seen in the home, and the result of any background check, should not be typed into the booking or a note: any member with crm write can read contact notes (packages/db/src/crm-access.ts:47)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L010 volunteer amendment, for checks done with a date and not the finding. The evaluation is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-1135",
+   "status": "partial",
+   "product": "signing up. A carer is an adult and a contact at crm write, with a tag such as enquired, in training or approved (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:509) and fields the business adds, such as district, spare beds and date of next review (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one current value each (packages/db/prisma/schema.prisma:2746), and first questions and answers are a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51). The interview can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and an information meeting can be a service that people book on the public page (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/server/src/modules/bookings/bookings.controller.ts:330), one contact to each booking (packages/db/prisma/schema.prisma:3900). Interviewing and choosing are missing. Not held: an application with its steps, papers received, and the decision with who made it",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L010 volunteer amendment; G021 draft FU-ATLAS-VOLUNTEER-ROSTER; planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo), which is about staff. Referenced."
+  },
+  {
+   "duty": "L-18464",
+   "status": "missing",
+   "product": "giving the course and judging it are teaching and evaluation. Around it only: a session can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), or a service that carers book (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/server/src/modules/bookings/bookings.controller.ts:330). Under LC-D64 (1) a row that names training people only is missing. This differs from the certified 11-9151.00, where the row is partial on the session's date and on handbook text; the text is rated here in row L-1128. Not held: who came, who finished and when the training must be repeated",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY with its L003 attendance amendment; planned S3-E6-CREDENTIAL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6587, todo). Referenced."
+  },
+  {
+   "duty": "L-1128",
+   "status": "partial",
+   "product": "part of the records. The register of homes: a carer is an adult and a contact at crm write, with a tag such as enquired, in training or approved (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:509) and fields the business adds, such as district, spare beds and date of next review (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one current value each (packages/db/prisma/schema.prisma:2746), gathered in a contact list that shows how many are on it (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:283; apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:659; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:712). The carers' handbook can be a Standard Operating Procedure or an Employee Handbook text (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:239) in the document generator under Settings > Business profile > Outputs, drafted with AI at operations write (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Nothing about a named child goes into a contact, note, tag, task or booking: the certified 21-1021.00 keeps every case, assessment, health and safeguarding record about a named child or family out of KEYFLOW, from the rulings on health records (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401) and the open question on who may read notes (OQ-A2-03, docs/reconstruction/WORK-LEDGER.json:9465), so the register does not say who lives in the home. Not held: past values of a field, carers whose review is late, a budget to spend against (packages/shared/src/v1-modules.ts:279), and counts by month",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (4); G040 draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE; L004 draft FU-ATLAS-STAFF-FILE. Budgets return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-1127",
+   "status": "partial",
+   "product": "keeping track of the agencies. Each is a contact marked as a partner (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:7) with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). An email goes out from the organisation's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient; it opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The coordinator as set here does not hold revenue, so the manager sends it. Trust between people is missing. Not held: a request for a home with its date and answer",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3); L005 draft FU-ATLAS-INTERACTION-LOG; L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "L-1134",
+   "status": "missing",
+   "product": "speaking to a group is a spoken act. Around it only: the talk can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The certified 11-9151.00 does not rate this task; Nonprofit programme officer (G054) and Community outreach worker (G066) rate it missing",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Foster care coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "every partial row: carers and agencies as contacts, with added fields, notes, lists and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Foster care coordinator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows L-1135 and 249: information meetings, visits and calendar events (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Foster care coordinator (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "row L-1128: the door to the document generator (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Foster care coordinator (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "row L-1128: drafts and edits the carers' handbook (apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Foster care coordinator (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "no money duty; the manager sends email; author judgement"
+  },
+  {
+   "role": "Manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "sends the emails in rows 245, 244 and L-1127 (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Manager or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "records the allowance paid to a carer (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Manager or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row stands on the coordinator's own access; email adds to rows 245, 244 and L-1127 and needs the manager. crm write opens every contact in the business (packages/db/src/crm-access.ts:47), so carers' notes are read widely. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Approve a foster home",
+   "approverRole": "Not stated: who may decide was not checked (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none; the date can be a field on the carer, not the decision and its reasons"
+  },
+  {
+   "decision": "Place a child in a home",
+   "approverRole": "Not stated: who may decide was not checked (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none, and none proposed: kept out by ruling"
+  },
+  {
+   "decision": "Report a concern about harm",
+   "approverRole": "Not stated; waiting for an approval may be unsafe (author judgement)",
+   "moneyLimit": null,
+   "product": "none, and none proposed: L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE, an owner question"
+  },
+  {
+   "decision": "Pay a carer the allowance",
+   "approverRole": "Manager or owner",
+   "moneyLimit": null,
+   "product": "an Expense request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:412; apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to the payment recorded later"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement, and every legal power or duty here is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: contacts and calendar events are shared with other roles, and nothing found emits an event for a foster home or a placement.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, registration or background check for this worker, for foster carers or for a body that places children in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (245, 244, L-1135, L-1128, L-1127); 8 missing (237, 241, 250, 251, 253, 249, L-18464, L-1134). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All 8 anchored rows have the same status as in the certified 21-1021.00 (L202c2). Of the five rows from 11-9151.00, 1135, 1128 and 1127 have their certified status, 18464 is missing here and partial there (LC-D64 (1)), and 1134 has no certified status. Each inherited partial was tested against LC-D64: 245, 244 and L-1127 because the contact, note and dated task are the record of what was arranged, L-1135 and L-1128 because the carer's contact is a kept record. The partial rows hold facts about carers and agencies only, never about a child, so the centre of the job stays outside KEYFLOW. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:31:37Z",
+  "note": "time this file was built; one product survey served both G069 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
