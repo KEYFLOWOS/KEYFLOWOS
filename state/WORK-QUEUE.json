@@ -34,9 +34,9 @@
   "doneBatches": 47,
   "byStatusRole": {
    "READY": {
-    "RECORD": 8,
-    "REVIEW": 7,
-    "REPAIR": 1,
+    "RECORD": 9,
+    "REVIEW": 5,
+    "REPAIR": 2,
     "AUTHOR": 371
    },
    "OWNER_BLOCKED": {
@@ -47,6 +47,37 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G017-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G017",
+   "ids": [
+    "PW-DISC-63ed1047c84d70d4",
+    "PW-DISC-3d3616b894ae0cf5"
+   ],
+   "titles": [
+    "Insurance account executive",
+    "Credit union officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G017-LEAN-REVIEW-R2"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    16,
+    "G017-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "G023-LEAN-RECORD",
    "class": "lean-global",
@@ -76,7 +107,7 @@
     22,
     "G023-LEAN-RECORD"
    ],
-   "queuePosition": 1
+   "queuePosition": 2
   },
   {
    "id": "G047-LEAN-RECORD",
@@ -107,7 +138,7 @@
     46,
     "G047-LEAN-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G049-LEAN-RECORD",
@@ -138,7 +169,7 @@
     48,
     "G049-LEAN-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -167,7 +198,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -198,7 +229,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -229,7 +260,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -258,7 +289,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -289,7 +320,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -321,71 +352,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 9
-  },
-  {
-   "id": "G017-LEAN-REVIEW-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G017",
-   "ids": [
-    "PW-DISC-63ed1047c84d70d4",
-    "PW-DISC-3d3616b894ae0cf5"
-   ],
-   "titles": [
-    "Insurance account executive",
-    "Credit union officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G017-LEAN-REPAIR-R2"
-   ],
-   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
-   "eligibility": {
-    "requiredSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    16,
-    "G017-LEAN-REVIEW-R2"
-   ],
    "queuePosition": 10
-  },
-  {
-   "id": "G021-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G021",
-   "ids": [
-    "PW-DISC-4d6a00c1f2877ce0",
-    "PW-DISC-3fcfaaea6f6bf4e8"
-   ],
-   "titles": [
-    "Food bank coordinator",
-    "Trade finance officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G021-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    20,
-    "G021-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 11
   },
   {
    "id": "G029-LEAN-REVIEW-R1",
@@ -417,7 +384,7 @@
     28,
     "G029-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 12
+   "queuePosition": 11
   },
   {
    "id": "G042-LEAN-REVIEW-R1",
@@ -449,7 +416,7 @@
     41,
     "G042-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 13
+   "queuePosition": 12
   },
   {
    "id": "G043-LEAN-REVIEW-R1",
@@ -481,7 +448,7 @@
     42,
     "G043-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 14
+   "queuePosition": 13
   },
   {
    "id": "G045-LEAN-REVIEW-R1",
@@ -512,6 +479,37 @@
     1,
     44,
     "G045-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 14
+  },
+  {
+   "id": "G021-LEAN-REPAIR-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REPAIR",
+   "batch": "G021",
+   "ids": [
+    "PW-DISC-4d6a00c1f2877ce0",
+    "PW-DISC-3fcfaaea6f6bf4e8"
+   ],
+   "titles": [
+    "Food bank coordinator",
+    "Trade finance officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G021-LEAN-REVIEW-R1"
+   ],
+   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    2,
+    1,
+    20,
+    "G021-LEAN-REPAIR-R2"
    ],
    "queuePosition": 15
   },

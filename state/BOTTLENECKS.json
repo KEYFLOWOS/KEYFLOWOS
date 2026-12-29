@@ -1713,11 +1713,11 @@
    "wipCap": 16,
    "openBatches": 16,
    "next": [
+    "G017-LEAN-RECORD",
     "G023-LEAN-RECORD",
     "G047-LEAN-RECORD",
     "G049-LEAN-RECORD",
-    "IG052-INGEST-RECORD",
-    "IG159-INGEST-RECORD"
+    "IG052-INGEST-RECORD"
    ]
   }
  },
@@ -4961,9 +4961,9 @@
   ],
   "certificates": 1887,
   "supersedingRevisions": 921,
-  "reviews": 2532,
-  "holdReviews": 347,
-  "passReviews": 2170,
+  "reviews": 2536,
+  "holdReviews": 348,
+  "passReviews": 2173,
   "holdsPerCertificate": 0.184,
   "certificatesPerDay": {
    "2026-12-12": 306,
@@ -4979,12 +4979,12 @@
    "2026-12-29": 53
   },
   "holdPatterns": {
-   "UNCLASSIFIED": 1339,
+   "UNCLASSIFIED": 1344,
    "KL_HONESTY": 126,
    "SETUP_PRESTATE": 89,
    "REPEAT_DECISION": 40,
    "UNBOUND_REFERENCE_OR_AMOUNT": 33,
-   "TIMESTAMP_WINDOW": 30,
+   "TIMESTAMP_WINDOW": 31,
    "DUTY_FIDELITY": 26,
    "EMERGENCY_ROLE_GATING": 22,
    "SKIPPED_MANDATORY_STEP": 17,
