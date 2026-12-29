@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G062-LEAN-REPAIR-R2",
+ "batch": "G062",
+ "revision": 2,
+ "role": "REPAIR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G062",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-7b85d644f9504751",
+   "file": "LEAN-PW-DISC-7b85d644f9504751-G062r2.json",
+   "sha256": "474c3b7b8d344dd4ddde4dea58927789677be8006e4e22b18a026e4e8d1be48b",
+   "branchPath": "wip/G062/r2/LEAN-PW-DISC-7b85d644f9504751-G062r2.json",
+   "driveId": "12qP_cB8FyEttwSrCAvlS6E-Hkli_9G3y",
+   "receiptSha256": "461424fcce6a564ee781684fdfb8a2d1864ffc3842cfef12a2de5943d94a43fb",
+   "receiptFile": "wip/G062/r2/LEAN-PW-DISC-7b85d644f9504751-G062r2-receipt.json"
+  },
+  {
+   "id": "PW-DISC-5e6917ccc4423440",
+   "file": "LEAN-PW-DISC-5e6917ccc4423440-G062r2.json",
+   "sha256": "882bfcb9f68a6b84670041a95712c9f9f5a9f8d74105512fb52b79fd9b20ae0a",
+   "branchPath": "wip/G062/r2/LEAN-PW-DISC-5e6917ccc4423440-G062r2.json",
+   "driveId": "1wT2j_QDGnO0WHhAwaHydfH7kLfAhB4nO",
+   "receiptSha256": "5cefa885b431be2651a985047b263774c367f8d9e5073ac487d07d63d4e100b2",
+   "receiptFile": "wip/G062/r2/LEAN-PW-DISC-5e6917ccc4423440-G062r2-receipt.json"
+  }
+ ],
+ "note": "Repair of G062 r1 after Claude-r3's HOLDs: Public works supervisor 11434 and 11435, Livestream producer L-7669 are now missing (0/11/8 and 0/6/12)."
+}

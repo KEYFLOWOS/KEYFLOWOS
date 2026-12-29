@@ -1,0 +1,683 @@
+{
+  "schema": "peopleworks.atlas.lean-dossier.v1",
+  "batch": "G062r1",
+  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G062",
+  "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+  "occupationId": "PW-DISC-5e6917ccc4423440",
+  "title": "Livestream producer",
+  "globalLabel": {
+    "id": "PW-DISC-5e6917ccc4423440",
+    "title": "Livestream producer",
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1472 (canonicalCandidate 27-2012.00, narrower)"
+  },
+  "anchorOnetCodes": [
+    "27-2012.00"
+  ],
+  "relevance": {
+    "tier": "B",
+    "score": "54.1",
+    "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1179"
+  },
+  "derivedFrom": "New dossier. Anchor baseline: certified 27-2012.00 (LEAN-27-2012.00-L177c3.json, ledgers/CL-LEAN-20261217-A311-r1.json). Label rows were compared by script with the newest certified lean dossiers of their own codes: 27-2012.05 (L154c3), 27-4011.00 (L175c3) and 27-2012.03 (L060c1), all in CL-LEAN-20261217-A311-r1; 27-4012.00 (L265r2, CL-LEAN-20261218-A321-r1); 27-3031.00 (L088c3, CL-LEAN-20261217-A297-r1); and 27-3023.00 (L192c1, CL-LEAN-20261217-A308-r1).",
+  "sources": {
+    "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:382. The 30 tasks of 27-2012.00 are task_statements.csv:7730-7759. O*NET lists no title with livestream, live stream or webcast producer. Near titles: \"Broadcast Producer\" (27-2012.00, job_titles.csv:14617), \"Digital Producer\" (27-2012.00, job_titles.csv:14625), \"Digital Media Producer\" (27-2012.00, job_titles.csv:14624), \"Multimedia Producer\" (27-2012.00, job_titles.csv:14642), \"Podcast Producer\" (27-2012.00, job_titles.csv:14650), \"Video Producer\" (27-2012.00, job_titles.csv:14671), \"Remote Operations Producer\" (27-2012.05, job_titles.csv:14725), \"Event AV Operator (Event Audio Visual Operator)\" (27-4011.00, job_titles.csv:15668), \"Video Operator\" (27-4011.00, job_titles.csv:15685). No task statement names a livestream or a live chat; the only O*NET trace is the software row Live streaming software under 27-2012.00.",
+    "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+    "web": "Two public pages (wikipedia.org on public works and on live streaming) were tried once each; the network settings did not allow them, so no web page is a source."
+  },
+  "scopeStatement": "Reading chosen: the person who answers for a show sent out live over the internet, such as a church service, a launch, a panel, a concert or a sale, from the client's request to the recording handed over. On a small job the same person also runs the switcher and watches the stream. Setting: a small streaming or audio-visual firm in Trinidad and Tobago (author judgement, UNVERIFIED). It differs from the anchor, a producer or director of stage, film and television, in choosing the sites, keeping the line up, answering viewers during the show, and having no station behind it. Nearest labels: Event producer (PW-DISC-57bec1806e513767, G049r1) answers for the show in the room (stage, performers, running order), and this person for the show on the screen; on a hybrid event both work together, and rows 22539, 22525, 22521, 22526 and 22520 are shared with that file at the same status. Festival producer (PW-DISC-9554f19c85028e41, being written in batch G063) runs a festival's programme, vendors and budget. Broadcast technician (PW-DISC-370db4c3cdaa47c6, ingest IG118, 27-4012.00) and Broadcast scheduler (PW-DISC-f256048b3772a85e, IG324, 27-2012.03) work for a station. Television producer (PW-DISC-64397b2ce6c58f3a) is an alias of the anchor. Content creator (PW-DISC-62d7b4a953bddc24, 27-3043.00) makes and fronts their own material. None is the same job. A search of the queue and ingest titles finds no streamer, webcast or social media producer label. The hosting of a stream stays outside KEYFLOW, which holds the business around it: the quote, the crew calls, the bills and the messages.",
+  "coreDuties": [
+    {
+      "id": "22517",
+      "duty": "Direct live broadcasts, films and recordings, or non-broadcast programming for public entertainment or education.",
+      "taskType": "Core",
+      "importance": 4.3,
+      "rows": [
+        "task_statements.csv:7732",
+        "task_ratings.csv:67698"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22525",
+      "duty": "Identify and approve equipment and elements required for productions, such as scenery, lights, props, costumes, choreography, and music.",
+      "taskType": "Core",
+      "importance": 3.89,
+      "rows": [
+        "task_statements.csv:7740",
+        "task_ratings.csv:67770"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22520",
+      "duty": "Supervise and coordinate the work of camera, lighting, design, and sound crew members.",
+      "taskType": "Core",
+      "importance": 4.15,
+      "rows": [
+        "task_statements.csv:7736",
+        "task_ratings.csv:67734"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22521",
+      "duty": "Confer with technical directors, managers, crew members, and writers to discuss details of production, such as photography, script, music, sets, and costumes.",
+      "taskType": "Core",
+      "importance": 4.1,
+      "rows": [
+        "task_statements.csv:7737",
+        "task_ratings.csv:67743"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22526",
+      "duty": "Establish pace of programs and sequences of scenes according to time requirements and cast and set accessibility.",
+      "taskType": "Core",
+      "importance": 3.85,
+      "rows": [
+        "task_statements.csv:7741",
+        "task_ratings.csv:67779"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22532",
+      "duty": "Perform management activities, such as budgeting, scheduling, planning, and marketing.",
+      "taskType": "Core",
+      "importance": 3.95,
+      "rows": [
+        "task_statements.csv:7738",
+        "task_ratings.csv:67752"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22523",
+      "duty": "Review film, recordings, or rehearsals to ensure conformance to production and broadcast standards.",
+      "taskType": "Core",
+      "importance": 4.2,
+      "rows": [
+        "task_statements.csv:7734",
+        "task_ratings.csv:67716"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22538",
+      "duty": "Obtain rights to scripts or to such items as existing video footage.",
+      "taskType": "Core",
+      "importance": 3.2,
+      "rows": [
+        "task_statements.csv:7746",
+        "task_ratings.csv:67824"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "22539",
+      "duty": "Write and submit proposals to bid on contracts for projects.",
+      "taskType": "Supplemental",
+      "importance": 3.98,
+      "rows": [
+        "task_statements.csv:7747",
+        "task_ratings.csv:67833"
+      ],
+      "anchor": "27-2012.00"
+    },
+    {
+      "id": "L-3895",
+      "duty": "Test equipment to ensure proper operation.",
+      "taskType": "Core",
+      "importance": 4.0,
+      "rows": [
+        "task_statements.csv:7803",
+        "task_ratings.csv:68310"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-2012.05 Media Technical Directors/Managers, task 3895, statement copied exactly (task_statements.csv:7803; importance and type are that occupation's). For this title: testing cameras, sound, encoder, internet line and the stream itself with a private run before going live. No anchor task names a test"
+    },
+    {
+      "id": "L-4013",
+      "duty": "Select sources from which programming will be received or through which programming will be transmitted.",
+      "taskType": "Core",
+      "importance": 4.3,
+      "rows": [
+        "task_statements.csv:8186",
+        "task_ratings.csv:71739"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-4012.00 Broadcast Technicians, task 4013, statement copied exactly (task_statements.csv:8186; importance and type are that occupation's). For this title: choosing where the show goes out (a video site, a social page, the client's own page, or several at once) and which feeds come in, such as a guest joining from home. The statement is a broadcast technician's"
+    },
+    {
+      "id": "L-23951",
+      "duty": "Post and update content on the company's Web site and social media outlets.",
+      "taskType": "Core",
+      "importance": 4.41,
+      "rows": [
+        "task_statements.csv:8028",
+        "task_ratings.csv:70317"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-3031.00 Public Relations Specialists, task 23951, statement copied exactly (task_statements.csv:8028; importance and type are that occupation's). For this title: putting up the date, link and picture before the show, and changing them if the time moves. The statement is a public relations specialist's"
+    },
+    {
+      "id": "L-3904",
+      "duty": "Switch between video sources in a studio or on multi-camera remotes, using equipment such as switchers, video slide projectors, and video effects generators.",
+      "taskType": "Core",
+      "importance": 4.69,
+      "rows": [
+        "task_statements.csv:7798",
+        "task_ratings.csv:68265"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-2012.05 Media Technical Directors/Managers, task 3904, statement copied exactly (task_statements.csv:7798; importance and type are that occupation's). For this title: cutting between cameras, slides and remote guests during the show. On a small stream the producer does this alone (author judgement); with a crew it is the technical director's"
+    },
+    {
+      "id": "L-4009",
+      "duty": "Monitor strength, clarity, and reliability of incoming and outgoing signals, and adjust equipment as necessary to maintain quality broadcasts.",
+      "taskType": "Core",
+      "importance": 4.39,
+      "rows": [
+        "task_statements.csv:8182",
+        "task_ratings.csv:71703"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-4012.00 Broadcast Technicians, task 4009, statement copied exactly (task_statements.csv:8182; importance and type are that occupation's). For this title: watching the outgoing stream for dropped frames, silence or a weak line, and lowering quality or changing line when needed. The statement is a broadcast technician's"
+    },
+    {
+      "id": "L-4017",
+      "duty": "Substitute programs in cases where signals fail.",
+      "taskType": "Core",
+      "importance": 3.96,
+      "rows": [
+        "task_statements.csv:8190",
+        "task_ratings.csv:71775"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-4012.00 Broadcast Technicians, task 4017, statement copied exactly (task_statements.csv:8190; importance and type are that occupation's). For this title: putting up a holding picture, a recorded clip or a second line when the feed fails, and telling viewers"
+    },
+    {
+      "id": "L-22649",
+      "duty": "Communicate with readers, viewers, advertisers, or the general public via mail, email, or telephone.",
+      "taskType": "Core",
+      "importance": 4.16,
+      "rows": [
+        "task_statements.csv:8018",
+        "task_ratings.csv:70227"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-3023.00 News Analysts, Reporters, and Journalists, task 22649, statement copied exactly (task_statements.csv:8018; importance and type are that occupation's). For this title: answering viewers and sponsors. During the show this is the live chat, which the statement does not name; before and after it is email and messages. The statement is a journalist's"
+    },
+    {
+      "id": "L-3990",
+      "duty": "Compress, digitize, duplicate, and store audio and video data.",
+      "taskType": "Core",
+      "importance": 3.71,
+      "rows": [
+        "task_statements.csv:8152",
+        "task_ratings.csv:71433"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-4011.00 Audio and Video Technicians, task 3990, statement copied exactly (task_statements.csv:8152; importance and type are that occupation's). For this title: saving the recording, making a clean copy and short clips, and handing them over"
+    },
+    {
+      "id": "L-7669",
+      "duty": "Evaluate new and existing programming to assess suitability and the need for changes, using information such as audience surveys and feedback.",
+      "taskType": "Core",
+      "importance": 3.58,
+      "rows": [
+        "task_statements.csv:7774",
+        "task_ratings.csv:68049"
+      ],
+      "labelSpecific": true,
+      "source": "O*NET 31.0 27-2012.03 Media Programming Directors, task 7669, statement copied exactly (task_statements.csv:7774; importance and type are that occupation's). For this title: reading what viewers said, how many stayed and when they left, to change the next show. The statement is a programme director's"
+    }
+  ],
+  "coreDutiesSelectionNote": "Kept: 9 of the anchor's 30 tasks. Left out as stage, film or news work: 22515, 22516, 22519, 22522, 22524, 22528, 22533, 22514, 22536, 22537, 22541, 22542 and 22543. Left out as covered: 22518 and 22527 by 22520 and 22521; 22529 (call sheets) by 22520 and 22532; 22535 (editing) by L-3990; 22540 (marketing plans) by L-23951. Left out as rare here (author judgement): 22530, 22531 and 22534. Label-specific: nine tasks copied exactly from six other codes: tests, sites and feeds, the announcement, switching, stream health, the fallback, viewers, the recording, and viewer feedback. They were written for stations, newsrooms and press offices; each source line says what changes for a livestream. Related tasks not repeated: 27-4011.00 tasks 3981 and 3987 say much the same as 4009 and 3904.",
+  "tools": [
+    {
+      "category": "Video creation and editing software",
+      "example": "Live streaming software",
+      "row": "software_skills.csv:21341"
+    },
+    {
+      "category": "Video creation and editing software",
+      "example": "YouTube",
+      "row": "software_skills.csv:21369"
+    },
+    {
+      "category": "Web page creation and editing software",
+      "example": "Facebook",
+      "row": "software_skills.csv:21327"
+    },
+    {
+      "category": "Video conferencing software",
+      "example": "Zoom",
+      "row": "software_skills.csv:21370"
+    },
+    {
+      "category": "Cloud-based data access and sharing software",
+      "example": "Google Drive",
+      "row": "software_skills.csv:21332"
+    },
+    {
+      "category": "Video creation and editing software",
+      "example": "Adobe Premiere Pro",
+      "row": "software_skills.csv:21305"
+    },
+    {
+      "category": "Web page creation and editing software",
+      "example": "Social media sites",
+      "row": "software_skills.csv:21362"
+    },
+    {
+      "category": "Video creation and editing software",
+      "example": "Video encoder software",
+      "row": "software_skills.csv:22101"
+    }
+  ],
+  "toolsNote": "Seven software rows O*NET lists for 27-2012.00 and one for 27-4012.00. O*NET names no product for the live streaming row. Which tools Trinidad and Tobago firms use was not checked. Cameras, switchers, microphones, encoders and mobile internet lines are equipment, not software.",
+  "records": [
+    {
+      "name": "Show sheet",
+      "fields": [
+        "client and title",
+        "date, start and length",
+        "place and internet line",
+        "sites and links",
+        "host and guests with contact",
+        "crew and calls"
+      ],
+      "basis": "tasks 22532, 22520, 4013; product: a booking and calendar events"
+    },
+    {
+      "name": "Running order",
+      "fields": [
+        "part and start",
+        "length",
+        "who speaks",
+        "camera, slide or clip",
+        "music and its clearance",
+        "fallback if it fails"
+      ],
+      "basis": "tasks 22526, 4017; product: free text in a calendar event"
+    },
+    {
+      "name": "Pre-show check",
+      "fields": [
+        "item",
+        "passed or failed",
+        "fixed how",
+        "checked by",
+        "time"
+      ],
+      "basis": "task 3895; product: none"
+    },
+    {
+      "name": "Stream log",
+      "fields": [
+        "time",
+        "what went wrong",
+        "what was done",
+        "how long viewers were affected"
+      ],
+      "basis": "tasks 4009, 4017; product: none"
+    },
+    {
+      "name": "Rights list",
+      "fields": [
+        "song, clip or picture",
+        "owner",
+        "cleared for which sites",
+        "until when",
+        "fee"
+      ],
+      "basis": "task 22538; product: a drafted agreement and an expense"
+    },
+    {
+      "name": "After-show report",
+      "fields": [
+        "viewers and longest watched part",
+        "questions and comments",
+        "sponsor mentions made",
+        "link to recording and clips",
+        "changes for next time"
+      ],
+      "basis": "tasks 7669, 3990; product: notes on the client"
+    }
+  ],
+  "journey": [
+    {
+      "step": "Ask what the show is for, who should watch and where they already are",
+      "duty": "22521"
+    },
+    {
+      "step": "Send the price for crew, equipment, line and recording",
+      "duty": "22539",
+      "decision": {
+        "question": "Does the client accept?",
+        "branches": [
+          "yes: take the deposit and fix the date",
+          "with changes: cut cameras or length and price again",
+          "no: close it"
+        ]
+      }
+    },
+    {
+      "step": "Choose the sites and the guest feeds",
+      "duty": "L-4013"
+    },
+    {
+      "step": "Clear the music, clips and pictures",
+      "duty": "22538",
+      "decision": {
+        "question": "Is everything cleared for every site?",
+        "branches": [
+          "yes: use it",
+          "no: replace it or leave that part off the stream"
+        ]
+      }
+    },
+    {
+      "step": "Write the running order with a fallback for each part",
+      "duty": "22526"
+    },
+    {
+      "step": "Announce the show with its link",
+      "duty": "L-23951"
+    },
+    {
+      "step": "Test cameras, sound, line and stream with a private run",
+      "duty": "L-3895",
+      "decision": {
+        "question": "Do picture, sound and line hold steady?",
+        "branches": [
+          "yes: go live on time",
+          "no, but there is a second line: change to it",
+          "no: tell the client, and delay or record it instead"
+        ]
+      }
+    },
+    {
+      "step": "Direct and switch the show",
+      "duty": "22517"
+    },
+    {
+      "step": "Watch the outgoing stream",
+      "duty": "L-4009",
+      "decision": {
+        "question": "Has the feed dropped?",
+        "branches": [
+          "no: carry on",
+          "briefly: lower the quality",
+          "yes: put up the holding picture and change line"
+        ]
+      }
+    },
+    {
+      "step": "Answer viewers and pass good questions to the host",
+      "duty": "L-22649"
+    },
+    {
+      "step": "Save the recording and hand over clips",
+      "duty": "L-3990"
+    },
+    {
+      "step": "Go through comments and viewer figures with the client",
+      "duty": "L-7669"
+    }
+  ],
+  "ttNote": {
+    "status": "UNVERIFIED",
+    "text": "Trinidad and Tobago: whether a livestream needs any licence or permission, how music, clips and pictures must be cleared for online use and with whom, what consent is needed to show guests, children or an audience, what rules apply to paid mentions and to lotteries or sales run on a stream, and which sites and payment methods work locally were not checked against a primary source. Nothing is stated, and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+  },
+  "productGaps": [
+    {
+      "duty": "22517",
+      "status": "missing",
+      "product": "directing a live show is done live, by voice and at the desk. A search of the web app, server, schema and shared code for livestreaming, webcast, RTMP, stream key, simulcast, call sheet, running order and cue sheet finds nothing; run-of-show stands only in the description of a starter package (apps/server/src/modules/onboarding-concierge/industry-templates.ts:216)",
+      "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment (the order to direct from); L060 draft FU-ATLAS-BROADCAST-PROGRAMME-LOG (owner ruling first on stations). Directing is not proposed. Referenced."
+    },
+    {
+      "duty": "22525",
+      "status": "missing",
+      "product": "choosing the set, lights, graphics, cameras and music is a creative judgement. Around it only: what is bought or hired can be an expense or a supplier bill (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30). Not held: a list of what one show needs with who brings it",
+      "followUp": "L091 draft FU-ATLAS-CASTING-BREAKDOWN with its L097 and L177 amendments; L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L072 hired-in amendment. Referenced."
+    },
+    {
+      "duty": "22520",
+      "status": "partial",
+      "product": "coordinating only. A camera or sound person's call can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with one staff member (apps/web/src/app/app/bookings/page.tsx:472), a place (packages/db/prisma/schema.prisma:3918) and notes (packages/db/prisma/schema.prisma:3917); the same person cannot be given two overlapping bookings (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). The form needs a service first (apps/web/src/app/app/bookings/components/booking-form.tsx:245). Not held: one crew list per show, several people on one booking, and who has confirmed. A person can be a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), with weekly bookable hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280); the Free plan allows one and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). Supervising is missing",
+      "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; research draft FU-ATLAS-WORK-ORDER with its L064 amendment. Referenced."
+    },
+    {
+      "duty": "22521",
+      "status": "missing",
+      "product": "talking the show through with the client, host and crew is conferring. Around it only: the meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: who came and what was decided",
+      "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+    },
+    {
+      "duty": "22526",
+      "status": "missing",
+      "product": "setting the order and pace of the parts is planning and judgement. Around it only: the order can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277), and the calendar pages have no way to change that text later, so a late change means a new entry. Not held: parts with a start, a length, a speaker and what is on screen",
+      "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment; referenced."
+    },
+    {
+      "duty": "22532",
+      "status": "partial",
+      "product": "the scheduling. Set-up, rehearsal and show can each be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times and text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later, and the client's job a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469). Money taken and spent are invoices and expenses (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/expenses/expenses.controller.ts:169). Not held: a budget for one show with estimate and actual cost; Budgets and Projects are hidden (packages/shared/src/v1-modules.ts:279; packages/shared/src/v1-modules.ts:515). Planning is a judgement",
+      "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L071 event-budget amendment. Projects returns in V1.2 (docs/reconstruction/BUILD-MAP-001.md:1185). Referenced."
+    },
+    {
+      "duty": "22523",
+      "status": "missing",
+      "product": "watching the rehearsal or a test run to see that it is good enough is judging. Around it only: what to change can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277)",
+      "followUp": "L027 draft FU-ATLAS-PROOF-APPROVAL with its L086 amendment (a version the client comments on); L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+    },
+    {
+      "duty": "22538",
+      "status": "partial",
+      "product": "the paper and the fee. A Content Licensing Agreement can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:291), and the fee is an expense or a supplier bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30). Not held: which song, clip or picture is cleared for which show and site, and until when. Asking for the right is missing. What a stream needs cleared is UNVERIFIED",
+      "followUp": "L091 draft FU-ATLAS-CASTING-BREAKDOWN with its L177 amendment (rights per production); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+    },
+    {
+      "duty": "22539",
+      "status": "partial",
+      "product": "the priced bid. It is a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669), and the words around it can be a Proposal Template drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:206). Not held: two options in one quote, and the cost behind each line",
+      "followUp": "L064 draft FU-ATLAS-QUOTE-OPTIONS; L110 draft FU-ATLAS-ESTIMATE-BUILDUP. Referenced."
+    },
+    {
+      "duty": "L-3895",
+      "status": "missing",
+      "product": "testing the equipment and the line is a technical check. Around it only: the time for it can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277), and a camera can be an Equipment entry in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110). Not held: a pre-show checklist with each item passed or failed and by whom",
+      "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L059 test-log amendment. Referenced."
+    },
+    {
+      "duty": "L-4013",
+      "status": "missing",
+      "product": "choosing and connecting the feeds and the places the show goes out is done in the streaming software. Not held: the sites, links and settings of each show. Social is hidden (packages/shared/src/v1-modules.ts:756)",
+      "followUp": "Not proposed: an operating act (rating rule). The show's own record: L002 draft FU-ATLAS-ENGAGEMENT-RECORD, referenced."
+    },
+    {
+      "duty": "L-23951",
+      "status": "partial",
+      "product": "the announcement on the business's own page: the promotions banner on the public booking page (apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/book/[slug]/page.tsx:1573), with a link (apps/web/src/app/app/store/components/merchandising-panel.tsx:884; apps/web/src/app/book/[slug]/page.tsx:1586) and start and end dates (apps/web/src/app/app/store/components/merchandising-panel.tsx:895), at storefront write. It is one banner for the whole business, not one per show, and suits the producer's own streams more than a client's. Not held: posting to social media or a video site; Social and Content operations are hidden (packages/shared/src/v1-modules.ts:756; packages/shared/src/v1-modules.ts:744)",
+      "followUp": "planned H1-E10-COMPOSER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:3599, todo) (social composer). Referenced."
+    },
+    {
+      "duty": "L-3904",
+      "status": "missing",
+      "product": "cutting between cameras, slides and guests is operating equipment live. The certified 27-2012.05 rates it the same way",
+      "followUp": "Not proposed: an operating act with no record of its own (rating rule)."
+    },
+    {
+      "duty": "L-4009",
+      "status": "missing",
+      "product": "watching the stream and changing its settings is monitoring and operating. Not held: a log of faults during a show with the time and what was done. A search of the web app, server, schema and shared code for livestreaming, webcast, RTMP, stream key, simulcast, call sheet, running order and cue sheet finds nothing; run-of-show stands only in the description of a starter package (apps/server/src/modules/onboarding-concierge/industry-templates.ts:216)",
+      "followUp": "L060 draft FU-ATLAS-BROADCAST-PROGRAMME-LOG (discrepancies; owner ruling first on stations); L003 draft FU-ATLAS-INCIDENT. Referenced."
+    },
+    {
+      "duty": "L-4017",
+      "status": "missing",
+      "product": "putting something else on air when the feed fails is a live act. Around it only: the plan for it can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277) beforehand",
+      "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment (the fallback for each part). The act is not proposed. Referenced."
+    },
+    {
+      "duty": "L-22649",
+      "status": "partial",
+      "product": "messages before and after the show, to one known person at a time. A viewer or sponsor can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). An email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: the live chat, which stays on the streaming site, and any list of questions from it",
+      "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L088 draft FU-ATLAS-MEDIA-RELATIONS (enquiry log). Referenced."
+    },
+    {
+      "duty": "L-3990",
+      "status": "missing",
+      "product": "copying, converting and storing the recording is technical work in other software. The Assets library is hidden (packages/shared/src/v1-modules.ts:691). Around it only: a link to the file can be pasted into a note on the client (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: the recording and its clips against the job",
+      "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+    },
+    {
+      "duty": "L-7669",
+      "status": "missing",
+      "product": "judging the show is a person's act, and no page keeps the evaluation. Around it only: a viewer's or client's comment can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), tied to the person and not to the show. Not held: viewer numbers, watch time and answers to a survey; Connections other than Gmail are hidden (packages/shared/src/v1-modules.ts:491). The note keeps one input, not the evaluation, and row 22523 is missing on like evidence. The certified dossier of this statement's code rates it partial; it differs here for that reason",
+      "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; referenced. Viewer figures stay on the streaming site (author judgement), not drafted."
+    }
+  ],
+  "roleAccess": [
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "revenue",
+      "access": "write",
+      "why": "quotes, invoices and email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "crm",
+      "access": "write",
+      "why": "clients, sponsors, guests and viewers with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "bookings",
+      "access": "write",
+      "why": "crew calls, staff members and the calendar (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "expenses",
+      "access": "write",
+      "why": "hire, rights and crew costs (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "storefront",
+      "access": "write",
+      "why": "the banner that announces a show (apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/app/store/components/merchandising-panel.tsx:884)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "operations",
+      "access": "write",
+      "why": "agreements and proposals (apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); the same access also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "settings",
+      "access": "read",
+      "why": "the way to Business profile, where documents are (apps/web/src/lib/nav-config.ts:282); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+    },
+    {
+      "role": "Livestream producer (owner or lead producer)",
+      "module": "content",
+      "access": "write",
+      "why": "cameras and other equipment in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19); context only, no row rests on it"
+    },
+    {
+      "role": "Production assistant (member)",
+      "module": "bookings",
+      "access": "write",
+      "why": "crew calls and calendar entries (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+    },
+    {
+      "role": "Production assistant (member)",
+      "module": "crm",
+      "access": "write",
+      "why": "notes on viewers and guests; the Staff preset gives read only, so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+    },
+    {
+      "role": "Production assistant (member)",
+      "module": "revenue",
+      "access": "none",
+      "why": "prices and email stay with the producer"
+    },
+    {
+      "role": "Camera, sound or graphics crew (member)",
+      "module": "bookings",
+      "access": "read",
+      "why": "sees the call; a freelancer without a sign-in gets it by phone"
+    }
+  ],
+  "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The producer is taken to be the owner or a lead with access set per member; the Staff preset gives write only on bookings and no settings, team or AI access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so an employed producer on that preset could do only the bookings and calendar part of the partial rows. Roles and their split are author judgement.",
+  "approvals": [
+    {
+      "decision": "Accept the show, its price and later changes",
+      "approverRole": "Client",
+      "moneyLimit": null,
+      "product": "the client accepts a quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261); a running order has no approval of its own"
+    },
+    {
+      "decision": "Use a song, clip or picture on the stream",
+      "approverRole": "The rights holder; the producer decides whether to use it",
+      "moneyLimit": null,
+      "product": "none; what the law requires is UNVERIFIED"
+    },
+    {
+      "decision": "Delay, cut or stop the stream",
+      "approverRole": "Livestream producer with the client; at once when something harmful is shown",
+      "moneyLimit": null,
+      "product": "none"
+    },
+    {
+      "decision": "Hire equipment or crew",
+      "approverRole": "Livestream producer or firm owner",
+      "moneyLimit": null,
+      "product": "expenses write saves and pays the bill; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+    }
+  ],
+  "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+  "ownedEvents": [],
+  "ownedEventsNote": "None claimed: quotes, bookings, bills and notes are shared with other roles. A search of the web app, server, schema and shared code for livestreaming, webcast, RTMP, stream key, simulcast, call sheet, running order and cue sheet finds nothing; run-of-show stands only in the description of a starter package (apps/server/src/modules/onboarding-concierge/industry-templates.ts:216), so no event for a stream starting, failing or ending exists.",
+  "licensing": {
+    "required": "unknown",
+    "body": null,
+    "status": "UNVERIFIED",
+    "note": "No source was checked on a licence or permission for livestreaming, or on music and image rights online, in Trinidad and Tobago; no body is named."
+  },
+  "productGapsNote": "0 covered; 6 partial (22520, 22532, 22538, 22539, L-23951, L-22649); 12 missing (22517, 22525, 22521, 22526, 22523, L-3895, L-4013, L-3904, L-4009, L-4017, L-3990, L-7669). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All nine anchor rows have the same status as in the certified 27-2012.00, and eight of the nine label rows the same status as in the certified dossiers of their own codes; L-7669 (evaluating) is partial there and missing here under LC-D64, as the r1 review found. For the reviewer's eye: L-23951 is partial on the business's own banner only, as certified, and a stricter reader could call it missing for a client's stream. L-22649 is partial on email after or before the show; the live chat, which is the heart of the duty here, is not held at all. No new follow-up is drafted: every gap is held by a draft, a plan item or a release decision named in the rows, or is a live act that is not proposed. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+  "timing": {
+    "builtUtc": "2026-12-29T15:54:19Z",
+    "note": "time this file was built"
+  },
+  "workerName": "Claude-Gauss",
+  "revisionNo": "r2",
+  "authorWorker": "Claude-Gauss",
+  "authorModel": "claude-opus-5-6",
+  "revision": {
+    "supersedes": {
+      "file": "LEAN-PW-DISC-5e6917ccc4423440-G062r1.json",
+      "sha256": "05bf86cb41324ddb4ba533418b1289ebb5fb18570c3d2bdebd7d4aba418f286e",
+      "authorWorker": "Claude-Gauss",
+      "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G062"
+    },
+    "answers": "Claude-r3's review of G062 r1 (reviews/LEAN, PW-DISC-5e6917ccc4423440), HOLD",
+    "holdFindings": [
+      {
+        "row": "L-7669",
+        "fix": "checked and correct: the note keeps one input, not the evaluation; now missing, as 22523 already was"
+      }
+    ],
+    "notesAnswered": [
+      "productGapsNote counts and the comparison with the certified statuses follow the change"
+    ],
+    "unchanged": "every other row, status and cite"
+  }
+}
