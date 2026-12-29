@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG231-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG231",
+ "record": {
+  "file": "scope/ingest/IG231.json",
+  "sha256": "b08ffedaf40d4264bb2a373c35bfba388cf6b447fa20684753eb238d7bb8c85f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ca524e07713fe660",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Nurse practitioner -> 29-1171.00 (exact, ALIAS). Agree. The label is the singular of the occupation title 29-1171.00 itself; the abbreviated title under 29-1141.04 is one other listing, below the LC-D69 MULTI threshold. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 6 of 6 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-ca57f62affcc9520",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Chemical plant technician -> 51-8091.00 (exact, ALIAS). Agree. 'Chemical Plant Operator' and the chemical plant technician titles are under 51-8091.00; running and adjusting the process are its tasks. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 6 of 6 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
