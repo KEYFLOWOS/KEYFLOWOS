@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG124-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG124",
+ "record": {
+  "file": "scope/ingest/IG124.json",
+  "sha256": "1b30e78d9438e4488877801ef5510e322adea588f80c8b3bb23dc756e22399e6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-38e55b677601eb47",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Compost facility operator -> 51-8031.00 (related, NEEDS_DOSSIER). Agree. All 8 tasks of 51-8031.00 are about water, sewage and plant equipment; none names compost, green waste or heaps. Related and NEEDS_DOSSIER follow; no closer code found in the job titles. Checked line by line: 0 of 0 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-394184954829988d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No-code application builder -> 15-1252.00 (narrower, NEEDS_DOSSIER). Agree. The 17 tasks of 15-1252.00 cover user needs, testing and changes but none names a no-code platform; Task 21667 does rest on scientific analysis and mathematical models as stated. aliasRefused names real duties of its own. Checked line by line: 0 of 0 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
