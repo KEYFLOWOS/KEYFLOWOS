@@ -10641,10 +10641,10 @@
    }
   },
   "leases": {
-   "open": 208,
+   "open": 205,
    "stale": 0,
-   "done": 1233,
-   "released": 1,
+   "done": 1235,
+   "released": 2,
    "takeovers": 6,
    "openUnits": [
     {
@@ -10653,20 +10653,6 @@
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T08:25:48Z"
-    },
-    {
-     "unit": "G025-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:19:04Z"
-    },
-    {
-     "unit": "G026-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:19:04Z"
     },
     {
      "unit": "G027-LEAN-REVIEW-R1",
@@ -12095,13 +12081,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:09:25Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 15,
-     "expiresUtc": "2026-12-29T06:18:57Z"
     }
    ],
    "staleUnits": []
