@@ -29,8 +29,8 @@
   "doneBatches": 72,
   "byStatusRole": {
    "READY": {
-    "RECORD": 2,
-    "REVIEW": 9,
+    "RECORD": 3,
+    "REVIEW": 8,
     "AUTHOR": 346
    },
    "OWNER_BLOCKED": {
@@ -73,6 +73,37 @@
    "queuePosition": 1
   },
   {
+   "id": "G038-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G038",
+   "ids": [
+    "PW-DISC-79decd37ad766e4a",
+    "PW-DISC-3fc0c04eaeaf19bb"
+   ],
+   "titles": [
+    "School transport coordinator",
+    "Managing director"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G038-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    37,
+    "G038-LEAN-RECORD"
+   ],
+   "queuePosition": 2
+  },
+  {
    "id": "G068-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -101,7 +132,7 @@
     67,
     "G068-LEAN-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G022-LEAN-REVIEW-R2",
@@ -133,7 +164,7 @@
     21,
     "G022-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G032-LEAN-REVIEW-R1",
@@ -164,38 +195,6 @@
     1,
     31,
     "G032-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 4
-  },
-  {
-   "id": "G038-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G038",
-   "ids": [
-    "PW-DISC-79decd37ad766e4a",
-    "PW-DISC-3fc0c04eaeaf19bb"
-   ],
-   "titles": [
-    "School transport coordinator",
-    "Managing director"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G038-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    37,
-    "G038-LEAN-REVIEW-R1"
    ],
    "queuePosition": 5
   },
