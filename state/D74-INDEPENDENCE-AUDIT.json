@@ -759,9 +759,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG028-INGEST-REVIEW-R2"
+    "IL028-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -1918,9 +1918,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG073-INGEST-REVIEW-R2"
+    "IG073-INGEST-RECORD",
+    "IL073-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -2522,9 +2523,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG096-INGEST-REVIEW-R2"
+    "IL096-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -2598,9 +2599,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG099-INGEST-REVIEW-R2"
+    "IG099-INGEST-RECORD",
+    "IL099-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -2803,9 +2805,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG107-INGEST-REVIEW-R2"
+    "IL107-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -7108,9 +7110,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG271-INGEST-REVIEW-R2"
+    "IL271-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
