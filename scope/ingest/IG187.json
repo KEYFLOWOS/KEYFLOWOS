@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG187-INGEST",
  "ingestBatch": "IG187",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,19 +13,20 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG187",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:15:31Z",
+ "timestampUtc": "2026-12-29T03:14:08Z",
  "labels": [
   {
    "id": "PW-DISC-b74d288b47303609",
    "title": "Disaster preparedness officer",
    "onetCode": "11-9161.00",
    "onetTitle": "Emergency Management Directors",
-   "semanticRelation": "exact",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Civil Preparedness Officer' (job_titles.csv:1796) under this code only and 'Emergency Preparedness Coordinator' (job_titles.csv:1806). Tasks read: Task 7254 'Prepare plans that outline operating procedures to be used in response to disasters or emergencies, such as hurricanes, nuclear accidents, and terrorist attacks, and in recovery from these events' (task_statements.csv:992); Task 7264 'Develop and perform tests and evaluations of emergency management plans in accordance with state and federal regulations' (task_statements.csv:993); Task 7261 'Design and administer emergency or disaster preparedness training courses that teach people how to effectively respond to major emergencies and disasters' (task_statements.csv:995); Task 7257 'Coordinate disaster response or crisis management activities, such as ordering evacuations, opening public shelters, and implementing special needs plans and programs' (task_statements.csv:989); Task 7258 'Develop and maintain liaisons with municipalities, county departments, and similar entities to facilitate plan development, response effort coordination, and exchanges of personnel and equipment' (task_statements.csv:988). The queue gives no draft code. Exact: plans, exercises, liaison and response are all stated."
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Civil Preparedness Officer' (job_titles.csv:1796) under this code only and 'Emergency Preparedness Coordinator' (job_titles.csv:1806). Tasks read: Task 7254 'Prepare plans that outline operating procedures to be used in response to disasters or emergencies, such as hurricanes, nuclear accidents, and terrorist attacks, and in recovery from these events' (task_statements.csv:992); Task 7264 'Develop and perform tests and evaluations of emergency management plans in accordance with state and federal regulations' (task_statements.csv:993); Task 7261 'Design and administer emergency or disaster preparedness training courses that teach people how to effectively respond to major emergencies and disasters' (task_statements.csv:995); Task 7257 'Coordinate disaster response or crisis management activities, such as ordering evacuations, opening public shelters, and implementing special needs plans and programs' (task_statements.csv:989); Task 7258 'Develop and maintain liaisons with municipalities, county departments, and similar entities to facilitate plan development, response effort coordination, and exchanges of personnel and equipment' (task_statements.csv:988). The queue gives no draft code. The code's own title is a director's, while the label is an officer. The owner-confirmed LC-D69 queue gives 'Emergency management officer' on this same code NEEDS_DOSSIER for that reason (LEVEL_UP). Narrower: the officer who prepares plans, training and exercises, not the director who answers for the service.",
+   "aliasRefused": "Level mismatch: an officer mapped to a directors' occupation, the case LC-D69 refused (pattern LEVEL_UP, Emergency management officer on 11-9161.00). 'Civil Preparedness Officer' (job_titles.csv:1796) shows that O*NET files such an officer here, but it does not outweigh that ruling. The dossier must keep the officer's planning, training, exercises and stores apart from the director's work of ordering evacuations (Task 7257) and applying for federal funding (Task 7272)."
   },
   {
    "id": "PW-DISC-b79ddd40d8322bd0",
@@ -36,5 +37,13 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Labor Relations Specialist' (job_titles.csv:2891) under this code, incumbent-reported, and it is the code's own title; the only other code is the residual 13-1199.00. Tasks read: Task 18886 'Negotiate collective bargaining agreements' (task_statements.csv:1502); Task 18883 'Investigate and evaluate union complaints or arguments to determine viability' (task_statements.csv:1503); Task 18882 'Interpret contractual agreements for employers and employees engaged in collective bargaining or other labor relations processes' (task_statements.csv:1506); Task 18900 'Prepare evidence for disciplinary hearings, including preparing witnesses to testify' (task_statements.csv:1507); Task 18884 'Mediate discussions between employer and employee representatives in attempt to reconcile differences' (task_statements.csv:1508). The queue gives no draft code. Exact."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG187-r1-claude-opus-5-6-Claude-r1.json",
+  "findings": [
+   "Disaster preparedness officer: checked against the LC-D69 queue, where Emergency management officer on 11-9161.00 is NEEDS_DOSSIER (LEVEL_UP) -> method changed to NEEDS_DOSSIER with aliasRefused, relation changed from exact to narrower; code kept"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG187",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
