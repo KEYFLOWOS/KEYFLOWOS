@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T10:21:08Z",
+  "asOf": "2026-12-29T10:21:24Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -140,15 +140,15 @@
      "ledgersRecorded": 133,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 59,
-     "last7d": 192
+     "reviews": 62,
+     "last7d": 195
     },
     "Claude-r2": {
-     "ledgersRecorded": 66,
+     "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 27,
-     "last7d": 93
+     "last7d": 96
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
@@ -1641,14 +1641,14 @@
    ]
   },
   "queue": {
-   "units": 401,
-   "ready": 400,
+   "units": 399,
+   "ready": 398,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 610,
+   "remainingLabels": 611,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 16,
+   "openBatches": 13,
    "next": [
     "G028-LEAN-RECORD",
     "G030-LEAN-RECORD",
@@ -6378,6 +6378,27 @@
     "ts": "2026-12-29T03:38:13Z",
     "kind": "globalAliasCovered",
     "map": "scope/ingest/IG215.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A867-r1.json",
+    "ts": "2026-12-29T10:21:24Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG132.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A868-r1.json",
+    "ts": "2026-12-29T10:21:24Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG141.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A869-r1.json",
+    "ts": "2026-12-29T10:21:24Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG155.json",
     "entries": 1
    }
   ]

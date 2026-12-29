@@ -892,7 +892,10 @@
   "CL-LEAN-20261229-A863-r1.json",
   "CL-LEAN-20261229-A864-r1.json",
   "CL-LEAN-20261229-A865-r1.json",
-  "CL-LEAN-20261229-A866-r1.json"
+  "CL-LEAN-20261229-A866-r1.json",
+  "CL-GALIAS-20261229-A867-r1.json",
+  "CL-GALIAS-20261229-A868-r1.json",
+  "CL-GALIAS-20261229-A869-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1191,9 +1194,9 @@
  },
  "v1_globalAliasCovered": {
   "standard": "LC-D69g alias of a global label (PW-DISC id, queue method ALIAS) to the breadth-, lean- or depth-certified O*NET code it equals or narrows; not a dossier; each label once; separate from breadth, depth, lean and v1_aliasCovered",
-  "covered": 507,
+  "covered": 510,
   "denominator": 2211,
-  "percent": 22.9308,
+  "percent": 23.0665,
   "alsoInV1Breadth": 254,
   "additive": "NOT_ADDITIVE: a label already breadth-admitted counts in v1 too; never add this figure to v1, v1_inScope or any other figure (the queue's countsInV1AtScoping marks 439 such alias labels)",
   "queueAliasLabels": 261,
@@ -1210,13 +1213,13 @@
   "standard": "LC-D72j: global labels brought onto the branch by tools/ingest.py classification records against the pinned ingest queue (scope/CL-GLOBAL-INGEST-D72-r1.json); classification and review count nothing: an ALIAS counts in v1_globalAliasCovered once recorded, a NEEDS_DOSSIER label in v1_leanCertified once its lean dossier is recorded",
   "queueLabels": 719,
   "classified": 719,
-  "reviewed": 713,
+  "reviewed": 715,
   "reviewedByMethod": {
-   "ALIAS": 258,
-   "NEEDS_DOSSIER": 455,
+   "ALIAS": 259,
+   "NEEDS_DOSSIER": 456,
    "NEEDS_REVIEW": 0
   },
-  "aliasRecorded": 246,
+  "aliasRecorded": 249,
   "leanCertified": 0,
   "records": [
    "IG001",
@@ -1580,9 +1583,7 @@
    "IG359",
    "IG360"
   ],
-  "awaitingReview": [
-   "IG070"
-  ],
+  "awaitingReview": [],
   "held": [
    "IG214",
    "IG282"
@@ -8727,6 +8728,30 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A867-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A868-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A869-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -11593,6 +11618,7 @@
   "PW-DISC-7c254740a05d88a7",
   "PW-DISC-7c5ddfa032b21b13",
   "PW-DISC-7c8633ff02806c81",
+  "PW-DISC-7d5e67ea89190f03",
   "PW-DISC-7d7096ae243aaa77",
   "PW-DISC-7d781d2bfebe7136",
   "PW-DISC-7e21958fb457ab27",
@@ -11676,6 +11702,7 @@
   "PW-DISC-9c9a1f0476157253",
   "PW-DISC-9c9b7af9a81290b3",
   "PW-DISC-9d6ae646a452dcd4",
+  "PW-DISC-9d94c21c226e28e7",
   "PW-DISC-9db8ebd5e7398912",
   "PW-DISC-9de4c3ef2e412835",
   "PW-DISC-9fab15bd2b3b5211",
@@ -11688,6 +11715,7 @@
   "PW-DISC-a314c7af98a0554e",
   "PW-DISC-a4b168e5352a4095",
   "PW-DISC-a4ec3de39167adf3",
+  "PW-DISC-a65a2697c1fc3e80",
   "PW-DISC-a73a3825cc9f0047",
   "PW-DISC-a7cdc3fb8cc3e76c",
   "PW-DISC-a7e7855db4d516f1",
