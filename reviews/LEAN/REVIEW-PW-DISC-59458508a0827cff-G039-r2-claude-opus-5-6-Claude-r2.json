@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-59458508a0827cff-G039r2.json",
+  "sha256": "e04c09b086fe4a031bd1e688414b02cf15165a8b2718a60625b64a1569d38dcd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Re-check of my HOLD on revision 1. The finding is answered: 8850 is now partial on the dated banner, the featured items and the collections of Your page, with audience, messages, cost, result and an approval step named as not held. I opened every new cite on main 9b154444 and each says what the row says. productGapsNote (2 covered, 14 partial, 0 missing) matches the rows, and the storefront line of roleAccess names promotions.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "I compared revision 2 with revision 1 field by field. Only row 8850, the PayPal currency limit in L-15731, productGapsNote, the storefront line of roleAccess and the revision details changed. Everything else is as I checked it for revision 1. Payload sha256 = hand-off; LEAN_OK and LANE_OK.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T11:17:40Z"
+}
