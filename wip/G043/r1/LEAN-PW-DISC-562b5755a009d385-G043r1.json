@@ -1,0 +1,545 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G043r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G043",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-562b5755a009d385",
+ "title": "Community manager",
+ "globalLabel": {
+  "id": "PW-DISC-562b5755a009d385",
+  "title": "Community manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1156 (canonicalCandidate 11-2032.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-2032.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "67.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1144"
+ },
+ "derivedFrom": "New dossier. 11-2032.00 has no lean dossier but is certified in depth (ledgers/AG-ADMIT-20261209-A004-r1.json, newest ledgers/AG-ADMIT-20261210-A009-r2.json, payload CL-ONET-20261209-D110-r5.json); that payload has no product ratings, so the six anchor rows have no certified rating to match. They were read against certified 27-3031.00 (L088c3). Label rows were compared by script with certified 27-3031.00, 13-1199.06 (L021c2), 13-1161.01 (L218c1), 11-9141.00 (L054c3), 15-1299.01 (L358r2) and 43-4051.00 (L005).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:9. The 20 tasks of 11-2032.00 are task_statements.csv:165-184. Community Manager is itself an O*NET job title under three codes: \"Community Manager\" (11-2032.00, job_titles.csv:319), \"Community Manager\" (11-2033.00, job_titles.csv:339) and \"Community Manager\" (11-9141.00, job_titles.csv:1687); only 11-9141.00 also lists it as a reported title (sample_of_reported_titles.csv:382). Near titles: \"Social Media Manager\" (11-2032.00, job_titles.csv:331), \"Social Media Specialist\" (13-1161.01, job_titles.csv:3311), \"Apartment Community Manager\" (11-9141.00, job_titles.csv:1678).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page per title was tried once (a franchise association page and a community manager job description); the network settings allowed neither, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who looks after the online and customer community of one business: posts, answers comments and messages, keeps the group's rules, runs small events and tells the business what members say. Setting: an employee of a small business in Trinidad and Tobago (author judgement). The title is ambiguous. O*NET lists it under public relations managers (11-2032.00, the queue's anchor), fundraising managers (11-2033.00) and property and community association managers (11-9141.00), and all three codes are certified. If the owner means the property job, most rows here go: the work becomes rent or dues, repairs, contractors and residents' complaints, and 11-9141.00 already covers it. If the owner means a public relations manager, press releases, speeches, budgets and staff supervision come back, and the label may be only an alias of 11-2032.00. If fundraising is meant, donors and campaigns replace the online group. The level is also open: in a small business this is often an individual contributor, while the anchor is a manager who directs staff. The KEYFLOW module called Community is hidden in v1 (packages/shared/src/v1-modules.ts:768) and is not counted.",
+ "coreDuties": [
+  {
+   "id": "21237",
+   "duty": "Identify main client groups and audiences, determine the best way to communicate publicity information to them, and develop and implement a communication plan.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:167",
+    "task_ratings.csv:1224"
+   ],
+   "anchor": "11-2032.00"
+  },
+  {
+   "id": "21235",
+   "duty": "Facilitate consumer relations or the relationship between parts of the company, such as the managers and employees, or different branch offices.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:172",
+    "task_ratings.csv:1269"
+   ],
+   "anchor": "11-2032.00"
+  },
+  {
+   "id": "21244",
+   "duty": "Respond to requests for information about employers' activities or status.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:177",
+    "task_ratings.csv:1314"
+   ],
+   "anchor": "11-2032.00"
+  },
+  {
+   "id": "21241",
+   "duty": "Manage special events, such as sponsorship of races, parties introducing new products, or other activities the firm supports, to gain public attention through the media without advertising directly.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:181",
+    "task_ratings.csv:1350"
+   ],
+   "anchor": "11-2032.00"
+  },
+  {
+   "id": "21242",
+   "duty": "Observe and report on social, economic, and political trends that might affect employers.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:173",
+    "task_ratings.csv:1278"
+   ],
+   "anchor": "11-2032.00"
+  },
+  {
+   "id": "21230",
+   "duty": "Develop, implement, or maintain crisis communication plans.",
+   "taskType": "Core",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:168",
+    "task_ratings.csv:1233"
+   ],
+   "anchor": "11-2032.00"
+  },
+  {
+   "id": "L-23951",
+   "duty": "Post and update content on the company's Web site and social media outlets.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:8028",
+    "task_ratings.csv:70317"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3031.00 Public Relations Specialists, task 23951, statement copied exactly (task_statements.csv:8028; importance and type are that occupation's). For this title: posting and updating is the daily core of the job."
+  },
+  {
+   "id": "L-15717",
+   "duty": "Promote products in online communities through weblog or discussion-forum postings, e-mail marketing programs, or online advertising.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:1836",
+    "task_ratings.csv:15903"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15717, statement copied exactly (task_statements.csv:1836; importance and type are that occupation's). For this title: the manager takes part in online groups and forums where customers are; the O*NET task was written for online merchants."
+  },
+  {
+   "id": "L-20325",
+   "duty": "Execute or manage social media campaigns to inform search marketing tactics.",
+   "taskType": "Core",
+   "importance": 3.05,
+   "rows": [
+    "task_statements.csv:1771",
+    "task_ratings.csv:15318"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1161.01 Search Marketing Strategists, task 20325, statement copied exactly (task_statements.csv:1771; importance and type are that occupation's). For this title: the manager runs campaigns on the business's social accounts; the O*NET task was written for search marketing."
+  },
+  {
+   "id": "L-15728",
+   "duty": "Correspond with online customers via electronic mail, telephone, or other electronic messaging to address questions or complaints about products, policies, or shipping methods.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1823",
+    "task_ratings.csv:15786"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15728, statement copied exactly (task_statements.csv:1823; importance and type are that occupation's). For this title: members and customers write with questions and complaints, and the manager answers."
+  },
+  {
+   "id": "L-7222",
+   "duty": "Investigate complaints, disturbances, and violations and resolve problems, following management rules and regulations.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:956",
+    "task_ratings.csv:8037"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9141.00 Property, Real Estate, and Community Association Managers, task 7222, statement copied exactly (task_statements.csv:956; importance and type are that occupation's). For this title: used by analogy for moderation: member reports and broken group rules are looked into and settled. The O*NET task was written for property managers."
+  },
+  {
+   "id": "L-14744",
+   "duty": "Gather, analyze, or document user feedback to locate or resolve sources of problems.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:2614",
+    "task_ratings.csv:22239"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.01 Web Administrators, task 14744, statement copied exactly (task_statements.csv:2614; importance and type are that occupation's). For this title: what members say is gathered and passed to the people who can fix it; the O*NET task was written for web administrators."
+  },
+  {
+   "id": "L-2578",
+   "duty": "Keep records of customer interactions or transactions, recording details of inquiries, complaints, or comments, as well as actions taken.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:12718",
+    "task_ratings.csv:111285"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4051.00 Customer Service Representatives, task 2578, statement copied exactly (task_statements.csv:12718; importance and type are that occupation's). For this title: the manager keeps a record of who said what and what was done."
+  },
+  {
+   "id": "L-16192",
+   "duty": "Collect and analyze Web metrics, such as visits, time on site, page views per visit, transaction volume and revenue, traffic mix, click-through rates, conversion rates, cost per acquisition, or cost per click.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:1750",
+    "task_ratings.csv:15129"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1161.01 Search Marketing Strategists, task 16192, statement copied exactly (task_statements.csv:1750; importance and type are that occupation's). For this title: reach, visits and response are measured to see what works."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 6 of the 20 anchor tasks. Left out: 21233, 21245 and 21232 (press, officials and speeches: public relations work), 21226, 21231, 21239 and 21240 (staff, agencies, budgets and courses: a manager's level this title does not establish), 21229, 21234, 21243 and 21228 (brand identity, advertising review, film and brochures: marketing or design), 21236 and 21227 (public information policy and internal communication) and 21238 (archives). Label-specific: eight tasks copied exactly from six other codes. No single O*NET occupation holds this online reading, which is why the source codes are many.",
+ "tools": [
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook",
+   "row": "software_skills.csv:591"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Social media sites",
+   "row": "software_skills.csv:628"
+  },
+  {
+   "category": "Data mining software",
+   "example": "Google Analytics",
+   "row": "software_skills.csv:596"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Canva",
+   "row": "software_skills.csv:588"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Slack",
+   "row": "software_skills.csv:626"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Instagram",
+   "row": "software_skills.csv:21750"
+  },
+  {
+   "category": "Instant messaging software",
+   "example": "WhatsApp",
+   "row": "software_skills.csv:4650"
+  }
+ ],
+ "toolsNote": "Five software rows O*NET lists for 11-2032.00, one from 27-3031.00 and one from 13-1161.01. Which platforms a business in Trinidad and Tobago uses was not checked.",
+ "records": [
+  {
+   "name": "Posting calendar",
+   "fields": [
+    "date and time",
+    "channel",
+    "topic and text",
+    "picture",
+    "who approves it",
+    "posted or not"
+   ],
+   "basis": "tasks 21237, 23951, 20325; product: none; a private or team calendar event could hold a date"
+  },
+  {
+   "name": "Questions and complaints log",
+   "fields": [
+    "date",
+    "channel",
+    "who",
+    "what was asked",
+    "who has it",
+    "answer",
+    "closed"
+   ],
+   "basis": "tasks 15728, 2578, 21244; product: free-text notes and dated tasks on a contact"
+  },
+  {
+   "name": "Moderation log",
+   "fields": [
+    "date",
+    "member name on the platform",
+    "post reported",
+    "rule broken",
+    "what was done",
+    "appeal and result"
+   ],
+   "basis": "task 7222; product: none beyond a contact note"
+  },
+  {
+   "name": "Member feedback summary",
+   "fields": [
+    "month",
+    "theme",
+    "how many said it",
+    "example",
+    "passed to",
+    "what changed"
+   ],
+   "basis": "task 14744; product: notes only"
+  },
+  {
+   "name": "Monthly community report",
+   "fields": [
+    "members or followers",
+    "posts",
+    "comments and messages",
+    "average time to answer",
+    "visits from each channel",
+    "events and attendance"
+   ],
+   "basis": "task 16192; product: visits by source for the public page only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read new comments, messages and reports",
+   "duty": "L-15728",
+   "decision": {
+    "question": "What is it?",
+    "branches": [
+     "a question: answer it",
+     "a complaint: move it to a private message and log it",
+     "a broken rule: moderate it",
+     "press or a legal matter: pass it to the owner without answering"
+    ]
+   }
+  },
+  {
+   "step": "Look into the reported post and apply the group rules",
+   "duty": "L-7222",
+   "decision": {
+    "question": "Was a rule broken?",
+    "branches": [
+     "no: leave it and tell the person who reported it",
+     "yes, first time: remove it and warn",
+     "yes, serious or repeated: remove the member and tell the owner"
+    ]
+   }
+  },
+  {
+   "step": "Write down what was asked and done",
+   "duty": "L-2578"
+  },
+  {
+   "step": "Publish the posts planned for the day",
+   "duty": "L-23951"
+  },
+  {
+   "step": "Take part in the groups and forums where customers are",
+   "duty": "L-15717"
+  },
+  {
+   "step": "Sum up what members keep saying and pass it on",
+   "duty": "L-14744"
+  },
+  {
+   "step": "Run a meet-up, live session or giveaway",
+   "duty": "21241"
+  },
+  {
+   "step": "Read the month's figures",
+   "duty": "L-16192",
+   "decision": {
+    "question": "Did people respond?",
+    "branches": [
+     "yes: do more of it",
+     "no: change the topic, time or channel"
+    ]
+   }
+  },
+  {
+   "step": "Set next month's plan for each audience",
+   "duty": "21237"
+  }
+ ],
+ "journeyNote": "Order and decisions are author judgement built from the task texts; no employer document was read.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on personal data, electronic messages, giveaways, advertising and defamation online were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21237",
+   "status": "partial",
+   "product": "Audiences are kept as contact lists by status, tag, source and dates (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:268; apps/server/src/modules/crm/crm.controller.ts:1879), and a Communication Plan (apps/server/src/modules/documents/document-taxonomy.ts:229) or Market Strategy (apps/server/src/modules/documents/document-taxonomy.ts:323) can be drafted in the document generator (Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21). Not held: the plan as dated posts per channel, or members who are not contacts. Choosing how to reach people is missing within the row",
+   "followUp": "Social and Campaigns return with their modules (D-152; D-407, docs/reconstruction/BUILD-MAP-001.md:1412); plan item H1-E10-COMPOSER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:3599, todo); referenced, not drafted."
+  },
+  {
+   "duty": "21235",
+   "status": "partial",
+   "product": "What a customer raised can be kept as a note (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and a dated contact task can be raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), so the matter is not lost between the customer and the person who must act. No v1 page sends the task to another member. Not held: who in the business has the matter and whether the customer was told. Bringing people together is missing within the row",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT and L005 draft FU-ATLAS-INTERACTION-LOG; referenced."
+  },
+  {
+   "duty": "21244",
+   "status": "partial",
+   "product": "An enquiry can be a note on the contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). For the answer, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A question asked in a group or in comments cannot be read or answered in KEYFLOW. The channels themselves are out of reach in v1: Social (packages/shared/src/v1-modules.ts:756), Campaigns (packages/shared/src/v1-modules.ts:728), WhatsApp (packages/shared/src/v1-modules.ts:784), Inbox (packages/shared/src/v1-modules.ts:201) and connections other than Gmail, Google Business reviews included (packages/shared/src/v1-modules.ts:491; apps/web/src/app/app/key-connect/page.tsx:68)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG and L049 draft FU-ATLAS-COMPOSER-HIDDEN-ROUTE; the Inbox returns by release decision (D-152); referenced."
+  },
+  {
+   "duty": "21241",
+   "status": "partial",
+   "product": "The date of a meet-up, live session or giveaway can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and its costs are expenses (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/client/expenses-ai-chat.ts:129). Not held: invitations, who is coming, who came, sponsors or prizes: Events is hidden (packages/shared/src/v1-modules.ts:222). Running the event is missing within the row",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE and L015 draft FU-ATLAS-PROMOTION-REPORT; Events returns by release decision (D-152); referenced."
+  },
+  {
+   "duty": "21242",
+   "status": "missing",
+   "product": "Watching trends and judging what they mean is the manager's own work, and no v1 page keeps a trend report. The nearest page, on visits and sources (apps/web/src/lib/nav-config.ts:273), shows only the business's own public page",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "21230",
+   "status": "partial",
+   "product": "A Communication Plan (apps/server/src/modules/documents/document-taxonomy.ts:229), Business Continuity Plan (apps/server/src/modules/documents/document-taxonomy.ts:226) or Data Breach Response Plan (apps/server/src/modules/documents/document-taxonomy.ts:256) can be drafted in the document generator (Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21) and edited section by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). Not held: the incident, who said what and when, and the approved statement. Carrying the plan out is missing within the row",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT and L088 draft FU-ATLAS-MEDIA-RELATIONS; referenced."
+  },
+  {
+   "duty": "L-23951",
+   "status": "partial",
+   "product": "The website half is partly held: on Your page (apps/web/src/lib/nav-config.ts:269) the manager can publish a dated Promotions Banner (apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/app/store/components/merchandising-panel.tsx:896; apps/web/src/app/app/store/components/merchandising-panel.tsx:904) saved at storefront write (apps/server/src/modules/site/site.controller.ts:226; apps/web/src/app/app/store/hooks/use-store-data.ts:733) and shown on the public page between its dates (apps/web/src/app/book/[slug]/page.tsx:1575), and testimonials typed by hand (apps/web/src/app/app/store/components/merchandising-mode.tsx:488; apps/web/src/app/app/store/components/social-proof-panel.tsx:32; apps/web/src/app/book/[slug]/page.tsx:1497). FAQ entries can be typed there too but do not reach the public page (apps/web/src/app/app/store/components/faq-manager.tsx:45; apps/web/src/app/book/[slug]/page.tsx:1507). Not held: posts with dates, and anything on social accounts. Launch Posts gives ready-made text to copy (apps/web/src/app/app/store/components/merchandising-mode.tsx:496; apps/web/src/app/app/store/components/ai-content-panel.tsx:69); it posts nothing. The channels themselves are out of reach in v1: Social (packages/shared/src/v1-modules.ts:756), Campaigns (packages/shared/src/v1-modules.ts:728), WhatsApp (packages/shared/src/v1-modules.ts:784), Inbox (packages/shared/src/v1-modules.ts:201) and connections other than Gmail, Google Business reviews included (packages/shared/src/v1-modules.ts:491; apps/web/src/app/app/key-connect/page.tsx:68)",
+   "followUp": "Social and Campaigns return with their modules (D-152; D-407, docs/reconstruction/BUILD-MAP-001.md:1412); plan item H1-E10-COMPOSER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:3599, todo); draft FU-ATLAS-BOOKING-PAGE-FAQ (named by G037); referenced."
+  },
+  {
+   "duty": "L-15717",
+   "status": "partial",
+   "product": "Only one-to-one promotion is held: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route; and a message can be opened in WhatsApp for each selected contact with a phone (apps/web/src/app/app/crm/pipeline/bulk-action-bar.tsx:222; apps/web/src/app/app/crm/contacts/page.tsx:343; apps/web/src/components/contacts/broadcast-drawer.tsx:43); each is sent by hand and KEYFLOW keeps no record. No forum, group or blog post, and no advertising, can be made in KEYFLOW. The channels themselves are out of reach in v1: Social (packages/shared/src/v1-modules.ts:756), Campaigns (packages/shared/src/v1-modules.ts:728), WhatsApp (packages/shared/src/v1-modules.ts:784), Inbox (packages/shared/src/v1-modules.ts:201) and connections other than Gmail, Google Business reviews included (packages/shared/src/v1-modules.ts:491; apps/web/src/app/app/key-connect/page.tsx:68)",
+   "followUp": "Social and Campaigns return with their modules (D-152; D-407, docs/reconstruction/BUILD-MAP-001.md:1412); plan item H1-E10-COMPOSER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:3599, todo); referenced, not drafted."
+  },
+  {
+   "duty": "L-20325",
+   "status": "missing",
+   "product": "Social (packages/shared/src/v1-modules.ts:756) and Campaigns (packages/shared/src/v1-modules.ts:728) are hidden and no other v1 page runs a campaign on a social account. The banner on Your page is on the business's own page, not a social campaign",
+   "followUp": "Social and Campaigns return with their modules (D-152; D-407, docs/reconstruction/BUILD-MAP-001.md:1412); plan item H1-E10-COMPOSER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:3599, todo); referenced, not drafted."
+  },
+  {
+   "duty": "L-15728",
+   "status": "partial",
+   "product": "A customer who is a contact can be answered: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route; and a message can be opened in WhatsApp for each selected contact with a phone (apps/web/src/app/app/crm/pipeline/bulk-action-bar.tsx:222; apps/web/src/app/app/crm/contacts/page.tsx:343; apps/web/src/components/contacts/broadcast-drawer.tsx:43); each is sent by hand and KEYFLOW keeps no record. The question and the answer can be noted on the contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). On the public page a customer can leave a review of an item (apps/web/src/app/book/[slug]/components/item-detail-modal.tsx:200; apps/server/src/modules/site/site.controller.ts:660); one matched to a completed booking or a paid order is shown at once (apps/server/src/modules/site/site.service.ts:1237; apps/server/src/modules/site/site.service.ts:1251). No page lets the business see the list, answer or hide one: the server route (apps/server/src/modules/site/site.controller.ts:695) is called only by a panel that no page uses (searched by the panel's file name). Helpdesk is hidden (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG, L005 draft FU-ATLAS-INTERACTION-LOG and L094 draft FU-ATLAS-REVIEWS-OWNER-VIEW; referenced."
+  },
+  {
+   "duty": "L-7222",
+   "status": "partial",
+   "product": "Only the record is held, and only for a member who is a contact: a report can be a note (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and a dated contact task can be raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Group rules can be drafted as an Acceptable Use Policy text (apps/server/src/modules/documents/document-taxonomy.ts:262) in the document generator (Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21). Not held: the post reported, the rule broken, warning or removal, and appeal. Looking into it and removing a post happen on the social platform",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG and L003 draft FU-ATLAS-INCIDENT; referenced. Moderating posts depends on Social (D-152)."
+  },
+  {
+   "duty": "L-14744",
+   "status": "partial",
+   "product": "Feedback can be written down as a note on the contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). On the public page a customer can leave a review of an item (apps/web/src/app/book/[slug]/components/item-detail-modal.tsx:200; apps/server/src/modules/site/site.controller.ts:660); one matched to a completed booking or a paid order is shown at once (apps/server/src/modules/site/site.service.ts:1237; apps/server/src/modules/site/site.service.ts:1251). No page lets the business see the list, answer or hide one: the server route (apps/server/src/modules/site/site.controller.ts:695) is called only by a panel that no page uses (searched by the panel's file name). Not held: feedback by theme, how many said it, and what was done. Analysing is missing within the row",
+   "followUp": "L094 draft FU-ATLAS-REVIEWS-OWNER-VIEW, L004 draft FU-ATLAS-COMPLAINT-LOG and draft FU-ATLAS-QUESTIONNAIRE; referenced."
+  },
+  {
+   "duty": "L-2578",
+   "status": "partial",
+   "product": "A note on the contact is free text (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and a dated contact task can be raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the channel, the kind of contact, or the outcome as fields that can be counted, and people who are not contacts",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; referenced."
+  },
+  {
+   "duty": "L-16192",
+   "status": "partial",
+   "product": "For the business's own public page, Presence shows visits, leads, shares and WhatsApp clicks (apps/web/src/lib/nav-config.ts:273; apps/web/src/lib/client/calendar-presence.ts:584; apps/server/src/modules/site/presence/presence.controller.ts:91; apps/web/src/app/app/presence/page.tsx:233; apps/web/src/app/app/presence/page.tsx:234), and the Customer dashboard shows visits by source and campaign (apps/web/src/lib/nav-config.ts:210; apps/web/src/app/app/crm/dashboard/page.tsx:223; apps/web/src/lib/client/calendar-presence.ts:763; apps/server/src/modules/public-events/presence.controller.ts:181). Not held: followers, reach, comments and response time on social accounts, or clicks and cost of adverts. Analysing is missing within the row",
+   "followUp": "L094 draft FU-ATLAS-MARKETING-MEASURES; plan item H1-E10-INSIGHTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:3529, todo); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Community manager (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "21237, 21235, 21244, L-15728, L-7222, L-14744, L-2578, L-15717: lists, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:1879; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff choice gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Community manager (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "L-23951: Your page (apps/server/src/modules/site/site.controller.ts:226); half of the door to Presence for L-16192 (apps/web/src/lib/nav-config.ts:273). The same access can change prices of services and the shop's stock"
+  },
+  {
+   "role": "Community manager (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "21244, L-15717, L-15728: sending from the business Gmail needs it (apps/server/src/modules/commerce/commerce.controller.ts:1591); Presence needs revenue read (apps/web/src/lib/nav-config.ts:273). It also allows invoices and refunds, far more than this job needs"
+  },
+  {
+   "role": "Community manager (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "21241: calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Community manager (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "21241: event costs (apps/server/src/modules/expenses/expenses.controller.ts:169); the owner may prefer to enter these"
+  },
+  {
+   "role": "Community manager (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "21237, 21230, L-7222: drafting documents (apps/server/src/modules/documents/documents.controller.ts:21); it also allows deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Community manager (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the door to Business profile, where documents are drafted (apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282); Staff has none by default"
+  },
+  {
+   "role": "Owner or manager",
+   "module": "storefront",
+   "access": "write",
+   "why": "agrees posts, offers and removals that touch the business's name"
+  },
+  {
+   "role": "Owner or manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "refunds and offers made to settle a complaint"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the access shown for the community manager, but the revenue and operations levels are wide for this job; an owner who does not want that can keep email and documents, and the rows then rest on notes, lists and Your page. Roles are author judgement.",
+ "approvals": [
+  {
+   "decision": "Publish a statement on a complaint, accident or dispute",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "none: a General request can be filed on the Approvals page (apps/web/src/app/app/approvals/page.tsx:410), but nothing ties it to a post"
+  },
+  {
+   "decision": "Offer a refund, gift or discount to settle a complaint",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "a Refund request can be filed (apps/web/src/app/app/approvals/page.tsx:414); a revenue writer can also refund without one (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "decision": "Remove a member from the group for good",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Spend on adverts, prizes or an event",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "an Expense request can be filed (apps/web/src/app/app/approvals/page.tsx:412; apps/web/src/lib/api/approvals.ts:71; apps/server/src/modules/approvals/approval.controller.ts:49)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The router sends inbox events to an assistant role (apps/server/src/modules/flow-signal/flow-router.service.ts:46) and has no hint for a social post, comment, review or community event in its prefix list.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of a community manager in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 12 partial (21237, 21235, 21244, 21241, 21230, L-23951, L-15717, L-15728, L-7222, L-14744, L-2578, L-16192); 2 missing (21242, L-20325). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The six anchor rows have no certified 11-2032.00 rating. Same status as the nearest certified 27-3031.00 rows: 21237 as 20555, 21235 as 1765, 21244 as 1764, 21241 as 1768, 21242 as 1770 (missing), 21230 as 19809. All eight label rows have the same status as in their certified dossiers. Rows for a second look: L-7222 is property work used by analogy; it is partial on the note alone, and missing is arguable because the reported post is on a platform KEYFLOW cannot see. L-15717 is partial on one-to-one messages only, as certified; the forum and advertising parts have nothing. L-23951 counts the banner and testimonials, not social posts. No row is covered. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:39:15Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

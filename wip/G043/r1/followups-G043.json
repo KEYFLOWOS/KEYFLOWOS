@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G043",
+ "rows": [
+  {
+   "id": "FU-ATLAS-FRANCHISE-OBLIGATIONS",
+   "title": "Franchise fee and sales return: no v1 page works out a fee as a percentage of a period's sales, records the return sent to the brand owner, or reminds the operator of the agreement's renewal. The words franchise and royalty are in neither apps/web/src, apps/server/src/modules, packages/shared/src nor packages/db/prisma/schema.prisma. A repeating expense takes a typed amount (apps/server/src/modules/expenses/recurring-expenses.controller.ts:69), and Contracts is deferred (packages/shared/src/v1-modules.ts:562)",
+   "lane": "server",
+   "size": "M",
+   "priority": "P3",
+   "source": "G043 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G043 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-95e92b9f7ff40dd8 (Franchise operator) rows L-673, L-8829",
+   "note": "per agreement: fee rate or rates, what counts as sales, period, due day; per period: sales from the books, fee due, date sent, and the bill it creates; renewal notice date with a reminder on a v1 page. Rent or commission worked out from sales could use the same record. Sales per outlet depend on L061 draft FU-ATLAS-OUTLET-SPLIT; the signed agreement belongs to Contracts (D-152). Searched for royalty in the Atlas ledgers, reviews, wip and research: only music and publishing royalties found",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

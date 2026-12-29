@@ -1,0 +1,602 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G043r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G043",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-95e92b9f7ff40dd8",
+ "title": "Franchise operator",
+ "globalLabel": {
+  "id": "PW-DISC-95e92b9f7ff40dd8",
+  "title": "Franchise operator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3822 (canonicalCandidate 11-1021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-1021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "68.3",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1434"
+ },
+ "derivedFrom": "New dossier. Anchor baseline: certified 11-1021.00 LEAN-11-1021.00-L052c1.json (ledgers/CL-LEAN-20261217-A292-r1.json), compared by script for the nine anchor rows. The code also has a later two-key depth admission (ledgers/CL-ADMIT-20261223-A631-r1.json, CL-ONET-20261222-D303-r5.json), which carries no product ratings. Label duties were compared by script with certified 41-1011.00 (L007c2), 35-1012.00 (L004c2) and 11-9051.00 (L025c2). The recorded Founder dossier (PW-DISC-59458508a0827cff, G039r2) was read for the money, hiring and contract rows.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:4. The 17 tasks of 11-1021.00 are task_statements.csv:51-67. No O*NET job title contains the word franchise (job_titles.csv searched). Near titles: \"Store Manager\" (11-1021.00, job_titles.csv:166), \"Retail Store Manager\" (41-1011.00, job_titles.csv:22110), \"Restaurateur\" (11-9051.00, job_titles.csv:1364), \"Funeral Home Owner\" (11-9171.00, job_titles.csv:1824), \"Floral Business Owner\" (27-1023.00, job_titles.csv:14389).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page per title was tried once (a franchise association page and a community manager job description); the network settings allowed neither, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: a person who owns and runs one outlet under another company's brand, with a small team, and works in the outlet. The title gives no trade and no level. The setting used is a small shop or food counter in Trinidad and Tobago (author judgement). If the trade is a service, such as cleaning or tutoring, the stock and counter rows shrink and bookings matter more. If the operator runs several outlets through managers, the serving, till and stock rows go to those managers, and comparing outlets becomes the main work. If the owner means the brand side (the franchisor), this is another job. How this differs from the Founder dossier: a founder decides the product, price and plan; a franchise operator follows a brand's, pays for it and is checked against it. KEYFLOW has no view across outlets: figures are per business, a person with two or more businesses switches between them one at a time (apps/web/src/components/layout/business-switcher.tsx:48; apps/web/src/lib/workspace.ts:521), and no web page that creates a second business was found (the server route is apps/server/src/modules/identity/identity.controller.ts:1064).",
+ "coreDuties": [
+  {
+   "id": "20699",
+   "duty": "Review financial statements, sales or activity reports, or other performance data to measure productivity or goal achievement or to identify areas needing cost reduction or program improvement.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:51",
+    "task_ratings.csv:450"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "933",
+   "duty": "Direct and coordinate activities of businesses or departments concerned with the production, pricing, sales, or distribution of products.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:52",
+    "task_ratings.csv:459"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "20700",
+   "duty": "Direct administrative activities directly related to making products or providing services.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:53",
+    "task_ratings.csv:468"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "20701",
+   "duty": "Prepare staff work schedules and assign specific duties.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:54",
+    "task_ratings.csv:477"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "20703",
+   "duty": "Direct or coordinate financial or budget activities to fund operations, maximize investments, or increase efficiency.",
+   "taskType": "Core",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:55",
+    "task_ratings.csv:486"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "20706",
+   "duty": "Plan or direct activities, such as sales promotions, that require coordination with other department managers.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:56",
+    "task_ratings.csv:495"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "20705",
+   "duty": "Perform personnel functions, such as selection, training, or evaluation.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:57",
+    "task_ratings.csv:504"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "20702",
+   "duty": "Monitor suppliers to ensure that they efficiently and effectively provide needed goods or services within budgetary limits.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:59",
+    "task_ratings.csv:522"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "944",
+   "duty": "Perform sales floor work, such as greeting or assisting customers, stocking shelves, or taking inventory.",
+   "taskType": "Supplemental",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:62",
+    "task_ratings.csv:549"
+   ],
+   "anchor": "11-1021.00"
+  },
+  {
+   "id": "L-675",
+   "duty": "Confer with company officials to develop methods and procedures to increase sales, expand markets, and promote business.",
+   "taskType": "Core",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:12018",
+    "task_ratings.csv:105066"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 675, statement copied exactly (task_statements.csv:12018; importance and type are that occupation's). For this title: the operator works with the brand owner (the franchisor) on sales plans, launches and methods; the O*NET task speaks of company officials."
+  },
+  {
+   "id": "L-673",
+   "duty": "Review inventory and sales records to prepare reports for management and budget departments.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:12012",
+    "task_ratings.csv:105012"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 673, statement copied exactly (task_statements.csv:12012; importance and type are that occupation's). For this title: the operator sends the brand owner a sales return, which fees are often worked out from; the O*NET task speaks of reports for management."
+  },
+  {
+   "id": "L-2147",
+   "duty": "Inspect supplies, equipment, and work areas to ensure efficient service and conformance to standards.",
+   "taskType": "Core",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:10934",
+    "task_ratings.csv:95436"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1012.00 First-Line Supervisors of Food Preparation and Serving Workers, task 2147, statement copied exactly (task_statements.csv:10934; importance and type are that occupation's). For this title: the outlet is held to the brand owner's standards, so the operator checks it before an inspection does."
+  },
+  {
+   "id": "L-657",
+   "duty": "Provide customer service by greeting and assisting customers and responding to customer inquiries and complaints.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:12003",
+    "task_ratings.csv:104931"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 657, statement copied exactly (task_statements.csv:12003; importance and type are that occupation's). For this title: in a single outlet the owner also serves customers and settles their complaints."
+  },
+  {
+   "id": "L-15199",
+   "duty": "Count money and make bank deposits.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:756",
+    "task_ratings.csv:6237"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9051.00 Food Service Managers, task 15199, statement copied exactly (task_statements.csv:756; importance and type are that occupation's). For this title: the owner counts the day's takings and banks them; the O*NET task was written for food service managers."
+  },
+  {
+   "id": "L-661",
+   "duty": "Inventory stock and reorder when inventory drops to a specified level.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12013",
+    "task_ratings.csv:105021"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1011.00 First-Line Supervisors of Retail Sales Workers, task 661, statement copied exactly (task_statements.csv:12013; importance and type are that occupation's). For this title: the outlet orders from suppliers the brand owner approves."
+  },
+  {
+   "id": "L-8829",
+   "duty": "Negotiate or approve contracts or agreements with suppliers, distributors, federal or state agencies, or other organizational entities.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:14",
+    "task_ratings.csv:117"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8829, statement copied exactly (task_statements.csv:14; importance and type are that occupation's). For this title: the franchise agreement, its renewal and the lease are signed by the operator."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 9 of the 17 anchor tasks. Left out: 20704 (policies mostly come from the brand owner; the outlet's side is L-2147), 20707 (prices are often set or recommended by the brand owner; author judgement), 20708 (production sites), 945 (marketing strategy is the brand owner's; local promotion is 20706), 947 (a small outlet has no such departments), 19501, 949 and 948 (environment programmes, layouts and sites usually follow the brand's plan). Label-specific: seven tasks copied exactly from 41-1011.00, 35-1012.00, 11-9051.00 and 11-1011.00. They cover the two things the anchor lacks: the tie to the brand owner (675, 673, 2147, 8829) and hands-on work in the outlet (657, 15199, 661). The words franchise and royalty are not in those tasks; the reading is author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:137"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:123"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:143"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "Intuit QuickBooks Point of Sale",
+   "row": "software_skills.csv:25763"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:25813"
+  }
+ ],
+ "toolsNote": "Three software rows O*NET lists for 11-1021.00 and two from 41-1011.00. A brand owner often requires its own till or ordering system; which ones are used in Trinidad and Tobago was not checked.",
+ "records": [
+  {
+   "name": "Franchise agreement summary",
+   "fields": [
+    "brand owner and contact",
+    "territory",
+    "start, end and renewal notice date",
+    "fees and how they are worked out",
+    "duties and standards",
+    "approved suppliers"
+   ],
+   "basis": "task 8829; product: an Asset Registry entry with provider, number and expiry only"
+  },
+  {
+   "name": "Sales return to the brand owner",
+   "fields": [
+    "period",
+    "gross sales",
+    "returns and tax taken off",
+    "fee rate",
+    "fee due",
+    "date sent",
+    "date paid"
+   ],
+   "basis": "task 673; product: revenue reports give the sales; the return is not held"
+  },
+  {
+   "name": "Daily takings sheet",
+   "fields": [
+    "date",
+    "till count",
+    "cash, card and transfer totals",
+    "over or short",
+    "deposit amount and slip number",
+    "counted by"
+   ],
+   "basis": "task 15199; product: payments by method; no till count"
+  },
+  {
+   "name": "Outlet standards check",
+   "fields": [
+    "date",
+    "area or item",
+    "meets the standard or not",
+    "what was done",
+    "done by"
+   ],
+   "basis": "task 2147; product: none"
+  },
+  {
+   "name": "Stock count and order list",
+   "fields": [
+    "item",
+    "on hand",
+    "reorder level",
+    "approved supplier",
+    "quantity ordered",
+    "date due",
+    "received"
+   ],
+   "basis": "tasks 661, 944, 20702; product: stock and reorder level; the supplier order is not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Open the outlet: check equipment, stock and work areas against the brand standards",
+   "duty": "L-2147",
+   "decision": {
+    "question": "Does everything meet the standard?",
+    "branches": [
+     "yes: open",
+     "small fault: fix it before opening",
+     "unsafe or cannot be fixed: keep that part closed and tell the brand owner"
+    ]
+   }
+  },
+  {
+   "step": "Put staff on stations for the day",
+   "duty": "20701"
+  },
+  {
+   "step": "Serve customers with the team at busy times",
+   "duty": "944"
+  },
+  {
+   "step": "Settle a complaint",
+   "duty": "L-657",
+   "decision": {
+    "question": "Can it be settled here?",
+    "branches": [
+     "yes: replace, refund or apologise and note it",
+     "it concerns the brand or product: report it to the brand owner"
+    ]
+   }
+  },
+  {
+   "step": "Count stock and order from approved suppliers",
+   "duty": "L-661"
+  },
+  {
+   "step": "Count the takings and bank them",
+   "duty": "L-15199"
+  },
+  {
+   "step": "At the end of the period, prepare the sales return and pay the fee",
+   "duty": "L-673",
+   "decision": {
+    "question": "Do the return, the till and the bank agree?",
+    "branches": [
+     "yes: send it and pay",
+     "no: find the difference first"
+    ]
+   }
+  },
+  {
+   "step": "Read the month's profit and costs and decide what to change",
+   "duty": "20699"
+  },
+  {
+   "step": "Agree the next promotion with the brand owner",
+   "duty": "L-675"
+  }
+ ],
+ "journeyNote": "Order and decisions are author judgement built from the task texts; no brand manual was read.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on franchise agreements, fees paid to a foreign brand owner, food or trade permits, employment and VAT were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20699",
+   "status": "partial",
+   "product": "The figures are on the Reports page (apps/web/src/lib/nav-config.ts:250): Profit & Loss (apps/web/src/app/app/reports/components/report-types.ts:19), balance sheet (apps/web/src/app/app/reports/components/report-types.ts:21), revenue by service or product (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32) and expenses by category (apps/web/src/app/app/reports/components/report-types.ts:14). A Weekly Financial Briefing is saved and emailed to the owner when the server's email is set up (apps/server/src/modules/commerce/financial-briefing-scheduler.service.ts:263; apps/server/src/modules/commerce/financial-briefing-scheduler.service.ts:249). Not held: a target to measure against (Goals hidden, packages/shared/src/v1-modules.ts:627; Expense budgets hidden, packages/shared/src/v1-modules.ts:279) or one outlet's figures beside another's. Judging where to cut or improve is the operator's own",
+   "followUp": "L029 draft FU-ATLAS-REPORT-TABS-TRUTH and L061 draft FU-ATLAS-OUTLET-SPLIT; referenced. Goals and budgets return by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "933",
+   "status": "partial",
+   "product": "The pricing and sales half is held: products with prices (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/hooks/use-products.ts:268), invoices (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/lib/client/crm-custom-fields-bookings.ts:661) and stock on the Inventory page (apps/web/src/lib/nav-config.ts:223). Not held: making the product, delivery, or stock leaving when an invoice is raised. Directing people is missing within the row",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER, L006 draft FU-ATLAS-ORDER-DELIVERY and L002 draft FU-ATLAS-INVOICE-STOCK; referenced."
+  },
+  {
+   "duty": "20700",
+   "status": "partial",
+   "product": "Business documents are drafted in the document generator (Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21), and requests are raised and decided on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/lib/api/approvals.ts:71; apps/server/src/modules/approvals/approval.controller.ts:49; apps/web/src/lib/api/approvals.ts:82; apps/server/src/modules/approvals/approval.controller.ts:134). Not held: office work given to a member and followed up; Projects are hidden (packages/shared/src/v1-modules.ts:515). Directing is missing within the row",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; referenced."
+  },
+  {
+   "duty": "20701",
+   "status": "partial",
+   "product": "Each bookable worker has weekly hours (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661; apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280) and bookings per worker this week are counted (apps/web/src/app/app/bookings/components/performance-view.tsx:124), under Schedule at bookings write (apps/web/src/lib/nav-config.ts:229). A business that sells only products has no Schedule area in its menu (apps/web/src/lib/nav-config.ts:467), so a shop or food counter gets little from it. Not held: dated shifts, stations and hours worked (Time tracking hidden, packages/shared/src/v1-modules.ts:235). The Free plan has one bookable worker and Flow five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA and L012 draft FU-ATLAS-WORK-ASSIGNMENT; plan item MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo); referenced."
+  },
+  {
+   "duty": "20703",
+   "status": "partial",
+   "product": "The books are kept: expenses (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/client/expenses-ai-chat.ts:129), supplier bills and their payment (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279; apps/server/src/modules/expenses/bills.controller.ts:55; apps/web/src/app/app/expenses/[id]/page.tsx:725), journals (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257), bank reconciliation (apps/web/src/lib/nav-config.ts:253), Profit & Loss (apps/web/src/app/app/reports/components/report-types.ts:19) and the balance sheet (apps/web/src/app/app/reports/components/report-types.ts:21). Not held: a budget (hidden, packages/shared/src/v1-modules.ts:279) and payroll (hidden, packages/shared/src/v1-modules.ts:256). Funding decisions are the operator's own",
+   "followUp": "Budgets and Payroll return after v1 (D-152, docs/reconstruction/BUILD-MAP-001.md:1159; D-156, docs/reconstruction/BUILD-MAP-001.md:1163); referenced, not drafted."
+  },
+  {
+   "duty": "20706",
+   "status": "partial",
+   "product": "A local promotion can be put on Your page (apps/web/src/lib/nav-config.ts:269) as a dated Promotions Banner (apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/app/store/components/merchandising-panel.tsx:896; apps/web/src/app/app/store/components/merchandising-panel.tsx:904) saved at storefront write (apps/server/src/modules/site/site.controller.ts:226; apps/web/src/app/app/store/hooks/use-store-data.ts:733) and shown on the public page between its dates (apps/web/src/app/book/[slug]/page.tsx:1575). Not held: a brand campaign with its dates, artwork, contribution and result at this outlet: Campaigns (packages/shared/src/v1-modules.ts:728) and Social (packages/shared/src/v1-modules.ts:756) are hidden. Planning with other managers or the brand owner is spoken work, missing within the row",
+   "followUp": "Campaigns and Social return with their modules (D-152; D-407, docs/reconstruction/BUILD-MAP-001.md:1412); L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+  },
+  {
+   "duty": "20705",
+   "status": "partial",
+   "product": "The paperwork is kept in part: a hire who uses the app is invited (apps/web/src/app/app/settings/team/page.tsx:192; apps/server/src/modules/identity/identity.controller.ts:1337), one who does not is added as a bookable worker (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), and an offer letter (apps/server/src/modules/documents/document-taxonomy.ts:238), job description (apps/server/src/modules/documents/document-taxonomy.ts:241) or performance review (apps/server/src/modules/documents/document-taxonomy.ts:242) can be drafted as text in the document generator (Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21); the text names no worker record (packages/db/prisma/schema.prisma:7063). Not held: applicants, brand training completed, or an evaluation per person (packages/db/prisma/schema.prisma:3792). Interviewing, training and judging are missing within the row",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE and G013 draft FU-ATLAS-STAFF-TRAINING-RECORD; plan items MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo) and MD-HR-REVIEWS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17485, todo); referenced."
+  },
+  {
+   "duty": "20702",
+   "status": "partial",
+   "product": "What suppliers cost is kept: bills with due dates (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), unpaid bills by vendor (apps/web/src/app/app/reports/components/report-types.ts:23) and top vendors (apps/web/src/app/app/reports/components/expenses-view.tsx:71). A Vendor Evaluation text can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:277; the document generator (Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; operations write by apps/server/src/modules/documents/documents.controller.ts:21)). Not held: late, short or poor deliveries per supplier, or which suppliers the brand owner approves; Suppliers and Procurement are hidden (packages/shared/src/v1-modules.ts:679; packages/shared/src/v1-modules.ts:661)",
+   "followUp": "Suppliers returns by release decision (D-152); plan item MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced."
+  },
+  {
+   "duty": "944",
+   "status": "partial",
+   "product": "Greeting, serving and filling shelves are physical and missing within the row. Taking inventory is kept: a count is entered as a stock adjustment with a reason at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176). A counter sale is an invoice and a payment (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/lib/client/crm-custom-fields-bookings.ts:661; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336), which takes nothing out of stock; the store checkout is not offered to a new business (packages/shared/src/v1-modules.ts:357)",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT and L002 draft FU-ATLAS-INVOICE-STOCK; referenced."
+  },
+  {
+   "duty": "L-675",
+   "status": "missing",
+   "product": "Conferring is a spoken act and its record would not be the duty (LC-D64). Around it only: the brand owner can be a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). The words franchise and royalty appear nowhere in the web app, the server modules, the shared package or the database schema (searched by franchis and royalt)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE (agenda and minutes); referenced. The act itself is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-673",
+   "status": "partial",
+   "product": "The sales figures for a return can be read by product and period (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32) and downloaded as CSV (apps/web/src/app/app/reports/page.tsx:282) from the Reports page. Not held: the return itself (period, gross sales, deductions, fee due, date sent), or sales for one outlet of several. The fee, once known, can only be entered as a bill or a repeating expense with a typed amount (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279; apps/server/src/modules/expenses/recurring-expenses.controller.ts:69; apps/web/src/app/app/expenses/components/recurring-expenses-panel.tsx:163). Preparing the return is done outside KEYFLOW",
+   "followUp": "New draft FU-ATLAS-FRANCHISE-OBLIGATIONS (followups-G043.json); L061 draft FU-ATLAS-OUTLET-SPLIT, referenced."
+  },
+  {
+   "duty": "L-2147",
+   "status": "missing",
+   "product": "Inspecting is physical, and no v1 page holds a dated checklist with a result per point: Automations and Evidence are hidden (packages/shared/src/v1-modules.ts:820; packages/shared/src/v1-modules.ts:588). A quality control checklist can be drafted only as text (apps/server/src/modules/documents/document-taxonomy.ts:302)",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "L-657",
+   "status": "partial",
+   "product": "Greeting and serving are missing within the row. A complaint can be a note on the customer (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), a dated contact task can be raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and a refund is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:431). Not held: a complaint with its sale, outcome and whether the brand owner was told; Helpdesk is hidden (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; referenced."
+  },
+  {
+   "duty": "L-15199",
+   "status": "partial",
+   "product": "Counting is physical. Each payment is recorded against its invoice with the method, cash included (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336), the deposit can be posted as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257) and matched on Reconcile bank (apps/web/src/lib/nav-config.ts:253). Not held: the count of the till against the day's payments, over or short, or a second person's check",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; plan items H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo) and H1-E1-DAILY-CLOSE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1496, todo); referenced."
+  },
+  {
+   "duty": "L-661",
+   "status": "partial",
+   "product": "Stock is counted per product and location with a reorder level (packages/db/prisma/schema.prisma:5902), and the Inventory page shows what is at or below it (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158). Not held: the order to the supplier (Procurement hidden, packages/shared/src/v1-modules.ts:661)",
+   "followUp": "Procurement returns by release decision (D-152), not drafted; L004 draft FU-ATLAS-RECIPE-STOCK (reorder alert); referenced."
+  },
+  {
+   "duty": "L-8829",
+   "status": "partial",
+   "product": "Negotiating is missing within the row. The agreement can be an Asset Registry entry of type Contract with provider, number and expiry date (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:39; content write by apps/server/src/modules/business-assets/business-assets.controller.ts:19), and the panel lists what expires soon when opened (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:231). A spending decision can be approved on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/lib/api/approvals.ts:82; apps/server/src/modules/approvals/approval.controller.ts:134), but nobody can approve their own request (apps/server/src/modules/approvals/approval-request.service.ts:224), so an operator working alone gets nothing from it. Not held: the signed agreement, its territory, fees and duties; Contracts is hidden (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "New draft FU-ATLAS-FRANCHISE-OBLIGATIONS (followups-G043.json); Contracts returns by release decision (D-152); research draft FU-ATLAS-ESIGN, referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "revenue",
+   "access": "approve",
+   "why": "933, 20703, 944, L-657, L-673, L-15199: products, invoices, payments, refunds, journals (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/finance/finance.controller.ts:156)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "expenses",
+   "access": "approve",
+   "why": "20703, 20702, L-673: expenses, bills and repeating expenses (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/recurring-expenses.controller.ts:69)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "analytics",
+   "access": "approve",
+   "why": "20699, 20703, 20702, L-673: Reports needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "storefront",
+   "access": "approve",
+   "why": "944, L-661: stock (apps/server/src/modules/marketplace/marketplace.controller.ts:623); 20706: the banner on Your page (apps/server/src/modules/site/site.controller.ts:226)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "bookings",
+   "access": "approve",
+   "why": "20701, 20705: workers and their hours (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "crm",
+   "access": "approve",
+   "why": "L-657: notes and tasks on customers (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "operations",
+   "access": "approve",
+   "why": "20700, 20705, 20702: documents and deciding requests (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "content",
+   "access": "approve",
+   "why": "L-8829: Asset Registry entries (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "team",
+   "access": "approve",
+   "why": "20705: inviting members (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Franchise operator (role Owner)",
+   "module": "settings",
+   "access": "approve",
+   "why": "the door to Business profile (apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Shift supervisor (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the Staff choice on the invite form (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); useful only where the outlet takes bookings"
+  },
+  {
+   "role": "Shift supervisor (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock counts, set per member (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/settings/team/page.tsx:240); the same access can change Your page"
+  },
+  {
+   "role": "Shift supervisor (member)",
+   "module": "team",
+   "access": "none",
+   "why": "inviting members stays with the operator"
+  },
+  {
+   "role": "Bookkeeper (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Bookkeeper choice (apps/web/src/app/app/settings/team/page.tsx:33)"
+  },
+  {
+   "role": "Bookkeeper (member)",
+   "module": "expenses",
+   "access": "read",
+   "why": "the same choice; entering bills needs write, which the operator sets"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). 'approve' stands for the product's admin level, which the Owner role holds on these modules (apps/server/src/core/authority/module-vocabulary.ts:128). The brand owner is not a KEYFLOW role: it would get no access and receives figures by file. Roles are author judgement.",
+ "approvals": [
+  {
+   "decision": "Refund or replace beyond what a supervisor may give",
+   "approverRole": "Franchise operator",
+   "moneyLimit": null,
+   "product": "a Refund request can be filed and decided (apps/web/src/app/app/approvals/page.tsx:414; apps/server/src/modules/approvals/approval.controller.ts:134); a revenue writer can also refund without one (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "decision": "Buy from a supplier not on the approved list",
+   "approverRole": "Franchise operator, with the brand owner where the agreement says so",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be filed (apps/web/src/app/app/approvals/page.tsx:415); the brand owner has no part in it"
+  },
+  {
+   "decision": "Change a price or run a local promotion",
+   "approverRole": "Franchise operator, with the brand owner where the agreement says so",
+   "moneyLimit": null,
+   "product": "none: storefront or revenue write is enough"
+  },
+  {
+   "decision": "Renew, change or end the franchise agreement",
+   "approverRole": "Franchise operator",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement. The product refuses self-approval, so approvals begin when a second member can file requests.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The router has no hint for an owner or franchise operator in its prefix list; invoice events go to an accounts role and bank events to BOOKKEEPER (apps/server/src/modules/flow-signal/flow-router.service.ts:27; apps/server/src/modules/flow-signal/flow-router.service.ts:48).",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of a franchise operator, or of the trade carried on, in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 14 partial (20699, 933, 20700, 20701, 20703, 20706, 20705, 20702, 944, L-673, L-657, L-15199, L-661, L-8829); 2 missing (L-675, L-2147). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The nine anchor rows have the same status as certified 11-1021.00. 20706 rests on different evidence: it now counts the dated banner on Your page, as Founder row 8850 does; the certified row counted a discount on an invoice. L-673, L-2147, L-657, L-15199 and L-661 have the same status as in their certified dossiers. L-675 is rated by the rule: conferring is a spoken act. L-8829 is partial as in the Founder dossier, here on the registry entry for the agreement. Rows for a second look: 20701 is partial as certified, but a business that sells only products does not see Schedule in its menu; missing is arguable for a shop. L-673 rests on the figures, not on a return. No row is covered. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:39:15Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

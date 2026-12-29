@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G043-LEAN-AUTHOR",
+ "batch": "G043",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G043",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-95e92b9f7ff40dd8",
+   "file": "LEAN-PW-DISC-95e92b9f7ff40dd8-G043r1.json",
+   "sha256": "ed1cfaa7bdf76e2c86f4f77c37607a132666afbe4d3763d85d1c3f68b4ce2453",
+   "branchPath": "wip/G043/r1/LEAN-PW-DISC-95e92b9f7ff40dd8-G043r1.json",
+   "driveId": "1sntQ-DcSHufthkA0T9xpVT0ICJuotAhG",
+   "receiptSha256": "1f1e5b3c1608ae896cad7f87f0344863a0f8074bf4ef9e4f61638c8166652198",
+   "receiptFile": "wip/G043/r1/LEAN-PW-DISC-95e92b9f7ff40dd8-G043r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-562b5755a009d385",
+   "file": "LEAN-PW-DISC-562b5755a009d385-G043r1.json",
+   "sha256": "8e6005177c5e052f0d629c75bf173fbc89d9fb124e4122171c2f682117b50c14",
+   "branchPath": "wip/G043/r1/LEAN-PW-DISC-562b5755a009d385-G043r1.json",
+   "driveId": "1xcZnDvJeBL4CaWxcCfrnxV0Eo-HPtas7",
+   "receiptSha256": "a47e4f2bb12a32ff6f61babe750a91390d6236591196bc13f6b59e46ec8432c0",
+   "receiptFile": "wip/G043/r1/LEAN-PW-DISC-562b5755a009d385-G043r1-receipt.json"
+  },
+  {
+   "id": "followups-G043",
+   "file": "followups-G043.json",
+   "sha256": "b870d3ff121b8aaea0665282da0b6c57eabb6cf0bbd19b37708120b5b7cddb78",
+   "branchPath": "wip/G043/r1/followups-G043.json",
+   "driveId": "15TvuZmGWp1_lE-DVz2Aq5tKlnVh67e2w",
+   "receiptSha256": "b2a756aa62d9db1e99b25b88e9b5652d44348fd71449f8483d9cc02c75eb65d0",
+   "receiptFile": "wip/G043/r1/followups-G043-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers and one follow-up draft; READY for independent review. For the queue owner: Community Manager is an exact O*NET title under 11-2032.00, 11-2033.00 and 11-9141.00. Reviewer: please test 20701 on Franchise operator and L-7222 on Community manager (both missing, both arguable)."
+}

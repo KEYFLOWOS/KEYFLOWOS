@@ -11,6 +11,7 @@
    "G017",
    "G023",
    "G042",
+   "G043",
    "IG052",
    "IG159",
    "IG160",
@@ -29,15 +30,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
-    "REVIEW": 4,
+    "REVIEW": 5,
     "REPAIR": 1,
-    "AUTHOR": 377
+    "AUTHOR": 376
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 595,
+  "remainingLabels": 593,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -321,6 +322,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G043-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G043",
+   "ids": [
+    "PW-DISC-95e92b9f7ff40dd8",
+    "PW-DISC-562b5755a009d385"
+   ],
+   "titles": [
+    "Franchise operator",
+    "Community manager"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G043-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    42,
+    "G043-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "IG214-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -349,7 +382,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -378,7 +411,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -407,7 +440,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G029-LEAN-AUTHOR",
@@ -436,7 +469,7 @@
     28,
     "G029-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -465,7 +498,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -494,7 +527,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -522,35 +555,6 @@
     1,
     40,
     "G041-LEAN-AUTHOR"
-   ],
-   "queuePosition": 16
-  },
-  {
-   "id": "G043-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G043",
-   "ids": [
-    "PW-DISC-95e92b9f7ff40dd8",
-    "PW-DISC-562b5755a009d385"
-   ],
-   "titles": [
-    "Franchise operator",
-    "Community manager"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    42,
-    "G043-LEAN-AUTHOR"
    ],
    "queuePosition": 17
   },
