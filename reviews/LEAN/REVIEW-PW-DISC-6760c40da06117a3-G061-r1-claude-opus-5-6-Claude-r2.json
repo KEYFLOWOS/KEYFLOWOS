@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6760c40da06117a3-G061r1.json",
+  "sha256": "5f3730ce98422894acaafc7347c3c1c89b8f37d266d2607b91eb7dca462d6386"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 10 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 13-1161.00, 15-2031.00, 15-2051.01 and 41-1012.00 (sha256 as certified): the three anchor rows rated there and all six label rows have the same status. 5440 is not rated there and is advising, so missing is right. The selection note accounts for all 13 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src, and the role holds the modules those rows need (Reports asks for revenue and analytics together, nav-config.ts:250 and :450).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question weighed as the author asked. I confirm O*NET lists the exact title under 15-2031.00 (job_titles.csv:5588), as the queue's own reason says (CL-GLOBAL-TITLES-D69-r5.json, R1_AUTHOR_PROPOSED). In my judgement it is not a plain alias: that code is mostly mathematical modelling, and territories, quotas and the pipeline come from other codes. The dossier says so first and takes three of its six label rows from 15-2031.00.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "L-16136 and 5436 do not count the Deals board, which is hidden in v1 (packages/shared/src/v1-modules.ts:124), and the row for the certified 41-9031.00 task that rests on it is left out. That is right. I repeated the search for sales quota, sales target, sales territory and territory plan in the customer, sales and report pages: nothing found.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:57:25Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9337be5c6ff79ab5-G061r1.json",
+  "sha256": "a520f9b830c7fa927fa061cdf64975ce96ce7c047af780a758bcd07c968411fd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 10 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 49-3011.00, 43-5061.00, 49-3042.00 and 53-6051.01 (sha256 as certified): all four anchor rows and all six label rows have the same status. The selection note accounts for all 38 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "9948 (partial, on the calendar and booking notes as a working copy) weighed as the author asked. Partial is right: a dated event marked complete keeps part of a record that a check took place. The dossier rightly does not repeat the certified anchor's basis (asset list and Maintenance Schedule document), because those are plans and not logs. It says plainly that KEYFLOW must not be the airworthiness record and lists what is not held.",
+   "fix": "None; keep that statement first."
+  },
+  {
+   "severity": "note",
+   "text": "Turnaround planner (PW-DISC-bb223f223e74d1e0) weighed as the author asked. Its ingest record (scope/ingest/IG193.json) reads it as planning the full stop of a plant for inspection and repair, with contractors, permits and a safe restart. It does not mean aircraft, so the two titles do not overlap.",
+   "fix": "A later revision may replace the open question in the scope statement with this answer."
+  },
+  {
+   "severity": "note",
+   "text": "Anchor question. I confirm O*NET lists Maintenance Planner under 49-1011.00 (job_titles.csv:31192) and Maintenance Scheduler under 43-5061.00 (job_titles.csv:25379), and that no task of the anchor is planning. The queue gives the same reason for a dossier (different work, not narrower; CL-GLOBAL-TITLES-D69-r5.json, R1_AUTHOR_PROPOSED). I agree that 43-5061.00 is closer by duties. The anchor is as the queue gave it.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "No authority, licence or law is named, release of the aircraft is never given to the planner, and an unsupported money limit in the certified anchor is not carried over. Whether v1 should serve aircraft maintenance beyond a working calendar is left to the owner (FU-ATLAS-AIR-CARRIER-SCOPE).",
+   "fix": "None; keep it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:57:25Z"
+}
