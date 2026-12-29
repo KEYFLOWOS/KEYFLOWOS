@@ -1,0 +1,563 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G049r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G049",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5bb7a2fcd0a46a86",
+ "title": "Destination management specialist",
+ "globalLabel": {
+  "id": "PW-DISC-5bb7a2fcd0a46a86",
+  "title": "Destination management specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1373 (canonicalCandidate 13-1121.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1121.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 62.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1168"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 13-1121.00 (L071c2) and, for the label-specific duties, 27-2012.00 (L177c3), 41-3041.00 (L018) and 39-7012.00 (L002c1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:83, occupation_data.csv:629, occupation_data.csv:612 and occupation_data.csv:382. The 21 tasks of 13-1121.00 are task_statements.csv:1644-1664; the 8 of 41-3041.00 are task_statements.csv:12211-12218; the 17 of 39-7012.00 are task_statements.csv:11869-11885. No O*NET job title is Destination Management Specialist, Destination Manager or Destination Marketing Specialist. Near titles: \"Destination Specialist\" (41-3041.00, job_titles.csv:22723), also a reported title of that code, \"Destination Coordinator\" (39-7012.00, job_titles.csv:21735), \"Tour Coordinator\" (39-7012.00, job_titles.csv:21750), \"Tour Operations Specialist\" (39-7012.00, job_titles.csv:21753), \"Event Specialist\" (13-1121.00, job_titles.csv:3062) and \"Convention Services Manager (CSM)\" (13-1121.00, job_titles.csv:3053).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (en.wikipedia.org on event management and on destination management) were tried once; the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "FLAG, two readings. The title can mean (a) a destination management company: a local firm that arranges hotels, transfers, visits, venues and events for groups sent by a planner or company abroad; or (b) a destination marketing or management organisation: usually a public or membership body that promotes a place, looks after visitor information and works with the trade. This file rates (a), because the anchor 13-1121.00 is about arranging and the queue refused the alias for exactly this doubt. Under (b) most rows would go: no group is priced or booked (L-739, L-740, L-13155, 1212 for suppliers), and promotion (1228, 1225), research, member relations and grants would take their place, closer to marketing and public relations codes; Campaigns and Social, which it would lean on, are hidden by the v1 gate (packages/shared/src/v1-modules.ts:728; packages/shared/src/v1-modules.ts:756), and whether a public body is in v1's audience is an owner question (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)). The queue owner should confirm (a). A plain near title, Destination Specialist, is listed under 41-3041.00 Travel Agents, which is certified: there it means a person who sells trips to one place. If the queue owner reads the label that way it is an alias of 41-3041.00. Difference from Tour excursion operator (PW-DISC-56f4e1e53515ebca): that business sells places on its own trips to visitors; this person builds a programme to order for one client's group and buys trips from such operators. The ingest queue also has Travel itinerary designer (scope/ingest/IG293.json), which shares only the itinerary. Setting: a small destination management firm in Trinidad and Tobago with an owner-manager (author judgement, UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "1209",
+   "duty": "Consult with customers to determine objectives and requirements for events, such as meetings, conferences, and conventions.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:1644",
+    "task_ratings.csv:14175"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1214",
+   "duty": "Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1646",
+    "task_ratings.csv:14193"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1216",
+   "duty": "Inspect event facilities to ensure that they conform to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:1649",
+    "task_ratings.csv:14220"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1222",
+   "duty": "Evaluate and select providers of services according to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:1653",
+    "task_ratings.csv:14256"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1219",
+   "duty": "Negotiate contracts with such service providers and suppliers as hotels, convention centers, and speakers.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:1652",
+    "task_ratings.csv:14247"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1212",
+   "duty": "Review event bills for accuracy and approve payment.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1645",
+    "task_ratings.csv:14184"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1217",
+   "duty": "Maintain records of event aspects, including financial details.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:1650",
+    "task_ratings.csv:14229"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1210",
+   "duty": "Monitor event activities to ensure compliance with applicable regulations and laws, satisfaction of participants, and resolution of any problems that arise.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1651",
+    "task_ratings.csv:14238"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "L-22539",
+   "duty": "Write and submit proposals to bid on contracts for projects.",
+   "taskType": "Supplemental",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:7747",
+    "task_ratings.csv:67833"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22539, statement copied exactly (task_statements.csv:7747; importance and type are that occupation's). For this title: answering a request for proposal from an overseas planner, incentive house, association or cruise line with a local programme and a price, against other destinations. No planner task names a bid."
+  },
+  {
+   "id": "L-739",
+   "duty": "Compute cost of travel and accommodations, using calculator, computer, carrier tariff books, and hotel rate books, or quote package tour's costs.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:12214",
+    "task_ratings.csv:106794"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-3041.00 Travel Agents, task 739, statement copied exactly (task_statements.csv:12214; importance and type are that occupation's). For this title: building the group's price from hotel, coach, boat, site, guide and meal rates, usually per person and by group size, with the firm's own margin."
+  },
+  {
+   "id": "L-13155",
+   "duty": "Plan tour itineraries, applying knowledge of travel routes and destination sites.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:11870",
+    "task_ratings.csv:103734"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-7012.00 Travel Guides, task 13155, statement copied exactly (task_statements.csv:11870; importance and type are that occupation's). For this title: planning the days: airport arrival, transfers, visits, free time and departure, with real travel times on the island. The planner's 1213 is about the event's own programme."
+  },
+  {
+   "id": "L-740",
+   "duty": "Book transportation and hotel reservations, using computer or telephone.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:12216",
+    "task_ratings.csv:106812"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-3041.00 Travel Agents, task 740, statement copied exactly (task_statements.csv:12216; importance and type are that occupation's). For this title: holding and confirming rooms and vehicles for the group with local suppliers, by phone or email."
+  },
+  {
+   "id": "L-20900",
+   "duty": "Record and maintain information on clients, vendors, and travel packages.",
+   "taskType": "Core",
+   "importance": 4.49,
+   "rows": [
+    "task_statements.csv:12215",
+    "task_ratings.csv:106803"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-3041.00 Travel Agents, task 20900, statement copied exactly (task_statements.csv:12215; importance and type are that occupation's). For this title: keeping up-to-date facts on local hotels, venues, transport and tour operators, and on the programmes the firm offers."
+  },
+  {
+   "id": "L-13164",
+   "duty": "Give advice on sightseeing and shopping.",
+   "taskType": "Core",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:11875",
+    "task_ratings.csv:103779"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-7012.00 Travel Guides, task 13164, statement copied exactly (task_statements.csv:11875; importance and type are that occupation's). For this title: telling the planner and the visitors what to see, when to go and what to avoid. Local knowledge is what the client is paying for."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 8 of the 21 planner tasks. Left out: 1213 (the event's own programme and whole budget belong to the client's planner; the local programme is L-13155 and its price L-739), 1215 and 1211 (part of 1214 here), 1218 (the client reviews the whole event), 1224 (registration, done by the client), 1226 (guides are hired as suppliers), 1220, 1221, 1223 and 1229, 1227 (permits, not checked), and 1228 and 1225 (promotion, the other reading of the title). Label-specific: one task of 27-2012.00, three of 41-3041.00 and two of 39-7012.00, copied exactly. Not used: 39-7012.00 13158 (arranging a tour, task_statements.csv:11869) and 13163 (special needs, task_statements.csv:11872) repeat 1214, 13156 (solving problems, task_statements.csv:11871) repeats 1210, and 13157 (selling packages, task_statements.csv:11873) is the tour operator's. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Event Management Software",
+   "row": "software_skills.csv:4163"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Delphi Technology",
+   "row": "software_skills.csv:4161"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4183"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:4186"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:4169"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "TourWriter",
+   "row": "software_skills.csv:26159"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "TourCMS",
+   "row": "software_skills.csv:26158"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Rezdy booking software",
+   "row": "software_skills.csv:26152"
+  }
+ ],
+ "toolsNote": "Five software rows of 13-1121.00 and three of 41-3041.00. The airline reservation rows of 41-3041.00 (Amadeus, Apollo, Sabre) are left out because the group usually arrives on tickets bought elsewhere. Which programs a Trinidad and Tobago firm uses was not checked.",
+ "records": [
+  {
+   "name": "Group request",
+   "fields": [
+    "client and contact person",
+    "dates and number of people",
+    "purpose",
+    "budget per person",
+    "hotel level and needs",
+    "date the client decides"
+   ],
+   "basis": "task 1209; product: a contact with notes (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Programme by day",
+   "fields": [
+    "day and time",
+    "activity and place",
+    "pick-up and travel time",
+    "supplier and guide",
+    "number of people",
+    "what to do if it rains"
+   ],
+   "basis": "task 13155; product: none"
+  },
+  {
+   "name": "Group price",
+   "fields": [
+    "supplier cost per person or per group",
+    "number of people used",
+    "margin",
+    "exchange rate",
+    "price per person",
+    "valid until"
+   ],
+   "basis": "task 739; product: quote lines with the selling price (packages/db/prisma/schema.prisma:3612)"
+  },
+  {
+   "name": "Supplier facts and rates",
+   "fields": [
+    "name and contact",
+    "rooms, seats or places",
+    "rates by season",
+    "terms",
+    "last visited and what was found"
+   ],
+   "basis": "tasks 20900, 1216, 1219; product: a contact with fields and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "name": "Supplier confirmation",
+   "fields": [
+    "supplier and service",
+    "date, time and number",
+    "reference",
+    "date to release or pay",
+    "confirmed"
+   ],
+   "basis": "tasks 740, 1214; product: a note and a dated task (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "name": "Visitor list",
+   "fields": [
+    "name",
+    "flight and arrival time",
+    "hotel and room sharing",
+    "food and access needs",
+    "transfer"
+   ],
+   "basis": "task 1214; product: none for one group"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the request and ask about purpose, numbers, dates and budget",
+   "duty": "1209",
+   "decision": {
+    "question": "Can the island host this group on those dates and at that price?",
+    "branches": [
+     "yes: prepare an offer",
+     "with other dates or a smaller programme: say so first",
+     "no: decline"
+    ]
+   }
+  },
+  {
+   "step": "Plan the days with real travel times",
+   "duty": "L-13155"
+  },
+  {
+   "step": "Ask hotels, coaches and tour operators for rates and pick between them",
+   "duty": "1222"
+  },
+  {
+   "step": "Work out the price per person",
+   "duty": "L-739"
+  },
+  {
+   "step": "Send the proposal",
+   "duty": "L-22539",
+   "decision": {
+    "question": "What does the client answer?",
+    "branches": [
+     "accepted: take the deposit and confirm suppliers",
+     "changes asked: plan and price again",
+     "lost: release the rooms and note why"
+    ]
+   }
+  },
+  {
+   "step": "Walk the hotel and venues with the client on a site visit",
+   "duty": "1216"
+  },
+  {
+   "step": "Confirm rooms, coaches and visits before each release date",
+   "duty": "L-740",
+   "decision": {
+    "question": "Do the numbers still match what is held?",
+    "branches": [
+     "yes: confirm",
+     "fewer: release rooms or seats in time",
+     "more: ask the supplier or find another"
+    ]
+   }
+  },
+  {
+   "step": "Run transfers, guides and visits while the group is here",
+   "duty": "1214"
+  },
+  {
+   "step": "Deal with late flights, weather and complaints",
+   "duty": "1210"
+  },
+  {
+   "step": "Check supplier bills against the confirmed numbers and send the final invoice",
+   "duty": "1212"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which organisation has the job of promoting or managing the destination, whether a firm that arranges tours and transfers must be licensed or registered, rules on passenger transport and guides, entry to protected sites, hotel or visitor taxes, and foreign-currency payments were not checked against a primary source, so nothing is stated and no body is named. Trinidad and Tobago are two islands, so a programme may need a crossing; timetables were not checked. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1209",
+   "status": "missing",
+   "product": "finding out the group's purpose, size, dates, budget and needs is a conversation. Around it only: the client is a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056) and custom fields at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one value per contact and field (packages/db/prisma/schema.prisma:2746), so the same client's next group writes over the last. No page holds a request for one group",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "1214",
+   "status": "missing",
+   "product": "coordinating transfers, rooms, meals, guides, signs and special needs for a visiting group is organising work. Around it only: a supplier is a contact marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343), and a transfer or visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the arrangements of one group as a list, each with supplier, time, number of people and whether it is confirmed; a list of the visitors with flight, room and needs. Events and Projects are hidden by the v1 gate (packages/shared/src/v1-modules.ts:222; packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 arrangements and L018 travel amendments. Projects returns in V1.2 (D-178, docs/reconstruction/BUILD-MAP-001.md:1185). Referenced."
+  },
+  {
+   "duty": "1216",
+   "status": "missing",
+   "product": "visiting a hotel, venue or site to see whether it suits the group is physical, and deciding is a judgement. What was seen can be typed as a note afterwards, which does no part of the inspection. No page holds a site visit with items, results and photographs",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "1222",
+   "status": "missing",
+   "product": "comparing hotels, coaches and tour operators and choosing one is a judgement. No page puts offers side by side or scores a supplier. The manager can have a Vendor Evaluation Checklist drafted (apps/server/src/modules/documents/document-taxonomy.ts:277), which is a blank form of the business and names no supplier",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); referenced."
+  },
+  {
+   "duty": "1219",
+   "status": "partial",
+   "product": "keeping the offer and the terms: a hotel's or coach firm's rate and conditions can be typed as a note on its contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and the owner or manager can have a Vendor Agreement drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:274; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291). Bargaining is spoken. Not held: the signed agreement, rates by season, the date rooms must be released, and cancellation charges; Contracts and Suppliers are hidden by the v1 gate (packages/shared/src/v1-modules.ts:562; packages/shared/src/v1-modules.ts:679)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; the research draft FU-ATLAS-ESIGN; planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Contracts return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "1212",
+   "status": "partial",
+   "product": "a supplier's bill is entered at expenses write with vendor, amount and due date (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), can name the client (apps/server/src/modules/expenses/bills.controller.ts:45; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) and is marked paid (apps/server/src/modules/expenses/bills.controller.ts:55). Not held: the agreed rate or the number of people served, so the bill is checked against paper. Paying a bill asks for no approval; a separate Expense or Purchase Order request can be decided on the Approvals page (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134) at operations write, which the manager holds",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL and L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced."
+  },
+  {
+   "duty": "1217",
+   "status": "partial",
+   "product": "the money side: quotes and invoices for the client (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922), payments (apps/server/src/modules/commerce/commerce.controller.ts:2029), and expenses and bills that name the client (apps/server/src/modules/expenses/expenses.controller.ts:169; packages/db/prisma/schema.prisma:5007; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797). The manager can read income by contact on the Reports page, which needs revenue and analytics read (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Not held: one record per group, so two groups from one client share a total; visitor lists, vouchers and supplier confirmations",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L050 costs-per-client amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "1210",
+   "status": "partial",
+   "product": "writing down a late flight, a missed transfer or a complaint and what was done, as a dated note on the client's or supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Being with the group and solving the problem is done in person and by phone. Not held: a log for one group with time, who dealt with it, cost and whether it is closed; Helpdesk is hidden by the v1 gate (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT and L004 draft FU-ATLAS-COMPLAINT-LOG; planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "L-22539",
+   "status": "partial",
+   "product": "the priced answer is a quote made on the Sales page at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669) with lines of description, quantity, unit price and total (packages/db/prisma/schema.prisma:3612) and notes (packages/db/prisma/schema.prisma:3576), emailed with its link (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/web/src/lib/client/quotes-identity-services.ts:198) and accepted by the client there (apps/server/src/modules/commerce/commerce.controller.ts:1261). An accepted quote becomes an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). The manager can have a Proposal Template drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:206; apps/server/src/modules/documents/documents.controller.ts:72) by an AI model (apps/server/src/modules/documents/documents.service.ts:237). Not held: the day-by-day programme and pictures with the offer (the Gmail send takes a recipient, a subject and a body, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), two hotels as options in one quote, the date the client decides, and why a bid was lost",
+   "followUp": "L064 draft FU-ATLAS-QUOTE-OPTIONS; the L013 attach-to-email amendment of L011 draft FU-ATLAS-RECORD-FILING; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "L-739",
+   "status": "partial",
+   "product": "the price given to the client: quote lines with quantity and unit price at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669; packages/db/prisma/schema.prisma:3612), so a price per person times the number of people fits on a line. Not held: the supplier's cost and the margin behind a line, rates by season or group size, and the exchange rate used. The sum is worked out outside KEYFLOW",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP and L018 draft FU-ATLAS-AGENCY-SALE; L015 draft FU-ATLAS-STAY-RATES for rate tables. Referenced."
+  },
+  {
+   "duty": "L-13155",
+   "status": "missing",
+   "product": "planning the days and routes is planning, and its result has no record: a booking has one time and one free-text location (packages/db/prisma/schema.prisma:3918). A whole-word search of the web and schema code (tests left out) for itinerary, rooming, room block, site visit, sightseeing, excursion and destination management finds nothing. Around it only: each part can be typed as a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the calendar can move an entry (apps/web/src/app/app/calendar/master-calendar.tsx:320) but has no way to change its text",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD, its dated list of arrangements; referenced."
+  },
+  {
+   "duty": "L-740",
+   "status": "partial",
+   "product": "keeping what was booked: the hotel's or coach firm's confirmation can be typed as a note on its contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), its deadline can be a dated task raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and its charge a bill (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). The booking itself is made with the supplier. Not held: the reservation as a record with rooms or seats, dates, reference, status and the date it must be released. A KEYFLOW booking is of the business's own service and holds one contact (packages/db/prisma/schema.prisma:3900)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 arrangements and L018 travel amendments; referenced."
+  },
+  {
+   "duty": "L-20900",
+   "status": "partial",
+   "product": "clients and suppliers are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617; packages/shared/src/contact-relationship.ts:6) with notes and fields the business defines (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), such as number of rooms or seats, and contacts can be put in lists (apps/server/src/modules/crm/crm.controller.ts:1879). A programme on offer can be a product of the Package kind with a description and price (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/products/page.tsx:44). Not held: which suppliers a programme uses, supplier rates with dates, and photographs or brochures on a supplier. Suppliers is hidden by the v1 gate (packages/shared/src/v1-modules.ts:679)",
+   "followUp": "L018 draft FU-ATLAS-AGENCY-SALE (supplier on each sale); L011 draft FU-ATLAS-RECORD-FILING. Suppliers returns by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-13164",
+   "status": "missing",
+   "product": "advising planners and visitors is spoken or written from the person's own knowledge. Around it only: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The public page can show questions and answers for visitors (apps/web/src/app/app/store/components/faq-manager.tsx:45; apps/web/src/app/book/[slug]/page.tsx:1507) at storefront write, which is general and not advice to one group",
+   "followUp": "None drafted: the advice itself is not proposed. Sending a brochure: the L013 attach-to-email amendment of L011 draft FU-ATLAS-RECORD-FILING; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Destination management specialist (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients and suppliers, notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives crm read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Destination management specialist (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, package products and email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:364; apps/server/src/modules/commerce/commerce.controller.ts:1591); the same access also refunds payments (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Destination management specialist (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30); the same access can mark them paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Destination management specialist (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "transfers and visits on the calendar (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Destination management specialist (member)",
+   "module": "operations",
+   "access": "none",
+   "why": "drafted documents and approval decisions stay with the manager"
+  },
+  {
+   "role": "Firm owner or manager (owner or admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafted documents (apps/server/src/modules/documents/documents.controller.ts:21) and approval decisions (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Firm owner or manager (owner or admin)",
+   "module": "settings",
+   "access": "read",
+   "why": "opens Business profile, where documents are drafted (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74)"
+  },
+  {
+   "role": "Firm owner or manager (owner or admin)",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page, with revenue (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Firm owner or manager (owner or admin)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting members (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the specialist's own access, except drafting documents (1219, L-22539), deciding an approval request (1212) and the Reports page (1217), which the rows give to the manager. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Accept the programme and its price",
+   "approverRole": "Client's planner",
+   "moneyLimit": null,
+   "product": "the client accepts a quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "Offer a price below the usual margin",
+   "approverRole": "Firm owner or manager",
+   "moneyLimit": null,
+   "product": "none; a quote holds no cost or margin"
+  },
+  {
+   "decision": "Commit to rooms or vehicles that cost money if released late",
+   "approverRole": "Firm owner or manager",
+   "moneyLimit": null,
+   "product": "none on the reservation; a Purchase Order request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Pay a supplier's bill",
+   "approverRole": "Firm owner or manager",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "bill."
+ ],
+ "ownedEventsNote": "The same two as the certified anchor; ownership is author judgement. quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468) and bill.created (apps/server/src/modules/expenses/expenses.service.ts:708) are emitted. Nothing found emits an event for a group, a reservation or a transfer.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of destination management firms in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 8 partial (1219, 1212, 1217, 1210, L-22539, L-739, L-740, L-20900); 6 missing (1209, 1214, 1216, 1222, L-13155, L-13164). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Against the certified 13-1121.00 (L071c2) the six rows it rates (1209, 1214, 1219, 1212, 1217, 1210) have the same status. 1216 and 1222 are folded and unrated there; they are missing here, as in the Festival logistics coordinator dossier (G020r1). L-22539 has the same status as in 27-2012.00 (L177c3), L-739, L-740 and L-20900 as in 41-3041.00 (L018), and L-13155 as in 39-7012.00 (L002c1). L-13164 is not rated in L002c1. For the reviewer: L018 was certified before LC-D64; L-740 stays partial because a note, a dated task and a bill keep part of the reservation, while 1214, the organising of everything around it, is missing. No new follow-up is drafted for this label.  Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:48:53Z",
+  "note": "time this file was built; one product survey served both G049 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

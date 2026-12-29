@@ -12384,10 +12384,10 @@
    "ready": 387,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 587,
+   "remainingLabels": 585,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 15,
    "next": [
     "IG052-INGEST-RECORD",
     "IG159-INGEST-RECORD",

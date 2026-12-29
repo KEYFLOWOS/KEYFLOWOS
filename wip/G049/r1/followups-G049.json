@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G049",
+ "rows": [
+  {
+   "id": "FU-ATLAS-HIDDEN-MODULE-DOORS",
+   "title": "Doors to modules v1 hides still show: the New menu offers Event, Project and Flow (apps/web/src/components/layout/new-entity-menu.tsx:64; apps/web/src/components/layout/new-entity-menu.tsx:67; apps/web/src/components/layout/new-entity-menu.tsx:68), the Sales page launcher offers Events and Inbox (apps/web/src/app/app/commerce/page.tsx:117; apps/web/src/app/app/commerce/page.tsx:119), and the Commerce Hub offers Events & Ticketing, Mass Comms and Business Portal (apps/web/src/app/app/commerce/components/commerce-hub.tsx:45; apps/web/src/app/app/commerce/components/commerce-hub.tsx:53; apps/web/src/app/app/commerce/components/commerce-hub.tsx:37). For a business that never used the module each opens a page that says it is coming soon (apps/web/src/components/dormant-feature-gate.tsx:45)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "G049 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G049 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-57bec1806e513767 (Event producer), scopeStatement",
+   "note": "Read in the code, not run. Show each door only when useModuleVisible says so, as the bookings and inventory pages do, and extend the census, which checks nav-config.ts only (apps/web/src/lib/__tests__/v1-hidden-routes-2.census.spec.ts:86), to these three lists. Searched WORK-LEDGER.json and the build-map documents for new-entity-menu, commerce-hub and /app/events and the atlas drafts for the same finding: none holds it. Near it, but different: L049 draft FU-ATLAS-COMPOSER-HIDDEN-ROUTE (a contact's email link)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

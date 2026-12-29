@@ -1,0 +1,620 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G049r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G049",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-57bec1806e513767",
+ "title": "Event producer",
+ "globalLabel": {
+  "id": "PW-DISC-57bec1806e513767",
+  "title": "Event producer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1255 (canonicalCandidate 13-1121.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1121.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 62.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1155"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 13-1121.00 (L071c2) and, for the label-specific duties, 27-2012.00 (L177c3). 27-2012.03 (L060c1) does not rate task 7682, so that row has no precedent. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:83, occupation_data.csv:382 and occupation_data.csv:383. The 21 tasks of 13-1121.00 are task_statements.csv:1644-1664; the 30 of 27-2012.00 are task_statements.csv:7730-7759. No O*NET job title is Event Producer, Show Producer, Show Caller, Event Production Manager or Festival Producer. Near titles: \"Conference Producer\" (13-1121.00, job_titles.csv:3045), \"Special Events Director\" (13-1121.00, job_titles.csv:3076), \"Producer\" (27-2012.00, job_titles.csv:14651), \"Creative Producer\" (27-2012.00, job_titles.csv:14622), \"Line Producer\" (27-2012.00, job_titles.csv:14634), \"Theater Company Producer\" (27-2012.00, job_titles.csv:14667), \"Production Stage Manager\" (27-2012.00, job_titles.csv:14654), \"Touring Production Manager\" (13-1011.00, job_titles.csv:2255), \"Event Promoter\" (27-3031.00, job_titles.csv:15375) and \"Event Designer\" (27-1027.00, job_titles.csv:14527).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (en.wikipedia.org on event management and on destination management) were tried once; the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who answers for a live show or event as a production: the idea, the staging, sound, light, video and performers, the running order, the crew and the production budget, from the bid to the show itself. A planner looks after guests, venue, catering and registration; here a client, a planner or a colleague does that. It is not a film, radio or television producer (27-2012.00), whose tasks supply the production duties. O*NET lists Conference Producer under the queued anchor, so a producer who only plans conferences belongs there; this file is for the staged side. Another queue label, Festival producer (PW-DISC-9554f19c85028e41, anchored on 27-2012.00), is close: the queue describes it as planning and running a festival (programme, budget, vendors, logistics). The two should be settled together by the queue owner. Festival logistics coordinator (PW-DISC-8b894c93c80d91bd) works under a producer and shares no label-specific duty with this file. Setting: a small event production firm in Trinidad and Tobago (author judgement, UNVERIFIED). The Events page is not usable: its layout is gated (apps/web/src/app/app/events/layout.tsx:6) and a business that never used the module gets the words 'is coming soon' (apps/web/src/components/dormant-feature-gate.tsx:45). Doors to it still show: Event in the New menu (apps/web/src/components/layout/new-entity-menu.tsx:64), Events in the Sales page launcher (apps/web/src/app/app/commerce/page.tsx:117) and Events & Ticketing in the Commerce Hub (apps/web/src/app/app/commerce/components/commerce-hub.tsx:45). The page is not counted in any row. Onboarding has an Events, DJs & Rentals template (apps/server/src/modules/onboarding-concierge/industry-templates.ts:209), added since the certified anchor was written.",
+ "coreDuties": [
+  {
+   "id": "1209",
+   "duty": "Consult with customers to determine objectives and requirements for events, such as meetings, conferences, and conventions.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:1644",
+    "task_ratings.csv:14175"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1213",
+   "duty": "Plan and develop programs, agendas, budgets, and services according to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:1654",
+    "task_ratings.csv:14265"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1215",
+   "duty": "Arrange the availability of audio-visual equipment, transportation, displays, and other event needs.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:1647",
+    "task_ratings.csv:14202"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1219",
+   "duty": "Negotiate contracts with such service providers and suppliers as hotels, convention centers, and speakers.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:1652",
+    "task_ratings.csv:14247"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1212",
+   "duty": "Review event bills for accuracy and approve payment.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1645",
+    "task_ratings.csv:14184"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1217",
+   "duty": "Maintain records of event aspects, including financial details.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:1650",
+    "task_ratings.csv:14229"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1210",
+   "duty": "Monitor event activities to ensure compliance with applicable regulations and laws, satisfaction of participants, and resolution of any problems that arise.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1651",
+    "task_ratings.csv:14238"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1226",
+   "duty": "Hire, train, and supervise volunteers and support staff required for events.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:1655",
+    "task_ratings.csv:14274"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1218",
+   "duty": "Conduct post-event evaluations to determine how future events could be improved.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:1656",
+    "task_ratings.csv:14283"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "L-22539",
+   "duty": "Write and submit proposals to bid on contracts for projects.",
+   "taskType": "Supplemental",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:7747",
+    "task_ratings.csv:67833"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22539, statement copied exactly (task_statements.csv:7747; importance and type are that occupation's). For this title: bidding for a launch, concert or awards show with a creative idea, a technical outline and a price. No planner task names a bid."
+  },
+  {
+   "id": "L-22525",
+   "duty": "Identify and approve equipment and elements required for productions, such as scenery, lights, props, costumes, choreography, and music.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:7740",
+    "task_ratings.csv:67770"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22525, statement copied exactly (task_statements.csv:7740; importance and type are that occupation's). For this title: deciding on the stage, set, lights, sound, screens, effects and music the show needs, and approving them. The planner anchor arranges that equipment is available (1215) but does not decide the look and sound."
+  },
+  {
+   "id": "L-22521",
+   "duty": "Confer with technical directors, managers, crew members, and writers to discuss details of production, such as photography, script, music, sets, and costumes.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:7737",
+    "task_ratings.csv:67743"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22521, statement copied exactly (task_statements.csv:7737; importance and type are that occupation's). For this title: production meetings with the technical director, sound, lighting, video and set people. The planner's 1211 is about the venue's own staff."
+  },
+  {
+   "id": "L-22526",
+   "duty": "Establish pace of programs and sequences of scenes according to time requirements and cast and set accessibility.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:7741",
+    "task_ratings.csv:67779"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22526, statement copied exactly (task_statements.csv:7741; importance and type are that occupation's). For this title: building the running order: what follows what, how long each part lasts and what must be changed on stage between parts."
+  },
+  {
+   "id": "L-22520",
+   "duty": "Supervise and coordinate the work of camera, lighting, design, and sound crew members.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:7736",
+    "task_ratings.csv:67734"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22520, statement copied exactly (task_statements.csv:7736; importance and type are that occupation's). For this title: leading the technical and stage crew through building, rehearsal, show and taking down."
+  },
+  {
+   "id": "L-22529",
+   "duty": "Perform administrative duties, such as preparing operational reports, distributing rehearsal call sheets and script copies, and arranging for rehearsal quarters.",
+   "taskType": "Supplemental",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:7754",
+    "task_ratings.csv:67896"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.00 Producers and Directors, task 22529, statement copied exactly (task_statements.csv:7754; importance and type are that occupation's). For this title: sending each crew member and performer a call time and the latest running order, and finding a rehearsal space."
+  },
+  {
+   "id": "L-7682",
+   "duty": "Cue announcers, actors, performers, and guests.",
+   "taskType": "Supplemental",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:7780",
+    "task_ratings.csv:68103"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2012.03 Media Programming Directors, task 7682, statement copied exactly (task_statements.csv:7780; importance and type are that occupation's). For this title: calling the show: giving the presenter, performers and technicians their cues. The source task is about broadcasting; the act is the same on a live stage."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 9 of the 21 planner tasks. Left out: 1214 (guest accommodation, transport, catering, signs) and 1224 (registration), done by the planner or client; 1211, 1216 and 1222 (venue staff, venue inspection, choosing suppliers), which the producer shares and which add nothing about production; 1220 (sponsors and committees), 1221 (office administration), 1223 (keeping up with the trade), 1229 (topics and speakers), 1225 and 1228 (publicity) and 1227 (permits: who applies in Trinidad and Tobago was not checked). Label-specific: six tasks of 27-2012.00 and one of 27-2012.03, copied exactly. Not used from 27-2012.00: 22517, 22515, 22516 and 22519 (directing actors, cameras and scripts), 22531 (arranging finance), 22538 (rights), 22541 and 22542 (casting; booking an artist is under 1219) and 22532 (budgeting and scheduling, already in 1213 and L-22526). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Event Management Software",
+   "row": "software_skills.csv:4163"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Trimble SketchUp Pro",
+   "row": "software_skills.csv:4197"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Project",
+   "row": "software_skills.csv:4187"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4183"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:4169"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Scripting software",
+   "row": "software_skills.csv:21359"
+  },
+  {
+   "category": "Video creation and editing software",
+   "example": "Live streaming software",
+   "row": "software_skills.csv:21341"
+  },
+  {
+   "category": "Music or sound editing software",
+   "example": "Avid Technology Pro Tools",
+   "row": "software_skills.csv:21316"
+  }
+ ],
+ "toolsNote": "Five software rows of 13-1121.00 and three of 27-2012.00. SketchUp stands for drawing the stage. Sound and lighting desks, headsets and screens are not software and are not in the files used. Which programs a Trinidad and Tobago producer uses was not checked.",
+ "records": [
+  {
+   "name": "Running order",
+   "fields": [
+    "part and order",
+    "start and length",
+    "who is on stage",
+    "sound, light and video notes",
+    "change needed before the next part",
+    "version and time sent"
+   ],
+   "basis": "tasks 22526, 7682; product: none"
+  },
+  {
+   "name": "Production budget",
+   "fields": [
+    "stage, set, sound, light, video, artists, crew",
+    "estimate",
+    "agreed price",
+    "actual",
+    "difference",
+    "spare money"
+   ],
+   "basis": "tasks 1213, 1212; product: client price as quote lines (packages/db/prisma/schema.prisma:3612), costs as bills (apps/server/src/modules/expenses/bills.controller.ts:30), no budget"
+  },
+  {
+   "name": "Technical and design list",
+   "fields": [
+    "item and quantity",
+    "supplier",
+    "drawing or picture",
+    "power and space needed",
+    "approved by and when"
+   ],
+   "basis": "tasks 22525, 1215; product: none"
+  },
+  {
+   "name": "Artist and supplier agreement",
+   "fields": [
+    "name and contact",
+    "what they do and when",
+    "fee, deposit and balance",
+    "what they need on stage",
+    "cancellation terms",
+    "signed copy"
+   ],
+   "basis": "task 1219; product: a contact with notes (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Crew list and call sheet",
+   "fields": [
+    "name, phone and job",
+    "call time and place",
+    "who leads them",
+    "confirmed",
+    "finished"
+   ],
+   "basis": "tasks 22520, 22529, 1226; product: a booking per person (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "name": "Show report",
+   "fields": [
+    "start and finish against plan",
+    "what went wrong and what was done",
+    "damage or injury",
+    "overtime",
+    "what to change next time"
+   ],
+   "basis": "tasks 1210, 1218; product: notes on a contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Hear what the client wants the audience to see and take away",
+   "duty": "1209"
+  },
+  {
+   "step": "Send the bid: the idea, the technical outline and the price",
+   "duty": "L-22539",
+   "decision": {
+    "question": "Does the client accept?",
+    "branches": [
+     "yes: take the deposit and start production",
+     "with changes: cut or change parts and price again",
+     "no: close the bid and note why"
+    ]
+   }
+  },
+  {
+   "step": "Decide on stage, set, sound, light, video and music with the technical leads",
+   "duty": "L-22525"
+  },
+  {
+   "step": "Agree fees and terms with artists and hire firms",
+   "duty": "1219",
+   "decision": {
+    "question": "Does the total fit the production budget?",
+    "branches": [
+     "yes: confirm them",
+     "no: change the design or ask the client for more"
+    ]
+   }
+  },
+  {
+   "step": "Write the running order",
+   "duty": "L-22526"
+  },
+  {
+   "step": "Send call times and the running order to crew and performers",
+   "duty": "L-22529"
+  },
+  {
+   "step": "Lead the crew through building and rehearsal",
+   "duty": "L-22520",
+   "decision": {
+    "question": "Did the rehearsal run to time and work?",
+    "branches": [
+     "yes: lock the running order",
+     "no: shorten or move parts and send a new version"
+    ]
+   }
+  },
+  {
+   "step": "Call the show",
+   "duty": "L-7682"
+  },
+  {
+   "step": "Check the bills and close the money for the show",
+   "duty": "1212"
+  },
+  {
+   "step": "Review the show with the client and crew",
+   "duty": "1218"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on public events, music rights, noise, temporary stages, electrical work, special effects, working hours and foreign performers were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1209",
+   "status": "missing",
+   "product": "finding out what the client wants the audience to see and feel is a conversation. Around it only: the client is a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056) and custom fields at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one value per contact and field (packages/db/prisma/schema.prisma:2746), so a second event writes over the first. No page holds a brief for one event",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "1213",
+   "status": "missing",
+   "product": "planning the programme and the production budget is planning. Around it only: the client's price as quote lines (packages/db/prisma/schema.prisma:3612). Not held: a budget for one show with estimate, agreed and actual cost for stage, sound, lights, video, set, artists and crew. Events and Projects are hidden by the v1 gate (packages/shared/src/v1-modules.ts:222; packages/shared/src/v1-modules.ts:515), and so is Budgets (packages/shared/src/v1-modules.ts:279)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L071 event budget and L029 run-of-show amendments. Projects returns in V1.2 (D-178, docs/reconstruction/BUILD-MAP-001.md:1185). Referenced."
+  },
+  {
+   "duty": "1215",
+   "status": "missing",
+   "product": "arranging that sound, lights, screens and staging are available on the day is organising work. Around it only: a supplier is a contact marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343), and the hire charge can be a supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: a hire booking with item, quantity, delivery, return and confirmation",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L072 reuse for hired-in equipment; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "1219",
+   "status": "partial",
+   "product": "keeping the offer and the terms: what an artist, venue or hire firm asks can be typed as a note on their contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and the owner or manager can have a Vendor Agreement drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:274; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291). Bargaining is spoken. Not held: the signed agreement, the fee schedule, the technical requirements an artist sends, and cancellation terms; Contracts and Suppliers are hidden by the v1 gate (packages/shared/src/v1-modules.ts:562; packages/shared/src/v1-modules.ts:679)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; the research draft FU-ATLAS-ESIGN; planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Contracts return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "1212",
+   "status": "partial",
+   "product": "a supplier's or artist's bill is entered at expenses write with vendor, amount and due date (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), can name the client (apps/server/src/modules/expenses/bills.controller.ts:45; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) and is marked paid (apps/server/src/modules/expenses/bills.controller.ts:55). Not held: the agreed price or the hours worked, so the bill is checked against paper. Paying a bill asks for no approval; a separate Expense or Purchase Order request can be decided on the Approvals page at operations write (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL and L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced."
+  },
+  {
+   "duty": "1217",
+   "status": "partial",
+   "product": "the money side: quotes, invoices and payments for the client (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029), expenses and bills that name the client (apps/server/src/modules/expenses/expenses.controller.ts:169; packages/db/prisma/schema.prisma:5007; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) with a receipt file (packages/db/prisma/schema.prisma:4985), and income by contact on the Reports page at revenue and analytics read (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Not held: one record per show, so two shows for one client share a total; the final running order, drawings and contact list of a show",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L050 costs-per-client amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "1210",
+   "status": "partial",
+   "product": "writing down a problem and what was done, as a dated note on the client's or supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Watching the show, the crowd and the rules is done in person. Not held: a show report with time, what went wrong, who fixed it and whether it is closed. The owner can have an Incident Report Template drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:282; apps/server/src/modules/documents/documents.controller.ts:72), which is a document of the business and not a log",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "1226",
+   "status": "partial",
+   "product": "the staffing record only: paid staff are invited as members at team write (apps/server/src/modules/identity/identity.controller.ts:1337) or added as bookable staff (apps/server/src/modules/bookings/bookings.controller.ts:542), and each can be given a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3904). Training and supervising are not held, and neither is a volunteer beyond a contact. Hours worked are hidden with Time tracking (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; L004 draft FU-ATLAS-STAFF-FILE (training given); planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "1218",
+   "status": "partial",
+   "product": "the producer's own review as notes on the client's contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and the income side on the Reports page (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393). When a booking is completed or an invoice is paid, a review request is set for three days later to that contact's email address (apps/server/src/modules/conversion/review-solicitation.service.ts:38; apps/server/src/modules/conversion/review-solicitation.service.ts:54; apps/server/src/modules/conversion/review-solicitation.service.ts:144). Not held: answers from the audience or crew, attendance, and lessons kept with the show",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE, L006 draft FU-ATLAS-VISIT-FEEDBACK and L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "L-22539",
+   "status": "partial",
+   "product": "the priced bid is a quote made on the Sales page at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669) with lines of description, quantity, unit price and total (packages/db/prisma/schema.prisma:3612) and notes (packages/db/prisma/schema.prisma:3576), emailed with its link (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/web/src/lib/client/quotes-identity-services.ts:198) and accepted by the client there (apps/server/src/modules/commerce/commerce.controller.ts:1261). An accepted quote becomes an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). The owner can have a Proposal Template drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:206; apps/server/src/modules/documents/documents.controller.ts:72) by an AI model (apps/server/src/modules/documents/documents.service.ts:237). Not held: drawings or pictures with the bid (the Gmail send takes a recipient, a subject and a body, apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), two options in one quote, the cost behind each line, and a tender's closing date and result",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP; L064 draft FU-ATLAS-QUOTE-OPTIONS; the L013 attach-to-email amendment of L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-22525",
+   "status": "missing",
+   "product": "deciding on and approving the look, sound and equipment of a show is a creative judgement. Around it only: what is chosen can be written as quote lines (packages/db/prisma/schema.prisma:3612) or bought as an expense (apps/server/src/modules/expenses/expenses.controller.ts:169). No page lists the elements of a show with who supplies each and who approved it",
+   "followUp": "L091 draft FU-ATLAS-CASTING-BREAKDOWN with its L097 and L177 amendments (elements per scene); L027 draft FU-ATLAS-PROOF-APPROVAL for the client's approval of a design. Referenced."
+  },
+  {
+   "duty": "L-22521",
+   "status": "missing",
+   "product": "a production meeting is a conversation. Around it only: its time can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The entry has no list of people and no minutes",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+  },
+  {
+   "duty": "L-22526",
+   "status": "missing",
+   "product": "setting the order and the pace is planning and judgement, and its result has no record: parts with a start, a length, a person, and sound, light and video notes. A whole-word search of the web, shared and schema code (tests left out) for run of show, running order, cue sheet, show caller, stage plot, technical rider, call sheet, soundcheck and rehearsal finds nothing; on the server the words run-of-show stand only in the description of a starter package (apps/server/src/modules/onboarding-concierge/industry-templates.ts:216). Around it only: a part could be typed as a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the calendar can move an entry (apps/web/src/app/app/calendar/master-calendar.tsx:320) but has no way to change its text, so a late change means a new entry",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment; referenced."
+  },
+  {
+   "duty": "L-22520",
+   "status": "partial",
+   "product": "coordinating only: each technician's call can be a booking with one staff member, a time, a place and notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3904; packages/db/prisma/schema.prisma:3918; apps/server/src/modules/bookings/bookings.controller.ts:172), and the same person cannot be given two overlapping bookings (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). Not held: a crew list for one show, several people on one job, and freelancers who are not added as staff; the Free plan allows one staff member and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). Supervising the work is done on site",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "L-22529",
+   "status": "partial",
+   "product": "sending the call: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The call times and running order have to be typed into the message, and no file can go with it (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Hiring a rehearsal room is a supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: the call sheet as a record made from the schedule, and who has confirmed",
+   "followUp": "L091 draft FU-ATLAS-CASTING-BREAKDOWN with the call-sheet point of its L177 amendment; the L013 attach-to-email amendment of L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-7682",
+   "status": "missing",
+   "product": "giving cues is done live by voice or headset. No page shows a running order with a clock or a next cue. A whole-word search of the web, shared and schema code (tests left out) for run of show, running order, cue sheet, show caller, stage plot, technical rider, call sheet, soundcheck and rehearsal finds nothing",
+   "followUp": "The running order it would read from: L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment. Live cueing itself is not proposed. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "revenue",
+   "access": "write",
+   "why": "bids, invoices and email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients, artists and suppliers with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier and artist bills (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "bookings",
+   "access": "write",
+   "why": "crew calls and the calendar (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:542)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page, with revenue (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafted documents (apps/server/src/modules/documents/documents.controller.ts:21) and approval decisions (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "settings",
+   "access": "read",
+   "why": "opens Business profile, where documents are drafted (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74)"
+  },
+  {
+   "role": "Event producer (owner or lead producer)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting members (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Production coordinator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "crew calls and calendar entries (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Production coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "artist and supplier contacts and notes; the Staff preset gives crm read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Production coordinator (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "entering bills (apps/server/src/modules/expenses/bills.controller.ts:30); the same access can mark them paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Production coordinator (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "the client price stays with the producer; this also closes email from KEYFLOW, so the producer sends the calls"
+  },
+  {
+   "role": "Technician or stage crew (member)",
+   "module": "bookings",
+   "access": "read",
+   "why": "sees the call; a freelancer without a sign-in gets it by phone or email"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the producer's own access. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Accept the production, its price and later changes",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "the client accepts a quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261); a design has no approval of its own"
+  },
+  {
+   "decision": "Confirm an artist or hire firm",
+   "approverRole": "Event producer",
+   "moneyLimit": null,
+   "product": "none on the booking itself; a Purchase Order request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Pay a supplier's or artist's bill",
+   "approverRole": "Event producer or firm owner",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "decision": "Hold, shorten or stop the show for safety",
+   "approverRole": "Event producer with whoever is in charge of site safety",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "bill."
+ ],
+ "ownedEventsNote": "The same two as the certified anchor; ownership is author judgement. quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468) and bill.created (apps/server/src/modules/expenses/expenses.service.ts:708) are emitted. booking. is not listed because every role that books shares it.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for event producers in Trinidad and Tobago. Electricians, riggers and special-effects operators may need their own; that was not checked either."
+ },
+ "productGapsNote": "0 covered; 9 partial (1219, 1212, 1217, 1210, 1226, 1218, L-22539, L-22520, L-22529); 7 missing (1209, 1213, 1215, L-22525, L-22521, L-22526, L-7682). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Against the certified 13-1121.00 (L071c2) the eight rows it rates (1209, 1213, 1219, 1212, 1217, 1210, 1226, 1218) have the same status. 1215 is folded and unrated there; it is missing here, as in the Festival logistics coordinator dossier (G020r1). The six rows from 27-2012.00 have the same status as in L177c3. L-7682 has no precedent. 1226 stays partial because the task also names hiring and a page keeps members and their jobs (LC-D64(1)). If the Events page counted, 1213 and 1217 would gain a record of the event and 1224 (registration, left out here) would apply; the production rows would not change, because that page holds tickets, attendees and check-in and no running order or crew. One new follow-up is drafted, FU-ATLAS-HIDDEN-MODULE-DOORS (followups-G049.json): visible doors that lead to gated pages. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:48:51Z",
+  "note": "time this file was built; one product survey served both G049 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
