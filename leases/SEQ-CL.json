@@ -1,17 +1,17 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "SEQ-CL",
- "state": "RELEASED",
- "worker": "Claude-r1",
- "session": "session_017o9EBdzqaWjfNW4xqzX6q1",
- "model": "claude-opus-5-6",
+ "state": "HELD",
+ "worker": "Claude-w2",
+ "session": "w2-s1",
+ "model": "claude-sonnet-5-6",
  "role": "RECORD",
- "token": 24,
- "fencing": 24,
- "sinceUtc": "2026-12-29T11:25:00Z",
- "heartbeatUtc": "2026-12-29T11:25:00Z",
- "expiresUtc": "2026-12-29T13:25:00Z",
- "ttlMin": 120,
+ "token": 25,
+ "fencing": 25,
+ "sinceUtc": "2026-12-29T11:59:52Z",
+ "heartbeatUtc": "2026-12-29T11:59:52Z",
+ "expiresUtc": "2026-12-29T13:29:52Z",
+ "ttlMin": 90,
  "handoff": {
   "branchPaths": [],
   "driveFiles": [],
@@ -283,6 +283,5 @@
    "note": "G039:A872:1 recorded"
   }
  ],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
- "releasedUtc": "2026-12-29T11:30:36Z"
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
 }
