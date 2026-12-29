@@ -375,6 +375,6 @@ Leases: 10 open, 202 stale (expired, free to take over), 1395 done, 0 released, 
 - STALE IG359-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:31Z)
 - STALE IG360-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:25Z)
 - STALE SEQ-CL (last holder Claude-w2, expired 2026-12-29T21:04:04Z)
-Queue depth: 358 units (357 ready, 0 waiting, 1 owner-blocked); 533 global labels still to author; 0 global labels not on the branch; WIP cap 16 (11 open batches). Next: G001-LEAN-RECORD, G038-LEAN-RECORD, G068-LEAN-RECORD, G022-LEAN-REVIEW-R2, G032-LEAN-REVIEW-R1.
+Queue depth: 358 units (357 ready, 0 waiting, 1 owner-blocked); 531 global labels still to author; 0 global labels not on the branch; WIP cap 16 (12 open batches). Next: G001-LEAN-RECORD, G038-LEAN-RECORD, G068-LEAN-RECORD, G022-LEAN-REVIEW-R2, G032-LEAN-REVIEW-R1.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

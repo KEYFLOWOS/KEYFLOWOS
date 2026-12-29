@@ -1,0 +1,436 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G071r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G071",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-3e0defb23b9e5592",
+ "title": "Restorative justice facilitator",
+ "globalLabel": {
+  "id": "PW-DISC-3e0defb23b9e5592",
+  "title": "Restorative justice facilitator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:138 (canonicalCandidate 23-1022.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "23-1022.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "45.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1033"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 23-1022.00 (L208r3, ledger CL-LEAN-20261214-A222-r1), 21-1092.00 (L105c3, CL-LEAN-20261217-A294-r1), 21-1093.00 (L231r2, CL-LEAN-20261216-A250-r1) and 21-1012.00 (L179c2, CL-LEAN-20261217-A293-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:295, occupation_data.csv:285, occupation_data.csv:286 and occupation_data.csv:275. Tasks: 23-1022.00 20 (task_statements.csv:5795-5814); 21-1092.00 21 (task_statements.csv:5632-5652). Title search: Restorative Justice Facilitator, Restorative Practices Facilitator and Victim Offender Mediator are not listed. Nearest titles: \"Restorative Justice Coordinator\" (23-1023.00, job_titles.csv:11128), listed with judges, whose tasks are ruling and sentencing and not this job; \"Mediator\" (23-1022.00, job_titles.csv:11086); \"Peacebuilding and Conflict Resolution Program Officer\" (23-1022.00, job_titles.csv:11088); and \"Victim Advocate\" (21-1093.00, job_titles.csv:10663).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Web searches on 2026-12-29 returned extracts about both jobs, and two of the pages found (www.gov.scot on restorative justice, ihbc.org.uk on conservation trades) were tried once; the network settings did not allow either to open. No extract is relied on, so no web page is a source."
+ },
+ "coreDuties": [
+  {
+   "id": "13008",
+   "duty": "Conduct initial meetings with disputants to outline the arbitration process, settle procedural matters, such as fees, or determine details, such as witness numbers or time requirements.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5802",
+    "task_ratings.csv:50481"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "13004",
+   "duty": "Interview claimants, agents, or witnesses to obtain information about disputed issues.",
+   "taskType": "Supplemental",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:5810",
+    "task_ratings.csv:50553"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "12993",
+   "duty": "Confer with disputants to clarify issues, identify underlying concerns, and develop an understanding of their respective needs and interests.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:5800",
+    "task_ratings.csv:50463"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "12995",
+   "duty": "Set up appointments for parties to meet for mediation.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:5806",
+    "task_ratings.csv:50517"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "12994",
+   "duty": "Use mediation techniques to facilitate communication between disputants, to further parties' understanding of different perspectives, and to guide parties toward mutual agreement.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:5801",
+    "task_ratings.csv:50472"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "12996",
+   "duty": "Prepare settlement agreements for disputants to sign.",
+   "taskType": "Core",
+   "importance": 3.36,
+   "rows": [
+    "task_statements.csv:5808",
+    "task_ratings.csv:50535"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "12997",
+   "duty": "Organize or deliver public presentations about mediation to organizations, such as community agencies or schools.",
+   "taskType": "Supplemental",
+   "importance": 2.73,
+   "rows": [
+    "task_statements.csv:5813",
+    "task_ratings.csv:50580"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "L-1618",
+   "duty": "Gather information about offenders' backgrounds by talking to offenders, their families and friends, and other people who have relevant information.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:5633",
+    "task_ratings.csv:48960"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1092.00 Probation Officers and Correctional Treatment Specialists, task 1618, statement copied exactly (task_statements.csv:5633; importance and type are that occupation's). For this title: preparing the person who did the harm: a private talk with them, their family and others who know them, to see if they accept what they did and if a meeting is safe. The anchor treats both sides as equal parties to a dispute; here one side was harmed by the other."
+  },
+  {
+   "id": "L-1614",
+   "duty": "Prepare and maintain case folder for each assigned inmate or offender.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:5632",
+    "task_ratings.csv:48951"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1092.00 Probation Officers and Correctional Treatment Specialists, task 1614, statement copied exactly (task_statements.csv:5632; importance and type are that occupation's). For this title: the file for one referral, from the day it comes in to the day the agreement is done. The facilitator is not a supervising officer; the file holds talks and promises, not a sentence."
+  },
+  {
+   "id": "L-5621",
+   "duty": "Conduct follow-up interviews with counselees to determine if their needs have been met.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:5479",
+    "task_ratings.csv:47574"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1012.00 Educational, Guidance, and Career Counselors and Advisors, task 5621, statement copied exactly (task_statements.csv:5479; importance and type are that occupation's). For this title: going back to each person after the meeting, to ask how they are and if the promises were kept. The anchor's work ends when the agreement is signed. In O*NET this is about people who were counselled."
+  },
+  {
+   "id": "L-3753",
+   "duty": "Provide information or refer individuals to public or private agencies or community services for assistance.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:5659",
+    "task_ratings.csv:49194"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3753, statement copied exactly (task_statements.csv:5659; importance and type are that occupation's). For this title: pointing the harmed person or the young person to counselling, legal help or a youth programme when a meeting is not enough."
+  },
+  {
+   "id": "L-1620",
+   "duty": "Develop liaisons and networks with other parole officers, community agencies, correctional institutions, psychiatric facilities, and aftercare agencies to plan for helping offenders with life adjustments.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:5640",
+    "task_ratings.csv:49023"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1092.00 Probation Officers and Correctional Treatment Specialists, task 1620, statement copied exactly (task_statements.csv:5640; importance and type are that occupation's). For this title: keeping in touch with the schools, police youth groups, courts, churches and probation officers that send cases, so they know what to send and what not to send."
+  }
+ ],
+ "scopeStatement": "READING CHOSEN: a facilitator in a private charity, church body or community mediation centre in Trinidad and Tobago who brings together a person who was harmed and the person who did it, often a young person sent by a school, family or court, prepares each one, leads the meeting and checks that the promises are kept (author judgement; whether private bodies do this there was not checked, UNVERIFIED). THE OTHER JOB the title can mean is a youth justice or probation caseworker who runs such meetings while supervising offenders; that is 21-1092.00. DUPLICATE CHECK: no certified code is plainly this job. The certified 23-1022.00 is the nearest, and Mediator (PW-DISC-213e88ec8794cce8, scope/ingest/IG070.json) is queued as its alias; 7 of the 12 duties here are its. What falls outside it: one side has done harm to the other and owns up first, each is prepared alone for safety, the agreement is followed up, and people are sent on for help. 21-1092.00 supervises, tests and reports to a court, which this job does not. Mediation coordinator (PW-DISC-07046199894f69b0, IG015, no finished dossier found) arranges dates and papers around a mediator and does not lead the meeting. Industrial relations mediator (PW-DISC-e8cbb6ef0433c1ee, IG303) works between employer and workers. OWNER QUESTION, not decided here: may a v1 business keep who was harmed, who did it, a child's part in it, what was said and what was agreed, and who may read it? The certified 21-1092.00 asks part of it for criminal-record and court-report data; no ruling was found. A court, police or state programme is outside this reading (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE).",
+ "coreDutiesSelectionNote": "Kept from 23-1022.00: 7 of 20 tasks, those of a mediator. Left out as an arbitrator's or claims judge's: 12999, 20238, 20239, 20240, 13001, 13003, 13005, 13010, 13007, 13011, 13012 and 13009. Left out as another field: 19807 (environmental conflicts). Task 13008 names the arbitration process; for this title it is the restorative process that is explained. Label-specific: three tasks of 21-1092.00, one of 21-1093.00 and one of 21-1012.00, copied exactly. Not used from 21-1092.00 though near: 1617 (talk about causes, inside 1618 here), 1615 (progress reports to a court), 1625 and 1624 (supervision and breach) and 1632 (community service placements). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:18728"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18721"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18724"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18719"
+  }
+ ],
+ "toolsNote": "Four of the software rows of 23-1022.00. Which programs local bodies use was not checked.",
+ "records": [
+  {
+   "name": "Referral file",
+   "fields": [
+    "kept outside KEYFLOW"
+   ],
+   "basis": "tasks 1614, 1618, 13004; product: none counted, by the rule stated in row 13008"
+  },
+  {
+   "name": "Agreement",
+   "fields": [
+    "kept outside KEYFLOW"
+   ],
+   "basis": "task 12996; product: none counted, by the same rule"
+  },
+  {
+   "name": "Session calendar",
+   "fields": [
+    "date and time",
+    "room",
+    "file number, no names"
+   ],
+   "basis": "task 12995; product: a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Follow-up list",
+   "fields": [
+    "file number, no names",
+    "day to go back",
+    "done or not"
+   ],
+   "basis": "task 5621; product: the day only, as a calendar event"
+  },
+  {
+   "name": "Services and referring bodies",
+   "fields": [
+    "name and contact person",
+    "what they offer or send",
+    "how to apply",
+    "last contact",
+    "next contact"
+   ],
+   "basis": "tasks 3753, 1620; product: contacts with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree with a school or other body what cases to send",
+   "duty": "L-1620"
+  },
+  {
+   "step": "Meet the person who did the harm, alone or with family",
+   "duty": "L-1618",
+   "decision": {
+    "question": "Do they accept what they did, and is a meeting safe?",
+    "branches": [
+     "yes: go on",
+     "not yet: talk again",
+     "no: send the case back to the body that sent it",
+     "someone may be in danger now: stop and call for help first"
+    ]
+   }
+  },
+  {
+   "step": "Meet the harmed person and explain that they can say no",
+   "duty": "13008",
+   "decision": {
+    "question": "Do they want to meet?",
+    "branches": [
+     "yes, face to face",
+     "yes, but by letter or through someone else",
+     "no: offer help and close the file kindly"
+    ]
+   }
+  },
+  {
+   "step": "Find out what each person needs from the meeting",
+   "duty": "12993"
+  },
+  {
+   "step": "Set the date and room",
+   "duty": "12995"
+  },
+  {
+   "step": "Lead the meeting",
+   "duty": "12994"
+  },
+  {
+   "step": "Write down what was agreed",
+   "duty": "12996"
+  },
+  {
+   "step": "Tell people where to get more help",
+   "duty": "L-3753"
+  },
+  {
+   "step": "Go back to each person and ask if the promises were kept",
+   "duty": "L-5621"
+  },
+  {
+   "step": "Close the file, kept outside KEYFLOW",
+   "duty": "L-1614"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether the law provides for restorative meetings, who may refer or run them, what training is needed, what a child's part requires, whether what is said can be used in court, whether an agreement binds, what must be reported and to whom, and how records about crimes and children must be kept were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "13008",
+   "status": "missing",
+   "product": "explaining the process and settling what will happen is talking with each person. No page is counted here as holding who was harmed, who did it, a child's name, what was said or what was agreed: no ruling allows a v1 business to keep it, so it stays outside KEYFLOW until the owner rules. A contact note is not a safe place for it either, since every member with crm read or write sees every contact and its notes unless narrowed to 'Only their book' (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284). A whole-word search of the web app, shared code and schema (tests left out) for restorative, mediator, disputant, offender, victim and probation officer finds nothing",
+   "followUp": "L105 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (question 2 asks who may hold criminal-record and court-report data; owner ruling first). The meeting is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "13004",
+   "status": "missing",
+   "product": "asking people what happened is interviewing, and what they say is kept outside KEYFLOW by the rule stated in row 13008",
+   "followUp": "L105 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (question 2 asks who may hold criminal-record and court-report data; owner ruling first). The interview is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "12993",
+   "status": "missing",
+   "product": "finding out what each person needs is conferring, and the notes of it are kept outside KEYFLOW by the rule stated in row 13008",
+   "followUp": "Not drafted: conferring (rating rule)."
+  },
+  {
+   "duty": "12995",
+   "status": "partial",
+   "product": "the date only. The session can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The title should carry a room and a file number kept elsewhere, and no name. The calendar can move an entry (apps/web/src/app/app/calendar/master-calendar.tsx:320) but has no way to change its text. The certified 23-1022.00 rests this row mainly on a booking; a booking is not counted here, because it ties one named person (packages/db/prisma/schema.prisma:3900) to this service and can send that person a reminder (apps/server/src/modules/bookings/bookings.service.ts:408). Telling each person the date is done outside KEYFLOW. Not held: several people invited to one session with each answer, and separate arrival times",
+   "followUp": "L104 draft FU-ATLAS-JOINT-SESSION; L013 draft FU-ATLAS-MEETING-SCHEDULE; L129 draft FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS. Referenced."
+  },
+  {
+   "duty": "12994",
+   "status": "missing",
+   "product": "leading the meeting is a skilled spoken act",
+   "followUp": "Not drafted: leading the meeting (rating rule)."
+  },
+  {
+   "duty": "12996",
+   "status": "missing",
+   "product": "writing down what the people in the room agreed is drafting their own paper, missing as in the certified 23-1022.00, and the paper names who did harm and to whom, so it is kept outside KEYFLOW by the rule stated in row 13008",
+   "followUp": "L105 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (question 2 asks who may hold criminal-record and court-report data; owner ruling first); research draft FU-ATLAS-ESIGN with its L177 amendment. Referenced."
+  },
+  {
+   "duty": "12997",
+   "status": "missing",
+   "product": "giving a talk at a school or community meeting is a spoken act. Around it only: the talk can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "L-1618",
+   "status": "missing",
+   "product": "private talks and a judgement of safety. This differs from the certified 21-1092.00, partial on background notes about the person: those notes are exactly what row 13008 keeps out, and interviewing is missing under LC-D64",
+   "followUp": "L105 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (question 2 asks who may hold criminal-record and court-report data; owner ruling first); L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question). Referenced."
+  },
+  {
+   "duty": "L-1614",
+   "status": "missing",
+   "product": "this is a record, but every line of it is about a named person who was harmed or did harm, often a child. No page is counted here as holding who was harmed, who did it, a child's name, what was said or what was agreed: no ruling allows a v1 business to keep it, so it stays outside KEYFLOW until the owner rules. A contact note is not a safe place for it either, since every member with crm read or write sees every contact and its notes unless narrowed to 'Only their book' (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284). This differs from the certified 21-1092.00, partial on a contact with notes and added fields, for a programme provider. The tools exist (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); they are not counted. Reported as an owner question",
+   "followUp": "L105 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (question 2 asks who may hold criminal-record and court-report data; owner ruling first); L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment; open note rule OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465). Referenced."
+  },
+  {
+   "duty": "L-5621",
+   "status": "missing",
+   "product": "going back to ask is interviewing. Around it only: the day to go back can be a calendar event with no name, as in row 12995. Not held: promises with a due date each, and whether each was kept",
+   "followUp": "L117 draft FU-ATLAS-ADVICE-OUTCOME; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment; L105 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (question 2 asks who may hold criminal-record and court-report data; owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-3753",
+   "status": "partial",
+   "product": "the list of where to send people. Each service is a contact at crm write marked Referral Source, Partner or Community (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:11; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16), with tags for what it offers (apps/web/src/components/contacts/contact-form.tsx:509) and how to apply in a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51). That information is part of the duty and names no client. Telling the person is advice and is missing, and who was sent where is not written here (row 13008). Not held: consent to share, and whether the person was helped",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment, part (3); planned S3-E7-CONSENT-LEDGER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:5302, todo). Referenced."
+  },
+  {
+   "duty": "L-1620",
+   "status": "partial",
+   "product": "keeping track of the bodies that send cases. Each is a contact at crm write marked Referral Source, Partner or Community (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:11; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16), with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) on what was discussed about working together, and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). An email goes out from the organisation's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient; it opens from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The facilitator as set here does not hold revenue, so the manager sends it. Trust between people is missing, and no note says which person a body sent (row 13008). Not held: a count of cases sent by each body",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment, part (3); G040 draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Restorative justice facilitator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows L-3753 and L-1620: agencies as contacts with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Restorative justice facilitator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "row 12995: calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Restorative justice facilitator (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "no money duty; the manager sends email; author judgement"
+  },
+  {
+   "role": "Manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "sends the emails in row L-1620 (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row stands on the facilitator's own access; email adds to row L-1620 and needs the manager. crm access opens every contact in the business unless narrowed (packages/db/src/crm-access.ts:47; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), one more reason to keep people in a case out of it. Roles are author judgement.",
+ "approvals": [
+  {
+   "decision": "Take a case or send it back",
+   "approverRole": "Manager, with the facilitator",
+   "moneyLimit": null,
+   "product": "none, and none proposed before the owner rules on the data"
+  },
+  {
+   "decision": "Go ahead with a meeting",
+   "approverRole": "Each person taking part; for a child, who must agree was not checked (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none that records consent"
+  },
+  {
+   "decision": "Report a concern about harm",
+   "approverRole": "Not stated; waiting for an approval may be unsafe (author judgement)",
+   "moneyLimit": null,
+   "product": "none, and none proposed: L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement, and every legal power or duty here is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: contacts and calendar events are shared with other roles, and nothing found emits an event for a restorative meeting.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, accreditation or background check for a restorative justice facilitator in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (12995, L-3753, L-1620); 9 missing (13008, 13004, 12993, 12994, 12996, 12997, L-1618, L-1614, L-5621). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All 7 anchored rows have the same status as in the certified 23-1022.00. Of the five label-specific rows, L-5621, L-3753 and L-1620 have their certified status; L-1618 and L-1614 are missing here and partial in 21-1092.00, because this dossier counts no page as holding details about named people who were harmed or did harm. If the owner rules that such records may be kept, L-1614 is the row that would change. The three partials hold a date with no name, and facts about agencies. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:44:07Z",
+  "note": "time this file was built; one product survey served both G071 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

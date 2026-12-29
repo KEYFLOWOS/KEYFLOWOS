@@ -17,6 +17,7 @@
    "G068",
    "G069",
    "G070",
+   "G071",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -30,15 +31,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 3,
-    "REVIEW": 7,
+    "REVIEW": 8,
     "REPAIR": 1,
-    "AUTHOR": 346
+    "AUTHOR": 345
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 533,
+  "remainingLabels": 531,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -328,6 +329,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G071-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G071",
+   "ids": [
+    "PW-DISC-810dd67b51706dc3",
+    "PW-DISC-3e0defb23b9e5592"
+   ],
+   "titles": [
+    "Building conservation craftsperson",
+    "Restorative justice facilitator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G071-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    70,
+    "G071-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -357,7 +390,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G048-LEAN-REPAIR-R2",
@@ -388,7 +421,7 @@
     47,
     "G048-LEAN-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -417,7 +450,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -446,7 +479,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -474,35 +507,6 @@
     1,
     54,
     "G055-LEAN-AUTHOR"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G071-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G071",
-   "ids": [
-    "PW-DISC-810dd67b51706dc3",
-    "PW-DISC-3e0defb23b9e5592"
-   ],
-   "titles": [
-    "Building conservation craftsperson",
-    "Restorative justice facilitator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    70,
-    "G071-LEAN-AUTHOR"
    ],
    "queuePosition": 15
   },

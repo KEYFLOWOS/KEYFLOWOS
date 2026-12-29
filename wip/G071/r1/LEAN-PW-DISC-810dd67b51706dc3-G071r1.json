@@ -1,0 +1,527 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G071r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G071",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-810dd67b51706dc3",
+ "title": "Building conservation craftsperson",
+ "globalLabel": {
+  "id": "PW-DISC-810dd67b51706dc3",
+  "title": "Building conservation craftsperson",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3178 (canonicalCandidate 47-2022.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "47-2022.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "47.6",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1364"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 47-2022.00 (L203c2) and 47-2031.00 (L221c1), both in ledger CL-LEAN-20261217-A303-r1, 47-2161.00 (L204c1, CL-LEAN-20261217-A304-r1) and 25-4013.00 (L379, CL-LEAN-20261218-A427-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:715, occupation_data.csv:358, occupation_data.csv:716 and occupation_data.csv:738. Tasks: 47-2022.00 16 (task_statements.csv:13692-13707); 25-4013.00 24 (task_statements.csv:7293-7316); 47-2031.00 29 (task_statements.csv:13708-13736); 47-2161.00 15 (task_statements.csv:14138-14152). Title search: Building Conservation Craftsperson, Heritage Mason, Conservation Mason, Heritage Carpenter and Lime Plasterer are not listed. Nearest titles: \"Stone Repairer\" (47-2022.00, job_titles.csv:28404), \"Timber Framer\" (47-2031.00, job_titles.csv:28496), \"Ornamental Plasterer\" (47-2161.00, job_titles.csv:29545), \"Conservator\" (25-4013.00, job_titles.csv:13665) and \"Historic Preservation Specialist\" (19-3093.00, job_titles.csv:9038), who is a historian.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Web searches on 2026-12-29 returned extracts about both jobs, and two of the pages found (www.gov.scot on restorative justice, ihbc.org.uk on conservation trades) were tried once; the network settings did not allow either to open. No extract is relied on, so no web page is a source."
+ },
+ "coreDuties": [
+  {
+   "id": "8770",
+   "duty": "Remove wedges, fill joints between stones, finish joints between stones, using a trowel, and smooth the mortar to an attractive finish, using a tuck pointer.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:13695",
+    "task_ratings.csv:120006"
+   ],
+   "anchor": "47-2022.00"
+  },
+  {
+   "id": "8774",
+   "duty": "Replace broken or missing masonry units in walls or floors.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:13702",
+    "task_ratings.csv:120069"
+   ],
+   "anchor": "47-2022.00"
+  },
+  {
+   "id": "8777",
+   "duty": "Repair cracked or chipped areas of stone or marble, using blowtorch and mastic, and remove rough or defective spots from concrete, using power grinder or chisel and hammer.",
+   "taskType": "Core",
+   "importance": 3.38,
+   "rows": [
+    "task_statements.csv:13706",
+    "task_ratings.csv:120105"
+   ],
+   "anchor": "47-2022.00"
+  },
+  {
+   "id": "8767",
+   "duty": "Shape, trim, face and cut marble or stone preparatory to setting, using power saws, cutting equipment, and hand tools.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:13697",
+    "task_ratings.csv:120024"
+   ],
+   "anchor": "47-2022.00"
+  },
+  {
+   "id": "8769",
+   "duty": "Mix mortar or grout and pour or spread mortar or grout on marble slabs, stone, or foundation.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:13698",
+    "task_ratings.csv:120033"
+   ],
+   "anchor": "47-2022.00"
+  },
+  {
+   "id": "8772",
+   "duty": "Clean excess mortar or grout from surface of marble, stone, or monument, using sponge, brush, water, or acid.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:13696",
+    "task_ratings.csv:120015"
+   ],
+   "anchor": "47-2022.00"
+  },
+  {
+   "id": "L-3820",
+   "duty": "Study object documentation or conduct standard chemical and physical tests to ascertain the object's age, composition, original appearance, need for treatment or restoration, and appropriate preservation method.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:7297",
+    "task_ratings.csv:63936"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-4013.00 Museum Technicians and Conservators, task 3820, statement copied exactly (task_statements.csv:7297; importance and type are that occupation's). For this title: finding out what an old wall, floor, window or ceiling was made of, how old it is and what went wrong, before anything is touched. In O*NET this is about museum objects; that occupation also names architectural materials (task 3813)."
+  },
+  {
+   "id": "L-3808",
+   "duty": "Determine whether objects need repair and choose the safest and most effective method of repair.",
+   "taskType": "Core",
+   "importance": 4.83,
+   "rows": [
+    "task_statements.csv:7293",
+    "task_ratings.csv:63900"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-4013.00 Museum Technicians and Conservators, task 3808, statement copied exactly (task_statements.csv:7293; importance and type are that occupation's). For this title: choosing the repair that keeps the most of the old material: leave alone, patch or replace."
+  },
+  {
+   "id": "L-23449",
+   "duty": "Examine structural timbers and supports to detect decay, and replace timbers as required, using hand tools, nuts, and bolts.",
+   "taskType": "Core",
+   "importance": 3.52,
+   "rows": [
+    "task_statements.csv:13720",
+    "task_ratings.csv:120231"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2031.00 Carpenters, task 23449, statement copied exactly (task_statements.csv:13720; importance and type are that occupation's). For this title: the timber side: roof timbers, floor beams and posts eaten by rot or termites."
+  },
+  {
+   "id": "L-23439",
+   "duty": "Build or repair cabinets, doors, frameworks, floors, or other wooden fixtures used in buildings, using woodworking machines, carpenter's hand tools, or power tools.",
+   "taskType": "Core",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:13715",
+    "task_ratings.csv:120186"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2031.00 Carpenters, task 23439, statement copied exactly (task_statements.csv:13715; importance and type are that occupation's). For this title: mending old doors, windows, shutters, galleries and fretwork instead of putting in new ones."
+  },
+  {
+   "id": "L-9878",
+   "duty": "Apply coats of plaster or stucco to walls, ceilings, or partitions of buildings, using trowels, brushes, or spray guns.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:14139",
+    "task_ratings.csv:124002"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2161.00 Plasterers and Stucco Masons, task 9878, statement copied exactly (task_statements.csv:14139; importance and type are that occupation's). For this title: the lime side: lime plaster and render in coats, on old walls that must dry out."
+  },
+  {
+   "id": "L-9882",
+   "duty": "Cure freshly plastered surfaces.",
+   "taskType": "Supplemental",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:14146",
+    "task_ratings.csv:124065"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2161.00 Plasterers and Stucco Masons, task 9882, statement copied exactly (task_statements.csv:14146; importance and type are that occupation's). For this title: lime sets slowly and must be shaded and kept damp, which rules how the days are planned."
+  },
+  {
+   "id": "L-9888",
+   "duty": "Mold or install ornamental plaster pieces, panels, or trim.",
+   "taskType": "Supplemental",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:14152",
+    "task_ratings.csv:124119"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2161.00 Plasterers and Stucco Masons, task 9888, statement copied exactly (task_statements.csv:14152; importance and type are that occupation's). For this title: casting and fixing missing pieces of cornice, ceiling rose or trim to match the old ones."
+  },
+  {
+   "id": "L-18644",
+   "duty": "Photograph objects for documentation.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:7303",
+    "task_ratings.csv:63990"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-4013.00 Museum Technicians and Conservators, task 18644, statement copied exactly (task_statements.csv:7303; importance and type are that occupation's). For this title: pictures before, during and after, so that what was changed can be seen later."
+  },
+  {
+   "id": "L-3819",
+   "duty": "Prepare reports on the operation of conservation laboratories, documenting the condition of artifacts, treatment options, and the methods of preservation and repair used.",
+   "taskType": "Core",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:7301",
+    "task_ratings.csv:63972"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-4013.00 Museum Technicians and Conservators, task 3819, statement copied exactly (task_statements.csv:7301; importance and type are that occupation's). For this title: the written record left with the owner: condition found, choices, materials and mixes used. In O*NET the report is a conservation laboratory's; here it is about one building."
+  },
+  {
+   "id": "L-3825",
+   "duty": "Estimate cost of restoration work.",
+   "taskType": "Core",
+   "importance": 3.3,
+   "rows": [
+    "task_statements.csv:7309",
+    "task_ratings.csv:64044"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-4013.00 Museum Technicians and Conservators, task 3825, statement copied exactly (task_statements.csv:7309; importance and type are that occupation's). For this title: the price for the repair, given to the owner of the building before work starts."
+  },
+  {
+   "id": "L-20792",
+   "duty": "Determine materials needed to complete the job and place orders accordingly.",
+   "taskType": "Supplemental",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:14148",
+    "task_ratings.csv:124083"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2161.00 Plasterers and Stucco Masons, task 20792, statement copied exactly (task_statements.csv:14148; importance and type are that occupation's). For this title: ordering lime, sand, stone and seasoned timber that match the old work, often weeks ahead."
+  }
+ ],
+ "scopeStatement": "READING CHOSEN: a craftsperson in Trinidad and Tobago with a small firm, one helper or two, who mends old houses, churches and public buildings in stone, timber and lime for their owners (author judgement; how many such firms there are was not checked, UNVERIFIED). THE OTHER JOB the title can mean is one trade only, such as a stonemason who works on old walls; that is the anchor 47-2022.00 itself. DUPLICATE CHECK: no certified code holds this job. 47-2022.00 has the stone work, 47-2031.00 the timber, 47-2161.00 the plaster, and 25-4013.00 the study, report and pictures but for museum objects; 6 of the 17 duties here are the anchor's. 47-2021.00 Brickmasons and Blockmasons was read too and adds nothing that 47-2022.00 does not hold for this job, except examining brickwork (task 4777, task_statements.csv:13687), covered here by L-3820 and L-3808. The queue keeps 47-2022.00 as the anchor. How it differs from near labels: Heritage conservation architect (PW-DISC-d3f07cb85a0ee329, scope/ingest/IG251.json, no finished dossier found) designs and specifies the repair and guides the craft workers, who are this label; Plasterer (PW-DISC-a504cd5eb08b9fb3, G008) covers new and old walls in one material; Mason (PW-DISC-162094c4d87101ff, IG046) builds in brick, block and stone; Theatre set carpenter (PW-DISC-79e9589666999524) builds scenery.",
+ "coreDutiesSelectionNote": "Kept from 47-2022.00: 6 of 16 tasks, those that mend. Left out: 8768 and 8766 (setting out new walls), 8771 (setting stone; replacing stones is 8774), 8779 (prefabricated units), 8775 (polishing), 8773 (chimneys and furnaces), 8778 and 8780 (monuments), 8776 (brackets in marble) and 8781 (moulded wall patterns). Label-specific: tasks copied exactly from 25-4013.00, 47-2031.00 and 47-2161.00. Not used though near: 23446 and 23452 of 47-2031.00 (close to 23449 and 9878), 9879 of 47-2161.00 (close to 8769), 3818 and 3826 of 25-4013.00 (repairing objects), and 20791 of 47-2161.00 (scaffolds, any building trade). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28691"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:28693"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:28689"
+  }
+ ],
+ "toolsNote": "Three of the software rows of 47-2022.00. Hand tools are the real tools of this job (trowels, chisels, lime tubs, saws, planes); the pinned files list software only. Which programs local craft firms use was not checked.",
+ "records": [
+  {
+   "name": "Condition and repair report",
+   "fields": [
+    "building and owner",
+    "part of the building",
+    "material and likely age",
+    "what is wrong and why",
+    "choices and the one agreed",
+    "mixes, stone and timber used",
+    "what was left for later"
+   ],
+   "basis": "tasks 3819, 3820, 3808; product: a dated note on the owner's contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Photograph set",
+   "fields": [
+    "part of the building",
+    "before, during or after",
+    "date"
+   ],
+   "basis": "task 18644; product: none that files a picture with the job"
+  },
+  {
+   "name": "Samples and trial patches",
+   "fields": [
+    "where taken or placed",
+    "mix or timber",
+    "date",
+    "result"
+   ],
+   "basis": "task 3820; product: none"
+  },
+  {
+   "name": "Quote",
+   "fields": [
+    "lines of work",
+    "price",
+    "what is not included",
+    "customer acceptance"
+   ],
+   "basis": "task 3825; product: a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "name": "Material purchase",
+   "fields": [
+    "supplier",
+    "what and how much",
+    "cost and receipt",
+    "client it was for"
+   ],
+   "basis": "task 20792; product: an expense or a bill (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Look at the building with its owner and study the old material",
+   "duty": "L-3820"
+  },
+  {
+   "step": "Take pictures before touching anything",
+   "duty": "L-18644"
+  },
+  {
+   "step": "Choose the repair for each part",
+   "duty": "L-3808",
+   "decision": {
+    "question": "Can the old piece stay?",
+    "branches": [
+     "yes: clean it, fill it or leave it alone",
+     "partly: let in a new piece of the same material",
+     "no: copy it, and keep the old piece as the pattern",
+     "not sure, or the building may be protected: stop and ask the architect or the authority first"
+    ]
+   }
+  },
+  {
+   "step": "Price the work for the owner",
+   "duty": "L-3825"
+  },
+  {
+   "step": "Order lime, stone and timber that match",
+   "duty": "L-20792"
+  },
+  {
+   "step": "Replace rotten timbers and mend doors and windows",
+   "duty": "L-23449"
+  },
+  {
+   "step": "Replace broken stones and fill the joints",
+   "duty": "8774"
+  },
+  {
+   "step": "Plaster in coats and keep each one damp",
+   "duty": "L-9878",
+   "decision": {
+    "question": "Is this coat ready for the next one?",
+    "branches": [
+     "yes: go on",
+     "no: wait, shade it and wet it",
+     "it has cracked: take it off and change the mix"
+    ]
+   }
+  },
+  {
+   "step": "Write the report and leave it with the owner",
+   "duty": "L-3819"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which buildings are protected, whose consent a repair needs, whether a building permit is needed, what rules cover scaffolds, lime, old paint and dust, and whether a craftsperson must hold a trade certificate were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8770",
+   "status": "missing",
+   "product": "raking out and filling joints is hands-on work. Around it only: the visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with the address (packages/db/prisma/schema.prisma:3918), which records the visit and not the work. A whole-word search of the web app, shared code and schema (tests left out) for heritage, historic or listed building, stonemason, plasterer, lime mortar and condition report or survey finds nothing",
+   "followUp": "Not drafted: hands-on work (rating rule). The day's work on a site: L061 draft FU-ATLAS-SITE-DIARY. Referenced."
+  },
+  {
+   "duty": "8774",
+   "status": "missing",
+   "product": "replacing broken or missing stones is hands-on repair. Which stones were changed can be written in the report rated in row L-3819; that is a separate duty",
+   "followUp": "Not drafted: hands-on work (rating rule). Findings and pictures kept with the job: L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "8777",
+   "status": "missing",
+   "product": "mending cracked or chipped stone is hands-on repair",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "8767",
+   "status": "missing",
+   "product": "cutting and shaping stone is hands-on work",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "8769",
+   "status": "missing",
+   "product": "mixing and spreading mortar is hands-on work. The mix used can be written in the report rated in row L-3819",
+   "followUp": "Not drafted: hands-on work (rating rule). Materials used on a job: L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  },
+  {
+   "duty": "8772",
+   "status": "missing",
+   "product": "cleaning stone is hands-on work",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "L-3820",
+   "status": "missing",
+   "product": "studying and testing old material is examination. What was found can be written in the report rated in row L-3819. Not held: a sample with where it was taken, the test and its result",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L379 amendment (examination, treatment proposal, report and photographs of an object under repair). The examination is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-3808",
+   "status": "missing",
+   "product": "deciding if and how to repair is judgement. Not held: the choices offered to the owner side by side, with the one chosen and why",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L379 amendment (examination, treatment proposal, report and photographs of an object under repair). The judgement is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-23449",
+   "status": "missing",
+   "product": "examining and replacing timbers is inspection and hands-on repair. Not held: a list of timbers with the state of each",
+   "followUp": "L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST (findings per item on a client's property). The acts are not drafted. Referenced."
+  },
+  {
+   "duty": "L-23439",
+   "status": "missing",
+   "product": "building and mending doors, frames and woodwork is hands-on work",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "L-9878",
+   "status": "missing",
+   "product": "putting on plaster is hands-on work",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "L-9882",
+   "status": "missing",
+   "product": "curing is hands-on work and waiting. Around it only: a day to go back and wet or check the wall can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), or a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "L-9888",
+   "status": "missing",
+   "product": "casting and fixing ornament is hands-on work",
+   "followUp": "Not drafted: hands-on work (rating rule)."
+  },
+  {
+   "duty": "L-18644",
+   "status": "missing",
+   "product": "taking pictures is a physical act with a camera, as the certified code rates it. No v1 page was found that files a picture against a contact, a booking or a quote (the certified file says the same); the Capture page, which takes pictures, is deferred in v1 (packages/shared/src/v1-modules.ts:709)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; research draft FU-ATLAS-WORK-ORDER with its L379 amendment (examination, treatment proposal, report and photographs of an object under repair). The photographing is not drafted. Referenced."
+  },
+  {
+   "duty": "L-3819",
+   "status": "partial",
+   "product": "the written text, which is what the duty makes. A report on the building's condition, the choices and the methods and mixes used can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), on the contact of the building's owner, up to 10,000 characters (apps/server/src/modules/crm/dto/create-note.dto.ts:6); several dated notes can make up the building's history. A building with several owners, or an owner with several buildings, has no record of its own. The certified 25-4013.00 rests this row mainly on the document generator, whose types are a business's own papers; the note is enough here. Not held: a report tied to the building and the job, with pictures and drawings, and a copy laid out to hand over",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L379 amendment (examination, treatment proposal, report and photographs of an object under repair); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-3825",
+   "status": "partial",
+   "product": "the written price. A quote is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669) with lines of description, quantity and price (packages/db/prisma/schema.prisma:3612) and notes (packages/db/prisma/schema.prisma:3576), emailed with a link (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/web/src/lib/client/quotes-identity-services.ts:198), accepted there by the customer (apps/server/src/modules/commerce/commerce.controller.ts:1261) and turned into an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). Emailing needs Gmail connected. Working out the cost is judgement and is missing. Not held: the days and materials behind each line, and a sum set aside for what is found when the wall is opened",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment. Referenced."
+  },
+  {
+   "duty": "L-20792",
+   "status": "partial",
+   "product": "the purchase only. What is bought is an expense (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243) or a bill to pay later (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279) at expenses write, tied to the client (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) with the receipt (packages/db/prisma/schema.prisma:4985). The lime or timber supplier is a contact marked Supplier (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:6), and the day to chase a late order can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Working out what is needed is judgement and is missing. Not held: the order itself line by line with its delivery date, and which job used the material",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Owner-craftsperson",
+   "module": "crm",
+   "access": "write",
+   "why": "row L-3819: owners and suppliers as contacts, with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Owner-craftsperson",
+   "module": "revenue",
+   "access": "write",
+   "why": "row L-3825: quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Owner-craftsperson",
+   "module": "expenses",
+   "access": "write",
+   "why": "row L-20792: materials bought (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Owner-craftsperson",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits and calendar events, context only (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Craft helper (Staff preset)",
+   "module": "bookings",
+   "access": "write",
+   "why": "sees and marks the visits; the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row stands on the owner-craftsperson's own access. The helper needs no money access. Roles are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept the price",
+   "approverRole": "The building's owner",
+   "moneyLimit": null,
+   "product": "the customer accepts the quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "Change old material for new",
+   "approverRole": "The building's owner or the architect; whether an authority must agree was not checked (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none that records the choice and its reason, apart from the note in row L-3819"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: quotes, expenses and bookings are shared with other roles, and nothing found emits an event for a repaired building.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, certificate or registration for conservation craft work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (L-3819, L-3825, L-20792); 14 missing (8770, 8774, 8777, 8767, 8769, 8772, L-3820, L-3808, L-23449, L-23439, L-9878, L-9882, L-9888, L-18644). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All 6 anchored rows and all 11 label-specific rows have the same status as in their certified codes. The three partials were tested against LC-D64 again: L-3819 because the written text is the duty's product and a note keeps it, L-3825 because a quote is the estimate given to the customer, L-20792 because an expense or bill records the purchase. The heart of the job, the hands and the judgement, stays outside KEYFLOW. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:44:31Z",
+  "note": "time this file was built; one product survey served both G071 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
