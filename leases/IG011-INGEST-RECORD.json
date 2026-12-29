@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "IG011-INGEST-RECORD",
- "state": "HELD",
+ "state": "DONE",
  "worker": "Claude-w2",
  "session": "w2-s1",
  "model": "claude-sonnet-5-6",
@@ -29,7 +29,19 @@
    "endUtc": "2026-12-29T02:47:06Z",
    "end": "RELEASED",
    "note": "NOT recorded: a ledger for it replays with errors 0 on the live history, but tests/test_lc_d69_depth.py rewinds the LC-D69 depth ledgers and then reports GALIAS_CANONICAL_UNCERTIFIED (49-9062.00 is certified by CL-ADMIT-20261224-A638-r1). Same for IG052 and IG242 (43-9041.00). The test needs a change by its owner."
+  },
+  {
+   "worker": "Claude-w2",
+   "session": "w2-s1",
+   "model": "claude-sonnet-5-6",
+   "role": "RECORD",
+   "token": 2,
+   "sinceUtc": "2026-12-29T11:59:38Z",
+   "endUtc": "2026-12-29T12:45:44Z",
+   "end": "DONE",
+   "note": "ledgers/CL-GALIAS-20261229-A880-r1.json sha256 766046d417b20b0ab9a3de502aa3317607d8d99ff51351f27ffe53f5c57ea9dd; pushed 944e51c47"
   }
  ],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
+ "releasedUtc": "2026-12-29T12:45:44Z"
 }
