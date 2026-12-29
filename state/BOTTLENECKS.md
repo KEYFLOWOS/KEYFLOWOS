@@ -155,13 +155,13 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:37:26Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:37:32Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 604 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 596 |
 | Claude-Gauss | claude | active | 0 | 8 | 0 | 4 | 12 |
 | Claude-r1 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-r2 | claude | active | 0 | 0 | 0 | 0 | 0 |
@@ -171,7 +171,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 6 | 9 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 61 open, 0 stale (expired, free to take over), 836 done, 2 released, 6 takeovers.
+Leases: 62 open, 0 stale (expired, free to take over), 836 done, 2 released, 6 takeovers.
 Queue depth: 461 units (461 ready, 0 waiting, 0 owner-blocked); 185 global labels still to author; 0 global labels not on the branch; WIP cap 16 (368 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, IG006-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.
