@@ -12452,10 +12452,10 @@
    "ready": 377,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 581,
+   "remainingLabels": 579,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 7,
+   "openBatches": 8,
    "next": [
     "G029-LEAN-RECORD",
     "G042-LEAN-RECORD",

@@ -1,0 +1,687 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G054r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G054",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-600edc8c0371d7bd",
+ "title": "Building automation technician",
+ "globalLabel": {
+  "id": "PW-DISC-600edc8c0371d7bd",
+  "title": "Building automation technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1546 (canonicalCandidate 49-9021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "49-9021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "61.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1187"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 49-9021.00 (L075c3, ledger CL-LEAN-20261217-A295-r1), 17-2199.03 (L174c2, CL-LEAN-20261217-A293-r1), 15-1231.00 (L427r2, CL-LEAN-20261221-A473-r1), 17-3023.00 (L416, CL-LEAN-20261221-A462-r1) and 49-2098.00 (L071c4, CL-LEAN-20261222-A573-r1). The breadth and depth admissions of these codes were not used as a rating baseline.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:804. The 30 tasks of 49-9021.00 are task_statements.csv:15368-15397; none names a building-wide control system. O*NET lists no title spelled Building Automation Technician, BAS Technician, BMS Technician or Building Controls Technician. Near titles: \"Controls Technician\" (49-9012.00, job_titles.csv:32555), \"Automation Controls Technician\" (49-9012.00, job_titles.csv:32546), \"Controls Technician (Controls Tech)\" (17-3023.00, job_titles.csv:7314), \"Lighting Controls Technician\" (27-4015.00, job_titles.csv:15799). In the energy engineers' code one task names building automation systems (task_statements.csv:3663). The anchor is the code whose software list names building automation programs (software_skills.csv:29778).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on building automation, prospects.ac.uk on charity officers) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the technician of a small controls or air-conditioning contractor who installs, programs, commissions and looks after the control system of a building. The system joins cooling, fans, lighting, access control and energy meters on one network. The person works at customers' buildings in Trinidad and Tobago (author judgement, UNVERIFIED). Not this job: refrigerant work, the design of the system by an engineer, and network or fire alarm work as a trade of its own. Nearest other labels in the queue: Building commissioning engineer (PW-DISC-69cf1146a5fa602a, 17-2141.00), and in the ingest records HVAC technician (PW-DISC-e1a4983f19bbff94, IG290) and Building services engineer (PW-DISC-b6b3b40496c3cc94, IG185); none is the same job. The near titles under 49-9012.00 are about valves, meters and regulators in process plants and utilities, so the queue's anchor is kept; the choice is the queue owner's. In KEYFLOW the job is a booking with notes, a customer contact, expenses, and a quote or invoice raised by the office. The control system itself stands outside KEYFLOW.",
+ "coreDuties": [
+  {
+   "id": "23554",
+   "duty": "Discuss heating or cooling system malfunctions with users to isolate problems or to verify that repairs corrected malfunctions.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:15368",
+    "task_ratings.csv:134901"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23552",
+   "duty": "Test electrical circuits or components for continuity, using electrical test equipment.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:15369",
+    "task_ratings.csv:134910"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23561",
+   "duty": "Lay out and connect electrical wiring between controls and equipment, according to wiring diagrams, using electrician's hand tools.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:15371",
+    "task_ratings.csv:134928"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23553",
+   "duty": "Repair or replace defective equipment, components, or wiring.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:15370",
+    "task_ratings.csv:134919"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23575",
+   "duty": "Schedule work with customers and initiate work orders, house requisitions, and orders from stock.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:15372",
+    "task_ratings.csv:134937"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23574",
+   "duty": "Estimate, order, pick up, deliver, and install materials and supplies needed to maintain equipment in good working condition.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:15373",
+    "task_ratings.csv:134946"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23556",
+   "duty": "Install, connect, or adjust thermostats, humidistats, or timers.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:15374",
+    "task_ratings.csv:134955"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23557",
+   "duty": "Comply with all applicable standards, policies, or procedures, such as safety procedures or the maintenance of a clean work area.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:15375",
+    "task_ratings.csv:134964"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23568",
+   "duty": "Recommend, develop, or perform preventive or general maintenance procedures, such as cleaning, power-washing, or vacuuming equipment, oiling parts, or changing filters.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15379",
+    "task_ratings.csv:135000"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23572",
+   "duty": "Keep records of repairs and replacements made and causes of malfunctions.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15380",
+    "task_ratings.csv:135009"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23563",
+   "duty": "Record and report time, materials, faults, deficiencies, or other unusual occurrences on work orders.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:15381",
+    "task_ratings.csv:135018"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23565",
+   "duty": "Adjust system controls to settings recommended by manufacturer to balance system.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:15382",
+    "task_ratings.csv:135027"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23562",
+   "duty": "Inspect and test systems to verify system compliance with plans and specifications or to detect and locate malfunctions.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:15385",
+    "task_ratings.csv:135054"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23558",
+   "duty": "Study blueprints, design specifications, or manufacturers' recommendations to ascertain the configuration of heating or cooling equipment components and to ensure the proper installation of components.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:15388",
+    "task_ratings.csv:135081"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "L-19648",
+   "duty": "Write or install energy management routines for building automation systems.",
+   "taskType": "Core",
+   "importance": 3.22,
+   "rows": [
+    "task_statements.csv:3663",
+    "task_ratings.csv:31662"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2199.03 Energy Engineers, Except Wind and Solar, task 19648, statement copied exactly (task_statements.csv:3663; importance and type are that occupation's). For this title: writing or changing the program in the building's controllers: time schedules, set points, start and stop order, alarms and energy-saving routines for cooling, fans and lighting. This is the centre of the job. No task of the anchor names a program or a control system for a whole building"
+  },
+  {
+   "id": "L-18990",
+   "duty": "Configure and define parameters for installation or testing of local area network (LAN), wide area network (WAN), hubs, routers, switches, controllers, multiplexers, or related networking equipment.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:2280",
+    "task_ratings.csv:19278"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 18990, statement copied exactly (task_statements.csv:2280; importance and type are that occupation's). For this title: giving each controller, gateway and server its address and settings and joining them to one control network. The O*NET task is about computer networks; controllers are named in it, and here they run the building"
+  },
+  {
+   "id": "L-11760",
+   "duty": "Mount and fasten control panels, door and window contacts, sensors, or video cameras, and attach electrical and telephone wiring to connect components.",
+   "taskType": "Core",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:15005",
+    "task_ratings.csv:131634"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2098.00 Security and Fire Alarm Systems Installers, task 11760, statement copied exactly (task_statements.csv:15005; importance and type are that occupation's). For this title: fixing and wiring the door contacts, sensors and panels of access control where the building system takes them in. The anchor's work stops at heating, cooling and refrigeration"
+  },
+  {
+   "id": "L-18156",
+   "duty": "Monitor and analyze energy consumption.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:3648",
+    "task_ratings.csv:31527"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2199.03 Energy Engineers, Except Wind and Solar, task 18156, statement copied exactly (task_statements.csv:3648; importance and type are that occupation's). For this title: watching the readings of the energy meters joined to the system and finding waste, such as plant left on at night. The O*NET task is an energy engineer's; the technician does the reading and the first look, not the engineering study"
+  },
+  {
+   "id": "L-21989",
+   "duty": "Compile and maintain records documenting engineering schematics, installed equipment, installation or operational problems, resources used, repairs, or corrective action performed.",
+   "taskType": "Core",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:3927",
+    "task_ratings.csv:33957"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-3023.00 Electrical and Electronic Engineering Technologists and Technicians, task 21989, statement copied exactly (task_statements.csv:3927; importance and type are that occupation's). For this title: keeping the record of the installed system up to date: control drawings, the list of points and what each controller does, faults and changes made"
+  },
+  {
+   "id": "L-19004",
+   "duty": "Back up network data.",
+   "taskType": "Core",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:2268",
+    "task_ratings.csv:19170"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19004, statement copied exactly (task_statements.csv:2268; importance and type are that occupation's). For this title: saving a copy of the controller programs and the server's database before and after each change, so that the building can be put back. The O*NET task is about computer network data"
+  },
+  {
+   "id": "L-21987",
+   "duty": "Educate equipment operators on the proper use of equipment.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:3932",
+    "task_ratings.csv:34002"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-3023.00 Electrical and Electronic Engineering Technologists and Technicians, task 21987, statement copied exactly (task_statements.csv:3932; importance and type are that occupation's). For this title: showing the building's operators how to use the screens, change a schedule and answer an alarm at handover"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 14 of the anchor's 30 tasks. Left out as refrigeration, air-side or pipe work this job does not have: 23580, 23581, 23560, 23564, 23566, 23555, 23570, 23559, 23579, 23573, 23571 and 23567. Left out as steps with no record of their own: 23577 (setting out), 23578 (lifting) and 23569 (drilling). Left out: 23576 (supervising assistants), a senior's duty. Label-specific: seven tasks copied exactly from four other O*NET codes, for programming, network set-up, access control, energy meters, system records, backups and showing operators.",
+ "tools": [
+  {
+   "category": "Industrial control software",
+   "example": "Building automation software",
+   "row": "software_skills.csv:29778"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Johnson Controls Metasys",
+   "row": "software_skills.csv:29791"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Siemens APOGEE Building Automation Software",
+   "row": "software_skills.csv:29800"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Honeywell WEBs-N4",
+   "row": "software_skills.csv:29787"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Delta Controls inteliWEB",
+   "row": "software_skills.csv:29784"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Facility energy management software",
+   "row": "software_skills.csv:29785"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Data logging software",
+   "row": "software_skills.csv:29782"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Autodesk AutoCAD",
+   "row": "software_skills.csv:29777"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29793"
+  }
+ ],
+ "toolsNote": "Nine of the software rows O*NET lists for 49-9021.00. The named makes are examples; which systems are used in Trinidad and Tobago was not checked. Multimeters, loop testers and laptops with network adapters are not in the software list.",
+ "records": [
+  {
+   "name": "Building and system file",
+   "fields": [
+    "customer and building",
+    "system make and version",
+    "server or gateway",
+    "plant and systems joined to it",
+    "network type",
+    "date handed over"
+   ],
+   "basis": "task 21989; product: a contact with notes; an owner-only unit entry with a serial number"
+  },
+  {
+   "name": "Points list",
+   "fields": [
+    "point name",
+    "controller and address",
+    "type (reading or command)",
+    "place in the building",
+    "range and unit",
+    "alarm limits"
+   ],
+   "basis": "tasks 18990, 21989; product: none"
+  },
+  {
+   "name": "Commissioning record",
+   "fields": [
+    "point or sequence tested",
+    "expected result",
+    "found result",
+    "pass or fail",
+    "put right on",
+    "signed by"
+   ],
+   "basis": "task 23562; product: booking notes only"
+  },
+  {
+   "name": "Program change log",
+   "fields": [
+    "date",
+    "building and controller",
+    "what was changed and why",
+    "asked for by",
+    "version before and after",
+    "where the copy is kept"
+   ],
+   "basis": "tasks 19648, 19004; product: booking notes only"
+  },
+  {
+   "name": "Service or fault visit",
+   "fields": [
+    "building",
+    "complaint or alarm",
+    "cause found",
+    "work done and parts used",
+    "settings left",
+    "time on site"
+   ],
+   "basis": "tasks 23575, 23572, 23563; product: a booking with one notes field, and minutes entered by the office"
+  },
+  {
+   "name": "Energy meter reading",
+   "fields": [
+    "meter and what it feeds",
+    "date and time",
+    "reading and unit",
+    "use since the last reading",
+    "remark"
+   ],
+   "basis": "task 18156; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Survey the building and read the drawings and the sequence of operation",
+   "duty": "23558"
+  },
+  {
+   "step": "Mount and wire controllers, sensors and door contacts",
+   "duty": "23561"
+  },
+  {
+   "step": "Give each controller its address and join it to the network",
+   "duty": "L-18990",
+   "decision": {
+    "question": "Do all devices answer on the network?",
+    "branches": [
+     "yes: load the programs",
+     "no: check wiring, address and speed, and test again",
+     "a device of another make does not answer: ask its maker or fit a gateway"
+    ]
+   }
+  },
+  {
+   "step": "Write and load the programs, schedules and alarms",
+   "duty": "L-19648"
+  },
+  {
+   "step": "Test every point and sequence against the specification",
+   "duty": "23562",
+   "decision": {
+    "question": "Does the point or sequence do what the specification says?",
+    "branches": [
+     "yes: record the result",
+     "no, control fault: correct the program or wiring and test again",
+     "no, plant fault: report it to the mechanical or electrical contractor"
+    ]
+   }
+  },
+  {
+   "step": "Save a copy of the programs and database",
+   "duty": "L-19004"
+  },
+  {
+   "step": "Update the drawings and points list",
+   "duty": "L-21989"
+  },
+  {
+   "step": "Show the operators the screens and hand over",
+   "duty": "L-21987"
+  },
+  {
+   "step": "Look at alarms and energy use on later visits",
+   "duty": "L-18156"
+  },
+  {
+   "step": "Write up the visit",
+   "duty": "23563"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. On a large job an engineer writes the sequence of operation and a separate party may witness the tests.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether low-voltage control wiring or access control work needs a licence or a licensed electrician, which codes apply to work in panels, plant rooms and fire-linked controls, and what must be kept private from door access records were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "23554",
+   "status": "missing",
+   "product": "talking with a building manager about rooms too hot or cold, or alarms that keep coming, and checking that the fix worked, is spoken. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The public booking page can take a visit request (apps/server/src/modules/bookings/bookings.controller.ts:330). Not held: the complaint with its room and time, and the building's confirmation",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment; L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "23552",
+   "status": "missing",
+   "product": "checking sensor loops, relays and control wiring with a meter is a physical test. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a reading for each point with pass or fail",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L057 amendment (typed results per trade); referenced."
+  },
+  {
+   "duty": "23561",
+   "status": "missing",
+   "product": "laying out and joining the wiring between controllers, sensors, valves and plant is hand work. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the wiring diagram kept with the building (see L-21989). The certified anchor does not rate this task; it is rated here as its other wiring and repair rows are",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "23553",
+   "status": "missing",
+   "product": "changing a failed sensor, actuator, controller or power supply is physical. Around it only: the visit is a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) and parts charged can be invoice lines the office raises (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: the device changed, with its address and serial number, and the warranty on the new one. The owner alone can save a unit with a serial number, site, warranty date and one next maintenance date under Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431); it keeps no repair history",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "23575",
+   "status": "partial",
+   "product": "scheduling. A visit is a booking with a customer, service, staff member, time and address at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3918), and it can be moved (apps/server/src/modules/bookings/bookings.controller.ts:161). Not held: a work order with its own number and parts, one job for two technicians (packages/db/prisma/schema.prisma:3904), and a time agreed with the building for shutting plant down. A booking takes nothing out of stock",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L001 draft FU-ATLAS-SERVICE-CONSUMPTION; planned H1-E3-DISPATCH-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1820, todo). Referenced."
+  },
+  {
+   "duty": "23574",
+   "status": "partial",
+   "product": "the paper side of materials. A part bought for a job is an expense or bill at expenses write, linked to the customer (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797), and the office can price the work as a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Spares the firm keeps are counted on the Inventory page (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5900). Not held: an order to a supplier, because purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661), and a part set aside for a job. Collecting and fitting are physical",
+   "followUp": "L005 draft FU-ATLAS-SPECIAL-ORDER; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "23556",
+   "status": "missing",
+   "product": "fitting and setting room sensors, thermostats and timers is physical. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the setting of each device, dated, with who changed it",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L071 amendment (settings per device); referenced."
+  },
+  {
+   "duty": "23557",
+   "status": "missing",
+   "product": "working safely in live panels, plant rooms and at height, and following the building's own rules, is conduct at the work. The owner can have a Health & Safety Policy or a procedure drafted (apps/server/src/modules/documents/document-taxonomy.ts:310; apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72), which is writing a rule and not following it. Not held: a check done for each job, a permit, and who gave it",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L097 draft FU-ATLAS-PERMIT-TO-WORK. Referenced."
+  },
+  {
+   "duty": "23568",
+   "status": "partial",
+   "product": "the visits and their price. A maintenance visit is a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), and a yearly service charge can be a recurring invoice that the office sets up at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:283), which books no visit. A finished booking raises a rebooking reminder after a fixed 42 days (apps/server/src/modules/bookings/bookings.service.ts:93), not the plan's interval. The owner alone can save a unit with a serial number, site, warranty date and one next maintenance date under Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431). Cleaning, testing and re-calibrating are physical. Not held: the plan with its tasks, and each visit ticked off against it",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L018 and L071 amendments; L036 draft FU-ATLAS-REBOOK-INTERVAL; planned H1-E2-AFTERCARE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1754, todo). Referenced."
+  },
+  {
+   "duty": "23572",
+   "status": "partial",
+   "product": "what was repaired and why can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: the history of one controller or sensor, so a repeat fault is found only by reading old notes",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 (unit history) and L071 (fault log) amendments; referenced."
+  },
+  {
+   "duty": "23563",
+   "status": "partial",
+   "product": "faults, findings and materials used can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Parts bought are expenses at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797). Time on the job can be entered as minutes in the booking's time log (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:851; apps/web/src/app/app/commerce/components/time-log-widget.tsx:103), but the server asks for revenue write (apps/server/src/modules/commerce/leverage.controller.ts:106), which the office holds, and the panel does not say which technician. The Time tracking page itself is hidden (packages/shared/src/v1-modules.ts:235). Not held: materials as lines that leave stock, and work left for the next visit",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (parts and hours); L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  },
+  {
+   "duty": "23565",
+   "status": "missing",
+   "product": "tuning control loops and setting valves, dampers and fan speeds until the system is balanced is done at the controls. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the setting left at each point, dated, against the design value",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 (system of units, commissioning) and L071 (settings per device) amendments; referenced."
+  },
+  {
+   "duty": "23562",
+   "status": "missing",
+   "product": "commissioning, which is testing every point and sequence against the specification, is a test and a judgement. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The owner can have a Quality Control Checklist drafted (apps/server/src/modules/documents/document-taxonomy.ts:302), a form that names no building or point. Not held: the commissioning record with each point, the expected and found result, and who signed",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 (commissioning) and L057 (typed results) amendments; planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "23558",
+   "status": "missing",
+   "product": "studying control drawings, sequences of operation and makers' manuals is a judgement made at the work. Around it only: the site survey can be a booking with notes (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172). Not held: the drawings and manuals; no v1 page was found that files a document against a contact or a booking",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L026 draft FU-ATLAS-SOLUTION-QUOTE with its L064 site-survey amendment. Referenced."
+  },
+  {
+   "duty": "L-19648",
+   "status": "missing",
+   "product": "writing and loading a control program is technical work done in the maker's own software, outside KEYFLOW. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the program, its version, and the points it acts on. A search of the web app, the shared code, the schema and the bookings, customer and sales server code for BACnet, Modbus, LonWorks, building automation, thermostat, lighting control, points list, kWh, sub-meter and energy use finds nothing",
+   "followUp": "No follow-up is drafted for the programming itself, as in the certified 17-2199.03. A dated list of settings is the research draft FU-ATLAS-WORK-ORDER, L071 amendment. Referenced."
+  },
+  {
+   "duty": "L-18990",
+   "status": "missing",
+   "product": "addressing and setting up controllers and gateways is technical work on the building's network. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the list of devices with address, place and settings",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 (system of units) and L080 (make, model, serial, site) amendments; referenced."
+  },
+  {
+   "duty": "L-11760",
+   "status": "missing",
+   "product": "fixing panels, contacts and sensors and joining their wires is hand work. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The certified 49-2098.00 does not rate this task. It rates its wider task 11761 (install, maintain or repair security systems) partial because the visit is booked; here the booking is counted once, in row 23575",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment; referenced."
+  },
+  {
+   "duty": "L-18156",
+   "status": "missing",
+   "product": "watching and judging a building's energy use is done in the control system or an energy program. v1 has no place for a meter with dated readings. A reading typed in a booking note (apps/server/src/modules/bookings/bookings.controller.ts:172) is free text, and a custom field on the contact keeps only the latest value (apps/web/src/components/contacts/contact-form.tsx:861; packages/db/prisma/schema.prisma:2746). A search of the web app, the shared code, the schema and the bookings, customer and sales server code for BACnet, Modbus, LonWorks, building automation, thermostat, lighting control, points list, kWh, sub-meter and energy use finds nothing",
+   "followUp": "L055 draft FU-ATLAS-METER-READINGS; referenced."
+  },
+  {
+   "duty": "L-21989",
+   "status": "partial",
+   "product": "the written record of faults, changes and parts, as free text: the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: control drawings, a points list, and a record for each building or controller; no v1 page was found that files a document against a contact or a booking. The owner alone can save a unit with a serial number, site, warranty date and one next maintenance date under Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431); it holds no drawing, address or change history",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; the research draft FU-ATLAS-WORK-ORDER with its L071 (fault log) and L080 amendments. Referenced."
+  },
+  {
+   "duty": "L-19004",
+   "status": "missing",
+   "product": "copying programs and databases is done with the maker's software and kept on the firm's own drive. Around it only: that a copy was made can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: which version is running in which building, where the copy is, and when it was last tested",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN, as the certified 15-1231.00 names it for backup checks; referenced."
+  },
+  {
+   "duty": "L-21987",
+   "status": "missing",
+   "product": "showing operators how to use the system is teaching. Around it only: the handover can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207). The owner can have a Standard Operating Procedure drafted (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72), a general text and not a guide to this building's screens. Not held: who was shown what, and their signature",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (handover); the research draft FU-ATLAS-ESIGN. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Building automation technician (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits, new times, addresses and notes: rows 23575, 23568, 23572, 23563 and L-21989 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:161; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Building automation technician (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "dated notes on the customer's contact, rows 23572 and L-21989 (apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). Without it the booking notes still work"
+  },
+  {
+   "role": "Building automation technician (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "parts bought for a job, rows 23574 and 23563 (apps/server/src/modules/expenses/expenses.controller.ts:169); a grant above the Staff role. The same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Building automation technician (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "seeing spares in stock; the Inventory entry sits in the Sales menu, which also needs revenue read (apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Building automation technician (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "opening the Sales menu and seeing the accepted quote; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Prices, invoices and the time log stay with the office"
+  },
+  {
+   "role": "Building automation technician (member)",
+   "module": "operations",
+   "access": "none",
+   "why": "the technician decides no approvals and drafts no company documents (author judgement)"
+  },
+  {
+   "role": "Owner or service manager (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, recurring invoices and minutes on a booking, rows 23574, 23568 and 23563 (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/server/src/modules/commerce/leverage.controller.ts:106)"
+  },
+  {
+   "role": "Owner or service manager (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock counts and the service list, row 23574 (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "Owner or service manager (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting procedures, deciding approval requests, and the unit entry that only the owner can save, rows 23568 and L-21989 (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  },
+  {
+   "role": "Owner or service manager (owner)",
+   "module": "settings",
+   "access": "write",
+   "why": "the Settings menu that leads to Compliance and Business profile (apps/web/src/lib/nav-config.ts:292; apps/web/src/lib/nav-config.ts:282)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row has a part the technician can do with this access; quotes, recurring invoices, minutes and unit entries are given to the owner in the rows. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Change a schedule, set point or program in a building in use",
+   "approverRole": "The customer's building manager",
+   "moneyLimit": null,
+   "product": "none; the request can be typed in the booking notes"
+  },
+  {
+   "decision": "Accept the system as commissioned",
+   "approverRole": "The customer or the engineer the customer names",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Extra work or parts beyond the agreed price",
+   "approverRole": "Customer, with the owner or service manager",
+   "moneyLimit": null,
+   "product": "a further quote the office sends (apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "decision": "Buy a costly part or pay a supplier's bill",
+   "approverRole": "Owner or service manager",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55). A Purchase Order request can be filed and decided separately (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "Shared with whoever books visits, as in the certified anchor; ownership is author judgement. booking.created is emitted when a visit is booked (apps/server/src/modules/bookings/bookings.service.ts:1953). Nothing found emits an event for an alarm, a program change, a commissioning test or a meter reading.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or certificate for control system technicians in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (23575, 23574, 23568, 23572, 23563, L-21989); 15 missing (23554, 23552, 23561, 23553, 23556, 23557, 23565, 23562, 23558, L-19648, L-18990, L-11760, L-18156, L-19004, L-21987). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The 13 anchor rows rated in the certified 49-9021.00 have the same status here; 23561 is unrated there. The label rows L-19648, L-18990, L-18156, L-21989, L-19004 and L-21987 match their own certified dossiers. L-11760 is unrated in the certified 49-2098.00; the row says how it stands beside that dossier's 11761. One fact differs from the certified anchor text and not from its rating: minutes can be entered on a booking (row 23563). No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T14:59:53Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

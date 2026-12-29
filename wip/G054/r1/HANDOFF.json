@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G054-LEAN-AUTHOR",
+ "batch": "G054",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G054",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-600edc8c0371d7bd",
+   "file": "LEAN-PW-DISC-600edc8c0371d7bd-G054r1.json",
+   "sha256": "4fa7a65b5babd3f6c2e7072ac50cd911b8d95540ab8b6736cc7a08565b3f5e17",
+   "branchPath": "wip/G054/r1/LEAN-PW-DISC-600edc8c0371d7bd-G054r1.json",
+   "driveId": "1AbZczvQD-7ok8md8mHG4cJaolHm5wAK_",
+   "receiptSha256": "ae697ece226f77993d97877a181bee9ec8fb8321ca4cce88e7d52de496ee4a65",
+   "receiptFile": "wip/G054/r1/LEAN-PW-DISC-600edc8c0371d7bd-G054r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-640c634f764bc396",
+   "file": "LEAN-PW-DISC-640c634f764bc396-G054r1.json",
+   "sha256": "ef76401bf5e2d5062916a22c57cb879d27d59f9768197c9fc7580a2230b5a660",
+   "branchPath": "wip/G054/r1/LEAN-PW-DISC-640c634f764bc396-G054r1.json",
+   "driveId": "1tG6eHRTJ9yjSMBfjy4R3kyeR8cORqpS0",
+   "receiptSha256": "9b454c6a82a6964a1699049144e8e02fc9a91ec4b77bc2982a30ed6ec93cdb0d",
+   "receiptFile": "wip/G054/r1/LEAN-PW-DISC-640c634f764bc396-G054r1-receipt.json"
+  }
+ ],
+ "note": "Building automation technician 0/6/15; Nonprofit programme officer 0/11/1. LEAN_OK, LANE_OK, Drive readback. Reviewer please weigh Nonprofit programme officer against International development programme officer (IG273), and its eleven partials, which rest on contacts, notes, dates, costs and drafted papers."
+}

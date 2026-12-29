@@ -13,6 +13,7 @@
    "G045",
    "G049",
    "G052",
+   "G054",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -26,14 +27,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 4,
-    "REVIEW": 3,
-    "AUTHOR": 370
+    "REVIEW": 4,
+    "AUTHOR": 369
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 581,
+  "remainingLabels": 579,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -226,6 +227,38 @@
    "queuePosition": 6
   },
   {
+   "id": "G054-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G054",
+   "ids": [
+    "PW-DISC-600edc8c0371d7bd",
+    "PW-DISC-640c634f764bc396"
+   ],
+   "titles": [
+    "Building automation technician",
+    "Nonprofit programme officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G054-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    53,
+    "G054-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -255,7 +288,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -284,7 +317,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -313,7 +346,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -342,7 +375,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -371,7 +404,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -400,7 +433,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -429,7 +462,7 @@
     45,
     "G046-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G048-LEAN-AUTHOR",
@@ -458,7 +491,7 @@
     47,
     "G048-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G050-LEAN-AUTHOR",
@@ -487,7 +520,7 @@
     49,
     "G050-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G051-LEAN-AUTHOR",
@@ -516,7 +549,7 @@
     50,
     "G051-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -544,35 +577,6 @@
     1,
     52,
     "G053-LEAN-AUTHOR"
-   ],
-   "queuePosition": 17
-  },
-  {
-   "id": "G054-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G054",
-   "ids": [
-    "PW-DISC-600edc8c0371d7bd",
-    "PW-DISC-640c634f764bc396"
-   ],
-   "titles": [
-    "Building automation technician",
-    "Nonprofit programme officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    53,
-    "G054-LEAN-AUTHOR"
    ],
    "queuePosition": 18
   },

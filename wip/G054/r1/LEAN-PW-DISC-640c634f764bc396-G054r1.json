@@ -1,0 +1,535 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G054r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G054",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-640c634f764bc396",
+ "title": "Nonprofit programme officer",
+ "globalLabel": {
+  "id": "PW-DISC-640c634f764bc396",
+  "title": "Nonprofit programme officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1750 (canonicalCandidate 11-9151.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-9151.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "61.2",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1209"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 11-9151.00 (L078c3, ledger CL-LEAN-20261217-A310-r1), 13-1082.00 (L066c3, CL-LEAN-20261222-A611-r1) and 13-1131.00 (L049c2, CL-LEAN-20261217-A310-r1). The Food bank coordinator dossier on the same anchor (G021r2) was read for its two corrections, rows 1129 and 1132.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:48. The 16 tasks of 11-9151.00 are task_statements.csv:971-986. O*NET has no title spelled Programme Officer. Program Officer is listed word for word only under Transportation Planners. Near titles: \"Program Coordinator\" (11-9151.00, job_titles.csv:1764), \"Program Manager\" (11-9151.00, job_titles.csv:1765), \"Community Outreach Coordinator\" (11-9151.00, job_titles.csv:1739), \"Program Officer\" (19-3099.01, job_titles.csv:9109), \"Peacebuilding and Conflict Resolution Program Officer\" (23-1022.00, job_titles.csv:11088), \"Grants Officer\" (43-4061.00, job_titles.csv:24378).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on building automation, prospects.ac.uk on charity officers) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the officer in a small nonprofit in Trinidad and Tobago who runs one or two funded programmes from day to day: plans the activities, works with partners and the people served, keeps the records, writes the reports to the funder and helps with the next proposal (author judgement, UNVERIFIED). The programme manager or director sets policy, hires, manages staff and holds the budget. A second meaning, not used here, is the officer of a foundation who chooses which groups get grants; the queue owner may want to settle which is meant. ALIAS QUESTION: Program Coordinator, a near synonym, is a listed title of the certified anchor, so the label could be read as an alias; it was queued for a dossier because the anchor is a manager's code. Near labels: International development programme officer (PW-DISC-dc23a7a4e96d7ca6, scope/ingest/IG273.json, same anchor) is the closest and covers aid work abroad with partners and donors; Nonprofit director (PW-DISC-6fc21ab072df31b4) leads the organisation; Charity fundraising officer (PW-DISC-945e5315b093b96a) raises money; Public sector monitoring and evaluation officer (PW-DISC-4b990150dd3ff49d, G040) measures programmes and does not run them; Programme director (PW-DISC-479a8613186bd99f, G045) answers for a group of company projects. None is the same job. Whether nonprofits' gifts and grants are part of v1 waits on an owner ruling (L049 draft FU-ATLAS-DONATIONS (owner ruling first)); no row here decides it. Projects, goals, budgets and support are hidden in v1, so KEYFLOW holds people, dates, costs and papers around a programme, not the programme.",
+ "coreDuties": [
+  {
+   "id": "1132",
+   "duty": "Participate in the determination of organizational policies regarding such issues as participant eligibility, program requirements, and program benefits.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:974",
+    "task_ratings.csv:8199"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "1128",
+   "duty": "Prepare and maintain records and reports, such as budgets, personnel records, or training manuals.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:975",
+    "task_ratings.csv:8208"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "18463",
+   "duty": "Provide direct service and support to individuals or clients, such as handling a referral for child advocacy issues, conducting a needs evaluation, or resolving complaints.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:976",
+    "task_ratings.csv:8217"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "1127",
+   "duty": "Establish and maintain relationships with other agencies and organizations in community to meet community needs and to ensure that services are not duplicated.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:977",
+    "task_ratings.csv:8226"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "1135",
+   "duty": "Recruit, interview, and hire or sign up volunteers and staff.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:978",
+    "task_ratings.csv:8235"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "1133",
+   "duty": "Research and analyze member or community needs to determine program directions and goals.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:979",
+    "task_ratings.csv:8244"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "18464",
+   "duty": "Implement and evaluate staff, volunteer, or community training programs.",
+   "taskType": "Core",
+   "importance": 3.87,
+   "rows": [
+    "task_statements.csv:980",
+    "task_ratings.csv:8253"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "1134",
+   "duty": "Speak to community groups to explain and interpret agency purposes, programs, and policies.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:982",
+    "task_ratings.csv:8271"
+   ],
+   "anchor": "11-9151.00"
+  },
+  {
+   "id": "L-21473",
+   "duty": "Plan, schedule, or coordinate project activities to meet deadlines.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1617",
+    "task_ratings.csv:13932"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1082.00 Project Management Specialists, task 21473, statement copied exactly (task_statements.csv:1617; importance and type are that occupation's). For this title: turning the funded proposal into a work plan of activities, dates and people, and keeping it moving. The anchor plans services and directs staff; it has no task that schedules one project's activities"
+  },
+  {
+   "id": "L-21470",
+   "duty": "Monitor project milestones and deliverables.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:1619",
+    "task_ratings.csv:13950"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1082.00 Project Management Specialists, task 21470, statement copied exactly (task_statements.csv:1619; importance and type are that occupation's). For this title: following whether the outputs promised to the funder are done on time"
+  },
+  {
+   "id": "L-21474",
+   "duty": "Prepare and submit budget estimates, progress reports, or cost tracking reports.",
+   "taskType": "Core",
+   "importance": 3.56,
+   "rows": [
+    "task_statements.csv:1632",
+    "task_ratings.csv:14067"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1082.00 Project Management Specialists, task 21474, statement copied exactly (task_statements.csv:1632; importance and type are that occupation's). For this title: writing the progress and spending report the funder asks for. The anchor keeps general records and budgets but no task names a report on one funded project"
+  },
+  {
+   "id": "L-18925",
+   "duty": "Compile or develop materials to submit to granting or other funding organizations.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1672",
+    "task_ratings.csv:14427"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1131.00 Fundraisers, task 18925, statement copied exactly (task_statements.csv:1672; importance and type are that occupation's). For this title: putting together the proposal, budget and supporting papers for a new grant. The anchor only directs fundraising (task 1141); the officer writes the programme part"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 8 of the anchor's 16 tasks. Left out as the manager's: 1131 (administrative procedures for the board), 1129 (directing staff and volunteers), 1130 (evaluating staff), 1137 (administering budgets; the officer follows spending, row L-21474), 1136 (representing the organisation to government and media) and 1141 (directing fundraising). Left out as advice on law and rules: 1139 and 1138. In 1135 the officer signs up volunteers and helps at interviews; hiring is the manager's. Label-specific: three tasks of 13-1082.00 and one of 13-1131.00, for running a funded project and reporting on it.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Client information databases",
+   "row": "software_skills.csv:2679"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Blackbaud The Raiser's Edge",
+   "row": "software_skills.csv:2678"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Project",
+   "row": "software_skills.csv:2692"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:2688"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:2695"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:2691"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:2690"
+  }
+ ],
+ "toolsNote": "Seven of the software rows O*NET lists for 11-9151.00. The healthcare programs in that list are left out. Funders often give their own forms or web portals; none was checked.",
+ "records": [
+  {
+   "name": "Programme work plan",
+   "fields": [
+    "programme and funder",
+    "activity",
+    "start and end",
+    "person responsible",
+    "partner",
+    "done or late"
+   ],
+   "basis": "task 21473; product: single calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Participant record",
+   "fields": [
+    "person",
+    "programme",
+    "how they came",
+    "whether they qualify and why",
+    "date joined and left",
+    "consent given"
+   ],
+   "basis": "tasks 18463, 1132; product: a contact with notes; no programme on it"
+  },
+  {
+   "name": "Activity record",
+   "fields": [
+    "date and place",
+    "activity",
+    "number who came",
+    "partner present",
+    "problems",
+    "follow-up"
+   ],
+   "basis": "tasks 18464, 21470; product: a calendar event with a description"
+  },
+  {
+   "name": "Funder report",
+   "fields": [
+    "period",
+    "activities done",
+    "outputs against target",
+    "spent against budget",
+    "reasons for differences",
+    "sent on and to whom"
+   ],
+   "basis": "task 21474; product: a drafted document; expenses by category"
+  },
+  {
+   "name": "Grant application",
+   "fields": [
+    "funder and scheme",
+    "amount asked",
+    "closing date",
+    "papers needed",
+    "status",
+    "award and conditions"
+   ],
+   "basis": "task 18925; product: none; the funder can be a contact with a dated task"
+  },
+  {
+   "name": "Partner record",
+   "fields": [
+    "organisation and contact person",
+    "what they do in the programme",
+    "agreement dates",
+    "last meeting",
+    "agreed next step"
+   ],
+   "basis": "task 1127; product: a contact marked as a partner, with notes and a dated task"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Find out what people need and what others already do",
+   "duty": "1133"
+  },
+  {
+   "step": "Agree with partners who will do what",
+   "duty": "1127"
+  },
+  {
+   "step": "Prepare the proposal, budget and papers for the funder",
+   "duty": "L-18925",
+   "decision": {
+    "question": "Is the grant awarded?",
+    "branches": [
+     "yes: read the conditions and start",
+     "in part: agree with the manager what to cut",
+     "no: keep the papers and look for another funder"
+    ]
+   }
+  },
+  {
+   "step": "Set the work plan and dates",
+   "duty": "L-21473"
+  },
+  {
+   "step": "Sign up volunteers and participants",
+   "duty": "1135",
+   "decision": {
+    "question": "Does the person meet the rules of the programme?",
+    "branches": [
+     "yes: enrol them",
+     "no: explain why and refer them elsewhere",
+     "not clear: ask the programme manager"
+    ]
+   }
+  },
+  {
+   "step": "Run the sessions and help people",
+   "duty": "18464"
+  },
+  {
+   "step": "Check progress against the plan",
+   "duty": "L-21470",
+   "decision": {
+    "question": "Are activities and spending on track?",
+    "branches": [
+     "yes: carry on",
+     "late or over: change the plan with the manager",
+     "a change the funder must agree: write to the funder first"
+    ]
+   }
+  },
+  {
+   "step": "Keep the records of people, sessions and costs",
+   "duty": "1128"
+  },
+  {
+   "step": "Write the progress and spending report",
+   "duty": "L-21474"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The rules of each grant decide what needs the funder's agreement.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: how a nonprofit must be registered and what it must report, which rules cover personal data of the people it serves, what checks are needed for staff and volunteers who work with children or vulnerable adults, and what tax rules apply to grants were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1132",
+   "status": "partial",
+   "product": "the written rule only. Who may join a programme, what it asks and what it gives can be a Compliance Policy or a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:308; apps/server/src/modules/documents/document-taxonomy.ts:224), drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Taking part in the decision is a discussion, and the manager or board decides. Not held: the rule applied to each applicant, with the result and the reason",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, parts (1) and (2). Referenced."
+  },
+  {
+   "duty": "1128",
+   "status": "partial",
+   "product": "part of the records. A person helped or a partner is a contact with dated notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), spending is kept as expenses at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243), and a Budget Template can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:201). Not held: a budget to spend against, because Budgets are hidden (packages/shared/src/v1-modules.ts:279); personnel records; and a register of people served by a programme",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (4); L004 draft FU-ATLAS-STAFF-FILE. Budgets return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "18463",
+   "status": "partial",
+   "product": "the record of the case. The person can be a contact marked as a client, and whoever sent them marked as a referral source (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:598; packages/shared/src/contact-relationship.ts:11), with dated notes (apps/server/src/modules/crm/crm.controller.ts:1056), a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and an appointment as a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469). Giving help and settling a complaint are done person to person. Not held: a referral with its result, a needs assessment with date and assessor, consent to share, and a complaint; Support is hidden (packages/shared/src/v1-modules.ts:189). Health details do not belong in these notes by ruling (docs/reconstruction/BUILD-MAP-001.md:1400)",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, parts (2) and (3); L004 draft FU-ATLAS-COMPLAINT-LOG; WORK-LEDGER OQ-HB-NOTES (open, docs/reconstruction/WORK-LEDGER.json:8513). Referenced."
+  },
+  {
+   "duty": "1127",
+   "status": "partial",
+   "product": "keeping track of partners. Each can be a contact marked as a partner (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:598; packages/shared/src/contact-relationship.ts:7) with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). To write, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Building trust is personal. Not held: which partner does what in which programme, an agreement with its dates, and people referred between them",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3); L005 draft FU-ATLAS-INTERACTION-LOG; L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "1135",
+   "status": "partial",
+   "product": "signing up volunteers. A volunteer can be a contact with tags and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:507; apps/server/src/modules/crm/crm.controller.ts:1056), and an interview can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). A Job Description Template can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:241). Interviewing and choosing are human acts, and hiring staff is the manager's. Not held: applications, checks done, start dates and hours given",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L010 volunteer amendment; G021 draft FU-ATLAS-VOLUNTEER-ROSTER; planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo). Referenced."
+  },
+  {
+   "duty": "1133",
+   "status": "partial",
+   "product": "keeping answers about needs. They can be typed into custom fields on a contact (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/components/contacts/contact-form.tsx:861; the door is Settings > Custom Fields, apps/web/src/app/app/settings/layout.tsx:28), one current value for each person (packages/db/prisma/schema.prisma:2746), or as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Judging what the community needs is missing. Not held: a survey with dated answers from many people, answers without a name, and a count of answers",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; referenced."
+  },
+  {
+   "duty": "18464",
+   "status": "partial",
+   "product": "arranging the session. A community workshop can be a service in Schedule (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/app/bookings/components/service-form-dialog.tsx:160) that people book on the public page (apps/server/src/modules/bookings/bookings.controller.ts:330), or a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Workshop notes can be a Standard Operating Procedure or Employee Handbook text, drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:239). Teaching and judging the training are missing. Not held: a class list for one session, as each booking holds one contact (packages/db/prisma/schema.prisma:3900); who attended; and what people thought of it",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY with its L003 attendance amendment; L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "1134",
+   "status": "missing",
+   "product": "speaking to a group is a spoken act. Around it only: the talk can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Written answers do not reach the public from the FAQ box on Your page: it saves them under one name (apps/web/src/app/app/store/components/faq-manager.tsx:45) and the public page reads another (apps/web/src/app/book/[slug]/page.tsx:1507), and no code was found that joins the two. Not held: who was spoken to and what they asked. The certified anchor does not rate this task",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; FU-ATLAS-BOOKING-PAGE-FAQ, as the certified anchor names it. Referenced."
+  },
+  {
+   "duty": "L-21473",
+   "status": "partial",
+   "product": "the dates. A follow-up with a partner can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). An activity can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and it can be marked done afterwards (apps/web/src/app/app/calendar/event-drawer.tsx:327). Not held: a work plan with activities, order, who does each one and what is late. Projects are hidden until V1.2 (packages/shared/src/v1-modules.ts:515; docs/reconstruction/BUILD-MAP-001.md:1185), and no v1 page gives a contact task to a named person",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT and the V1.2 return of Projects (docs/reconstruction/BUILD-MAP-001.md:1185); G045 draft FU-ATLAS-PROGRAMME-VIEW. Referenced."
+  },
+  {
+   "duty": "L-21470",
+   "status": "partial",
+   "product": "a reminder of the date only. A milestone can be stood in for by a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), on the funder's or partner's contact, or by a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the outputs promised, the number reached against the target, and slippage. Projects (packages/shared/src/v1-modules.ts:515) and Goals (packages/shared/src/v1-modules.ts:627) are hidden",
+   "followUp": "G040 draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE; L012 draft FU-ATLAS-WORK-ASSIGNMENT and the V1.2 return of Projects (docs/reconstruction/BUILD-MAP-001.md:1185); G045 draft FU-ATLAS-PROGRAMME-VIEW. Referenced."
+  },
+  {
+   "duty": "L-21474",
+   "status": "partial",
+   "product": "spending and the text of the report. Costs are expenses at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243). If the organisation makes a category for each programme (apps/web/src/app/app/expenses/components/expense-categories-tab.tsx:62; apps/server/src/modules/expenses/expenses.controller.ts:211), the list can be narrowed to it (apps/web/src/app/app/expenses/page.tsx:647) and Reports totals each category (apps/web/src/app/app/reports/components/expenses-view.tsx:58), which the manager opens at revenue read (apps/web/src/lib/nav-config.ts:250; apps/server/src/modules/reports/reports.controller.ts:221; apps/server/src/modules/reports/reports.controller.ts:223). A category used this way no longer says what the money was spent on. The text can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389); no type is made for a funder, and the nearest is the Annual Review Report (apps/server/src/modules/documents/document-taxonomy.ts:235). Not held: a budget by line with spent and left, committed costs, outputs and the funder's own form",
+   "followUp": "L049 draft FU-ATLAS-DONATIONS (owner ruling first), part (4), grants with conditions and reports; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (4); G045 draft FU-ATLAS-PROGRAMME-VIEW. Budgets return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-18925",
+   "status": "partial",
+   "product": "some of the papers. A Proposal Template, Budget Template and Company Profile (apps/server/src/modules/documents/document-taxonomy.ts:206; apps/server/src/modules/documents/document-taxonomy.ts:201; apps/server/src/modules/documents/document-taxonomy.ts:216) can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The funder can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) and the closing date a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). They are business documents and must be rewritten for a grant. Not held: an application with the amount asked, its status, the award and its conditions. A search of the customer, booking, calendar, expense and report pages and the Prisma schema for grant application, grant report, funder, donor, donation and beneficiary finds nothing",
+   "followUp": "L049 draft FU-ATLAS-DONATIONS (owner ruling first), part (4); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "participants, volunteers, partners and funders as contacts with notes, fields and dated tasks, all partial rows except L-21473's events (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "appointments and calendar events, rows 18463, 18464, 1127, 1135, L-21473 and L-21470 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "programme costs and categories, rows 1128 and L-21474 (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/expenses.controller.ts:211); a grant above the Staff role. The same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting documents, rows 1132, 1128, 1135, 18464, L-21474 and L-18925 (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role. It also lets the officer decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134), more than the job needs. If that is not wanted, the manager drafts"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to Business profile and Custom Fields, rows with a drafted document and row 1133 (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/settings/layout.tsx:28); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "storefront",
+   "access": "none",
+   "why": "a workshop is set up as a bookable service by the manager, row 18464 (apps/server/src/modules/bookings/bookings.controller.ts:466); the officer's part is the calendar event and the bookings"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "only because email needs it, row 1127 (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens invoices, payments and refunds (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the work needs. If the organisation emails outside KEYFLOW, none is enough"
+  },
+  {
+   "role": "Nonprofit programme officer (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "personal matters of participants should not go to KEY chat (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). The document generator also calls AI (apps/server/src/modules/documents/documents.service.ts:237), so no participant should be named in what is typed there"
+  },
+  {
+   "role": "Programme manager or director (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "workshops as services, row 18464 (apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "Programme manager or director (owner)",
+   "module": "revenue",
+   "access": "read",
+   "why": "expenses by category on Reports, row L-21474 (apps/server/src/modules/reports/reports.controller.ts:223)"
+  },
+  {
+   "role": "Programme manager or director (owner)",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports entry in the menu, row L-21474 (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Programme manager or director (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Any member with crm read sees participants' notes unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Send a proposal or a report to a funder",
+   "approverRole": "Programme manager or director",
+   "moneyLimit": null,
+   "product": "a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it is tied to no document"
+  },
+  {
+   "decision": "Spend programme money",
+   "approverRole": "Programme manager or director",
+   "moneyLimit": null,
+   "product": "an expense is saved at expenses write with no approval (apps/server/src/modules/expenses/expenses.controller.ts:169). An Expense request can be filed separately (apps/web/src/app/app/approvals/page.tsx:412; apps/server/src/modules/approvals/approval-request.service.ts:26)"
+  },
+  {
+   "decision": "Accept a person who does not clearly meet the rules",
+   "approverRole": "Programme manager or director",
+   "moneyLimit": null,
+   "product": "none; the reason can be a note on the contact"
+  },
+  {
+   "decision": "Change the activities or budget of a funded programme",
+   "approverRole": "The manager, then the funder where the grant says so",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one, and each grant may set its own. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: contacts, bookings and expenses are shared with other roles. Nothing found emits an event for a programme, an enrolment, a milestone or a funder report.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration, licences or background checks for programme officers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 11 partial (1132, 1128, 18463, 1127, 1135, 1133, 18464, L-21473, L-21470, L-21474, L-18925); 1 missing (1134). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The seven anchor rows rated in the certified 11-9151.00 have the same status here, on narrower grounds because the officer is not the manager; 1134 is unrated there. The four label rows match the certified 13-1082.00 and 13-1131.00. 1129 (directing staff and volunteers) is a manager's duty and is not listed; its certified status is missing. The partial rows are weak: they keep contacts, notes, dates, costs and drafted papers, and no row holds a programme, a participant list, a target or a grant. No new follow-up is drafted: every gap found is held by a draft or release decision named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T14:59:53Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
