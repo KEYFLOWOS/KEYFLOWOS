@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG125-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG125",
+ "record": {
+  "file": "scope/ingest/IG125.json",
+  "sha256": "33c44b75517034a7b541ce0e48a9873e7729036cbba6be7bae3068787268bbd5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-39680c7067f8b696",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Donor relations officer -> 13-1131.00 (exact, ALIAS). Agree. Exact title under 13-1131.00; the only other listing is the residual 41-9099.00. Tasks 18917, 18931 and 18907 are donor relations directly. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-397b1edf5713825f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Residential youth care worker -> 21-1093.00 (narrower, NEEDS_DOSSIER). Agree on NEEDS_DOSSIER: the 19 tasks of 21-1093.00 name young people only through child care advice (Task 3756), and care day and night is not stated. The code is defensible ('Child and Youth Care Practitioner' is listed only there); see the note on 39-9041.00. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Residential youth care worker: the evidence does not weigh 39-9041.00 Residential Advisors (lean-certified), whose description names group homes and which lists 'House Parent' and 'Residential Counselor', with tasks on rounds, behaviour, meals and mediation. The chosen anchor is defensible and the method would be the same, so this is not a wrong code.",
+   "fix": "None in the record; the lean dossier author should also read the tasks of 39-9041.00 before calling night duty and daily living the label's own duties."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
