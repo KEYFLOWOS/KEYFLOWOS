@@ -1,0 +1,498 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G059r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G059",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-483b6b6354b3da50",
+ "title": "Product manager",
+ "globalLabel": {
+  "id": "PW-DISC-483b6b6354b3da50",
+  "title": "Product manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:602 (canonicalCandidate 11-2021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-2021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "57.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1084"
+ },
+ "derivedFrom": "New dossier. 11-2021.00 is certified in depth only (ledgers/AG-ADMIT-20261210-A010-r1.json); a depth certificate rates no duty against the product, so there is no anchor rating to compare with. Three of its tasks (958, 950 and 957) are rated in the recorded global label Retail category manager (G037r1, ledgers/CL-LEAN-20261229-A878-r1.json) and were compared by script. Label rows were compared by script with the newest certified 15-1299.09 (L058c4, CL-LEAN-20261222-A611-r1) and 15-1255.00 (L240c1, CL-LEAN-20261217-A293-r1). The certified 13-1161.01 (L218c1, CL-LEAN-20261217-A308-r1) does not rate task 16177.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:7. The 20 tasks of 11-2021.00 are task_statements.csv:128-147; none names a roadmap or requirements. Title: \"Product Manager\" (11-2021.00, job_titles.csv:261) and \"Product Manager\" (27-1021.00, job_titles.csv:14316). Near titles: \"Digital Product Manager\" (11-2021.00, job_titles.csv:241), \"Product Management Director\" (11-2021.00, job_titles.csv:260), \"Product Marketing Manager\" (11-2021.00, job_titles.csv:262). O*NET lists no title Product Owner, Software Product Manager or Technical Product Manager.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page (the United Kingdom government page on the product manager role) was tried once; the network settings did not allow it, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person in a business that makes its own software or online service who decides what the product should do and in what order: learns what users need, sets the requirements and the roadmap, agrees them with designers and engineers, watches use after release, and answers for price and results. It is one person with influence but usually no staff of their own (author judgement). FLAG, alias question for the queue owner: O*NET lists the exact title Product Manager under the queue's anchor, \"Product Manager\" (11-2021.00, job_titles.csv:261), which is certified in depth, and also under Commercial and Industrial Designers, \"Product Manager\" (27-1021.00, job_titles.csv:14316). If the owner means the person who markets a line of packaged goods, the label is close to an alias of 11-2021.00 and the label rows here fall away. If the designer of a manufactured article is meant, 27-1021.00 covers it. The queue's anchor is kept. How it differs from other titles in scope: Project managers (13-1082.00 and 15-1299.09, both certified, and Translation project manager, PW-DISC-e1d35e547376a84c, IG291) deliver an agreed piece of work by a date, while this person decides what is worth building and stays with it after delivery. Business analyst (PW-DISC-628ad2c465688100, G040) studies and writes requirements for a client or a department and does not own price or results. Retail category manager (PW-DISC-8d78490be07e6fb8, recorded) chooses goods that others make. Insurance product manager (PW-DISC-e2cf726306dceff1, IG293) and Insurance product specialist (PW-DISC-1f87257fe9e6a43d, IG067) work on insurance cover. AI product specialist (PW-DISC-e2054628926af035, IG292) helps customers use one kind of product. None is the same job. In a small firm in Trinidad and Tobago the owner often does this work (author judgement, UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "958",
+   "duty": "Use sales forecasting or strategic planning to ensure the sale and profitability of products, lines, or services, analyzing business developments and monitoring market trends.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:129",
+    "task_ratings.csv:882"
+   ],
+   "anchor": "11-2021.00"
+  },
+  {
+   "id": "952",
+   "duty": "Evaluate the financial aspects of product development, such as budgets, expenditures, research and development appropriations, or return-on-investment and profit-loss projections.",
+   "taskType": "Core",
+   "importance": 3.77,
+   "rows": [
+    "task_statements.csv:132",
+    "task_ratings.csv:909"
+   ],
+   "anchor": "11-2021.00"
+  },
+  {
+   "id": "950",
+   "duty": "Develop pricing strategies, balancing firm objectives and customer satisfaction.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:133",
+    "task_ratings.csv:918"
+   ],
+   "anchor": "11-2021.00"
+  },
+  {
+   "id": "963",
+   "duty": "Initiate market research studies, or analyze their findings.",
+   "taskType": "Core",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:134",
+    "task_ratings.csv:927"
+   ],
+   "anchor": "11-2021.00"
+  },
+  {
+   "id": "957",
+   "duty": "Compile lists describing product or service offerings.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:135",
+    "task_ratings.csv:936"
+   ],
+   "anchor": "11-2021.00"
+  },
+  {
+   "id": "956",
+   "duty": "Consult with product development personnel on product specifications, such as design, color, or packaging.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:136",
+    "task_ratings.csv:945"
+   ],
+   "anchor": "11-2021.00"
+  },
+  {
+   "id": "L-16155",
+   "duty": "Assess current or future customer needs and priorities by communicating directly with customers, conducting surveys, or other methods.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:2795",
+    "task_ratings.csv:23868"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.09 Information Technology Project Managers, task 16155, statement copied exactly (task_statements.csv:2795; importance and type are that occupation's). For this title: talking to users and buyers, reading what they ask support for, and finding out which problem matters most. The anchor's market tasks look for markets to sell to, not at how a customer uses the product"
+  },
+  {
+   "id": "L-16177",
+   "duty": "Define product requirements, based on market research analysis, in collaboration with user interface design and engineering staff.",
+   "taskType": "Supplemental",
+   "importance": 2.94,
+   "rows": [
+    "task_statements.csv:1776",
+    "task_ratings.csv:15363"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1161.01 Search Marketing Strategists, task 16177, statement copied exactly (task_statements.csv:1776; importance and type are that occupation's). For this title: deciding, with designers and engineers, what the product must do. This is the centre of the job. The anchor only consults product development staff on design, colour or packaging (task 956)"
+  },
+  {
+   "id": "L-21689",
+   "duty": "Confer with management or development teams to prioritize needs, resolve conflicts, develop content criteria, or choose solutions.",
+   "taskType": "Core",
+   "importance": 3.49,
+   "rows": [
+    "task_statements.csv:2559",
+    "task_ratings.csv:21744"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1255.00 Web and Digital Interface Designers, task 21689, statement copied exactly (task_statements.csv:2559; importance and type are that occupation's). For this title: putting requests in order and settling which are built now, later or never. The result is the roadmap; no O*NET task uses that word"
+  },
+  {
+   "id": "L-21707",
+   "duty": "Provide clear, detailed descriptions of Web site specifications, such as product features, activities, software, communication protocols, programming languages, and operating systems software and hardware.",
+   "taskType": "Supplemental",
+   "importance": 3.36,
+   "rows": [
+    "task_statements.csv:2567",
+    "task_ratings.csv:21816"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1255.00 Web and Digital Interface Designers, task 21707, statement copied exactly (task_statements.csv:2567; importance and type are that occupation's). For this title: writing the requirement down so that the team can build and test it. The O*NET task is about web sites; here the text describes a feature of the product"
+  },
+  {
+   "id": "L-21702",
+   "duty": "Identify problems uncovered by testing or customer feedback, and correct problems or refer problems to appropriate personnel for correction.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:2543",
+    "task_ratings.csv:21600"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1255.00 Web and Digital Interface Designers, task 21702, statement copied exactly (task_statements.csv:2543; importance and type are that occupation's). For this title: following what users report after a release and passing faults and wishes to the right person. The product manager refers; the engineers correct"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: six of the anchor's 20 tasks. Left out as the marketing manager's work: 20709 and 951 (marketing activity and strategy), 954 (hiring and leading marketing and sales staff), 961 and 959 (promotions and trade shows), 965 (surveys to find new markets, close to 963), 955 (distributors), 960 (legal staff) and 962 (advising outside groups). Left out as about physical or environmental products: 19505, 19502, 19504 and 19503. Left out: 964 (buying staff). Label-specific: five tasks copied exactly from three other O*NET codes, for customer needs, requirements, priorities, specifications and feedback. No O*NET task names a roadmap; it appears only in the records and the journey, as author judgement.",
+ "tools": [
+  {
+   "category": "Content workflow software",
+   "example": "Atlassian JIRA",
+   "row": "software_skills.csv:341"
+  },
+  {
+   "category": "Project management software",
+   "example": "Atlassian Confluence",
+   "row": "software_skills.csv:340"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Airtable",
+   "row": "software_skills.csv:327"
+  },
+  {
+   "category": "Graphical user interface development software",
+   "example": "Figma",
+   "row": "software_skills.csv:362"
+  },
+  {
+   "category": "Data mining software",
+   "example": "Google Analytics",
+   "row": "software_skills.csv:368"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Structured query language SQL",
+   "row": "software_skills.csv:458"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:401"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:404"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Slack",
+   "row": "software_skills.csv:452"
+  }
+ ],
+ "toolsNote": "Nine of the software rows O*NET lists for 11-2021.00, chosen as those a product manager for software would use (author judgement). Which are used in Trinidad and Tobago was not checked.",
+ "records": [
+  {
+   "name": "Customer need or request",
+   "fields": [
+    "who asked and when",
+    "the problem in their words",
+    "how many others have it",
+    "what they do today instead",
+    "where it came from (interview, support, sales)"
+   ],
+   "basis": "task 16155; product: a dated note on one contact"
+  },
+  {
+   "name": "Requirement",
+   "fields": [
+    "what the product must do",
+    "for whom and why",
+    "how to test it",
+    "open questions",
+    "agreed with",
+    "status"
+   ],
+   "basis": "tasks 16177, 21707; product: free text in a generated document"
+  },
+  {
+   "name": "Roadmap (ranked list)",
+   "fields": [
+    "item",
+    "reason and expected result",
+    "rank or period (now, next, later)",
+    "size given by the team",
+    "depends on",
+    "decision and date"
+   ],
+   "basis": "task 21689; the word roadmap is author judgement; product: none"
+  },
+  {
+   "name": "Release note",
+   "fields": [
+    "version and date",
+    "what changed",
+    "who it is for",
+    "known problems",
+    "who was told"
+   ],
+   "basis": "tasks 957, 21702; product: none"
+  },
+  {
+   "name": "Price plan",
+   "fields": [
+    "plan or edition",
+    "price and period",
+    "what is included and limits",
+    "date from",
+    "old customers kept on the old price"
+   ],
+   "basis": "tasks 950, 957; product: one product with one price for each plan"
+  },
+  {
+   "name": "Fault or feedback item",
+   "fields": [
+    "reported by and date",
+    "what happened",
+    "how serious",
+    "passed to",
+    "corrected in which release",
+    "customer told"
+   ],
+   "basis": "task 21702; product: a contact note only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Talk to customers and read what support and sales hear",
+   "duty": "L-16155"
+  },
+  {
+   "step": "Look at the market and rival products",
+   "duty": "963"
+  },
+  {
+   "step": "Say what the product must do, with design and engineering",
+   "duty": "L-16177"
+  },
+  {
+   "step": "Rank the work and set the roadmap",
+   "duty": "L-21689",
+   "decision": {
+    "question": "Is this worth building now?",
+    "branches": [
+     "yes: write the specification",
+     "later: keep it on the list with the reason",
+     "no: tell the person who asked",
+     "not known: test it with a few customers first"
+    ]
+   }
+  },
+  {
+   "step": "Write the specification and agree it with the team",
+   "duty": "L-21707"
+  },
+  {
+   "step": "Check the cost against the expected return",
+   "duty": "952",
+   "decision": {
+    "question": "Does the money make sense?",
+    "branches": [
+     "yes: go on",
+     "no: make the first version smaller",
+     "no, and it cannot be made smaller: stop and record why"
+    ]
+   }
+  },
+  {
+   "step": "Set the price",
+   "duty": "950"
+  },
+  {
+   "step": "Put the new version on the product list",
+   "duty": "957"
+  },
+  {
+   "step": "Read the feedback, pass faults on and start again",
+   "duty": "L-21702"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In practice the steps overlap and repeat in short cycles.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which rules apply to selling software or online services, to keeping data about users and to taxes on online sales were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "958",
+   "status": "missing",
+   "product": "planning the product line and forecasting its sales is planning and judgement; no v1 page keeps a product plan, a target or a forecast for one product. Around it only: revenue by item on Reports (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32), and a Market Strategy text that can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:323). The Market strategy module itself is hidden (packages/shared/src/v1-modules.ts:615)",
+   "followUp": "L203 draft FU-ATLAS-DEMAND-SUPPLY-PLAN; L025 draft FU-ATLAS-ITEM-SALES-MIX. Referenced."
+  },
+  {
+   "duty": "952",
+   "status": "missing",
+   "product": "judging whether money put into a product comes back is evaluation. Around it only: spending is kept as expenses at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/lib/nav-config.ts:243), and paid revenue by item is on Reports (apps/web/src/lib/nav-config.ts:250; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Not held: a development budget, because Budgets are hidden (packages/shared/src/v1-modules.ts:279), cost gathered per product being built, and a return forecast. The cost form on a product cannot save: the page sends POST (apps/web/src/lib/api/product-cost.ts:49) and the server accepts PATCH (apps/server/src/modules/commerce/commerce.controller.ts:525)",
+   "followUp": "L025 draft FU-ATLAS-COST-PROFILE-SAVE. Budgets return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). The evaluation itself is not proposed. Referenced."
+  },
+  {
+   "duty": "950",
+   "status": "missing",
+   "product": "working out how to charge (per user, per month, free to start) is planning. Around it only: the price that results is a field of the product, counted once in row 957. The rate calculator in Business profile works out an hourly rate for services from typed figures (apps/web/src/app/app/profile/page.tsx:502), not a product's price plans",
+   "followUp": "Not drafted: a pricing policy is the owner's decision, as the recorded Retail category manager (G037) says for the same task. L025 draft FU-ATLAS-ITEM-SALES-MIX, referenced."
+  },
+  {
+   "duty": "963",
+   "status": "missing",
+   "product": "starting a market study and reading its findings is research. Around it only: a Market Strategy text can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:323), written from the business profile and typed context, not from a study. Competitors are a table of the hidden Market strategy module (packages/shared/src/v1-modules.ts:615). A search of the web app and the Prisma schema for user story, product backlog, product roadmap, release plan, acceptance criteria, feature request, survey and questionnaire finds nothing",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L094 draft FU-ATLAS-COMPETITOR-WATCH. Referenced."
+  },
+  {
+   "duty": "957",
+   "status": "partial",
+   "product": "the Products page is the list: each item has a name, a description and a price, kept at revenue write (apps/web/src/app/app/commerce/page.tsx:561; apps/web/src/app/app/commerce/products/product-form-modal.tsx:540; apps/web/src/app/app/commerce/hooks/use-products.ts:268; apps/server/src/modules/commerce/commerce.controller.ts:364), and a Product Catalog can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:301). Not held: features per plan or edition, a version, and a stage such as planned, in trial, on sale or withdrawn; a product's kind can only be Service, Product or Package (packages/db/prisma/schema.prisma:3496). The Free plan allows 25 products (apps/server/src/modules/subscriptions/plans.ts:348)",
+   "followUp": "G037 draft FU-ATLAS-MERCHANDISE-CATEGORY (a business-defined group on a product); G040 draft FU-ATLAS-REQUIREMENTS-LIST. Referenced. Editions and stages are not drafted: few businesses in v1's audience sell software (author judgement)."
+  },
+  {
+   "duty": "956",
+   "status": "missing",
+   "product": "consulting the people who design and build is spoken work. Around it only: a meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: who took part and what was agreed",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+  },
+  {
+   "duty": "L-16155",
+   "status": "partial",
+   "product": "direct contact with customers. A customer is a contact (apps/server/src/modules/crm/crm.controller.ts:617) and what they said can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), with a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Also, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Judging which need matters most is the manager's own work. Not held: a survey a customer fills in, and the same need gathered over many customers: a note stays on one contact. A search of the web app and the Prisma schema for user story, product backlog, product roadmap, release plan, acceptance criteria, feature request, survey and questionnaire finds nothing",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; G040 draft FU-ATLAS-REQUIREMENTS-LIST. Referenced."
+  },
+  {
+   "duty": "L-16177",
+   "status": "missing",
+   "product": "deciding with designers and engineers what the product must do is judgement and discussion. The written text that results is counted once, in row L-21707. Not held: a requirement as a line of its own, with who asked, why, priority and status. Projects and tasks are hidden until V1.2 (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "G040 draft FU-ATLAS-REQUIREMENTS-LIST, for the V1.2 return of Projects. Referenced."
+  },
+  {
+   "duty": "L-21689",
+   "status": "missing",
+   "product": "weighing one need against another and choosing is conferring and deciding. No v1 page holds a ranked list of work or a roadmap; a search of the web app and the Prisma schema for user story, product backlog, product roadmap, release plan, acceptance criteria, feature request, survey and questionnaire finds nothing. The Roadmap written by the business plan tool on Business profile > Intelligence (apps/web/src/app/app/profile/components/intelligence-tab.tsx:340; apps/web/src/app/app/profile/components/business-builder/results-panel.tsx:22) is an execution plan drafted by AI for the whole business, not a list of product changes that can be ranked. Projects are hidden (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "G040 draft FU-ATLAS-REQUIREMENTS-LIST (priority and status per requirement); G045 draft FU-ATLAS-PROGRAMME-VIEW (ranking of projects). Both are for V1.2. Referenced."
+  },
+  {
+   "duty": "L-21707",
+   "status": "partial",
+   "product": "the writing half. A specification can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no requirements type; the nearest are Contractor SOW (apps/server/src/modules/documents/document-taxonomy.ts:248) and Proposal Template (apps/server/src/modules/documents/document-taxonomy.ts:206). Deciding what it says is the manager's work. Not held: numbered requirements, a test for each, and a link from the text to the product",
+   "followUp": "G040 draft FU-ATLAS-REQUIREMENTS-LIST; L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+  },
+  {
+   "duty": "L-21702",
+   "status": "missing",
+   "product": "finding the problem in what users report and passing it to the person who can correct it is judgement and conversation. Around it only: a report can be typed as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Support is hidden (packages/shared/src/v1-modules.ts:189). Not held: a fault with its status, the person it was passed to and the release that corrected it",
+   "followUp": "L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG with its L234 amendment; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Product manager (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "customers, dated notes and tasks, row L-16155 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Product manager (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "the product list and its prices, row 957 (apps/server/src/modules/commerce/commerce.controller.ts:364), and email from the business's Gmail, row L-16155 (apps/server/src/modules/commerce/commerce.controller.ts:1591); a grant above the Staff role. The same access also opens invoices and refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the job needs"
+  },
+  {
+   "role": "Product manager (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting and editing documents, rows L-21707 and 957 (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72); a grant above the Staff role"
+  },
+  {
+   "role": "Product manager (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to Business profile and its Outputs tab, rows L-21707 and 957 (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74); the Staff role has no settings access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so it is a separate grant"
+  },
+  {
+   "role": "Product manager (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "calendar events, context in row 956 (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Product manager (member)",
+   "module": "expenses",
+   "access": "read",
+   "why": "seeing what has been spent, context in row 952; entering bills stays with finance (author judgement)"
+  },
+  {
+   "role": "Owner or head of product",
+   "module": "revenue",
+   "access": "write",
+   "why": "prices and the figures on Reports, rows 950 and 952 (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Owner or head of product",
+   "module": "expenses",
+   "access": "write",
+   "why": "development spending, context in row 952 (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The three partial rows can be done by the product manager with this access. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Change the order of the roadmap",
+   "approverRole": "Owner or head of product",
+   "moneyLimit": null,
+   "product": "none for a roadmap; a General approval request can be filed and decided (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Set or change a price",
+   "approverRole": "Owner or head of product",
+   "moneyLimit": null,
+   "product": "any member with revenue write can change a product's price (apps/server/src/modules/commerce/commerce.controller.ts:364); no approval is asked"
+  },
+  {
+   "decision": "Release a new version to customers",
+   "approverRole": "Product manager with the head of engineering",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Spend on research, tools or outside developers",
+   "approverRole": "Owner or head of product",
+   "moneyLimit": null,
+   "product": "an Expense request can be filed and decided separately (apps/web/src/app/app/approvals/page.tsx:412; apps/server/src/modules/approvals/approval.controller.ts:134); a bill needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "product."
+ ],
+ "ownedEventsNote": "product.created is emitted when an item is added to the product list (apps/server/src/modules/catalog/catalog.service.ts:485); it belongs to whoever keeps the list, here the product manager (author judgement). Nothing found emits an event for a requirement, a roadmap change, a release or a fault.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certificate for product managers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (957, L-16155, L-21707); 8 missing (958, 952, 950, 963, 956, L-16177, L-21689, L-21702). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. With no lean 11-2021.00, the anchor rows were rated under the rule: 958, 950 and 957 as in the recorded Retail category manager; no rating of 952, 963 and 956 was found in the dossiers opened, and they are missing as evaluation, research and conferring. L-16155, L-21689, L-21707 and L-21702 match their certified dossiers. L-16177 is not rated in the certified 13-1161.01; it is missing because the deciding is the duty and the writing is counted in L-21707. L-21707 is for a second look: the O*NET words are about web site specifications. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows, or is said not to be drafted. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:13:56Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

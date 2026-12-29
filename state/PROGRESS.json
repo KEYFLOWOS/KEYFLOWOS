@@ -12445,10 +12445,10 @@
    "ready": 377,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 575,
+   "remainingLabels": 573,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 10,
+   "openBatches": 11,
    "next": [
     "G029-LEAN-RECORD",
     "G042-LEAN-RECORD",

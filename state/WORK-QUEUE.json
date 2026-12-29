@@ -16,6 +16,7 @@
    "G051",
    "G052",
    "G054",
+   "G059",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -29,14 +30,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
-    "REVIEW": 5,
-    "AUTHOR": 367
+    "REVIEW": 6,
+    "AUTHOR": 366
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 575,
+  "remainingLabels": 573,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -324,6 +325,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G059-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G059",
+   "ids": [
+    "PW-DISC-483b6b6354b3da50",
+    "PW-DISC-6484d8a183774d61"
+   ],
+   "titles": [
+    "Product manager",
+    "Costume maker"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G059-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    58,
+    "G059-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -353,7 +386,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -382,7 +415,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -411,7 +444,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -440,7 +473,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -469,7 +502,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -498,7 +531,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -527,7 +560,7 @@
     45,
     "G046-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G048-LEAN-AUTHOR",
@@ -556,7 +589,7 @@
     47,
     "G048-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -585,7 +618,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -614,7 +647,7 @@
     54,
     "G055-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G056-LEAN-AUTHOR",
@@ -643,7 +676,7 @@
     55,
     "G056-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G057-LEAN-AUTHOR",
@@ -672,7 +705,7 @@
     56,
     "G057-LEAN-AUTHOR"
    ],
-   "queuePosition": 21
+   "queuePosition": 22
   },
   {
    "id": "G058-LEAN-AUTHOR",
@@ -700,35 +733,6 @@
     1,
     57,
     "G058-LEAN-AUTHOR"
-   ],
-   "queuePosition": 22
-  },
-  {
-   "id": "G059-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G059",
-   "ids": [
-    "PW-DISC-483b6b6354b3da50",
-    "PW-DISC-6484d8a183774d61"
-   ],
-   "titles": [
-    "Product manager",
-    "Costume maker"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    58,
-    "G059-LEAN-AUTHOR"
    ],
    "queuePosition": 23
   },

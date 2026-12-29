@@ -1,0 +1,490 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G059r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G059",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6484d8a183774d61",
+ "title": "Costume maker",
+ "globalLabel": {
+  "id": "PW-DISC-6484d8a183774d61",
+  "title": "Costume maker",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1768 (canonicalCandidate 51-6052.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "51-6052.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "57.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1211"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 51-6052.00 (L091c4, ledger CL-LEAN-20261222-A571-r1), 39-3092.00 (L097c2, CL-LEAN-20261217-A302-r1) and 27-1022.00 (L128c3, CL-LEAN-20261217-A311-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:880. The 22 tasks of 51-6052.00 are task_statements.csv:16738-16759; none names a costume, a performer or a designer. O*NET lists no title Costume Maker. Near titles: \"Costume Cutter\" (39-3092.00, job_titles.csv:21364), \"Costume Draper\" (39-3092.00, job_titles.csv:21365), \"Costume Seamstress\" (39-3092.00, job_titles.csv:21368), \"Costume Technician\" (39-3092.00, job_titles.csv:21371), \"Costumer\" (39-3092.00, job_titles.csv:21372), \"Costumer\" (27-1022.00, job_titles.csv:14348), \"Costume Designer\" (27-1022.00, job_titles.csv:14347).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page (the United Kingdom government page on the product manager role) was tried once; the network settings did not allow it, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the skilled person in a small workshop, or working alone, who makes costumes one or a few at a time for known wearers: a play, a dance school, a pageant, a film, a school show, or one masquerader who wants a costume of their own. The maker works from a designer's drawing or the client's wish through pattern, cutting, sewing, fitting and finish. FLAG for the queue owner: O*NET puts the costume titles nearest in name under Costume Attendants (\"Costume Seamstress\" (39-3092.00, job_titles.csv:21368); \"Costume Technician\" (39-3092.00, job_titles.csv:21371)), and 39-3092.00 is certified. By duties the label is not a plain alias of it: most of that code is dressing performers and looking after stock. The queue's anchor is kept and four of the six label rows come from 39-3092.00. Carnival titles already in scope: Mas camp worker (PW-DISC-cc6e55a18f013c52, IG236) makes many copies of one section's design with wire, foam, feathers and glue before the season; Carnival costume assembler (PW-DISC-17e47f15945c8f6d, IG048) puts together ready parts of a set design; Carnival costume production supervisor (PW-DISC-dd1df687a2068237, IG275) runs that workshop; Mas band leader (PW-DISC-f678b6d215c96528, IG333) and Carnival band administrator (PW-DISC-c9c0fbb97cbfe9f7, IG227) run the band. A costume maker may take carnival work, but as a single made-to-measure piece; mass production and wire bending are left to those titles and no row here covers them. Other near titles: Costume wardrobe assistant (PW-DISC-a12a5822b52359ad, IG148) dresses the cast and cares for finished costumes; Seamstress (PW-DISC-6e71ab7a8e77fafd, same queue and anchor) and Home-based seamstress (PW-DISC-ed07402fa1791ce1, IG311) sew and alter everyday clothes. The setting and the split between these titles are author judgement, UNVERIFIED.",
+ "coreDuties": [
+  {
+   "id": "12193",
+   "duty": "Confer with customers to determine types of material and garment styles desired.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:16755",
+    "task_ratings.csv:147375"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12190",
+   "duty": "Measure customers, using tape measures, and record measurements.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:16742",
+    "task_ratings.csv:147258"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12191",
+   "duty": "Estimate how much a garment will cost to make, based on factors such as time and material requirements.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:16752",
+    "task_ratings.csv:147348"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12188",
+   "duty": "Develop, copy, or adapt designs for garments, and design patterns to fit measurements, applying knowledge of garment design, construction, styling, and fabric.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:16757",
+    "task_ratings.csv:147393"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12194",
+   "duty": "Position patterns of garment parts on fabric, and cut fabric along outlines, using scissors.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:16753",
+    "task_ratings.csv:147357"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "12176",
+   "duty": "Sew garments, using needles and thread or sewing machines.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:16740",
+    "task_ratings.csv:147240"
+   ],
+   "anchor": "51-6052.00"
+  },
+  {
+   "id": "L-9621",
+   "duty": "Design or construct costumes or send them to tailors for construction, major repairs, or alterations.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:11587",
+    "task_ratings.csv:101295"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-3092.00 Costume Attendants, task 9621, statement copied exactly (task_statements.csv:11587; importance and type are that occupation's). For this title: building the whole costume: bodice, padding, boning, trims, and parts that must come off fast or stand up to dancing. A tailor's garment is worn; this one must work on a stage or a road"
+  },
+  {
+   "id": "L-9625",
+   "duty": "Collaborate with production designers, costume designers, or other production staff to discuss and execute costume design details.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:11592",
+    "task_ratings.csv:101340"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-3092.00 Costume Attendants, task 9625, statement copied exactly (task_statements.csv:11592; importance and type are that occupation's). For this title: working from another person's drawing and settling with the designer or director what can be made in the time and money. The anchor confers with the wearer who is also the buyer (task 12193)"
+  },
+  {
+   "id": "L-9632",
+   "duty": "Study books, pictures, or examples of period clothing to determine styles worn during specific periods in history.",
+   "taskType": "Core",
+   "importance": 3.33,
+   "rows": [
+    "task_statements.csv:11595",
+    "task_ratings.csv:101367"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-3092.00 Costume Attendants, task 9632, statement copied exactly (task_statements.csv:11595; importance and type are that occupation's). For this title: finding out how clothes of a period, a people or a traditional character were cut and worn. No task of the anchor names research"
+  },
+  {
+   "id": "L-9629",
+   "duty": "Examine costume fit on cast members and sketch or write notes for alterations.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:11588",
+    "task_ratings.csv:101304"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-3092.00 Costume Attendants, task 9629, statement copied exactly (task_statements.csv:11588; importance and type are that occupation's). For this title: the fitting itself, on the performer, with movement tested, and the notes that go back to the bench"
+  },
+  {
+   "id": "L-9623",
+   "duty": "Check the appearance of costumes on stage or under lights to determine whether desired effects are being achieved.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:11590",
+    "task_ratings.csv:101322"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-3092.00 Costume Attendants, task 9623, statement copied exactly (task_statements.csv:11590; importance and type are that occupation's). For this title: looking at the costume from where the audience sits, under the lights, before it is called finished"
+  },
+  {
+   "id": "L-13022",
+   "duty": "Purchase new or used clothing and accessory items as needed to complete designs.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:7600",
+    "task_ratings.csv:66510"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-1022.00 Fashion Designers, task 13022, statement copied exactly (task_statements.csv:7600; importance and type are that occupation's). For this title: finding ready-made pieces, trims, shoes and second-hand clothes to take apart or change. The O*NET task is the designer's; in a small workshop the maker shops"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: six of the anchor's 22 tasks. Left out because a label row says it for a costume: 12175 (fitting, in L-9629, which adds the written notes) and 12184 (making to measure, in L-9621). Left out as alteration and repair of clothes the customer already has: 12177, 12181, 12179, 12189, 12185, 12178, 12192, 12182 and 12183. Left out as steps of the sewing with no record of their own: 12187, 12180, 12186, 12196 and 12195. Label-specific: five tasks of Costume Attendants and one of Fashion Designers, copied exactly. Making headpieces, wings and frames from wire, foam or feathers is not in any task of these three codes, so it is not a row; it is the work of the carnival titles named in the scope statement.",
+ "tools": [
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Garment design software",
+   "row": "software_skills.csv:30511"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Bookkeeping software",
+   "row": "software_skills.csv:30510"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:30514"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Garment tracking software",
+   "row": "software_skills.csv:25498"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:25503"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Patternmaking software",
+   "row": "software_skills.csv:21095"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Adobe Photoshop",
+   "row": "software_skills.csv:21076"
+  }
+ ],
+ "toolsNote": "Seven software rows from the three codes used (51-6052.00, 39-3092.00 and 27-1022.00). Sewing machine, overlocker, dress form, shears, iron and tape are the real tools of the bench and are not in the software list.",
+ "records": [
+  {
+   "name": "Costume job",
+   "fields": [
+    "client and production or event",
+    "character or section",
+    "designer",
+    "date needed and dress rehearsal",
+    "agreed price and deposit",
+    "stage (pattern, cut, basted, fitted, finished, delivered)"
+   ],
+   "basis": "task 9621; product: a booking or a quote, neither with stages"
+  },
+  {
+   "name": "Measurement set",
+   "fields": [
+    "wearer",
+    "date and taken by",
+    "body measurements",
+    "shoe and head size",
+    "allowance for movement or growth"
+   ],
+   "basis": "task 12190; product: contact custom fields, one value each"
+  },
+  {
+   "name": "Fitting note",
+   "fields": [
+    "costume and wearer",
+    "fitting number and date",
+    "change needed and where",
+    "movement tested",
+    "done by and date"
+   ],
+   "basis": "task 9629; product: booking notes or a dated contact note"
+  },
+  {
+   "name": "Materials list",
+   "fields": [
+    "cloth, lining and trims",
+    "quantity and unit",
+    "supplier and cost",
+    "in hand or to buy",
+    "costume it is for"
+   ],
+   "basis": "tasks 12194, 13022, 12191; product: expenses that can name a client, not a costume"
+  },
+  {
+   "name": "Pattern and reference file",
+   "fields": [
+    "designer's drawing",
+    "period or character pictures",
+    "pattern pieces and size",
+    "changes from the drawing",
+    "where the paper pattern is kept"
+   ],
+   "basis": "tasks 12188, 9632, 9625; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the brief or drawing with the designer or client",
+   "duty": "L-9625"
+  },
+  {
+   "step": "Look up the period or character",
+   "duty": "L-9632"
+  },
+  {
+   "step": "Work out time and material and give a price",
+   "duty": "12191",
+   "decision": {
+    "question": "Can it be made for the price and by the date?",
+    "branches": [
+     "yes: take the deposit and start",
+     "price too high: simpler cloth or trim, and price again",
+     "date too close: refuse, or send part of the work out"
+    ]
+   }
+  },
+  {
+   "step": "Measure the wearer",
+   "duty": "12190"
+  },
+  {
+   "step": "Draft the pattern",
+   "duty": "12188"
+  },
+  {
+   "step": "Buy cloth, trims and ready-made pieces",
+   "duty": "L-13022"
+  },
+  {
+   "step": "Cut the cloth",
+   "duty": "12194"
+  },
+  {
+   "step": "Sew and build the costume",
+   "duty": "L-9621"
+  },
+  {
+   "step": "Fit it on the wearer and note the changes",
+   "duty": "L-9629",
+   "decision": {
+    "question": "Does it fit, and can the wearer move, dance and change in it?",
+    "branches": [
+     "yes: finish it",
+     "no: alter and fit again",
+     "no, the design prevents it: go back to the designer"
+    ]
+   }
+  },
+  {
+   "step": "See it under the lights at the dress rehearsal and hand it over",
+   "duty": "L-9623"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Costumes for one private client often have no designer and no dress rehearsal.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a workshop needs a licence, which rules apply to costumes for children and to flame resistance on stage, and who owns a costume design were not checked against a primary source, so nothing is stated and no body is named. That costume work rises before Carnival is general knowledge and was not checked. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "12193",
+   "status": "missing",
+   "product": "talking with the client about the cloth and the look is spoken. Around it only: the client is a contact, and the choices can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a brief for one costume, with its pictures",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-CONSUMPTION, L004 draft FU-ATLAS-RECIPE-STOCK and L021 draft FU-ATLAS-PRODUCT-MEDIA, as the certified anchor names them; the research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment order with its fittings). Referenced."
+  },
+  {
+   "duty": "12190",
+   "status": "partial",
+   "product": "recording the measurements. The owner sets up the fields (chest, waist, hip and so on) under Settings > Custom Fields (apps/web/src/app/app/settings/layout.tsx:28; apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) and the figures are saved with the contact at crm write (apps/web/src/components/contacts/contact-form.tsx:861; apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754). Taking them with a tape is physical. Not held: a dated set with who took it: a contact keeps one value for each field (packages/db/prisma/schema.prisma:2746), so a child measured again for next year's show loses last year's figures",
+   "followUp": "L091 draft FU-ATLAS-CLIENT-MEASUREMENTS with its L094 amendment (dated sets); referenced."
+  },
+  {
+   "duty": "12191",
+   "status": "missing",
+   "product": "working out hours and material for a costume is costing, missing under LC-D63b as in the certified anchor. Around it only: the price that results can be a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669), which becomes an invoice with a deposit recorded as a part payment (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: hours, cloth and trims behind the price",
+   "followUp": "L026 draft FU-ATLAS-SOLUTION-QUOTE; L046 draft FU-ATLAS-PRODUCTION-ORDER item (2). Referenced."
+  },
+  {
+   "duty": "12188",
+   "status": "missing",
+   "product": "designing and drafting the pattern is skilled work on paper or in a pattern program, outside KEYFLOW. No v1 page was found that files a pattern, sketch or picture against a contact or a booking",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L091 draft FU-ATLAS-CLIENT-MEASUREMENTS with its L094 amendment (dated sets), item (3), the pattern named on the set. Referenced."
+  },
+  {
+   "duty": "12194",
+   "status": "missing",
+   "product": "laying the pattern on the cloth and cutting is hand work. Around it only: cloth can be a stock item that is counted by hand in whole units (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5900). Not held: cloth by length, and what one costume used. The certified anchor does not rate this task",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (fractional quantities); L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  },
+  {
+   "duty": "12176",
+   "status": "missing",
+   "product": "sewing is hand and machine work. Not held: which stage a costume has reached (cut, basted, fitted, finished). The certified anchor does not rate this task",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment order with its fittings); L046 draft FU-ATLAS-PRODUCTION-ORDER (stages). Referenced."
+  },
+  {
+   "duty": "L-9621",
+   "status": "missing",
+   "product": "designing and building the costume is the physical work itself. Around it only: a job with a date can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), and work sent out, such as beading or shoes, can be a bill at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: the costume as a job with its parts, stage, promised date and who has it. A search of the customer, booking, sales and expense pages and the Prisma schema for costume, carnival, garment, sewing and mock-up finds nothing. The certified 39-3092.00 rates this task partial for a wardrobe that sends work to a tailor and pays the tailor's bill. Here the maker is the one who builds, so sending out is the small part; the nearest certified row for making, 12184 of 51-6052.00, is missing",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L091 amendment (a garment order with its fittings); L007 draft FU-ATLAS-RENTAL-AGREEMENT with its L097 amendment (pieces and their status). Referenced."
+  },
+  {
+   "duty": "L-9625",
+   "status": "missing",
+   "product": "settling design details with a designer or director is discussion. Around it only: they can be contacts with dated notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056), and a meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the drawing, its changes and who agreed them. The certified 39-3092.00 does not rate this task",
+   "followUp": "L027 draft FU-ATLAS-PROOF-APPROVAL; L128 draft FU-ATLAS-STYLE-SPEC; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-9632",
+   "status": "missing",
+   "product": "studying pictures and old clothes is research. No v1 page was found that keeps reference pictures for a job. The certified 39-3092.00 does not rate this task",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced. The study itself is not proposed."
+  },
+  {
+   "duty": "L-9629",
+   "status": "partial",
+   "product": "writing the notes. A fitting can be a booking with a service, staff member and time at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), with the changes typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Looking at the fit on the body is the maker's own work. Not held: notes for each costume when one performer has several, a sketch or photo with the note, and whether each change was done",
+   "followUp": "L091 draft FU-ATLAS-CLIENT-MEASUREMENTS with its L094 amendment (dated sets); L091 draft FU-ATLAS-CASTING-BREAKDOWN with its L097 amendment (fit notes per costume); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-9623",
+   "status": "missing",
+   "product": "judging the look on stage is done by eye at the dress rehearsal. Around it only: the rehearsal can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The certified 39-3092.00 does not rate this task",
+   "followUp": "L091 draft FU-ATLAS-CASTING-BREAKDOWN with its L097 amendment (notes per costume); referenced."
+  },
+  {
+   "duty": "L-13022",
+   "status": "partial",
+   "product": "the money side of buying. A purchase is an expense or bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30), and it can name the client it was bought for (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797). Choosing the piece is the maker's judgement. Not held: which costume it went into, and an order to a supplier, because purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; L128 draft FU-ATLAS-STYLE-SPEC. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Costume maker",
+   "module": "crm",
+   "access": "write",
+   "why": "clients, wearers, measurement fields and dated notes, rows 12190 and L-9629 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm.controller.ts:1056); above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Costume maker",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to Custom Fields, row 12190; the Staff role has no settings access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so it is a separate grant"
+  },
+  {
+   "role": "Costume maker",
+   "module": "bookings",
+   "access": "write",
+   "why": "fittings and their notes, row L-9629 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Costume maker",
+   "module": "expenses",
+   "access": "write",
+   "why": "cloth, trims and ready-made pieces bought, row L-13022 (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30); above the Staff role. The same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Costume maker",
+   "module": "revenue",
+   "access": "read",
+   "why": "seeing the agreed price and date on a quote, context in row 12191; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Workshop owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and deposits, context in row 12191 (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Workshop owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "the fitting service that a booking needs, row L-9629 (apps/server/src/modules/bookings/bookings.controller.ts:466), and cloth counted as stock, context in row 12194 (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The three partial rows can be done by the costume maker with this access once the owner has set up a fitting service. A maker working alone is also the owner and holds both sets. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Start the costume at the quoted price",
+   "approverRole": "Client or production manager",
+   "moneyLimit": null,
+   "product": "a quote the owner sends (apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "decision": "Change the design or cloth after the drawing is agreed",
+   "approverRole": "Costume designer or client",
+   "moneyLimit": null,
+   "product": "none; the change can be typed as a dated note"
+  },
+  {
+   "decision": "Buy costly cloth or trims before the deposit is paid",
+   "approverRole": "Workshop owner",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "decision": "Accept the finished costume",
+   "approverRole": "Designer or client",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "Shared with whoever books fittings; ownership is author judgement. booking.created is emitted when a fitting is booked (apps/server/src/modules/bookings/bookings.service.ts:1953). Nothing found emits an event for a costume that is cut, fitted or finished.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certificate for costume makers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (12190, L-9629, L-13022); 9 missing (12193, 12191, 12188, 12194, 12176, L-9621, L-9625, L-9632, L-9623). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The four anchor rows rated in the certified 51-6052.00 (12193, 12190, 12191, 12188) have the same status here; 12194 and 12176 are unrated there and missing as hand work. L-9629 matches 39-3092.00 and L-13022 matches 27-1022.00. L-9621 differs on purpose from 39-3092.00 (partial there); the row gives the reason. L-9625, L-9632 and L-9623 are unrated there and are missing as discussion, research and judgement. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:13:56Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
