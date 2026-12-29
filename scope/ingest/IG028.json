@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG028-INGEST",
  "ingestBatch": "IG028",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,10 +13,10 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG028",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T03:56:09Z",
+ "timestampUtc": "2026-12-29T01:34:17Z",
  "labels": [
   {
    "id": "PW-DISC-0d15148f3d642378",
@@ -38,12 +38,21 @@
    "onetCode": "43-4031.00",
    "onetTitle": "Court, Municipal, and License Clerks",
    "semanticRelation": "narrower",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Motor Vehicle Licensing Clerk' (job_titles.csv:24190) under this code only, incumbent-reported (sample_of_reported_titles.csv:5246). Tasks read: Task 23267 'Evaluate information on applications to verify completeness and accuracy and to determine whether applicants are qualified to obtain desired licenses' (task_statements.csv:12684); Task 23270 'Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms' (task_statements.csv:12677); Task 23294 'Issue various permits and licenses, such as marriage, fishing, hunting, and dog licenses, and collect appropriate fees' (task_statements.csv:12686); Task 23277 'Code information on license applications for entry into computers' (task_statements.csv:12688); Task 23280 'Perform record checks on past or current licensees, as required by investigations' (task_statements.csv:12697); Task 23273 'Answer questions or provide advice to the public regarding licensing policies, procedures, or regulations' (task_statements.csv:12695). Checking applications, issuing licences, taking fees and keeping the record is the anchor's work, so the label has no duties of its own. Testing drivers is a different post (Driver License Examiner, 13-1041.00, job_titles.csv:2497). Draft confirmed. Narrower: vehicle licences.",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Motor Vehicle Licensing Clerk' (job_titles.csv:24190) under this code only, incumbent-reported (sample_of_reported_titles.csv:5246). Tasks read: Task 23267 'Evaluate information on applications to verify completeness and accuracy and to determine whether applicants are qualified to obtain desired licenses' (task_statements.csv:12684); Task 23270 'Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms' (task_statements.csv:12677); Task 23294 'Issue various permits and licenses, such as marriage, fishing, hunting, and dog licenses, and collect appropriate fees' (task_statements.csv:12686); Task 23277 'Code information on license applications for entry into computers' (task_statements.csv:12688); Task 23280 'Perform record checks on past or current licensees, as required by investigations' (task_statements.csv:12697); Task 23273 'Answer questions or provide advice to the public regarding licensing policies, procedures, or regulations' (task_statements.csv:12695). Checking applications, issuing licences and keeping the record are stated here. 'Licensing Officer' (job_titles.csv:2516) is under 13-1041.00 Compliance Officers only, with 'Driver License Examiner' (job_titles.csv:2497). Its tasks also fit: Task 21447 'Evaluate applications, records, or documents to gather information about eligibility or liability issues' (task_statements.csv:1310); Task 21452 'Issue licenses to individuals meeting standards' (task_statements.csv:1315). 43-4031.00 is kept because only its title names vehicles. Draft confirmed. Narrower: vehicle licences.",
    "candidate": {
     "draftCanonicalCandidate": "43-4031.00",
     "verdict": "CONFIRMED"
-   }
+   },
+   "aliasRefused": "Ambiguous: 'Licensing Officer' is an O*NET title of 13-1041.00 only and not of the anchor, the case LC-D69 refused (pattern HEAD_PHRASE). The dossier must settle whether the officer is the clerk at the counter (43-4031.00) or decides who may hold a licence, and whether testing drivers (Task 21454 of 13-1041.00) belongs to the post."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG028-r1-claude-opus-5-6-Claude-r3.json",
+  "findings": [
+   "Vehicle licensing officer: checked in job_titles.csv; 'Licensing Officer' is row 2516, under 13-1041.00 only -> method changed to NEEDS_DOSSIER with aliasRefused; code 43-4031.00 and relation narrower kept, 13-1041.00 now stated in the evidence"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG028",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
