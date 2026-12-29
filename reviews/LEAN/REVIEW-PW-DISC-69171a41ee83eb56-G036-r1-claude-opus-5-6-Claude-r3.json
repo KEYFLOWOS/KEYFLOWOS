@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-69171a41ee83eb56-G036r1.json",
+  "sha256": "ad85fda152ea1f1441d9714be2b335a4126b3d1e112ded227f600f2a8e26f23f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 13 partial, 4 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The aged-debt finding (L-2492, 2473 and the follow-up draft) was traced and holds. agingBuckets reads drafts as owed, adds each invoice at its full total, and an invoice not yet due has a negative age, so it goes into the total and into no bucket (revenue-reporting.service.ts:859-895). A/R Aging uses what is left to pay and leaves settled invoices out (receivables.service.ts:351-368). Expected has no status filter (revenue-reporting.service.ts:911-914).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "2480: a reminder sent by hand does go out to a contact marked Do Not Contact. The route calls the Gmail service directly (commerce.controller.ts:1845-1854), and the check sits only in the automatic email service (transactional-email.service.ts:412). No file of the commerce module reads doNotContact. This is worth more than a remark in the row.",
+   "fix": "Consider a follow-up of its own: reminders and invoice emails sent by hand honour Do Not Contact."
+  },
+  {
+   "severity": "note",
+   "text": "L-2585: 'a search for dispute finds nothing' is not exact. The word is in two texts of the commerce module (client-intelligence.prompt.ts:11 and revenue-action.service.ts:116). Neither keeps a dispute, so the row stands.",
+   "fix": "Say 'finds no dispute record'."
+  },
+  {
+   "severity": "note",
+   "text": "Reading of the title: O*NET lists Collections Specialist under 43-3011.00, 13-2081.00 and 19-3093.00, as stated. The debt reading follows the queue's anchor, the others are described, and the closeness to Debt collection officer (G004) is flagged. These are questions for the owner. No collection, interest or credit bureau rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T10:55:14Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8b894c93c80d91bd-G020r1.json",
+  "sha256": "6cfd55da0d30f549ad97fe8680eec41472a1fda5268ea8b0c63b5c8ab5586d94"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 9 partial, 7 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "1226, tested against LC-D64(1) as the hand-off asks: partial is accepted. That rule makes a row missing where the task names supervising, directing, training or evaluating staff only. This task also names hiring, and the member or staff record and the booking that names the person are kept. The row says training and supervising are not held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "1222, tested as asked: missing is accepted. The task is to evaluate and select a provider, which is judgement, and no page keeps an offer, a score or the choice. The near task of 11-3071.00 is partial there on notes and a blank checklist. By LC-D64 a blank form that names no supplier is not the record the task produces.",
+   "fix": "For a consistency pass: settle the two rows together."
+  },
+  {
+   "severity": "note",
+   "text": "L-2727 and L-8939 follow LC-D64(1): a calendar entry keeps the timetable and a booking keeps who does which job. The limits were read in the code: one staff member per booking, a contact and a service required, and a clash check on the person only. A search for site plan, load-in, run sheet, forklift, haulage and the other terms gives no feature.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Overlap with Festival operations manager (IG164) is flagged. No road, plant, event or noise rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T10:55:14Z"
+}

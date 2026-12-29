@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8cda6bf40a9bd237-G036r1.json",
+  "sha256": "e3b32b22e41c5b7c21e770ec66ce19afdf2e653231e81df4c5acbc016618871e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 5 partial, 11 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Three rows are missing here and partial in their source occupations (L-9238, L-9230, L-22114). Accepted: here each act works on a statutory register and official results, and a contact field or note is not that record. The dossier says plainly that KEYFLOW is not offered as the register.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "A search of apps and packages without tests for land registration, title deed, legal charge, cadastre, survey plan, conveyancing, encumbrance, easement, mortgage and lien gives no line. The FAQ finding in 23273 holds: the editor saves faqEntries and the public page reads faq.entries.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Questions left to the owner and not decided: whether KEYFLOW serves public bodies, whether Deeds clerk needs its own dossier beside this one, and whether 23-2093.00, the source of six of the seven label-specific duties, is the closer code. The Land Titles Act is named as O*NET's example only. No registry, law or fee of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T10:55:14Z"
+}

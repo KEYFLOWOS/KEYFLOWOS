@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9b4fae926ee805f2-G020r1.json",
+  "sha256": "c22b6cce08ef9f0a40180e288ac5424cd2144bd771569f86f0df2a8c4fa52c9a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 6 partial, 12 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Physical tests, repairs and valve work are missing even though the result can be typed in the booking's notes, while the rows whose task is to record (23572, 23563, L-11777) are partial on the same notes. That is the right line under LC-D64 and it is kept the same way in all rows.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The search for heat network, district heating, heat interface, heat exchanger, heat meter, substation, chilled water, meter reading, pump house and plant room gives no line. The 42-day rebooking reminder is a constant (bookings.service.ts:93) and not the plan's interval, as 23568 says. The equipment entry in Settings > Compliance saves for the owner only and is not counted for the technician.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Whether any heat or cooling network runs in Trinidad and Tobago is marked UNVERIFIED, and the dossier says the job may not be common there. That may bear on its priority, which is the queue owner's choice. No pressure, confined space, chemical or metering rule is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T10:55:14Z"
+}
