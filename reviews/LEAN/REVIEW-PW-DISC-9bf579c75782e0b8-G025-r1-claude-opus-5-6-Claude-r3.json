@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9bf579c75782e0b8-G025r1.json",
+  "sha256": "c5cebb2d0179961c30cbb413853539f0f2615be5be7c92183a49b55c98c92bb1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type and tool row was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The write guards of the calendar, documents, approvals, bills, contact note and task and equipment routes were read and give the scopes named. 0 covered, 5 partial, 7 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Anchor 15-1244.00 is the queued one (scope/CL-GLOBAL-TITLES-D69-r5.json), which lane_check requires. O*NET lists this very title, NOC Technician (Network Operations Center Technician), under 15-1231.00 (job_titles.csv:4525), as the dossier says, and seven of its twelve duties come from there. On the title evidence 15-1231.00 is the closer code.",
+   "fix": "For the owner or a later revision: consider 15-1231.00 as an anchor. The duties of that occupation are already rated, so no status changes with it."
+  },
+  {
+   "severity": "note",
+   "text": "L-1291: contact-detail-info.tsx:314 is the button for a contact's second email address only. The main email address opens the inbox composer from contact-detail-header.tsx:235. The row stays partial, because an email to the vendor can be started from the contact either way.",
+   "fix": "Cite contact-detail-header.tsx:235 for the main address."
+  },
+  {
+   "severity": "note",
+   "text": "L-19003 as missing is accepted: the task names analysing and reporting, and no page keeps a security event. The generated document that makes L-19012 partial could also hold a written breach report, and the row names the nearest type and why it does not fit.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Calendar text: patchCalendarEvent is called at three places in the web app and none sends a description, so the statement that text cannot be corrected on the calendar screens holds. A Private event is limited to the creator, the assignee and the owner. Searches for NOC, SNMP, bandwidth, packet loss and shift handover, log or note give no line. No duty to report a breach and no telecom licence is stated as fact. The dossier says its row statuses were compared by script with the certified dossiers of the source occupations. Those payloads are not on the branch and that comparison was not repeated; the statuses were judged on the product code.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:06:50Z"
+}

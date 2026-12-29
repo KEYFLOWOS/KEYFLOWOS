@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-748eb7782fdd31cf-G025r1.json",
+  "sha256": "a8533ece98a0c2f41c845957bc15f749a9bca910af792ae1c3c7826410da79a7"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type and tool row was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The write guards of the calendar, documents, approvals, bills, contact note and task and equipment routes were read and give the scopes named. 0 covered, 4 partial, 12 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Anchor 15-1244.00 is the queued one (scope/CL-GLOBAL-TITLES-D69-r5.json), which lane_check requires. sources.onet names Cloud Infrastructure Engineer and Machine Learning Engineer as the nearest job titles. It leaves out the plain 'Infrastructure Engineer', which O*NET lists under 15-1299.08 (job_titles.csv:5457), 15-1252.00 (4953) and 15-1241.01 (4680). 'Machine Learning Engineer' is also under 15-1221.00 (4457) and 15-2051.00 (5662). The titles and the five duties taken from 15-1299.08 point to that code at least as much as to the anchor.",
+   "fix": "For the owner or a later revision: consider 15-1299.08 as a second anchor. No duty or status changes with it."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess says operations write 'also lets the engineer decide approval requests'. The route guard allows it, but decideStep accepts only the approver named on the current step or the person it was delegated to, and refuses the requester (approval-request.service.ts:323-334). The grant alone does not let the engineer decide any request.",
+   "fix": "Say 'requests that name the engineer as approver'."
+  },
+  {
+   "severity": "note",
+   "text": "Searches run again on main for kubernetes, slurm, infiniband and firewall give no line in web, server, shared or the Prisma schema. The searches for Slurm, NVIDIA, CUDA and InfiniBand in software_skills.csv give no product of that name. Nothing on licensing or data protection in Trinidad and Tobago is stated as fact. The dossier says its row statuses were compared by script with the certified dossiers of the source occupations. Those payloads are not on the branch and that comparison was not repeated; the statuses were judged on the product code.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:06:50Z"
+}
