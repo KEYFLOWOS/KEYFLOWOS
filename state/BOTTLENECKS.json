@@ -197,20 +197,20 @@
    ]
   },
   "queue": {
-   "units": 462,
-   "ready": 462,
+   "units": 461,
+   "ready": 461,
    "waiting": 0,
    "ownerBlocked": 0,
-   "remainingLabels": 189,
+   "remainingLabels": 185,
    "globalsNotOnBranch": 0,
    "wipCap": 10,
-   "openBatches": 366,
+   "openBatches": 368,
    "next": [
     "G013-LEAN-RECORD",
     "G004-LEAN-RECORD",
     "G008-LEAN-RECORD",
     "G010-LEAN-RECORD",
-    "IG004-INGEST-RECORD"
+    "IG006-INGEST-RECORD"
    ]
   }
  },

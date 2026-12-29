@@ -1,0 +1,566 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G107r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G107",
+ "decision": "LC-D75a (decisions/CL-OWNER-DECISION-20261228-D75-r1.json: this label gets its own dossier), LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9d2884d68a5db49c",
+ "title": "Plastic surgeon",
+ "globalLabel": {
+  "id": "PW-DISC-9d2884d68a5db49c",
+  "title": "Plastic surgeon",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4185 (canonicalCandidate 29-1249.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "29-1249.00",
+  "29-1242.00"
+ ],
+ "anchorNote": "The queued anchor 29-1249.00 (Surgeons, All Other) has no task in O*NET 31.0 (0 rows in task_statements.csv; scope/ONET-NOTASK-CODES-31.json), so no duty can be anchored on it. It is kept, and 29-1242.00 (Orthopedic Surgeons, Except Pediatric) is added because the reviewed alias map gives it as the certified code for 29-1249.00 (scope/CL-ONET-ALLOTHER-ALIASES-20261222-r4.json, sibling, by judgement). Only its tasks that fit any surgeon are used. Adding the second anchor is the author's choice, for the reviewer to judge. O*NET also lists \"Plastic Surgeon\" as a job title of 29-1243.00 (Pediatric Surgeons); it is not used, since its own tasks concern children.",
+ "relevance": {
+  "tier": "C",
+  "score": 20,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1473"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 29-1242.00 (L258c1) and, for the label-specific duties, 29-1022.00 (L149c2), 29-1213.00 (L119c2) and 29-1023.00 (L116c2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 15 tasks of 29-1242.00 are task_statements.csv:9296-9310, with no task type and no ratings, so taskType and importance are null.",
+  "product": "KEYFLOWOS origin/main 2003259600157445012433fa0bd05b6449700c74 (committed 2026-12-28T23:23:30+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Pages of the Royal College of Surgeons of England, the NHS and BAPRAS on plastic surgery were tried and could not be opened from this session, so none is used."
+ },
+ "scopeStatement": "Rated for a plastic surgeon who owns a small private practice in Trinidad and Tobago with a nurse and a receptionist, does reconstructive and cosmetic work, and operates at private hospitals whose theatres, staff and records are the hospital's. This frame is author judgement (UNVERIFIED). It is a healthcare business: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). AI is off for healthcare businesses (D-381, docs/reconstruction/BUILD-MAP-001.md:1386).",
+ "coreDuties": [
+  {
+   "id": "22745",
+   "duty": "Analyze patient's medical history, medication allergies, physical condition, and examination results to verify operation's necessity and to determine best procedure.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9296"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22751",
+   "duty": "Examine patient to obtain information on medical condition and surgical risk.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9302"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22755",
+   "duty": "Order and interpret the results of laboratory tests and diagnostic imaging procedures.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9306"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22757",
+   "duty": "Prescribe preoperative and postoperative treatments and procedures, such as sedatives, diets, antibiotics, or preparation and treatment of the patient's operative area.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9308"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22752",
+   "duty": "Follow established surgical techniques during the operation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9303"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22750",
+   "duty": "Examine instruments, equipment, and operating room to ensure sterility.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9301"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22756",
+   "duty": "Prepare case histories.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9307"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22753",
+   "duty": "Manage surgery services, including planning, scheduling and coordination, determination of procedures, or procurement of supplies and equipment.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9304"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22749",
+   "duty": "Direct and coordinate activities of nurses, assistants, specialists, residents, and other medical staff.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9300"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22758",
+   "duty": "Provide consultation and surgical assistance to other physicians and surgeons.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9309"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "22759",
+   "duty": "Refer patient to medical specialist or other practitioners when necessary.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:9310"
+   ],
+   "anchor": "29-1242.00"
+  },
+  {
+   "id": "L-9380",
+   "duty": "Restore form and function by moving skin, bone, nerves, and other tissues from other parts of the body to reconstruct the jaws and face.",
+   "taskType": "Core",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:8349",
+    "task_ratings.csv:73062"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 29-1022.00 Oral and Maxillofacial Surgeons, task 9380, statement copied exactly (task_statements.csv:8349; importance and type are that occupation's). Moving tissue to restore form and function is reconstructive plastic surgery. O*NET states it only for the jaws and face; that a plastic surgeon does it across the body is author judgement."
+  },
+  {
+   "id": "L-17090",
+   "duty": "Perform skin surgery to improve appearance, make early diagnoses, or control diseases such as skin cancer.",
+   "taskType": "Core",
+   "importance": 4.81,
+   "rows": [
+    "task_statements.csv:8997",
+    "task_ratings.csv:78669"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 29-1213.00 Dermatologists, task 17090, statement copied exactly (task_statements.csv:8997; importance and type are that occupation's). Operating on the skin to improve appearance or remove disease. The anchors state no work on appearance."
+  },
+  {
+   "id": "L-17083",
+   "duty": "Evaluate patients to determine eligibility for cosmetic procedures such as liposuction, laser resurfacing, or microdermabrasion.",
+   "taskType": "Supplemental",
+   "importance": 2.92,
+   "rows": [
+    "task_statements.csv:9011",
+    "task_ratings.csv:78795"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 29-1213.00 Dermatologists, task 17083, statement copied exactly (task_statements.csv:9011; importance and type are that occupation's). Deciding whether a person is suitable for a cosmetic procedure. The anchors state no cosmetic assessment."
+  },
+  {
+   "id": "L-17088",
+   "duty": "Provide dermabrasion or laser abrasion to treat atrophic scars, elevated scars, or other skin conditions.",
+   "taskType": "Core",
+   "importance": 3.23,
+   "rows": [
+    "task_statements.csv:9009",
+    "task_ratings.csv:78777"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 29-1213.00 Dermatologists, task 17088, statement copied exactly (task_statements.csv:9009; importance and type are that occupation's). Treating scars. Whether a given plastic surgeon does it, or passes it to another clinician, varies (author judgement)."
+  },
+  {
+   "id": "L-7738",
+   "duty": "Provide patients with proposed treatment plans and cost estimates.",
+   "taskType": "Core",
+   "importance": 4.8,
+   "rows": [
+    "task_statements.csv:8360",
+    "task_ratings.csv:73161"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 29-1023.00 Orthodontists, task 7738, statement copied exactly (task_statements.csv:8360; importance and type are that occupation's). A price agreed before treatment. That cosmetic patients usually pay themselves and are quoted first is author judgement; the statement comes from another occupation."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 15 tasks of 29-1242.00, those that fit any surgeon. Left out: 22747, 22748 and 22754 (the musculoskeletal system) and 22746 (musculoskeletal research). Label-specific: five tasks of other occupations that state what makes this title differ: rebuilding with moved tissue, surgery on appearance, suitability for cosmetic procedures, scars, and a price agreed first. No O*NET task names plastic surgery as such.",
+ "tools": [
+  {
+   "category": "Medical software",
+   "example": "Three-dimensional 3D virtual surgery software",
+   "row": "software_skills.csv:23530"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Computer imaging software",
+   "row": "software_skills.csv:23519"
+  },
+  {
+   "category": "Medical software",
+   "example": "Medical laser control software",
+   "row": "software_skills.csv:23525"
+  },
+  {
+   "category": "Medical software",
+   "example": "Electronic medical record EMR software",
+   "row": "software_skills.csv:23520"
+  },
+  {
+   "category": "Medical software",
+   "example": "Practice management software PMS",
+   "row": "software_skills.csv:23528"
+  },
+  {
+   "category": "Medical software",
+   "example": "Robotic surgery software",
+   "row": "software_skills.csv:23529"
+  }
+ ],
+ "toolsNote": "6 of the 12 rows of 29-1242.00 (software_skills.csv:23519-23530); 29-1249.00 has none. Medical records, imaging and surgery planning stay outside KEYFLOW by ruling (D-395, D-396).",
+ "records": [
+  {
+   "name": "Patient contact",
+   "fields": [
+    "name, phone, email",
+    "how they were referred",
+    "who pays",
+    "short notes with no clinical content"
+   ],
+   "basis": "tasks 22753, 22759; product Contact (apps/server/src/modules/crm/crm.controller.ts:617); D-395 limits it to contact details and relevant notes"
+  },
+  {
+   "name": "Quote for treatment",
+   "fields": [
+    "patient",
+    "fee lines (surgeon, hospital, anaesthetist), named neutrally",
+    "total",
+    "valid until",
+    "date accepted"
+   ],
+   "basis": "task 7738; product Quote (packages/db/prisma/schema.prisma:3578; packages/db/prisma/schema.prisma:3585)"
+  },
+  {
+   "name": "Clinic visit",
+   "fields": [
+    "date and time",
+    "surgeon or nurse",
+    "neutral service name",
+    "place",
+    "status"
+   ],
+   "basis": "task 22753; product Booking (packages/db/prisma/schema.prisma:3904)"
+  },
+  {
+   "name": "Hospital session",
+   "fields": [
+    "date and time",
+    "hospital",
+    "neutral title"
+   ],
+   "basis": "task 22753; product calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Referral",
+   "fields": [
+    "to whom",
+    "date sent",
+    "consent to share",
+    "appointment kept or not"
+   ],
+   "basis": "task 22759; the contact and the follow-up task are held, the referral is not"
+  },
+  {
+   "name": "Clinical record (outside KEYFLOW by ruling)",
+   "fields": [
+    "history, examination and suitability",
+    "photographs before and after",
+    "operation note",
+    "consent to surgery",
+    "prescriptions, healing and scars"
+   ],
+   "basis": "tasks 22745, 22751, 22756, 22757, 17083, 9380; D-395 and D-396 (1)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "The receptionist adds the patient as a contact and books a consultation",
+   "duty": "22753"
+  },
+  {
+   "step": "The surgeon examines the patient and judges whether the procedure is suitable",
+   "duty": "L-17083",
+   "decision": {
+    "question": "Is an operation suitable?",
+    "branches": [
+     "yes, and the patient pays: prepare a quote",
+     "yes, and an insurer pays: ask the insurer first",
+     "no: explain why, offer other care or refer"
+    ]
+   }
+  },
+  {
+   "step": "The practice sends the patient a quote",
+   "duty": "L-7738",
+   "decision": {
+    "question": "Does the patient accept?",
+    "branches": [
+     "yes: invoice and agree a hospital date",
+     "no, or it expires: no operation is booked"
+    ]
+   }
+  },
+  {
+   "step": "The surgeon operates at the hospital, moving tissue or operating on the skin",
+   "duty": "L-9380"
+  },
+  {
+   "step": "The nurse and surgeon see the patient at follow-up visits",
+   "duty": "22749"
+  },
+  {
+   "step": "If the scar needs it, the surgeon treats it over several sessions or refers the patient",
+   "duty": "L-17088"
+  }
+ ],
+ "journeyNote": "Author judgement; clinical steps are recorded outside KEYFLOW.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: registration of surgeons, rules for private hospitals and procedure rooms, consent to surgery, advertising of cosmetic surgery, use of patient photographs and how long records are kept were not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "22745",
+   "status": "missing",
+   "product": "reviewing the history and choosing the operation is a clinical judgement, and its record is clinical data kept out by ruling",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "22751",
+   "status": "missing",
+   "product": "examining the patient is a physical clinical act; the findings are clinical data kept out by ruling",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "22755",
+   "status": "missing",
+   "product": "ordering and reading tests is clinical; results are kept out by ruling",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "22757",
+   "status": "missing",
+   "product": "prescribing and preparing the patient are clinical; medications are kept out by ruling",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "22752",
+   "status": "missing",
+   "product": "operating to an established technique is a physical clinical act; a calendar event around the session does no part of it",
+   "followUp": "None: a physical act."
+  },
+  {
+   "duty": "22750",
+   "status": "missing",
+   "product": "checking instruments and the operating room is a physical inspection, done at the hospital or in the procedure room; no v1 page holds a sterility check",
+   "followUp": "A checklist for the practice's own procedure room: L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced. The hospital's theatre checks are the hospital's."
+  },
+  {
+   "duty": "22756",
+   "status": "missing",
+   "product": "a case history is a record, but all of it is clinical and kept out by ruling. In a business in NON_PHI_PRACTICE mode (apps/server/src/core/capabilities/non-phi-boundary.service.ts:43) a contact note is checked and clinical content refused (apps/server/src/modules/crm/crm-timeline.service.ts:404)",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "22753",
+   "status": "partial",
+   "product": "the scheduling and purchasing halves. Visits are bookings at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) of a neutrally named service (apps/server/src/modules/bookings/bookings.controller.ts:466; OQ-ALB-01, docs/reconstruction/WORK-LEDGER.json:9545) with a chosen staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:434) and a free-text location (packages/db/prisma/schema.prisma:3918), on the Schedule page (apps/web/src/lib/nav-config.ts:229); a hospital session can be a calendar event with a neutral title (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). Supplies such as dressings are expenses at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169) and stock with a reorder level at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:191; packages/db/prisma/schema.prisma:5902) on the Inventory page (apps/web/src/lib/nav-config.ts:223); a purchase needing sign-off is a Purchase Order request (apps/web/src/app/app/approvals/page.tsx:415). Not held: the surgeon and a room together, since a booking has one staff member and no room (packages/db/prisma/schema.prisma:3904); batch and expiry on supplies. Choosing procedures is clinical and missing",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY with its L020 amendment (two named resources in one booking); L004 draft FU-ATLAS-SHIFT-ROTA with its L100 amendment (a session at an outside facility); planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576), todo. Referenced."
+  },
+  {
+   "duty": "22749",
+   "status": "partial",
+   "product": "the coordinating half. The nurse and receptionist are invited at team write (apps/server/src/modules/identity/identity.controller.ts:1337); each clinician is a bookable staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) with weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597), so a visit is booked to a named person (apps/web/src/app/app/bookings/components/booking-form.tsx:434); a follow-up is a dated contact task at crm write (apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3322); leave is a Time Off request (apps/web/src/app/app/approvals/page.tsx:416) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134). Not held: a dated rota, and approved leave does not block bookings. Directing care is clinical and missing",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364), MD-HR-ROSTER-LEAVE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17395) and MD-HR-LEAVE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17333), todo. Referenced."
+  },
+  {
+   "duty": "22758",
+   "status": "missing",
+   "product": "advising and assisting another surgeon is conferring and operating; an invoice for the fee is kept around the act and is no part of it",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "22759",
+   "status": "partial",
+   "product": "the sending and following up. The other practitioner is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), with types that include Referral Source (packages/shared/src/contact-relationship.ts:11); the follow-up is a dated contact task (apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the referral itself, with who it went to, the date, consent to share and whether the appointment was kept: consent types cover marketing, messages and call recording (packages/db/prisma/schema.prisma:11502). Deciding to refer and the clinical reason are clinical and missing",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION part (3) (referrals in and out); planned S3-E7-CONSENT-LEDGER-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:5302) and MD-PARTY-ROLES-DESIGN (docs/reconstruction/PROGRAMME-PLAN-001.json:16716), todo. Referenced."
+  },
+  {
+   "duty": "L-9380",
+   "status": "missing",
+   "product": "moving tissue to rebuild a body part is major surgery, a physical clinical act; a booking or calendar event around it does no part of it",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "L-17090",
+   "status": "missing",
+   "product": "operating on the skin is a physical clinical act. The fee can be quoted (rated under L-7738), which is not the operation",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "L-17083",
+   "status": "missing",
+   "product": "judging whether a person is suitable is a clinical judgement. The consultation is a booking around it. Photographs of the patient taken for the assessment are medical documents, kept out by ruling (author judgement); the only file choosers on the contact screens are the contact import (apps/web/src/components/contacts/contact-import.tsx:673) and the card scan (apps/web/src/components/contacts/contact-scan-button.tsx:155)",
+   "followUp": "Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "L-17088",
+   "status": "missing",
+   "product": "laser or abrasion treatment is a physical clinical act. Each session is a booking around it; settings and skin response are clinical",
+   "followUp": "A course booked as a series: L050 draft FU-ATLAS-REPEAT-BOOKING; sessions paid in advance: L003 draft FU-ATLAS-MEMBERSHIPS. Referenced. The session record: Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  },
+  {
+   "duty": "L-7738",
+   "status": "partial",
+   "product": "the cost estimate. It is a quote made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) with New Quote (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:1066) on the Quotes tab of Sales (apps/web/src/app/app/commerce/page.tsx:77; apps/web/src/lib/nav-config.ts:219), with priced lines and an expiry date (packages/db/prisma/schema.prisma:3578). It is emailed (apps/server/src/modules/commerce/commerce.controller.ts:1624), and the patient accepts it at a public link (apps/server/src/modules/commerce/commerce.controller.ts:1261), which records when (packages/db/prisma/schema.prisma:3585); it then converts to an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). Not held: alternatives to choose from in one quote; a split between the patient and an insurer, since a quote has one contact (packages/db/prisma/schema.prisma:3595). The treatment plan is clinical and missing. Whether the procedure may be named on a quote that leaves the business is open (OQ-ALB-01, docs/reconstruction/WORK-LEDGER.json:9545), so lines are named neutrally until ruled",
+   "followUp": "L064 draft FU-ATLAS-QUOTE-OPTIONS; L002 draft FU-ATLAS-INSTALMENT-PLAN; planned MD-REV-SPLIT-BILLING-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:16992), todo. Referenced. The treatment plan: Not drafted, restricted by ruling: by owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395, docs/reconstruction/BUILD-MAP-001.md:1400), and KEYFLOWOS never becomes a second medical record (D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1401). The note rule is open owner question OQ-A2-03 (docs/reconstruction/WORK-LEDGER.json:9465)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "patients and referring doctors as contacts, and follow-up tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits, staff and hospital sessions (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplies and equipment (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock of supplies (apps/server/src/modules/marketplace/marketplace.controller.ts:191)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding requests, including Time Off (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting the nurse and receptionist (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Plastic surgeon (practice owner)",
+   "module": "ai",
+   "access": "none",
+   "why": "AI is off for healthcare businesses (D-381, docs/reconstruction/BUILD-MAP-001.md:1386); whether it may ever be on is open owner question OQ-A2-07 (docs/reconstruction/WORK-LEDGER.json:9497)"
+  },
+  {
+   "role": "Practice nurse (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "follow-up visits; the Staff role gives this (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Practice nurse (member)",
+   "module": "crm",
+   "access": "read",
+   "why": "contact details; the Staff role gives this (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Practice nurse (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "the Staff role has none (apps/server/src/core/authority/module-vocabulary.ts:114)"
+  },
+  {
+   "role": "Receptionist (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "booking visits; the Front desk choice gives this (apps/web/src/app/app/settings/team/page.tsx:25; apps/web/src/app/app/settings/team/page.tsx:28)"
+  },
+  {
+   "role": "Receptionist (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "adding patients (apps/server/src/modules/crm/crm.controller.ts:617); a grant above the Front desk choice, which gives read (apps/web/src/app/app/settings/team/page.tsx:28)"
+  },
+  {
+   "role": "Receptionist (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "preparing quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); a grant the Front desk choice does not give (apps/web/src/app/app/settings/team/page.tsx:28)"
+  }
+ ],
+ "roleAccessNote": "Roles are author judgement. The owner role holds these levels already; the table shows what the work needs.",
+ "approvals": [
+  {
+   "decision": "Whether to operate and which procedure",
+   "approverRole": "Plastic surgeon",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW, by ruling; recorded in the clinical record"
+  },
+  {
+   "decision": "Send a quote, or change an agreed fee",
+   "approverRole": "Plastic surgeon (practice owner)",
+   "moneyLimit": null,
+   "product": "no approval step was looked for on quotes; whoever holds revenue write can send one (apps/server/src/modules/commerce/commerce.controller.ts:1624)"
+  },
+  {
+   "decision": "Buy supplies or equipment",
+   "approverRole": "Plastic surgeon (practice owner)",
+   "moneyLimit": null,
+   "product": "a Purchase Order request (apps/web/src/app/app/approvals/page.tsx:415) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Events raised by quotes and bookings were not traced for this dossier.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration or licensing of plastic surgeons in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (22753, 22749, 22759, L-7738); 12 missing. Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; clinical, physical and judging acts are missing. The 11 anchored rows have the same status as in the certified 29-1242.00 (L258c1); L-9380 as 29-1022.00 (L149c2), L-17090 and L-17088 as 29-1213.00 (L119c2) and L-7738 as 29-1023.00 (L116c2). L-17083 has no precedent: that dossier does not rate it. No new follow-up is drafted.",
+ "timing": {
+  "builtUtc": "2026-12-29T00:10:16Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
