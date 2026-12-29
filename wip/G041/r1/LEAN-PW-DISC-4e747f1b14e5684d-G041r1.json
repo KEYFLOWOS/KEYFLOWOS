@@ -1,0 +1,570 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G041r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G041",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-4e747f1b14e5684d",
+ "title": "Order fulfilment coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-4e747f1b14e5684d",
+  "title": "Order fulfilment coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:823 (canonicalCandidate 43-5071.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-5071.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "69.6",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1108"
+ },
+ "derivedFrom": "New dossier. 43-5071.00 is certified in depth only (two-key admission ledgers/CL-ADMIT-20261212-A013-r1.json, payload CL-ONET-20261209-D116-r7.json); that payload carries no product ratings, so the nine anchor rows have no certified rating to match. Label-specific rows were compared by script with the certified 43-4151.00 (L013) and 13-1199.06 (L021c2). The anchor rows were read against 43-5011.00 (L195c3), 13-1081.00 (L074c3) and Festival logistics coordinator (G020r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:681. The 11 tasks of 43-5071.00 are task_statements.csv:13129-13139. No O*NET job title is Order Fulfillment Coordinator or Fulfillment Coordinator. Near titles: \"Order Fulfillment Specialist\" (43-5071.00, job_titles.csv:25504), \"Fulfillment Associate\" (43-5071.00, job_titles.csv:25483), \"Shipping Coordinator\" (43-5071.00, job_titles.csv:25526), \"Order Fulfillment Associate\" (43-4151.00, job_titles.csv:24705), \"Fulfillment Specialist\" (43-4151.00, job_titles.csv:24683), \"Fulfillment Clerk\" (43-4151.00, job_titles.csv:24682), \"Shipping Coordinator\" (43-4151.00, job_titles.csv:24718), \"Fulfillment Associate\" (13-1199.06, job_titles.csv:3514), \"Fulfillment Manager\" (11-3071.00, job_titles.csv:802), \"Shipping Coordinator\" (11-3071.00, job_titles.csv:842), \"Logistics Coordinator\" (13-1081.00, job_titles.csv:2912), \"Shipping Coordinator\" (43-5011.00, job_titles.csv:24967), \"Dispatch Coordinator\" (43-5032.00, job_titles.csv:25128), \"Fulfillment Supervisor\" (53-1043.00, job_titles.csv:50091), \"Fulfillment Associate\" (53-7065.00, job_titles.csv:53177).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public job profile page was tried once; the network settings did not allow it, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person in a small online or wholesale business who sees each order from paid to delivered. They check the order, make sure the goods are there, get it packed, arrange the courier or pickup, tell the customer, and sort out what goes wrong. Setting: a small seller in Trinidad and Tobago (author judgement). The level of this title is not settled: the queue refused it as an alias because it can mean a shipping and receiving clerk or a logistics coordinator, and the title alone does not establish the anchor. If the owner means the shipping and receiving clerk, the seven label-specific duties go, and receiving goods and moving them to departments (20278) come in. If the owner means the logistics coordinator, the closer code is 13-1081.00, and the work becomes carrier contracts, routes, cost and performance across many orders. 43-4151.00 Order Clerks also lists fulfilment titles and supplies six of the seven label-specific duties, so it is about as close as the anchor. In KEYFLOW the rows are rated for a business new to v1, where an order is an invoice. Store orders are offered only to a business that already took one (packages/shared/src/v1-modules.ts:357; D-263, docs/reconstruction/BUILD-MAP-001.md:1270); the rows say what such a business has in addition. Another queue label, E-commerce fulfilment coordinator (PW-DISC-706011408dfd2851, 13-1081.00), is close to a duplicate.",
+ "coreDuties": [
+  {
+   "id": "20276",
+   "duty": "Examine shipment contents and compare with records, such as manifests, invoices, or orders, to verify accuracy.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:13129",
+    "task_ratings.csv:114984"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "4742",
+   "duty": "Requisition and store shipping materials and supplies to maintain inventory of stock.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:13130",
+    "task_ratings.csv:114993"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "4737",
+   "duty": "Prepare documents, such as work orders, bills of lading, or shipping orders, to route materials.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:13131",
+    "task_ratings.csv:115002"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "20277",
+   "duty": "Pack, seal, label, or affix postage to prepare materials for shipping, using hand tools, power tools, or postage meter.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:13132",
+    "task_ratings.csv:115011"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "4739",
+   "duty": "Record shipment data, such as weight, charges, space availability, damages, or discrepancies, for reporting, accounting, or recordkeeping purposes.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:13133",
+    "task_ratings.csv:115020"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "4741",
+   "duty": "Confer or correspond with establishment representatives to rectify problems, such as damages, shortages, or nonconformance to specifications.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:13134",
+    "task_ratings.csv:115029"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "4740",
+   "duty": "Contact carrier representatives to make arrangements or to issue instructions for shipping and delivery of materials.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:13136",
+    "task_ratings.csv:115047"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "20279",
+   "duty": "Determine shipping methods, routes, or rates for materials to be shipped.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:13137",
+    "task_ratings.csv:115056"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "4744",
+   "duty": "Compute amounts, such as space available, shipping, storage, or demurrage charges, using computer or price list.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:13138",
+    "task_ratings.csv:115065"
+   ],
+   "anchor": "43-5071.00"
+  },
+  {
+   "id": "L-2675",
+   "duty": "Review orders for completeness according to reporting procedures and forward incomplete orders for further processing.",
+   "taskType": "Core",
+   "importance": 4.49,
+   "rows": [
+    "task_statements.csv:12867",
+    "task_ratings.csv:112626"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2675, statement copied exactly (task_statements.csv:12867; importance and type are that occupation's). For this title: reading each new order and holding it until it is complete is where this job starts; the anchor starts from goods on a dock"
+  },
+  {
+   "id": "L-2674",
+   "duty": "Check inventory records to determine availability of requested merchandise.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12872",
+    "task_ratings.csv:112671"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2674, statement copied exactly (task_statements.csv:12872; importance and type are that occupation's). For this title: the coordinator checks that the goods are there before promising a date"
+  },
+  {
+   "id": "L-2673",
+   "duty": "Direct specified departments or units to prepare and ship orders to designated locations.",
+   "taskType": "Supplemental",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:12880",
+    "task_ratings.csv:112743"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2673, statement copied exactly (task_statements.csv:12880; importance and type are that occupation's). For this title: the coordinator passes the order to whoever picks and packs and says where it goes"
+  },
+  {
+   "id": "L-2670",
+   "duty": "Inform customers by mail or telephone of order information, such as unit prices, shipping dates, and any anticipated delays.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:12875",
+    "task_ratings.csv:112698"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2670, statement copied exactly (task_statements.csv:12875; importance and type are that occupation's). For this title: the customer hears from the coordinator when the order ships or is late; the anchor has no customer contact"
+  },
+  {
+   "id": "L-2679",
+   "duty": "Confer with production, sales, shipping, warehouse, or common carrier personnel to expedite or trace shipments.",
+   "taskType": "Supplemental",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:12879",
+    "task_ratings.csv:112734"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2679, statement copied exactly (task_statements.csv:12879; importance and type are that occupation's). For this title: the coordinator follows a parcel until it is delivered"
+  },
+  {
+   "id": "L-2681",
+   "duty": "Adjust inventory records to reflect product movement.",
+   "taskType": "Supplemental",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:12881",
+    "task_ratings.csv:112752"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4151.00 Order Clerks, task 2681, statement copied exactly (task_statements.csv:12881; importance and type are that occupation's). For this title: stock comes down when an order leaves and goes up when one is returned"
+  },
+  {
+   "id": "L-15714",
+   "duty": "Cancel orders based on customer requests or inventory or delivery problems.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:1831",
+    "task_ratings.csv:15858"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1199.06 Online Merchants, task 15714, statement copied exactly (task_statements.csv:1831; importance and type are that occupation's). For this title: orders that cannot be sent, or that the customer no longer wants, are closed by the coordinator"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 9 of the 11 anchor tasks. Left out: 20278 (moving materials to departments, a dock and plant duty) and 19834 (environmental comparison of routes, a supplemental task a small seller is not expected to do). Label-specific: six tasks copied exactly from 43-4151.00 and one from 13-1199.06. They cover the order, the customer and the stock figure, which the anchor's dock work does not.",
+ "tools": [
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "Bill of lading software",
+   "row": "software_skills.csv:27768"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "FedEx Ship Manager",
+   "row": "software_skills.csv:27777"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "ShipWorks",
+   "row": "software_skills.csv:27806"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:27783"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27791"
+  },
+  {
+   "category": "Procurement software",
+   "example": "Order management software",
+   "row": "software_skills.csv:27424"
+  }
+ ],
+ "toolsNote": "Five of the software rows O*NET lists for 43-5071.00 and one from 43-4151.00. Scales, label printers and tape are not software. Which programs or couriers a Trinidad and Tobago seller uses was not checked.",
+ "records": [
+  {
+   "name": "Open orders list",
+   "fields": [
+    "order number and date",
+    "customer, phone and delivery address",
+    "items and quantities",
+    "paid or not",
+    "promised date",
+    "on hold and why",
+    "person packing"
+   ],
+   "basis": "tasks 2675, 2673; product: invoices; an orders list only for a business that already sold online"
+  },
+  {
+   "name": "Packing slip",
+   "fields": [
+    "order number",
+    "items and quantities, no prices",
+    "delivery name, address and phone",
+    "number of parcels",
+    "packed by and checked by"
+   ],
+   "basis": "tasks 4737, 20276, 20277; product: none"
+  },
+  {
+   "name": "Shipment log",
+   "fields": [
+    "order number",
+    "courier or pickup",
+    "tracking number",
+    "weight and parcels",
+    "charge",
+    "date sent",
+    "date delivered or collected"
+   ],
+   "basis": "tasks 4739, 4740, 2679; product: the charge as a bill; the rest is not held for an invoice sale"
+  },
+  {
+   "name": "Delivery rate list",
+   "fields": [
+    "area",
+    "courier",
+    "fee",
+    "days",
+    "free above"
+   ],
+   "basis": "tasks 20279, 4744; product: Shipping Zones on Your page"
+  },
+  {
+   "name": "Problem and return log",
+   "fields": [
+    "order number",
+    "late, short, damaged, wrong or not wanted",
+    "what the customer was told",
+    "replaced, refunded or cancelled",
+    "back in stock or written off",
+    "closed"
+   ],
+   "basis": "tasks 4741, 2670, 15714, 2681; product: notes and tasks on a contact, stock adjustments with a reason"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the new order and check the items, payment, address and phone",
+   "duty": "L-2675",
+   "decision": {
+    "question": "Is the order complete?",
+    "branches": [
+     "yes: go on",
+     "no: hold it and ask the customer"
+    ]
+   }
+  },
+  {
+   "step": "Check that the goods are in stock",
+   "duty": "L-2674",
+   "decision": {
+    "question": "Is everything there?",
+    "branches": [
+     "yes: send it to be packed",
+     "part of it: offer to send part now or wait",
+     "none: give a new date or cancel"
+    ]
+   }
+  },
+  {
+   "step": "Give the order to the packer with the address and date",
+   "duty": "L-2673"
+  },
+  {
+   "step": "Check the parcel against the order before it is closed",
+   "duty": "20276"
+  },
+  {
+   "step": "Choose courier, own driver or pickup, and work out the charge",
+   "duty": "20279"
+  },
+  {
+   "step": "Book the courier and hand over the parcel",
+   "duty": "4740"
+  },
+  {
+   "step": "Write down the tracking number, charge and date sent",
+   "duty": "4739"
+  },
+  {
+   "step": "Take the goods out of the stock figure",
+   "duty": "L-2681"
+  },
+  {
+   "step": "Tell the customer it is on the way or ready to collect",
+   "duty": "L-2670"
+  },
+  {
+   "step": "Follow it until it is delivered",
+   "duty": "L-2679",
+   "decision": {
+    "question": "Did it arrive complete and on time?",
+    "branches": [
+     "yes: close the order",
+     "late: trace it with the courier and tell the customer",
+     "short, damaged or refused: agree a replacement, return or refund with the owner"
+    ]
+   }
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on customs for overseas parcels, courier services, restricted goods, consumer returns and online selling were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20276",
+   "status": "missing",
+   "product": "looking into the parcel and comparing it with the order is done by hand. The invoice can be opened beside it, but it is not a check list: a search for packing slip, packing list, pick list and picking list in the web, server and package code found none, and delivery notes and goods receipts are hidden with Continental operations (packages/shared/src/v1-modules.ts:342)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (a packed-and-checked step). Referenced."
+  },
+  {
+   "duty": "4742",
+   "status": "partial",
+   "product": "keeping stock of boxes, labels and tape can be done on the Inventory page (apps/web/src/lib/nav-config.ts:223): a supply kept as a stock-tracked product has a quantity and a reorder level (packages/db/prisma/schema.prisma:5902), set and adjusted at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:191, apps/web/src/app/app/inventory/page.tsx:162; apps/server/src/modules/marketplace/marketplace.controller.ts:623, apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176). Not held: the requisition, because purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661); supplies used per parcel; and a supply is set up like a product for sale. Storing the supplies is physical",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L021 amendment (packing supplies used per shipment); purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "4737",
+   "status": "partial",
+   "product": "the invoice, one of the papers that goes with an order, is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) and can be printed; its notes (packages/db/prisma/schema.prisma:3645) can carry a delivery address or carrier typed by hand. It prints Bill to and prices (apps/web/src/app/app/commerce/invoices/[id]/components/invoice-document-pdf.tsx:123), so it is not a packing slip or shipping order. No bill of lading, packing slip or delivery note can be made: delivery notes are hidden (packages/shared/src/v1-modules.ts:342)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; planned: H1-E3-DISPATCH-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1820, todo). Referenced."
+  },
+  {
+   "duty": "20277",
+   "status": "missing",
+   "product": "packing, sealing and labelling are physical, and no shipping label is printed by any v1 page found",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (a packed-and-checked step). Referenced."
+  },
+  {
+   "duty": "4739",
+   "status": "partial",
+   "product": "the charge part can be recorded: a courier's charge is a bill at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). A damaged item is a stock adjustment with a reason and a note at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646). Not held for an invoice sale: weight, number of parcels, carrier, tracking number, or a shortage against the order. Store orders are offered only to a business that already took one (packages/shared/src/v1-modules.ts:357; D-263, docs/reconstruction/BUILD-MAP-001.md:1270); such a business can also type a carrier and tracking number when it marks an order shipped (apps/server/src/modules/marketplace/marketplace.controller.ts:431; apps/web/src/app/app/store/components/fulfillment-panel.tsx:137; apps/web/src/app/app/store/components/fulfillment-panel.tsx:371)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (carrier and tracking); L008 draft FU-ATLAS-WEIGHT-RATE-CARD (weight). Referenced."
+  },
+  {
+   "duty": "4741",
+   "status": "missing",
+   "product": "settling a damage, a shortage or a wrong item with a supplier, a warehouse or a carrier is conferring and judging. Around it only: a note (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) or a dated task (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/components/contacts/contact-detail-info.tsx:237) on a contact at crm write can keep what was said. No claim record with items, amount, dates and result was found",
+   "followUp": "L005 draft FU-ATLAS-RETURN-RESTOCK; L004 draft FU-ATLAS-COMPLAINT-LOG. Referenced."
+  },
+  {
+   "duty": "4740",
+   "status": "missing",
+   "product": "booking a courier or driver and giving instructions happens by phone, message or the carrier's own site. No v1 page books a carrier or sends a pickup request. Around it only: the carrier can be kept as a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; planned: H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo) and H1-E3-DISPATCH-BOARD-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:2068, todo). Referenced."
+  },
+  {
+   "duty": "20279",
+   "status": "partial",
+   "product": "the rate part has a place: Shipping Zones on Your page (apps/web/src/lib/nav-config.ts:269) keeps, per area, a base fee, days and a carrier name (apps/server/src/modules/marketplace/marketplace.controller.ts:124; apps/web/src/app/app/store/components/shipping-zones-panel.tsx:84; apps/web/src/app/app/store/components/shipping-zones-panel.tsx:72; apps/web/src/app/app/store/components/shipping-zones-panel.tsx:73) at storefront write, for any business. It is a standing list, not a choice made for one order, and it is charged only by the store checkout (apps/server/src/modules/site/delegates/store-order-creation.delegate.ts:179), so a business that sells on invoices must copy the fee by hand. Choosing the method or route is judging and is missing",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; L008 draft FU-ATLAS-WEIGHT-RATE-CARD. Referenced."
+  },
+  {
+   "duty": "4744",
+   "status": "partial",
+   "product": "an invoice line can carry the delivery charge, and the invoice adds it up at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922). The charge itself is looked up or worked out by hand: nothing takes weight, size or distance into an invoice, and storage and demurrage are not computed",
+   "followUp": "L008 draft FU-ATLAS-WEIGHT-RATE-CARD. Referenced."
+  },
+  {
+   "duty": "L-2675",
+   "status": "partial",
+   "product": "for an invoice sale the server checks the lines (products of this business, whole units for stock-tracked goods: apps/server/src/modules/commerce/commerce.service.ts:822) and an order can wait as a draft quote or invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: an order with the status on hold, the missing detail and who has it. Store orders are offered only to a business that already took one (packages/shared/src/v1-modules.ts:357; D-263, docs/reconstruction/BUILD-MAP-001.md:1270); its orders list (apps/web/src/app/app/store/components/operations-mode.tsx:749; apps/web/src/app/app/commerce/page.tsx:650) shows name, email and items but not the delivery address or phone (apps/web/src/app/app/store/components/orders-panel.tsx:195), although the server sends both (apps/server/src/modules/site/store-order.service.ts:502; apps/server/src/modules/site/store-order.service.ts:324)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (order status with on hold). Referenced. New draft FU-ATLAS-STORE-ORDER-ADDRESS (followups-G041.json)."
+  },
+  {
+   "duty": "L-2674",
+   "status": "partial",
+   "product": "the Inventory page (apps/web/src/lib/nav-config.ts:223) shows quantity and reserved quantity per location (packages/db/prisma/schema.prisma:5900). The figure is right only if someone lowers it by hand after each invoice sale: no quote or invoice path was found that writes stock, and the invoice form shows no stock figure",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK (with its L013 amendment, stock shown on the quote line). Referenced."
+  },
+  {
+   "duty": "L-2673",
+   "status": "missing",
+   "product": "telling the store room or packer to prepare an order is directing people. No pick or pack instruction exists for an invoice sale, and the contact task page sends a title only, with no person (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "L-2670",
+   "status": "partial",
+   "product": "the customer can be told by an email from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), opened from the invoice (apps/web/src/app/app/commerce/invoices/invoices-panel.tsx:1337); the date or the delay is typed by hand, because an invoice has a due date for payment (packages/db/prisma/schema.prisma:3647) and no shipping or delivery date. Unit prices are on the invoice. Pickup address and hours can be saved on Your page (apps/server/src/modules/marketplace/marketplace.controller.ts:512; apps/web/src/app/app/store/components/delivery-config-panel.tsx:40; apps/web/src/app/app/store/components/delivery-config-panel.tsx:181), but no public page was found that shows them",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (promised date and delay notice). Referenced. New draft FU-ATLAS-PICKUP-DETAILS-SHOWN (followups-G041.json)."
+  },
+  {
+   "duty": "L-2679",
+   "status": "missing",
+   "product": "following up a late parcel with the carrier or the store room is conferring, and an invoice sale has no shipment, carrier or tracking record. Around it only: a note (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) or a dated task (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/components/contacts/contact-detail-info.tsx:237) on a contact at crm write",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L013 amendment (carrier and tracking). Referenced."
+  },
+  {
+   "duty": "L-2681",
+   "status": "covered",
+   "product": "a stock adjustment up or down, with a reason and a note, at storefront write from the Inventory page (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176); each change is kept as a movement (apps/server/src/modules/marketplace/marketplace.controller.ts:613). It is a separate step after every sale, and the reasons include Customer Return and Manual Adjustment (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:647; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649) but none for goods sold or sent. Automatic movement on a sale is L002 draft FU-ATLAS-INVOICE-STOCK",
+   "followUp": ""
+  },
+  {
+   "duty": "L-15714",
+   "status": "partial",
+   "product": "an invoice that is not paid can be voided at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:739; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:306; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:575); no reason is asked on that page, so cancellations cannot be counted by cause (customer, stock, delivery). A paid order needs a refund, which stays with the owner here. Stock is put back by a separate adjustment (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:647)",
+   "followUp": "L005 draft FU-ATLAS-RETURN-RESTOCK. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Order fulfilment coordinator (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoices, voiding an unpaid one and email to customers (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:739; apps/server/src/modules/commerce/commerce.controller.ts:1591); the Inventory page also sits in the Sales area (apps/web/src/lib/nav-config.ts:223). The same access can record payments and refunds, more than this job needs (apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Order fulfilment coordinator (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock and delivery rates (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:124); it also opens the products and settings of the store"
+  },
+  {
+   "role": "Order fulfilment coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "notes and dated tasks on customers and couriers (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only here (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Order fulfilment coordinator (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "couriers' charges as bills (apps/server/src/modules/expenses/bills.controller.ts:30); the same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Order fulfilment coordinator (member)",
+   "module": "operations",
+   "access": "none",
+   "why": "approval decisions stay with the owner or manager"
+  },
+  {
+   "role": "Order fulfilment coordinator (member)",
+   "module": "bookings",
+   "access": "none",
+   "why": "no counted row uses the calendar or bookings"
+  },
+  {
+   "role": "Owner or manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "refunds and price exceptions"
+  },
+  {
+   "role": "Owner or manager",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock write-offs and the delivery rates customers are charged"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial or covered row can be done with the coordinator's own access; the refund named in L-15714 is the owner's. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Refund or replace a paid order",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "the money step is at revenue write; no v1 page was found that ties it to the damaged or missing item"
+  },
+  {
+   "decision": "Write off damaged or lost stock",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "storefront write only (apps/server/src/modules/marketplace/marketplace.controller.ts:623); no approval is asked"
+  },
+  {
+   "decision": "Pay more than the usual courier charge for an urgent or late order",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Change the delivery rates customers are charged",
+   "approverRole": "Owner or manager",
+   "moneyLimit": null,
+   "product": "storefront write only (apps/server/src/modules/marketplace/marketplace.controller.ts:124); no approval is asked"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "invoice."
+ ],
+ "ownedEventsNote": "Shared with whoever raises invoices; ownership is author judgement. invoice.created is emitted when an invoice is made (apps/server/src/modules/commerce/commerce.service.ts:1214). Store order events exist only for a business that already took store orders (packages/shared/src/v1-modules.ts:357). No event for a parcel packed, sent or delivered from an invoice sale was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for this job in Trinidad and Tobago."
+ },
+ "productGapsNote": "1 covered; 9 partial (4742, 4737, 4739, 20279, 4744, L-2675, L-2674, L-2670, L-15714); 6 missing (20276, 20277, 4741, 4740, L-2673, L-2679). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The nine anchor rows have no certified 43-5071.00 rating to match (depth only). Same status as the nearest certified rows: 20276 missing as in Festival logistics coordinator; 4742 as 43-5011.00 task 8209; 4737 as 8192; 4739 and 4744 as 8194; 4740 as 8188; 4741 as 20275. Rows for the reviewer's eye. 20279: partial rests on the Shipping Zones list alone, which keeps a rate and a carrier but not the choice for an order; missing is arguable. 4741: Festival logistics coordinator rates a near task (21346) partial on notes and tasks; here the duty is conferring to settle a problem, so it follows 20275. 20276: 43-5011.00 task 8199 is partial because its text includes recording shortages; this text does not. L-2681 is covered as in L013, although nothing links the adjustment to the order. Seven label-specific rows have the same status as in their certified dossiers. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T11:39:53Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

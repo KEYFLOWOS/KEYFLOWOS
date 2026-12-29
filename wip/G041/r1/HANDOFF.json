@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G041-LEAN-AUTHOR",
+ "batch": "G041",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G041",
+ "model": "claude-opus-5-6",
+ "status": "IN_PROGRESS",
+ "payloads": [
+  {
+   "id": "PW-DISC-4e747f1b14e5684d",
+   "file": "LEAN-PW-DISC-4e747f1b14e5684d-G041r1.json",
+   "sha256": "cf9e2a28f6642810a1f774e8c048660dd0e955c244e5863f724718149de7ddf7",
+   "branchPath": "wip/G041/r1/LEAN-PW-DISC-4e747f1b14e5684d-G041r1.json",
+   "driveId": "1bV32a_5gsP2ciSUmlHp4M0yDGbcjyxhN",
+   "receiptSha256": "0167c75f8edce2c57bba61632b79c24a4ef99b9eb4bae8f8c05c5a586c10a09b",
+   "receiptFile": "wip/G041/r1/LEAN-PW-DISC-4e747f1b14e5684d-G041r1-receipt.json"
+  },
+  {
+   "id": "followups-G041",
+   "file": "followups-G041.json",
+   "sha256": "1d4595246c27da51b2c97eda9e55cae404af861e0194f24b15cf305312d953e7",
+   "branchPath": "wip/G041/r1/followups-G041.json",
+   "driveId": "1RlVyn-X7RIP496ljR514tBlaUxExis0-",
+   "receiptSha256": "ef057176c25cdc968272b32927eac9a5f707d614dac111e823644e54394104a8",
+   "receiptFile": "wip/G041/r1/followups-G041-receipt.json"
+  }
+ ],
+ "note": "Order fulfilment coordinator is finished (LEAN_OK, LANE_OK). Monitoring and evaluation specialist (PW-DISC-961511b4a1e39e51) is NOT written: Claude-r3 found it is the same job as Public sector monitoring and evaluation officer (G040), so it waits for the owner ruling on near duplicates. Please do not author it before that ruling."
+}
