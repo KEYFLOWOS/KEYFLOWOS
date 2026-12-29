@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG194-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG194",
+ "record": {
+  "file": "scope/ingest/IG194.json",
+  "sha256": "8292a1aedfb2a6eda2815c2e199f6c7f5d1711cdc75d335cc604e7f76ebb26e9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bb4d0225f840a6ce",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Street food vendor -> 41-9091.00 (narrower, NEEDS_DOSSIER). Agree. 'Street Vendor' is listed only under 41-9091.00; none of its 12 tasks names food, cooking or a permit, so NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-bbaa7a32c1f2ce92",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Gas distribution technician -> 49-9012.00 (narrower, NEEDS_DOSSIER). Agree. 'Gas Technician' is under 49-9012.00, whose tasks cover regulators, meters and leaks in valves, and one appliance code. None of its 32 tasks names mains or emergency calls, so NEEDS_DOSSIER is right. Checked line by line: 4 of 4 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:33:09Z"
+}
