@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG187-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG187",
+ "record": {
+  "file": "scope/ingest/IG187.json",
+  "sha256": "9a2f6dfb6ebca92dd7f40d71ee05335625a53d489071713b2d702308df5fe006",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-b74d288b47303609",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Disaster preparedness officer -> 11-9161.00 (exact, ALIAS). DISAGREE on the method. The code 11-9161.00 is right, but the label is an officer mapped to a directors' occupation. LC-D69 / LC-D70b refused exactly this case: Emergency management officer, anchored on the same code 11-9161.00, is NEEDS_DOSSIER in scope/CL-GLOBAL-TITLES-D69-r5.json for LEVEL_UP ('title is a coordinator/officer/assistant-level role mapped to a manager/director anchor (level mismatch)'). An ALIAS here gives two sister labels on one code opposite methods, and the evidence does not mention the precedent. This ingest itself gives Disaster relief coordinator (IG247) on the same code NEEDS_DOSSIER. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b79ddd40d8322bd0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Labour relations officer -> 13-1075.00 (exact, ALIAS). Agree. 'Labor Relations Specialist' is the title of 13-1075.00 itself, a specialist-level code, so the LC-D69 LEVEL_UP pattern does not apply. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "defect",
+   "text": "Disaster preparedness officer is ALIAS on 11-9161.00 Emergency Management Directors, against the LEVEL_UP rule that LC-D69 applied to Emergency management officer on the same code (NEEDS_DOSSIER in the owner-confirmed queue CL-GLOBAL-TITLES-D69-r5.json).",
+   "fix": "Keep onetCode 11-9161.00; set proposedMethod NEEDS_DOSSIER with aliasRefused naming LEVEL_UP, the Emergency management officer precedent, and the officer-level duties to be kept apart from the director's. semanticRelation narrower fits better than exact. If the author holds that the listed title 'Civil Preparedness Officer' (job_titles.csv:1796) outweighs LEVEL_UP, that would change an LC-D70b rule and is the owner's call."
+  },
+  {
+   "severity": "note",
+   "text": "Labour relations officer is agreed as recorded; the repair needs to touch only the other label.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:22:36Z"
+}
