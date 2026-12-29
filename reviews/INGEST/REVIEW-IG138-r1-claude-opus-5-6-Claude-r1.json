@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG138-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG138",
+ "record": {
+  "file": "scope/ingest/IG138.json",
+  "sha256": "f59ebb4bd8b528ffb02f17d23d71e60178b3704b306cd06bb8dde18daa288a93",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-8d2bd6a40f92d072",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Software configuration manager -> 15-1211.00 (narrower, NEEDS_DOSSIER). Agree. 'Configuration Manager' is listed only under 15-1211.00, and none of its 22 tasks names versions, baselines or releases, so NEEDS_DOSSIER with that anchor is right. Rejecting 15-1252.00 is honest. Checked line by line: 1 of 1 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-8ee7a84ccc83df09",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Quality management auditor -> 13-1041.00 (related, NEEDS_DOSSIER). Agree. No O*NET title is this job word for word. Task 21461 verifies that procedures are documented and implemented but against law and firm policy, so related and NEEDS_DOSSIER follow. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Quality management auditor: 'Quality Auditor' is also listed under 19-4099.01 Quality Control Analysts, not only under 51-9061.00 as the evidence reads. Both test products rather than audit a management system, so the anchor and method stand.",
+   "fix": "None in the record; the dossier author may read 19-4099.01."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
