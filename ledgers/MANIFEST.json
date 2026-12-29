@@ -4733,6 +4733,31 @@
    "file": "CL-GALIAS-20261229-A885-r1.json",
    "sha256": "3c14aa8f57a27a7e478690df0f251e4db7c8be70eb73e42764685119cb4f29a4",
    "driveId": "1NjN499QszL7L9alaocq6WahrmtGrFUTE"
+  },
+  {
+   "file": "CL-LEAN-20261229-A886-r1.json",
+   "sha256": "13c061c6a50a1fdea7115e07b496feb2aeb6174e9689be775674bbbc4e293047",
+   "driveId": "11uq3QjNvYg5oAthWifIYlG-I2xWnWvt2"
+  },
+  {
+   "file": "CL-LEAN-20261229-A887-r1.json",
+   "sha256": "1f7ac876555855f94cf8232a1a59db0609859d6bef5cabca173ae1894f6c1871",
+   "driveId": "1z2T1_KOJnpwtgC1TNa5MccNkggYwJMiz"
+  },
+  {
+   "file": "CL-LEAN-20261229-A888-r1.json",
+   "sha256": "38702ca3efe228dd85b4292577ad580e83925e8fd92ce2989383e38ff1be68fa",
+   "driveId": "1O8iZXnmKfjGidQHpx8LChVUywnviqYrB"
+  },
+  {
+   "file": "CL-LEAN-20261229-A889-r1.json",
+   "sha256": "d99192bbf8629df16d439ad75bfc9ea62238282f5d9ae96008531b78353b6e7a",
+   "driveId": "1Q0oWQ0Bsc6w5CYG3bDQXLPMyLGn3ie6A"
+  },
+  {
+   "file": "CL-LEAN-20261229-A890-r1.json",
+   "sha256": "f348e82ff6004c4909ea6ffb896894d992c296d8479866d732e62e505bc2c072",
+   "driveId": "1TLchLmbVGKd3xxIiJ-4pkIe6k0grqa6x"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
