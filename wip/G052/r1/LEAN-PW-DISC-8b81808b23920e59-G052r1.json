@@ -1,0 +1,467 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G052r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G052",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8b81808b23920e59",
+ "title": "Education quality assurance officer",
+ "globalLabel": {
+  "id": "PW-DISC-8b81808b23920e59",
+  "title": "Education quality assurance officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3497 (canonicalCandidate 13-1041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1041.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "62.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1399"
+ },
+ "derivedFrom": "New dossier. The anchor 13-1041.00 is certified by depth (batch CL-ONET-20261209-D106-r8, sha256 049070d4..., ledger AG-ADMIT-20261210-A009-r2.json), which carries no covered, partial or missing status, so there is no anchor rating to agree with. Rows L-22445, L-22446, L-22438 and L-22451 were compared by script with the certified 25-9031.00 (L252, ledger CL-LEAN-20261217-A280-r1), and the anchor rows by meaning with the certified 11-9033.00 (L068c4, ledger CL-LEAN-20261217-A308-r1), 13-1041.01 (L186c1, ledger CL-LEAN-20261216-A247-r1) and 13-1041.04 (L172c2, ledger CL-LEAN-20261217-A296-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:67. The 16 tasks of 13-1041.00 are task_statements.csv:1309-1324; O*NET gives tasks 21458 to 21461 no task type and no importance rating. O*NET has no title spelled Education Quality Assurance Officer or Quality Assurance Officer. Near titles: \"School Supervisor\" (11-9039.00, job_titles.csv:1270), \"Education Supervisor\" (11-9039.00, job_titles.csv:1261), \"Education Supervisor\" (25-9031.00, job_titles.csv:13856), \"Accreditation Manager\" (11-9199.02, job_titles.csv:2082). 11-9039.00 is an All Other code with no task statements.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (prospects.ac.uk on quality assurance managers, wikipedia.org on school inspectors) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person on the staff of a small private college or training institute in Trinidad and Tobago who keeps its quality system: writes the rules, keeps the evidence, reviews courses, runs student surveys and gets the institute ready for its accrediting or awarding body (author judgement, UNVERIFIED). The same title is used inside an awarding body, where the officer checks the centres that teach its qualifications; that reading shares the duties but not the setting, and is not rated. The difference from Education inspector (PW-DISC-8385a4221d6d40ee, same batch): the inspector comes from outside, judges lessons and leaders during a visit, reports and leaves; this officer belongs to the institution, works on it all year and is judged with it. Checking samples of marked work is left to Assessment moderator (PW-DISC-a6790d9b14ec5592, wip/G009). The queue also holds Academic quality assurance officer (PW-DISC-e19d8ccc40154cdf, scope/ingest/IG290.json, anchor 11-9033.00), which reads as this job in a college and may be the same one, and Accreditation officer (PW-DISC-258f30f98b45d280, scope/ingest/IG079.json) and Education programme evaluator (PW-DISC-45beae6d3a96fb88, anchor 25-9031.00), which are close. Whether they stay separate is for the queue owner. Whether fee-charging colleges are in the v1 audience is an open owner question named in the L068 draft FU-ATLAS-STUDENT-RECORD; no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "21449",
+   "duty": "Prepare reports of activities, evaluations, recommendations, or decisions.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1312",
+    "task_ratings.csv:11223"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21460",
+   "duty": "Provide assistance to internal or external auditors in compliance reviews.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1323"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21461",
+   "duty": "Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1324"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21458",
+   "duty": "Identify compliance issues that require follow-up or investigation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1321"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21459",
+   "duty": "Keep informed regarding pending industry changes, trends, or best practices.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1322"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "L-18066",
+   "duty": "Write or update standard operating procedures, work instructions, or policies.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:1424",
+    "task_ratings.csv:12195"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.07 Regulatory Affairs Specialists, task 18066, statement copied exactly (task_statements.csv:1424; importance and type are that occupation's). For this title: writing the institute's own quality rules: how a course is approved, how teaching is reviewed, how marking is checked, how a complaint is handled. The anchor checks other people's rules; this officer writes and keeps the institute's"
+  },
+  {
+   "id": "L-22445",
+   "duty": "Develop master course documentation or manuals according to applicable accreditation, certification, or other requirements.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7414"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 22445, statement copied exactly (task_statements.csv:7414; importance and type are that occupation's). For this title: keeping the file that shows each course meets what the accrediting or awarding body asks for"
+  },
+  {
+   "id": "L-22446",
+   "duty": "Develop measurement tools to evaluate the effectiveness of instruction or training interventions.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7415"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 22446, statement copied exactly (task_statements.csv:7415; importance and type are that occupation's). For this title: making the student survey, the lesson review form and the course review form, and deciding what they measure"
+  },
+  {
+   "id": "L-22438",
+   "duty": "Analyze performance data to determine effectiveness of instructional systems, courses, or instructional materials.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7407"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 22438, statement copied exactly (task_statements.csv:7407; importance and type are that occupation's). For this title: comparing pass rates, dropouts and survey answers by course and term to see which course needs a review"
+  },
+  {
+   "id": "L-22451",
+   "duty": "Recommend changes to curricula or delivery methods, based on information such as instructional effectiveness data, current or future performance requirements, feasibility, and costs.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7420"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 22451, statement copied exactly (task_statements.csv:7420; importance and type are that occupation's). For this title: turning a course review into changes for the teaching team to make. The officer recommends; the head of department decides"
+  },
+  {
+   "id": "L-5246",
+   "duty": "Consult with government regulatory and licensing agencies to ensure the institution's conformance with applicable standards.",
+   "taskType": "Supplemental",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:707",
+    "task_ratings.csv:5796"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9033.00 Education Administrators, Postsecondary, task 5246, statement copied exactly (task_statements.csv:707; importance and type are that occupation's). For this title: being the institute's contact with the accrediting or awarding body: asking what it needs and agreeing how a condition will be met"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 5 of the anchor's 16 tasks. Left out: 21446, 21447, 21448, 21450, 21451, 21452, 21453, 21454, 21455, 21456 and 21457 (violators, licences, permits, fees, tests and appeals, which are a regulator's work and not this officer's). Label-specific: four tasks of 25-9031.00 and one each of 13-1041.07 and 11-9033.00. Watching lessons (6871 of 25-9031.00) is rated for Education inspector and left out here: the officer sets up the review of teaching and heads of department usually do the watching (author judgement).",
+ "tools": [
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3278"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3273"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:3276"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3275"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:3272"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:3268"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1041.00. The driver licence and traffic rows are left out. O*NET lists no survey or student record program under this code; which systems local institutes use was not checked.",
+ "records": [
+  {
+   "name": "Quality manual",
+   "fields": [
+    "procedure",
+    "owner",
+    "version",
+    "approved by and date",
+    "next review",
+    "staff who have read it"
+   ],
+   "basis": "tasks 18066, 21461; product: a generated document with a status and an approver (packages/db/prisma/schema.prisma:7063); no owner, review date or readers"
+  },
+  {
+   "name": "Course file",
+   "fields": [
+    "course and level",
+    "aims, units and assessments",
+    "requirement each part meets",
+    "approved on",
+    "next review"
+   ],
+   "basis": "task 22445; product: a generated document only"
+  },
+  {
+   "name": "Course review",
+   "fields": [
+    "course and term",
+    "pass and dropout rates",
+    "student survey results",
+    "teacher and outside comments",
+    "strengths and weaknesses",
+    "recommendations"
+   ],
+   "basis": "tasks 22438, 22451, 21449; product: the written report only"
+  },
+  {
+   "name": "Student survey",
+   "fields": [
+    "course and term",
+    "questions",
+    "answers without names",
+    "number who answered"
+   ],
+   "basis": "task 22446; product: none"
+  },
+  {
+   "name": "Action log",
+   "fields": [
+    "finding and where it came from",
+    "what will be done",
+    "owner",
+    "due date",
+    "proof it was done",
+    "closed on"
+   ],
+   "basis": "task 21458; product: none"
+  },
+  {
+   "name": "Accreditation evidence list",
+   "fields": [
+    "standard",
+    "evidence and where it is kept",
+    "gap",
+    "condition set by the body",
+    "due date",
+    "sent on"
+   ],
+   "basis": "tasks 21460, 5246; product: a drafted checklist only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Check what the accrediting or awarding body now asks for",
+   "duty": "21459"
+  },
+  {
+   "step": "Bring the institute's own procedures up to date",
+   "duty": "L-18066"
+  },
+  {
+   "step": "Prepare the student survey and the course review form for the term",
+   "duty": "L-22446"
+  },
+  {
+   "step": "Put results, dropouts and survey answers side by side by course",
+   "duty": "L-22438",
+   "decision": {
+    "question": "Does a course fall below the level the institute set?",
+    "branches": [
+     "no: include it in the yearly review",
+     "yes: start a course review now",
+     "too few answers to tell: ask the department and collect more"
+    ]
+   }
+  },
+  {
+   "step": "Write the review with recommendations",
+   "duty": "L-22451"
+  },
+  {
+   "step": "Record each weakness and chase the fix",
+   "duty": "21458",
+   "decision": {
+    "question": "Has the fix been made, with proof?",
+    "branches": [
+     "yes: close it",
+     "late: remind the owner of the fix and tell the principal",
+     "did not work: agree a different fix"
+    ]
+   }
+  },
+  {
+   "step": "Fill gaps in the course files and evidence before the visit",
+   "duty": "L-22445"
+  },
+  {
+   "step": "Look after the reviewers during the visit and answer their questions",
+   "duty": "21460"
+  },
+  {
+   "step": "Agree with the body how each condition will be met",
+   "duty": "L-5246"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The yearly cycle and the levels are set by each institute and its accrediting or awarding body.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a private institute must be registered or accredited, with whom, which standards and visits apply, how long evidence must be kept, and what the law says about using student data in reviews were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21449",
+   "status": "partial",
+   "product": "writing and keeping a review or self-evaluation report. The document generator (Settings > Business profile > Outputs: apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) drafts it with AI (apps/server/src/modules/documents/documents.service.ts:237) from a title and typed notes. It needs settings read to open and operations write to use (apps/server/src/modules/documents/documents.controller.ts:21). Its text can then be corrected by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:942; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The nearest type is the Annual Review Report (apps/server/src/modules/documents/document-taxonomy.ts:235), which is about the business, here the institute, but its headings are not a course review's. Weighing the evidence is missing. Not held: the results and survey answers the report draws on, and a link to a course",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), counts per programme and term; MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo). Referenced."
+  },
+  {
+   "duty": "21460",
+   "status": "partial",
+   "product": "the papers for the visit only. An Audit Preparation Checklist and a Document Register (apps/server/src/modules/documents/document-taxonomy.ts:312; apps/server/src/modules/documents/document-taxonomy.ts:232) can be drafted and kept. The generator is the one described in row 21449 (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72), at operations write. Helping reviewers on the day is in person and missing. Not held: evidence filed under each standard, with the reviewer's questions and answers. The Evidence page is hidden in v1 (packages/shared/src/v1-modules.ts:588)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo). Evidence returns by release decision (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "21461",
+   "status": "partial",
+   "product": "the documented part only. The institute's own policies are listed on Settings > Business profile > Outputs with each one's state (apps/web/src/app/app/profile/components/documents-tab.tsx:586; apps/web/src/app/app/profile/components/documents-tab.tsx:291), marked Draft, In Review, Approved or Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:570), and flagged Impacted when a business profile field they rest on changes (apps/server/src/modules/identity/identity.service.ts:2625; apps/web/src/app/app/profile/components/documents-tab.tsx:376). That shows what is written and approved. Whether staff follow a policy is checked in person. Not held: who has read it, an owner and a review date shown to anyone",
+   "followUp": "MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Referenced."
+  },
+  {
+   "duty": "21458",
+   "status": "missing",
+   "product": "spotting that a course or practice falls short is judgement. No v1 page holds a finding with an owner, a due date and proof that it was fixed. A dated task needs a customer contact (apps/server/src/modules/crm/crm.controller.ts:1293), and Projects and tasks are hidden in v1 (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo); S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "21459",
+   "status": "missing",
+   "product": "following changes in standards and good practice is reading and learning. No v1 page keeps a list of the standards the institute must meet, with the date each was last checked",
+   "followUp": "L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS for the list; the reading is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-18066",
+   "status": "partial",
+   "product": "the written procedure. A Standard Operating Procedure or Compliance Policy (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:308) can be drafted, corrected, approved and kept with the generator described in row 21449 (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), at operations write. AI writes the first draft from typed notes, so the officer must supply the rule. Getting staff to follow it is missing. Not held: an owner, a review date and staff acknowledgement; the Operations hub is hidden in v1 (packages/shared/src/v1-modules.ts:552)",
+   "followUp": "MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Referenced."
+  },
+  {
+   "duty": "L-22445",
+   "status": "partial",
+   "product": "the course document itself. A course manual can be drafted as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) and kept with the generator described in row 21449 (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), at operations write. Knowing that it meets the outside body's requirements is judgement. Not held: a course record that joins its aims, units and assessments to each requirement",
+   "followUp": "the L252 amendment of L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience); L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+  },
+  {
+   "duty": "L-22446",
+   "status": "missing",
+   "product": "deciding what to ask and how to score it is design. No v1 page builds a survey or review form or collects its answers. A search of apps/web/src and the Prisma schema for inspection report, lesson observation, classroom, pupil, accredit, questionnaire, self-evaluation, quality assurance and corrective action finds nothing. A contact custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/settings/custom-fields/page.tsx:179) keeps one named answer per person, which the next term overwrites (packages/db/prisma/schema.prisma:2746)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "L-22438",
+   "status": "missing",
+   "product": "comparing courses by results, dropouts and survey answers is analysis, and no v1 page holds learners' results to analyse. A contact custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) keeps one current value for each person (packages/db/prisma/schema.prisma:2746), and KEYFLOW's own Learn courses are hidden in v1 (packages/shared/src/v1-modules.ts:772) and are not a school's",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), results per student and course. Referenced."
+  },
+  {
+   "duty": "L-22451",
+   "status": "missing",
+   "product": "recommending a change to a course is advice based on judgement. The review report in row 21449 can carry it, and is not counted again here. Not held: the recommendation, the department's answer and the date it was done",
+   "followUp": "MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo); the course changed: the L252 amendment of L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience). Referenced."
+  },
+  {
+   "duty": "L-5246",
+   "status": "missing",
+   "product": "talking to an outside body is conferring. Around it only: the body can be a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and a meeting can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). Not held: each condition the body set, when it is due and what was sent to meet it",
+   "followUp": "L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS; L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Education quality assurance officer",
+   "module": "operations",
+   "access": "write",
+   "why": "rows 21449, 21460, 21461, L-18066 and L-22445: the document generator (apps/server/src/modules/documents/documents.controller.ts:21). It also opens other operations work, such as deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134), more than the job needs; the Staff role gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Education quality assurance officer",
+   "module": "settings",
+   "access": "read",
+   "why": "the same rows: the documents sit behind the Settings door (apps/web/src/lib/nav-config.ts:279); the Staff role has none by default, so it is a per-member change (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Education quality assurance officer",
+   "module": "bookings",
+   "access": "write",
+   "why": "review meetings and visits as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Education quality assurance officer",
+   "module": "crm",
+   "access": "write",
+   "why": "notes on the accrediting body's contact (apps/server/src/modules/crm/crm.controller.ts:1056); no partial row rests on it. It also opens student contacts, so read is enough if notes are kept elsewhere"
+  },
+  {
+   "role": "Education quality assurance officer",
+   "module": "revenue",
+   "access": "none",
+   "why": "no duty here needs the institute's money; author judgement"
+  },
+  {
+   "role": "Education quality assurance officer",
+   "module": "ai",
+   "access": "none",
+   "why": "no duty here needs KEY; the generator is opened by operations write, not by this module; author judgement"
+  },
+  {
+   "role": "Principal or director of the institute",
+   "module": "operations",
+   "access": "write",
+   "why": "approving a procedure or report (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Principal or director of the institute",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings door to the documents (apps/web/src/lib/nav-config.ts:279)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. The pages that list and open documents call routes with a membership check and no module scope of their own (apps/server/src/modules/documents/documents.controller.ts:55; read, not run), so any member may be able to read a report kept there.",
+ "approvals": [
+  {
+   "decision": "Approve a new or changed quality procedure",
+   "approverRole": "Principal or director of the institute",
+   "moneyLimit": null,
+   "product": "a document can be marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523); any member with operations write can do it, the author included"
+  },
+  {
+   "decision": "Change, pause or stop a course after a review",
+   "approverRole": "Principal or director of the institute",
+   "moneyLimit": null,
+   "product": "none: no course review is held"
+  },
+  {
+   "decision": "Send the self-evaluation and evidence to the outside body",
+   "approverRole": "Principal or director of the institute",
+   "moneyLimit": null,
+   "product": "the report can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575); the document's own email goes only to the member (apps/web/src/app/app/documents/[instanceId]/page.tsx:359)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for a course review, a finding or an accreditation visit.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications or registration for education quality assurance staff in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (21449, 21460, 21461, L-18066, L-22445); 6 missing (21458, 21459, L-22446, L-22438, L-22451, L-5246). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The anchor 13-1041.00 is certified by depth (batch CL-ONET-20261209-D106-r8, sha256 049070d4..., ledger AG-ADMIT-20261210-A009-r2.json), which carries no covered, partial or missing status, so there is no anchor rating to agree with. By meaning: 21449 agrees with 12890 (reports, partial) in the certified 13-1041.04 (L172c2, ledger CL-LEAN-20261217-A296-r1), and in status with 21042 of 11-9033.00 (L068c4, ledger CL-LEAN-20261217-A308-r1), which counts money reports instead; 21460 agrees with row 5237 there (partial, in part on the same audit and register documents); 21458 and 21459 agree with rows 10834 and 10840 (missing) in 13-1041.01 (L186c1, ledger CL-LEAN-20261216-A247-r1). 21461 is partial here and missing for Education inspector, because here the policies are the business's own and are kept in KEYFLOW. L-22445, L-22446, L-22438 and L-22451 match 25-9031.00 (L252, ledger CL-LEAN-20261217-A280-r1). Task 5246 is not rated in the certified 11-9033.00, and 13-1041.07 is certified by depth with no status; L-18066 agrees by meaning with 5240 (policies and procedures, partial) in 11-9033.00. Five rows rest on one page, the document generator; each counts only the writing or keeping of its own paper. No new follow-up is drafted: findings and fixes are held by the plan items named in the rows, and the rest by existing drafts. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T14:58:47Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

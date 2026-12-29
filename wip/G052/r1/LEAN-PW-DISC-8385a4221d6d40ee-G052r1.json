@@ -1,0 +1,426 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G052r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G052",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8385a4221d6d40ee",
+ "title": "Education inspector",
+ "globalLabel": {
+  "id": "PW-DISC-8385a4221d6d40ee",
+  "title": "Education inspector",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3242 (canonicalCandidate 13-1041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1041.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "62.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1371"
+ },
+ "derivedFrom": "New dossier. The anchor 13-1041.00 is certified by depth (batch CL-ONET-20261209-D106-r8, sha256 049070d4..., ledger AG-ADMIT-20261210-A009-r2.json), which carries no covered, partial or missing status, so there is no anchor rating to agree with. Rows L-6871 and L-22438 were compared by script with the certified 25-9031.00 (L252, ledger CL-LEAN-20261217-A280-r1), and the anchor rows by meaning with the certified 13-1041.01 (L186c1, ledger CL-LEAN-20261216-A247-r1) and 13-1041.04 (L172c2, ledger CL-LEAN-20261217-A296-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:67. The 16 tasks of 13-1041.00 are task_statements.csv:1309-1324; O*NET gives tasks 21458 to 21461 no task type and no importance rating. O*NET has no title spelled Education Inspector or School Inspector. Near titles: \"School Supervisor\" (11-9039.00, job_titles.csv:1270), \"Education Supervisor\" (11-9039.00, job_titles.csv:1261), \"Education Supervisor\" (25-9031.00, job_titles.csv:13856), \"Accreditation Manager\" (11-9199.02, job_titles.csv:2082). 11-9039.00 is an All Other code with no task statements.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (prospects.ac.uk on quality assurance managers, wikipedia.org on school inspectors) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: someone from outside the school who visits it, watches lessons, talks to leaders, staff and pupils, judges the quality of teaching and leadership against a set standard, and writes a report (author judgement, UNVERIFIED). The inspector has no job in the school and does not run its quality system. That is the difference from Education quality assurance officer (PW-DISC-8b81808b23920e59, same batch), who works inside one institution, or for the body that awards its qualifications, keeps the quality rules and evidence all year and gets the place ready for visitors such as this one. The two may meet at the same visit, on opposite sides of the table. The queue also holds School inspector (PW-DISC-0e90395e0f4bd22a, scope/ingest/IG031.json, anchor 11-9032.00), which reads as the same job under another anchor; whether to keep both is for the queue owner. Many inspectors work for a ministry. Whether public bodies are in the v1 audience is an owner question held in L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), so KEYFLOW is rated here as the system of a small private inspection or school review firm, and no rating decides that question.",
+ "coreDuties": [
+  {
+   "id": "21449",
+   "duty": "Prepare reports of activities, evaluations, recommendations, or decisions.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1312",
+    "task_ratings.csv:11223"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21447",
+   "duty": "Evaluate applications, records, or documents to gather information about eligibility or liability issues.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1310",
+    "task_ratings.csv:11205"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21458",
+   "duty": "Identify compliance issues that require follow-up or investigation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1321"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21461",
+   "duty": "Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1324"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "L-6871",
+   "duty": "Observe work of teaching staff to evaluate performance and to recommend changes that could strengthen teaching skills.",
+   "taskType": "Core",
+   "importance": 4.51,
+   "rows": [
+    "task_statements.csv:7393",
+    "task_ratings.csv:64800"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 6871, statement copied exactly (task_statements.csv:7393; importance and type are that occupation's). For this title: sitting in on lessons to judge how well pupils are taught. The anchor checks records and rules and never watches a lesson. O*NET writes the task for a coordinator helping teachers improve; the inspector judges the school and does not manage or coach its staff"
+  },
+  {
+   "id": "L-5222",
+   "duty": "Evaluate curricula, teaching methods, and programs to determine their effectiveness, efficiency, and use, and to ensure compliance with federal, state, and local regulations.",
+   "taskType": "Core",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:668",
+    "task_ratings.csv:5445"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9032.00 Education Administrators, Kindergarten through Secondary, task 5222, statement copied exactly (task_statements.csv:668; importance and type are that occupation's). For this title: judging whether what the school teaches, and how, is good enough across the whole school. The principal does this for a school they run; the inspector does it from outside"
+  },
+  {
+   "id": "L-22438",
+   "duty": "Analyze performance data to determine effectiveness of instructional systems, courses, or instructional materials.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7407"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 22438, statement copied exactly (task_statements.csv:7407; importance and type are that occupation's). For this title: reading exam results, progress and attendance before and during the visit, to decide what to look into"
+  },
+  {
+   "id": "L-8825",
+   "duty": "Analyze operations to evaluate performance of a company or its staff in meeting objectives or to determine areas of potential cost reduction, program improvement, or policy change.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:8",
+    "task_ratings.csv:63"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1011.00 Chief Executives, task 8825, statement copied exactly (task_statements.csv:8; importance and type are that occupation's). For this title: judging how well the principal and board run the school. O*NET has no task that names inspecting a school's leaders; this is the nearest, written for a chief executive looking at their own company, and the fit is author judgement"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 4 of the anchor's 16 tasks. Left out: 21448, 21451, 21452, 21453, 21454, 21455, 21456 and 21457 (licences, permits, fees, tests and appeals); 21446 and 21450 (warning violators and reporting breaches of law: this title judges quality; a worry about a child's safety is passed on, which is in the journey as author judgement); 21459 (keeping informed, not special to this title) and 21460 (helping auditors, the quality assurance officer's side of a visit). Label-specific: two tasks of 25-9031.00 and one each of 11-9032.00 and 11-1011.00. Task 5226 of 11-9032.00 is not used because it says nearly the same as 6871. O*NET has no task for telling the school the findings at the end of a visit; it is in the journey as author judgement.",
+ "tools": [
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3278"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3273"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3275"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:3276"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:3268"
+  },
+  {
+   "category": "Optical character reader OCR or scanning software",
+   "example": "Document scanning software",
+   "row": "software_skills.csv:3270"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1041.00. The driver licence and traffic rows are left out. O*NET lists no school inspection program; which systems inspectors use was not checked.",
+ "records": [
+  {
+   "name": "School profile",
+   "fields": [
+    "school name and type",
+    "ages taught and number on roll",
+    "principal and board",
+    "last inspection date and result",
+    "questions to look into"
+   ],
+   "basis": "tasks 21447, 22438; product: the school can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) with notes; no roll, results or past judgements"
+  },
+  {
+   "name": "Visit plan",
+   "fields": [
+    "dates",
+    "inspectors and what each covers",
+    "lessons to see",
+    "people to meet",
+    "papers asked for"
+   ],
+   "basis": "author judgement; product: a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with no school, team or list of lessons"
+  },
+  {
+   "name": "Lesson observation",
+   "fields": [
+    "class, subject and time",
+    "inspector",
+    "what was seen",
+    "what pupils learned",
+    "strengths and weaknesses",
+    "judgement"
+   ],
+   "basis": "task 6871; product: none"
+  },
+  {
+   "name": "Evidence and judgement record",
+   "fields": [
+    "part of the standard",
+    "evidence and where it came from",
+    "judgement or grade",
+    "who agreed it"
+   ],
+   "basis": "tasks 5222, 8825, 21461; product: none"
+  },
+  {
+   "name": "Inspection report",
+   "fields": [
+    "school and dates",
+    "judgement for each part",
+    "reasons",
+    "what the school must improve",
+    "factual corrections from the school",
+    "approved by and date"
+   ],
+   "basis": "task 21449; product: a generated document (packages/db/prisma/schema.prisma:7063), not linked to the school"
+  },
+  {
+   "name": "Follow-up list",
+   "fields": [
+    "finding",
+    "what must change",
+    "by when",
+    "checked on",
+    "result"
+   ],
+   "basis": "task 21458; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the school's papers, results and last report",
+   "duty": "21447"
+  },
+  {
+   "step": "Pick out what the results and attendance say needs a closer look",
+   "duty": "L-22438"
+  },
+  {
+   "step": "Watch lessons and note what pupils learn",
+   "duty": "L-6871"
+  },
+  {
+   "step": "Meet the principal, board, staff and pupils about how the school is run",
+   "duty": "L-8825"
+  },
+  {
+   "step": "Check that the school's policies are written, known and followed",
+   "duty": "21461",
+   "decision": {
+    "question": "Is there a worry about a child's safety?",
+    "branches": [
+     "no: carry on with the visit",
+     "yes: stop, tell the lead inspector at once and pass it on by the agreed route"
+    ]
+   }
+  },
+  {
+   "step": "Weigh the evidence with the team and agree each judgement",
+   "duty": "L-5222",
+   "decision": {
+    "question": "Does the evidence support the judgement?",
+    "branches": [
+     "yes: record it with the evidence",
+     "not enough: see more lessons or papers before leaving",
+     "inspectors disagree: the lead inspector decides and records why"
+    ]
+   }
+  },
+  {
+   "step": "Tell the school's leaders the findings, then write the report",
+   "duty": "21449"
+  },
+  {
+   "step": "Decide what must be followed up and when to return",
+   "duty": "21458",
+   "decision": {
+    "question": "How serious are the weaknesses?",
+    "branches": [
+     "minor: leave them with the school",
+     "serious: set a return visit and what must have changed",
+     "none: close the inspection"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The order, the standard and the grades depend on the body the inspector works for.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may inspect a public or private school, under what power, which standard is used, whether reports are published, how a school may challenge one, and what must be done about a child protection concern were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21449",
+   "status": "partial",
+   "product": "writing and keeping the report. The document generator (Settings > Business profile > Outputs: apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) drafts it with AI (apps/server/src/modules/documents/documents.service.ts:237) from a title and typed notes. It needs settings read to open and operations write to use (apps/server/src/modules/documents/documents.controller.ts:21). Its text can then be corrected by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:942; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no inspection report; the nearest is the Annual Review Report (apps/server/src/modules/documents/document-taxonomy.ts:235), meant for the firm's own year, so the headings must be rewritten. Reaching the judgement is missing. Not held: a link from the report to the school (packages/db/prisma/schema.prisma:7063), the evidence behind each judgement, and the school's reply. The document's own email goes to the member, not the school (apps/web/src/app/app/documents/[instanceId]/page.tsx:359)",
+   "followUp": "the L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST (an inspection of a client's premises with findings, follow-up and an issued report); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "21447",
+   "status": "missing",
+   "product": "reading the school's papers to see what to look into is examination. No v1 page was found that files a school's papers against its contact",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING for the papers; the reading is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21458",
+   "status": "missing",
+   "product": "deciding that a weakness is serious enough to follow up is judgement. Around it only: a dated reminder can be raised from the school's contact at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), with a title that does not name the finding. Not held: a finding with its owner, due date and result",
+   "followUp": "the L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST (an inspection of a client's premises with findings, follow-up and an issued report). For a firm's own audits the plan holds MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo). Referenced."
+  },
+  {
+   "duty": "21461",
+   "status": "missing",
+   "product": "the policies checked are the school's, not the inspection firm's. Checking that they exist, are followed and are known to staff is inspection, and no v1 page holds a school's policies beside a result for each",
+   "followUp": "the L170 amendment of L003 draft FU-ATLAS-ROUTINE-CHECKLIST (an inspection of a client's premises with findings, follow-up and an issued report). Referenced."
+  },
+  {
+   "duty": "L-6871",
+   "status": "missing",
+   "product": "watching a lesson and judging it is the inspector's own act. No v1 page keeps an observation per class with what was seen and the judgement. A search of apps/web/src and the Prisma schema for inspection report, lesson observation, classroom, pupil, accredit, questionnaire, self-evaluation, quality assurance and corrective action finds nothing. Around it only: the visit can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166)",
+   "followUp": "Not drafted: observation and judgement (rating rule). The observation kept against a course: the L252 amendment of L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience). Referenced."
+  },
+  {
+   "duty": "L-5222",
+   "status": "missing",
+   "product": "judging a school's curriculum and teaching is evaluation. No v1 page holds the standard, a grade for each part of it or the evidence for the grade. A search of apps/web/src and the Prisma schema for inspection report, lesson observation, classroom, pupil, accredit, questionnaire, self-evaluation, quality assurance and corrective action finds nothing",
+   "followUp": "Not drafted: evaluation (rating rule). The curriculum itself: the L252 amendment of L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience). Referenced."
+  },
+  {
+   "duty": "L-22438",
+   "status": "missing",
+   "product": "working out what a school's results say is analysis, and no v1 page holds learners' results to analyse. A contact custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) keeps one current value for each person (packages/db/prisma/schema.prisma:2746), and KEYFLOW's own Learn courses are hidden in v1 (packages/shared/src/v1-modules.ts:772) and are not a school's",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), results per student and course. Referenced."
+  },
+  {
+   "duty": "L-8825",
+   "status": "missing",
+   "product": "judging leaders is evaluation, from interviews, papers and what is seen in school. The Reports page shows the firm's own money, not how a school is run (apps/web/src/lib/nav-config.ts:250)",
+   "followUp": "Not drafted: evaluation (rating rule). Notes of interviews with the school: L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Education inspector",
+   "module": "operations",
+   "access": "write",
+   "why": "row 21449: drafting and correcting the report (apps/server/src/modules/documents/documents.controller.ts:21). It also opens other operations work, such as deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134), more than the job needs; the Staff role gives read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Education inspector",
+   "module": "settings",
+   "access": "read",
+   "why": "row 21449: the generator sits behind the Settings door (apps/web/src/lib/nav-config.ts:279); the Staff role has none by default, so it is a per-member change (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Education inspector",
+   "module": "bookings",
+   "access": "write",
+   "why": "visit dates as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Education inspector",
+   "module": "crm",
+   "access": "write",
+   "why": "each school as a contact, with notes and a dated reminder (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role"
+  },
+  {
+   "role": "Education inspector",
+   "module": "revenue",
+   "access": "none",
+   "why": "the firm's fees are the owner's work; author judgement"
+  },
+  {
+   "role": "Education inspector",
+   "module": "ai",
+   "access": "none",
+   "why": "notes may name teachers and pupils; author judgement. The generator is opened by operations write, not by this module"
+  },
+  {
+   "role": "Lead inspector or firm owner",
+   "module": "operations",
+   "access": "write",
+   "why": "approving the report (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Lead inspector or firm owner",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings door to the report (apps/web/src/lib/nav-config.ts:279)"
+  },
+  {
+   "role": "Lead inspector or firm owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes and invoices for a review (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. The pages that list and open documents call routes with a membership check and no module scope of their own (apps/server/src/modules/documents/documents.controller.ts:55; read, not run), so any member may be able to read a report kept there.",
+ "approvals": [
+  {
+   "decision": "Agree the final judgement on a school",
+   "approverRole": "Lead inspector or firm owner",
+   "moneyLimit": null,
+   "product": "none: no v1 page holds the judgement"
+  },
+  {
+   "decision": "Release the report",
+   "approverRole": "Lead inspector or firm owner",
+   "moneyLimit": null,
+   "product": "a document can be marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523); any member with operations write can do it, the author included"
+  },
+  {
+   "decision": "Change a report after the school challenges a fact",
+   "approverRole": "Lead inspector or firm owner",
+   "moneyLimit": null,
+   "product": "the text can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260); no challenge or reason is held"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for a school visit, a finding or a report.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on who may act as an education inspector in Trinidad and Tobago or whether teaching experience or registration is needed; no body is named."
+ },
+ "productGapsNote": "0 covered; 1 partial (21449); 7 missing (21447, 21458, 21461, L-6871, L-5222, L-22438, L-8825). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The anchor 13-1041.00 is certified by depth (batch CL-ONET-20261209-D106-r8, sha256 049070d4..., ledger AG-ADMIT-20261210-A009-r2.json), which carries no covered, partial or missing status, so there is no anchor rating to agree with. By meaning, 21449 agrees with report writing in the certified 13-1041.04 (L172c2, ledger CL-LEAN-20261217-A296-r1) row 12890 and 13-1041.01 (L186c1, ledger CL-LEAN-20261216-A247-r1) row 10833, both partial; 21447 with rows 12891 and 10830, and 21458 with row 10834, all missing. 21461 is missing here and partial for Education quality assurance officer, because there the policies are the business's own and are kept in KEYFLOW. L-6871 and L-22438 match 25-9031.00 (L252, ledger CL-LEAN-20261217-A280-r1). The certified 11-9032.00 (L073c5, ledger CL-LEAN-20261217-A310-r1) rates a similar task, 5226 (observing teaching methods), partial on a performance review form and a calendar event; L-6871 is missing here because those sit around the observation and do not do it, as 25-9031.00 later rated it. Task 5222 is not rated in the certified 11-9032.00, and 11-1011.00 is certified by depth with no status, so L-5222 and L-8825 have nothing to match. No new follow-up is drafted: the gaps are held by the drafts and plan items named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T14:58:47Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
