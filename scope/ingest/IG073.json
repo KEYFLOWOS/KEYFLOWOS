@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG073-INGEST",
  "ingestBatch": "IG073",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,10 +13,10 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG073",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:00:29Z",
+ "timestampUtc": "2026-12-29T01:34:17Z",
  "labels": [
   {
    "id": "PW-DISC-227cac71cfa10ade",
@@ -37,12 +37,21 @@
    "onetCode": "53-7064.00",
    "onetTitle": "Packers and Packagers, Hand",
    "semanticRelation": "narrower",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Warehouse Packager' (job_titles.csv:53154) under this code only. 'Warehouse Attendant' alone is 53-7062.00 (job_titles.csv:52462), but the word packaging settles which one this is. Tasks read: Task 3218 'Assemble, line, and pad cartons, crates, and containers, using hand tools' (task_statements.csv:18728); Task 3221 'Place or pour products or materials into containers, using hand tools and equipment, or fill containers from spouts or chutes' (task_statements.csv:18733); Task 3216 'Seal containers or materials, using glues, fasteners, nails, and hand tools' (task_statements.csv:18727); Task 3211 'Mark and label containers, container tags, or products, using marking tools' (task_statements.csv:18730); Task 3222 'Obtain, move, and sort products, materials, containers, and orders, using hand tools' (task_statements.csv:18729). Packing, sealing, labelling and moving goods are all stated, so the label has no duties of its own. Draft confirmed. Narrower: in a warehouse.",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Warehouse Packager' (job_titles.csv:53154) under this code only. 'Warehouse Attendant' alone is 53-7062.00 (job_titles.csv:52462), not this code. Tasks read: Task 3218 'Assemble, line, and pad cartons, crates, and containers, using hand tools' (task_statements.csv:18728); Task 3221 'Place or pour products or materials into containers, using hand tools and equipment, or fill containers from spouts or chutes' (task_statements.csv:18733); Task 3216 'Seal containers or materials, using glues, fasteners, nails, and hand tools' (task_statements.csv:18727); Task 3211 'Mark and label containers, container tags, or products, using marking tools' (task_statements.csv:18730); Task 3222 'Obtain, move, and sort products, materials, containers, and orders, using hand tools' (task_statements.csv:18729). Packing, sealing, labelling and moving goods are stated here, but the word packaging does not settle hand packing: machine packing is 'Packaging Operator' (job_titles.csv:45444) under 51-9111.00. Draft confirmed. Narrower: in a warehouse.",
    "candidate": {
     "draftCanonicalCandidate": "53-7064.00",
     "verdict": "CONFIRMED"
-   }
+   },
+   "aliasRefused": "Ambiguous: 'Warehouse Attendant' is an O*NET title of 53-7062.00 only and not of the anchor, the case LC-D69 refused (pattern HEAD_PHRASE). The dossier must settle whether the attendant packs by hand (53-7064.00), stores and moves packaging stock (53-7062.00) or tends packaging machines (51-9111.00, Task 3126)."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG073-r1-claude-opus-5-6-Claude-r3.json",
+  "findings": [
+   "Packaging warehouse attendant: checked in job_titles.csv; 'Warehouse Attendant' is row 52462, under 53-7062.00 only -> method changed to NEEDS_DOSSIER with aliasRefused; the sentence that packaging settles the code is removed; code 53-7064.00 and relation narrower kept"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG073",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
