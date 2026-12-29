@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG008-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG008",
+ "record": {
+  "file": "scope/ingest/IG008.json",
+  "sha256": "2f83d5a5f010b3075aa0ff5ad9b37e90276e786d89f995e577c1c65c34bf5463",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-038740ef981ab56f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Word for word under 25-3041.00 (also incumbent-reported); the only other code is the residual 25-3099.00. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-03cdb9fc6ade877a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Track Worker' and 'Track Laborer' are listed under 47-4061.00 and the hand-work tasks (13645, 13643, 13649) read as quoted. ALIAS is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "'Track Worker' is also listed under 53-7062.00 and the residual 51-9199.00, which the evidence does not say. The label's word 'Railway' settles it for 47-4061.00.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

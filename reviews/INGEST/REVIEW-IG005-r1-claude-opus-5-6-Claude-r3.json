@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG005-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG005",
+ "record": {
+  "file": "scope/ingest/IG005.json",
+  "sha256": "74afb6a4f26a8f66148d8bbd4a61731e7bbe9e940256494029171dc4d6c4d2c9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0280832f1ad42e5d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Recruiting Coordinator' is listed under 13-1071.00, 43-4161.00 and 27-2022.00 as cited. Level (specialist or assistant) is not settled by the title and no task of 13-1071.00 (26 read) names interview scheduling, so NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-029d6ed123ad1cd0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No external-examiner title in job_titles.csv. All 27 tasks of 11-9033.00 are about running the institution; the outside check of its awards is not among them. Related plus NEEDS_DOSSIER is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "External examiner: the person is usually a practising academic, so the postsecondary teacher codes are as near as 11-9033.00. No single teacher code fits every subject, so the anchor is acceptable.",
+   "fix": "The dossier should also read a postsecondary teacher code for the assessment duties."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

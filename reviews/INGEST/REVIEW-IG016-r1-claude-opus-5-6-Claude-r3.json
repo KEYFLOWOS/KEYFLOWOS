@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG016-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG016",
+ "record": {
+  "file": "scope/ingest/IG016.json",
+  "sha256": "269a1a2634d218434f68db6c0c8a9afb37b2fd64a287e9b221fbf4f45f8301d5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-073f07e8a28874a3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title; 43-4151.00 Order Clerks is rightly rejected. The 18 tasks of 41-1012.00 supervise sales staff and none covers distributing copies or counting returns. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0779d000f87ad568",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "'Elementary School Registrar' and 'Secondary School Registrar' are under 43-4199.00 only. That code is covered only as an LC-D66a alias and has no tasks, so NEEDS_REVIEW is right (owner answer LC-D73a: own dossier)."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

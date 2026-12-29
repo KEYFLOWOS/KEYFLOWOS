@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG015-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG015",
+ "record": {
+  "file": "scope/ingest/IG015.json",
+  "sha256": "00efe3ece7175608de65da7202ec1b2acc7524cebf8bc36d9a8af152df5aaf83",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-06f44577921c91ba",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word and incumbent-reported under both 47-2231.00 and 47-2152.04, so the title is wider than either code. Broader, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-07046199894f69b0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The 20 tasks of 23-1022.00 are the mediator's or arbitrator's own work; only Task 12995 is scheduling. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Solar installer: Task 17741 of 47-2231.00 names active solar systems with collectors and pumps, so the anchor is not purely photovoltaic. The incumbent-reported title under 47-2152.04 still makes the label broader.",
+   "fix": "The dossier should cite Task 17741."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

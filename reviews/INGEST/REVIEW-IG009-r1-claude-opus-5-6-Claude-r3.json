@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG009-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG009",
+ "record": {
+  "file": "scope/ingest/IG009.json",
+  "sha256": "c66ab843d1e30d1c09cb828d73bcb727cb8700bdecda9fc7fba69a56368e65ee",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-03fb94180aa0ff2c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The bare title 'Cook' is under seven codes as cited, so it is broader than 35-2014.00, and only NEEDS_DOSSIER is allowed. 35-2014.00 is a fair anchor for the food and hospitality sector."
+  },
+  {
+   "id": "PW-DISC-046fb2992a97b360",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "No tea title under a farmworker code ('Tea Taster', 'Tea Bag Packer' are factory work). Harvesting, pruning, weeding and spraying are Tasks 23374, 23399 and 23380, and the occupation description covers field crops. One crop, no own duties: ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

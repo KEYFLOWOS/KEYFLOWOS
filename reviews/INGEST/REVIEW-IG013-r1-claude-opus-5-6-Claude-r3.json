@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG013-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG013",
+ "record": {
+  "file": "scope/ingest/IG013.json",
+  "sha256": "3f96b9ca9a6a224f7a5b90b9dbf35eaaeec7a1499f1f26c6f14419dab319a7aa",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-05ec67ca6e5b3188",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Word for word and incumbent-reported under 27-3092.00; the one other code (43-9022.00 typists) does not record proceedings. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-065ab7b43306e2ed",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title; the nearest titles are spread over 21-1023.00, 29-2053.00 and 21-1093.00. Emotional support and noticing a crisis are not in the 19 tasks of 21-1093.00. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mental health support worker: 'Mental Health Worker (MHW)' is also incumbent-reported under 31-1133.00 Psychiatric Aides, which the evidence does not name. It adds to the ambiguity and does not change the result.",
+   "fix": "The dossier should compare 31-1133.00 too."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

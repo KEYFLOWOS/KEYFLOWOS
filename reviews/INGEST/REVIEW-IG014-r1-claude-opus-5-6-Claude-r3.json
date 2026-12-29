@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG014-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG014",
+ "record": {
+  "file": "scope/ingest/IG014.json",
+  "sha256": "54c47f636b6a2eb701e1bea295e9d09dd1d82f0f94593ddd48a641333f12895b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-06a4493d89206c5d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Title listed under 21-1091.00 and the residual 29-1299.00 only. None of the 16 tasks is one-to-one feeding assessment, so the alias is rightly refused."
+  },
+  {
+   "id": "PW-DISC-06d3656b9071a72b",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Listed only under two residual codes; 29-1229.00 has no tasks and is covered only as an LC-D66a alias, so NEEDS_REVIEW is the required method. The owner's answer (LC-D73a) already gives it a dossier."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

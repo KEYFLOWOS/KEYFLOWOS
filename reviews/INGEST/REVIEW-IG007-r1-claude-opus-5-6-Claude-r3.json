@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG007-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG007",
+ "record": {
+  "file": "scope/ingest/IG007.json",
+  "sha256": "415c6dccdc471f026f16915df70dc46e274facbc27ace38aa4c245d20c33b97e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-031028096ae3d0ca",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "No other code lists a public budget analyst; 'Program Budget Analyst' and 'Budget and Policy Analyst' are also 13-2031.00. Tasks 3397 and 3406 name appropriations and testimony to fund-granting authorities, so the public setting adds no duty: ALIAS."
+  },
+  {
+   "id": "PW-DISC-032107025015443b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No route-planner title in O*NET. The 12 tasks of 43-5032.00 schedule and dispatch day to day; none designs standing collection routes. Related with its own dossier is right, and rejecting 13-1081.00 Logisticians is honest."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

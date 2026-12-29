@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG004-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG004",
+ "record": {
+  "file": "scope/ingest/IG004.json",
+  "sha256": "f083567191a8775e713db57a5fe0fe2b79c66baa10b312b95ee5b438203f724e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-019ac0f3d184ca1e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Title read under 13-2061.00, 13-2099.04 and 33-3021.00; only 13-2099.04 is incumbent-reported, so it is the right anchor. Two other non-residual codes list it (the LC-D69 MULTI case) and none of the 23 tasks names sanctions or suspicious-transaction reporting, so no alias."
+  },
+  {
+   "id": "PW-DISC-021d22c2c857e8bf",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Research Historian' and 'Researcher' are listed under 19-3093.00; Tasks 3718, 3717, 3722 and 3727 read as quoted and cover archive research done for clients. Narrower, no duties of its own, lean-certified code: ALIAS stands."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

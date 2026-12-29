@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG010-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG010",
+ "record": {
+  "file": "scope/ingest/IG010.json",
+  "sha256": "bdf44e107878d82cf9af25642a0d8aca6ab385656e7d6b82b1b847504ee0be99",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-04cd3505fcef0f99",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Automation Technician' is spread over 17-3024.00, 17-3024.01 and 49-2094.00, and none of the 28 tasks of 17-3024.00 names conveyors or sorters. Narrower with NEEDS_DOSSIER is right."
+  },
+  {
+   "id": "PW-DISC-050c0f302098a117",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Career Guidance Counselor' is under 21-1012.00 only; same title in US spelling. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}

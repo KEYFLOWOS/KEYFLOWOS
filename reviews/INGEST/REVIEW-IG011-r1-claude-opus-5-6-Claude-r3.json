@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG011-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG011",
+ "record": {
+  "file": "scope/ingest/IG011.json",
+  "sha256": "d283e98d43c7f18cb65f0fbde444940f2fd58a10d2130374855e12cb8d16eb67",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-05803deb3247c47c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Both 'Biomedical Equipment ... Specialist' titles are under 49-9062.00 only, and preventive maintenance is Task 3065. ALIAS."
+  },
+  {
+   "id": "PW-DISC-05995d6b67ecdd8d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The description of 25-3021.00 excludes teaching for an occupational objective, which the label does not rule out, so a dossier is right."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Traditional craft instructor: the evidence calls 'Arts and Crafts Instructor' (25-1121.00) the nearest title, but 'Arts and Crafts Teacher' is listed under the anchor 25-3021.00 itself (and 25-2031.00). This supports the chosen code.",
+   "fix": "The dossier can cite it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:32:34Z"
+}
