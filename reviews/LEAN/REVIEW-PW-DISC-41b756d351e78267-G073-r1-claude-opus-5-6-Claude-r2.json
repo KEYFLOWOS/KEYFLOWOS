@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-41b756d351e78267-G073r1.json",
+  "sha256": "17cfd87598b9715dd118a08a3c620fccd032221b8d2821ef0769e03964bbb902"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as the certified 53-7062.04? Judged first, as the author asked. Close, but in my judgement no. Of that code's 14 tasks, about six are shared (metals, breaker, upkeep, loading, log, sorting). Testing and running down a charge, opening packs, draining and separating acid, sampling, packing damaged cells and dealing with a spill or a battery fire are not among them, so the title has duties of its own as LC-D69g asks. The queue refused the alias to 47-4041.00 for a sound reason (plant dismantling, not remediation). Nothing needs settling before recording.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The scope statement compares with the 14 tasks of 53-7062.04 only. It leaves out that the code's description also names identifying and removing hazardous substances and dismantling components (occupation_data.csv:989; the dismantling half is quoted in L-11559), and that task 17871, extracting chemicals from discarded appliances, is near the draining of acid. This makes that code closer than the statement says, but does not change my answer above.",
+   "fix": "Add both facts to the duplicate check if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 18 duty rows and 4 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 47-4041.00, 53-7062.04, 51-9012.00, 47-2221.00 and 49-2092.00 (sha256 as certified): all 17 rows they rate have the same status, and 11721 is not rated in 49-2092.00, as stated. The selection note accounts for all 19 anchor tasks. I repeated the search for hazardous, recycling, electrolyte, lithium and black mass, the server included: nothing found. The routes behind the partial rows have callers in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "11585 and L-17881 (partial, both on stock counts) tested against LC-D64 as the author asked. Both hold: each task is keeping a count, a stock quantity per store keeps that count, and each adjustment keeps its reason, note and date. The certified 53-7062.04 rests its own log row on stock as well. The rows say what is not held (a label, hazard and weight for each container; a line for each batch).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The rows say each change stays in the movement list. It stays in the data, but the page asks for the list without a limit and the server then returns the latest 100 only (apps/server/src/modules/marketplace/marketplace.controller.ts:613-619; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:129), so older changes cannot be read on the page. In a busy yard that is a real limit on the log; partial stands.",
+   "fix": "Name the limit of 100 in both rows if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Permits to take in, store, move or export used batteries, dust and acid rules and health checks are left UNVERIFIED with no law or body named; the remark on training is O*NET's own and is marked as about the United States.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T21:32:30Z"
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7e5f7a7de31efb35-G073r1.json",
+  "sha256": "96c7c095378b206338bdbdc76ca0a22fa42246482881161867492a1a8b4540e3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code or a queued title? No. 15-1244.00 supplies 7 of the 17 duties and the other ten come from six more codes; the instructional technology titles sit under 25-9031.00, whose tasks plan curriculum and judge teaching. E-learning content producer (queued) makes the lessons and does not run the system. Nothing needs settling before recording.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 17 duty rows and 5 tool rows to the pinned CSVs; 22453 has no row in task_ratings.csv, so a null importance is right; every path:line cite resolves on main 9b154444. I opened the certified 15-1244.00, 15-1242.00, 15-1232.00, 15-1211.00, 13-1151.00, 15-1299.01, 43-9021.00 and 25-9031.00 (sha256 as certified): 14 rows have the same status and the three that differ are the three the dossier names. The selection note accounts for all 20 anchor tasks. The routes behind the partial rows have callers in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-1305, L-1296 and L-11402 (missing; partial in CRM administrator, G069r1, which I reviewed) weighed as the author asked. The difference is right and has one reason: there the system is KEYFLOW itself, here it is a separate learning system, and a KEYFLOW page gives no one a role, a setting or an enrolment in it. My G069 review said those rows must be missing for another product. L-1305 and L-1296 then match the certified 15-1242.00 and 15-1232.00.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-14733 and L-98 (missing; partial in the certified 15-1299.01 and 13-1151.00) accepted for the same reason: the certified rows rest on the business's own public page and on sessions booked at a time, and neither holds a lesson, a quiz, an enrolment or a mark in an online course.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The statements on KEYFLOW's own Learn page were confirmed in code: hidden in v1, a catalogue limited to courses with no business (education.service.ts:19), no route to add a course, one progress row for each course and business (schema.prisma:5502). So it is right not to count it. Row 1333's remark is also confirmed: the request's own page sends only a comment, while the server requires a decision; Today sends one.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-14752 (partial) rests on an email the office sends, and the row and roleAccess both say so. That is consistent with other tasks to inform by email.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Rules on learners' data, keeping times, servers abroad and course approval are left UNVERIFIED with no law or body named, and whether public schools are in scope is left to the owner.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T21:32:30Z"
+}
