@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG340-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG340",
+ "record": {
+  "file": "scope/ingest/IG340.json",
+  "sha256": "f1142f3bae0f480f1df16be57d0920c5394ab8bf14c438641c89bf0bf17d8a27",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f87142f1f87db0f6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1212.00 opened: 2 quoted task(s) match task_statements.csv word for word and 0 cited job_titles.csv row(s) were read. The record says O*NET's digital titles are about marketing, media and evidence; it misses the identity and access management titles under 15-1299.05 and 13-1199.07 (job_titles.csv). The label is wider than access management, so 15-1212.00, related, with a dossier stands; the dossier should weigh 15-1299.05."
+  },
+  {
+   "id": "PW-DISC-f8c2bf1fa397ca49",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "29-2012.00 opened: 3 quoted task(s) match task_statements.csv word for word and 4 cited job_titles.csv row(s) were read. The bare title is spread over many codes; 29-2012.00 lists Medical Lab Assistant, which supports the anchor."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
