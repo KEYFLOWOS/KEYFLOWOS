@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-60ecc50303e7391a-G024r1.json",
+  "sha256": "b4b8615f702df0c8927d22e3b9b509ddb5f056d168fbbb6db05e4020b8975138"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The write guards of the calendar, documents, approvals, contact note and task, expense and Gmail routes give the scopes named. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. 0 covered, 3 partial (1330, L-19007, L-1291), 9 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Which reading: the title can mean running live models or running AI tools inside an ordinary business. The dossier takes the first because the queue anchors it on 15-1244.00, says the owner has to confirm it, and says what the other reading would change. That is a question for the owner and not a defect.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "sources.onet lists near titles in part. Machine Learning Engineer is also under 15-1221.00 (job_titles.csv:4457), and Artificial Intelligence Specialist is also under 15-1252.00 (4909) and 15-1299.00 (5207). No duty or status depends on it.",
+   "fix": "Add the three rows in a later revision."
+  },
+  {
+   "severity": "note",
+   "text": "KEY's own evaluation route was read (key-cortex-audit.controller.ts:170). It runs a built-in synthetic suite, needs ai write, and its comment states it has no caller in the web app. It takes no client model, so it is right not to count it. Searches for model monitoring and model drift give no line in apps/web/src or the Prisma schema. The only 'model registry' on main is a server test of approval database models and has nothing to do with this work.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-1291: contact-detail-info.tsx:314 is the button for a contact's second email address. The main address opens the inbox composer from contact-detail-header.tsx:235. The row stays partial either way. No data-protection or reporting duty in Trinidad and Tobago is stated as fact.",
+   "fix": "Cite contact-detail-header.tsx:235 for the main address."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:35:21Z"
+}

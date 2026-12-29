@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7a3bda0176155bc2-G024r1.json",
+  "sha256": "13d93497e05682c7b73a83aaf855aaef95c3c7e32be6e83942cf6d1cd1455b1c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The write guards of the calendar, documents, approvals, contact note and task, expense and Gmail routes give the scopes named. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. 0 covered, 5 partial (5322, L-14638, L-21754, L-21765, L-21762), 6 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Anchor 15-1212.00 is the queued one, and O*NET lists Red Team Member there (job_titles.csv:4423). Five of the eight label-specific duties come from 15-1299.04 Penetration Testers, and the dossier leaves the better anchor to the queue owner. Reading the penetration testing tasks for a model is an analogy, and each source note says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "KEY's own evaluation route was read (key-cortex-audit.controller.ts:170). It runs a built-in synthetic suite, needs ai write, and its comment states it has no caller in the web app. It takes no client model, so it is right not to count it. Searches for jailbreak and rubric give no line. 'Red-team' and 'adversarial' appear only in server test files about KEYFLOW's own safeguards, which a customer cannot use.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The warning that any signed-in member can open a generated report was checked: the two read routes carry the member and business guards and no module scope (documents.controller.ts:54-69). The email button sends to the member (documents.service.ts:795-822), and the Gmail message has no attachment field. These limits are stated plainly and matter for findings on harmful output.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess: operations write alone does not let a member decide an approval request. decideStep also requires the member to be the approver named on the current step, or the person it was delegated to, and refuses the requester (approval-request.service.ts:323-334).",
+   "fix": "Say 'requests that name the evaluator as approver'."
+  },
+  {
+   "severity": "note",
+   "text": "The dossier describes no testing method and gives no harmful example. No law on permission to test or on harmful material is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:35:21Z"
+}
