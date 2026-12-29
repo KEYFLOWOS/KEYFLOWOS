@@ -1,0 +1,492 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G066r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G066",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7ff8c6557a465df4",
+ "title": "Sports analyst",
+ "globalLabel": {
+  "id": "PW-DISC-7ff8c6557a465df4",
+  "title": "Sports analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3133 (canonicalCandidate 27-3023.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "27-3023.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "50.7",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1359"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 27-3023.00 (L192c1, ledger CL-LEAN-20261217-A308-r1), 27-3011.00 (L181c1, CL-LEAN-20261217-A297-r1), 27-2022.00 (L192c2, CL-LEAN-20261217-A297-r1) and 15-2041.00 (L468, CL-LEAN-20261221-A515-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:396. The 30 tasks of 27-3023.00 are task_statements.csv:7996-8025. Title search: O*NET lists \"Sports Analyst\" (27-3023.00, job_titles.csv:15341) and \"Sports Analyst\" (27-3011.00, job_titles.csv:15257), both as alternate titles, next to \"Sports Commentator\" (27-3023.00, job_titles.csv:15343), \"Sports Commentator\" (27-3011.00, job_titles.csv:15261) and \"Sports Writer\" (27-3023.00, job_titles.csv:15346). For the other reading the nearest listed title is \"Sports Statistician\" (15-2041.00, job_titles.csv:5618); Sports Data Analyst, Sports Performance Analyst, Performance Analyst, Pundit and Color Commentator are not listed.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on sports commentators and on outreach); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: the media analyst, a self-employed person in Trinidad and Tobago who studies matches and figures and explains them on radio, television, online and in writing, paid by stations, websites and sometimes clubs (author judgement, UNVERIFIED). Why this one: O*NET puts the exact title Sports Analyst under two broadcasting and news codes, one of them the queued anchor, and under no data code. THE OTHER JOB the title can mean is the performance data analyst inside a club or national team, who codes video and builds figures for the coach; its closest codes are 15-2041.00 Statisticians and 15-2051.00 Data Scientists, it reports to a coach and not to an audience, and it is not rated here. ALIAS QUESTION for the queue owner: because the exact title is listed under the certified anchor, the media reading could be read as an alias. The queue refused that because the title is ambiguous. What this dossier adds is the analysis itself, 6 duties about teams, players and figures that the anchor's 30 tasks do not name. How it differs from near labels: Radio presenter (PW-DISC-976af1cb807fb10a) is an alias of 27-3011.00 and hosts programmes; Sports scout (PW-DISC-652672a326e57f96) is an alias of 27-2022.00 and finds players for a club; Sports coach (PW-DISC-316ff451a2e101ec, scope/ingest/IG106.json) trains them; Sports referee (PW-DISC-1fe8804c63071637, IG067) and Sports umpire (PW-DISC-26f23ef9ddfcd444, IG081) rule on play; Sports event coordinator (PW-DISC-5a2291b634d0f376) is an alias of 13-1121.00; Data analyst (PW-DISC-22c009485a6d8f13, IG074) works on business data. None is the same job. An analyst employed by a public broadcaster is outside this reading (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)).",
+ "coreDuties": [
+  {
+   "id": "22630",
+   "duty": "Gather information and develop perspectives about news subjects through research, interviews, observation, and experience.",
+   "taskType": "Core",
+   "importance": 4.8,
+   "rows": [
+    "task_statements.csv:7997",
+    "task_ratings.csv:70038"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22628",
+   "duty": "Research a story's background information to provide complete and accurate information.",
+   "taskType": "Core",
+   "importance": 4.71,
+   "rows": [
+    "task_statements.csv:7998",
+    "task_ratings.csv:70047"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22626",
+   "duty": "Analyze and interpret news and information received from various sources to broadcast the information.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:8012",
+    "task_ratings.csv:70173"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22631",
+   "duty": "Select material most pertinent to presentation, and organize this material into appropriate formats.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:8002",
+    "task_ratings.csv:70083"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22629",
+   "duty": "Arrange interviews with people who can provide information about a story.",
+   "taskType": "Core",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:7999",
+    "task_ratings.csv:70056"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22623",
+   "duty": "Write commentaries, columns, or scripts, using computers.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:8011",
+    "task_ratings.csv:70164"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22645",
+   "duty": "Present live or recorded commentary via broadcast media.",
+   "taskType": "Supplemental",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:8022",
+    "task_ratings.csv:70263"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "22649",
+   "duty": "Communicate with readers, viewers, advertisers, or the general public via mail, email, or telephone.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:8018",
+    "task_ratings.csv:70227"
+   ],
+   "anchor": "27-3023.00"
+  },
+  {
+   "id": "L-20114",
+   "duty": "Keep and review paper, computerized, and video records of athlete, team, and opposing team performance.",
+   "taskType": "Supplemental",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:7846",
+    "task_ratings.csv:68697"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2022.00 Coaches and Scouts, task 20114, statement copied exactly (task_statements.csv:7846; importance and type are that occupation's). For this title: the analyst's own file on each team and player: results, line-ups, figures and clips to look at again. A news reporter keeps notes for a story; the analyst keeps the same file all season."
+  },
+  {
+   "id": "L-8955",
+   "duty": "Identify relationships and trends in data, as well as any factors that could affect the results of research.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:2862",
+    "task_ratings.csv:24471"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8955, statement copied exactly (task_statements.csv:2862; importance and type are that occupation's). For this title: finding the pattern behind a result, such as where goals come from or which bowler troubles which batter, and saying when a few matches are too few to prove it."
+  },
+  {
+   "id": "L-1752",
+   "duty": "Evaluate athletes' skills and review performance records to determine their fitness and potential in a particular area of athletics.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:7831",
+    "task_ratings.csv:68562"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2022.00 Coaches and Scouts, task 1752, statement copied exactly (task_statements.csv:7831; importance and type are that occupation's). For this title: judging how good a player is and whether form will last. In O*NET this is the coach's task, done to pick and train athletes; the analyst does it to explain and to predict, and does not decide who plays."
+  },
+  {
+   "id": "L-8953",
+   "duty": "Report results of statistical analyses, including information in the form of graphs, charts, and tables.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:2858",
+    "task_ratings.csv:24435"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8953, statement copied exactly (task_statements.csv:2858; importance and type are that occupation's). For this title: the written match or season analysis, with tables and charts, for a station, a website or a club."
+  },
+  {
+   "id": "L-1753",
+   "duty": "Keep abreast of changing rules, techniques, technologies, and philosophies relevant to their sport.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:7833",
+    "task_ratings.csv:68580"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2022.00 Coaches and Scouts, task 1753, statement copied exactly (task_statements.csv:7833; importance and type are that occupation's). For this title: knowing law changes, tactics and new measures well enough to explain them to the audience."
+  },
+  {
+   "id": "L-3942",
+   "duty": "Provide commentary and conduct interviews during sporting events, parades, conventions, or other events.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:7986",
+    "task_ratings.csv:69939"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3011.00 Broadcast Announcers and Radio Disc Jockeys, task 3942, statement copied exactly (task_statements.csv:7986; importance and type are that occupation's). For this title: the analyst's seat at the match, next to the commentator who calls the play, and the short interviews before and after."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 27-3023.00: 8 of 30 tasks. Left out as the general news reporter's: 22634, 22637, 22642, 22625, 22627, 22636, 22633, 22641, 22643 and 22639 (reporting on any special field; the label duties say what that means for sport). Left out as camera work: 22646, 22644. Left out as the anchor's, the editor's or the station's: 22624, 22632, 22651, 22638, 22640, 22635. Left out as repeating a kept row: 22647 (interviews, L-3942), 22648 (ideas, 22626), 22650 and 22652 (blogs and columns, 22623). Label-specific: three tasks of 27-2022.00, two of 15-2041.00 and one of 27-3011.00, copied exactly. Not used: 1751 of 27-2022.00, because it analyses opponents to plan a game, which is the coach's or the club analyst's purpose. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Statistics databases",
+   "row": "software_skills.csv:21706"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:21689"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:21696"
+  },
+  {
+   "category": "Video creation and editing software",
+   "example": "Video editing software",
+   "row": "software_skills.csv:21708"
+  },
+  {
+   "category": "Video creation and editing software",
+   "example": "YouTube",
+   "row": "software_skills.csv:21712"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Performance database software",
+   "row": "software_skills.csv:21491"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Video analysis software",
+   "row": "software_skills.csv:21499"
+  }
+ ],
+ "toolsNote": "Five software rows of 27-3023.00 and two of 27-2022.00. Microphones, headsets and touch screens are not software. Which statistics services local analysts use, and what they cost, was not checked.",
+ "records": [
+  {
+   "name": "Match file",
+   "fields": [
+    "competition, date and ground",
+    "teams and line-ups",
+    "score and turning points",
+    "figures noted",
+    "clips to use, with their time"
+   ],
+   "basis": "task 20114; product: typed text in a dated note on a team's contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Player file",
+   "fields": [
+    "player and team",
+    "role",
+    "figures by match",
+    "form over the last matches",
+    "source of each figure"
+   ],
+   "basis": "tasks 20114, 1752; product: typed text only; no injury or health detail"
+  },
+  {
+   "name": "Programme notes",
+   "fields": [
+    "programme and time slot",
+    "points to make",
+    "clip or graphic for each",
+    "names to say correctly",
+    "what is fact and what is opinion"
+   ],
+   "basis": "tasks 22631, 22623; product: none"
+  },
+  {
+   "name": "Written analysis",
+   "fields": [
+    "client",
+    "match or season",
+    "question",
+    "findings",
+    "tables and charts",
+    "date sent"
+   ],
+   "basis": "task 8953; product: typed text on a contact or in an email (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "name": "Appearance and fee",
+   "fields": [
+    "station or client",
+    "programme, date and call time",
+    "fee agreed",
+    "what may be reused",
+    "invoice number"
+   ],
+   "basis": "author judgement; product: a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298), a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) and an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree the match, the programme and what the station wants",
+   "duty": "22649"
+  },
+  {
+   "step": "Look up line-ups, past meetings and records",
+   "duty": "22628"
+  },
+  {
+   "step": "Bring the team and player files up to date",
+   "duty": "L-20114"
+  },
+  {
+   "step": "Look for the pattern in the figures",
+   "duty": "L-8955",
+   "decision": {
+    "question": "Is there enough behind the pattern to say it on air?",
+    "branches": [
+     "yes: use it, with the figure",
+     "partly: say it is an opinion or an early sign",
+     "no: leave it out"
+    ]
+   }
+  },
+  {
+   "step": "Speak to a coach or player before the match",
+   "duty": "22629"
+  },
+  {
+   "step": "Choose the points and clips that fit the time",
+   "duty": "22631"
+  },
+  {
+   "step": "Write the notes or script",
+   "duty": "22623"
+  },
+  {
+   "step": "Give the analysis at the match or in the studio",
+   "duty": "L-3942",
+   "decision": {
+    "question": "Does the match go as expected?",
+    "branches": [
+     "yes: show why",
+     "no: drop the prepared point and explain what changed",
+     "a player is hurt: say only what has been officially announced"
+    ]
+   }
+  },
+  {
+   "step": "Write the analysis for the website or client and send it",
+   "duty": "L-8953"
+  },
+  {
+   "step": "Add the match to the files and correct anything said wrongly",
+   "duty": "L-20114"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who holds the rights to match pictures and figures, what an analyst may show or repeat, what may be said about a person on air, whether betting links or sponsors must be declared, press access to grounds, and tax on fees from abroad were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "22630",
+   "status": "missing",
+   "product": "watching, asking and forming a view are the analyst's own work. Around it only: what a coach or player said can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) on that person's contact",
+   "followUp": "Not drafted: research and judgement (rating rule). Notes kept by story: L132 draft FU-ATLAS-EDITORIAL-PLAN. Referenced."
+  },
+  {
+   "duty": "22628",
+   "status": "missing",
+   "product": "looking up past meetings, records and line-ups is research done in statistics sites and archives. No v1 page links to one",
+   "followUp": "Not drafted: research (rating rule)."
+  },
+  {
+   "duty": "22626",
+   "status": "missing",
+   "product": "analysis and judgement. A whole-word search of the app pages, web components, shared and schema code (tests left out) for match statistics, match report, player statistics, player rating, scoreboard, pundit, commentator, fixture list, athlete, league table and opposing team finds nothing",
+   "followUp": "Not drafted: analysis (rating rule)."
+  },
+  {
+   "duty": "22631",
+   "status": "missing",
+   "product": "choosing the three points and two clips that fit the time given is an editorial judgement. No v1 page holds a running order or a clip",
+   "followUp": "Not drafted: judgement (rating rule). What aired and in what order: L060 draft FU-ATLAS-BROADCAST-PROGRAMME-LOG (owner ruling first on stations). Referenced."
+  },
+  {
+   "duty": "22629",
+   "status": "partial",
+   "product": "the asking and the agreed time, which are what arranging produces. The person is a contact marked Media or tagged with the team (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:15; apps/web/src/components/contacts/contact-form.tsx:509). The request can be an email: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The agreed time is a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the guest on the event, their yes or no, and which programme the interview is for",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L132 draft FU-ATLAS-EDITORIAL-PLAN. Referenced."
+  },
+  {
+   "duty": "22623",
+   "status": "missing",
+   "product": "writing a script or a column is skilled writing done in a word processor or the outlet's own system. The document generator holds the business's own papers and has no column or script type",
+   "followUp": "Not drafted: writing (rating rule). Versions of a piece and the editor's yes: L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+  },
+  {
+   "duty": "22645",
+   "status": "missing",
+   "product": "speaking on air or on a recording is a skilled act. Around it only: a paid appearance can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469). The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72), so a programme after an evening match may not fit",
+   "followUp": "Not drafted: presenting (rating rule). Evening times: G063 draft FU-ATLAS-EVENING-BOOKING-TIMES. Referenced."
+  },
+  {
+   "duty": "22649",
+   "status": "partial",
+   "product": "the email part only. A viewer, reader or advertiser can be a contact, and an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: calls to a live programme, letters, and comments on social media, whose page is hidden in v1 (packages/shared/src/v1-modules.ts:756)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L088 draft FU-ATLAS-MEDIA-RELATIONS, part (3). Social returns by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-20114",
+   "status": "partial",
+   "product": "the keeping half, as text. The task is itself keeping a record, and if the analyst makes a contact for a team or club, each match can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) on it, listed by date. The figures of a player cannot be kept over time in a custom field, because it holds one value per person (packages/db/prisma/schema.prisma:2746). Reviewing is judgement, and video is not held. The fit is weak: most teams and players an analyst follows are not customers, so many would keep this in a spreadsheet instead. Not held: a match with its date, sides and score, and a figure per player per match that can be added up. A whole-word search of the app pages, web components, shared and schema code (tests left out) for match statistics, match report, player statistics, player rating, scoreboard, pundit, commentator, fixture list, athlete, league table and opposing team finds nothing",
+   "followUp": "L192 draft FU-ATLAS-SQUAD-FIXTURES, part (3), results per athlete and fixture. Video stays in its own software. Referenced."
+  },
+  {
+   "duty": "L-8955",
+   "status": "missing",
+   "product": "finding a trend is analysis, done in a spreadsheet or statistics program on data KEYFLOW does not hold",
+   "followUp": "Not drafted: analysis (rating rule)."
+  },
+  {
+   "duty": "L-1752",
+   "status": "missing",
+   "product": "judging a player is evaluation. An injury or a fitness result about a named athlete is health information and is not proposed for any record here",
+   "followUp": "Not drafted: evaluation (rating rule). Which data rule applies to sport: L187 draft FU-ATLAS-WELLNESS-DATA-TIER (owner question). Referenced."
+  },
+  {
+   "duty": "L-8953",
+   "status": "partial",
+   "product": "the written report only, which is what the task produces. Its text can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) on the contact of the station or club that ordered it, and it can be sent in the body of an email at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), with no file attached. Tables, charts and graphs are made elsewhere and are missing. Not held: a report with its own number, version and pictures",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-1753",
+   "status": "missing",
+   "product": "keeping up with the sport is the analyst's own study and has no record",
+   "followUp": "Not drafted: learning has no record of its own."
+  },
+  {
+   "duty": "L-3942",
+   "status": "missing",
+   "product": "commentary and interviews at the ground are spoken work. Around it only: the match can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "Not drafted: commentary (rating rule)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Sports analyst (self-employed owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows 22629, 22649, L-20114 and L-8953: contacts and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Sports analyst (self-employed owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "the emails in rows 22629, 22649 and L-8953, and quotes and invoices for appearances (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Sports analyst (self-employed owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "row 22629: the agreed time as a calendar event, and paid appearances (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Producer or editor at the outlet",
+   "module": "crm",
+   "access": "none",
+   "why": "outside the business; they get an email or a quote link and no sign-in"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The analyst is read as the owner of a one-person business and so holds every module; the rows name what each duty needs. An analyst employed by a media business that uses KEYFLOW would need the same three grants above the Staff preset (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240).",
+ "approvals": [
+  {
+   "decision": "Accept the fee and terms of an appearance or a report",
+   "approverRole": "Station, website or club",
+   "moneyLimit": null,
+   "product": "the client accepts the quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "What goes on air or into print",
+   "approverRole": "Producer or editor at the outlet",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: nothing found emits an event for a match, an analysis or an appearance.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or accreditation for sports media work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (22629, 22649, L-20114, L-8953); 10 missing (22630, 22628, 22626, 22631, 22623, 22645, L-8955, L-1752, L-1753, L-3942). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All eight anchored rows have the same status as in the certified 27-3023.00 (L192c1), and the six label rows as in the certified 27-2022.00, 15-2041.00 and 27-3011.00. Each inherited partial was tested against LC-D64 itself: 22629 because the task is to arrange, and the request and the agreed time are what it produces; 22649 because an email can be sent from a page; L-20114 because the task is keeping a record; L-8953 because the task produces a written report. 22629 is listed under observedOutOfScope in scope/CL-CORRECTION-D66B-r1.json and -r2.json as an open question, so its certified status was not used as a reason. All four are thin. What v1 does well for this person is not a duty O*NET lists: quotes, invoices and payments for each appearance. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:55:42Z",
+  "note": "time this file was built; one product survey served both G066 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,503 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G066r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G066",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-758d1690f5485e65",
+ "title": "Community outreach worker",
+ "globalLabel": {
+  "id": "PW-DISC-758d1690f5485e65",
+  "title": "Community outreach worker",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2565 (canonicalCandidate 21-1094.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "21-1094.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "50.2",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1297"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 21-1094.00 (L193c2, ledger CL-LEAN-20261217-A311-r1), 21-1093.00 (L231r2, CL-LEAN-20261216-A250-r1), 11-9151.00 (L078c3, CL-LEAN-20261217-A310-r1) and 21-1091.00 (L142c2, CL-LEAN-20261217-A294-r1), and with Nonprofit programme officer (wip/G054/r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:287 and occupation_data.csv:286. The 29 tasks of 21-1094.00 are task_statements.csv:5672-5700; the 19 of 21-1093.00 are task_statements.csv:5653-5671. 21-1099.00 (occupation_data.csv:288) is an All Other code with no task statements, so nothing could be taken from it. Title search: Community Outreach Worker, Outreach Worker and Community Worker are not listed. Near titles: \"Community Outreach Specialist\" (21-1094.00, job_titles.csv:10693), \"Community Health Outreach Worker\" (21-1094.00, job_titles.csv:10681), \"Benefits Outreach Specialist\" (21-1094.00, job_titles.csv:10671), \"Community Outreach Coordinator\" (11-9151.00, job_titles.csv:1739) and \"Community Outreach Coordinator\" (11-2032.00, job_titles.csv:320).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on sports commentators and on outreach); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: a front-line worker of a small nonprofit, church group or social enterprise in Trinidad and Tobago who goes out to people where they are, tells them what help exists for any need, signs them up or sends them to the right agency, and follows up (author judgement, UNVERIFIED). THE OTHER JOB the title can mean is the health outreach worker; that is the anchor 21-1094.00 itself, and its certified file covers it. ALIAS QUESTION for the queue owner: O*NET lists Community Outreach Specialist under the certified anchor, so the label could be read as an alias; the queue refused that because outreach need not be health work, and this dossier keeps only the 8 anchor tasks that hold outside health. 21-1093.00 Social and Human Service Assistants fits this reading better, but the queued anchor is kept. How it differs from near labels: Nonprofit programme officer (PW-DISC-640c634f764bc396, wip/G054) runs the funded programme, its plan, costs and funder reports, and does not work the streets; they share tasks 1127 and 1134, rated the same. Community volunteer (PW-DISC-7ff9964189998d17, scope/ingest/IG134.json) helps unpaid with the same kind of tasks and is the closest label. Community health worker (PW-DISC-0d007bf0734d4d2a, IG027) and Community rehabilitation worker (PW-DISC-e5e32e63ff609e18, IG299) do health work. Social worker (PW-DISC-d9e07e128e4d77bd, IG264), Family support worker (PW-DISC-864315d474c93b72), Refugee caseworker (PW-DISC-bff311e34b40247c, IG207) and Safeguarding officer (PW-DISC-7db4e1328285db9b, wip/G023) hold cases and assess needs; Ombudsman caseworker (PW-DISC-7f2ab59538811bdf) handles complaints; Domestic violence advocate (PW-DISC-943a92cebc5db350) is an alias of 21-1093.00. Community manager (PW-DISC-562b5755a009d385, wip/G043) looks after a brand's followers. Public bodies are outside this reading (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)), and whether nonprofits' gifts and grants belong in v1 waits on an owner ruling (L049 draft FU-ATLAS-DONATIONS).",
+ "coreDuties": [
+  {
+   "id": "19028",
+   "duty": "Identify or contact members of high-risk or otherwise targeted groups, such as members of minority populations, low-income populations, or pregnant women.",
+   "taskType": "Supplemental",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:5687",
+    "task_ratings.csv:49446"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19024",
+   "duty": "Attend community meetings or health fairs to understand community issues or build relationships with community members.",
+   "taskType": "Core",
+   "importance": 3.26,
+   "rows": [
+    "task_statements.csv:5683",
+    "task_ratings.csv:49410"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19027",
+   "duty": "Distribute flyers, brochures, or other informational or educational documents to inform members of a targeted community.",
+   "taskType": "Core",
+   "importance": 3.11,
+   "rows": [
+    "task_statements.csv:5685",
+    "task_ratings.csv:49428"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19026",
+   "duty": "Contact clients in person, by phone, or in writing to ensure they have completed required or recommended actions.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:5675",
+    "task_ratings.csv:49338"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19031",
+   "duty": "Maintain updated client records with plans, notes, appropriate forms, or related information.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:5674",
+    "task_ratings.csv:49329"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19021",
+   "duty": "Advise clients or community groups on issues related to social or intellectual development, such as education, childcare, or problem solving.",
+   "taskType": "Supplemental",
+   "importance": 3.59,
+   "rows": [
+    "task_statements.csv:5690",
+    "task_ratings.csv:49473"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19039",
+   "duty": "Assist families to apply for social services, including Medicaid or Women, Infants, and Children (WIC).",
+   "taskType": "Supplemental",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:5693",
+    "task_ratings.csv:49500"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "19042",
+   "duty": "Report incidences of child or elder abuse, neglect, or threats of harm to authorities, as required.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:5672",
+    "task_ratings.csv:49311"
+   ],
+   "anchor": "21-1094.00"
+  },
+  {
+   "id": "L-3755",
+   "duty": "Visit individuals in homes or attend group meetings to provide information on agency services, requirements, or procedures.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:5656",
+    "task_ratings.csv:49167"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3755, statement copied exactly (task_statements.csv:5656; importance and type are that occupation's). For this title: knocking on doors and going to street corners, churches, schools and village meetings to say what the organisation offers and who can have it, whether that is housing, training, food, legal help or youth activities. The anchor's visits are to watch over health."
+  },
+  {
+   "id": "L-3753",
+   "duty": "Provide information or refer individuals to public or private agencies or community services for assistance.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:5659",
+    "task_ratings.csv:49194"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3753, statement copied exactly (task_statements.csv:5659; importance and type are that occupation's). For this title: passing a person on to the right agency for any need. The anchor's own task, 19036, covers health services only."
+  },
+  {
+   "id": "L-3754",
+   "duty": "Keep records or prepare reports for owner or management concerning visits with clients.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:5655",
+    "task_ratings.csv:49158"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1093.00 Social and Human Service Assistants, task 3754, statement copied exactly (task_statements.csv:5655; importance and type are that occupation's). For this title: the visit sheet the coordinator reads: who was met, what they asked and what was promised."
+  },
+  {
+   "id": "L-1134",
+   "duty": "Speak to community groups to explain and interpret agency purposes, programs, and policies.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:982",
+    "task_ratings.csv:8271"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1134, statement copied exactly (task_statements.csv:982; importance and type are that occupation's). For this title: giving the short talk at a community meeting and answering questions. In O*NET this is the manager's task; the outreach worker speaks from what the organisation has agreed."
+  },
+  {
+   "id": "L-9216",
+   "duty": "Document activities and record information, such as the numbers of applications completed, presentations conducted, and persons assisted.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:5619",
+    "task_ratings.csv:48834"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 21-1091.00 Health Education Specialists, task 9216, statement copied exactly (task_statements.csv:5619; importance and type are that occupation's). For this title: counting talks held, people met and forms filled in, which the funder or board asks for. In O*NET this belongs to health educators; here the counts are of any service."
+  },
+  {
+   "id": "L-1127",
+   "duty": "Establish and maintain relationships with other agencies and organizations in community to meet community needs and to ensure that services are not duplicated.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:977",
+    "task_ratings.csv:8226"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9151.00 Social and Community Service Managers, task 1127, statement copied exactly (task_statements.csv:977; importance and type are that occupation's). For this title: keeping in touch with other agencies, churches and village groups in the area, so that people are sent to the right place and not visited twice. In O*NET this is the manager's task; the worker does it on the ground and signs no agreement."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 21-1094.00: 8 of 29 tasks. Left out as health work: 19032, 19020, 19017, 19041, 19023, 19029, 19018, 19035, 19033, 19019, 19016, 19025, 19038, 19022, 19015, 19034, 19040, 19030 and 19043, and 19036, which refers people to health services only and is replaced by L-3753. Left out as a family worker's: 19037 (teaching parents). Label-specific: three tasks of 21-1093.00, two of 11-9151.00 and one of 21-1091.00, copied exactly. Not used from 21-1093.00: care plans, assessment and histories (21179, 21180, 3759), 3757 (reports to a superior, near L-3754), 3756 (advice, near 19021), 3771 (forms, near 19039), 3761 (driving clients) and the housing, tenant and institution tasks. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Client databases",
+   "row": "software_skills.csv:18499"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18503"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18508"
+  },
+  {
+   "category": "Desktop publishing software",
+   "example": "Microsoft Publisher",
+   "row": "software_skills.csv:18507"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Zoom",
+   "row": "software_skills.csv:18511"
+  }
+ ],
+ "toolsNote": "Five software rows of 21-1094.00; its health record software is left out. Clipboards, flyers, name badges and phones are not software. Which programs local groups use was not checked.",
+ "records": [
+  {
+   "name": "Outreach day sheet",
+   "fields": [
+    "date and place",
+    "kind of activity",
+    "who went",
+    "people met",
+    "flyers given out",
+    "questions raised",
+    "follow-ups promised"
+   ],
+   "basis": "tasks 9216, 3754; product: typed text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Person met",
+   "fields": [
+    "name and how to reach them",
+    "village or area",
+    "what they asked for",
+    "agreed to be contacted",
+    "next step and date"
+   ],
+   "basis": "tasks 19031, 19028; product: a contact with notes and a dated task (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1293); no field for consent to be contacted was counted"
+  },
+  {
+   "name": "Referral",
+   "fields": [
+    "person",
+    "agency and officer",
+    "date sent",
+    "agreed to share details",
+    "went or did not go",
+    "result"
+   ],
+   "basis": "task 3753; product: a dated note only (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Local agency list",
+   "fields": [
+    "agency",
+    "what it offers",
+    "who can use it",
+    "area, days and hours",
+    "contact person",
+    "last checked"
+   ],
+   "basis": "tasks 1127, 3753; product: contacts marked as partners, with notes"
+  },
+  {
+   "name": "Monthly outreach figures",
+   "fields": [
+    "month and area",
+    "talks held",
+    "people met",
+    "forms filled in",
+    "referrals made"
+   ],
+   "basis": "task 9216; product: none that adds up"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Choose the area and check which agencies already work there",
+   "duty": "L-1127"
+  },
+  {
+   "step": "Send word ahead and give out flyers",
+   "duty": "19027"
+  },
+  {
+   "step": "Go to the meeting or door to door and explain what is on offer",
+   "duty": "L-3755"
+  },
+  {
+   "step": "Listen to what the person needs and take their details",
+   "duty": "19031",
+   "decision": {
+    "question": "Does the person agree to give their details?",
+    "branches": [
+     "yes: write down only what is needed",
+     "no: give the information and the number to call",
+     "someone may be in danger: stop and tell the coordinator at once"
+    ]
+   }
+  },
+  {
+   "step": "Report a concern about harm",
+   "duty": "19042"
+  },
+  {
+   "step": "Send the person to the right place",
+   "duty": "L-3753",
+   "decision": {
+    "question": "Can this organisation help?",
+    "branches": [
+     "yes: sign the person up",
+     "no: name the agency that can and how to reach it",
+     "not sure: ask the coordinator and call back"
+    ]
+   }
+  },
+  {
+   "step": "Help with the form where it is needed",
+   "duty": "19039"
+  },
+  {
+   "step": "Follow up on the day agreed",
+   "duty": "19026"
+  },
+  {
+   "step": "Write up the visit",
+   "duty": "L-3754"
+  },
+  {
+   "step": "Add up the numbers for the month",
+   "duty": "L-9216"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what must be reported when a child or an older person may be at risk and to whom, what checks a person needs before visiting homes, what rules cover personal details taken at a door or meeting, which public schemes exist and who qualifies, and permission for street or school activities were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "19028",
+   "status": "partial",
+   "product": "the contacting half. People met can be contacts with a plain label such as the village or the event as a tag (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:509), gathered in a contact list (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:283; apps/server/src/modules/crm/crm.controller.ts:1879), and a WhatsApp message can be opened, ready written, from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466), or one after another for a group of chosen contacts (apps/web/src/components/contacts/broadcast-drawer.tsx:43; apps/web/src/app/app/crm/contacts/page.tsx:343), and is then sent by hand in WhatsApp. KEYFLOW keeps no copy, and the group window checks no do-not-contact mark. An email goes out from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no file attached; it opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The worker as set here does not hold revenue, so the coordinator sends it. Finding out who is at risk is done on foot and is missing. A label should not say that a named person is poor, ill or pregnant",
+   "followUp": "L049 draft FU-ATLAS-COMPOSER-HIDDEN-ROUTE; L091 draft FU-ATLAS-CONTACT-FIELD-FILTER. Referenced."
+  },
+  {
+   "duty": "19024",
+   "status": "missing",
+   "product": "going to the meeting and listening is attending. Around it only: the date can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: who came and what they raised",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "19027",
+   "status": "partial",
+   "product": "sending written information, not handing it out. A WhatsApp message can be opened, ready written, from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466), or one after another for a group of chosen contacts (apps/web/src/components/contacts/broadcast-drawer.tsx:43; apps/web/src/app/app/crm/contacts/page.tsx:343), and is then sent by hand in WhatsApp. KEYFLOW keeps no copy, and the group window checks no do-not-contact mark. An email goes out from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no file attached; it opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The worker as set here does not hold revenue, so the coordinator sends it. Giving out paper flyers is a physical act and is missing. Not held: which flyer went where and how many",
+   "followUp": "L049 draft FU-ATLAS-COMPOSER-HIDDEN-ROUTE; L011 draft FU-ATLAS-RECORD-FILING (a file attached to an email). Campaigns return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "19026",
+   "status": "partial",
+   "product": "the reminder in writing. The step is not a health step here: bring the form, go to the interview, come to the class. The day to follow up can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and a WhatsApp message can be opened, ready written, from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466), or one after another for a group of chosen contacts (apps/web/src/components/contacts/broadcast-drawer.tsx:43; apps/web/src/app/app/crm/contacts/page.tsx:343), and is then sent by hand in WhatsApp. KEYFLOW keeps no copy, and the group window checks no do-not-contact mark. An email goes out from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no file attached; it opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The worker as set here does not hold revenue, so the coordinator sends it. Calling and visiting are missing. This differs from the certified anchor, where the row is missing because the action and the answer are about the person's health; if the step is a medical one, it is missing here too. Not held: the step itself as done or not done, and tries that got no answer",
+   "followUp": "L117 draft FU-ATLAS-ADVICE-OUTCOME, point (3); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "19031",
+   "status": "partial",
+   "product": "the plain part of the record. The person is a contact with details and custom fields at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one current value per field (packages/db/prisma/schema.prisma:2746), and a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51). No health detail about a named person goes into a record: the ruling for healthcare businesses (D-395, docs/reconstruction/BUILD-MAP-001.md:1400) is applied here by author judgement. A member with crm write sees every contact and not only the people they met (packages/db/src/crm-access.ts:47). Not held: consent to keep the details, the plan agreed, and signed forms",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment; L011 draft FU-ATLAS-RECORD-FILING; WORK-LEDGER OQ-HB-NOTES (open, docs/reconstruction/WORK-LEDGER.json:8513). Referenced."
+  },
+  {
+   "duty": "19021",
+   "status": "missing",
+   "product": "advising a parent on schooling or child care is talk and judgement",
+   "followUp": "Not drafted: advice (rating rule)."
+  },
+  {
+   "duty": "19039",
+   "status": "missing",
+   "product": "sitting with a family and filling in a public scheme's form is help given in person, and the form belongs to the scheme. Around it only: a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) can remind the worker to ask what happened. Not held: the application and its result",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L108 amendment; L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3). Referenced."
+  },
+  {
+   "duty": "19042",
+   "status": "missing",
+   "product": "deciding that something must be reported, and telling the authority, are the worker's own acts outside KEYFLOW. The concern should not be typed into a note, a tag or a booking: other members can read it",
+   "followUp": "L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE (an owner question, not answered here). Referenced."
+  },
+  {
+   "duty": "L-3755",
+   "status": "missing",
+   "product": "visiting and explaining are acts done with people. Around it only: a visit agreed with one person can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with a place (packages/db/prisma/schema.prisma:3918). A whole-word search of the app pages, web components, shared and schema code (tests left out) for home visit, canvass, caseworker, case file, sign-up sheet, leaflet, outreach visit, outreach session, outreach worker, persons assisted and people reached finds nothing",
+   "followUp": "Several people at one session: L002 draft FU-ATLAS-SLOT-CAPACITY with its L003 amendment. The visit is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-3753",
+   "status": "partial",
+   "product": "the record of the referral. The agency is a contact marked Partner, Community or Referral Source (apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:7; packages/shared/src/contact-relationship.ts:16; packages/shared/src/contact-relationship.ts:11), what it offers and who was sent there on which day can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), and the agency's details can go to the person by WhatsApp (apps/web/src/components/contacts/contact-detail-header.tsx:466). The advice is missing. No health detail about a named person goes into a record: the ruling for healthcare businesses (D-395, docs/reconstruction/BUILD-MAP-001.md:1400) is applied here by author judgement, so the note says where the person was sent and not why, if the reason is health. Not held: consent to share, whether the person went, and what came of it",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3), with its L101 amendment. Referenced."
+  },
+  {
+   "duty": "L-3754",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps it as text: a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), or typed notes on the visit's booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), listed under the person's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). No health detail about a named person goes into a record: the ruling for healthcare businesses (D-395, docs/reconstruction/BUILD-MAP-001.md:1400) is applied here by author judgement. Not held: a visit sheet handed to a named supervisor and marked as read, and a visit where nobody was home",
+   "followUp": "The L231 amendment of L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION (a visit report handed to a named supervisor). Referenced."
+  },
+  {
+   "duty": "L-1134",
+   "status": "missing",
+   "product": "speaking to a group is a spoken act. Around it only: the talk can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The certified 11-9151.00 does not rate this task; Nonprofit programme officer (G054) rates it missing",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "L-9216",
+   "status": "partial",
+   "product": "counts kept by hand. The task is itself recording information. The numbers for a day can be typed into the description when its calendar event is made (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166; apps/web/src/app/app/calendar/create-event-dialog.tsx:167), so after the day is over, because the calendar can move an entry (apps/web/src/app/app/calendar/master-calendar.tsx:320) but has no way to change its text; it is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Also, a contact list made for one activity shows how many people are on it (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:283; apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:659; apps/server/src/modules/crm/crm.controller.ts:1991; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:712). Not held: a total per month or per place, people counted once when they come twice, and people who gave no name. A whole-word search of the app pages, web components, shared and schema code (tests left out) for home visit, canvass, caseworker, case file, sign-up sheet, leaflet, outreach visit, outreach session, outreach worker, persons assisted and people reached finds nothing",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (4), services counted per programme and period; G040 draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE. Referenced."
+  },
+  {
+   "duty": "L-1127",
+   "status": "partial",
+   "product": "keeping track of the agencies. Each is a contact marked as a partner (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:7) with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51) and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Trust between people is missing. Not held: which agency serves which area and who already visits a family",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, part (3); L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Community outreach worker (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "every partial row: people and agencies as contacts, with notes, lists and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1879; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only, so it is set per member (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Community outreach worker (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows L-3754 and L-9216: notes on agreed visits and the calendar events that carry the counts (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Community outreach worker (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "no money duty; email stays with the coordinator, and the worker writes by WhatsApp; author judgement"
+  },
+  {
+   "role": "Outreach coordinator or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "sends the emails in rows 19027, 19028 and 19026 (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Outreach coordinator or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "reads the visit notes and defines the custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "role": "Outreach coordinator or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row stands on the worker's own crm and bookings access; email adds to rows 19027, 19028 and 19026 and needs the coordinator. crm write opens every contact in the business (packages/db/src/crm-access.ts:47), which is wide for people met in hard times. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Report a concern about harm to an authority",
+   "approverRole": "Coordinator, unless waiting is unsafe",
+   "moneyLimit": null,
+   "product": "none, and none proposed: L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE"
+  },
+  {
+   "decision": "Share a person's details with another agency",
+   "approverRole": "The person themselves",
+   "moneyLimit": null,
+   "product": "none; the answer can only be typed in a note"
+  },
+  {
+   "decision": "Print flyers or pay travel",
+   "approverRole": "Coordinator or owner",
+   "moneyLimit": null,
+   "product": "an Expense or General request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to the cost recorded later"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; any legal duty to report is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: contacts and calendar events are shared with other roles, and nothing found emits an event for an outreach visit or a referral to an outside agency.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, registration or background check for outreach workers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 8 partial (19028, 19027, 19026, 19031, L-3753, L-3754, L-9216, L-1127); 6 missing (19024, 19021, 19039, 19042, L-3755, L-1134). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Seven of the eight anchored rows have the same status as in the certified 21-1094.00 (L193c2). One differs: 19026 is partial here and missing there, because there the action followed up is a health action kept out by ruling, and here it is not; a written reminder can be sent from a page. The rows taken from 21-1093.00, 21-1091.00 and 11-9151.00 have their certified status; 1134 has none and is missing, as in G054. Each inherited partial was tested against LC-D64: 19027, 19028 and 19026 because a message can be sent from a page, 19031, L-3754 and L-9216 because the task is keeping a record, L-3753 because the referral leaves a record, and L-1127 as in G054. The partial rows are weak: they keep contacts, notes and dates, and no row holds a visit round, a referral with its result or a count by programme. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:55:39Z",
+  "note": "time this file was built; one product survey served both G066 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
