@@ -2291,14 +2291,14 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 595,
-   "ready": 594,
+   "units": 598,
+   "ready": 597,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 549,
+   "remainingLabels": 558,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 252,
+   "openBatches": 249,
    "next": [
     "G013-LEAN-RECORD",
     "G004-LEAN-RECORD",
