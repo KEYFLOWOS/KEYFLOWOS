@@ -62,7 +62,7 @@ export function AutoConfigureReviewStep({ onComplete }: AutoConfigureReviewStepP
       </div>
 
       <p className="text-xs text-muted-foreground">
-        You can customize all of this later from Settings.
+        Next up: create or upload your logo, connect Google Workspace &amp; socials, or jump right into KEY.
       </p>
     </div>
   );
