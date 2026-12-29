@@ -188,10 +188,10 @@
    }
   },
   "leases": {
-   "open": 3,
+   "open": 1,
    "stale": 201,
-   "done": 1270,
-   "released": 1,
+   "done": 1271,
+   "released": 2,
    "takeovers": 6,
    "openUnits": [
     {
@@ -200,20 +200,6 @@
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T14:48:54Z"
-    },
-    {
-     "unit": "IG070-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T12:43:35Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 22,
-     "expiresUtc": "2026-12-29T12:43:26Z"
     }
    ],
    "staleUnits": [
