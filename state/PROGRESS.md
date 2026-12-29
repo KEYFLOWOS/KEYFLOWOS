@@ -34,9 +34,9 @@ Sum of kinds 2,299 (NOT a coverage figure) = any coverage 1,718 + 581 job-kind p
 |---|---|---|
 | O*NET in scope | 996 / 996 (100.00%) | in-scope O*NET codes with any coverage |
 | Global: covered | 722 / 1,195 (60.42%) | distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias |
-| Global: needsDossierUncovered | 452 / 1,195 (37.82%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
+| Global: needsDossierUncovered | 455 / 1,195 (38.08%) | labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth) |
 | Global: needsReview | 0 / 1,195 (0.00%) | labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed) |
-| Global: otherOnBranchUncovered | 21 / 1,195 (1.76%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
+| Global: otherOnBranchUncovered | 18 / 1,195 (1.51%) | labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded) |
 | Global: notYetOnBranch | 0 / 1,195 (0.00%) | 1,195 global labels minus every label on the branch (research/RP-DOSSIER-PURPOSE/globals.json, LC-D72j ingest records scope/ingest/, plus covered ids not listed there): their titles are not on the branch yet |
 
 The five global parts are mutually exclusive and sum to the 1,195 global labels (PROGRESS_GLOBAL_SPLIT otherwise).
@@ -122,7 +122,7 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T10:12:19Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T10:12:28Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -138,7 +138,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 9 | 12 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 1 open, 201 stale (expired, free to take over), 1260 done, 2 released, 6 takeovers.
+Leases: 4 open, 201 stale (expired, free to take over), 1260 done, 2 released, 6 takeovers.
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:56Z)
 - STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:02Z)
 - STALE IG007-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:13Z)
@@ -340,6 +340,6 @@ Leases: 1 open, 201 stale (expired, free to take over), 1260 done, 2 released, 6
 - STALE IG358-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:37Z)
 - STALE IG359-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:31Z)
 - STALE IG360-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:25Z)
-Queue depth: 398 units (397 ready, 0 waiting, 1 owner-blocked); 607 global labels still to author; 0 global labels not on the branch; WIP cap 16 (16 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, G035-LEAN-RECORD, IG011-INGEST-RECORD.
+Queue depth: 401 units (400 ready, 0 waiting, 1 owner-blocked); 610 global labels still to author; 0 global labels not on the branch; WIP cap 16 (16 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, G035-LEAN-RECORD, IG011-INGEST-RECORD.
 
 Checks: OK

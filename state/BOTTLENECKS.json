@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T10:12:19Z",
+  "asOf": "2026-12-29T10:12:28Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -188,7 +188,7 @@
    }
   },
   "leases": {
-   "open": 1,
+   "open": 4,
    "stale": 201,
    "done": 1260,
    "released": 2,
@@ -200,6 +200,27 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T11:12:19Z"
+    },
+    {
+     "unit": "IG132-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:12:26Z"
+    },
+    {
+     "unit": "IG141-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:12:28Z"
+    },
+    {
+     "unit": "IG155-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:12:28Z"
     }
    ],
    "staleUnits": [
@@ -1613,11 +1634,11 @@
    ]
   },
   "queue": {
-   "units": 398,
-   "ready": 397,
+   "units": 401,
+   "ready": 400,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 607,
+   "remainingLabels": 610,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
    "openBatches": 16,

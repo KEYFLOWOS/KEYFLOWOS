@@ -134,9 +134,9 @@
     "definition": "distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias"
    },
    "needsDossierUncovered": {
-    "value": 452,
+    "value": 455,
     "denominator": 1195,
-    "percent": 37.8243,
+    "percent": 38.0753,
     "definition": "labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth)"
    },
    "needsReview": {
@@ -146,9 +146,9 @@
     "definition": "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)"
    },
    "otherOnBranchUncovered": {
-    "value": 21,
+    "value": 18,
     "denominator": 1195,
-    "percent": 1.7573,
+    "percent": 1.5063,
     "definition": "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)"
    },
    "notYetOnBranch": {
@@ -10509,7 +10509,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T10:12:19Z",
+  "asOf": "2026-12-29T10:12:28Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -10696,7 +10696,7 @@
    }
   },
   "leases": {
-   "open": 1,
+   "open": 4,
    "stale": 201,
    "done": 1260,
    "released": 2,
@@ -10708,6 +10708,27 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T11:12:19Z"
+    },
+    {
+     "unit": "IG132-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:12:26Z"
+    },
+    {
+     "unit": "IG141-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:12:28Z"
+    },
+    {
+     "unit": "IG155-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T12:12:28Z"
     }
    ],
    "staleUnits": [
@@ -12121,11 +12142,11 @@
    ]
   },
   "queue": {
-   "units": 398,
-   "ready": 397,
+   "units": 401,
+   "ready": 400,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 607,
+   "remainingLabels": 610,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
    "openBatches": 16,

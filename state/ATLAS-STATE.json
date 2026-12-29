@@ -1210,10 +1210,10 @@
   "standard": "LC-D72j: global labels brought onto the branch by tools/ingest.py classification records against the pinned ingest queue (scope/CL-GLOBAL-INGEST-D72-r1.json); classification and review count nothing: an ALIAS counts in v1_globalAliasCovered once recorded, a NEEDS_DOSSIER label in v1_leanCertified once its lean dossier is recorded",
   "queueLabels": 719,
   "classified": 719,
-  "reviewed": 707,
+  "reviewed": 713,
   "reviewedByMethod": {
-   "ALIAS": 255,
-   "NEEDS_DOSSIER": 452,
+   "ALIAS": 258,
+   "NEEDS_DOSSIER": 455,
    "NEEDS_REVIEW": 0
   },
   "aliasRecorded": 246,
@@ -1581,10 +1581,7 @@
    "IG360"
   ],
   "awaitingReview": [
-   "IG070",
-   "IG132",
-   "IG141",
-   "IG155"
+   "IG070"
   ],
   "held": [
    "IG214",
