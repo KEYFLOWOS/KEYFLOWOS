@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerWorker": "Claude-w3",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-7175d41e052114d7-G068r1.json",
+  "sha256": "e84c10113daf900807706623e7e52669c8ef347f4186ae63300ac2c42f6142df"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? Judged first, as the author asked. On the reading chosen (a self-employed house and building painter) the painting duties are exactly 47-2141.00, where O*NET lists Painter word for word; the dossier adds three business duties from other codes, copied exactly. The pinned queue already refused an alias for this label under LC-D69g (aliasRefused, stage REVIEW_R1_DEFECT: ambiguous across four painter codes) and set method NEEDS_DOSSIER, so a dossier is the route the pinned scope asks for; the other readings (27-1013.00, 51-9123.00, 51-9124.00) are named with their ledgers. Not a reason to hold the record.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 equals wip/G068/r1/HANDOFF.json (and the receipt file sha256 equals receiptSha256); tools/lean_check.py --onet (pinned O*NET 31.0 CSVs) LEAN_OK and tools/lane_check.py LANE_OK, rerun by this reviewer; a script matched every duty row (statement, task id, type, IM importance) and every tool row to the pinned CSVs; every path:line cite resolves on main 9b154444a4136a1b30f1c20f1bed5f254b569644.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-9751 covered tested, as the author asked: an invoice is made from the accepted quote (commerce.controller.ts:1362) or by hand (:922), emailed (:1783), and each deposit or balance is recorded on it (:2029; invoices/[id]/page.tsx:336). Cash is handed over outside KEYFLOW, but the task's record (invoice and payment received) is complete, which matches the certified 43-4181.00. Covered is right. The double-billing warning is true: bookings.service.ts issueFinalInvoice drafts an invoice on completion whenever the service has a price (:998), and nothing links it to an invoice converted from a quote.",
+   "fix": "None in the payload; the double-billing risk is a product note worth a follow-up."
+  },
+  {
+   "severity": "note",
+   "text": "11515 is missing here (as in the certified 47-2141.00) but partial in the Plasterer dossier (G008r1), which counted the quote. The author explains the choice (the quote is counted once, in L-23454). Both are defensible; they differ across batches.",
+   "fix": "Backlog: align 11515-style estimate rows across trades in a later pass; no change needed for this record."
+  }
+ ],
+ "timestampUtc": "2026-12-29T17:29:46Z"
+}

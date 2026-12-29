@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerWorker": "Claude-w3",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-3b98ab027f72b05c-G068r1.json",
+  "sha256": "fcb17d339aa35665789bab84ac17e1bbc91c7a32e1ad6daa0bc39509d8c72c7c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? Judged first, as the author asked. On the reading chosen (a clearing firm's agent who takes a client's sea cargo through the port) the duties are mostly 13-1041.08 Customs Brokers, and the author says so openly. But the pinned queue (scope/CL-GLOBAL-TITLES-D69-r5.json) already refused an alias for this label under LC-D69g (aliasRefused, stage R2_AUTHOR_RECHECK: ambiguous between a government officer 33-3051.04 and a broker's agent) and set method NEEDS_DOSSIER. A dossier is therefore the route the pinned scope asks for; making it an alias would need the owner to change that pinned method. In my judgement this is not a reason to hold the record. The word officer does lean to the government reading; the author marks the choice as judgement and UNVERIFIED and names the certified 33-3051.04 for the other reading, which is acceptable.",
+   "fix": "None in the payload. If the owner later wants one dossier for this label and Customs clearance clerk (PW-DISC-28cefe5673d65dd1), that is a scope question, not a defect here."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 equals wip/G068/r1/HANDOFF.json (and the receipt file sha256 equals receiptSha256); tools/lean_check.py --onet (pinned O*NET 31.0 CSVs) LEAN_OK and tools/lane_check.py LANE_OK, rerun by this reviewer; a script matched every duty row (statement, task id, type, IM importance) and every tool row to the pinned CSVs; every path:line cite resolves on main 9b154444a4136a1b30f1c20f1bed5f254b569644. Spot checks on main: the inbox page is hidden in v1 (packages/shared/src/v1-modules.ts, key inbox, HIDE D-153), so the main email link of a contact is rightly not counted; customs-tab.tsx is marked // @keyflow:dormant and no page imports CustomsTab, so the customs declaration record is rightly not counted; I repeated the whole-word search (bill of lading, waybill, consignee, consignment, cargo, freight, vessel, demurrage, drawback, tariff) over apps/web, packages/shared and schema.prisma, tests left out: no hits.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Tool row software_skills.csv:27527 (Database software) belongs to 43-5011.00, the code of the two label-specific duties, not to the anchor 13-1041.08. toolsNote says so; lean_check accepts it.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "15932 partial (the certified 13-1041.08 row is missing) and L-8199 partial on the typed note (the certified 43-5011.00 row rests on Inventory) are both reasoned in the rows and tested against LC-D64; I accept both, as the G067 reviewer did for the same 15932 rating. No core duty gap is missed: clearing, entry preparation, conferring, tracing, transport and keeping up with rules are all rated missing.",
+   "fix": "None; keep 15932 alike across G067, G068 and the later Customs clearance clerk dossier."
+  }
+ ],
+ "timestampUtc": "2026-12-29T17:29:46Z"
+}
