@@ -140,15 +140,15 @@
      "ledgersRecorded": 122,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 1,
-     "last7d": 123
+     "reviews": 57,
+     "last7d": 179
     },
     "Claude-r2": {
-     "ledgersRecorded": 10,
+     "ledgersRecorded": 66,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 19,
-     "last7d": 29
+     "last7d": 85
     },
     "Claude-r3": {
      "ledgersRecorded": 16,
@@ -2018,20 +2018,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 465,
-   "ready": 464,
+   "units": 409,
+   "ready": 408,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 631,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 72,
+   "openBatches": 16,
    "next": [
     "G003-LEAN-RECORD",
     "G010-LEAN-RECORD",
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
-    "IG122-INGEST-RECORD"
+    "IG159-INGEST-RECORD"
    ]
   }
  },
@@ -6350,6 +6350,398 @@
     "kind": "globalAliasCovered",
     "map": "scope/ingest/IG360.json",
     "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A798-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG122.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A799-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG125.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A800-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG126.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A801-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG127.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A802-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG133.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A803-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG136.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A804-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG137.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A805-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG140.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A806-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG142.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A807-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG145.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A808-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG147.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A809-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG148.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A810-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG149.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A811-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG150.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A812-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG151.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A813-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG153.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A814-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG157.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A815-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG158.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A816-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG163.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A817-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG165.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A818-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG166.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A819-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG168.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A820-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG169.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A821-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG170.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A822-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG171.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A823-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG172.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A824-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG174.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A825-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG175.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A826-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG176.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A827-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG177.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A828-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG179.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A829-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG180.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A830-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG181.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A831-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG184.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A832-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG185.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A833-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG186.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A834-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG190.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A835-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG192.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A836-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG195.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A837-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG199.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A838-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG200.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A839-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG203.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A840-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG204.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A841-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG205.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A842-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG210.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A843-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG212.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A844-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG213.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A845-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG221.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A846-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG222.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A847-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG223.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A848-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG224.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A849-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG228.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A850-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG231.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A851-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG232.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A852-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG234.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A853-r1.json",
+    "ts": "2026-12-29T03:14:08Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG235.json",
+    "entries": 2
    }
   ]
  },

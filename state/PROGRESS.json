@@ -2,8 +2,8 @@
  "schema": "peopleworks.atlas.progress.v1",
  "generatedBy": "tools/atlas_progress.py (LC-D71a; deterministic replay of the branch via tools/atlas_state.py; never typed)",
  "asOfLedger": {
-  "file": "CL-GALIAS-20261229-A797-r1.json",
-  "timestampUtc": "2026-12-29T02:58:34Z"
+  "file": "CL-GALIAS-20261229-A853-r1.json",
+  "timestampUtc": "2026-12-29T03:14:08Z"
  },
  "universe": {
   "v1": {
@@ -30,28 +30,28 @@
  },
  "anyCoverage": {
   "all": {
-   "value": 1641,
+   "value": 1714,
    "denominator": 2211,
-   "percent": 74.2198,
+   "percent": 77.5215,
    "definition": "distinct jobs (O*NET codes and PW-DISC labels) covered by at least one kind: breadth v1 (baseline + admitted), lean, depth, LC-D66a no-task alias or LC-D69g global alias; each job once"
   },
   "inScope": {
-   "value": 1641,
+   "value": 1714,
    "denominator": 2191,
-   "percent": 74.8973,
+   "percent": 78.2291,
    "definition": "the same, without the LC-D69c excluded codes"
   },
   "uncoveredInScope": {
-   "value": 550,
+   "value": 477,
    "denominator": 2191,
-   "percent": 25.1027,
+   "percent": 21.7709,
    "definition": "in-scope v1 jobs with no coverage of any kind"
   }
  },
  "byKind": {
   "note": "Each kind counts its own ids; one job can hold several kinds (e.g. a breadth record that is also lean-certified). The kinds are NOT additive: their sum overstates coverage. Use anyCoverage for the distinct total.",
   "sumOfKinds": {
-   "value": 2202,
+   "value": 2275,
    "definition": "plain sum of the five kind figures; NOT a coverage figure (double counts jobs held by several kinds)",
    "additive": "NOT_ADDITIVE"
   },
@@ -101,12 +101,12 @@
     "additive": "NOT_ADDITIVE"
    },
    "globalAlias": {
-    "value": 432,
+    "value": 505,
     "denominator": 2211,
-    "percent": 19.5387,
+    "percent": 22.8403,
     "definition": "LC-D69g aliases of global labels to the certified O*NET code they equal or narrow that still hold (atlas_state v1_globalAliasCovered); not dossiers",
-    "inScope": 432,
-    "onlyThisKind": 178,
+    "inScope": 505,
+    "onlyThisKind": 251,
     "alsoCoveredByAnotherKind": 254,
     "additive": "NOT_ADDITIVE"
    }
@@ -128,9 +128,9 @@
   "onetInScopeUncovered": [],
   "global": {
    "covered": {
-    "value": 645,
+    "value": 718,
     "denominator": 1195,
-    "percent": 53.9749,
+    "percent": 60.0837,
     "definition": "distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias"
    },
    "needsDossierUncovered": {
@@ -146,9 +146,9 @@
     "definition": "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)"
    },
    "otherOnBranchUncovered": {
-    "value": 98,
+    "value": 25,
     "denominator": 1195,
-    "percent": 8.2008,
+    "percent": 2.0921,
     "definition": "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)"
    },
    "notYetOnBranch": {
@@ -201,11 +201,11 @@
   "targetSource": "LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json), owner verbatim: \"Can you please keep completing dossiers? We have 2,000 dossiers to complete. Don't stop. Nobody authorized you to stop. Continue executing all dossiers until we have 100% dossiers made.\"",
   "reading": "LC-D65c reads the owner's '100% dossiers made' as full coverage, so the primary figure is distinct jobs with any coverage; dossier-backed (aliases left out) is shown beside it",
   "anyCoverage": {
-   "value": 1641,
+   "value": 1714,
    "denominator": 2000,
-   "percent": 82.05,
+   "percent": 85.7,
    "definition": "distinct jobs with any coverage (see anyCoverage) against the owner's target",
-   "remaining": 359,
+   "remaining": 286,
    "reached": false
   },
   "dossierBacked": {
@@ -434,33 +434,33 @@
  },
  "deltas": {
   "last24h": {
-   "from": "2026-12-28T02:58:34Z",
-   "to": "2026-12-29T02:58:34Z",
+   "from": "2026-12-28T03:14:08Z",
+   "to": "2026-12-29T03:14:08Z",
    "definition": "figure at the latest ledger timestamp minus the figure as it stood 24 h earlier (the last ledger at or before then); relative to ledger time, never the wall clock",
-   "anyCoverage": 176,
-   "anyCoverageInScope": 176,
+   "anyCoverage": 249,
+   "anyCoverageInScope": 249,
    "breadthV1": 0,
    "lean": 25,
    "depth": 0,
    "noTaskAlias": 0,
-   "globalAlias": 171
+   "globalAlias": 244
   },
   "last7d": {
-   "from": "2026-12-22T02:58:34Z",
-   "to": "2026-12-29T02:58:34Z",
+   "from": "2026-12-22T03:14:08Z",
+   "to": "2026-12-29T03:14:08Z",
    "definition": "figure at the latest ledger timestamp minus the figure as it stood 168 h earlier (the last ledger at or before then); relative to ledger time, never the wall clock",
-   "anyCoverage": 257,
-   "anyCoverageInScope": 257,
+   "anyCoverage": 330,
+   "anyCoverageInScope": 330,
    "breadthV1": 16,
    "lean": 25,
    "depth": 28,
    "noTaskAlias": 74,
-   "globalAlias": 432
+   "globalAlias": 505
   }
  },
  "history": {
   "definition": "one point before the first ledger (baseline records only) and one after each ledger in ledgers/MANIFEST.json order, stamped with the ledger's own timestampUtc (normalised to UTC); figures as defined above",
-  "points": 823,
+  "points": 879,
   "daily": [
    {
     "timestampUtc": "2026-12-07T23:59:40Z",
@@ -661,15 +661,15 @@
     "lastLedger": "CL-LEAN-20261228-A649-r1.json"
    },
    {
-    "timestampUtc": "2026-12-29T02:58:34Z",
-    "anyCoverage": 1641,
-    "anyCoverageInScope": 1641,
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1714,
+    "anyCoverageInScope": 1714,
     "breadthV1": 721,
     "lean": 926,
     "depth": 49,
     "noTaskAlias": 74,
-    "globalAlias": 432,
-    "lastLedger": "CL-GALIAS-20261229-A797-r1.json"
+    "globalAlias": 505,
+    "lastLedger": "CL-GALIAS-20261229-A853-r1.json"
    }
   ],
   "series": [
@@ -9725,6 +9725,622 @@
     "depth": 49,
     "noTaskAlias": 74,
     "globalAlias": 432
+   },
+   {
+    "file": "CL-GALIAS-20261229-A798-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1643,
+    "anyCoverageInScope": 1643,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 434
+   },
+   {
+    "file": "CL-GALIAS-20261229-A799-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1644,
+    "anyCoverageInScope": 1644,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 435
+   },
+   {
+    "file": "CL-GALIAS-20261229-A800-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1645,
+    "anyCoverageInScope": 1645,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 436
+   },
+   {
+    "file": "CL-GALIAS-20261229-A801-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1646,
+    "anyCoverageInScope": 1646,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 437
+   },
+   {
+    "file": "CL-GALIAS-20261229-A802-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1647,
+    "anyCoverageInScope": 1647,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 438
+   },
+   {
+    "file": "CL-GALIAS-20261229-A803-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1648,
+    "anyCoverageInScope": 1648,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 439
+   },
+   {
+    "file": "CL-GALIAS-20261229-A804-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1649,
+    "anyCoverageInScope": 1649,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 440
+   },
+   {
+    "file": "CL-GALIAS-20261229-A805-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1650,
+    "anyCoverageInScope": 1650,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 441
+   },
+   {
+    "file": "CL-GALIAS-20261229-A806-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1652,
+    "anyCoverageInScope": 1652,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 443
+   },
+   {
+    "file": "CL-GALIAS-20261229-A807-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1653,
+    "anyCoverageInScope": 1653,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 444
+   },
+   {
+    "file": "CL-GALIAS-20261229-A808-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1654,
+    "anyCoverageInScope": 1654,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 445
+   },
+   {
+    "file": "CL-GALIAS-20261229-A809-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1655,
+    "anyCoverageInScope": 1655,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 446
+   },
+   {
+    "file": "CL-GALIAS-20261229-A810-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1656,
+    "anyCoverageInScope": 1656,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 447
+   },
+   {
+    "file": "CL-GALIAS-20261229-A811-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1658,
+    "anyCoverageInScope": 1658,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 449
+   },
+   {
+    "file": "CL-GALIAS-20261229-A812-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1660,
+    "anyCoverageInScope": 1660,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 451
+   },
+   {
+    "file": "CL-GALIAS-20261229-A813-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1662,
+    "anyCoverageInScope": 1662,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 453
+   },
+   {
+    "file": "CL-GALIAS-20261229-A814-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1664,
+    "anyCoverageInScope": 1664,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 455
+   },
+   {
+    "file": "CL-GALIAS-20261229-A815-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1666,
+    "anyCoverageInScope": 1666,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 457
+   },
+   {
+    "file": "CL-GALIAS-20261229-A816-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1667,
+    "anyCoverageInScope": 1667,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 458
+   },
+   {
+    "file": "CL-GALIAS-20261229-A817-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1668,
+    "anyCoverageInScope": 1668,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 459
+   },
+   {
+    "file": "CL-GALIAS-20261229-A818-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1669,
+    "anyCoverageInScope": 1669,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 460
+   },
+   {
+    "file": "CL-GALIAS-20261229-A819-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1670,
+    "anyCoverageInScope": 1670,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 461
+   },
+   {
+    "file": "CL-GALIAS-20261229-A820-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1671,
+    "anyCoverageInScope": 1671,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 462
+   },
+   {
+    "file": "CL-GALIAS-20261229-A821-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1672,
+    "anyCoverageInScope": 1672,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 463
+   },
+   {
+    "file": "CL-GALIAS-20261229-A822-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1673,
+    "anyCoverageInScope": 1673,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 464
+   },
+   {
+    "file": "CL-GALIAS-20261229-A823-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1674,
+    "anyCoverageInScope": 1674,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 465
+   },
+   {
+    "file": "CL-GALIAS-20261229-A824-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1675,
+    "anyCoverageInScope": 1675,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 466
+   },
+   {
+    "file": "CL-GALIAS-20261229-A825-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1676,
+    "anyCoverageInScope": 1676,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 467
+   },
+   {
+    "file": "CL-GALIAS-20261229-A826-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1677,
+    "anyCoverageInScope": 1677,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 468
+   },
+   {
+    "file": "CL-GALIAS-20261229-A827-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1678,
+    "anyCoverageInScope": 1678,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 469
+   },
+   {
+    "file": "CL-GALIAS-20261229-A828-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1679,
+    "anyCoverageInScope": 1679,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 470
+   },
+   {
+    "file": "CL-GALIAS-20261229-A829-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1680,
+    "anyCoverageInScope": 1680,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 471
+   },
+   {
+    "file": "CL-GALIAS-20261229-A830-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1682,
+    "anyCoverageInScope": 1682,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 473
+   },
+   {
+    "file": "CL-GALIAS-20261229-A831-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1684,
+    "anyCoverageInScope": 1684,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 475
+   },
+   {
+    "file": "CL-GALIAS-20261229-A832-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1685,
+    "anyCoverageInScope": 1685,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 476
+   },
+   {
+    "file": "CL-GALIAS-20261229-A833-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1687,
+    "anyCoverageInScope": 1687,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 478
+   },
+   {
+    "file": "CL-GALIAS-20261229-A834-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1688,
+    "anyCoverageInScope": 1688,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 479
+   },
+   {
+    "file": "CL-GALIAS-20261229-A835-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1690,
+    "anyCoverageInScope": 1690,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 481
+   },
+   {
+    "file": "CL-GALIAS-20261229-A836-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1691,
+    "anyCoverageInScope": 1691,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 482
+   },
+   {
+    "file": "CL-GALIAS-20261229-A837-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1692,
+    "anyCoverageInScope": 1692,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 483
+   },
+   {
+    "file": "CL-GALIAS-20261229-A838-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1693,
+    "anyCoverageInScope": 1693,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 484
+   },
+   {
+    "file": "CL-GALIAS-20261229-A839-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1694,
+    "anyCoverageInScope": 1694,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 485
+   },
+   {
+    "file": "CL-GALIAS-20261229-A840-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1695,
+    "anyCoverageInScope": 1695,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 486
+   },
+   {
+    "file": "CL-GALIAS-20261229-A841-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1697,
+    "anyCoverageInScope": 1697,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 488
+   },
+   {
+    "file": "CL-GALIAS-20261229-A842-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1698,
+    "anyCoverageInScope": 1698,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 489
+   },
+   {
+    "file": "CL-GALIAS-20261229-A843-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1699,
+    "anyCoverageInScope": 1699,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 490
+   },
+   {
+    "file": "CL-GALIAS-20261229-A844-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1700,
+    "anyCoverageInScope": 1700,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 491
+   },
+   {
+    "file": "CL-GALIAS-20261229-A845-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1701,
+    "anyCoverageInScope": 1701,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 492
+   },
+   {
+    "file": "CL-GALIAS-20261229-A846-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1703,
+    "anyCoverageInScope": 1703,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 494
+   },
+   {
+    "file": "CL-GALIAS-20261229-A847-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1704,
+    "anyCoverageInScope": 1704,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 495
+   },
+   {
+    "file": "CL-GALIAS-20261229-A848-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1705,
+    "anyCoverageInScope": 1705,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 496
+   },
+   {
+    "file": "CL-GALIAS-20261229-A849-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1707,
+    "anyCoverageInScope": 1707,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 498
+   },
+   {
+    "file": "CL-GALIAS-20261229-A850-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1709,
+    "anyCoverageInScope": 1709,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 500
+   },
+   {
+    "file": "CL-GALIAS-20261229-A851-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1710,
+    "anyCoverageInScope": 1710,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 501
+   },
+   {
+    "file": "CL-GALIAS-20261229-A852-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1712,
+    "anyCoverageInScope": 1712,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 503
+   },
+   {
+    "file": "CL-GALIAS-20261229-A853-r1.json",
+    "timestampUtc": "2026-12-29T03:14:08Z",
+    "anyCoverage": 1714,
+    "anyCoverageInScope": 1714,
+    "breadthV1": 721,
+    "lean": 926,
+    "depth": 49,
+    "noTaskAlias": 74,
+    "globalAlias": 505
    }
   ]
  },
@@ -9889,15 +10505,15 @@
      "ledgersRecorded": 122,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 1,
-     "last7d": 123
+     "reviews": 57,
+     "last7d": 179
     },
     "Claude-r2": {
-     "ledgersRecorded": 10,
+     "ledgersRecorded": 66,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 19,
-     "last7d": 29
+     "last7d": 85
     },
     "Claude-r3": {
      "ledgersRecorded": 16,
@@ -11767,20 +12383,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 465,
-   "ready": 464,
+   "units": 409,
+   "ready": 408,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 631,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 72,
+   "openBatches": 16,
    "next": [
     "G003-LEAN-RECORD",
     "G010-LEAN-RECORD",
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
-    "IG122-INGEST-RECORD"
+    "IG159-INGEST-RECORD"
    ]
   }
  },
