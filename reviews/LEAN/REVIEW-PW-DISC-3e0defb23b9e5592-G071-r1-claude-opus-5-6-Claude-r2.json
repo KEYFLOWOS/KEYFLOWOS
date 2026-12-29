@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-3e0defb23b9e5592-G071r1.json",
+  "sha256": "6acafe6279dd445bd301df925fdcc534610da47218e56d3f73e7204556c0175b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code or a queued title? In my judgement no. 23-1022.00 supplies 7 of the 12 duties, but it has no file for a referral, no preparing of a person who did harm, no follow-up after the agreement and no sending on for help. Mediator (IG070) is an alias of that code and treats both sides as equal parties; Mediation coordinator (IG015) arranges and does not lead. O*NET's only listed title in words, Restorative Justice Coordinator, sits under judges, whose tasks are not this job. Nothing needs settling before recording.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 4 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 23-1022.00, 21-1092.00, 21-1093.00 and 21-1012.00 (sha256 as certified): ten rows have the same status and the two that differ, L-1618 and L-1614, are the two the dossier names. The selection note accounts for all 20 anchor tasks. I repeated the search for restorative, mediator, disputant, offender, victim and probation officer: nothing found. The routes behind the partial rows have callers in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-1618 and L-1614 (missing; partial in the certified 21-1092.00) weighed as the author asked. Accepted, and it is the same reading as Safeguarding officer (G023) and School attendance officer and Refugee resettlement worker (G070), which keep the record of a named person at risk out until the owner rules. L-1618 is interviewing and a judgement of safety, missing under LC-D64 in any case. L-1614 is the closer call: the pages could hold such a file, and the row says so and says it would change if the owner allows it. It decides nothing for the owner.",
+   "fix": "None now; revisit L-1614 when the owner has ruled."
+  },
+  {
+   "severity": "note",
+   "text": "12995 rests on a calendar event with a room and a file number and no name, and gives its reason for not counting a booking (it names one person and can send a reminder). That is careful and correct in code: crm read or write shows every contact unless narrowed, and booking reminders go out where Gmail is connected.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Referral powers, a child's consent, duty to report, whether an agreement binds and any accreditation are all left UNVERIFIED with no law or body named. The owner question on keeping such records is put as a question only.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T21:32:29Z"
+}

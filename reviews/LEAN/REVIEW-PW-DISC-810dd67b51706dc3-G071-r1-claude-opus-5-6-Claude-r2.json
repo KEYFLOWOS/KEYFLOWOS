@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-810dd67b51706dc3-G071r1.json",
+  "sha256": "cd1db4165adab79a0cbf59780bf7081c3ca76a81e1f0f3ce2a834f89d847cf99"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? No. The 17 duties come from four codes (6 stone, 2 timber, 4 plaster, 5 study, report and estimate), and none of the four holds the mix. The queue refused the alias for the same reason (REVIEW_R1_DEFECT: broader than Stonemasons). Heritage conservation architect (IG251) designs the repair and is a different job. Nothing needs settling before recording.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 17 duty rows and 3 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 47-2022.00, 47-2031.00, 47-2161.00 and 25-4013.00 (sha256 as certified): all 17 rows have the same status. The selection note accounts for all 16 anchor tasks. I repeated the search for heritage, historic or listed building, stonemason, plasterer, lime mortar and condition report or survey: nothing found. The routes behind the partial rows have callers in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-3819 (partial) weighed as the author asked. Right: the duty makes a written text, and a dated contact note of up to 10,000 characters keeps it, which is what LC-D64 asks. The certified 25-4013.00 reaches the same status by the document generator; the row names that difference and states what a note lacks (pictures, a link to the building, a copy laid out to hand over).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Protected buildings, consents, permits, lime and old paint rules and trade certificates are all left UNVERIFIED with no law or body named.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T21:32:29Z"
+}
