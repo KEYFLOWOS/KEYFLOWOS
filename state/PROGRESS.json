@@ -12061,10 +12061,10 @@
    "ready": 404,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 623,
+   "remainingLabels": 621,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 15,
+   "openBatches": 16,
    "next": [
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",

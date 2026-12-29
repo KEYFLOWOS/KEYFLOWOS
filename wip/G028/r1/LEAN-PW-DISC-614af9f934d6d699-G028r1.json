@@ -1,0 +1,569 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G028r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G028",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-614af9f934d6d699",
+ "title": "Wholesale trader",
+ "globalLabel": {
+  "id": "PW-DISC-614af9f934d6d699",
+  "title": "Wholesale trader",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1604"
+ },
+ "relevance": {
+  "tier": "A",
+  "score": 91.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1193",
+  "note": "Inherited from the queued anchor 41-4012.00. 13-1022.00 scores 75.6, also tier A (relevance.csv:63)."
+ },
+ "anchorOnetCodes": [
+  "41-4012.00"
+ ],
+ "anchorNote": "The queued anchor 41-4012.00 sells for a wholesaler or manufacturer. O*NET has no title \"Wholesale trader\". The nearest titles are under 13-1022.00 Wholesale and Retail Buyers (occupation_data.csv:63): \"Merchant\" (13-1022.00, job_titles.csv:2313), \"Wholesale and Retail Merchant\" (13-1022.00, job_titles.csv:2325), \"Purveyor\" (13-1022.00, job_titles.csv:2318) and \"Wholesale Buyer\" (13-1022.00, job_titles.csv:2326). Others looked at and not used: \"Importer\" (13-1041.08, job_titles.csv:2700), a customs broker's title; \"Online Merchant\" (13-1199.06, job_titles.csv:3519), selling online; \"Commodities Trader\" (41-3031.00, job_titles.csv:22636), trading in financial markets. 13-1022.00 is certified (LEAN-13-1022.00-L034c2, ledger CL-LEAN-20261222-A578-r1). The checker would allow it as a second anchor. It is not added, because the buying duties would then be anchored and none would be left that is specific to the label. For the queue owner: the job is about half 41-4012.00 (selling) and half 13-1022.00 (buying), so either could be the anchor.",
+ "derivedFrom": "New dossier. Compared with the certified 41-4012.00 (L006c1) and 13-1022.00 (L034c2). Every product cite was read again on the commit named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. 41-4012.00 is task_statements.csv:12280-12297 and 13-1022.00 is task_statements.csv:1238-1253. Type and importance on a label-specific duty are those of 13-1022.00.",
+  "product": "KEYFLOWOS main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built. The product was read, not run.",
+  "web": "No web page was used; one public page was tried and the network refused it."
+ },
+ "scopeStatement": "Rated for the owner of a small wholesale business in Trinidad and Tobago who buys goods in bulk from importers, makers or overseas suppliers, holds them in a store, and resells them to shops and other businesses at the owner's own risk. There may be an assistant and a storekeeper. This frame is author judgement and unverified. Left out: farm produce (13-1021.00), online retail and financial trading. The Free plan holds 50 contacts, 5 invoices a month, 25 products and one stock location (apps/server/src/modules/subscriptions/plans.ts:344; apps/server/src/modules/subscriptions/plans.ts:345; apps/server/src/modules/subscriptions/plans.ts:348; apps/server/src/modules/subscriptions/plans.ts:364), so a trader of this kind would need a paid plan.",
+ "coreDuties": [
+  {
+   "id": "8113",
+   "duty": "Answer customers' questions about products, prices, availability, product uses, and credit terms.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:12280",
+    "task_ratings.csv:107388"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8115",
+   "duty": "Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:12288",
+    "task_ratings.csv:107460"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8116",
+   "duty": "Estimate or quote prices, credit or contract terms, warranties, and delivery dates.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:12282",
+    "task_ratings.csv:107406"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20267",
+   "duty": "Prepare sales contracts and order forms.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12284",
+    "task_ratings.csv:107424"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20268",
+   "duty": "Negotiate details of contracts and payments.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12293",
+    "task_ratings.csv:107505"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8120",
+   "duty": "Identify prospective customers by using business directories, following leads from existing clients, participating in organizations and clubs, and attending trade shows and conferences.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:12289",
+    "task_ratings.csv:107469"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8122",
+   "duty": "Monitor market conditions, product innovations, and competitors' products, prices, and sales.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:12286",
+    "task_ratings.csv:107442"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8125",
+   "duty": "Obtain credit information about prospective customers.",
+   "taskType": "Supplemental",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:12295",
+    "task_ratings.csv:107523"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8127",
+   "duty": "Check stock levels and reorder merchandise as necessary.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12291",
+    "task_ratings.csv:107487"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8121",
+   "duty": "Arrange and direct delivery and installation of products and equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:12297",
+    "task_ratings.csv:107541"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "L-20710",
+   "duty": "Buy merchandise or commodities for resale to wholesale or retail consumers.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:1242",
+    "task_ratings.csv:10611"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 20710, statement copied exactly (task_statements.csv:1242). Buying goods to own and resell is what makes this a trader. The anchor sells goods that belong to someone else."
+  },
+  {
+   "id": "L-20711",
+   "duty": "Negotiate prices, discount terms, or transportation arrangements with suppliers.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1238",
+    "task_ratings.csv:10575"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 20711, statement copied exactly (task_statements.csv:1238). The trader bargains as the buyer. The anchor bargains only with customers."
+  },
+  {
+   "id": "L-20716",
+   "duty": "Inspect merchandise or products to determine quality, value, or yield.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:1239",
+    "task_ratings.csv:10584"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 20716, statement copied exactly (task_statements.csv:1239). The trader owns the goods, so faults are the trader's loss. The anchor states no inspection."
+  },
+  {
+   "id": "L-20713",
+   "duty": "Recommend mark-up rates, mark-down rates, or merchandise selling prices.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:1240",
+    "task_ratings.csv:10593"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 20713, statement copied exactly (task_statements.csv:1240). The trader sets the mark-up the business lives on. O*NET words it as a recommendation; that the trader decides is author judgement."
+  },
+  {
+   "id": "L-68",
+   "duty": "Authorize payment of invoices or return of merchandise.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:1244",
+    "task_ratings.csv:10629"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1022.00 Wholesale and Retail Buyers, Except Farm Products, task 68, statement copied exactly (task_statements.csv:1244). The trader pays suppliers and returns bad goods. The anchor states no payment to suppliers."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 10 of the 18 tasks of 41-4012.00, those a trader does when selling goods the business owns. Left out: 8126 (forwarding orders to manufacturers) and 8124 (sales budgets, reports and expense claims to an employer), which are an employee's; 8114, 8117 and 8119 (recommending, after-sale support, samples and catalogues), which traders also do but which add nothing particular to this title; 8129 and 8128 (shelf position and displays in shops); 8118 (drawings and bids). Label-specific: 5 of the 16 tasks of 13-1022.00, the buying side. Its 20712, 20715 and 66 overlap with 20710, 20711 and 8127 and are not repeated.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Inventory control systems",
+   "row": "software_skills.csv:3080"
+  },
+  {
+   "category": "Procurement software",
+   "example": "Purchasing software",
+   "row": "software_skills.csv:3106"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:26318"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26332"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Contact management systems",
+   "row": "software_skills.csv:26281"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26337"
+  }
+ ],
+ "toolsNote": "Chosen from the software rows of 41-4012.00 and 13-1022.00; the first two are 13-1022.00. O*NET lists software only: scales, pallet jacks and vans are not in these files.",
+ "records": [
+  {
+   "name": "Purchase",
+   "fields": [
+    "supplier",
+    "items, quantity and unit cost",
+    "currency and rate",
+    "freight and duty",
+    "terms and due date"
+   ],
+   "basis": "tasks 20710, 20711; product supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30), without items, quantity, rate or freight"
+  },
+  {
+   "name": "Goods received check (not held)",
+   "fields": [
+    "items and quantity counted",
+    "condition",
+    "short, damaged or rejected",
+    "checked by and date"
+   ],
+   "basis": "task 20716"
+  },
+  {
+   "name": "Stock",
+   "fields": [
+    "product",
+    "location",
+    "quantity",
+    "cost per unit",
+    "reorder level"
+   ],
+   "basis": "task 8127; product InventoryStock (packages/db/prisma/schema.prisma:5902)"
+  },
+  {
+   "name": "Price list",
+   "fields": [
+    "product",
+    "landed cost",
+    "mark-up",
+    "wholesale price",
+    "ordinary price"
+   ],
+   "basis": "task 20713; product price and wholesale price (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:399; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479)"
+  },
+  {
+   "name": "Trade customer",
+   "fields": [
+    "shop and buyer",
+    "price tier",
+    "credit terms and limit (not held)",
+    "trade references (not held)"
+   ],
+   "basis": "tasks 8113, 8125; product Contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-detail-info.tsx:490)"
+  },
+  {
+   "name": "Sale",
+   "fields": [
+    "customer",
+    "items, quantity and price",
+    "due date",
+    "amount paid and owed",
+    "delivered on (not held)"
+   ],
+   "basis": "tasks 8116, 20267, 8121; product quote and invoice (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "See what is running low and what shops are asking for",
+   "duty": "8127"
+  },
+  {
+   "step": "Bargain with suppliers over price, terms and freight",
+   "duty": "L-20711",
+   "decision": {
+    "question": "After freight and duty, does the price leave enough mark-up?",
+    "branches": [
+     "yes: buy",
+     "no: bargain again, buy less or try another supplier"
+    ]
+   }
+  },
+  {
+   "step": "Buy the goods with the business's own money or on supplier credit",
+   "duty": "L-20710"
+  },
+  {
+   "step": "Check the goods when they arrive",
+   "duty": "L-20716",
+   "decision": {
+    "question": "Are the goods right?",
+    "branches": [
+     "yes: into stock",
+     "short or damaged: claim from the supplier or return them"
+    ]
+   }
+  },
+  {
+   "step": "Set the wholesale price",
+   "duty": "L-20713"
+  },
+  {
+   "step": "Call on shops and take orders",
+   "duty": "8115"
+  },
+  {
+   "step": "For a new shop that wants credit, ask for references",
+   "duty": "8125",
+   "decision": {
+    "question": "Give credit?",
+    "branches": [
+     "yes: agree terms and a limit",
+     "no: cash before delivery"
+    ]
+   }
+  },
+  {
+   "step": "Write up the sale",
+   "duty": "20267"
+  },
+  {
+   "step": "Arrange delivery",
+   "duty": "8121"
+  },
+  {
+   "step": "Pay the supplier's bill when due",
+   "duty": "L-68"
+  }
+ ],
+ "journeyNote": "The order of steps is author judgement, not O*NET text.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: any import licence, customs duty, price control, trading licence, product standard or VAT rule for a wholesaler was not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8113",
+   "status": "partial",
+   "product": "price and availability. The product list has the catalogue price (apps/server/src/modules/commerce/commerce.controller.ts:346), a customer set to the Wholesale tier gets the wholesale price on new quotes and invoices (apps/web/src/components/contacts/contact-detail-info.tsx:490; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479), and quantity per location is on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219). Not held: credit terms or a credit limit per customer, which exist only behind a route no web page calls (apps/server/src/modules/governance/relationship-crm.controller.ts:148). Explaining uses is the trader's own knowledge",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; referenced."
+  },
+  {
+   "duty": "8115",
+   "status": "partial",
+   "product": "the ordering and follow-up side. Shops are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056); a next-contact date becomes a dated task (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293); a quote asks for the order (apps/server/src/modules/commerce/commerce.controller.ts:1624). Not held: a call or visit log (Call tasks are hidden, packages/shared/src/v1-modules.ts:180) or a repeating call round. Showing the goods is done in person",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG and L006 draft FU-ATLAS-CALL-CYCLE; referenced."
+  },
+  {
+   "duty": "8116",
+   "status": "partial",
+   "product": "a quote made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) has lines, a discount (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95) and an expiry date (packages/db/prisma/schema.prisma:3578), and the customer accepts it by link (apps/server/src/modules/commerce/commerce.controller.ts:1261). Not held as fields: delivery date, credit terms or warranty",
+   "followUp": "L006 drafts FU-ATLAS-CUSTOMER-CREDIT-TERMS and FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "20267",
+   "status": "partial",
+   "product": "an accepted quote becomes an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1362), or an invoice is made directly (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: a sales order between the two. Store orders are only for a business that already sold online (packages/shared/src/v1-modules.ts:357; D-263, docs/reconstruction/BUILD-MAP-001.md:1270) and Contracts are hidden (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "20268",
+   "status": "partial",
+   "product": "the agreed deal is kept by editing the quote (apps/server/src/modules/commerce/commerce.controller.ts:1332) and setting the invoice due date by hand or with a payment-terms button (apps/web/src/app/app/commerce/invoices/new/page.tsx:291; packages/db/prisma/schema.prisma:3647); part payments are recorded (apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: terms per customer, or an agreed schedule of part payments. The bargaining itself is spoken",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS and L002 draft FU-ATLAS-INSTALMENT-PLAN; referenced."
+  },
+  {
+   "duty": "8120",
+   "status": "covered",
+   "product": "the prospect record is whole, as in the certified anchor row: a shop is added as a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), a lead by default (packages/db/prisma/schema.prisma:2535) with its source (packages/db/prisma/schema.prisma:2536), or a list is brought in from a file (apps/server/src/modules/crm/crm.controller.ts:1506). Finding the prospects is field work. The Free plan holds 50 contacts (apps/server/src/modules/subscriptions/plans.ts:344)",
+   "followUp": null
+  },
+  {
+   "duty": "8122",
+   "status": "missing",
+   "product": "competitors are kept only in Market strategy, which is hidden (packages/shared/src/v1-modules.ts:615). What a customer says about a rival's price can be a contact note, which watches nothing",
+   "followUp": "L094 draft FU-ATLAS-COMPETITOR-WATCH; Market strategy itself returns by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "8125",
+   "status": "missing",
+   "product": "no page takes a trade reference, a credit application or a limit; the only credit limit sits behind a route no web page calls (apps/server/src/modules/governance/relationship-crm.controller.ts:148). AR aging (apps/server/src/modules/reports/reports.controller.ts:309) shows how existing customers pay, not a new one's credit. The trader carries the loss when a customer does not pay, so this matters more here than for the anchor",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; referenced."
+  },
+  {
+   "duty": "8127",
+   "status": "partial",
+   "product": "checking stock. Quantity and reorder level per product and location (packages/db/prisma/schema.prisma:5902) show on the Inventory page with a Low Stock filter (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:178). Not held: the reorder, since purchase orders are hidden (packages/shared/src/v1-modules.ts:661); and an invoice line that sells a product does not take it out of stock (no file in the commerce module writes stock), so the count is right only after an adjustment (apps/server/src/modules/marketplace/marketplace.controller.ts:623)",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK; purchase orders return with Procurement (D-152), not drafted. Referenced."
+  },
+  {
+   "duty": "8121",
+   "status": "missing",
+   "product": "delivery notes (packages/db/prisma/schema.prisma:5086) belong to Continental operations, hidden in v1 (packages/shared/src/v1-modules.ts:342), and an invoice has no delivery date, address or status of its own (packages/db/prisma/schema.prisma:3629). Loading and driving are physical",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "L-20711",
+   "status": "missing",
+   "product": "bargaining with a supplier is spoken work. The supplier can be a contact marked Supplier (apps/web/src/components/contacts/contact-form.tsx:598; packages/shared/src/contact-relationship.ts:27) and the terms agreed a note (apps/server/src/modules/crm/crm.controller.ts:1056), kept around it. Supplier price lists are in Suppliers, hidden in v1 (packages/shared/src/v1-modules.ts:679)",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); terms and price lists return with Suppliers and Procurement (D-152). Referenced."
+  },
+  {
+   "duty": "L-20710",
+   "status": "partial",
+   "product": "the purchase is kept as a supplier bill at expenses write (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:609; apps/server/src/modules/expenses/bills.controller.ts:30) with a vendor and amount (packages/db/prisma/schema.prisma:4984), and the goods are entered on the Inventory page at storefront write (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/server/src/modules/marketplace/marketplace.controller.ts:191). Not held: item, quantity and unit cost on the bill (apps/server/src/modules/expenses/dto/expenses.dto.ts:3); a link from bill to stock; an order to the supplier (packages/shared/src/v1-modules.ts:661). Add Stock Record sets the quantity and does not add to it (apps/web/src/app/app/inventory/page.tsx:143), so a second delivery goes in as a manual adjustment (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649). A bill is entered in the business currency only (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:636): one currency per business is the ruling (D-13, docs/reconstruction/BUILD-MAP-001.md:986) and Exchange rates is hidden (packages/shared/src/v1-modules.ts:333), so a bill in US dollars must be converted by hand",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL and L032 draft FU-ATLAS-STOCK-LEDGER-TIE; planned MD-PROC-LANDED-COST-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17759, todo). Purchase orders and exchange rates return with their modules, not drafted. Referenced."
+  },
+  {
+   "duty": "L-20716",
+   "status": "missing",
+   "product": "inspecting goods is a physical check and a judgement. Around it: damaged goods can be taken out with that reason (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:623). No page keeps what was checked, found or rejected",
+   "followUp": "Receipt and inspection against an order return with Procurement (D-152), not drafted; L361 draft FU-ATLAS-SUPPLIER-QUALITY. Referenced."
+  },
+  {
+   "duty": "L-20713",
+   "status": "partial",
+   "product": "the price itself. The product page keeps the selling price (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:399) and the wholesale price (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:479) at revenue write. Not held in a usable way: the cost behind the mark-up. The page has a cost form (source cost, shipping, duties) and shows a gross margin (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:498), but saving it sends POST (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:555; apps/web/src/lib/api/product-cost.ts:49) and the server takes only PATCH on that path (apps/server/src/modules/commerce/commerce.controller.ts:525), so by reading it cannot be saved (not run). A cost per unit does come in with the stock spreadsheet (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:98) and gives a stock value (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:253; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:61), with no mark-up worked out beside it. Also not held: a mark-down with dates",
+   "followUp": "L025 drafts FU-ATLAS-COST-PROFILE-SAVE and FU-ATLAS-ITEM-SALES-MIX (margin by item); referenced."
+  },
+  {
+   "duty": "L-68",
+   "status": "partial",
+   "product": "the payment. Approve on a bill opens the pay dialog (apps/web/src/app/app/expenses/[id]/page.tsx:311), which pays it at expenses write (apps/server/src/modules/expenses/bills.controller.ts:55); Reject voids it (apps/web/src/app/app/expenses/[id]/page.tsx:315). Not held: approved but not yet paid; a match against what was ordered and received; a return to the supplier or the credit due, since the stock reasons offer none for it (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646)",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL; L005 draft FU-ATLAS-RETURN-RESTOCK with its L031 amendment; L215 draft FU-ATLAS-SUPPLIER-CLAIM. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Wholesale trader (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, products and prices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:525)"
+  },
+  {
+   "role": "Wholesale trader (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "shops and suppliers as contacts (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Wholesale trader (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills and paying them (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Wholesale trader (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Wholesale trader (owner)",
+   "module": "analytics",
+   "access": "read",
+   "why": "Reports needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Buyer or sales assistant (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 8115, 8120 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056); the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a per-member change"
+  },
+  {
+   "role": "Buyer or sales assistant (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "tasks 8116, 20267 (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); the same level opens credit notes (apps/server/src/modules/finance/finance.controller.ts:1600) and prices, more than the role needs; open row FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874) is about narrow invite presets"
+  },
+  {
+   "role": "Buyer or sales assistant (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "supplier bills stay with the owner; author judgement"
+  },
+  {
+   "role": "Storekeeper (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "counting in and adjusting stock (apps/server/src/modules/marketplace/marketplace.controller.ts:623); the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Storekeeper (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page sits under Sales, which needs revenue (apps/web/src/lib/nav-config.ts:219; apps/web/src/lib/nav-config.ts:223)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The owner role holds these levels already. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Buy a lot, when an assistant does the buying",
+   "approverRole": "Wholesale trader (owner)",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be filed (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval-request.service.ts:25), but nothing makes an assistant file one before entering a bill (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "decision": "Give a shop credit, or deliver to a shop that is behind",
+   "approverRole": "Wholesale trader (owner)",
+   "moneyLimit": null,
+   "product": "no limit or terms per customer, and no check on a quote or invoice"
+  },
+  {
+   "decision": "Sell below the wholesale price",
+   "approverRole": "Wholesale trader (owner)",
+   "moneyLimit": null,
+   "product": "anyone with revenue write sets a discount on a quote (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95); a discount request is a separate step (apps/server/src/modules/approvals/approval-request.service.ts:25)"
+  },
+  {
+   "decision": "Pay a supplier's bill",
+   "approverRole": "Wholesale trader (owner)",
+   "moneyLimit": null,
+   "product": "expenses write only (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote.",
+  "bill."
+ ],
+ "ownedEventsNote": "quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468), bill.created (apps/server/src/modules/expenses/expenses.service.ts:708) and bill.paid (apps/server/src/modules/expenses/expenses.service.ts:910) are emitted and forwarded (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:73; apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:42). Ownership is author judgement. invoice. is left to accounts receivable (apps/server/src/modules/flow-signal/flow-router.service.ts:27). Stock events were not traced for this dossier.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licences for wholesale traders or importers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "1 covered (8120); 9 partial (8113, 8115, 8116, 20267, 20268, 8127, L-20710, L-20713, L-68); 5 missing (8122, 8125, 8121, L-20711, L-20716). Rating rule (LC-D64): partial only where a reachable page does part of the duty or keeps its own record; talking, judging and physical work are missing. The ten anchored rows have the same rating as in the certified 41-4012.00 (L006c1), and the five label-specific rows the same as in the certified 13-1022.00 (L034c2). No rating differs. Row 8120 is covered on the record side only, as there. The certified 13-1022.00 note that a cost entered on the product page cannot be saved still holds on this commit. No new follow-up is drafted: the gaps found are held by the drafts, planned items or hidden modules named in the rows.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:09:20Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G028-LEAN-AUTHOR",
+ "batch": "G028",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G028",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-66b2d3cde2c0aeef",
+   "file": "LEAN-PW-DISC-66b2d3cde2c0aeef-G028r1.json",
+   "sha256": "e3501da23ac884211e47a3a985d59fecc9bb30426e671712886a26c2a536cddb",
+   "branchPath": "wip/G028/r1/LEAN-PW-DISC-66b2d3cde2c0aeef-G028r1.json",
+   "driveId": "1cmeb2EkgQj2JWbcoOyjGb4Cg9A7IhPie",
+   "receiptSha256": "1ea32e1b122c54f718ccee67fb7643fd2e73510f2619723547df2c344b9063d5",
+   "receiptFile": "wip/G028/r1/LEAN-PW-DISC-66b2d3cde2c0aeef-G028r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-614af9f934d6d699",
+   "file": "LEAN-PW-DISC-614af9f934d6d699-G028r1.json",
+   "sha256": "72d2d7ea621b5ba51df4d4c51633d207c3db704fe90b0c21705e86fbb162e182",
+   "branchPath": "wip/G028/r1/LEAN-PW-DISC-614af9f934d6d699-G028r1.json",
+   "driveId": "1LN7Dsx9Xikv3jCdBL9Jmc755uKAohf-2",
+   "receiptSha256": "0bba76573e472e2e74d11812472fbbb46ae9aae74eb631bd3fc5a11e3c9d288c",
+   "receiptFile": "wip/G028/r1/LEAN-PW-DISC-614af9f934d6d699-G028r1-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers; READY for independent review. For the queue owner: Crematorium operator matches O*NET 39-4012.00 Crematory Operators and could be an alias of it."
+}

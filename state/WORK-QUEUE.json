@@ -11,6 +11,7 @@
    "G025",
    "G026",
    "G027",
+   "G028",
    "IG011",
    "IG052",
    "IG070",
@@ -34,15 +35,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 6,
-    "REVIEW": 4,
+    "REVIEW": 5,
     "REPAIR": 5,
-    "AUTHOR": 389
+    "AUTHOR": 388
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 623,
+  "remainingLabels": 621,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -355,6 +356,38 @@
    "queuePosition": 10
   },
   {
+   "id": "G028-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G028",
+   "ids": [
+    "PW-DISC-66b2d3cde2c0aeef",
+    "PW-DISC-614af9f934d6d699"
+   ],
+   "titles": [
+    "Crematorium operator",
+    "Wholesale trader"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G028-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    27,
+    "G028-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 11
+  },
+  {
    "id": "IG070-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -383,7 +416,7 @@
     69,
     "IG070-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG132-INGEST-REPAIR-R2",
@@ -414,7 +447,7 @@
     131,
     "IG132-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "IG141-INGEST-REPAIR-R2",
@@ -445,7 +478,7 @@
     140,
     "IG141-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "IG155-INGEST-REPAIR-R2",
@@ -476,7 +509,7 @@
     154,
     "IG155-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -507,7 +540,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -536,7 +569,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G018-LEAN-AUTHOR",
@@ -565,7 +598,7 @@
     17,
     "G018-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G020-LEAN-AUTHOR",
@@ -594,7 +627,7 @@
     19,
     "G020-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -623,7 +656,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -652,7 +685,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G023-LEAN-AUTHOR",
@@ -681,7 +714,7 @@
     22,
     "G023-LEAN-AUTHOR"
    ],
-   "queuePosition": 21
+   "queuePosition": 22
   },
   {
    "id": "G024-LEAN-AUTHOR",
@@ -709,35 +742,6 @@
     1,
     23,
     "G024-LEAN-AUTHOR"
-   ],
-   "queuePosition": 22
-  },
-  {
-   "id": "G028-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G028",
-   "ids": [
-    "PW-DISC-66b2d3cde2c0aeef",
-    "PW-DISC-614af9f934d6d699"
-   ],
-   "titles": [
-    "Crematorium operator",
-    "Wholesale trader"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    27,
-    "G028-LEAN-AUTHOR"
    ],
    "queuePosition": 23
   },

@@ -1,0 +1,474 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G028r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G028",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-66b2d3cde2c0aeef",
+ "title": "Crematorium operator",
+ "globalLabel": {
+  "id": "PW-DISC-66b2d3cde2c0aeef",
+  "title": "Crematorium operator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1904"
+ },
+ "relevance": {
+  "tier": "A",
+  "score": 97.0,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1226",
+  "note": "Inherited from the queued anchor 39-4031.00. 39-4012.00 itself scores 30, tier C, with no ratings (relevance.csv:600)."
+ },
+ "anchorOnetCodes": [
+  "39-4031.00"
+ ],
+ "anchorNote": "The queued anchor 39-4031.00 arranges funerals. O*NET has a code for this job, 39-4012.00 Crematory Operators (occupation_data.csv:600), with the titles \"Crematory Operator\" (39-4012.00, job_titles.csv:21454), \"Cremator\" (39-4012.00, job_titles.csv:21453) and \"Removal Technician (Removal Tech)\" (39-4012.00, job_titles.csv:21457); \"Cremator\" and \"Crematory Attendant\" are also filed under 39-9099.00 (\"Cremator\" (39-9099.00, job_titles.csv:21997); \"Crematory Attendant\" (39-9099.00, job_titles.csv:21998)). 39-4012.00 is certified (LEAN-39-4012.00-L354r2, ledger CL-LEAN-20261218-A409-r1). It is not added as a second anchor: the checker would allow it, but its tasks would then be anchored duties and nothing would be left that is specific to the label. They are carried as label-specific duties instead. For the queue owner: this label means the same as \"Crematory Operator\", so if the queue anchored it on 39-4012.00 it would look like an alias of a certified dossier. That choice is not made here.",
+ "derivedFrom": "New dossier. Compared with the certified 39-4031.00 (L002c2) and 39-4012.00 (L354r2). Every product cite was read again on the commit named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. 39-4031.00 is task_statements.csv:11691-11712. 39-4012.00 is task_statements.csv:11655-11666; its tasks have no type and no ratings, so taskType and importance are null on the label-specific duties.",
+  "product": "KEYFLOWOS main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built. The product was read, not run.",
+  "web": "No web page was used; one public page was tried and the network refused it."
+ },
+ "scopeStatement": "Rated for an operator at a small private crematorium in Trinidad and Tobago that takes cremations from funeral homes, families and pet owners. The funeral itself is arranged elsewhere. This frame is author judgement and unverified. The certified 39-4012.00 dossier keeps no record about a deceased person in KEYFLOW until the owner answers which data rule applies (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE); this dossier does the same, and nothing here is rated partial on such a record. A crematorium is not treated as a healthcare business here, so D-395 (docs/reconstruction/BUILD-MAP-001.md:1400) is not applied, but no cause of death or implant detail is proposed.",
+ "coreDuties": [
+  {
+   "id": "15200",
+   "duty": "Plan, schedule, or coordinate funerals, burials, or cremations, arranging details such as floral delivery or the time and place of services.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:11697",
+    "task_ratings.csv:102177"
+   ],
+   "anchor": "39-4031.00"
+  },
+  {
+   "id": "3339",
+   "duty": "Offer counsel and comfort to bereaved families or friends.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:11700",
+    "task_ratings.csv:102204"
+   ],
+   "anchor": "39-4031.00"
+  },
+  {
+   "id": "L-23188",
+   "duty": "Read documentation to confirm the identity of the deceased.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11663"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23188, statement copied exactly (task_statements.csv:11663). The operator checks identity just before the cremation. The anchor only states getting information for legal documents."
+  },
+  {
+   "id": "L-23189",
+   "duty": "Remove jewelry, watches, or other personal items from the deceased prior to cremation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11664"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23189, statement copied exactly (task_statements.csv:11664). Done before the cremation. This is what the operator does and the funeral arranger anchor does not state."
+  },
+  {
+   "id": "L-23186",
+   "duty": "Place corpses into crematory machines to reduce remains to bone fragments using flame, heat, or alkaline hydrolysis.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11661"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23186, statement copied exactly (task_statements.csv:11661). The central duty of the job. This is what the operator does and the funeral arranger anchor does not state."
+  },
+  {
+   "id": "L-23190",
+   "duty": "Sweep or vacuum the cremation chamber to retrieve remains for storage in an urn or other container.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11665"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23190, statement copied exactly (task_statements.csv:11665). Done after the cremation. This is what the operator does and the funeral arranger anchor does not state."
+  },
+  {
+   "id": "L-23187",
+   "duty": "Pulverize remaining bone fragments into smaller pieces, using specialized equipment, such as a cremulator or grinder.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11662"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23187, statement copied exactly (task_statements.csv:11662). Done after the cremation. This is what the operator does and the funeral arranger anchor does not state."
+  },
+  {
+   "id": "L-23181",
+   "duty": "Document divided remains to ensure parts are not misplaced.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11656"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23181, statement copied exactly (task_statements.csv:11656). Keeping divided remains accounted for. This is what the operator does and the funeral arranger anchor does not state."
+  },
+  {
+   "id": "L-23185",
+   "duty": "Pick up and handle human or pet remains in a respectful manner.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11660"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23185, statement copied exactly (task_statements.csv:11660). Includes pets. The anchor's nearest task, 21009, is removal from the place of death."
+  },
+  {
+   "id": "L-23191",
+   "duty": "Transport the deceased to a funeral home or crematory using a van, hearse, or other vehicle.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11666"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23191, statement copied exactly (task_statements.csv:11666). Bringing remains to the crematorium. The anchor states transport for a funeral (3342)."
+  },
+  {
+   "id": "L-23183",
+   "duty": "Explain the cremation process to family or friends of the deceased.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11658"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23183, statement copied exactly (task_statements.csv:11658). Explaining the cremation itself. The anchor states arranging the funeral (3332)."
+  },
+  {
+   "id": "L-23180",
+   "duty": "Clean the crematorium, including tables, floors, and equipment.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:11655"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-4012.00 Crematory Operators, task 23180, statement copied exactly (task_statements.csv:11655). The chamber, tables and floors of the crematorium. The anchor states cleaning a funeral home and its grounds (15202)."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 2 of the 22 tasks of 39-4031.00. 15200 is kept for scheduling cremations only (author judgement: at a small crematorium the operator agrees the slot with the funeral home). 3339 is kept because 39-4012.00 states it word for word (task 23184), so 23184 is not repeated. Left out: the other 20, which arrange, sell, direct or host a funeral, embalm, or run the funeral home (3335, 3334, 3343, 3332, 21009, 3336, 3340, 3337, 3344, 3345, 3347, 3342, 3341, 3348, 15202, 15201, 3346, 3349, 3350, 15203). Label-specific: 10 of the 12 tasks of 39-4012.00. Its task 23182 (embalm or dress the deceased for viewing) is left out as funeral home work in this frame.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Belmar & Associates Mortware",
+   "row": "software_skills.csv:25523"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "HMIS Advantage",
+   "row": "software_skills.csv:25524"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:25525"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:25527"
+  }
+ ],
+ "toolsNote": "4 of the 5 software rows of 39-4012.00 (software_skills.csv:25523-25527). O*NET lists software only; the chamber, grinder, rake, trays and lifting gear are not in these files.",
+ "records": [
+  {
+   "name": "Cremation slot",
+   "fields": [
+    "who arranged it (funeral home, family or pet owner)",
+    "date and time",
+    "operator",
+    "kind of cremation",
+    "status"
+   ],
+   "basis": "task 15200; product Booking (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3904)"
+  },
+  {
+   "name": "Identity check (not held)",
+   "fields": [
+    "papers seen",
+    "name on papers agrees with the tag",
+    "tag number",
+    "checked by and time"
+   ],
+   "basis": "task 23188; fields are author judgement; for a person waits on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE"
+  },
+  {
+   "name": "Cremation register entry (not held)",
+   "fields": [
+    "tag number",
+    "chamber",
+    "start and end time",
+    "operator"
+   ],
+   "basis": "task 23186; fields are author judgement"
+  },
+  {
+   "name": "Items removed (not held)",
+   "fields": [
+    "item",
+    "removed by",
+    "returned to, date and signature"
+   ],
+   "basis": "task 23189"
+  },
+  {
+   "name": "Remains and portions",
+   "fields": [
+    "portion and container",
+    "tag number",
+    "for whom",
+    "collected by, date and signature"
+   ],
+   "basis": "task 23181; for a pet, free text in the booking notes (packages/db/prisma/schema.prisma:3917)"
+  },
+  {
+   "name": "Chamber and grinder",
+   "fields": [
+    "name, serial number and place",
+    "next maintenance date",
+    "use and cleaning log (not held)"
+   ],
+   "basis": "tasks 23186, 23187, 23180; product equipment list (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:234; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree a slot with the funeral home, family or pet owner and book it",
+   "duty": "15200"
+  },
+  {
+   "step": "Collect or receive the remains",
+   "duty": "L-23185"
+  },
+  {
+   "step": "Check the papers against the tag on the remains",
+   "duty": "L-23188",
+   "decision": {
+    "question": "Do the papers and the tag agree, and is the cremation authorised?",
+    "branches": [
+     "yes: go on",
+     "no: stop, keep the remains in care and call whoever arranged it"
+    ]
+   }
+  },
+  {
+   "step": "Take off jewellery and other items",
+   "duty": "L-23189"
+  },
+  {
+   "step": "Place the remains in the chamber and run the cremation",
+   "duty": "L-23186"
+  },
+  {
+   "step": "Let the chamber cool, sweep it out fully and keep the tag with the remains",
+   "duty": "L-23190"
+  },
+  {
+   "step": "Grind the bone fragments",
+   "duty": "L-23187"
+  },
+  {
+   "step": "Put the remains in the container and label it",
+   "duty": "L-23181",
+   "decision": {
+    "question": "Are the remains to be divided?",
+    "branches": [
+     "no: one labelled container",
+     "yes: label and note each portion and who it is for"
+    ]
+   }
+  },
+  {
+   "step": "Clean the chamber, tables and floor before the next cremation",
+   "duty": "L-23180"
+  }
+ ],
+ "journeyNote": "The order of steps, the tag and the cooling step are author judgement, not O*NET text.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which papers must be seen before a cremation, who may authorise it, what register must be kept, how remains may be divided or released, rules for pets, emissions and worker safety were not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "15200",
+   "status": "partial",
+   "product": "scheduling the cremation, which is this job's part of the task. A cremation slot is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) on the Schedule page (apps/web/src/lib/nav-config.ts:229), with the funeral home, family or pet owner as the contact, a date and time, an operator (apps/web/src/app/app/bookings/components/booking-form.tsx:434) and a completed state (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:729). Not held: the cremation chamber as something that can be booked. The clash check looks at the operator, or at the service when no operator is named (apps/server/src/modules/bookings/bookings.service.ts:1388), and the booking form always asks for one (apps/web/src/app/app/bookings/components/booking-form.tsx:245), so two operators can be booked at the same hour for one chamber. A service links to staff only (packages/db/prisma/schema.prisma:3844). The funeral, flowers and burial are the funeral director's",
+   "followUp": "G013 draft FU-ATLAS-BOOKABLE-RESOURCE and L002 draft FU-ATLAS-SLOT-CAPACITY (chamber as a resource). Referenced."
+  },
+  {
+   "duty": "3339",
+   "status": "missing",
+   "product": "comforting a family is personal support given in person; a booking or a note is kept around it and does no part of it",
+   "followUp": "Not drafted: a personal act with no record of its own."
+  },
+  {
+   "duty": "L-23188",
+   "status": "missing",
+   "product": "checking the papers against the remains is an act done at the crematorium. No page keeps the result: the booking has free notes and no identity check, tag number or checked-by field (packages/db/prisma/schema.prisma:3917), and none of the nine approval types is an authorisation to cremate (apps/server/src/modules/approvals/approval-request.service.ts:25). A search of apps and packages for cremat, funeral, deceas, mortuar, embalm, cremulator, hearse, ashes and retort finds no such feature",
+   "followUp": "Point (1) of the L354 amendment of L002 draft FU-ATLAS-ENGAGEMENT-RECORD (who checked which papers, and the tag issued). For a person it waits on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE, an owner question. Referenced."
+  },
+  {
+   "duty": "L-23189",
+   "status": "missing",
+   "product": "taking off jewellery and other items is a physical act; no page keeps a list of items removed and returned",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY with its L106 amendment, which waits on L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "L-23186",
+   "status": "missing",
+   "product": "placing the body in the chamber and running it is physical work with equipment. The booking keeps the planned time (rated under 15200), not the cremation: it has no chamber, no actual start and end and no tag number (packages/db/prisma/schema.prisma:3904). The chamber can be listed in Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:234) with a next maintenance date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260), which only the owner can save (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431) and which logs no use",
+   "followUp": "Point (2) of the L354 amendment of L002 draft FU-ATLAS-ENGAGEMENT-RECORD (one register entry per cremation); L003 draft FU-ATLAS-EQUIPMENT-REGISTER and planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) for the machine. Referenced."
+  },
+  {
+   "duty": "L-23190",
+   "status": "missing",
+   "product": "sweeping the chamber and gathering the remains is physical work; no page keeps a record of it",
+   "followUp": "Not drafted: a physical act. The container each portion went into is under L-23181."
+  },
+  {
+   "duty": "L-23187",
+   "status": "missing",
+   "product": "grinding the bone fragments is physical work with equipment. The grinder can be listed in Settings > Compliance (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:234), which records no use",
+   "followUp": "Not drafted: a physical act with no record of its own. The machine: L003 draft FU-ATLAS-EQUIPMENT-REGISTER; referenced."
+  },
+  {
+   "duty": "L-23181",
+   "status": "partial",
+   "product": "for a pet only. The operator can write each portion, its container and who it goes to in the notes of the cremation booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; apps/server/src/modules/bookings/bookings.controller.ts:172; packages/db/prisma/schema.prisma:3917) at bookings write, which the Staff role has (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). For a person nothing is counted: which data rule covers records about a deceased person is an open owner question (L201 draft FU-ATLAS-DECEASED-DATA-SCOPE). Not held: each portion as its own line with a tag number, who collected it, when and their signature, and a check that every portion is accounted for",
+   "followUp": "Point (3) of the L354 amendment of L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L004 draft FU-ATLAS-ITEM-CUSTODY (release); L022 draft FU-ATLAS-ANIMAL-RECORD (the pet); L201 draft FU-ATLAS-DECEASED-DATA-SCOPE. Referenced."
+  },
+  {
+   "duty": "L-23185",
+   "status": "missing",
+   "product": "collecting and handling remains is physical. A collection can be a booking with a location (packages/db/prisma/schema.prisma:3918), which keeps the time and place and not the handling",
+   "followUp": "Not drafted: a physical act with no record of its own. Records about a deceased person: L201 draft FU-ATLAS-DECEASED-DATA-SCOPE; referenced."
+  },
+  {
+   "duty": "L-23191",
+   "status": "missing",
+   "product": "driving the remains to the crematorium is physical. No page holds a vehicle, driver or trip: a booking has one operator and a location (packages/db/prisma/schema.prisma:3904; packages/db/prisma/schema.prisma:3918)",
+   "followUp": "Not drafted: a physical act with no record of its own. Vehicles: L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L041 amendment; referenced."
+  },
+  {
+   "duty": "L-23183",
+   "status": "missing",
+   "product": "explaining the process is a conversation. An email to the family (apps/server/src/modules/commerce/commerce.controller.ts:1591) is written material around it, and sending one needs revenue write, which the operator does not have",
+   "followUp": "Not drafted: a spoken act. Written information sent with a booking: L100 draft FU-ATLAS-SERVICE-PREP-INSTRUCTIONS; referenced."
+  },
+  {
+   "duty": "L-23180",
+   "status": "missing",
+   "product": "cleaning is physical; a calendar event around it holds no checklist and no record of who cleaned what",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Crematorium operator (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 15200, 23181: slots, notes and completion (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/bookings/bookings.controller.ts:140); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Crematorium operator (employee)",
+   "module": "crm",
+   "access": "read",
+   "why": "who arranged the cremation; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Crematorium operator (employee)",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices, invoices and emails stay with the manager; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a per-member change; author judgement"
+  },
+  {
+   "role": "Crematorium operator (employee)",
+   "module": "settings",
+   "access": "none",
+   "why": "the equipment list is owner-only to save (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  },
+  {
+   "role": "Crematorium manager or owner",
+   "module": "bookings",
+   "access": "write",
+   "why": "slots and operators (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Crematorium manager or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "funeral homes, families and pet owners as contacts (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "role": "Crematorium manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and emails (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Crematorium manager or owner",
+   "module": "expenses",
+   "access": "write",
+   "why": "fuel, maintenance and supplies (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Crematorium manager or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "saving the equipment list, as the owner (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Creating a bookable service needs storefront write or bookings admin (apps/server/src/modules/bookings/bookings.controller.ts:466). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Go ahead with a cremation",
+   "approverRole": "Crematorium manager, on the authority of the family or pet owner",
+   "moneyLimit": null,
+   "product": "none of the nine approval types is this one (apps/server/src/modules/approvals/approval-request.service.ts:25)"
+  },
+  {
+   "decision": "Release remains, a portion or an item to a named person",
+   "approverRole": "Crematorium manager",
+   "moneyLimit": null,
+   "product": "none of the nine approval types is this one (apps/server/src/modules/approvals/approval-request.service.ts:25)"
+  },
+  {
+   "decision": "Pay for fuel or chamber repairs",
+   "approverRole": "Crematorium manager or owner",
+   "moneyLimit": null,
+   "product": "an Expense request can be filed (apps/web/src/app/app/approvals/page.tsx:412); recording an expense does not require one (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "booking.created and booking.completed are emitted (apps/server/src/modules/bookings/bookings.service.ts:1953; apps/server/src/modules/bookings/bookings.service.ts:728) and forwarded (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). Ownership is author judgement. No event marks a cremation done or remains released.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or certification of crematorium operators or crematoria in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (15200, L-23181); 10 missing (3339, L-23188, L-23189, L-23186, L-23190, L-23187, L-23185, L-23191, L-23183, L-23180). Rating rule (LC-D64): partial only where a reachable page does part of the duty or keeps its own record; physical, checking and comforting acts are missing. 15200 has the same rating as in the certified 39-4031.00 (L002c2), which does not rate 3339. 3339 and all ten label-specific rows have the same rating as in the certified 39-4012.00 (L354r2; 3339 as its 23184). No rating differs. Row 15200 is judged on cremation slots only, where the anchor judges whole funerals. No new follow-up is drafted: the gaps found are already held by the drafts named in the rows.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:09:19Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
