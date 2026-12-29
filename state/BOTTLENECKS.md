@@ -164,6 +164,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude | claude | active | 639 | 2076 | 134 | 2027 | 612 |
 | Claude-Gauss | claude | active | 0 | 8 | 0 | 4 | 12 |
 | Claude-r1 | claude | active | 0 | 0 | 0 | 0 | 0 |
+| Claude-r3 | claude | active | 0 | 0 | 0 | 0 | 0 |
 | Claude-w1 | claude | active | 2 | 2 | 0 | 0 | 4 |
 | Claude-w2 | claude | active | 3 | 0 | 0 | 2 | 5 |
 | Claude-w3 | claude | active | 1 | 2 | 0 | 6 | 9 |
@@ -172,6 +173,6 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 Leases: 4 open, 2 stale (expired, free to take over), 836 done, 3 released, 4 takeovers.
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:30Z)
 - STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:47Z)
-Queue depth: 461 units (461 ready, 0 waiting, 0 owner-blocked); 185 global labels still to author; 0 global labels not on the branch; WIP cap 12 (368 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, IG006-INGEST-RECORD.
+Queue depth: 461 units (461 ready, 0 waiting, 0 owner-blocked); 185 global labels still to author; 0 global labels not on the branch; WIP cap 14 (368 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, IG006-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

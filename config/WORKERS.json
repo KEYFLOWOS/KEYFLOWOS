@@ -66,6 +66,19 @@
    "registeredUtc": "2026-12-29T00:28:26Z",
    "status": "active"
   },
+  "Claude-r3": {
+   "kind": "claude",
+   "legacy": false,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "sessionPrefixes": [
+    "session_017o9EBgStoToVMAA9n5ZDvA"
+   ],
+   "driveFolder": "Claude/Claude-r3/",
+   "registeredUtc": "2026-12-29T00:28:34Z",
+   "status": "active"
+  },
   "Claude-w1": {
    "kind": "claude",
    "legacy": false,
@@ -115,6 +128,7 @@
   "Claude": "f84a66d3643ac4d239fa727b6957a7a3e343e8a408ef71778571a7c23dee6ee8",
   "Claude-Gauss": "0113909bf30c1f4fe750b4b82193b4d10bd2a8114033f3ce5175f46160447128",
   "Claude-r1": "16f5dfb55116abf82b756c8816cbe3b6ef4c3ec7c6d40e5d4f36fba070a30377",
+  "Claude-r3": "4613155d9dfb2eec5a15db8f907308b186e304ca702eb74b3ac8fe3f4b34c77c",
   "Claude-w1": "9aba7cf6a9c8fff3574dcbd63d53add712b2452412a65ab437aaa99b1564da3e",
   "Claude-w2": "97834dbea63bd80778efab2d0bb6ff82e0ea766081bc6c2be44768072f0c3e69",
   "Claude-w3": "99a64e692028a8fd33f72c8b92c537f7a395eb464f38245cad75f2e91f22bfd3"

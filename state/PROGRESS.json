@@ -8165,6 +8165,16 @@
     "driveFolder": "Claude/Claude-r1/"
    },
    {
+    "name": "Claude-r3",
+    "kind": "claude",
+    "status": "active",
+    "legacy": false,
+    "models": [
+     "claude-opus-5-6"
+    ],
+    "driveFolder": "Claude/Claude-r3/"
+   },
+   {
     "name": "Claude-w1",
     "kind": "claude",
     "status": "active",
@@ -8316,7 +8326,7 @@
    "ownerBlocked": 0,
    "remainingLabels": 185,
    "globalsNotOnBranch": 0,
-   "wipCap": 12,
+   "wipCap": 14,
    "openBatches": 368,
    "next": [
     "G013-LEAN-RECORD",
