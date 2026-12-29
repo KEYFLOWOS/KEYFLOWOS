@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG127-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG127",
+ "record": {
+  "file": "scope/ingest/IG127.json",
+  "sha256": "b64bca422f9ef0f26fce4f5ba6acae9ed5acd02ecd683e69a896405d7723f892",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3a37f5d8c8998b02",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Insurance branch manager -> 11-3031.00 (narrower, ALIAS). Agree. Task 21312 names risk and insurance departments and branches, and the description names insurance activities of a branch. Plain 'Branch manager' was refused in LC-D69 as any branch business; naming the insurer removes that ambiguity. Rejecting draft 11-2022.00 is honest. No duty of its own; lean-certified. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-3bbbf202b2edbba8",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Tattoo artist -> 39-9099.00 (exact, NEEDS_REVIEW). Agree. The title is listed only under two residual codes, 39-9099.00 and 27-1019.00; 39-9099.00 has no task statements and holds no lean, depth or breadth certificate, only an LC-D66a alias, so NEEDS_REVIEW is the method the rule gives. The owner has since ruled on this label (LC-D73a); this review only judges the record. Checked line by line: 2 of 2 job_titles.csv and 0 of 0 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
