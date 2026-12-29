@@ -14,9 +14,23 @@
  "ttlMin": 120,
  "handoff": {
   "branchPaths": [],
-  "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "driveFiles": [
+   {
+    "name": "REVIEW-PW-DISC-72423d45601fcb79-G067-r1-claude-opus-5-6-Claude-r2.json",
+    "driveId": "1bxMHZgIoHX7WeFZ4z5i1KnFdvqqXoEMV",
+    "receiptSha256": "2a412213987949a40791122941902c7ed7e9e68003a72cf5a127d1d12737e4d8"
+   },
+   {
+    "name": "REVIEW-PW-DISC-75e96f2cbbdb99e7-G067-r1-claude-opus-5-6-Claude-r2.json",
+    "driveId": "1Qkd4ch5OBAntSNxPgbjX6Yue9AL3EEpF",
+    "receiptSha256": "ae8bf1c957552ee2b9ec1c154dbda6fa576916946625730eb9aeb3e858e5e7f0"
+   }
+  ],
+  "driveFolder": "Claude/w3/",
+  "note": "Recorder checks done: Drive payloads byte-equal to HANDOFF sha256, LEAN_OK, LANE_OK, reviews PASS on exact payload sha; r2 review copies in Claude/w3 with receipts (receipt drive ids 1S33AmeFOjstsU7_pnhW5ote09AncJmfF, 1lKSJPZUnpn7XkjnTcUru448Lbo-ZKInd). Waiting SEQ-CL (held by w2). Coordinator answer in DECISIONS_NEEDED: record as lean dossiers.",
+  "atUtc": "2026-12-29T18:16:26Z",
+  "by": "Claude-w3",
+  "token": 3
  },
  "history": [
   {
