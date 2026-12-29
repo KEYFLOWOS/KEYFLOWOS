@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG351-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG351",
+ "record": {
+  "file": "scope/ingest/IG351.json",
+  "sha256": "605e241fcf4a271b17001f2e7b718de5a03f17381d0fe927f9b80b3ae6fbc376",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fc70d81ad3ccffe9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "41-4012.00 opened: 4 quoted task(s) match task_statements.csv word for word and 4 cited job_titles.csv row(s) were read. The record names four codes with Account Manager but not the chosen 41-4012.00, which lists key and enterprise account titles (job_titles.csv). That strengthens the anchor."
+  },
+  {
+   "id": "PW-DISC-fca5685ee46a3559",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-1075.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Union Organizer and Labor Organizer are both under 13-1075.00; recruiting members is not a stated task."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
