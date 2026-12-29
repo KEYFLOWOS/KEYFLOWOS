@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G029-LEAN-AUTHOR",
+ "batch": "G029",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G029",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-6cf4903d2148f92a",
+   "file": "LEAN-PW-DISC-6cf4903d2148f92a-G029r1.json",
+   "sha256": "e3ff796dbd9b3cf3d985d5974ba074af68751f0b0d7319559ec854841cf4b7de",
+   "branchPath": "wip/G029/r1/LEAN-PW-DISC-6cf4903d2148f92a-G029r1.json",
+   "driveId": "1DfSGvpwf68Bw9COYSxjsBld1TZKkSLFp",
+   "receiptSha256": "4fc0f6842b517ec3a80a4435ad0efc28966871575e549c46c57b82bee9798aec",
+   "receiptFile": "wip/G029/r1/LEAN-PW-DISC-6cf4903d2148f92a-G029r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-3b039cf4b923e458",
+   "file": "LEAN-PW-DISC-3b039cf4b923e458-G029r1.json",
+   "sha256": "d3335532cef24eb7bba8b4a59440b595ca277e3bb2faa8741a9d23f05147ad6a",
+   "branchPath": "wip/G029/r1/LEAN-PW-DISC-3b039cf4b923e458-G029r1.json",
+   "driveId": "1i_KRvg2a-uaRf4u_TaDeKLEQ_yeIQQIl",
+   "receiptSha256": "4a05708576a1b445b3abf75677276208a221ffa9b8b4e55c11e8dab2f3fd5fda",
+   "receiptFile": "wip/G029/r1/LEAN-PW-DISC-3b039cf4b923e458-G029r1-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers; READY for independent review. For the queue owner: Inside Sales Representative is an O*NET title under seven codes (41-3021, 41-3031, 41-3091, 41-4011, 41-4012, 41-9031, 41-9041); Admissions Clerk is under 43-4071 and 43-4111. Reviewer: please test the Do Not Contact statements and row 8114 on Inside sales representative (missing here, unrated in the anchor)."
+}

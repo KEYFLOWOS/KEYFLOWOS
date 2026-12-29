@@ -10,6 +10,7 @@
    "G001",
    "G017",
    "G023",
+   "G029",
    "G042",
    "G043",
    "IG052",
@@ -30,15 +31,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
-    "REVIEW": 5,
+    "REVIEW": 6,
     "REPAIR": 1,
-    "AUTHOR": 376
+    "AUTHOR": 375
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 593,
+  "remainingLabels": 591,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -290,6 +291,38 @@
    "queuePosition": 8
   },
   {
+   "id": "G029-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G029",
+   "ids": [
+    "PW-DISC-6cf4903d2148f92a",
+    "PW-DISC-3b039cf4b923e458"
+   ],
+   "titles": [
+    "Inside sales representative",
+    "School admissions clerk"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G029-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    28,
+    "G029-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 9
+  },
+  {
    "id": "G042-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -319,7 +352,7 @@
     41,
     "G042-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G043-LEAN-REVIEW-R1",
@@ -351,7 +384,7 @@
     42,
     "G043-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -382,7 +415,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -411,7 +444,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -439,35 +472,6 @@
     1,
     21,
     "G022-LEAN-AUTHOR"
-   ],
-   "queuePosition": 13
-  },
-  {
-   "id": "G029-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G029",
-   "ids": [
-    "PW-DISC-6cf4903d2148f92a",
-    "PW-DISC-3b039cf4b923e458"
-   ],
-   "titles": [
-    "Inside sales representative",
-    "School admissions clerk"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    28,
-    "G029-LEAN-AUTHOR"
    ],
    "queuePosition": 14
   },

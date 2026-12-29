@@ -1,0 +1,557 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G029r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G029",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6cf4903d2148f92a",
+ "title": "Inside sales representative",
+ "globalLabel": {
+  "id": "PW-DISC-6cf4903d2148f92a",
+  "title": "Inside sales representative",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2135 (canonicalCandidate 41-4012.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "41-4012.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 91.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1251"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 41-4012.00 (L006c1) and, for the four label-specific duties, the certified 41-9041.00 (L070c1). Task 8114 is listed but not rated in the certified anchor. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:633. The 18 tasks of 41-4012.00 are task_statements.csv:12280-12297. O*NET lists the title Inside Sales Representative (in two rows with the short form Inside Sales Rep) under seven codes: 41-3021.00 job_titles.csv:22581; 41-3031.00 job_titles.csv:22664; 41-3091.00 job_titles.csv:22750; 41-4011.00 job_titles.csv:22802; 41-4012.00 job_titles.csv:22935; 41-9031.00 job_titles.csv:23168; 41-9041.00 job_titles.csv:23200.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on inside sales and on college admission) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "FLAG, title used by seven occupations. Reading chosen: a seller at a wholesaler, distributor or manufacturer who works from the office by phone and email, answers and calls trade customers, quotes, takes orders, follows up, and books visits for the field representative. It fits the queue's anchor 41-4012.00 and its description (sells goods for wholesalers or manufacturers). The other six codes, all certified, would change this: 41-3021.00 insurance sales and 41-3031.00 securities and financial services add policies, investments and licensing; 41-3091.00 sells services, so stock, samples and delivery drop out; 41-4011.00 sells technical and scientific products and needs product training and demonstrations; 41-9031.00 is a sales engineer who designs the solution; 41-9041.00 is scripted cold calling, with quotes and account care mostly gone. Because the exact title already sits under certified codes, the owner may prefer an alias to a dossier; that is not decided here. Near label: Sales representative (PW-DISC-ad07cbfef7058e9d, same anchor), which includes field work. Rated for one inside seller at a small distributor in Trinidad and Tobago; this frame is author judgement (UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "8115",
+   "duty": "Contact regular and prospective customers to demonstrate products, explain product features, and solicit orders.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:12288",
+    "task_ratings.csv:107460"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8120",
+   "duty": "Identify prospective customers by using business directories, following leads from existing clients, participating in organizations and clubs, and attending trade shows and conferences.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:12289",
+    "task_ratings.csv:107469"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8113",
+   "duty": "Answer customers' questions about products, prices, availability, product uses, and credit terms.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:12280",
+    "task_ratings.csv:107388"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8114",
+   "duty": "Recommend products to customers, based on customers' needs and interests.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12281",
+    "task_ratings.csv:107397"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8116",
+   "duty": "Estimate or quote prices, credit or contract terms, warranties, and delivery dates.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:12282",
+    "task_ratings.csv:107406"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20268",
+   "duty": "Negotiate details of contracts and payments.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12293",
+    "task_ratings.csv:107505"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "20267",
+   "duty": "Prepare sales contracts and order forms.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:12284",
+    "task_ratings.csv:107424"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8119",
+   "duty": "Provide customers with product samples and catalogs.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:12285",
+    "task_ratings.csv:107433"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8117",
+   "duty": "Consult with clients after sales or contract signings to resolve problems and to provide ongoing support.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12283",
+    "task_ratings.csv:107415"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8124",
+   "duty": "Perform administrative duties, such as preparing sales budgets and reports, keeping sales records, and filing expense account reports.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:12287",
+    "task_ratings.csv:107451"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "8121",
+   "duty": "Arrange and direct delivery and installation of products and equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:12297",
+    "task_ratings.csv:107541"
+   ],
+   "anchor": "41-4012.00"
+  },
+  {
+   "id": "L-4625",
+   "duty": "Answer telephone calls from potential customers who have been solicited through advertisements.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:12411",
+    "task_ratings.csv:108567"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9041.00 Telemarketers, task 4625, statement copied exactly (task_statements.csv:12411; importance and type are that occupation's). For this title: taking calls and emails from customers who saw an advertisement, a catalogue or the website."
+  },
+  {
+   "id": "L-4626",
+   "duty": "Telephone or write letters to respond to correspondence from customers or to follow up initial sales contacts.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:12413",
+    "task_ratings.csv:108585"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9041.00 Telemarketers, task 4626, statement copied exactly (task_statements.csv:12413; importance and type are that occupation's). For this title: calling or writing again after a first talk, a quote or an order that went quiet."
+  },
+  {
+   "id": "L-4622",
+   "duty": "Record names, addresses, purchases, and reactions of prospects contacted.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:12409",
+    "task_ratings.csv:108549"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9041.00 Telemarketers, task 4622, statement copied exactly (task_statements.csv:12409; importance and type are that occupation's). For this title: keeping the customer record after each call: who, what they buy, what they said."
+  },
+  {
+   "id": "L-4628",
+   "duty": "Schedule appointments for sales representatives to meet with prospective customers or for customers to attend sales presentations.",
+   "taskType": "Supplemental",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:12416",
+    "task_ratings.csv:108612"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9041.00 Telemarketers, task 4628, statement copied exactly (task_statements.csv:12416; importance and type are that occupation's). For this title: booking a visit for the field sales representative when the customer wants to see the goods."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 18 tasks of 41-4012.00, those done from a desk. Left out: 8129 and 8128 (shelf position and displays in shops), the field representative's work; 8118 (drawings and bids), closer to a sales engineer; 8122 (watching the market) and 8125 (credit information), done by the manager or accounts in this frame; 8127 (stock and reordering), whose stock check is rated under 8113 and whose reorder is purchasing; 8126 (forwarding orders to manufacturers), purchasing too. The certified dossier rates 8122 missing, 8125 missing, 8127 partial and 8126 missing. Label-specific: four tasks of 41-9041.00 that put the phone and email side in. Its scripted selling tasks are left out because they belong to the other reading.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:26371"
+  },
+  {
+   "category": "Sales and marketing software",
+   "example": "HubSpot software",
+   "row": "software_skills.csv:26310"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26332"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26337"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Teams",
+   "row": "software_skills.csv:26342"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "NetSuite ERP",
+   "row": "software_skills.csv:26350"
+  },
+  {
+   "category": "Internet protocol IP multimedia subsystem software",
+   "example": "Voice over internet protocol VoIP system software",
+   "row": "software_skills.csv:26390"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "LinkedIn",
+   "row": "software_skills.csv:26320"
+  },
+  {
+   "category": "Helpdesk or call center software",
+   "example": "Softphone software",
+   "row": "software_skills.csv:26654"
+  }
+ ],
+ "toolsNote": "Eight of the software rows of 41-4012.00 and one of 41-9041.00. Design, medical and programming rows of the anchor are left out.",
+ "records": [
+  {
+   "name": "Customer account",
+   "fields": [
+    "company and buyer",
+    "phone and email",
+    "price tier",
+    "status",
+    "last contact and next contact date",
+    "do not contact"
+   ],
+   "basis": "tasks 8115, 4622; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) with a price tier (apps/web/src/components/contacts/contact-detail-info.tsx:490) and the Do Not Contact flag (apps/web/src/components/contacts/contact-detail-info.tsx:438)"
+  },
+  {
+   "name": "Lead",
+   "fields": [
+    "name",
+    "where it came from",
+    "what they asked for",
+    "date",
+    "next step"
+   ],
+   "basis": "tasks 8120, 4625; product: a contact with status Lead (packages/db/prisma/schema.prisma:2535) and source (apps/web/src/components/contacts/contact-form.tsx:503)"
+  },
+  {
+   "name": "Call note",
+   "fields": [
+    "date and time",
+    "who called whom",
+    "what was said",
+    "outcome",
+    "next step"
+   ],
+   "basis": "tasks 4622, 4626; product: a free-text note (apps/server/src/modules/crm/crm.controller.ts:1056); no call record"
+  },
+  {
+   "name": "Quote",
+   "fields": [
+    "customer",
+    "lines, quantity and price",
+    "discount",
+    "valid until",
+    "delivery date and terms",
+    "sent, viewed, accepted"
+   ],
+   "basis": "task 8116; product: a quote (packages/db/prisma/schema.prisma:3564); delivery date and terms are not fields"
+  },
+  {
+   "name": "Order",
+   "fields": [
+    "customer and order number",
+    "items and quantity",
+    "price agreed",
+    "delivery date",
+    "invoice"
+   ],
+   "basis": "task 20267; product: the invoice only (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "name": "Visit booked for the field representative",
+   "fields": [
+    "customer",
+    "representative",
+    "date and place",
+    "reason",
+    "set by"
+   ],
+   "basis": "task 4628; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207); set by is not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Answer an enquiry by phone or email, or call a prospect",
+   "duty": "L-4625"
+  },
+  {
+   "step": "Find the customer or add the lead with its source",
+   "duty": "8120"
+  },
+  {
+   "step": "Ask what they need and check price and stock",
+   "duty": "8113",
+   "decision": {
+    "question": "Can this be sold from the office?",
+    "branches": [
+     "yes: quote now",
+     "they want to see the goods: book the field representative",
+     "not in stock: offer another product or a date",
+     "asked not to be contacted: mark Do Not Contact and stop"
+    ]
+   }
+  },
+  {
+   "step": "Book the visit when one is needed",
+   "duty": "L-4628"
+  },
+  {
+   "step": "Send the quote",
+   "duty": "8116"
+  },
+  {
+   "step": "Call or write again before the quote runs out",
+   "duty": "L-4626",
+   "decision": {
+    "question": "What did the customer say?",
+    "branches": [
+     "accepted: take the order",
+     "price too high: change it within the limit, or ask the manager",
+     "no answer: set the next date",
+     "no: write down the reason and close it"
+    ]
+   }
+  },
+  {
+   "step": "Turn the accepted quote into an invoice and pass the order to the store",
+   "duty": "20267"
+  },
+  {
+   "step": "Check that the goods arrived and deal with any problem",
+   "duty": "8117"
+  },
+  {
+   "step": "Write up the call and set the next contact date",
+   "duty": "L-4622"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In some firms accounts makes the invoice, not the seller.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on calling or emailing people who did not ask for it, any do-not-call register, recording calls, personal data on bought lists, tax on sales and consumer rights on distance sales were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8115",
+   "status": "partial",
+   "product": "the customer record and the follow-up. Customers are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with dated notes (apps/server/src/modules/crm/crm.controller.ts:1056); a next-contact date becomes a dated task (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293); a phone number opens the member's own phone (apps/web/src/components/contacts/contact-detail-header.tsx:448), and nothing is recorded by that. The order is asked for with a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298). Not held: a log of calls (a server route exists, apps/server/src/modules/crm/crm.controller.ts:1692, but no page calls it; Call tasks are hidden, packages/shared/src/v1-modules.ts:180), a repeating call round, and a list of whom to call next. Deals are hidden until the owner turns on Advanced CRM (packages/shared/src/v1-modules.ts:124) and are not counted; the contact board by status is the v1 stand-in (apps/web/src/app/app/crm/pipeline/pipeline-kanban.tsx:316; apps/web/src/lib/crm-constants.ts:1). Explaining products is spoken",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L006 draft FU-ATLAS-CALL-CYCLE; L070 draft FU-ATLAS-OUTBOUND-CALL-LIST. Referenced."
+  },
+  {
+   "duty": "8120",
+   "status": "covered",
+   "product": "the prospect record is whole, as in the certified anchor row: a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617) starts as a lead (packages/db/prisma/schema.prisma:2535) with its source (apps/web/src/components/contacts/contact-form.tsx:503), or a list comes in from a file (apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363). Finding the prospects is the person's own work",
+   "followUp": null
+  },
+  {
+   "duty": "8113",
+   "status": "partial",
+   "product": "price and availability. The product list has the catalogue price at revenue read (apps/server/src/modules/commerce/commerce.controller.ts:346); a customer on the Wholesale tier is offered the wholesale price on new quotes (apps/web/src/components/contacts/contact-detail-info.tsx:490); quantity is on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219). A sale on an invoice does not lower the count, so availability is only as good as the last adjustment (L002 draft FU-ATLAS-INVOICE-STOCK). Not held: credit terms per customer, which sit behind a server route no web page calls (apps/server/src/modules/governance/relationship-crm.controller.ts:148). Explaining product uses is spoken",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  },
+  {
+   "duty": "8114",
+   "status": "missing",
+   "product": "recommending a product is advice, given from knowledge of the goods and the customer. Around it only: past quotes and invoices show on the customer's page (apps/web/src/app/app/crm/contacts/[contactId]/quotes-invoices/page.tsx:76), and the needs can be a note (apps/server/src/modules/crm/crm.controller.ts:1056). This task is not rated in the certified anchor",
+   "followUp": "Not drafted: the judging is the person's own work; what the customer said is held by L005 draft FU-ATLAS-INTERACTION-LOG."
+  },
+  {
+   "duty": "8116",
+   "status": "partial",
+   "product": "the price. A quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298) has lines, a discount (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95) and an expiry date (packages/db/prisma/schema.prisma:3578), and goes out by email with a link the customer can accept (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/server/src/modules/commerce/commerce.controller.ts:1261). It keeps when it was viewed and accepted (packages/db/prisma/schema.prisma:3584; packages/db/prisma/schema.prisma:3585). Not held as fields: delivery date, warranty and credit terms; they can only be typed in the notes",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; L006 draft FU-ATLAS-ORDER-DELIVERY. Referenced."
+  },
+  {
+   "duty": "20268",
+   "status": "partial",
+   "product": "what was agreed. The quote is edited at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1332) and the invoice carries a due date (packages/db/prisma/schema.prisma:3647); part payments are recorded (apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: payment terms per customer and an agreed schedule of part payments. The bargaining is spoken",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS; L002 draft FU-ATLAS-INSTALMENT-PLAN. Referenced."
+  },
+  {
+   "duty": "20267",
+   "status": "partial",
+   "product": "the order becomes an invoice: an accepted quote is converted at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1362), or an invoice is made directly (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: a sales order between the two, or an order form with the customer's own order number as a field. Contracts are hidden (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; Contracts return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "8119",
+   "status": "partial",
+   "product": "showing the goods. a product has a public page with its catalogue price that a customer can open by link (apps/web/src/app/book/[slug]/product/[productId]/page.tsx:189), but no page makes a price list or catalogue at the customer's tier, and the email window sends no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). A sample sent out is only a stock adjustment marked Manual Adjustment (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649; apps/server/src/modules/marketplace/marketplace.controller.ts:623) at storefront write, which names no customer; here the storekeeper does it",
+   "followUp": "L006 draft FU-ATLAS-CATALOG-SAMPLES; referenced."
+  },
+  {
+   "duty": "8117",
+   "status": "missing",
+   "product": "talking the customer through a problem is the duty itself and is spoken. Around it only: a note (apps/server/src/modules/crm/crm.controller.ts:1056), a dated task (apps/server/src/modules/crm/crm.controller.ts:1293), and a credit note or refund at revenue write once the matter is decided (apps/server/src/modules/finance/finance.controller.ts:1600; apps/server/src/modules/commerce/commerce.controller.ts:2233). Helpdesk, the case record, is hidden (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L005 draft FU-ATLAS-RETURN-RESTOCK; planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo). Referenced."
+  },
+  {
+   "duty": "8124",
+   "status": "partial",
+   "product": "the sales records themselves: quotes and invoices, with revenue by customer or product on Reports (apps/server/src/modules/reports/reports.controller.ts:340; apps/web/src/lib/nav-config.ts:250). Not held: sales per rep. Neither a quote nor an invoice names the salesperson (packages/db/prisma/schema.prisma:3564; packages/db/prisma/schema.prisma:3629); the staff line in Revenue by Source is the staff member on a booking (apps/server/src/modules/commerce/revenue-reporting.service.ts:587), not the seller. Sales budgets and the Sales team page are hidden (packages/shared/src/v1-modules.ts:279; packages/shared/src/v1-modules.ts:170). An office seller has few expense claims, and none is counted here",
+   "followUp": "L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION; referenced."
+  },
+  {
+   "duty": "8121",
+   "status": "missing",
+   "product": "arranging delivery needs a delivery record, which v1 does not show: delivery notes (packages/db/prisma/schema.prisma:5086) belong to Continental operations, hidden in v1 (packages/shared/src/v1-modules.ts:342), and an invoice has no delivery date. A promised date can be typed in the quote's notes",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY; referenced."
+  },
+  {
+   "duty": "L-4625",
+   "status": "partial",
+   "product": "finding or adding the caller. KEYFLOW v1 answers no telephone. The caller is looked up or added as a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and the advertisement typed as the source (apps/web/src/components/contacts/contact-form.tsx:503), which a smart list can filter (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:268). Not held: the call itself. An email reply from a customer is read in Gmail: the server can list the mailbox (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route, and Inbox is hidden (packages/shared/src/v1-modules.ts:201)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L070 draft FU-ATLAS-OUTBOUND-CALL-LIST (part 5, results by source). Referenced."
+  },
+  {
+   "duty": "L-4626",
+   "status": "partial",
+   "product": "writing and reminding. A follow-up is a dated task (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293); the call itself leaves no record (apps/web/src/components/contacts/contact-detail-header.tsx:448). To write, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The quote can be sent again (apps/server/src/modules/commerce/commerce.controller.ts:1624) and an unpaid invoice reminded by hand (apps/server/src/modules/commerce/commerce.controller.ts:1829; apps/web/src/app/app/commerce/invoices/page.tsx:198). The email window, the quote email, the invoice email and a reminder sent by hand (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/server/src/modules/commerce/commerce.controller.ts:1783; apps/server/src/modules/commerce/commerce.controller.ts:1829) do not check Do Not Contact: the flag is not read anywhere in the commerce module or in those pages. The Call button (apps/web/src/components/contacts/contact-detail-header.tsx:448) and the WhatsApp button (apps/web/src/components/contacts/contact-detail-header.tsx:466) do not check it either, though the text shown when the flag is set says outbound buttons will warn (apps/web/src/components/contacts/contact-detail-info.tsx:190). Automatic emails do check it (apps/server/src/modules/notifications/transactional-email.service.ts:384). Sequences are hidden (packages/shared/src/v1-modules.ts:142), though the Contacts bulk bar still shows an Enroll button (apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:497); it is not counted",
+   "followUp": "L070 draft FU-ATLAS-OUTBOUND-CALL-LIST (part 6, Do Not Contact on the doors a member uses); L049 draft FU-ATLAS-COMPOSER-HIDDEN-ROUTE; L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE. Referenced."
+  },
+  {
+   "duty": "L-4622",
+   "status": "partial",
+   "product": "name, address and phones on the contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754), purchases as the customer's quotes and invoices (apps/web/src/app/app/crm/contacts/[contactId]/quotes-invoices/page.tsx:76), and interest as a status or tag (apps/web/src/lib/crm-constants.ts:1). Not held: the reaction to a call as an outcome; it is free text in a note (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L070 draft FU-ATLAS-OUTBOUND-CALL-LIST (part 3, outcomes). Referenced."
+  },
+  {
+   "duty": "L-4628",
+   "status": "partial",
+   "product": "the visit is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) with the field representative as its staff member (packages/db/prisma/schema.prisma:3904; apps/web/src/app/app/bookings/components/booking-form.tsx:245), a place (packages/db/prisma/schema.prisma:3918) and notes (packages/db/prisma/schema.prisma:3917). Not held: who set the appointment, so the inside seller gets no credit for it",
+   "followUp": "L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Inside sales representative (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "customers, leads, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). It can be limited to their own customers (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)"
+  },
+  {
+   "role": "Inside sales representative (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, orders as invoices, and all email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens refunds, credit notes and journals (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:1600; apps/server/src/modules/finance/finance.controller.ts:156), more than the work needs (FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874)"
+  },
+  {
+   "role": "Inside sales representative (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits for the field representative (apps/server/src/modules/bookings/bookings.controller.ts:207); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Inside sales representative (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "stock quantities; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). The Inventory page sits under Sales (apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Inside sales representative (member)",
+   "module": "analytics",
+   "access": "read",
+   "why": "Reports needs revenue and analytics (apps/web/src/lib/nav-config.ts:250); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Storekeeper (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "the stock adjustment for a sample (apps/server/src/modules/marketplace/marketplace.controller.ts:623), a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Sales manager or owner (owner or admin)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting staff and setting access (apps/server/src/modules/identity/identity.controller.ts:1337; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Sales manager or owner (owner or admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Discount below the customer's tier price",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "none enforced: any member with revenue write sets a discount on a quote (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95); a General request can be filed separately (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Sell on credit, or take an order from a customer who is behind",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "no limit or terms per customer, and no check on a quote or invoice"
+  },
+  {
+   "decision": "Credit note or refund",
+   "approverRole": "Sales manager or owner",
+   "moneyLimit": null,
+   "product": "revenue write only (apps/server/src/modules/finance/finance.controller.ts:1600; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists quote., deal. and lead.; deals are hidden in v1, and quotes and leads are shared with the field representative and the owner. No call event is emitted by the Call button, which is a phone link.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked for a seller of ordinary goods in Trinidad and Tobago; no body is named. Insurance and securities sellers with this title are outside the reading."
+ },
+ "productGapsNote": "1 covered; 11 partial (8115, 8113, 8116, 20268, 20267, 8119, 8124, L-4625, L-4626, L-4622, L-4628); 3 missing (8114, 8117, 8121). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The ten anchored rows the certified 41-4012.00 (L006c1) rates have the same status here. 8114 is not rated there and is missing under the rule, as advising. The four label-specific rows have the same status as in 41-9041.00 (L070c1). Differences from the certified anchor are in wording and weight, not in status: visits, trade shows, in-shop displays and expense claims carry little weight; answering calls, writing, reminding and booking visits for a field representative are added; and the missing Do Not Contact check on emails sent by hand is said in full, because this person sends them all day. No new follow-up is drafted: each gap is held by a draft, a planned item or a hidden module named in its row. The drafts L068 (FU-ATLAS-STUDENT-RECORD), L070 (FU-ATLAS-OUTBOUND-CALL-LIST) and L073 (its amendment for schools) were opened in this session; other FU-ATLAS drafts are named as the certified dossiers name them and were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:40:03Z",
+  "note": "time this file was built; one product survey served both G029 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

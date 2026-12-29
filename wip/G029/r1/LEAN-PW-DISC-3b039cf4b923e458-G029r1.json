@@ -1,0 +1,517 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G029r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G029",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-3b039cf4b923e458",
+ "title": "School admissions clerk",
+ "globalLabel": {
+  "id": "PW-DISC-3b039cf4b923e458",
+  "title": "School admissions clerk",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:48 (canonicalCandidate 43-4171.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-4171.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 89.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1023"
+ },
+ "derivedFrom": "New dossier. The anchor 43-4171.00 is certified at depth (CL-ONET-20261209-D106-r8, admitted by AG-ADMIT-20261210-A009-r2), written for a medical front desk; it has no covered, partial or missing rows, and no lean dossier of the code exists. The anchored rows were therefore compared by script with the G011 dossier of Patient access officer (PW-DISC-9a5ddf451d364207, same anchor, a global-label dossier), which does not rate 760; that row was compared with L-760 in the G033 dossier of Admissions officer. The label-specific rows were compared with the certified 25-1194.00 (L348), 43-4111.00 (L019c2) and 43-4071.00 (L077). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:668. The 18 tasks of 43-4171.00 are task_statements.csv:12905-12922; none names a school. No job title in O*NET is School Admissions Clerk. Near titles: \"Student Admissions Clerk\" (43-4199.00, job_titles.csv:24909), a code with no tasks that is covered by 43-4171.00; \"Admissions Clerk\" (43-4071.00, job_titles.csv:24415); \"Admissions Clerk\" (43-4111.00, job_titles.csv:24513); \"Enrollment Clerk\" (43-4071.00, job_titles.csv:24435); \"Registration Clerk\" (43-4171.00, job_titles.csv:24797); \"Registrar\" (43-4171.00, job_titles.csv:24796); \"Elementary School Registrar\" (43-4199.00, job_titles.csv:24886). For hospitals: \"Hospital Admissions Clerk\" (43-6013.00, job_titles.csv:25751).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on inside sales and on college admission) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the clerk in a school office who receives application forms, checks that they are complete, writes to parents for missing papers, books interviews and entry tests, records the head's decision, enrols the pupil, takes or invoices the registration fee and keeps the pupil records. This is not a receptionist, although the queue's anchor 43-4171.00 is the reception code, so greeting visitors and the switchboard are left out. It is not the Admissions officer (PW-DISC-89dc2d86c3f76306), who recruits, interviews and recommends or decides, nor the Exam administrator, who runs sittings. FLAG 1: near titles sit under certified codes (43-4071.00 and 43-4111.00 list Admissions Clerk; 43-4199.00 lists Student Admissions Clerk), and School registrar (PW-DISC-0779d000f87ad568) is close to this work, so the owner may prefer one dossier for them. FLAG 2: applicants are often children. KEYFLOW does little that is particular to a child's record. A contact can be marked Under 18 (packages/shared/src/contact-age-groups.ts:2; apps/web/src/components/contacts/contact-form.tsx:523), but no page or rule was found that acts on it. There is no date of birth or guardian field. A child cannot be linked to a parent on a v1 page, since Contact network is hidden (packages/shared/src/v1-modules.ts:161). Two contacts may not share an email or a phone (packages/db/prisma/schema.prisma:2667), so brothers and sisters cannot each carry the parent's address. The consent record is about messages, not a guardian's permission to hold a child's data (packages/db/prisma/schema.prisma:11497). Every member with crm read sees the child's contact and notes, unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284); one note cannot be closed to some readers. The contact export carries the age group and internal notes (apps/web/src/lib/contacts-export.ts:32; apps/web/src/lib/contacts-export.ts:35). The guard that refuses health details follows the business's pack, and the school pack is on the standard setting (packages/shared/src/capabilities/archetype-packs.ts:258; apps/server/src/core/capabilities/non-phi-boundary.service.ts:47), so a medical or special-needs remark in a note is not stopped. What does exist: a contact's data can be handed over as a file (apps/web/src/components/contacts/contact-detail.tsx:243; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:106) and erased with Forget after a waiting time, seven days unless changed (apps/web/src/components/contacts/contact-detail.tsx:271; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:150; apps/server/src/modules/crm/privacy/contact-privacy.service.ts:41). Whether these limits are acceptable for a school, and whether fee-charging schools are in the v1 audience at all, is for the owner (L068 draft FU-ATLAS-STUDENT-RECORD and its L073 amendment); no rating here depends on it. Rated for one clerk at a small private, fee-charging school in Trinidad and Tobago; this frame is author judgement (UNVERIFIED). A government school is outside the frame.",
+ "coreDuties": [
+  {
+   "id": "760",
+   "duty": "Enroll individuals to participate in programs and notify them of their acceptance.",
+   "taskType": "Supplemental",
+   "importance": 3.22,
+   "rows": [
+    "task_statements.csv:12921",
+    "task_ratings.csv:113112"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "749",
+   "duty": "File and maintain records.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:12911",
+    "task_ratings.csv:113022"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "750",
+   "duty": "Transmit information or documents to customers, using computer, mail, or facsimile machine.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:12909",
+    "task_ratings.csv:113004"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "751",
+   "duty": "Schedule appointments and maintain and update appointment calendars.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12908",
+    "task_ratings.csv:112995"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "745",
+   "duty": "Receive payment and record receipts for services.",
+   "taskType": "Core",
+   "importance": 4.64,
+   "rows": [
+    "task_statements.csv:12907",
+    "task_ratings.csv:112986"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "753",
+   "duty": "Provide information about establishment, such as location of departments or offices, employees within the organization, or services provided.",
+   "taskType": "Core",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:12912",
+    "task_ratings.csv:113031"
+   ],
+   "anchor": "43-4171.00"
+  },
+  {
+   "id": "L-6462",
+   "duty": "Review enrollment applications and correspond with applicants to obtain additional information.",
+   "taskType": "Supplemental",
+   "importance": 3.58,
+   "rows": [
+    "task_statements.csv:6725",
+    "task_ratings.csv:58788"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1194.00 Career/Technical Education Teachers, Postsecondary, task 6462, statement copied exactly (task_statements.csv:6725; importance and type are that occupation's). For this title: checking that each application is complete and writing to the parent for what is missing. The clerk does not judge the applicant."
+  },
+  {
+   "id": "L-2632",
+   "duty": "Assist individuals in filling out applications or questionnaires.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:12793",
+    "task_ratings.csv:111960"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4111.00 Interviewers, Except Eligibility and Loan, task 2632, statement copied exactly (task_statements.csv:12793; importance and type are that occupation's). For this title: helping a parent or applicant fill in the application form."
+  },
+  {
+   "id": "L-2630",
+   "duty": "Review data obtained from interview for completeness and accuracy.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12790",
+    "task_ratings.csv:111933"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4111.00 Interviewers, Except Eligibility and Loan, task 2630, statement copied exactly (task_statements.csv:12790; importance and type are that occupation's). For this title: checking names, dates and certificates against what the parent wrote."
+  },
+  {
+   "id": "L-2637",
+   "duty": "Prepare reports to provide answers in response to specific problems.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:12796",
+    "task_ratings.csv:111987"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4111.00 Interviewers, Except Eligibility and Loan, task 2637, statement copied exactly (task_statements.csv:12796; importance and type are that occupation's). For this title: lists and counts of applications, offers and enrolled pupils for each class."
+  },
+  {
+   "id": "L-20630",
+   "duty": "Find, retrieve, and make copies of information from files in response to requests and deliver information to authorized users.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:12750",
+    "task_ratings.csv:111573"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4071.00 File Clerks, task 20630, statement copied exactly (task_statements.csv:12750; importance and type are that occupation's). For this title: finding a pupil's record and giving a copy to a parent, a teacher or the next school, if they may have it."
+  },
+  {
+   "id": "L-2605",
+   "duty": "Eliminate outdated or unnecessary materials, destroying them or transferring them to inactive storage, according to file maintenance guidelines or legal requirements.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:12754",
+    "task_ratings.csv:111609"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4071.00 File Clerks, task 2605, statement copied exactly (task_statements.csv:12754; importance and type are that occupation's). For this title: removing the records of applicants who did not come and pupils who left, when the school's rule says so."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 6 of the 18 tasks of 43-4171.00. Left out as reception: 747 (greeting), 744 (switchboard), 748 (complaints), 755 (mail), 762 (keeping the lobby tidy) and 754 (whereabouts of staff). Left out as repeats: 746 (typing and invoices, as 749 and 745), 758 (letters, as 750), 752 (answers from data, as L-2637) and 759 (rooms and lists of participants, as 751 and L-2637). Left out as another job's: 756 (quoting rates for tours, stocks or insurance) and 757 (orders for goods). Label-specific: one task of 25-1194.00, three of 43-4111.00 and two of 43-4071.00. 43-4061.00 task 9741 (preparing forms for school enrolment, task_statements.csv:12743) names this work, but it is done there for benefit applicants and repeats L-2632, so it is not counted twice.",
+ "tools": [
+  {
+   "category": "Mobile messaging service software",
+   "example": "Intrado SchoolMessenger",
+   "row": "software_skills.csv:27488"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:27476"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Data entry software",
+   "row": "software_skills.csv:27475"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Appointment scheduling software",
+   "row": "software_skills.csv:27468"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27495"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:27502"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27497"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:27484"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Student information systems SIS software",
+   "row": "software_skills.csv:27347"
+  }
+ ],
+ "toolsNote": "Eight of the software rows of 43-4171.00 and one of 43-4111.00. The medical rows of the anchor are left out.",
+ "records": [
+  {
+   "name": "Application",
+   "fields": [
+    "child's name and date of birth",
+    "parent or guardian and contact details",
+    "class and school year wanted",
+    "date received",
+    "papers received and still owed",
+    "complete or not, checked by"
+   ],
+   "basis": "tasks 6462, 2632; product: the family as a contact (apps/server/src/modules/crm/crm.controller.ts:617) with custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); the application is not held"
+  },
+  {
+   "name": "Interview or entry test date",
+   "fields": [
+    "applicant",
+    "date and time",
+    "with whom",
+    "came or not"
+   ],
+   "basis": "task 751; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "name": "Decision as given by the head",
+   "fields": [
+    "applicant",
+    "offered, waiting list or refused",
+    "decided by and date",
+    "letter sent on",
+    "answer"
+   ],
+   "basis": "task 760; no product record"
+  },
+  {
+   "name": "Enrolment",
+   "fields": [
+    "pupil",
+    "class and school year",
+    "start date",
+    "fee paid",
+    "status",
+    "left on and why"
+   ],
+   "basis": "task 760; product: the fee invoice only (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "name": "Pupil record",
+   "fields": [
+    "pupil and guardians",
+    "who may collect and who may ask",
+    "papers on file",
+    "changes with date"
+   ],
+   "basis": "task 749; no product record of this kind; health and special-needs papers are not proposed for KEYFLOW"
+  },
+  {
+   "name": "Release or removal of a record",
+   "fields": [
+    "pupil",
+    "asked by and their right",
+    "what was given or destroyed",
+    "date",
+    "approved by"
+   ],
+   "basis": "tasks 20630, 2605; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Answer a parent's questions on places, papers and fees",
+   "duty": "753"
+  },
+  {
+   "step": "Take in the form, or help the parent fill it in",
+   "duty": "L-2632"
+  },
+  {
+   "step": "Check the form and the certificates",
+   "duty": "L-2630",
+   "decision": {
+    "question": "Is the application complete?",
+    "branches": [
+     "yes: book the interview or test",
+     "no: write to the parent and set a date",
+     "nothing back by the closing date: pass it to the head"
+    ]
+   }
+  },
+  {
+   "step": "Write for the missing papers",
+   "duty": "L-6462"
+  },
+  {
+   "step": "Book the interview or entry test",
+   "duty": "751"
+  },
+  {
+   "step": "Send the head's decision and take the answer",
+   "duty": "760",
+   "decision": {
+    "question": "What did the head decide, and did the parent accept?",
+    "branches": [
+     "offered and accepted: enrol the child",
+     "offered, no answer: remind once, then ask the head",
+     "waiting list: tell the parent and keep the place in the list",
+     "refused: send the letter and keep the record only as long as the school's rule says"
+    ]
+   }
+  },
+  {
+   "step": "Take or invoice the registration fee",
+   "duty": "745"
+  },
+  {
+   "step": "Open the pupil record and add the child to the class list",
+   "duty": "749"
+  },
+  {
+   "step": "Report the numbers for each class",
+   "duty": "L-2637"
+  },
+  {
+   "step": "Give or remove a record when asked or when due",
+   "duty": "L-20630",
+   "decision": {
+    "question": "May this person have the record?",
+    "branches": [
+     "a guardian on file: give it and write it down",
+     "another school: ask for the guardian's agreement",
+     "not sure: ask the head"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In small schools one person is also the receptionist and fees clerk.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a private school must be registered, how places are assigned, which papers a child must bring (birth certificate, immunisation, transfer), a guardian's consent, custody questions, data protection for children and how long records must be kept were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "760",
+   "status": "partial",
+   "product": "part of enrolling. The family is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617) and is moved from Lead or Prospect to Client on the board (apps/web/src/app/app/crm/pipeline/pipeline-kanban.tsx:316; apps/web/src/lib/crm-constants.ts:1); the registration fee is an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922) sent by email (apps/server/src/modules/commerce/commerce.controller.ts:1783) with a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312), at revenue write. The acceptance letter is an email written by hand (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405). Not held: a place in a class and year, the places left, the offer and its answer, and the enrolment itself. A search of the contact pages, the other web pages and the Prisma schema finds no application, applicant status or admission decision for a school",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), parts (2) and (3), with its L073 amendment for primary and secondary schools; L002 draft FU-ATLAS-SLOT-CAPACITY for places. Referenced."
+  },
+  {
+   "duty": "749",
+   "status": "partial",
+   "product": "the family's details, with custom fields the school defines (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) and dated notes (apps/server/src/modules/crm/crm.controller.ts:1056), at crm write. A field keeps one current value per person (packages/db/prisma/schema.prisma:2746), so with the parent as the contact a second child overwrites the first, and last year's class is lost. Not held: a file of papers for each pupil (birth certificate, report, transfer letter); no v1 page was found that files a paper against a contact",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), parts (2) to (5), with its L073 amendment. Referenced."
+  },
+  {
+   "duty": "750",
+   "status": "partial",
+   "product": "writing to parents: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. An invoice is sent by its own button (apps/server/src/modules/commerce/commerce.controller.ts:1783). The window sends no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so a form or prospectus must be a link. Not held: a letter to a whole class, or what went out by post",
+   "followUp": "L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; the L073 amendment of FU-ATLAS-STUDENT-RECORD, part (7), parents of a class. Referenced."
+  },
+  {
+   "duty": "751",
+   "status": "covered",
+   "product": "visits, interviews and entry tests are bookings on the Bookings page (apps/web/src/lib/nav-config.ts:232), made (apps/server/src/modules/bookings/bookings.controller.ts:207), moved (apps/server/src/modules/bookings/bookings.controller.ts:161) and given a status (apps/server/src/modules/bookings/bookings.controller.ts:140) at bookings write, against each staff member's hours (apps/server/src/modules/bookings/bookings.controller.ts:597); a family can also book on the public page (apps/server/src/modules/bookings/bookings.controller.ts:292; apps/server/src/modules/bookings/bookings.controller.ts:330). One booking holds one contact and blocks the staff member's time (packages/db/prisma/schema.prisma:3900; apps/server/src/modules/bookings/bookings.service.ts:1388), so a test that many applicants sit together is not an appointment of this kind; it is a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)",
+   "followUp": null
+  },
+  {
+   "duty": "745",
+   "status": "covered",
+   "product": "a registration or application fee is an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922) and the payment is recorded against it by method (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/finance/components/payment-record-modal.tsx:30) at revenue write; the receipt can be sent again (apps/server/src/modules/commerce/commerce.controller.ts:1862; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:618). Where the fees clerk takes the money, that person holds the access (roleAccess)",
+   "followUp": null
+  },
+  {
+   "duty": "753",
+   "status": "partial",
+   "product": "what the school offers. Services set up for the school show their description and price on the public booking page (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/book/[slug]/page.tsx:656). Not held in a way that reaches parents: questions and answers typed for that page are saved under one name (apps/web/src/app/app/store/components/faq-manager.tsx:45) and read under another (apps/web/src/app/book/[slug]/page.tsx:1507). Requirements for each class, the papers to bring and term dates have no record. Explaining them is spoken",
+   "followUp": "L139 draft FU-ATLAS-BOOKING-PAGE-FAQ; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), part (1), programmes. Referenced."
+  },
+  {
+   "duty": "L-6462",
+   "status": "partial",
+   "product": "writing for what is missing, and keeping what the form says (apps/web/src/components/contacts/contact-form.tsx:861; apps/server/src/modules/crm/crm.controller.ts:1056). An email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A reminder can be a dated task raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the application, a list of papers received and still owed, and the closing date. Deciding who is admitted belongs to the head, not the clerk",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), part (2), documents received; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-2632",
+   "status": "partial",
+   "product": "typing the answers in for the parent, as a contact and its custom fields at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754; apps/web/src/components/contacts/contact-form.tsx:861), or bringing in a list from a file (apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363). Not held: an application form that the parent fills in and signs. Lead forms are managed only on the Marketing page, which is hidden (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), part (2). Referenced."
+  },
+  {
+   "duty": "L-2630",
+   "status": "partial",
+   "product": "checking contact details. The Data quality page lists a missing required detail and a bad email or phone (apps/web/src/lib/nav-config.ts:206; apps/web/src/app/app/crm/data-quality/page.tsx:40); Duplicates finds the same person entered twice (apps/web/src/lib/nav-config.ts:207); a required custom field shows an asterisk (apps/web/src/components/contacts/contact-custom-fields.tsx:153). Not held: which certificate was seen, by whom and when, and a complete or incomplete mark. Judging whether a paper is genuine is the person's own work",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), part (2). Referenced."
+  },
+  {
+   "duty": "L-2637",
+   "status": "partial",
+   "product": "counts of families. A smart list filters contacts by status, tag, source and date added and shows how many match (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:268; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:712; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774). Not held: counts of applications, offers and enrolled pupils per class and year, and a class list; the contact export leaves custom fields out (apps/web/src/lib/contacts-export.ts:5)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), part (7), counts per programme and term; referenced."
+  },
+  {
+   "duty": "L-20630",
+   "status": "partial",
+   "product": "finding the family and giving them their own data. A contact's data is made into a file from the contact page at crm write (apps/web/src/components/contacts/contact-detail.tsx:243; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:106). Not held: a transfer letter or transcript, and a log of who asked, their right to it, and what was given. Nothing on the page says who may receive a child's record",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING, with its L077 amendment (a log of what was released); L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging schools are in the v1 audience), part (5), transcript; planned H1-E8-RELATIONSHIP-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:2739, todo) and H1-E8-CAREGIVER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:2773, todo). Referenced."
+  },
+  {
+   "duty": "L-2605",
+   "status": "partial",
+   "product": "erasing one person at a time. Forget on the contact page removes a contact and erases its personal data after the waiting time, at crm write (apps/web/src/components/contacts/contact-detail.tsx:271; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:150; apps/server/src/modules/crm/privacy/contact-privacy.service.ts:41); a deleted record waits in Trash (apps/web/src/lib/nav-config.ts:297). Not held: how long an unsuccessful application is kept, a list of records due for removal, and a log of what was destroyed",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING, with its L077 amendment (retention schedule, disposal log); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "School admissions clerk (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "families, custom field values and notes, and also the data file and Forget (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:754; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:106; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:150); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "School admissions clerk (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "interviews and tests (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "School admissions clerk (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "the registration fee (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029) and all email (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens refunds and journals (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:156), more than the work needs (FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874)"
+  },
+  {
+   "role": "School admissions clerk (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "children's records should not be handed to AI (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Fees clerk or bursar (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "fees, where the school keeps money away from the clerk (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029); a grant above the Staff role. The clerk then emails outside KEYFLOW"
+  },
+  {
+   "role": "Head of the school (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "setting up the custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/settings/custom-fields/page.tsx:179)"
+  },
+  {
+   "role": "Head of the school (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  },
+  {
+   "role": "Head of the school (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting staff and limiting who sees which contacts (apps/server/src/modules/identity/identity.controller.ts:1337; apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Other staff should not be given crm read by habit: it opens every family's contact and notes.",
+ "approvals": [
+  {
+   "decision": "Admit, refuse or put on the waiting list",
+   "approverRole": "Head of the school; the clerk only records it",
+   "moneyLimit": null,
+   "product": "none for admissions; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Waive or lower the registration fee",
+   "approverRole": "Head of the school",
+   "moneyLimit": null,
+   "product": "an invoice can carry a discount (apps/server/src/modules/commerce/dto/create-invoice.dto.ts:65) at revenue write; no reason or approver is kept with it"
+  },
+  {
+   "decision": "Give a pupil's record to someone outside the school, or destroy it",
+   "approverRole": "Head of the school",
+   "moneyLimit": null,
+   "product": "none: the data file and Forget need crm write only (apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:106; apps/server/src/modules/crm/privacy/contact-privacy.controller.ts:150)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) is emitted when an interview is booked, and other roles share it. Nothing in the files read emits an event for a school application, a decision or an enrolment.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on background checks or qualifications for school office staff in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "2 covered; 10 partial (760, 749, 750, 753, L-6462, L-2632, L-2630, L-2637, L-20630, L-2605); 0 missing (). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. 751 and 745 are covered and 749, 750 and 753 partial, as in the G011 dossier on the same anchor; 760 is partial, as in G033. The six label-specific rows have the same status as in the certified dossiers they come from. Differences from the certified depth dossier of 43-4171.00: it describes a medical front desk, so its patient, insurance and visit work is not carried over; reception tasks (744, 747, 748) are not duties here; school applications, enrolment, pupil records and their removal are added; and what v1 does not protect in a child's record is said in scopeStatement. No new follow-up is drafted: the pupil record, guardian links, readers of sensitive notes and a class's parents are in L068 with its L073 amendment and in the planned caregiver items; retention and release logs are in L011 as amended. That two contacts may not share an email is a ruled design (D-16, packages/db/prisma/schema.prisma:2667), so it is stated and not drafted. The drafts L068 (FU-ATLAS-STUDENT-RECORD), L070 (FU-ATLAS-OUTBOUND-CALL-LIST) and L073 (its amendment for schools) were opened in this session; other FU-ATLAS drafts are named as the certified dossiers name them and were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:40:05Z",
+  "note": "time this file was built; one product survey served both G029 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
