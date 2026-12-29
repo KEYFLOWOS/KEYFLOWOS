@@ -140,22 +140,22 @@
      "ledgersRecorded": 136,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 62,
-     "last7d": 198
+     "reviews": 64,
+     "last7d": 200
     },
     "Claude-r2": {
      "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 36,
-     "last7d": 105
+     "reviews": 37,
+     "last7d": 106
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 150,
-     "last7d": 168
+     "reviews": 152,
+     "last7d": 170
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
@@ -172,11 +172,11 @@
      "last7d": 19
     },
     "Claude-w3": {
-     "ledgersRecorded": 1,
+     "ledgersRecorded": 6,
      "recordsAuthored": 2,
      "attacks": 0,
      "reviews": 9,
-     "last7d": 12
+     "last7d": 17
     },
     "UNREGISTERED (pre-LC-D72 history)": {
      "ledgersRecorded": 0,
@@ -1683,14 +1683,14 @@
    ]
   },
   "queue": {
-   "units": 388,
-   "ready": 387,
+   "units": 383,
+   "ready": 382,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 583,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 16,
+   "openBatches": 11,
    "next": [
     "G017-LEAN-RECORD",
     "G021-LEAN-RECORD",
@@ -6456,6 +6456,41 @@
     "kind": "globalAliasCovered",
     "map": "scope/ingest/IG011.json",
     "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A881-r1.json",
+    "ts": "2026-12-29T12:48:03Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG159.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A882-r1.json",
+    "ts": "2026-12-29T12:48:03Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG052.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A883-r1.json",
+    "ts": "2026-12-29T12:48:03Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG160.json",
+    "entries": 2
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A884-r1.json",
+    "ts": "2026-12-29T12:48:03Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG242.json",
+    "entries": 1
+   },
+   {
+    "ledger": "CL-GALIAS-20261229-A885-r1.json",
+    "ts": "2026-12-29T12:48:03Z",
+    "kind": "globalAliasCovered",
+    "map": "scope/ingest/IG353.json",
+    "entries": 2
    }
   ]
  },

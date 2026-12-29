@@ -1336,7 +1336,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG052-INGEST-RECORD",
     "IL052-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -4055,9 +4054,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG159-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -4080,9 +4077,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG160-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -6172,7 +6167,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG242-INGEST-RECORD",
     "IL242-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -9034,9 +9028,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG353-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
