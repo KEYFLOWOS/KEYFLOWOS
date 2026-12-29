@@ -121,7 +121,7 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:07:32Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:07:40Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -134,7 +134,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 6 | 9 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 4 open, 4 stale (expired, free to take over), 835 done, 2 released, 2 takeovers.
+Leases: 3 open, 4 stale (expired, free to take over), 835 done, 3 released, 2 takeovers.
 - STALE G003-LEAN-REVIEW-R1 (last holder Claude-w2, expired 2026-12-28T23:31:05Z)
 - STALE IG003-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:19:16Z)
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:30Z)
