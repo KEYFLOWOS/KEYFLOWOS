@@ -4593,6 +4593,16 @@
    "file": "CL-GALIAS-20261229-A857-r1.json",
    "sha256": "8fd8b317354423f7aa587c7873ec6e9995cd7be02ff2702b5fcd087afc61da27",
    "driveId": "1fNBnZIH8wvt-hXmFztOKRZjbE8P4Hyev"
+  },
+  {
+   "file": "CL-LEAN-20261229-A858-r1.json",
+   "sha256": "dd45cd9fb1cf8fc782508980bb57b3e3f89415eff50f58f659aa1c0c25d3b418",
+   "driveId": "1EnJstGB-pPEWEQY_M0mueO7MbG6taJAF"
+  },
+  {
+   "file": "CL-LEAN-20261229-A859-r1.json",
+   "sha256": "ff1629b80dbc6eef2d8a50aad6488548273c250f472b891b5f229510f258f177",
+   "driveId": "1myMLrF4T9lzrQzj70ee_0RInJONnEzNq"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
