@@ -34,9 +34,9 @@
   "doneBatches": 47,
   "byStatusRole": {
    "READY": {
-    "RECORD": 5,
-    "REVIEW": 10,
-    "REPAIR": 1,
+    "RECORD": 7,
+    "REVIEW": 7,
+    "REPAIR": 2,
     "AUTHOR": 371
    },
    "OWNER_BLOCKED": {
@@ -47,6 +47,68 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G023-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G023",
+   "ids": [
+    "PW-DISC-4fd1c176fd2f8763",
+    "PW-DISC-7db4e1328285db9b"
+   ],
+   "titles": [
+    "Data annotator",
+    "Safeguarding officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G023-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    22,
+    "G023-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
+  {
+   "id": "G047-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G047",
+   "ids": [
+    "PW-DISC-99d527ce71353e51",
+    "PW-DISC-5f66d73ab6c0ad62"
+   ],
+   "titles": [
+    "Fiduciary administrator",
+    "Academic programme coordinator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G047-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    46,
+    "G047-LEAN-RECORD"
+   ],
+   "queuePosition": 2
+  },
   {
    "id": "IG052-INGEST-RECORD",
    "class": "ingest",
@@ -74,7 +136,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 1
+   "queuePosition": 3
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -105,7 +167,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 4
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -136,7 +198,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 5
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -165,7 +227,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 6
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -196,7 +258,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 7
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -228,39 +290,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 6
-  },
-  {
-   "id": "G017-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G017",
-   "ids": [
-    "PW-DISC-63ed1047c84d70d4",
-    "PW-DISC-3d3616b894ae0cf5"
-   ],
-   "titles": [
-    "Insurance account executive",
-    "Credit union officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G017-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    16,
-    "G017-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G021-LEAN-REVIEW-R1",
@@ -291,38 +321,6 @@
     1,
     20,
     "G021-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G023-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G023",
-   "ids": [
-    "PW-DISC-4fd1c176fd2f8763",
-    "PW-DISC-7db4e1328285db9b"
-   ],
-   "titles": [
-    "Data annotator",
-    "Safeguarding officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G023-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    22,
-    "G023-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },
@@ -455,38 +453,6 @@
    "queuePosition": 13
   },
   {
-   "id": "G047-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G047",
-   "ids": [
-    "PW-DISC-99d527ce71353e51",
-    "PW-DISC-5f66d73ab6c0ad62"
-   ],
-   "titles": [
-    "Fiduciary administrator",
-    "Academic programme coordinator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G047-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    46,
-    "G047-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 14
-  },
-  {
    "id": "G049-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -515,6 +481,37 @@
     1,
     48,
     "G049-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 14
+  },
+  {
+   "id": "G017-LEAN-REPAIR-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REPAIR",
+   "batch": "G017",
+   "ids": [
+    "PW-DISC-63ed1047c84d70d4",
+    "PW-DISC-3d3616b894ae0cf5"
+   ],
+   "titles": [
+    "Insurance account executive",
+    "Credit union officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G017-LEAN-REVIEW-R1"
+   ],
+   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    2,
+    1,
+    16,
+    "G017-LEAN-REPAIR-R2"
    ],
    "queuePosition": 15
   },
