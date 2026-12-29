@@ -1,0 +1,466 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G035r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G035",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-860a38b835e615e8",
+ "title": "School meal coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-860a38b835e615e8",
+  "title": "School meal coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3305 (canonicalCandidate 11-9051.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-9051.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 79.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1378"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 11-9051.00 (L025c2) and, for the label-specific duties, 11-9032.00 (L073c5) and 43-5061.00 (L046c1). Tasks 18719 and 18720 are listed but not rated in 35-1012.00 (L004c2), and 2509 is not rated in 43-3031.00 (L001c1), so these three have no precedent. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:38. The 28 tasks of 11-9051.00 are task_statements.csv:756-783. No job title in O*NET is School Meal, School Lunch, School Food, Meal, Cafeteria or Food Service Coordinator. Near titles under the anchor: \"Catering Coordinator\" (11-9051.00, job_titles.csv:1330), \"Cafeteria Manager\" (11-9051.00, job_titles.csv:1328), \"Food Service Supervisor\" (11-9051.00, job_titles.csv:1353) and \"Menu Planner\" (11-9051.00, job_titles.csv:1361). Elsewhere: \"School Lunch Manager\" (35-1012.00, job_titles.csv:19839), \"Cafeteria Supervisor\" (35-1012.00, job_titles.csv:19790), \"Lunchroom Supervisor\" (35-1012.00, job_titles.csv:19833), \"School Nutrition Manager\" (29-2051.00, job_titles.csv:17715) and \"Dietary Clerk\" (43-4199.00, job_titles.csv:24884).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on school meals and on civil registration) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who makes sure the right number of meals reaches the pupils each school day. They collect the day's numbers, pass them to the school kitchen or an outside caterer, receive the food, keep the daily count and the papers a funder asks for, deal with complaints and check the bills. LEVEL: this is a coordinator, not the manager the anchor describes. The coordinator does not hire, set standards, hold the budget or set prices; those anchor tasks are left out. The setting is a private school, or a caterer serving schools, in Trinidad and Tobago (author judgement). FLAG 1: a government department or public school running a meal programme would be a public body as customer, which L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first) covers; it is not decided here. FLAG 2: the pupils are minors. Class lists, free-meal lists, allergies and diets are needed for the work, but this dossier does not propose or claim that KEYFLOW may hold a named child's allergy, diet, health or family-income details. They stay on the school's own list, and the rows are rated without them. KEYFLOW's rule against health detail is written for healthcare businesses (D-395, docs/reconstruction/BUILD-MAP-001.md:1400); whether it binds a school or its caterer is not ruled and is an owner question. The usable part is numbers without names, stock, bills, and the paying parent as an adult contact. FLAG 3: near label School meal supervisor (PW-DISC-b10a0321bdc08e5f, scope/ingest/IG175.json, anchor 35-1012.00) is the head of the kitchen staff or the person watching the children at lunch; its tasks are not repeated here. FLAG 4: 35-1012.00 may be the closer anchor by level, because it lists School Lunch Manager; the choice belongs to the queue owner.",
+ "coreDuties": [
+  {
+   "id": "1085",
+   "duty": "Keep records required by government agencies regarding sanitation or food subsidies.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:758",
+    "task_ratings.csv:6255"
+   ],
+   "anchor": "11-9051.00"
+  },
+  {
+   "id": "1078",
+   "duty": "Investigate and resolve complaints regarding food quality, service, or accommodations.",
+   "taskType": "Core",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:760",
+    "task_ratings.csv:6273"
+   ],
+   "anchor": "11-9051.00"
+  },
+  {
+   "id": "1090",
+   "duty": "Maintain food and equipment inventories, and keep inventory records.",
+   "taskType": "Core",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:761",
+    "task_ratings.csv:6282"
+   ],
+   "anchor": "11-9051.00"
+  },
+  {
+   "id": "1079",
+   "duty": "Schedule and receive food and beverage deliveries, checking delivery contents to verify product quality and quantity.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:764",
+    "task_ratings.csv:6309"
+   ],
+   "anchor": "11-9051.00"
+  },
+  {
+   "id": "1087",
+   "duty": "Estimate food, liquor, wine, and other beverage consumption to anticipate amounts to be purchased or requisitioned.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:768",
+    "task_ratings.csv:6345"
+   ],
+   "anchor": "11-9051.00"
+  },
+  {
+   "id": "1092",
+   "duty": "Order and purchase equipment and supplies.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:772",
+    "task_ratings.csv:6381"
+   ],
+   "anchor": "11-9051.00"
+  },
+  {
+   "id": "L-18590",
+   "duty": "Plan, coordinate, and oversee school logistics programs, such as bus and food services.",
+   "taskType": "Supplemental",
+   "importance": 3.46,
+   "rows": [
+    "task_statements.csv:688",
+    "task_ratings.csv:5625"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9032.00 Education Administrators, Kindergarten through Secondary, task 18590, statement copied exactly (task_statements.csv:688; importance and type are that occupation's). For this title: running the school's daily meal programme. Only the food service half applies; buses are another job. This is the one O*NET task found that names food service as a school programme."
+  },
+  {
+   "id": "L-11366",
+   "duty": "Confer with establishment personnel, vendors, or customers to coordinate production or shipping activities and to resolve complaints or eliminate delays.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:13116",
+    "task_ratings.csv:114867"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5061.00 Production, Planning, and Expediting Clerks, task 11366, statement copied exactly (task_statements.csv:13116; importance and type are that occupation's). For this title: giving the kitchen or the caterer the day's number of meals before the cut-off, and sorting out a late, short or wrong delivery the same morning."
+  },
+  {
+   "id": "L-18719",
+   "duty": "Record production, operational, and personnel data on specified forms.",
+   "taskType": "Supplemental",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:10940",
+    "task_ratings.csv:95490"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1012.00 First-Line Supervisors of Food Preparation and Serving Workers, task 18719, statement copied exactly (task_statements.csv:10940; importance and type are that occupation's). For this title: writing up each day's meals ordered, received, served and left over on the form the school or the funder uses."
+  },
+  {
+   "id": "L-18720",
+   "duty": "Conduct meetings and collaborate with other personnel for menu planning, serving arrangements, and related details.",
+   "taskType": "Supplemental",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:10947",
+    "task_ratings.csv:95553"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1012.00 First-Line Supervisors of Food Preparation and Serving Workers, task 18720, statement copied exactly (task_statements.csv:10947; importance and type are that occupation's). For this title: agreeing the menu cycle, serving times and serving places with the cook or caterer, the school and parents."
+  },
+  {
+   "id": "L-2509",
+   "duty": "Match order forms with invoices, and record the necessary information.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:12544",
+    "task_ratings.csv:109764"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2509, statement copied exactly (task_statements.csv:12544; importance and type are that occupation's). For this title: checking the caterer's or supplier's invoice against the meals ordered and received before it is passed for payment."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 6 of the 28 tasks of 11-9051.00. Left out as the manager's work: 1086 (standards), 1082 and 1084 (staff hours and cooks), 1081 (budgets and payroll), 1091 and 1095 (hiring and training), 1083 (monitoring health and fire compliance; the records it leaves are in 1085), 1088 (reviewing procedures), 1096 (equipment repairs), 1093 (costing and prices), 1099 (nutritional standards) and 1100 (planning menus; the coordinator's share is L-18720). Left out as the kitchen's work: 1089, 1077, 1080 and 1101. Left out as restaurant work: 15199, 1094, 1097, 1098, 1102 and 1103. Whether a coordinator plans menus or handles cash differs between schools; this split is author judgement. Label-specific: two tasks of 35-1012.00 and one each of 11-9032.00, 43-5061.00 and 43-3031.00. Not rated: deciding who gets a free meal (task_statements.csv:12732), because the school or the programme decides that, and special diet trays (task_statements.csv:10939), because that task is about hospital patients.",
+ "tools": [
+  {
+   "category": "Point of sale POS software",
+   "example": "DataTeam Lunch Express",
+   "row": "software_skills.csv:2239"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "Food Service Solutions POSitive ID System",
+   "row": "software_skills.csv:2246"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Food Service Solutions FoodCo",
+   "row": "software_skills.csv:2245"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:2256"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:2258"
+  },
+  {
+   "category": "Procurement software",
+   "example": "Ordering and purchasing software",
+   "row": "software_skills.csv:25200"
+  }
+ ],
+ "toolsNote": "Five software rows of 11-9051.00 and one of 35-1012.00. Restaurant reservation, recipe costing and staff scheduling rows are left out.",
+ "records": [
+  {
+   "name": "Daily meal count",
+   "fields": [
+    "date",
+    "school or serving place",
+    "meals ordered",
+    "meals received",
+    "meals served",
+    "meals left over",
+    "counted by"
+   ],
+   "basis": "tasks 18719, 1085; no product record; numbers only, no pupil names"
+  },
+  {
+   "name": "Order to the kitchen or caterer",
+   "fields": [
+    "date of the meals",
+    "number by type",
+    "cut-off time",
+    "sent by",
+    "confirmed by"
+   ],
+   "basis": "task 11366; no product record"
+  },
+  {
+   "name": "Delivery check",
+   "fields": [
+    "date and time",
+    "supplier",
+    "meals or goods received",
+    "short, late or rejected",
+    "temperature where taken",
+    "checked by"
+   ],
+   "basis": "task 1079; product: a stock adjustment (apps/server/src/modules/marketplace/marketplace.controller.ts:623) and the bill (apps/server/src/modules/expenses/bills.controller.ts:30); the check itself is not held"
+  },
+  {
+   "name": "Diet and allergy list",
+   "fields": [
+    "held by the school: the coordinator uses the school's own list"
+   ],
+   "basis": "no product record, and none is proposed (scopeStatement, FLAG 2)"
+  },
+  {
+   "name": "Complaint",
+   "fields": [
+    "date",
+    "who complained (adult)",
+    "what was wrong",
+    "what was done",
+    "closed on"
+   ],
+   "basis": "task 1078; product: a contact note (apps/server/src/modules/crm/crm.controller.ts:1056) and a dated task (apps/web/src/components/contacts/contact-detail-info.tsx:237)"
+  },
+  {
+   "name": "Supplier bill",
+   "fields": [
+    "supplier",
+    "period",
+    "meals billed",
+    "meals received",
+    "amount",
+    "difference queried"
+   ],
+   "basis": "task 2509; product: a bill (apps/server/src/modules/expenses/bills.controller.ts:30) with amount and notes; meals billed and received are not fields"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Collect the day's numbers from the school before the cut-off",
+   "duty": "L-18590"
+  },
+  {
+   "step": "Send the number of meals to the kitchen or caterer",
+   "duty": "L-11366"
+  },
+  {
+   "step": "Receive the delivery and check it",
+   "duty": "1079",
+   "decision": {
+    "question": "Is it on time, complete and fit to serve?",
+    "branches": [
+     "yes: send it to the serving places",
+     "short or late: call the caterer and change the serving times",
+     "not fit to serve: set it aside, tell the manager and arrange a replacement"
+    ]
+   }
+  },
+  {
+   "step": "Record meals ordered, received, served and left over",
+   "duty": "L-18719"
+  },
+  {
+   "step": "Take in a complaint from a pupil, parent or teacher",
+   "duty": "1078",
+   "decision": {
+    "question": "What is it about?",
+    "branches": [
+     "taste, portion or service: raise it with the cook or caterer",
+     "a possible allergy or illness: get the school's responsible person at once",
+     "a wrong charge: check the bill"
+    ]
+   }
+  },
+  {
+   "step": "Check stock and order what is low",
+   "duty": "1092"
+  },
+  {
+   "step": "Match the caterer's invoice with the meals received and pass it for payment",
+   "duty": "L-2509"
+  },
+  {
+   "step": "Put together the month's papers for the funder",
+   "duty": "1085"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which body runs or funds school meals, how a caterer is approved, what a food handler or a food business must hold, which meal records a funder may ask for, and which rules protect pupils' personal and health data were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1085",
+   "status": "partial",
+   "product": "the money side of a subsidy: meals can be billed to the funder as a contact, with the number of meals as the quantity on an invoice line, at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; packages/db/prisma/schema.prisma:3697), and an inspection visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). Not held: eligible and paid meals per day, a sanitation or temperature check, and the inspection report. No page was found that files such a paper: an uploaded file goes on an expense as its receipt (packages/db/prisma/schema.prisma:4985) or on a payment as evidence (packages/db/prisma/schema.prisma:3725). A search of the web and server code, the shared package and the Prisma schema (tests left out) finds no school meal, meal count, meal plan, meal order, lunch list or allergen",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L004 food-safety amendment. Referenced. A daily count of subsidised meals is not drafted: the certified anchor leaves it to an owner ruling on whether institutional catering is in the v1 audience."
+  },
+  {
+   "duty": "1078",
+   "status": "partial",
+   "product": "writing up the complaint. It can be a dated note on the parent's, teacher's or caterer's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056), followed by a dated task raised from the next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a complaint with its status and outcome (Helpdesk is deferred by the v1 gate, packages/shared/src/v1-modules.ts:189). Investigating is missing. A complaint about a child being made ill should not be written up here with the child's name or health details (scopeStatement)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L003 draft FU-ATLAS-INCIDENT. Referenced."
+  },
+  {
+   "duty": "1090",
+   "status": "partial",
+   "product": "keeping stock of dry goods, packaging and utensils on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219), with a reorder level (packages/db/prisma/schema.prisma:5902), adjustments with a reason at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646) and a movement history (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Not held: part quantities, because stock is a whole number (packages/db/prisma/schema.prisma:5900), use-by dates, and a register of kitchen equipment (Fixed assets is deferred by the v1 gate, packages/shared/src/v1-modules.ts:306). Where a caterer delivers cooked meals there is little stock to keep",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (fractional stock first); L003 draft FU-ATLAS-EQUIPMENT-REGISTER; planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo). Referenced."
+  },
+  {
+   "duty": "1079",
+   "status": "partial",
+   "product": "the plan and the paperwork: an expected delivery can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450), set to Private unless changed, so other staff may not see it (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), goods received are added to stock at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623), and the supplier's bill is entered at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: ordered against received, meals short or rejected, and the temperature on arrival. Checking quality is missing. Purchase orders are deferred by the v1 gate (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL with its L025 delivery-check amendment; referenced. Purchase orders return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159)."
+  },
+  {
+   "duty": "1087",
+   "status": "missing",
+   "product": "working out how much will be eaten is an estimate from the school roll, attendance and the menu. None of these is held. Around it only: stock on hand and its reorder level on the Inventory page (apps/web/src/app/app/inventory/page.tsx:219; packages/db/prisma/schema.prisma:5902)",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (expected usage); referenced."
+  },
+  {
+   "duty": "1092",
+   "status": "partial",
+   "product": "recording the purchase as a bill or an expense at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), with the supplier as a contact (apps/server/src/modules/expenses/bills.controller.ts:45; packages/shared/src/contact-relationship.ts:6). Not held: the order itself, what was asked for and by when. Purchase orders and Suppliers are deferred by the v1 gate (packages/shared/src/v1-modules.ts:661; packages/shared/src/v1-modules.ts:679)",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced. Purchase orders and suppliers return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159)."
+  },
+  {
+   "duty": "L-18590",
+   "status": "partial",
+   "product": "the money side: meal fees can be billed to the paying parent each month or quarter by a recurring invoice at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:283), on a paid plan (apps/server/src/modules/subscriptions/plans.ts:373), and the programme's costs kept as expenses and bills (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30). Planning and overseeing the programme are missing. Not held: meals per class and day, serving times and places, and pupils' dietary needs. A search of the web and server code, the shared package and the Prisma schema (tests left out) finds no school meal, meal count, meal plan, meal order, lunch list or allergen",
+   "followUp": "L045 draft FU-ATLAS-CHILDCARE-DAY (meals and dietary needs of children); referenced. That draft is for childcare; whether a school's list belongs in it is part of the flag in scopeStatement."
+  },
+  {
+   "duty": "L-11366",
+   "status": "missing",
+   "product": "passing on the number and settling a late delivery are conferring with the kitchen or caterer. Around it only: a note on the caterer's contact (apps/server/src/modules/crm/crm.controller.ts:1056) and a message. For email, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A WhatsApp chat opens outside KEYFLOW from the contact (apps/web/src/components/contacts/contact-detail-header.tsx:466). No page holds a day's order with its cut-off and the caterer's answer",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Referenced. A dated order for tomorrow's meals is close to a purchase order, which returns by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159)."
+  },
+  {
+   "duty": "L-18719",
+   "status": "partial",
+   "product": "part of the operational data: food used or thrown away can be taken out of stock with a reason and a note at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646) and read back in the movement history (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Not held: meals ordered, received, served and left over per day, by class or serving place, and the total for the month. A number typed into a note cannot be added up",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER (volume produced per run); L004 draft FU-ATLAS-RECIPE-STOCK; L045 draft FU-ATLAS-CHILDCARE-DAY (meals and dietary needs of children). Referenced. The daily meal count waits on the owner ruling named under 1085."
+  },
+  {
+   "duty": "L-18720",
+   "status": "missing",
+   "product": "meeting and agreeing the menu is conferring. Around it only: the meeting can be a calendar event with a description (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). No page holds a menu cycle by day, or attendees and minutes. An email to all parents at once is deferred by the v1 gate (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE with its L014 amendment (minutes and decisions); L004 draft FU-ATLAS-RECIPE-STOCK with its L025 amendment (nutrition and allergens per item). Referenced."
+  },
+  {
+   "duty": "L-2509",
+   "status": "partial",
+   "product": "recording the result: the checked invoice is entered as a bill with its amount, date, due date, supplier and notes at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). The matching is done by eye, because neither the order nor the meals received are held, and a bill can be paid at the same access level without an approval step (apps/server/src/modules/expenses/bills.controller.ts:55)",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; L001 draft FU-ATLAS-BILL-PAY-APPROVAL. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "School meal coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "notes and tasks on the caterer, suppliers and complaining adults (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); not for pupils"
+  },
+  {
+   "role": "School meal coordinator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "delivery and meeting dates in the calendar (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "School meal coordinator (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock adjustments (apps/server/src/modules/marketplace/marketplace.controller.ts:623); this also opens the booking page and listings, more than the role needs"
+  },
+  {
+   "role": "School meal coordinator (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "entering bills (apps/server/src/modules/expenses/bills.controller.ts:30); the same access can pay them (apps/server/src/modules/expenses/bills.controller.ts:55), so the manager may prefer to keep it"
+  },
+  {
+   "role": "School meal coordinator (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "meal fees and the funder's invoices are left to the bookkeeper; this also closes email sent from KEYFLOW to the coordinator"
+  },
+  {
+   "role": "Bookkeeper (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "meal fees and the funder's invoice (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Food service manager or school head (owner or admin)",
+   "module": "expenses",
+   "access": "write",
+   "why": "paying the caterer (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Pay the caterer's or supplier's bill",
+   "approverRole": "Food service manager or school head",
+   "moneyLimit": null,
+   "product": "none: expenses write is enough (apps/server/src/modules/expenses/bills.controller.ts:55); a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Reject a delivery or serve something else",
+   "approverRole": "Food service manager",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Write off spoiled food",
+   "approverRole": "Food service manager",
+   "moneyLimit": null,
+   "product": "none: storefront write and a reason are enough (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "decision": "Add a pupil to the free-meal or special-diet list",
+   "approverRole": "The school or the programme, on its own list",
+   "moneyLimit": null,
+   "product": "none, and none is proposed"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists booking., bill., expense. and inventory.; they are left out here because the manager and the bookkeeper share them. No event for a meal count, a meal order or a delivery check was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on food handler, food premises or child-related checks for this job in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 8 partial (1085, 1078, 1090, 1079, 1092, L-18590, L-18719, L-2509); 3 missing (1087, L-11366, L-18720). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The six anchored rows have the same status as in the certified 11-9051.00 (L025c2); the reasons were written again for a school. L-18590 has the same status as in 11-9032.00 (L073c5), and L-11366 as in 43-5061.00 (L046c1). L-18719 follows the partial given in 43-5061.00 to a like task, recording production data (11367), on the same stock adjustments. No new follow-up is drafted for this dossier: each gap is held by a draft already made, except the daily count of subsidised meals, which the certified anchor leaves to an owner ruling. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T06:03:45Z",
+  "note": "time this file was built; one product survey served both G035 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

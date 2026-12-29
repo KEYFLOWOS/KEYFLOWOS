@@ -1,0 +1,557 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G035r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G035",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7916d320cfb537ee",
+ "title": "Civil registry clerk",
+ "globalLabel": {
+  "id": "PW-DISC-7916d320cfb537ee",
+  "title": "Civil registry clerk",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2793 (canonicalCandidate 43-4031.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-4031.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 76.2,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1322"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-4031.00 (L033c1) and, for the label-specific duties, 43-4071.00 (L077c1), 43-9081.00 (L127c1) and 43-9111.00 (L146c1). Task 5661 is not rated in 23-1023.00 (L139c1), and tasks 23273 and 23268 are listed but not rated in the certified anchor. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:656. The 29 tasks of 43-4031.00 are task_statements.csv:12672-12700; none names births, deaths or a ceremony. No job title in O*NET is Civil Registry Clerk, Civil Registration Officer, Civil Registrar, Registry Clerk or Vital Records Clerk. Near titles under the anchor: \"Birth Certification Clerk\" (43-4031.00, job_titles.csv:24153), \"Registrar\" (43-4031.00, job_titles.csv:24201), \"Register\" (43-4031.00, job_titles.csv:24200) and \"License Clerk\" (43-4031.00, job_titles.csv:24180). Elsewhere: \"Registration Clerk\" (43-4111.00, job_titles.csv:24554) and \"Marriage Performer\" (21-2011.00, job_titles.csv:10799).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on school meals and on civil registration) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the clerk at a civil registry office who takes the details of births, deaths and marriages from the people who report them, checks the proof, makes the entry, corrects it when it is wrong, searches the registers, issues certificates and takes the fees. Some also conduct civil marriages where they are authorised to, or assist the officer who does. FLAG 1: this is a government post with registers set by law. KEYFLOW is not the legal register and this dossier does not claim that it can be. The certified anchor says the core records of public bodies are outside v1's purpose, and v1 launches for a service business getting paid (D-263, docs/reconstruction/BUILD-MAP-001.md:1270). Whether KEYFLOW should serve public bodies at all is an open owner question (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)). The rows are rated on what any v1 business could do, so the partial rows are general office and fee work only. FLAG 2: near duplicate. Civil registration officer (PW-DISC-aaf9df60b99524f1, scope/ingest/IG162.json, same anchor) describes the same work; the owner may want one dossier for both. FLAG 3: the entries are about newborn children, the dead and their families. A partial row says that a field or note exists; it does not say that such details should be kept there. The setting, a registry office in Trinidad and Tobago, is author judgement and how the service is organised there is UNVERIFIED.",
+ "coreDuties": [
+  {
+   "id": "23295",
+   "duty": "Plan or direct the maintenance, filing, safekeeping, or computerization of all municipal documents.",
+   "taskType": "Core",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:12672",
+    "task_ratings.csv:110916"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23283",
+   "duty": "Perform general office duties, such as taking or transcribing dictation, typing or proofreading correspondence, distributing or filing official forms, or scheduling appointments.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:12676",
+    "task_ratings.csv:110952"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23270",
+   "duty": "Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12677",
+    "task_ratings.csv:110961"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23285",
+   "duty": "Respond to requests for information from the public, other municipalities, state officials, or state and federal legislative offices.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:12680",
+    "task_ratings.csv:110988"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23291",
+   "duty": "Research information in the municipal archives upon request of public officials or private citizens.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:12682",
+    "task_ratings.csv:111006"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23287",
+   "duty": "Coordinate or maintain office tracking systems for correspondence or follow-up actions.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:12681",
+    "task_ratings.csv:110997"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23267",
+   "duty": "Evaluate information on applications to verify completeness and accuracy and to determine whether applicants are qualified to obtain desired licenses.",
+   "taskType": "Supplemental",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:12684",
+    "task_ratings.csv:111024"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23294",
+   "duty": "Issue various permits and licenses, such as marriage, fishing, hunting, and dog licenses, and collect appropriate fees.",
+   "taskType": "Supplemental",
+   "importance": 4.47,
+   "rows": [
+    "task_statements.csv:12686",
+    "task_ratings.csv:111042"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23272",
+   "duty": "Record and maintain all vital and fiscal records and accounts.",
+   "taskType": "Supplemental",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:12689",
+    "task_ratings.csv:111069"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23273",
+   "duty": "Answer questions or provide advice to the public regarding licensing policies, procedures, or regulations.",
+   "taskType": "Supplemental",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:12695",
+    "task_ratings.csv:111123"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23268",
+   "duty": "Verify the authenticity of documents, such as foreign identification or immigration documents.",
+   "taskType": "Supplemental",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:12699",
+    "task_ratings.csv:111159"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "L-5661",
+   "duty": "Perform wedding ceremonies.",
+   "taskType": "Supplemental",
+   "importance": 2.39,
+   "rows": [
+    "task_statements.csv:5835",
+    "task_ratings.csv:50778"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-1023.00 Judges, Magistrate Judges, and Magistrates, task 5661, statement copied exactly (task_statements.csv:5835; importance and type are that occupation's). For this title: conducting a civil marriage, where the clerk is authorised to, or assisting the officer who does. The O*NET task belongs to judges and magistrates; only this act is borrowed."
+  },
+  {
+   "id": "L-20630",
+   "duty": "Find, retrieve, and make copies of information from files in response to requests and deliver information to authorized users.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:12750",
+    "task_ratings.csv:111573"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4071.00 File Clerks, task 20630, statement copied exactly (task_statements.csv:12750; importance and type are that occupation's). For this title: finding an entry in the register and issuing a certificate or certified copy to a person entitled to it."
+  },
+  {
+   "id": "L-5158",
+   "duty": "Correct or record omissions, errors, or inconsistencies found.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:13380",
+    "task_ratings.csv:117207"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-9081.00 Proofreaders and Copy Markers, task 5158, statement copied exactly (task_statements.csv:13380; importance and type are that occupation's). For this title: correcting an entry, or adding what was left out, under the office's procedure and with the old entry kept. The O*NET task is about proofs of printed text; only correcting and recording errors is borrowed."
+  },
+  {
+   "id": "L-9790",
+   "duty": "Compile statistics from source materials, such as production or sales records, quality-control or test records, time sheets, or survey sheets.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:13394",
+    "task_ratings.csv:117333"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-9111.00 Statistical Assistants, task 9790, statement copied exactly (task_statements.csv:13394; importance and type are that occupation's). For this title: counting the births, deaths and marriages registered in the period and sending the figures to the office that publishes them."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 29 tasks of 43-4031.00. Registering a birth, death or marriage is not a task of its own in O*NET; it is spread over 23270 (taking the details), 23267 (checking them), 23268 (checking documents) and 23272 (keeping vital records). Left out as court work: 23282, 23278, 23288, 23290, 23281, 23296, 23275 and 23286. Left out as council work: 23276, 23271, 23274, 23269 and 23292. Left out as repeats or another post's work: 23284 (general administration, as 23283), 23277 (typing in what 23270 takes), 23280 (checks on licence holders), 23289 (training others) and 23279 (budgets). Label-specific: one task each of 23-1023.00, 43-4071.00, 43-9081.00 and 43-9111.00; they are what sets this job apart. Late registration is not named by any O*NET task found; it is in the journey as author judgement.",
+ "tools": [
+  {
+   "category": "Document management software",
+   "example": "Adobe Acrobat",
+   "row": "software_skills.csv:27130"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:27137"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27138"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27140"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:27142"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:27146"
+  }
+ ],
+ "toolsNote": "Six software rows of 43-4031.00. The main tool, the state's own civil registration system, has no row in O*NET. Court case systems and legal research rows are left out.",
+ "records": [
+  {
+   "name": "Birth entry",
+   "fields": [
+    "entry number and date",
+    "child",
+    "date and place of birth",
+    "parents",
+    "person reporting",
+    "proof seen",
+    "registering officer"
+   ],
+   "basis": "tasks 23270, 23272; kept in the statutory register; no product record, and none is proposed"
+  },
+  {
+   "name": "Death entry",
+   "fields": [
+    "entry number and date",
+    "person who died",
+    "date and place of death",
+    "person reporting",
+    "certificate of cause seen",
+    "registering officer"
+   ],
+   "basis": "tasks 23270, 23272; kept in the statutory register; no product record, and none is proposed"
+  },
+  {
+   "name": "Marriage notice and entry",
+   "fields": [
+    "the couple",
+    "notice or licence number",
+    "date and place",
+    "officer who conducted it",
+    "witnesses",
+    "entry number"
+   ],
+   "basis": "tasks 23294, 5661; kept in the statutory register; no product record, and none is proposed"
+  },
+  {
+   "name": "Correction",
+   "fields": [
+    "entry number",
+    "what was wrong",
+    "what it now says",
+    "reason and proof",
+    "approved by and date"
+   ],
+   "basis": "task 5158; no product record"
+  },
+  {
+   "name": "Certificate request",
+   "fields": [
+    "person asking",
+    "entry wanted",
+    "right to a copy",
+    "copies issued and numbers",
+    "fee",
+    "date handed over"
+   ],
+   "basis": "task 20630; product: the fee as an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922); the request and the issue are not held"
+  },
+  {
+   "name": "Appointment",
+   "fields": [
+    "person",
+    "purpose",
+    "date and time",
+    "staff member",
+    "place"
+   ],
+   "basis": "task 23283; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "name": "Return of figures",
+   "fields": [
+    "period",
+    "births",
+    "deaths",
+    "marriages",
+    "late entries",
+    "sent to and date"
+   ],
+   "basis": "task 9790; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Book the visit, or take the next person at the counter",
+   "duty": "23283"
+  },
+  {
+   "step": "Explain what is needed",
+   "duty": "23273",
+   "decision": {
+    "question": "What has the person come for?",
+    "branches": [
+     "to register a birth or death: take the details",
+     "to marry: take the notice and offer a date",
+     "for a certificate: find the entry",
+     "to correct an entry: ask for the proof"
+    ]
+   }
+  },
+  {
+   "step": "Take the details on the prescribed form",
+   "duty": "23270"
+  },
+  {
+   "step": "Check the identity documents and the certificates brought",
+   "duty": "23268"
+  },
+  {
+   "step": "Decide whether the event can be registered now",
+   "duty": "23267",
+   "decision": {
+    "question": "Is the proof complete and in time?",
+    "branches": [
+     "yes: make the entry",
+     "something is missing: say what to bring and follow up",
+     "late or in doubt: pass it to the registrar"
+    ]
+   }
+  },
+  {
+   "step": "Make the entry and have it read over and signed",
+   "duty": "23272"
+  },
+  {
+   "step": "Conduct the civil marriage, or assist the officer who does",
+   "duty": "L-5661"
+  },
+  {
+   "step": "Find the entry and issue the certificate",
+   "duty": "L-20630"
+  },
+  {
+   "step": "Take the fee and give the receipt",
+   "duty": "23294"
+  },
+  {
+   "step": "Correct an entry when a mistake is proved",
+   "duty": "L-5158"
+  },
+  {
+   "step": "Count the period's entries and send the figures",
+   "duty": "L-9790"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which office keeps the registers, who may register a birth, death or marriage and by when, who may conduct a civil marriage, who may have a certificate, the fees, how entries are corrected, how long records are kept, and which rules protect the personal data in them were not checked against a primary source, so nothing is stated and no body is named. The product's checklist is for private businesses and only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "23295",
+   "status": "missing",
+   "product": "keeping the registers and their supporting papers safe and in order. KEYFLOW has no register of births, deaths or marriages. A search of apps and packages (tests left out) for civil registration, birth or death certificate or registration, marriage, certified copy, vital record, officiant and celebrant finds nothing. No page was found that files a paper against a person and finds it again: an uploaded file goes on an expense as its receipt (packages/db/prisma/schema.prisma:4985) or on a payment as evidence (packages/db/prisma/schema.prisma:3725)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first) for the registers; L011 draft FU-ATLAS-RECORD-FILING for ordinary office papers. Referenced."
+  },
+  {
+   "duty": "23283",
+   "status": "partial",
+   "product": "appointments and letters. A visit to register or a ceremony date can be booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207), or by the public on the booking page (apps/server/src/modules/bookings/bookings.controller.ts:292; apps/server/src/modules/bookings/bookings.controller.ts:330), and a calendar event can hold the day's other work (apps/server/src/modules/calendar/calendar.controller.ts:450). For letters, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: official forms to give out or file, and a letter kept as a filed paper",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced. The office's own forms: L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)."
+  },
+  {
+   "duty": "23270",
+   "status": "partial",
+   "product": "writing down ordinary contact details. The applicant is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and other answers can go in custom fields the office sets up (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861). A field keeps one current value per person (packages/db/prisma/schema.prisma:2746), so a second application overwrites the first. Not held: the prescribed form, its version, the date, who took the details and the declaration signed. Asking the questions is spoken. This does not say that a newborn's, a dead person's or a couple's registration details should be kept as contacts (scopeStatement)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE (one dated response per person and form); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first) for the registration record. Referenced."
+  },
+  {
+   "duty": "23285",
+   "status": "partial",
+   "product": "sending the answer. An email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A note can keep what was asked and answered for a person who is a contact (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: a register of requests with who asked, their right to the information, the answer and its date",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "23291",
+   "status": "missing",
+   "product": "searching old registers for a family or an official. No register or index is held to search. Contacts can be searched, but they are the office's customers, not its entries. A search of apps and packages (tests left out) for civil registration, birth or death certificate or registration, marriage, certified copy, vital record, officiant and celebrant finds nothing",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); L011 draft FU-ATLAS-RECORD-FILING (find a filed paper again). Referenced."
+  },
+  {
+   "duty": "23287",
+   "status": "partial",
+   "product": "following something up, such as a missing document: a task with a due date raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a register of letters in and out, and a task that belongs to no contact (Projects and tasks are deferred by the v1 gate, packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L005 draft FU-ATLAS-INTERACTION-LOG; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "23267",
+   "status": "missing",
+   "product": "checking whether a birth, a death or a notice of marriage may be registered, and whether the proof is complete, is a judgement under the law. No page holds an application with its requirements, the proof seen, a decision and its reason. Answers typed in contact fields have nothing to be checked against",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); referenced. The rules themselves are UNVERIFIED (ttNote)."
+  },
+  {
+   "duty": "23294",
+   "status": "partial",
+   "product": "collecting the fee only. A certificate, licence or ceremony fee can be an invoice line at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922), with the payment recorded by method (apps/server/src/modules/commerce/commerce.controller.ts:2029) or paid by link (apps/server/src/modules/commerce/commerce.controller.ts:2312), and the receipt sent again (apps/server/src/modules/commerce/commerce.controller.ts:1862; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:618). Issuing the marriage licence or certificate is missing: there is no numbered document with holder, date and issuing officer. Government receipts may have their own prescribed form, which was not checked",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); referenced."
+  },
+  {
+   "duty": "23272",
+   "status": "partial",
+   "product": "the fiscal half: fees taken are payments on invoices (apps/server/src/modules/commerce/commerce.controller.ts:2029) and other money movements can be booked as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257). The vital half, which is the main work of this title, is missing: no record of a birth, death or marriage exists, and KEYFLOW is not offered as the legal register. A search of apps and packages (tests left out) for civil registration, birth or death certificate or registration, marriage, certified copy, vital record, officiant and celebrant finds nothing",
+   "followUp": "Vital records: L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Fees counted at the end of the day: L001 draft FU-ATLAS-CASH-UP; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo). Referenced."
+  },
+  {
+   "duty": "23273",
+   "status": "missing",
+   "product": "explaining what a person must bring, who may register and how long it takes is advising. Around it only: a service on the public booking page shows its description (apps/web/src/app/book/[slug]/page.tsx:656). Questions and answers typed for that page are saved under one name (apps/web/src/app/app/store/components/faq-manager.tsx:45) and read under another (apps/web/src/app/book/[slug]/page.tsx:1507), so they do not reach it",
+   "followUp": "L139 draft FU-ATLAS-BOOKING-PAGE-FAQ; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "23268",
+   "status": "missing",
+   "product": "judging whether an identity document, a medical certificate or a foreign paper is genuine is done by eye or with the issuing office. No page records which document was seen, by whom and when, and copies of identity documents are not proposed for KEYFLOW",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); referenced."
+  },
+  {
+   "duty": "L-5661",
+   "status": "missing",
+   "product": "conducting the ceremony, and the legal declarations in it, is done in person. Around it only: the date, place and named staff member can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3904). A booking holds one contact (packages/db/prisma/schema.prisma:3900), so the second partner and the witnesses are not on it, and it is not a record of the marriage",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE (several people on one appointment); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first) for the marriage entry. Referenced."
+  },
+  {
+   "duty": "L-20630",
+   "status": "missing",
+   "product": "finding an entry and issuing a certified copy need the register, which is not held (23295). No log shows which copy was issued, to whom and on what right. Around it only: the request can be a note (apps/server/src/modules/crm/crm.controller.ts:1056) and the fee an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING with its L077 amendment (a log of what was released to whom); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-5158",
+   "status": "missing",
+   "product": "correcting an entry needs the register, which is not held. Editing a contact changes the current value and does not keep the old one beside it (apps/server/src/modules/crm/crm.controller.ts:754), so it must not be used as a correction of a legal record",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); referenced."
+  },
+  {
+   "duty": "L-9790",
+   "status": "missing",
+   "product": "the figures come from entries in the register, which is not held. Reports in KEYFLOW count the business's own sales, bookings and expenses (apps/web/src/lib/nav-config.ts:250); a count of fees charged is not a count of births, deaths or marriages",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Civil registry clerk (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "appointments and ceremony dates (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Civil registry clerk (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "contact details, notes and follow-up tasks of adults who ask for a service (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); not registration details"
+  },
+  {
+   "role": "Civil registry clerk (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "fees are left to the cashier; this also closes email sent from KEYFLOW to the clerk"
+  },
+  {
+   "role": "Civil registry clerk (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "office spending is not this job"
+  },
+  {
+   "role": "Cashier or accounts clerk (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "fees and receipts (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Registrar or head of the office (owner or admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding a General approval request (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The rows say how the modules would map if a registry office used KEYFLOW for office and fee work; they do not say that it should. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Correct an entry",
+   "approverRole": "Registrar, or whoever the law names",
+   "moneyLimit": null,
+   "product": "none; the entry is outside KEYFLOW"
+  },
+  {
+   "decision": "Accept a late or doubtful registration",
+   "approverRole": "Registrar, or whoever the law names",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Authorise a person to conduct marriages",
+   "approverRole": "The authority the law names (not checked)",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Waive or refund a fee",
+   "approverRole": "Registrar or head of the office",
+   "moneyLimit": null,
+   "product": "none: a refund needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; what the law requires is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists booking., contact. and invoice.; they are left out here because other roles share them. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) is emitted when an appointment is booked. No event for a birth, death, marriage, certificate or correction was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "A clerk who conducts marriages or signs entries is commonly appointed or authorised by the state; that is a general statement, not a Trinidad and Tobago finding. No source was checked and no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (23283, 23270, 23285, 23287, 23294, 23272); 9 missing (23295, 23291, 23267, 23273, 23268, L-5661, L-20630, L-5158, L-9790). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The nine rows the certified 43-4031.00 (L033c1) rates have the same status here. 23273 and 23268 are not rated there and are missing under the rule, as advising and judging. Three label-specific rows differ on purpose from the certified dossier of the code they come from: L-20630 is partial in 43-4071.00 (L077c1) for finding and emailing the business's own invoices and receipts, L-5158 is partial in 43-9081.00 (L127c1) for noting errors in a client's text, and L-9790 is partial in 43-9111.00 (L146c1) for sales and booking totals. Here each one works on the statutory register, which KEYFLOW does not hold, so each is missing. No new follow-up is drafted for this dossier: the registers wait on the owner ruling already drafted in L033, and the office gaps are held by other drafts. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T06:03:31Z",
+  "note": "time this file was built; one product survey served both G035 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
