@@ -1,0 +1,566 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G027r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G027",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5f61a35301dc8fc6",
+ "title": "Accounting teacher",
+ "globalLabel": {
+  "id": "PW-DISC-5f61a35301dc8fc6",
+  "title": "Accounting teacher",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1528 (canonicalCandidate 25-1011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "25-1011.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 33.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1185"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 25-1011.00 (L296), with the finished Adjunct lecturer dossier on the same anchor (G016r1), and, for the label-specific duties, with 25-3041.00 (L237c2) and 25-1194.00 (L348). The certified 25-2031.00 (L389) was read for the other reading of the title (scopeStatement). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 25 tasks of 25-1011.00 are task_statements.csv:5865-5889. O*NET lists Accounting Teacher as a job title of three occupations: 25-1011.00 Business Teachers, Postsecondary (job_titles.csv:11214); 25-1194.00 Career/Technical Education Teachers, Postsecondary (job_titles.csv:12587); and 25-2031.00 Secondary School Teachers, Except Special and Career/Technical Education (job_titles.csv:12930). Near titles: Accounting Instructor (job_titles.csv:11212), Accounting Professor (job_titles.csv:11213), Accountancy Professor (job_titles.csv:11211) and Bookkeeping Teacher (job_titles.csv:11223) under the anchor; Bookkeeping Teacher under 25-1194.00 (job_titles.csv:12606) and 25-2032.00 (job_titles.csv:13028); Accounting Lecturer under Economics Teachers, Postsecondary (job_titles.csv:11806); Accounting Tutor under Tutors (job_titles.csv:13538).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Two public pages were tried (an encyclopedia article on packaging engineering and an examining body's accounts page); the session's network settings did not allow either site, so none was opened and none is used. The label-specific duties rest on O*NET tasks."
+ },
+ "scopeStatement": "Which reading: the title can mean a college teacher or a secondary school teacher, and O*NET lists it under both (sources). This dossier is written for the college (postsecondary) reading, because the queue anchors the label on 25-1011.00. The owner has not ruled on this; the choice is only the queue's, and is flagged to the queue owner. Rated for a full-time teacher of accounting at a small private fee-charging college or training institute in Trinidad and Tobago that runs on KEYFLOW, teaching bookkeeping, financial and cost accounting and preparing students for the college's own and outside examinations. This frame is author judgement (UNVERIFIED). What the secondary reading would change: the anchor would be 25-2031.00, students would be minors, and duties would be added for keeping order (task_statements.csv:6903), meeting parents (task_statements.csv:6921), class work and homework (task_statements.csv:6913) and showing lesson plans (task_statements.csv:6925), while office hours and choosing the curriculum would mostly fall away. In the certified 25-2031.00 (L389) the first three of those are missing and lesson plans are partial; tests (6642) and student records (6645) are partial, as the matching rows are here. A government school would be a public body, which the certified anchor leaves outside its frame. What the career and technical reading (25-1194.00) would change is less: more supervised practice and job skills, less lecturing. Whether fee-charging colleges are in the v1 audience is an open owner question named in the anchor; no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "5662",
+   "duty": "Prepare and deliver lectures to undergraduate or graduate students on topics such as financial accounting, principles of marketing, and operations management.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:5865",
+    "task_ratings.csv:51048"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5663",
+   "duty": "Evaluate and grade students' class work, assignments, and papers.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:5866",
+    "task_ratings.csv:51057"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5667",
+   "duty": "Initiate, facilitate, and moderate classroom discussions.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5867",
+    "task_ratings.csv:51066"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5665",
+   "duty": "Prepare course materials, such as syllabi, homework assignments, and handouts.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:5868",
+    "task_ratings.csv:51075"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5670",
+   "duty": "Keep abreast of developments in the field by reading current literature, talking with colleagues, and participating in professional organizations and conferences.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:5869",
+    "task_ratings.csv:51084"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5668",
+   "duty": "Plan, evaluate, and revise curricula, course content, and course materials and methods of instruction.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:5870",
+    "task_ratings.csv:51093"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5666",
+   "duty": "Maintain student attendance records, grades, and other required records.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:5871",
+    "task_ratings.csv:51102"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5664",
+   "duty": "Compile, administer, and grade examinations, or assign this work to others.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:5873",
+    "task_ratings.csv:51120"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5669",
+   "duty": "Maintain regularly scheduled office hours to advise and assist students.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:5874",
+    "task_ratings.csv:51129"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5671",
+   "duty": "Advise students on academic and vocational curricula and career issues.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:5876",
+    "task_ratings.csv:51147"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "20058",
+   "duty": "Develop and maintain course Web sites.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:5877",
+    "task_ratings.csv:51156"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5672",
+   "duty": "Select and obtain materials and supplies, such as textbooks.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:5880",
+    "task_ratings.csv:51183"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "L-17026",
+   "duty": "Review class material with students by discussing text, working solutions to problems, or reviewing worksheets or other assignments.",
+   "taskType": "Core",
+   "importance": 4.73,
+   "rows": [
+    "task_statements.csv:7247",
+    "task_ratings.csv:63486"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-3041.00 Tutors, task 17026, statement copied exactly (task_statements.csv:7247; importance and type are that occupation's). Going through accounting exercises step by step: entries, ledger accounts, a trial balance, statements. The anchor states lectures and discussions, not working problems with students."
+  },
+  {
+   "id": "L-17037",
+   "duty": "Provide private instruction to individual or small groups of students to improve academic performance, improve occupational skills, or prepare for academic or occupational tests.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:7250",
+    "task_ratings.csv:63513"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-3041.00 Tutors, task 17037, statement copied exactly (task_statements.csv:7250; importance and type are that occupation's). Extra teaching for accounting examinations, including those of outside bodies. The anchor states no preparation for examinations the college does not set."
+  },
+  {
+   "id": "L-6445",
+   "duty": "Supervise and monitor students' use of tools and equipment.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:6708",
+    "task_ratings.csv:58635"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1194.00 Career/Technical Education Teachers, Postsecondary, task 6445, statement copied exactly (task_statements.csv:6708; importance and type are that occupation's). Watching students use accounting software and spreadsheets in a computer room. The anchor states no supervised use of tools."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 12 of the 25 tasks of 25-1011.00, those a full-time accounting teacher at a small college does. Compared with the Adjunct lecturer dossier, four are added because this teacher is full-time and teaches accounting: 5662 (its first example is financial accounting), 5668 (the curriculum), 5671 (advising on courses and careers) and 5672 (books and materials). Left out: 5678 (reading lists; accounting is taught mostly from a set text and exercises), 5681 and 5684 (research and grants), 5683 (consulting, usually a separate practice), and 5673, 5674, 5676, 5677, 5679, 5675, 5682, 5680 and 21108 (committees, events, administration, recruitment, student bodies, supervising and mentoring, which do not differ for accounting). These choices are author judgement. Label-specific: three tasks of other occupations. They name no subject in O*NET; that they are what marks out an accounting teacher (worked exercises, outside examinations, practice in accounting software) is author judgement.",
+ "tools": [
+  {
+   "category": "Accounting software",
+   "example": "Sage 50 Accounting",
+   "row": "software_skills.csv:18888"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Almaris E-Learning Systems Financial Accounting Tutor",
+   "row": "software_skills.csv:18865"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18882"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Learning management system LMS",
+   "row": "software_skills.csv:18881"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "iParadigms Turnitin",
+   "row": "software_skills.csv:18880"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:18885"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18886"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:18872"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Zoom",
+   "row": "software_skills.csv:20377"
+  }
+ ],
+ "toolsNote": "Eight rows of 25-1011.00, starting with the two accounting ones, and one of 25-3041.00 (Zoom, for extra sessions online). The statistics rows of the anchor (SPSS, SAS, Stata, R) are left out as research tools.",
+ "records": [
+  {
+   "name": "Course outline",
+   "fields": [
+    "course",
+    "week and topic",
+    "text and exercises",
+    "assessments, weights and dates",
+    "approved by"
+   ],
+   "basis": "tasks 5665 and 5668; product: a generated document (packages/db/prisma/schema.prisma:7063) with no course field"
+  },
+  {
+   "name": "Exercise with its solution",
+   "fields": [
+    "topic",
+    "transactions or balances given",
+    "worked solution",
+    "marks per step",
+    "version"
+   ],
+   "basis": "tasks 5665 and 17026; product: text in a generated document (packages/db/prisma/schema.prisma:7063), with no table that adds up"
+  },
+  {
+   "name": "Class register",
+   "fields": [
+    "class and date",
+    "student",
+    "present, late or absent"
+   ],
+   "basis": "task 5666; product: free text in the calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) or a note on the student (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Mark sheet",
+   "fields": [
+    "student",
+    "assessment and weight",
+    "mark",
+    "final grade"
+   ],
+   "basis": "tasks 5663, 5664, 5666; product: one custom field value per student (packages/db/prisma/schema.prisma:2746), with no course, term, weight or date"
+  },
+  {
+   "name": "Outside examination entry",
+   "fields": [
+    "student",
+    "examining body and paper",
+    "sitting",
+    "entered by and date",
+    "result"
+   ],
+   "basis": "author judgement, no O*NET task; product: a note or custom field on the student (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "name": "Office hours",
+   "fields": [
+    "day",
+    "start and end",
+    "place or link"
+   ],
+   "basis": "task 5669; product: weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Plan the course from the syllabus of the college or the examining body",
+   "duty": "5668",
+   "decision": {
+    "question": "Is the course for an outside examination?",
+    "branches": [
+     "yes: follow the examining body's syllabus and dates",
+     "no: follow the college's own outline"
+    ]
+   }
+  },
+  {
+   "step": "Write the outline, exercises and worked solutions",
+   "duty": "5665"
+  },
+  {
+   "step": "Teach the topic, for example how to record a sale on credit",
+   "duty": "5662"
+  },
+  {
+   "step": "Work an exercise with the class, from the entries to the trial balance",
+   "duty": "L-17026",
+   "decision": {
+    "question": "Do most students get the trial balance to agree?",
+    "branches": [
+     "yes: move to the next topic",
+     "no: go back to the entries and set another exercise"
+    ]
+   }
+  },
+  {
+   "step": "Have students do the same work in accounting software",
+   "duty": "L-6445"
+  },
+  {
+   "step": "Mark the class test and keep the marks and the register",
+   "duty": "5666"
+  },
+  {
+   "step": "Give extra sessions before the examination",
+   "duty": "L-17037",
+   "decision": {
+    "question": "Is the student ready to sit the paper?",
+    "branches": [
+     "yes: enter the student for this sitting",
+     "no: more practice, and a later sitting"
+    ]
+   }
+  },
+  {
+   "step": "Set, supervise and mark the final examination",
+   "duty": "5664"
+  }
+ ],
+ "journeyNote": "Author judgement about a private college, not O*NET facts. Teaching, supervising and marking are done outside KEYFLOW; the written material and part of the records are kept in it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what a person must hold to teach accounting at a college or a school, whether private colleges must be registered or accredited, which outside accounting examinations are used and who may prepare or enter students for them, and how long student records must be kept were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "5662",
+   "status": "missing",
+   "product": "preparing and giving lectures is teaching. A class meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), which holds the time and does no part of it. Written handouts are rated under 5665",
+   "followUp": "A class session with seats: L002 draft FU-ATLAS-SLOT-CAPACITY; a weekly class as one series: L050 draft FU-ATLAS-REPEAT-BOOKING. Referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "5663",
+   "status": "missing",
+   "product": "judging and marking students' work is assessing. Keeping the marks is rated under 5666",
+   "followUp": "Marks per student and assessment: L068 draft FU-ATLAS-STUDENT-RECORD, part (4), with its L239 amendment, point (2); referenced."
+  },
+  {
+   "duty": "5667",
+   "status": "missing",
+   "product": "leading a discussion is teaching. A class meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), which holds the time only",
+   "followUp": "None: a teaching act with no record of its own."
+  },
+  {
+   "duty": "5665",
+   "status": "partial",
+   "product": "the written material. A syllabus, exercise sheet or handout can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:698) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), which needs settings read. An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The type list has a Chart of Accounts (apps/server/src/modules/documents/document-taxonomy.ts:199), written for the business's own bookkeeping; none is a syllabus or an exercise. Not held: the course it belongs to, since a document has no course or student (packages/db/prisma/schema.prisma:7063); a table that adds up, for a ledger or statement exercise; and a way for students to open it. A search of apps/web/src and the Prisma schema for syllab finds nothing. The Learn module is deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:768)",
+   "followUp": "Materials held against a course: L068 draft FU-ATLAS-STUDENT-RECORD, part (1), with its L239 amendment, point (1); referenced."
+  },
+  {
+   "duty": "5670",
+   "status": "missing",
+   "product": "keeping up with accounting standards and tax changes by reading, talking with colleagues and going to conferences is done outside KEYFLOW",
+   "followUp": "A member's training record: L004 draft FU-ATLAS-STAFF-FILE; referenced."
+  },
+  {
+   "duty": "5668",
+   "status": "missing",
+   "product": "planning and revising a curriculum is planning and judging. The written result is rated under 5665",
+   "followUp": "Programmes and their courses: L068 draft FU-ATLAS-STUDENT-RECORD, part (1); referenced."
+  },
+  {
+   "duty": "5666",
+   "status": "partial",
+   "product": "the records, in part. Each student is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617); a grade can be a custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) set on the contact (apps/server/src/modules/crm/crm.controller.ts:754; apps/web/src/components/contacts/contact-custom-fields.tsx:82), one current value per field and student (packages/db/prisma/schema.prisma:2746), with no course or term; an absence can be a dated note (apps/server/src/modules/crm/crm.controller.ts:1056). The day's register can be typed into the class meeting's calendar event when it is created (apps/server/src/modules/calendar/calendar.controller.ts:450); afterwards the calendar screens show that text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320). Not held: a class list per course and term, present or absent per student and class, and marks per assessment with their weights. One booking holds one contact (packages/db/prisma/schema.prisma:3900) and a second booking at the same time for the same teacher is refused (apps/server/src/modules/bookings/bookings.service.ts:1397), so a class is not a set of bookings. A search of apps/web/src and the Prisma schema for gradebook and attendance register finds nothing",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, parts (3) and (4), with its L239 amendment; attendance per class with L002 draft FU-ATLAS-SLOT-CAPACITY. Referenced."
+  },
+  {
+   "duty": "5664",
+   "status": "partial",
+   "product": "the written paper only. An examination paper can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:698) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), which needs settings read. An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Setting, supervising and marking the examination are missing, and so is handing the work to someone else",
+   "followUp": "Results per student and the examination held against its course: L068 draft FU-ATLAS-STUDENT-RECORD, part (4), with its L239 amendment; referenced."
+  },
+  {
+   "duty": "5669",
+   "status": "partial",
+   "product": "the schedule. The teacher is a staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) with weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597), both at bookings write, and a student can book a chosen person's free time on the public booking page (apps/web/src/app/book/[slug]/page.tsx:972) for a service such as Office hours (apps/server/src/modules/bookings/bookings.controller.ts:466). Each teacher uses a staff place: one on the Free plan (apps/server/src/modules/subscriptions/plans.ts:347) and five on Flow (apps/server/src/modules/subscriptions/plans.ts:401). Advising the student is missing",
+   "followUp": "None for the schedule: it is held. Advising is an act with no record of its own."
+  },
+  {
+   "duty": "5671",
+   "status": "missing",
+   "product": "advising on courses and accounting careers is advising. What was said can be kept afterwards as a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056), as context",
+   "followUp": "Progress to completion, which the adviser reads: L068 draft FU-ATLAS-STUDENT-RECORD, part (4); referenced."
+  },
+  {
+   "duty": "20058",
+   "status": "missing",
+   "product": "building and running a course site is web and teaching work done in a learning platform. The Website pages builder (packages/shared/src/v1-modules.ts:378) and Learn (packages/shared/src/v1-modules.ts:768) are deferred by the v1 gate and not counted",
+   "followUp": "The course a site would belong to: L068 draft FU-ATLAS-STUDENT-RECORD, part (1); referenced. No site builder is proposed."
+  },
+  {
+   "duty": "5672",
+   "status": "partial",
+   "product": "the purchase. Textbooks or software bought can be an expense at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169) with the supplier as vendor (packages/db/prisma/schema.prisma:4984). A Purchase Order request can be filed first (apps/web/src/app/app/approvals/page.tsx:415) by a member with expenses write or operations write (apps/server/src/modules/approvals/approval-request.service.ts:27) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); the Approvals menu entry needs operations (apps/web/src/lib/nav-config.ts:339). Choosing the book is missing. Not held: a book list per course, and an order to a supplier, since Procurement is deferred by the v1 gate (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "A reading list per course: L068 draft FU-ATLAS-STUDENT-RECORD, L239 amendment, point (1); orders return with the deferred Procurement module. Referenced."
+  },
+  {
+   "duty": "L-17026",
+   "status": "missing",
+   "product": "working problems with students is teaching. A search of apps/web/src for practice company, practice books, practice set and worked problem finds nothing",
+   "followUp": "What a session covered and the homework sent: L001 draft FU-ATLAS-SERVICE-RECORD, L106 amendment; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-17037",
+   "status": "missing",
+   "product": "teaching for a test is teaching. An extra session for one student can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207), which holds the time",
+   "followUp": "Several students in one session: L002 draft FU-ATLAS-SLOT-CAPACITY; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-6445",
+   "status": "missing",
+   "product": "supervising students at the computer is supervising. KEYFLOW has Journal entries (apps/web/src/lib/nav-config.ts:257), General ledger (apps/web/src/lib/nav-config.ts:256) and Trial balance (apps/web/src/lib/nav-config.ts:258) pages, but they are the college's own books: a manual journal needs revenue write (apps/server/src/modules/finance/finance.controller.ts:155; apps/server/src/modules/finance/finance.controller.ts:156) and posts to them. They are not a practice set for students and are not counted",
+   "followUp": "None: supervising has no record of its own. Practice books for students are not proposed; that work is done in accounting software outside KEYFLOW."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Accounting teacher (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "class meetings, extra sessions and office hours (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:597); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Accounting teacher (employee)",
+   "module": "crm",
+   "access": "write",
+   "why": "grades and notes on students (apps/server/src/modules/crm/crm.controller.ts:754; apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It can be limited to the contacts the member owns (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)"
+  },
+  {
+   "role": "Accounting teacher (employee)",
+   "module": "operations",
+   "access": "write",
+   "why": "outlines, exercises and examination papers with the document generator (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Accounting teacher (employee)",
+   "module": "settings",
+   "access": "read",
+   "why": "the generator sits inside Settings (apps/web/src/lib/nav-config.ts:282); a grant the Staff role does not give (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Accounting teacher (employee)",
+   "module": "revenue",
+   "access": "none",
+   "why": "the college's invoices and books are not for teaching. The Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so this is a reduction, and it also closes the Journal entries, General ledger and Trial balance pages, which sit in the Money hub (author judgement)"
+  },
+  {
+   "role": "Head of department",
+   "module": "operations",
+   "access": "write",
+   "why": "approving outlines and papers (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and deciding purchase requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Head of department",
+   "module": "settings",
+   "access": "read",
+   "why": "opening the documents under Settings (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "College administrator",
+   "module": "crm",
+   "access": "write",
+   "why": "enrolling students as contacts and defining the grade field (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "role": "College administrator",
+   "module": "bookings",
+   "access": "write",
+   "why": "teachers as staff members and the Office hours service (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "College administrator",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoicing course fees (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "College administrator",
+   "module": "expenses",
+   "access": "write",
+   "why": "buying textbooks and software (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles are author judgement. Operations write is wide for a teacher: it also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134). A college that does not want to give it can have the head of department make the documents, and then rows 5665 and 5664 are partial for that person only. Row 5672 is partial for the administrator, who records the purchase.",
+ "approvals": [
+  {
+   "decision": "Approve a course outline or examination paper before use",
+   "approverRole": "Head of department",
+   "moneyLimit": null,
+   "product": "marking the document Approved at operations write (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), which records who and when (apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "decision": "Buy textbooks or accounting software",
+   "approverRole": "Head of department or college administrator",
+   "moneyLimit": null,
+   "product": "a Purchase Order request (apps/web/src/app/app/approvals/page.tsx:415) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it raises no order (packages/shared/src/v1-modules.ts:661)"
+  },
+  {
+   "decision": "Confirm final grades",
+   "approverRole": "Head of department",
+   "moneyLimit": null,
+   "product": "no approval type is made for it; a General request (apps/web/src/app/app/approvals/page.tsx:410) could ask for it, and would not lock the marks"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends course. events to a training administrator (apps/server/src/modules/flow-signal/flow-router.service.ts:36); a search of apps/server/src for an emit of a course. or training. event finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications, registration or accreditation for accounting teachers or private colleges in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (5665, 5666, 5664, 5669, 5672); 10 missing (5662, 5663, 5667, 5670, 5668, 5671, 20058, L-17026, L-17037, L-6445). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; teaching, physical, testing, supervising and judging acts are missing. The twelve anchored rows have the same status as in the certified 25-1011.00 (L296), and the rows shared with the Adjunct lecturer dossier (G016r1) have the same status there; L-17026 and L-17037 as in 25-3041.00 (L237c2) and L-6445 as in 25-1194.00 (L348), all compared by script. One wording differs from the anchor: the register typed into a calendar event cannot be corrected on the calendar screens afterwards (row 5666). Rows 5665 and 5664 depend on grants above the Staff role (roleAccessNote). No new follow-up is drafted. The drafts L046, L083, L068 and L239 were opened in this session; every other follow-up draft (FU-ATLAS-*) is named as the certified dossiers name it and was not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:08:35Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

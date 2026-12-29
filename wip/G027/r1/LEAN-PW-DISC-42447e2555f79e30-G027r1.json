@@ -1,0 +1,509 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G027r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G027",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-42447e2555f79e30",
+ "title": "Food packaging technologist",
+ "globalLabel": {
+  "id": "PW-DISC-42447e2555f79e30",
+  "title": "Food packaging technologist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:368 (canonicalCandidate 19-1012.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "19-1012.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 34.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1058"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 19-1012.00 (L278) and, for the label-specific duties, 13-1081.02 (L191c2), 27-1021.00 (L152c3), 17-2112.03 (L446) and 19-4013.00 (L507r2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 13 tasks of 19-1012.00 are task_statements.csv:4219-4231; its description names packaging among other things (occupation_data.csv:209). No O*NET job title is Food Packaging Technologist. Near titles: Food Technologist (job_titles.csv:7869) and Food Engineer (job_titles.csv:7862) under the anchor; Packaging Engineer under Industrial Engineers (job_titles.csv:6468) and Engineers, All Other (job_titles.csv:6882); Packaging Designer (job_titles.csv:14308) and Package Designer (job_titles.csv:14307) under Commercial and Industrial Designers; Packaging Technician (job_titles.csv:45446) and Packaging Specialist (job_titles.csv:45445) under Packaging and Filling Machine Operators, who run the machines.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Two public pages were tried (an encyclopedia article on packaging engineering and an examining body's accounts page); the session's network settings did not allow either site, so none was opened and none is used. The label-specific duties rest on O*NET tasks."
+ },
+ "scopeStatement": "Rated for a technologist who chooses, tests and specifies the packs of a small private food maker in Trinidad and Tobago (sauces, snacks or drinks) that sells to shops and distributors. The technologist works on the pack and how it protects the food; recipes, taste and nutrition belong to the food technologist, running the packing line to operators, and label graphics to a designer. This frame is author judgement (UNVERIFIED). A packaging consultant would do the same work for clients and is not rated separately. The certified anchor notes that a maker is outside v1's launch wedge (D-263); no rating here depends on that.",
+ "coreDuties": [
+  {
+   "id": "7492",
+   "duty": "Develop food standards and production specifications, safety and sanitary regulations, and waste management and water supply specifications.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:4222",
+    "task_ratings.csv:36558"
+   ],
+   "anchor": "19-1012.00"
+  },
+  {
+   "id": "18612",
+   "duty": "Stay up to date on new regulations and current events regarding food science by reviewing scientific literature.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:4223",
+    "task_ratings.csv:36567"
+   ],
+   "anchor": "19-1012.00"
+  },
+  {
+   "id": "7490",
+   "duty": "Study the structure and composition of food or the changes foods undergo in storage and processing.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:4224",
+    "task_ratings.csv:36576"
+   ],
+   "anchor": "19-1012.00"
+  },
+  {
+   "id": "7487",
+   "duty": "Confer with process engineers, plant operators, flavor experts, and packaging and marketing specialists to resolve problems in product development.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:4225",
+    "task_ratings.csv:36585"
+   ],
+   "anchor": "19-1012.00"
+  },
+  {
+   "id": "7491",
+   "duty": "Develop new or improved ways of preserving, processing, packaging, storing, and delivering foods, using knowledge of chemistry, microbiology, and other sciences.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:4228",
+    "task_ratings.csv:36612"
+   ],
+   "anchor": "19-1012.00"
+  },
+  {
+   "id": "7488",
+   "duty": "Evaluate food processing and storage operations and assist in the development of quality assurance programs for such operations.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:4229",
+    "task_ratings.csv:36621"
+   ],
+   "anchor": "19-1012.00"
+  },
+  {
+   "id": "L-15885",
+   "duty": "Determine packaging requirements.",
+   "taskType": "Supplemental",
+   "importance": 2.92,
+   "rows": [
+    "task_statements.csv:1609",
+    "task_ratings.csv:13860"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.02 Logistics Analysts, task 15885, statement copied exactly (task_statements.csv:1609; importance and type are that occupation's). Deciding what pack a product and its route need. The anchor names packaging only inside task 7491, as one of several things to improve."
+  },
+  {
+   "id": "L-6904",
+   "duty": "Research production specifications, costs, production materials, and manufacturing methods and provide cost estimates and itemized production requirements.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:7579",
+    "task_ratings.csv:66321"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-1021.00 Commercial and Industrial Designers, task 6904, statement copied exactly (task_statements.csv:7579; importance and type are that occupation's). Comparing packaging materials, their cost and how they are made. The anchor states no work on materials or cost."
+  },
+  {
+   "id": "L-20963",
+   "duty": "Design tests of finished products or process capabilities to establish standards or validate process requirements.",
+   "taskType": "Core",
+   "importance": 3.48,
+   "rows": [
+    "task_statements.csv:3448",
+    "task_ratings.csv:29727"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2112.03 Manufacturing Engineers, task 20963, statement copied exactly (task_statements.csv:3448; importance and type are that occupation's). Planning seal, drop, transport and storage tests of the pack. The anchor states testing of the food, not the design of tests for a pack."
+  },
+  {
+   "id": "L-7585",
+   "duty": "Measure, test, or weigh bottles, cans, or other containers to ensure that hardness, strength, or dimensions meet specifications.",
+   "taskType": "Core",
+   "importance": 4.51,
+   "rows": [
+    "task_statements.csv:5132",
+    "task_ratings.csv:44694"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4013.00 Food Science Technicians, task 7585, statement copied exactly (task_statements.csv:5132; importance and type are that occupation's). Bench checks of bottles, cans, jars and pouches against the specification. The anchor states no checks of containers."
+  },
+  {
+   "id": "L-18181",
+   "duty": "Troubleshoot new or existing product problems involving designs, materials, or processes.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:3431",
+    "task_ratings.csv:29574"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2112.03 Manufacturing Engineers, task 18181, statement copied exactly (task_statements.csv:3431; importance and type are that occupation's). Finding why packs leak, dent or fail on the line. The anchor states no fault finding in materials or packing processes."
+  },
+  {
+   "id": "L-19652",
+   "duty": "Redesign packaging for manufactured products to minimize raw material use or waste.",
+   "taskType": "Supplemental",
+   "importance": 2.64,
+   "rows": [
+    "task_statements.csv:3454",
+    "task_ratings.csv:29781"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2112.03 Manufacturing Engineers, task 19652, statement copied exactly (task_statements.csv:3454; importance and type are that occupation's). Using less material and making less waste. The anchor states waste management of the plant, not of the pack."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 6 of the 13 tasks of 19-1012.00, those that reach the pack: specifications, new rules, changes in storage, working with packaging and plant people, better packing and preserving, and storage and quality programmes. Left out as the food technologist's work: 7486 and 7485 (checking ingredients and testing products for flavour, colour and nutrition), 7489 (improving the food), 18611 (new food items) and 7495 (additives). Left out as other people's work here: 7494 (sanitation inspections) and 7493 (demonstrating products to clients). Label-specific: six tasks from four other occupations, because O*NET has no packaging technologist and no single code holds these tasks. Two near tasks were not used: 13-1041.07 task 19552 (rules on packaging waste), a regulatory specialist's work, and 27-1021.00 task 6905 (graphics on packaging), a designer's. The choices are author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:15547"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:15551"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "STATISTICA",
+   "row": "software_skills.csv:15557"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "SAP software",
+   "row": "software_skills.csv:15555"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Autodesk AutoCAD",
+   "row": "software_skills.csv:13742"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Dassault Systemes SolidWorks",
+   "row": "software_skills.csv:13747"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Minitab",
+   "row": "software_skills.csv:13764"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Adobe Illustrator",
+   "row": "software_skills.csv:21016"
+  }
+ ],
+ "toolsNote": "Four rows of the anchor, three of 17-2112.03 and one of 27-1021.00 (reading and checking label artwork). Bench equipment such as a seal tester, thickness gauge or drop tester has no row in the software file and is named only as author judgement.",
+ "records": [
+  {
+   "name": "Packaging specification",
+   "fields": [
+    "product and pack size",
+    "each part: material, thickness, dimensions, tolerance",
+    "closure or seal",
+    "label artwork version",
+    "supplier",
+    "revision and date",
+    "approved by"
+   ],
+   "basis": "task 7492; product: a generated document (packages/db/prisma/schema.prisma:7063) with no product link, or text in the product description (packages/db/prisma/schema.prisma:3493)"
+  },
+  {
+   "name": "Material sample and supplier offer",
+   "fields": [
+    "supplier",
+    "material",
+    "sample received on",
+    "price and minimum order",
+    "result",
+    "accepted or not"
+   ],
+   "basis": "task 6904; product: the supplier as a contact (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056); no offer record"
+  },
+  {
+   "name": "Pack test",
+   "fields": [
+    "pack and specification version",
+    "test",
+    "number of samples",
+    "each value and its limit",
+    "pass or fail",
+    "tested by and date"
+   ],
+   "basis": "tasks 20963 and 7585; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450); no result field"
+  },
+  {
+   "name": "Storage trial",
+   "fields": [
+    "food and pack",
+    "storage conditions",
+    "start date",
+    "dates samples are taken out",
+    "result each time",
+    "proposed storage period"
+   ],
+   "basis": "task 7490; product: free text in dated calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450), none linked to the others"
+  },
+  {
+   "name": "Packaging material stock",
+   "fields": [
+    "material as a product",
+    "quantity",
+    "location",
+    "reorder level",
+    "cost per unit"
+   ],
+   "basis": "author judgement; product: InventoryStock, which is held for a product (packages/db/prisma/schema.prisma:5895) in whole units (packages/db/prisma/schema.prisma:5900), so film by the metre does not fit; added at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:191)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the brief: the food, how it spoils, how it is packed, how it travels and what the pack may cost",
+   "duty": "L-15885"
+  },
+  {
+   "step": "Compare materials and suppliers and ask for samples",
+   "duty": "L-6904"
+  },
+  {
+   "step": "Plan the tests and check the samples at the bench",
+   "duty": "L-7585",
+   "decision": {
+    "question": "Does the sample meet the draft specification?",
+    "branches": [
+     "yes: go on to a storage trial",
+     "no: change the material, the thickness or the closure",
+     "no supplier can meet it: change the brief with the owner"
+    ]
+   }
+  },
+  {
+   "step": "Store packed food and check it on set dates",
+   "duty": "7490",
+   "decision": {
+    "question": "Did the food stay within its limits for the time wanted?",
+    "branches": [
+     "yes: run it on the packing line",
+     "no: choose a better barrier or closure",
+     "close: shorten the storage period and tell the owner"
+    ]
+   }
+  },
+  {
+   "step": "Run a trial on the packing line and find the cause of leaks or jams",
+   "duty": "L-18181"
+  },
+  {
+   "step": "Write the specification, check the label artwork against it and have the owner approve it",
+   "duty": "7492"
+  },
+  {
+   "step": "Review the pack later to use less material",
+   "duty": "L-19652"
+  }
+ ],
+ "journeyNote": "Author judgement about trade practice, not O*NET facts. Only writing and approving the specification is done in KEYFLOW; the rest is done outside it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which rules apply to materials that touch food, to labels and date marks, to weights and measures and to packaging waste, and which body enforces them, were not checked against a primary source, so nothing is stated. The regulations named in tasks 7492 and 18612 are O*NET's wording and are not identified here. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "7492",
+   "status": "partial",
+   "product": "the written half. A packaging specification can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:698) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), which needs settings read. An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The nearest types are Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224), Quality Control Checklist (apps/server/src/modules/documents/document-taxonomy.ts:302), Supplier Quality Agreement (apps/server/src/modules/documents/document-taxonomy.ts:304) and Product Safety & Compliance Sheet (apps/server/src/modules/documents/document-taxonomy.ts:305); none is a packaging specification. A short specification can also be typed into the product's description (packages/db/prisma/schema.prisma:3493). Working out the standard is missing. Not held: the pack as fields (material, thickness, closure, dimensions, tolerance, artwork version), tied to the product and revised with a date, since a document has no product (packages/db/prisma/schema.prisma:7063). A search of apps/web/src for shelf life, barrier film, seal strength, packaging specification and bill of materials finds nothing. The Assets library, which could hold drawings and artwork, is deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:691)",
+   "followUp": "The materials that make one unit: L046 draft FU-ATLAS-PRODUCTION-ORDER, point (2); a quality standard per product with target, tolerance and revision date: its L083 amendment, point (1); written procedures with an owner and review date: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Artwork approval by version: L027 draft FU-ATLAS-PROOF-APPROVAL. Referenced."
+  },
+  {
+   "duty": "18612",
+   "status": "missing",
+   "product": "reading about new materials, rules and events is study, done outside KEYFLOW",
+   "followUp": "None: study has no record of its own. Which packaging or labelling rules apply is not stated here (ttNote)."
+  },
+  {
+   "duty": "7490",
+   "status": "missing",
+   "product": "following how a food changes in its pack during storage is research at the bench and the storage room. A dated reading can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450), which is Private unless changed (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); that is context around the work",
+   "followUp": "A measured value against a limit: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, point (2). That draft measures production batches; a storage trial of a pack still in development is not named in it. Not drafted, because the duty is study and names no record."
+  },
+  {
+   "duty": "7487",
+   "status": "missing",
+   "product": "conferring with engineers, plant operators and marketing is done in person. A meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166); attending it is still missing",
+   "followUp": "None: conferring has no record of its own."
+  },
+  {
+   "duty": "7491",
+   "status": "missing",
+   "product": "developing better ways to preserve, pack, store and deliver food is research and process design",
+   "followUp": "The steps of a process once fixed: L046 draft FU-ATLAS-PRODUCTION-ORDER, point (2); referenced. The research itself is not proposed."
+  },
+  {
+   "duty": "7488",
+   "status": "missing",
+   "product": "evaluating processing and storage, and helping to plan a quality programme, is judging and planning. A written checklist for the programme is rated under 7492",
+   "followUp": "The checks a programme runs, with results and holds: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, points (1) to (3); recurring checks: L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "L-15885",
+   "status": "missing",
+   "product": "deciding the pack is a judgement on the food and the route. Around it, a product has a packaging cost field (packages/db/prisma/schema.prisma:7486; apps/web/src/app/app/commerce/products/product-detail-panel.tsx:533), which holds a cost and no requirement, and its Save fails (see L-6904)",
+   "followUp": "Materials per unit: L046 draft FU-ATLAS-PRODUCTION-ORDER, point (2); referenced."
+  },
+  {
+   "duty": "L-6904",
+   "status": "missing",
+   "product": "researching materials, methods and cost is study and judgement. Around it, the product panel has a cost form with a Packaging box (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:533), but Save cannot work: the page sends POST (apps/web/src/lib/api/product-cost.ts:49; apps/web/src/lib/api.ts:242) and the server route is PATCH (apps/server/src/modules/commerce/commerce.controller.ts:525). Supplier prices can be kept as notes on the supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056). Suppliers (packages/shared/src/v1-modules.ts:679) and Procurement (packages/shared/src/v1-modules.ts:661) are deferred by the v1 gate and not counted",
+   "followUp": "The failed cost save: L025 draft FU-ATLAS-COST-PROFILE-SAVE; supplier quotes side by side: planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Referenced."
+  },
+  {
+   "duty": "L-20963",
+   "status": "missing",
+   "product": "designing a test is design work and names no record",
+   "followUp": "A standard per product with its sample size and frequency: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, point (1); referenced."
+  },
+  {
+   "duty": "L-7585",
+   "status": "missing",
+   "product": "measuring, testing and weighing containers is bench work, and the task names no record. A result can be typed into a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450), as context",
+   "followUp": "Each value measured, with pass or fail, on incoming materials: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, point (2); referenced."
+  },
+  {
+   "duty": "L-18181",
+   "status": "missing",
+   "product": "finding the cause of a leak or a jam is diagnosis at the line. Spoiled packs taken out of stock as Damaged/Expired (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646) record the loss and not the cause",
+   "followUp": "A failed batch on hold, with its cause and corrective action: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, point (3); a supplier's part in it: L361 draft FU-ATLAS-SUPPLIER-QUALITY. Referenced."
+  },
+  {
+   "duty": "L-19652",
+   "status": "missing",
+   "product": "redesigning a pack is design work done in drawing tools outside KEYFLOW",
+   "followUp": "None: the design act has no record of its own. The changed specification is rated under 7492."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Food packaging technologist (employee)",
+   "module": "operations",
+   "access": "write",
+   "why": "writing specifications with the document generator (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Food packaging technologist (employee)",
+   "module": "settings",
+   "access": "read",
+   "why": "the generator sits inside Settings (apps/web/src/lib/nav-config.ts:282); a grant the Staff role does not give (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Food packaging technologist (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "trial and test dates as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Food packaging technologist (employee)",
+   "module": "crm",
+   "access": "write",
+   "why": "notes on suppliers, who are contacts (apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Food packaging technologist (employee)",
+   "module": "storefront",
+   "access": "read",
+   "why": "seeing packaging stock; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Food packaging technologist (employee)",
+   "module": "revenue",
+   "access": "read",
+   "why": "products and the Inventory page open from the Sales hub, which needs revenue read (apps/web/src/lib/nav-config.ts:223); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), and it also shows sales"
+  },
+  {
+   "role": "Owner or plant manager",
+   "module": "operations",
+   "access": "write",
+   "why": "approving the specification (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and deciding requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Owner or plant manager",
+   "module": "settings",
+   "access": "read",
+   "why": "opening the documents under Settings (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Owner or plant manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "creating products and their descriptions (apps/server/src/modules/commerce/commerce.controller.ts:364)"
+  },
+  {
+   "role": "Office administrator",
+   "module": "expenses",
+   "access": "write",
+   "why": "recording the material bought (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Office administrator",
+   "module": "storefront",
+   "access": "write",
+   "why": "adding and adjusting packaging stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Office administrator",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page opens from the Sales hub, which needs revenue read (apps/web/src/lib/nav-config.ts:223)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Operations write is wide: it also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134). An owner who does not want to give it can write the document with the technologist, and then row 7492 is partial for the owner only.",
+ "approvals": [
+  {
+   "decision": "Approve a packaging specification before it is used",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "marking the document Approved at operations write (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), which records who and when (apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "decision": "Buy packaging material or a test instrument",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be filed (apps/web/src/app/app/approvals/page.tsx:415) by a member with expenses write or operations write (apps/server/src/modules/approvals/approval-request.service.ts:27) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); the Approvals menu entry needs operations (apps/web/src/lib/nav-config.ts:339). It raises no order, since Procurement is deferred (packages/shared/src/v1-modules.ts:661)"
+  },
+  {
+   "decision": "Accept a storage period for a product",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "no approval type is made for it; a General request (apps/web/src/app/app/approvals/page.tsx:410) could ask for it"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends inventory. events to an inventory manager (apps/server/src/modules/flow-signal/flow-router.service.ts:65), who is not this role.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration or licensing of packaging technologists, or approval of food packaging, in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 1 partial (7492); 11 missing (18612, 7490, 7487, 7491, 7488, L-15885, L-6904, L-20963, L-7585, L-18181, L-19652). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; teaching, physical, testing, supervising and judging acts are missing. The six anchored rows have the same status as in the certified 19-1012.00 (L278), and the six label-specific rows the same as in the certified dossier each task comes from, all compared by script. Differences in wording, not in rating: row 7492 is written for a pack instead of a recipe; row 7490 adds that calendar events start as Private; row L-6904 adds that the cost form still cannot save on this main, which L191c2 reported for its own row 15896. No new follow-up is drafted. The drafts L046, L083, L068 and L239 were opened in this session; every other follow-up draft (FU-ATLAS-*) is named as the certified dossiers name it and was not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:08:33Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
