@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG211-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG211",
+ "record": {
+  "file": "scope/ingest/IG211.json",
+  "sha256": "e9000402c355f2925c7e007a1808027568dabb520aeff05bca02fa566d4cb4ba",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c219746ef2913d82",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Flight operations officer -> 53-2022.00 (related, NEEDS_DOSSIER). Agree. 'Flight Operations Specialist' is under 53-2022.00, whose description names dispatching, and 'Flight Dispatcher' under the controllers' code. Its 27 tasks mention loading and refuelling only as things to monitor; choosing route, fuel and load is not stated, so related and NEEDS_DOSSIER are right. Checked line by line: 2 of 2 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c24a81586d7eac40",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Crisis hotline worker -> 21-1023.00 (narrower, NEEDS_DOSSIER). Agree. 'Crisis Worker' and 'Crisis Intervention Specialist' are under 21-1023.00; none of its 13 tasks names telephone work or suicide, and the label is often a volunteer, so NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
