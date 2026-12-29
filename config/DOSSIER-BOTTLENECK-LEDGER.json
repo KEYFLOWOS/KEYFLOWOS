@@ -236,9 +236,9 @@
   "findings_per_batch_major": 11.29,
   "findings_per_batch_moderate": 22.57,
   "recorder_stops_per_batch": 0.14,
-  "test_hermeticity_fixes_per_week": 1.64,
+  "test_hermeticity_fixes_per_week": 1.63,
   "agents_lost_to_restarts": null,
-  "lean_dossiers_per_day": 5.86,
+  "lean_dossiers_per_day": 6.14,
   "depth_batches_per_day": 2.0
  }
 }
