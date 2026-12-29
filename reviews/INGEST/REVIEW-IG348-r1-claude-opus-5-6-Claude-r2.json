@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG348-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG348",
+ "record": {
+  "file": "scope/ingest/IG348.json",
+  "sha256": "400401c6851633c8d21f53aa6b2232bc123684064b8e79f262a2615c3e4c3faf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fbc17583718806c0",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "19-5011.00 opened: 6 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Mine Safety and Health Inspector is only here; inspection, suspension of work, air and accident tasks are stated."
+  },
+  {
+   "id": "PW-DISC-fbde072d63d41bee",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "43-4171.00 opened: 6 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Salon Receptionist is only here; the tasks cover the desk."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
