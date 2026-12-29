@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG215-INGEST",
  "ingestBatch": "IG215",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,20 +13,20 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG215",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:17:55Z",
+ "timestampUtc": "2026-12-29T03:14:08Z",
  "labels": [
   {
    "id": "PW-DISC-c41ce3fa3a8bd35c",
    "title": "Merchant acquiring specialist",
-   "onetCode": "41-3091.00",
-   "onetTitle": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+   "onetCode": "41-3031.00",
+   "onetTitle": "Securities, Commodities, and Financial Services Sales Agents",
    "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET has no such title. Tasks read: Task 23226 'Contact prospective or existing customers to discuss how services can meet their needs' (task_statements.csv:12223); Task 23228 'Develop sales presentations or proposals to explain service specifications' (task_statements.csv:12221); Task 23236 'Quote prices, credit terms, contract terms, or fulfillment dates for services' (task_statements.csv:12225); Task 23235 'Negotiate prices or terms of sales or service agreements' (task_statements.csv:12224); Task 23225 'Consult with clients after sales or contract signings to resolve problems and provide ongoing support' (task_statements.csv:12219). The queue gives no draft code. 41-3091.00 is taken because the label sells a service, card acceptance, to shops. Narrower: card payments.",
-   "aliasRefused": "None of the anchor's 15 task statements names card payments. Checking the shop's identity and risk, setting fees, placing the terminal or web link, settlement, disputed payments and card scheme rules are the label's own duties."
+   "evidence": "O*NET has no such title. Tasks read: Task 23202 'Sell services or equipment, such as trusts, investments, or check processing services' (task_statements.csv:12206); Task 23201 'Determine customers' financial services needs and prepare proposals to sell services that address these needs' (task_statements.csv:12194); Task 23206 'Contact prospective customers to present information and explain available services' (task_statements.csv:12198); Task 23211 'Evaluate costs and revenue of agreements to determine continued profitability' (task_statements.csv:12205). The queue gives no draft code. 41-3031.00 is taken because the label sells a financial service to shops, and check processing is the nearest thing O*NET states to card acceptance. 41-3091.00 is passed over because its own title excludes financial services. Narrower: card payments, not securities.",
+   "aliasRefused": "Most of the anchor's 30 task statements are about securities and commodities, and none names card payments. Checking the shop's identity and risk, setting fees, placing the terminal or web link, settlement, disputed payments and card scheme rules are the label's own duties."
   },
   {
    "id": "PW-DISC-c431f125aedd40c7",
@@ -37,5 +37,13 @@
    "proposedMethod": "ALIAS",
    "evidence": "O*NET lists 'Wind Site Manager' (job_titles.csv:2149) under this code, incumbent-reported, and 'Wind Farm Operations Manager' (job_titles.csv:2142). Tasks read: Task 15822 'Supervise employees or subcontractors to ensure quality of work or adherence to safety regulations or policies' (task_statements.csv:1161); Task 15823 'Oversee the maintenance of wind field equipment or structures, such as towers, transformers, electrical collector systems, roadways, or other site assets' (task_statements.csv:1164); Task 15821 'Prepare wind field operational budgets' (task_statements.csv:1165); Task 15809 'Track and maintain records for wind operations, such as site performance, downtime events, parts usage, or substation events' (task_statements.csv:1163); Task 15815 'Recruit or select wind operations employees, contractors, or subcontractors' (task_statements.csv:1168). The queue gives no draft code. Exact."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG215-r1-claude-opus-5-6-Claude-r1.json",
+  "findings": [
+   "Merchant acquiring specialist: checked in occupation_data.csv and task_statements.csv; the title of 41-3091.00 excludes financial services and Task 23202 of 41-3031.00 sells check processing services -> code changed to 41-3031.00, evidence and aliasRefused rewritten; narrower and NEEDS_DOSSIER kept"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG215",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
