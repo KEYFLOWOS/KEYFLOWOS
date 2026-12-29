@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T05:45:27Z",
+  "asOf": "2026-12-29T05:46:14Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -188,12 +188,19 @@
    }
   },
   "leases": {
-   "open": 135,
-   "stale": 66,
+   "open": 129,
+   "stale": 73,
    "done": 1252,
    "released": 2,
    "takeovers": 6,
    "openUnits": [
+    {
+     "unit": "G034-LEAN-REVIEW-R1",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:46:14Z"
+    },
     {
      "unit": "IG059-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
@@ -382,55 +389,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:46:20Z"
-    },
-    {
-     "unit": "IG100-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:46:07Z"
-    },
-    {
-     "unit": "IG101-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:46:00Z"
-    },
-    {
-     "unit": "IG102-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:45:54Z"
-    },
-    {
-     "unit": "IG103-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:45:48Z"
-    },
-    {
-     "unit": "IG104-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:45:41Z"
-    },
-    {
-     "unit": "IG105-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:45:35Z"
-    },
-    {
-     "unit": "IG106-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:45:29Z"
     },
     {
      "unit": "IG237-INGEST-REVIEW-R1-REDO2",
@@ -1511,6 +1469,55 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:40:25Z"
+    },
+    {
+     "unit": "IG100-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:46:07Z"
+    },
+    {
+     "unit": "IG101-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:46:00Z"
+    },
+    {
+     "unit": "IG102-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:45:54Z"
+    },
+    {
+     "unit": "IG103-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:45:48Z"
+    },
+    {
+     "unit": "IG104-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:45:41Z"
+    },
+    {
+     "unit": "IG105-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:45:35Z"
+    },
+    {
+     "unit": "IG106-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:45:29Z"
     },
     {
      "unit": "IG108-INGEST-REVIEW-R1-REDO2",
