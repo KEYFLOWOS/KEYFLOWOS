@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lease.v1",
+ "unit": "G072-LEAN-REVIEW-R1",
+ "state": "HELD",
+ "worker": "Claude-MIGRATED-TO-atlas-leases",
+ "session": "Claude-MIGRATED-TO-atlas-leases/git-pull-for-the-new-lease-tools",
+ "model": "claude-cutover-fence",
+ "role": "REVIEW",
+ "token": 1,
+ "fencing": 1,
+ "sinceUtc": "2026-12-29T21:28:55Z",
+ "heartbeatUtc": "2026-12-29T21:28:55Z",
+ "expiresUtc": "9999-12-31T23:59:59Z",
+ "ttlMin": 360,
+ "handoff": {
+  "branchPaths": [],
+  "driveFiles": [],
+  "note": "",
+  "atUtc": null
+ },
+ "history": [],
+ "rule": "LC-D76a cutover fence: the lease of this unit lives on refs/heads/atlas-leases (tools/lease.py), not here. An old lease tool sees LEASE_HELD and must not claim it: if you see MIGRATED-TO-atlas-leases, pull to get the new tools (runbooks/JOIN.md).",
+ "movedTo": "refs/heads/atlas-leases",
+ "prior": null
+}
