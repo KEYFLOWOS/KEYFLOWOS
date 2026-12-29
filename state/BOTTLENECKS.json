@@ -131,24 +131,24 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 24,
+     "recordsAuthored": 28,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 28
+     "last7d": 32
     },
     "Claude-r1": {
-     "ledgersRecorded": 124,
+     "ledgersRecorded": 126,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 59,
-     "last7d": 183
+     "last7d": 185
     },
     "Claude-r2": {
      "ledgersRecorded": 66,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 19,
-     "last7d": 85
+     "reviews": 23,
+     "last7d": 89
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
@@ -188,12 +188,26 @@
    }
   },
   "leases": {
-   "open": 203,
+   "open": 205,
    "stale": 0,
    "done": 1227,
    "released": 1,
    "takeovers": 6,
    "openUnits": [
+    {
+     "unit": "G016-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:54:38Z"
+    },
+    {
+     "unit": "G019-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:54:39Z"
+    },
     {
      "unit": "G026-LEAN-REVIEW-R1",
      "worker": "Claude-r2",
@@ -1619,20 +1633,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 407,
-   "ready": 406,
+   "units": 405,
+   "ready": 404,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 625,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 16,
+   "openBatches": 14,
    "next": [
-    "G016-LEAN-RECORD",
-    "G019-LEAN-RECORD",
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
-    "IG159-INGEST-RECORD"
+    "IG159-INGEST-RECORD",
+    "IG160-INGEST-RECORD",
+    "IG242-INGEST-RECORD"
    ]
   }
  },
@@ -3404,7 +3418,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 4.14,
+    "measured": 4.71,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3495,8 +3509,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 3.726,
-    "measured": 4.14,
+    "suggested": 4.239,
+    "measured": 4.71,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -4874,7 +4888,7 @@
    "review",
    "record"
   ],
-  "certificates": 1851,
+  "certificates": 1855,
   "supersedingRevisions": 921,
   "reviews": 2490,
   "holdReviews": 345,
@@ -4891,7 +4905,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 17
+   "2026-12-29": 21
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1328,
