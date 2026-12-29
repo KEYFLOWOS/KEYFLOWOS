@@ -35,8 +35,7 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 14,
-    "REVIEW": 1,
-    "REPAIR": 1,
+    "REVIEW": 2,
     "AUTHOR": 371
    },
    "OWNER_BLOCKED": {
@@ -510,10 +509,10 @@
    "queuePosition": 15
   },
   {
-   "id": "IG214-INGEST-REPAIR-R2",
+   "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
-   "role": "REPAIR",
+   "role": "REVIEW",
    "batch": "IG214",
    "ids": [
     "PW-DISC-c3d0c4a6a997fde1",
@@ -526,17 +525,18 @@
    "revision": 2,
    "status": "READY",
    "dependsOn": [
-    "IG214-INGEST-REVIEW-R1"
+    "IG214-INGEST-REPAIR-R2"
    ],
-   "why": "reviewer HOLD: one repair (revision 2), then the same reviewer re-checks",
+   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) by the reviewer of round 1",
    "eligibility": {
+    "requiredSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
     "claudeOnly": true
    },
    "rank": [
-    2,
+    1,
     4,
     213,
-    "IG214-INGEST-REPAIR-R2"
+    "IG214-INGEST-REVIEW-R2"
    ],
    "queuePosition": 16
   },

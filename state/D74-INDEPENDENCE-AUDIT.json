@@ -5445,12 +5445,12 @@
   {
    "batch": "IG214",
    "record": "scope/ingest/IG214.json",
-   "recordSha256": "6d0a2b70421c819ee6bf23929d25114a205c7806a4f9cea3367f357a895b921c",
-   "revision": 1,
+   "recordSha256": "958669217c3311e2c39e85023f992e3f0d9b452aa1503185996f35769dbfddfd",
+   "revision": 2,
    "authorWorker": "Claude-Gauss",
    "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG214",
-   "repairWorker": null,
-   "repairSession": null,
+   "repairWorker": "Claude-w1",
+   "repairSession": "w1-s1",
    "repairByAuthor": false,
    "voidReviews": [
     {
@@ -5461,11 +5461,11 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "HOLD",
+   "stateNow": "CLASSIFIED",
    "unitsNow": [
-    "IG214-INGEST-REPAIR-R2"
+    "IG214-INGEST-REVIEW-R2"
    ],
-   "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
+   "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
   {
    "batch": "IG215",
