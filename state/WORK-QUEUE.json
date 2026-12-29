@@ -34,8 +34,8 @@
   "doneBatches": 38,
   "byStatusRole": {
    "READY": {
-    "RECORD": 10,
-    "REVIEW": 5,
+    "RECORD": 12,
+    "REVIEW": 3,
     "REPAIR": 1,
     "AUTHOR": 381
    },
@@ -47,6 +47,37 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G020-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G020",
+   "ids": [
+    "PW-DISC-8b894c93c80d91bd",
+    "PW-DISC-9b4fae926ee805f2"
+   ],
+   "titles": [
+    "Festival logistics coordinator",
+    "Heat network technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G020-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    19,
+    "G020-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "G028-LEAN-RECORD",
    "class": "lean-global",
@@ -76,7 +107,7 @@
     27,
     "G028-LEAN-RECORD"
    ],
-   "queuePosition": 1
+   "queuePosition": 2
   },
   {
    "id": "G030-LEAN-RECORD",
@@ -107,7 +138,7 @@
     29,
     "G030-LEAN-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G033-LEAN-RECORD",
@@ -138,7 +169,7 @@
     32,
     "G033-LEAN-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G035-LEAN-RECORD",
@@ -169,7 +200,38 @@
     34,
     "G035-LEAN-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
+  },
+  {
+   "id": "G036-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G036",
+   "ids": [
+    "PW-DISC-8cda6bf40a9bd237",
+    "PW-DISC-69171a41ee83eb56"
+   ],
+   "titles": [
+    "Land registry officer",
+    "Collections specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G036-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    35,
+    "G036-LEAN-RECORD"
+   ],
+   "queuePosition": 6
   },
   {
    "id": "IG011-INGEST-RECORD",
@@ -198,7 +260,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 7
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -227,7 +289,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 8
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -258,7 +320,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 9
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -289,7 +351,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 8
+   "queuePosition": 10
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -318,7 +380,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 9
+   "queuePosition": 11
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -349,7 +411,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 10
+   "queuePosition": 12
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -380,70 +442,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G020-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G020",
-   "ids": [
-    "PW-DISC-8b894c93c80d91bd",
-    "PW-DISC-9b4fae926ee805f2"
-   ],
-   "titles": [
-    "Festival logistics coordinator",
-    "Heat network technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G020-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    19,
-    "G020-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 12
-  },
-  {
-   "id": "G036-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G036",
-   "ids": [
-    "PW-DISC-8cda6bf40a9bd237",
-    "PW-DISC-69171a41ee83eb56"
-   ],
-   "titles": [
-    "Land registry officer",
-    "Collections specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G036-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    35,
-    "G036-LEAN-REVIEW-R1"
    ],
    "queuePosition": 13
   },
