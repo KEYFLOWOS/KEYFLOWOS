@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-a96d82f392b1c037-G005r1.json",
+  "sha256": "b1a33eec763f8c20d5d9374d287aed73f93004406070c0ace68739e985571c8f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 10 duty rows (statement, id, type, IM) and 6 tool rows to the pinned CSVs, and Fruit Buyer / Produce Buyer (job_titles.csv:2269, 2289); every path:line cite opened on main af6bc72d. Read closely: bill line fields, whole-number stock and the parseInt in the Adjust box, by-product report on PAID invoices only, sample lots in the Compliance tool. The certified 13-1021.00 dossier was not opened, so the comparison with it is not confirmed here.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 12882 missing is right under LC-D64: the reorder calculator takes typed monthly demand, reads no order and saves nothing.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 12882 and L-15696 do not name the Live Stock Risk Radar on the same Inventory panel (inventory-risk-replenishment-panel.tsx:96, 243), which lists out-of-stock, low-stock and unverified-supplier products from the server. It shows no age, waste or turnover and keeps no record, so both stay missing.",
+   "fix": "Name it among the inputs around the duty if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:30:50Z"
+}

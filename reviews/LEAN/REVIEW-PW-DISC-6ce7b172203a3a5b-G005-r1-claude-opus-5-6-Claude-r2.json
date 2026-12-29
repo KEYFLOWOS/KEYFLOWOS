@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6ce7b172203a3a5b-G005r1.json",
+  "sha256": "c4539c0024f5ce7a19544686af104de06f3f8fc3e02d21888a1b87187f4c43bf"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 7 duty rows (statement, id, type, IM) and 7 tool rows to the pinned CSVs; every path:line cite opened on main af6bc72d. job_titles.csv has nine patent titles and no Patent Agent, as stated. The certified 23-1011.00 dossier was not opened, so the comparison in productGapsNote is not confirmed here.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 3788 cites the business profile intellectual-property section for the patents list; that page saves its typed text as ipProtectionStrategy (business-builder-card.tsx:194), not into the patents field. The rating (missing) does not change.",
+   "fix": "Say the page keeps free text about IP protection; the patents list has no form field there."
+  },
+  {
+   "severity": "note",
+   "text": "Row L-3972 says a file is kept on an expense as its receipt; the payment recorder also takes a proof file (payment-record-modal.tsx:428). Neither files a client drawing, so missing stands.",
+   "fix": "Name both if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:30:50Z"
+}
