@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG185-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG185",
+ "record": {
+  "file": "scope/ingest/IG185.json",
+  "sha256": "6611a8bb89cb99342b5c20a0fed847ba376cc8fc2074cccc0d5420c9982d7ec4",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b6b3b40496c3cc94",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Building services engineer -> 17-2141.00 (narrower, NEEDS_DOSSIER). Agree. 'Building Engineer' is spread over 17-2051.00, 17-2199.03 and the maintenance code; 17-2141.00 is the code whose description names centralised heat and gas and whose tasks calculate building energy losses. Lighting, drainage, lifts and fire systems in one design are the label's own duties, so NEEDS_DOSSIER is right. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b6d20cbed95bcede",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Early childhood centre director -> 11-9031.00 (exact, ALIAS). Agree. 'Early Childhood Education Director' and 'Childcare Center Director' are listed under 11-9031.00, whose description is the job. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:22:36Z"
+}
