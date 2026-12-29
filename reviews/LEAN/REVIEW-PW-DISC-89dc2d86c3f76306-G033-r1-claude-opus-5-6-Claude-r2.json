@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-89dc2d86c3f76306-G033r1.json",
+  "sha256": "31b5d11d3e41a9d88a267b8380930550d6ad79f5e8d4977f898a86a749dce3f8"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 13 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The 11 statuses that have a certified source equal those in 43-4111.00, 11-9033.00, 25-1194.00 and 21-1012.00, whose files I opened (sha256 as certified). The selection note accounts for all 16 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src; GET gmail/threads has none, and the dossier says so. My own search finds no admission, entry requirement or school application record in apps/web/src or the schema.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "derivedFrom says 43-4171.00 has no certified dossier. That is wrong: it holds a two-key depth certification (AG-ADMIT-20261210-A009-r2, payload CL-ONET-20261209-D106-r8, sha256 049070d4). What it lacks is a lean dossier, so there is no lean gap status for task 760. The nearest rating on the branch is research/WP8-product-capability-map-rows.md, built from an earlier revision, D106-r3: OP15, the acceptance notice to an enrolled participant, is partial there. That agrees with partial for L-760, so no rating changes. I did not open the depth payload.",
+   "fix": "Say 'no certified lean dossier' and cite A009 if revised."
+  },
+  {
+   "severity": "note",
+   "text": "L-760 (partial, no lean precedent) and L-5241 (missing, no precedent) judged on their own. The new student's status and the deposit invoice are kept on v1 pages, which is part of enrolling; the place, the offer and its answer are named as not held. Agreeing entry requirements is discussion and policy. Both ratings follow LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "2631 and L-6462 list three places the email window opens from. There is a fourth in v1: the contact's Recommendations tab, to the main address (apps/web/src/app/app/crm/contacts/[contactId]/recommendations/page.tsx:95). It adds a way in and changes no rating.",
+   "fix": "Add the path if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The title is ambiguous and the dossier says so first, takes the college reading that the queue's reason supports, and states what the hospital reading would change. It also names University admissions officer (PW-DISC-092a400547a6a4df) as the same work. Whether one dossier serves both is the owner's choice, not this review's.",
+   "fix": "None; keep the statement."
+  }
+ ],
+ "timestampUtc": "2026-12-29T05:20:49Z"
+}

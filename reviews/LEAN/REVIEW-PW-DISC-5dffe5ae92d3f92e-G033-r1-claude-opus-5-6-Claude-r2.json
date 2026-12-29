@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5dffe5ae92d3f92e-G033r1.json",
+  "sha256": "95fb58958a53fd3151b26c15becdd97d79e5a3d7b808a7b9ca47d089bca785dd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. The 10 statuses that have a certified source equal those in 43-4081.00, 39-6012.00, 11-9081.00 and 35-9031.00, whose files I opened (sha256 as certified). The selection note accounts for all 20 tasks of 43-4081.00 and all 18 of 39-6012.00. Every server route counted in a partial row has a caller in apps/web/src. My own searches find no wheelchair and no lost-item record in apps/web/src or the schema, and nothing in apps/server/src that emits a guest., visitor. or check_in. event.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-4534 (unusual requests, partial) and L-24010 (wheelchairs, missing) have no status in the certified 39-6012.00, as the dossier says. The first is a request kept as a note, task or expense, the same shape as the certified 20259; the second is a physical act. Both follow LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "2622 partial and L-1105 missing on the same complaint is consistent: writing it down is a record a v1 page keeps, putting it right is not. The dossier explains this itself.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Most duties beyond the anchor come from 39-6012.00 Concierges, which the dossier calls a closer match than the queued 43-4081.00. It gives sound reasons why the label is not a clean alias (no concierge task is about complaints or satisfaction) and leaves the question to the owner. This review does not decide it.",
+   "fix": "For the owner; none in the payload."
+  }
+ ],
+ "timestampUtc": "2026-12-29T05:20:49Z"
+}
