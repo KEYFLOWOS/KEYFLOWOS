@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG152-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG152",
+ "record": {
+  "file": "scope/ingest/IG152.json",
+  "sha256": "0dd1e314b0f43a078988309613249d20f2e969131dc9167b18f3ed532a61f213",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a36ca8ab8e4fbd05",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Neurosurgeon -> 29-1249.00 (exact, NEEDS_REVIEW). Agree. The title is under residual 29-1249.00, which has no task statements and holds only an LC-D66a alias, and under 29-1243.00, limited to children. Plastic surgeon on the same code was NEEDS_REVIEW in LC-D69, so the method follows the rule. The owner has since ruled on this label (LC-D73a); this review only judges the record. Checked line by line: 2 of 2 job_titles.csv and 0 of 0 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a4704a1ff1687549",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Cruise hospitality worker -> 35-3031.00 (broader, NEEDS_DOSSIER). Agree. No such title exists; the label covers cabins, bars and guest service beyond the 25 table-service tasks of 35-3031.00, none of which names a ship, so broader and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
