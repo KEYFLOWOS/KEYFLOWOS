@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG226-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG226",
+ "record": {
+  "file": "scope/ingest/IG226.json",
+  "sha256": "e2608be4b77248deb5284d31acd5106444ea1f523fdc172d0486e2d81423e4e5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c8249f6204b2f005",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Correspondent banking officer -> 13-2072.00 (related, NEEDS_DOSSIER). Agree. 'Corporate Banking Officer' is under 13-2072.00; none of its 30 tasks names other banks, so related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c8a843b9b679c3c0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Returns processing clerk -> 41-2021.00 (narrower, NEEDS_DOSSIER). Agree. 'Returns Clerk' is under 41-2021.00 and 43-4051.00, and 41-2021.00 also lists 'Returns Associate' and 'Returns Coordinator'. None of its 16 tasks names refunds or restocking, so NEEDS_DOSSIER is right. Checked line by line: 3 of 3 job_titles.csv and 0 of 0 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Returns processing clerk: the evidence rests on titles only and quotes no task statement of 41-2021.00, although the ingest brief asks for the task statements read with Task IDs. The review read all 16: they rent and hire goods over a counter, which supports NEEDS_DOSSIER.",
+   "fix": "None needed for the code or method; the lean dossier author must cite the tasks, and should also read the receiving tasks of 43-5071.00."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
