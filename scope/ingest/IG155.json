@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG155-INGEST",
  "ingestBatch": "IG155",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,24 +13,24 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG155",
+ "authorWorker": "Claude-r3",
+ "authorSession": "session_017o9EBgStoToVMAA9n5ZDvA",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:23:50Z",
+ "timestampUtc": "2026-12-29T10:06:59Z",
  "labels": [
   {
    "id": "PW-DISC-a58f7972a11c9d39",
    "title": "Lifting equipment inspector",
-   "onetCode": "51-9061.00",
-   "onetTitle": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+   "onetCode": "47-4011.00",
+   "onetTitle": "Construction and Building Inspectors",
    "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Equipment Inspector' under 51-9061.00 (job_titles.csv:44343), 53-6051.00 (job_titles.csv:51377) and 53-6051.07 (job_titles.csv:51464). Tasks read: Task 12474 'Inspect, test, or measure materials, products, installations, or work for conformance to specifications' (task_statements.csv:17432); Task 12485 'Write test or inspection reports describing results, recommendations, or needed repairs' (task_statements.csv:17433); Task 12472 'Discard or reject products, materials, or equipment not meeting specifications' (task_statements.csv:17428); Task 20300 'Recommend necessary corrective actions, based on inspection results' (task_statements.csv:17434); Task 12497 'Interpret legal requirements, provide safety information, or recommend compliance procedures to contractors, craft workers, engineers, or property owners' (task_statements.csv:17452). Draft confirmed. Narrower: lifting equipment.",
+   "evidence": "This is the only inspector code with a task on lifting devices. Tasks read: Task 20448 'Examine lifting or conveying devices, such as elevators, escalators, moving sidewalks, hoists, inclined railways, ski lifts, or amusement rides to ensure safety and proper functioning' (task_statements.csv:14369); Task 20445 'Conduct inspections, using survey instruments, metering devices, tape measures, or test equipment' (task_statements.csv:14364); Task 20446 'Confer with owners, violators, or authorities to explain regulations or recommend remedial actions' (task_statements.csv:14361); Task 870 'Maintain daily logs and supplement inspection records with photographs' (task_statements.csv:14363); Task 871 'Review and interpret plans, blueprints, site layouts, specifications, or construction methods to ensure compliance to legal requirements and safety regulations' (task_statements.csv:14356). O*NET lists 'Building Equipment Inspector' (job_titles.csv:29991) under this code only and 'Elevator Inspector' (job_titles.csv:30009) here and under 51-9061.00 (job_titles.csv:44340). The bare 'Equipment Inspector' is under 51-9061.00 (job_titles.csv:44343), 53-6051.00 (job_titles.csv:51377) and 53-6051.07 (job_titles.csv:51464), not here. Draft 51-9061.00 rejected: it checks products against specifications, and none of its 31 task statements names cranes, hoists or slings. Narrower: lifting equipment.",
    "candidate": {
     "draftCanonicalCandidate": "51-9061.00",
-    "verdict": "CONFIRMED"
+    "verdict": "REJECTED"
    },
-   "aliasRefused": "The head title is under two other codes that are not residual (LC-D69 pattern MULTI), and none of the anchor's 31 task statements names cranes, hoists or slings. Examining ropes, hooks and brakes on site, testing with a load, taking unsafe gear out of use and issuing the certificate the law asks for are the label's own duties."
+   "aliasRefused": "Lifting devices are one of the anchor's 19 task statements (Task 20448), and none names cranes or slings; the rest are buildings and sites. Examining ropes, hooks and brakes, testing with a load, taking unsafe gear out of use and issuing the certificate the law asks for are the label's own duties."
   },
   {
    "id": "PW-DISC-a65a2697c1fc3e80",
@@ -45,5 +45,13 @@
     "verdict": "REJECTED"
    }
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG155-r1-claude-opus-5-6-Claude-r1.json",
+  "findings": [
+   "Lifting equipment inspector -> code changed to 47-4011.00; draft 51-9061.00 rejected; Task 20448 and four more tasks cited; aliasRefused rewritten; relation and method unchanged"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG155",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }

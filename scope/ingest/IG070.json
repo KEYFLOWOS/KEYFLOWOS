@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG070-INGEST",
  "ingestBatch": "IG070",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,10 +13,10 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG070",
+ "authorWorker": "Claude-r3",
+ "authorSession": "session_017o9EBgStoToVMAA9n5ZDvA",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:00:29Z",
+ "timestampUtc": "2026-12-29T10:06:59Z",
  "labels": [
   {
    "id": "PW-DISC-213e88ec8794cce8",
@@ -36,13 +36,22 @@
    "title": "Makeup artist",
    "onetCode": "39-5091.00",
    "onetTitle": "Makeup Artists, Theatrical and Performance",
-   "semanticRelation": "exact",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Makeup Artist (MUA)' (job_titles.csv:21551) under this code only, incumbent-reported (sample_of_reported_titles.csv:4825). Tasks read: Task 14800 'Apply makeup to enhance or alter the appearance of people appearing in productions such as movies' (task_statements.csv:11755); Task 14804 'Assess performers' skin type to ensure that makeup will not cause break-outs or skin irritations' (task_statements.csv:11764); Task 14802 'Select desired makeup shades from stock, or mix oil, grease, and coloring to achieve specific color effects' (task_statements.csv:11762); Task 14803 'Cleanse and tone the skin to prepare it for makeup application' (task_statements.csv:11767); Task 24008 'Clean supplies such as makeup brushes' (task_statements.csv:11753). Wedding makeup is a separate title under 39-5012.00 (job_titles.csv:21536). Draft confirmed. Exact.",
+   "semanticRelation": "broader",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Makeup Artist (MUA)' (job_titles.csv:21551) under this code only, incumbent-reported (sample_of_reported_titles.csv:4825), but defines the code as makeup for performers 'to reflect period, setting, and situation of their role' (occupation_data.csv:605). Tasks read: Task 14800 'Apply makeup to enhance or alter the appearance of people appearing in productions such as movies' (task_statements.csv:11755); Task 14804 'Assess performers' skin type to ensure that makeup will not cause break-outs or skin irritations' (task_statements.csv:11764); Task 14802 'Select desired makeup shades from stock, or mix oil, grease, and coloring to achieve specific color effects' (task_statements.csv:11762); Task 14803 'Cleanse and tone the skin to prepare it for makeup application' (task_statements.csv:11767); Task 14817 'Demonstrate products to clients, and provide instruction in makeup application' (task_statements.csv:11772). Makeup for private clients is with another code: 'Wedding Makeup Artist' (job_titles.csv:21536) and 'Makeup Designer' (job_titles.csv:21527) are under 39-5012.00. The queue places the label in Personal household services. Draft code confirmed, relation not: broader, because the label also covers private clients.",
    "candidate": {
     "draftCanonicalCandidate": "39-5091.00",
     "verdict": "CONFIRMED"
-   }
+   },
+   "aliasRefused": "The label is wider than the code (LC-D69 pattern ENTERTAINMENT: a code limited to stage or screen, which the title does not name). Of the anchor's 22 task statements only Task 14817 names clients. Makeup for weddings and other events, agreeing the look with the client, trials, travelling to the client, prices and lessons are the label's own duties. The dossier must settle 39-5012.00 as a second anchor."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG070-r1-claude-opus-5-6-Claude-r2.json",
+  "findings": [
+   "Makeup artist -> relation changed to broader and method to NEEDS_DOSSIER; code 39-5091.00 kept; 39-5012.00 named as the second code; aliasRefused added"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG070",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }

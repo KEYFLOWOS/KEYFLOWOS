@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG132-INGEST",
  "ingestBatch": "IG132",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,24 +13,24 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG132",
+ "authorWorker": "Claude-r3",
+ "authorSession": "session_017o9EBgStoToVMAA9n5ZDvA",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:06:29Z",
+ "timestampUtc": "2026-12-29T10:06:59Z",
  "labels": [
   {
    "id": "PW-DISC-7d4dc4fee97ee172",
    "title": "Satellite communications engineer",
-   "onetCode": "17-2072.00",
-   "onetTitle": "Electronics Engineers, Except Computer",
+   "onetCode": "15-1241.01",
+   "onetTitle": "Telecommunications Engineering Specialists",
    "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Communications Engineer' (job_titles.csv:6268) under this code and 15-1241.01 Telecommunications Engineering Specialists (job_titles.csv:4673). Tasks read: Task 5339 'Design electronic components, software, products, or systems for commercial, industrial, medical, military, or scientific applications' (task_statements.csv:3253); Task 20495 'Analyze electronics system requirements, capacity, cost, or customer needs to determine project feasibility' (task_statements.csv:3262); Task 20494 'Evaluate project work to ensure effectiveness, technical adequacy, or compatibility in the resolution of complex electronics engineering problems' (task_statements.csv:3255); Task 5350 'Develop or perform operational, maintenance, or testing procedures for electronic products, components, equipment, or systems' (task_statements.csv:3261). Draft confirmed. Narrower: links by satellite.",
+   "evidence": "The definition of the code names this work: 'Design or configure wired, wireless, and satellite communications systems for voice, video, and data services' (occupation_data.csv:118). O*NET lists 'Communications Systems Engineer' (job_titles.csv:4676) under this code only and 'Communications Engineer' (job_titles.csv:4673) under this code and 17-2072.00 (job_titles.csv:6268). Tasks read: Task 16077 'Document technical specifications and operating standards for telecommunications equipment' (task_statements.csv:2343); Task 16082 'Assess existing facilities' needs for new or modified telecommunications systems' (task_statements.csv:2361); Task 16061 'Test and evaluate hardware and software to determine efficiency, reliability, or compatibility with existing systems' (task_statements.csv:2360); Task 16083 'Install, or coordinate installation of, new or modified hardware, software, or programming modules of telecommunications systems' (task_statements.csv:2350); Task 16069 'Monitor and analyze system performance, such as network traffic, security, and capacity' (task_statements.csv:2367). Draft 17-2072.00 rejected: it designs electronic parts and circuits, and none of its 20 task statements names satellites, antennas or radio links. Narrower: links by satellite.",
    "candidate": {
     "draftCanonicalCandidate": "17-2072.00",
-    "verdict": "CONFIRMED"
+    "verdict": "REJECTED"
    },
-   "aliasRefused": "None of the anchor's 20 task statements names satellites, antennas or radio links. Working out the link budget, planning frequencies, designing the ground station and curing interference are the label's own duties."
+   "aliasRefused": "None of the anchor's 26 task statements names satellites, antennas or radio links; most are about a firm's own network and its users. Working out the link budget, planning frequencies, designing the ground station and curing interference are the label's own duties."
   },
   {
    "id": "PW-DISC-7d5e67ea89190f03",
@@ -45,5 +45,13 @@
     "verdict": "CONFIRMED"
    }
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG132-r1-claude-opus-5-6-Claude-r1.json",
+  "findings": [
+   "Satellite communications engineer -> code changed to 15-1241.01; draft 17-2072.00 rejected; five tasks of the new code cited; aliasRefused rewritten; relation and method unchanged"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG132",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
