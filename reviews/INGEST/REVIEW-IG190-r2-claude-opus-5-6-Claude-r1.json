@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG190-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG190",
+ "record": {
+  "file": "scope/ingest/IG190.json",
+  "sha256": "9ccae9450c9ab71aeac8e76ce954410f0eab2a9b97e1498ea9e68b140361ada0",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b9fe069decb095de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Scholarship administrator -> 11-9033.00 (related, NEEDS_DOSSIER). Agree. Task 5253 of 11-9033.00 is the only O*NET task that directs scholarship programmes; the anchor otherwise runs a college department, so related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 1 of 1 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-ba049940750031e9",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "House cleaning supervisor -> 37-1011.00 (exact, ALIAS). Agree. 'House Cleaner Supervisor' is listed only under 37-1011.00, a supervisor code, so level and duties match. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:22:36Z"
+}
