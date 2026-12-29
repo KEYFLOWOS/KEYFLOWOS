@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG197-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG197",
+ "record": {
+  "file": "scope/ingest/IG197.json",
+  "sha256": "f0635f1c89809f63905bfc146363a4bd403c41f894b268db4ab0c110dbc81bed",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bd6c71beb498593a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Claims litigation coordinator -> 13-1031.00 (narrower, NEEDS_DOSSIER). Agree. 'Litigation Claims Representative' is listed only under 13-1031.00; that code settles claims, while the coordinator keeps the case moving. NEEDS_DOSSIER is defensible and the code is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-bd7858b1793c26e6",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Insurance complaints officer -> 43-4051.00 (narrower, NEEDS_DOSSIER). Agree. The complaints titles are under 43-4051.00 and Task 2587 names insurance policy terms; none of its 13 tasks names a regulator or ombudsman, so NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:33:09Z"
+}
