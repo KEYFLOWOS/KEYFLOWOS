@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG143-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG143",
+ "record": {
+  "file": "scope/ingest/IG143.json",
+  "sha256": "50e094bdff908a92a5c690614532bacf0ab9034cfa23ee6c9dfcaee3265017ef",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-9e0a9740ba319a75",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Carbon accounting specialist -> 13-1199.05 (narrower, NEEDS_DOSSIER). Agree. No carbon-accounting title exists. Task 15980 tracks sustainability indicators, and none of the 14 tasks of 13-1199.05 names emissions, carbon or verification, so narrower with duties of its own is right. Rejecting 13-2011.00 is honest. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-9e1f31ae30ec5504",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Computational chemist -> 19-2031.00 (narrower, NEEDS_DOSSIER). Agree. No computational chemist title exists; the 'Computational Scientist' and biologist listings are other sciences. The 12 tasks of 19-2031.00 are laboratory chemistry and none names computing, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
