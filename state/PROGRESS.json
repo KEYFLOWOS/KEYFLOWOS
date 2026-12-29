@@ -12674,10 +12674,10 @@
    "openBatches": 14,
    "next": [
     "G001-LEAN-RECORD",
+    "G032-LEAN-RECORD",
     "G038-LEAN-RECORD",
-    "G068-LEAN-RECORD",
-    "G022-LEAN-REVIEW-R2",
-    "G032-LEAN-REVIEW-R1"
+    "G046-LEAN-RECORD",
+    "G068-LEAN-RECORD"
    ]
   }
  },
