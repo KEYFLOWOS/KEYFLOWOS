@@ -1,0 +1,369 @@
+{
+  "schema": "peopleworks.atlas.lean-dossier.v1",
+  "batch": "G021",
+  "revisionNo": "r2",
+  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G021",
+  "authorWorker": "Claude-Gauss",
+  "authorModel": "claude-opus-5-6",
+  "decision": "LC-D52a (authoring/LEAN_BRIEF.md); LC-D69a/LC-D69g global labels (scope/CL-GLOBAL-TITLES-D69-r5.json); LC-D64 split rule; LC-D72 work queue unit G021-LEAN-REPAIR-R2",
+  "occupationId": "PW-DISC-4d6a00c1f2877ce0",
+  "title": "Food bank coordinator",
+  "globalLabel": {
+    "id": "PW-DISC-4d6a00c1f2877ce0",
+    "title": "Food bank coordinator",
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:872 (sha256 d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa), method NEEDS_DOSSIER, sector Finance"
+  },
+  "anchorOnetCodes": [
+    "11-9151.00"
+  ],
+  "relevance": {
+    "tier": "A",
+    "score": 61.2,
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:872 (relevanceTier A, relevanceScore 61.2)"
+  },
+  "sources": {
+    "onet": "O*NET 31.0 pinned CSVs (task_statements.csv sha256 4568e14d8db6f055..., job_titles.csv 75a3b46d6edc5996...; the db_31_0_csv set used for G002/G010, checked by tools/lean_check.py --onet); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+    "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644, read only; every path:line below was opened on that commit"
+  },
+  "scopeStatement": "The person who runs the day-to-day work of a food bank or food pantry: organises staff and volunteers, keeps the partner agencies and the people served, sets who is eligible, keeps records and reports, and brings in and accounts for donated food. The anchor 11-9151.00 Social and Community Service Managers (occupation_data.csv:48) supplies the programme duties at coordinator level (the queue's LEVEL_UP note); two label-specific duties come verbatim from 13-1131.00 Fundraisers (in-kind donations) and 43-5071.00 Shipping, Receiving, and Inventory Clerks (checking goods received), because a food bank runs on donated stock (author judgement of fit).",
+  "coreDuties": [
+    {
+      "id": "1129",
+      "duty": "Direct activities of professional and technical staff members and volunteers.",
+      "taskType": "Core",
+      "importance": 4.36,
+      "rows": [
+        "task_statements.csv:972",
+        "task_ratings.csv:8181"
+      ],
+      "mechanism": "M12",
+      "anchor": "11-9151.00"
+    },
+    {
+      "id": "1132",
+      "duty": "Participate in the determination of organizational policies regarding such issues as participant eligibility, program requirements, and program benefits.",
+      "taskType": "Core",
+      "importance": 4.27,
+      "rows": [
+        "task_statements.csv:974",
+        "task_ratings.csv:8199"
+      ],
+      "mechanism": "M12",
+      "anchor": "11-9151.00"
+    },
+    {
+      "id": "1128",
+      "duty": "Prepare and maintain records and reports, such as budgets, personnel records, or training manuals.",
+      "taskType": "Core",
+      "importance": 4.21,
+      "rows": [
+        "task_statements.csv:975",
+        "task_ratings.csv:8208"
+      ],
+      "mechanism": "M01",
+      "anchor": "11-9151.00"
+    },
+    {
+      "id": "1127",
+      "duty": "Establish and maintain relationships with other agencies and organizations in community to meet community needs and to ensure that services are not duplicated.",
+      "taskType": "Core",
+      "importance": 4.05,
+      "rows": [
+        "task_statements.csv:977",
+        "task_ratings.csv:8226"
+      ],
+      "mechanism": "M12",
+      "anchor": "11-9151.00"
+    },
+    {
+      "id": "1135",
+      "duty": "Recruit, interview, and hire or sign up volunteers and staff.",
+      "taskType": "Core",
+      "importance": 3.95,
+      "rows": [
+        "task_statements.csv:978",
+        "task_ratings.csv:8235"
+      ],
+      "mechanism": "M01",
+      "anchor": "11-9151.00"
+    },
+    {
+      "id": "LS-18923",
+      "duty": "Solicit cash or in-kind donations or sponsorships from individual, business, or government donors.",
+      "taskType": "Core",
+      "importance": 4.53,
+      "rows": [
+        "task_statements.csv:1668",
+        "task_ratings.csv:14391"
+      ],
+      "mechanism": "M12",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 13-1131.00 Fundraisers, Task ID 18923 (task_statements.csv:1668, IM 4.53 task_ratings.csv:14391); fit to food donations is author judgement"
+    },
+    {
+      "id": "LS-20276",
+      "duty": "Examine shipment contents and compare with records, such as manifests, invoices, or orders, to verify accuracy.",
+      "taskType": "Core",
+      "importance": 4.22,
+      "rows": [
+        "task_statements.csv:13129",
+        "task_ratings.csv:114984"
+      ],
+      "mechanism": "M01",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 43-5071.00 Shipping, Receiving, and Inventory Clerks, Task ID 20276 (task_statements.csv:13129, IM 4.22 task_ratings.csv:114984); fit to checking donated food received is author judgement"
+    }
+  ],
+  "coreDutiesSelectionNote": "Five anchor Core tasks a coordinator does (directing staff and volunteers, eligibility rules, records and reports, partner agencies, volunteer sign-up); board-level administration and policy analysis (1131, 1138) are left to the manager. Two label-specific tasks for donated food. Statements copied byte for byte (lean_check --onet for the anchored ones; the label ones checked by script). Task 1132 is copied in full from task_statements.csv:974. Mechanisms are author judgement.",
+  "tools": [
+    {
+      "category": "Customer relationship management CRM software",
+      "example": "Blackbaud The Raiser's Edge",
+      "row": "software_skills.csv:2678"
+    },
+    {
+      "category": "Data base user interface and query software",
+      "example": "Client information databases",
+      "row": "software_skills.csv:2679"
+    },
+    {
+      "category": "Spreadsheet software",
+      "example": "Microsoft Excel",
+      "row": "software_skills.csv:2688"
+    }
+  ],
+  "records": [
+    {
+      "name": "Volunteer roster",
+      "fields": [
+        "name and contact",
+        "availability",
+        "shifts worked",
+        "role",
+        "date signed up"
+      ],
+      "basis": "tasks 1135, 1129; held only as contacts with a tag (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562); contact tags from the contact form (apps/web/src/components/contacts/contact-form.tsx:506; Contact.tags, packages/db/prisma/schema.prisma:2537)); shifts not held (author judgement of the fields)"
+    },
+    {
+      "name": "Partner agency",
+      "fields": [
+        "agency name and contact",
+        "service area",
+        "agreement date",
+        "allocation",
+        "dated notes"
+      ],
+      "basis": "task 1127; partly as contacts and notes (dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056)); the Deals board and Companies are hidden by default in v1 (advanced_crm, hide-advanced, packages/shared/src/v1-modules.ts:124-129) and do not count"
+    },
+    {
+      "name": "Donation received",
+      "fields": [
+        "donor",
+        "date",
+        "items and weight or quantity",
+        "checked against delivery note",
+        "storage location"
+      ],
+      "basis": "tasks LS-18923, LS-20276; stock quantities in part on the Inventory page; donor and weight not held (author judgement of the fields)"
+    },
+    {
+      "name": "Distribution and eligibility log",
+      "fields": [
+        "household or agency served",
+        "eligibility basis",
+        "date",
+        "items given"
+      ],
+      "basis": "tasks 1132, 1128; not held (author judgement of the fields)"
+    }
+  ],
+  "journey": [
+    {
+      "step": 1,
+      "duty": "LS-18923",
+      "text": "Ask businesses and the public for food and cash."
+    },
+    {
+      "step": 2,
+      "duty": "LS-20276",
+      "text": "Check the donated food received against the delivery note.",
+      "decision": {
+        "question": "Fit to distribute?",
+        "branches": [
+          "yes: store and count",
+          "no: discard and record"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "duty": "1135",
+      "text": "Sign up volunteers for sorting and distribution."
+    },
+    {
+      "step": 4,
+      "duty": "1129",
+      "text": "Organise the volunteers' and staff's work."
+    },
+    {
+      "step": 5,
+      "duty": "1132",
+      "text": "Apply the eligibility rules to households and agencies.",
+      "decision": {
+        "question": "Eligible?",
+        "branches": [
+          "yes: give food",
+          "no: refer elsewhere"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "duty": "1127",
+      "text": "Coordinate with partner agencies so services are not duplicated."
+    },
+    {
+      "step": 7,
+      "duty": "1128",
+      "text": "Keep the records and report to the board and donors."
+    }
+  ],
+  "journeyNote": "Order and decisions are author judgement, not O*NET facts.",
+  "ttNote": {
+    "status": "UNVERIFIED",
+    "text": "Trinidad and Tobago: registration of a food bank as a non-profit organisation and any food-safety rules for donated food were not checked against a primary instrument in this session; nothing is stated as fact."
+  },
+  "productGaps": [
+    {
+      "duty": "1129",
+      "status": "missing",
+      "product": "directing staff and volunteers is a person's act, and no v1 page gives a piece of work to a named person. The server accepts an assignee on a contact task (ContactTask.assigneeId, packages/db/prisma/schema.prisma:3320), but no page sends one: the contact's tasks page sends a title only (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64) and the other task form sends a title, due date, priority and reminder (apps/web/src/app/app/crm/pipeline/hooks/use-contact-actions.ts:217). The task assignee control is in Projects, hidden in v1 (packages/shared/src/v1-modules.ts:515). Around it only: staff with accounts are invited at team write (apps/server/src/modules/identity/identity.controller.ts:1335-1337), and a reminder can be kept on a contact. No shift or rota record exists, and time tracking is hidden (packages/shared/src/v1-modules.ts:235). The certified 11-9151.00 (LEAN-11-9151.00-L078c3.json) rates this statement missing too, as the r1 review found",
+      "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER (G021 followups)."
+    },
+    {
+      "duty": "1132",
+      "status": "partial",
+      "product": "the written policy only. The eligibility rules can be drafted, edited and kept as a Compliance Policy (apps/server/src/modules/documents/document-taxonomy.ts:308) or a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291), at operations write. Not held: deciding the policy, which is the organisation's judgement, and any programme, eligibility rule or participant record that applies it (r1 author's search of schema.prisma for eligib, beneficiar, household and participant found none for a client programme). The certified 11-9151.00 (LEAN-11-9151.00-L078c3.json) rates this statement partial on the same ground, as the r1 review found",
+      "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER covers volunteers only; programme eligibility has no follow-up drafted (owner scope)."
+    },
+    {
+      "duty": "1128",
+      "status": "partial",
+      "product": "Records are kept in part: contacts, dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056) and the business's own money records (an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922) to one contact (Invoice.contactId, packages/db/prisma/schema.prisma:3653), its payment recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2027-2029), a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2310-2312) and, once paid, a receipt link (apps/server/src/modules/commerce/commerce.controller.ts:2336)); budgets are hidden in v1 (packages/shared/src/v1-modules.ts:279), and no personnel record of volunteers or report of food distributed exists.",
+      "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER; distribution log not drafted."
+    },
+    {
+      "duty": "1127",
+      "status": "partial",
+      "product": "Partner agencies can be contacts (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562)) with dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056); the Deals board and Companies are hidden by default in v1 (advanced_crm, hide-advanced, packages/shared/src/v1-modules.ts:124-129) and do not count, and the Contact network is hidden (packages/shared/src/v1-modules.ts:161-168), so an agency's relationship and service area are free text only.",
+      "followUp": "None: contact notes keep the relationship; no new follow-up."
+    },
+    {
+      "duty": "1135",
+      "status": "partial",
+      "product": "A volunteer can be signed up as a contact with a tag (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562); contact tags from the contact form (apps/web/src/components/contacts/contact-form.tsx:506; Contact.tags, packages/db/prisma/schema.prisma:2537)), which keeps the roster; interviewing is a human act, and team members invited at team write (apps/server/src/modules/identity/identity.controller.ts:1335-1337) are user accounts with module access, which is for staff who log in, not a volunteer list.",
+      "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER (G021 followups)."
+    },
+    {
+      "duty": "LS-18923",
+      "status": "partial",
+      "product": "the written ask and the money that follows. A business or person can be asked by an email that goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one at a time, and a promised cash gift can be entered and receipted as an invoice (an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922) to one contact (Invoice.contactId, packages/db/prisma/schema.prisma:3653), its payment recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2027-2029), a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2310-2312) and, once paid, a receipt link (apps/server/src/modules/commerce/commerce.controller.ts:2336)), though that record is worded as a sale and not a gift. Not held: asking in person or by phone, which is spoken; a donor, pledge or in-kind gift record (r1 author's search of schema.prisma for donor and donation found none); and an appeal to many people, because Campaigns is hidden (packages/shared/src/v1-modules.ts:728). The certified 13-1131.00 (LEAN-13-1131.00-L049c2.json) rates this statement partial on the same two records, as the r1 review found",
+      "followUp": "Draft FU-ATLAS-VOLUNTEER-ROSTER does not cover gifts; donor records: no follow-up drafted (fundraising is outside v1 scope by author judgement)."
+    },
+    {
+      "duty": "LS-20276",
+      "status": "partial",
+      "product": "Checking goods received is done in part: the v1 Inventory page (Sales > Inventory, apps/web/src/app/app/inventory/page.tsx:219; nav apps/web/src/lib/nav-config.ts:223) keeps stock per product and warehouse (packages/db/prisma/schema.prisma:5891-5911) and adjustments with a reason code at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:621-623; StockMovement.reasonCode, packages/db/prisma/schema.prisma:5922), so donated items set up as products can be counted in with a reason. Not held: the delivery note or manifest compared, the donor, the weight, or a rejected-item record.",
+      "followUp": "None: stock adjustments keep the count; donor link noted under LS-18923."
+    }
+  ],
+  "productGapsNote": "7 rows: 0 covered, 6 partial (1132, 1128, 1127, 1135, LS-18923, LS-20276), 1 missing (1129). Rating rule LC-D64 (decisions/CL-OWNER-DECISION-20261217-D64-r1.json): a row is partial only where a reachable v1 page keeps the actual record or schedule the task produces; otherwise missing; 'covered' means a reachable v1 page does the whole duty; every row was checked against the v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES); a hidden or hide-advanced module never makes a row covered or partial.",
+  "roleAccess": [
+    {
+      "role": "Food bank coordinator",
+      "module": "crm",
+      "access": "write",
+      "why": "volunteers, agencies, notes, tasks (apps/server/src/modules/crm/crm.controller.ts:612-617, 1054-1056, 1291-1293)"
+    },
+    {
+      "role": "Food bank coordinator",
+      "module": "storefront",
+      "access": "write",
+      "why": "stock adjustments for donated items (apps/server/src/modules/marketplace/marketplace.controller.ts:621-623)"
+    },
+    {
+      "role": "Food bank coordinator",
+      "module": "team",
+      "access": "read",
+      "why": "see staff accounts; inviting staff is the manager's (identity.controller.ts:1335-1337); author judgement"
+    },
+    {
+      "role": "Food bank coordinator",
+      "module": "revenue",
+      "access": "write",
+      "why": "emails asking for donations, and cash gifts entered as invoices with their payments and receipts (apps/server/src/modules/commerce/commerce.controller.ts:1591, 922, 2029, 2336); author judgement: where a treasurer handles the money, that person holds this instead"
+    },
+    {
+      "role": "Food bank coordinator",
+      "module": "operations",
+      "access": "write",
+      "why": "drafting and keeping the eligibility policy in the document generator; author judgement"
+    },
+    {
+      "role": "Food bank coordinator",
+      "module": "settings",
+      "access": "none",
+      "why": "author judgement"
+    }
+  ],
+  "roleAccessNote": "Modules are the canonical keys: apps/server/src/core/authority/module-vocabulary.ts:46-61 (canonical modules) and :72 (levels none|read|write|admin; this schema's 'approve' is not used). Access levels are author judgement.",
+  "approvals": [
+    {
+      "decision": "Change eligibility rules or programme benefits",
+      "approverRole": "Board or food bank manager (author judgement)",
+      "moneyLimit": null
+    },
+    {
+      "decision": "Write off spoiled or unfit donated stock",
+      "approverRole": "Food bank manager (author judgement)",
+      "moneyLimit": null
+    }
+  ],
+  "approvalsNote": "Money limits are null: neither O*NET nor the product sets one. The stock adjustment route has no approval step of its own (marketplace.controller.ts:621-623).",
+  "ownedEvents": [],
+  "ownedEventsNote": "No prefix is claimed: the records used belong to crm, storefront and team, whose events those modules own.",
+  "licensing": {
+    "required": "unknown",
+    "body": null,
+    "status": "UNVERIFIED",
+    "note": "No primary T&T source checked in this session; none is stated."
+  },
+  "notes": {
+    "siblings": "Anchor 11-9151.00 and 13-1131.00 are lean-certified (state/ATLAS-STATE.json leanCertifiedIds); 43-5071.00 is certified in depth only, so it has no product status for LS-20276 to compare with; rows here are rated by LC-D64 on the current main."
+  },
+  "revision": {
+    "supersedes": {
+      "file": "LEAN-PW-DISC-4d6a00c1f2877ce0-G021r1.json",
+      "sha256": "8a6d72cafbebbc0410e514b787b12a1820b328e8791c1b5644987e52053bd1cb",
+      "authorWorker": "Claude-w1",
+      "authorSession": "w1-s1/author-G021"
+    },
+    "answers": "reviews/LEAN/REVIEW-PW-DISC-4d6a00c1f2877ce0-G021-r1-claude-opus-5-6-Claude-r2.json, HOLD with two major findings",
+    "holdFindings": [
+      {
+        "row": "1129",
+        "fix": "finding checked on 9b154444a and correct: no page sends a task assignee; now missing, with the invitation and the contact task around it only"
+      },
+      {
+        "row": "1132",
+        "fix": "finding checked on 9b154444a and correct: the policy document can be drafted and kept; now partial, deciding the policy stays not held"
+      }
+    ],
+    "notesAnswered": [
+      "LS-18923: the certified status is taken (partial), on the emailed ask and the gift entered as an invoice",
+      "notes.siblings: 43-5071.00 corrected to certified in depth only",
+      "1128 and LS-18923: revenue write added to the coordinator, operations write added for 1132"
+    ],
+    "unchanged": "every other row, status and cite is Claude-w1's text"
+  }
+}

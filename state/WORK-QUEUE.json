@@ -35,8 +35,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 9,
-    "REVIEW": 5,
-    "REPAIR": 2,
+    "REVIEW": 6,
+    "REPAIR": 1,
     "AUTHOR": 371
    },
    "OWNER_BLOCKED": {
@@ -355,6 +355,38 @@
    "queuePosition": 10
   },
   {
+   "id": "G021-LEAN-REVIEW-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G021",
+   "ids": [
+    "PW-DISC-4d6a00c1f2877ce0",
+    "PW-DISC-3fcfaaea6f6bf4e8"
+   ],
+   "titles": [
+    "Food bank coordinator",
+    "Trade finance officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G021-LEAN-REPAIR-R2"
+   ],
+   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
+   "eligibility": {
+    "requiredSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    20,
+    "G021-LEAN-REVIEW-R2"
+   ],
+   "queuePosition": 11
+  },
+  {
    "id": "G029-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -384,7 +416,7 @@
     28,
     "G029-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G042-LEAN-REVIEW-R1",
@@ -416,7 +448,7 @@
     41,
     "G042-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G043-LEAN-REVIEW-R1",
@@ -448,7 +480,7 @@
     42,
     "G043-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G045-LEAN-REVIEW-R1",
@@ -479,37 +511,6 @@
     1,
     44,
     "G045-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G021-LEAN-REPAIR-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REPAIR",
-   "batch": "G021",
-   "ids": [
-    "PW-DISC-4d6a00c1f2877ce0",
-    "PW-DISC-3fcfaaea6f6bf4e8"
-   ],
-   "titles": [
-    "Food bank coordinator",
-    "Trade finance officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G021-LEAN-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    1,
-    20,
-    "G021-LEAN-REPAIR-R2"
    ],
    "queuePosition": 15
   },
