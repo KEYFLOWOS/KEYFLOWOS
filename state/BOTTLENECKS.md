@@ -139,7 +139,7 @@ Process friction in review notes: STALE_CONTROLS_FIXTURES 5 notes (D307).
 
 ## Lean pipeline (author -> lean_check -> review -> record)
 
-1,869 lean certificates (921 superseding revisions); 2,510 reviews, 345 HOLD (0.185 holds per certificate). Top hold patterns: UNCLASSIFIED 1328, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
+1,869 lean certificates (921 superseding revisions); 2,512 reviews, 345 HOLD (0.185 holds per certificate). Top hold patterns: UNCLASSIFIED 1328, KL_HONESTY 126, SETUP_PRESTATE 89, REPEAT_DECISION 40, UNBOUND_REFERENCE_OR_AMOUNT 33. lean review files carry no timestamps, so lean stage times are not measured; holds per certificate is the lean rework rate.
 
 ## Alias pipeline (map -> review rounds -> record)
 
@@ -365,6 +365,6 @@ Leases: 9 open, 193 stale (expired, free to take over), 1255 done, 2 released, 6
 - STALE IG329-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:53:55Z)
 - STALE IG330-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:53:48Z)
 - STALE IG331-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:53:42Z)
-Queue depth: 398 units (397 ready, 0 waiting, 1 owner-blocked); 607 global labels still to author; 0 global labels not on the branch; WIP cap 16 (16 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, IG011-INGEST-RECORD, IG052-INGEST-RECORD.
+Queue depth: 398 units (397 ready, 0 waiting, 1 owner-blocked); 607 global labels still to author; 0 global labels not on the branch; WIP cap 16 (16 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, G035-LEAN-RECORD, IG011-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.

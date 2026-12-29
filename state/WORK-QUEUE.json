@@ -34,8 +34,8 @@
   "doneBatches": 38,
   "byStatusRole": {
    "READY": {
-    "RECORD": 9,
-    "REVIEW": 2,
+    "RECORD": 10,
+    "REVIEW": 1,
     "REPAIR": 5,
     "AUTHOR": 381
    },
@@ -141,6 +141,37 @@
    "queuePosition": 3
   },
   {
+   "id": "G035-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G035",
+   "ids": [
+    "PW-DISC-860a38b835e615e8",
+    "PW-DISC-7916d320cfb537ee"
+   ],
+   "titles": [
+    "School meal coordinator",
+    "Civil registry clerk"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G035-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    34,
+    "G035-LEAN-RECORD"
+   ],
+   "queuePosition": 4
+  },
+  {
    "id": "IG011-INGEST-RECORD",
    "class": "ingest",
    "kind": "ingest",
@@ -167,7 +198,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -196,7 +227,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -227,7 +258,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -258,7 +289,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -287,7 +318,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -318,7 +349,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -349,38 +380,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 10
-  },
-  {
-   "id": "G035-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G035",
-   "ids": [
-    "PW-DISC-860a38b835e615e8",
-    "PW-DISC-7916d320cfb537ee"
-   ],
-   "titles": [
-    "School meal coordinator",
-    "Civil registry clerk"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G035-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    34,
-    "G035-LEAN-REVIEW-R1"
    ],
    "queuePosition": 11
   },
