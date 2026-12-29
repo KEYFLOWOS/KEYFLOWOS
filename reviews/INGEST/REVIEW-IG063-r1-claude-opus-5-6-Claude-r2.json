@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG063-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG063",
+ "record": {
+  "file": "scope/ingest/IG063.json",
+  "sha256": "9da0ed7e62042b877ff37ea7760b963e69ced56708f847f493adb92b446a7b35",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1e0a6cd3cec6bb2e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "27-2012.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. No film location title in O*NET; Task 22536 only chooses locations."
+  },
+  {
+   "id": "PW-DISC-1eb20b16a688bff2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "49-3023.00 opened: 4 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. The queue family is Regional and informal livelihoods, so the title may mean a small open-air garage rather than breakdown recovery, which the record assumes. Code, relation and the cautious method stand; the dossier should settle the sense."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
