@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5b8e37d748fcd10b-G046r1.json",
+  "sha256": "a84aa641f9cc50234aed05d50bafb74ce5476bcd20e0146b950bb4e218bb5ba2"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? No single one. O*NET lists Branch Manager word for word under both 11-3031.00 and 41-1011.00 (job_titles.csv:521 and 22052), and the queue refused the alias as ambiguous. The reading chosen, one branch of a business that sells goods, draws nine duties from the first and five from the second, and the scope statement names the bank, appointments and single-shop readings and what would change. Nothing needs settling before recording.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 14 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 11-3031.00, 41-1011.00 and 11-1021.00 (sha256 as certified): all nine anchor rows and L-661, L-672, L-673 and L-663 have the same status; 675 is not rated in the certified file and is missing here as in Franchise operator (G043). The selection note accounts for all 17 anchor tasks. The routes behind the partial rows have callers in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21325 and L-673 weighed as the author asked. Both are thin but partial is right: a business met is kept as a contact with its source, and stock can be read for the branch's own location while sales can be read and downloaded for the whole business. Both rows say plainly that figures for one branch are not held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21312 and L-672 missing are right for this reading: a products-only business has no Schedule in its menu (nav-config.ts, hubsForSells). They must be looked at again if the owner ever wants the appointments reading, as the scope statement says. I also confirmed that no page calls the create-business route and that the business switcher returns nothing with fewer than two businesses.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:37:15Z"
+}

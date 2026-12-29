@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-556d4b6db58b86b7-G046r1.json",
+  "sha256": "910e832c966a92c90228f756d1b7a7ce77d09a4deef984633ee1784da34fa7c1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? Judged first, as the author asked. In my judgement no. O*NET does list Optical Sales Associate under 29-2081.00 (job_titles.csv:17896), but that code is the dispensing optician: 14 of its 21 tasks are measuring, lens, bench, training or buying work this assistant does not do. 41-2031.00 has the counter work but not appointments, spectacle orders, earlier records or teaching the customer to wear glasses. The queue refused the alias for the same reason (REVIEW_R1_DEFECT: shop assistant, not a licensed dispensing optician). Nothing needs settling before recording.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 11 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 29-2081.00 and 41-2031.00 (sha256 as certified): six of the seven anchor rows and L-708, L-705 and L-695 have the same status; 4216 differs (next note). The selection note accounts for all 21 anchor tasks. I repeated the searches: no optic, eyeglass, spectacle, prescri or lenses in the schema, and no till or cash count page. PreOrdersTab is used by no page, as stated. The routes behind the partial and covered rows have callers in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "4216 (missing; partial in the certified 29-2081.00) weighed as the author asked. Missing is right: the task is arranging a display, the certified row itself calls that handwork with no record, and a transfer between two stock locations shows quantity only. The certified 41-2031.00 rates its display task 703 missing.",
+   "fix": "None; the certified row can be looked at again when it is next revised."
+  },
+  {
+   "severity": "note",
+   "text": "4215 and L-705 weighed: thin, but partial is right. The contact's Money tab does show earlier invoices, which is part of a previous record, and a transfer from another branch is part of finding the item. Each row says what is not held, and the prescription stays outside KEYFLOW.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-751 covered is right and matches Patient access officer (G011) and School admissions clerk (G029): bookings are made, moved, given a status and booked by the public. The row does not say that the staff booking form offers starting times from 7:00 AM to 8:00 PM only, which is enough for a shop.",
+   "fix": "Name the hours if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:37:15Z"
+}
