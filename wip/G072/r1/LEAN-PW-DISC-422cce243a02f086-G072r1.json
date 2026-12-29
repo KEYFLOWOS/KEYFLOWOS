@@ -1,0 +1,519 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G072r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G072",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-422cce243a02f086",
+ "title": "Meat vendor",
+ "globalLabel": {
+  "id": "PW-DISC-422cce243a02f086",
+  "title": "Meat vendor",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:359 (canonicalCandidate 51-3021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "51-3021.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "45.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1057"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 51-3021.00 (L209c1, ledger CL-LEAN-20261217-A306-r1), 41-2031.00 (L005c1, CL-LEAN-20261217-A292-r1), 41-9091.00 (L032c1, CL-LEAN-20261217-A302-r1), 35-3023.00 (L031c2, CL-LEAN-20261222-A612-r1), 35-2021.00 (L199c2, CL-LEAN-20261217-A301-r1), and with the certified labels Roti vendor (PW-DISC-6b60acf286cb272d, G058r1, CL-LEAN-20261229-A902-r1) and Meat processing worker (PW-DISC-68cce4d5832113ce, G015r1, CL-LEAN-20261229-A674-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:840 and occupation_data.csv:640. The 11 tasks of 51-3021.00 are task_statements.csv:15971-15981. Title search: O*NET lists no Meat Vendor. Near titles: \"Meat Counter Clerk\" (51-3021.00, job_titles.csv:35570), \"Meat Clerk\" (51-3021.00, job_titles.csv:35569), \"Service Meat Clerk\" (51-3021.00, job_titles.csv:35586), \"Meat Clerk\" (41-2031.00, job_titles.csv:22455), \"Meat Clerk\" (35-2021.00, job_titles.csv:20000), \"Meat Clerk\" (35-3023.00, job_titles.csv:20119), \"Meat Clerk\" (51-3022.00, job_titles.csv:35683), \"Meat Clerk\" (51-3023.00, job_titles.csv:35761), \"Vendor\" (41-9091.00, job_titles.csv:23289), \"Fish Peddler\" (41-9091.00, job_titles.csv:23243) and \"Fruit Vendor\" (41-9091.00, job_titles.csv:23244).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on arbitration and on butchers); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: one person, sometimes with a helper, who sells fresh and frozen meat by weight from a market stall, a van or a small shop in Trinidad and Tobago. The vendor buys meat already killed and dressed from a farmer or dealer, and is owner, seller and bookkeeper; cutting is limited to chopping or slicing the piece sold (author judgement, UNVERIFIED). THE OTHER JOB the title can mean is a clerk behind the meat counter of a supermarket, who takes no buying decision and whose money goes through the store's till; O*NET puts that clerk under 51-3021.00 and 41-2031.00. ALIAS QUESTION for the queue owner: the title could be an alias of 51-3021.00 (Meat Counter Clerk is listed there) or of 41-9091.00 (the queue already treats Fruit and vegetable market vendor, PW-DISC-78a158f513595b79, as an alias of that code). It is written because neither code holds the job: no task of 51-3021.00 names taking payment, talking with customers or cleaning, and no task of 41-9091.00 names food, weighing or cold storage. Seven of the 14 duties are the anchor's. The anchor of the queue is kept, although the selling fits 41-9091.00 better. HOW IT DIFFERS from near labels: Butcher (PW-DISC-01303d3beb16b992, scope/ingest/IG003, proposed alias of 51-3021.00) cuts up carcasses and makes the cuts. Meat processing worker (certified, 51-3023.00) works on a plant's line and sells nothing. Roti vendor (certified) cooks and sells meals. Street food vendor (PW-DISC-bb4d0225f840a6ce, IG194, queued) and Doubles and pies vendor (PW-DISC-f604e838a583d6f2, IG332, queued) cook in the street. Market vendor (PW-DISC-dd5564d9bcf7a527, IG277, proposed alias of 41-9091.00) is the general stall holder. Product setting: a business new to v1 sells by invoice to a named contact; store orders and quick sale are kept for a business that already used them (packages/shared/src/v1-modules.ts:357). A search of the app pages, components, sales, stock, catalogue, template and schema code for butcher, meat, carcass, pork, poultry, a unit of measure and a price per pound or kilogram finds only a delivery rate per kilogram in the shipping settings (apps/web/src/app/app/store/components/shipping-zones-panel.tsx:258).",
+ "coreDuties": [
+  {
+   "id": "8784",
+   "duty": "Prepare and place meat cuts and products in display counter to appear attractive and catch the shopper's eye.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:15971",
+    "task_ratings.csv:140328"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "8783",
+   "duty": "Wrap, weigh, label, and price cuts of meat.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:15972",
+    "task_ratings.csv:140337"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "8785",
+   "duty": "Prepare special cuts of meat ordered by customers.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:15974",
+    "task_ratings.csv:140355"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "8787",
+   "duty": "Receive, inspect, and store meat upon delivery to ensure meat quality.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:15975",
+    "task_ratings.csv:140364"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "8789",
+   "duty": "Estimate requirements and order or requisition meat supplies to maintain inventories.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:15976",
+    "task_ratings.csv:140373"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "8791",
+   "duty": "Record quantity of meat received and issued to cooks or keep records of meat sales.",
+   "taskType": "Supplemental",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:15978",
+    "task_ratings.csv:140391"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "8792",
+   "duty": "Negotiate with representatives from supply companies to determine order details.",
+   "taskType": "Supplemental",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:15981",
+    "task_ratings.csv:140418"
+   ],
+   "anchor": "51-3021.00"
+  },
+  {
+   "id": "L-697",
+   "duty": "Compute sales prices, total purchases, and receive and process cash or credit payment.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:12120",
+    "task_ratings.csv:105984"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-2031.00 Retail Salespersons, task 697, statement copied exactly (task_statements.csv:12120; importance and type are that occupation's). For this title: adding up what the customer picked and taking the money at the stall. No anchor task names taking payment, and it is the centre of a seller's day."
+  },
+  {
+   "id": "L-23099",
+   "duty": "Communicate with customers regarding orders, comments, and complaints.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:11085",
+    "task_ratings.csv:96795"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-3023.00 Fast Food and Counter Workers, task 23099, statement copied exactly (task_statements.csv:11085; importance and type are that occupation's). For this title: telling callers and people at the stall what is fresh today, what is finished and when goat or pork will come, and putting a complaint about a cut right. No anchor task names talking with customers."
+  },
+  {
+   "id": "L-13232",
+   "duty": "Write and record orders for merchandise or enter orders into computers.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:12421",
+    "task_ratings.csv:108657"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9091.00 Door-to-Door Sales Workers, News and Street Vendors, and Related Workers, task 13232, statement copied exactly (task_statements.csv:12421; importance and type are that occupation's). For this title: writing down orders taken ahead, by phone, message or at the stall, for a weekend, a holiday or a cook shop. The anchor names preparing a special cut, and not taking the order."
+  },
+  {
+   "id": "L-13242",
+   "duty": "Stock carts or stands.",
+   "taskType": "Supplemental",
+   "importance": 2.7,
+   "rows": [
+    "task_statements.csv:12429",
+    "task_ratings.csv:108729"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9091.00 Door-to-Door Sales Workers, News and Street Vendors, and Related Workers, task 13242, statement copied exactly (task_statements.csv:12429; importance and type are that occupation's). For this title: loading the chilled boxes and the stall before opening, and taking the unsold meat back to the freezer."
+  },
+  {
+   "id": "L-2197",
+   "duty": "Store food in designated containers and storage areas to prevent spoilage.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:11035",
+    "task_ratings.csv:96345"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2021.00 Food Preparation Workers, task 2197, statement copied exactly (task_statements.csv:11035; importance and type are that occupation's). For this title: keeping meat cold all day at a stall that may have only an ice box or one chiller, and freezing what is left. The anchor names storing on delivery only."
+  },
+  {
+   "id": "L-18728",
+   "duty": "Clean and sanitize work areas, equipment, utensils, dishes, or silverware.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:11030",
+    "task_ratings.csv:96300"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2021.00 Food Preparation Workers, task 18728, statement copied exactly (task_statements.csv:11030; importance and type are that occupation's). For this title: scrubbing the block, knives, scale, hooks and counter through the day. No anchor task names cleaning."
+  },
+  {
+   "id": "L-23103",
+   "duty": "Balance receipts and payments in cash registers.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:11084",
+    "task_ratings.csv:96786"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-3023.00 Fast Food and Counter Workers, task 23103, statement copied exactly (task_statements.csv:11084; importance and type are that occupation's). For this title: counting the day's cash against what was sold. A small seller has a cash box and not a register."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 51-3021.00: 7 of 11 tasks. Left out as the butcher's own craft: 8786 (cutting, boning and grinding), 8788 (tying roasts) and 8793 (curing and smoking); the queue's reason is that this person sells and does not necessarily cut. Left out: 8790 (supervising butchers; the vendor has at most a helper). Label-specific: seven tasks copied exactly from four other codes. Not used: 13241 of 41-9091.00 (setting up a stand, near 8784), 13240 (buying, near 8789), 13231 (delivery with payment, near 697; some vendors also supply cook shops) and 21075 (persuading); 700, 698 and 711 of 41-2031.00 (near 23099, 8791 and 8789); 18730 of 35-2021.00 (temperature readings, noted in row 8787). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Accounting software",
+   "example": "Financial accounting software",
+   "row": "software_skills.csv:30162"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:30163"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:30167"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook",
+   "row": "software_skills.csv:26656"
+  }
+ ],
+ "toolsNote": "Three of the software rows of 51-3021.00 and one of 41-9091.00. The scale, chiller, block and knives are not software and O*NET 31.0 has no tools file in this set. What local vendors use was not checked.",
+ "records": [
+  {
+   "name": "Price list",
+   "fields": [
+    "cut or kind of meat",
+    "price",
+    "by the pound or kilogram",
+    "fresh or frozen",
+    "available today"
+   ],
+   "basis": "task 8783; product: products with a price and an active switch (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/products/product-form-modal.tsx:827); the unit is typed in the name"
+  },
+  {
+   "name": "Purchase of meat",
+   "fields": [
+    "farmer or dealer",
+    "date",
+    "kind and weight",
+    "price per unit",
+    "where it was killed and any inspection mark",
+    "amount owed"
+   ],
+   "basis": "tasks 8787, 8789, 8792; product: a bill or expense (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/expenses.controller.ts:169) without weight or source"
+  },
+  {
+   "name": "Meat on hand",
+   "fields": [
+    "cut",
+    "weight or packs",
+    "chiller, freezer or stall",
+    "date in",
+    "use or freeze by",
+    "thrown away and why"
+   ],
+   "basis": "tasks 8791, 2197, 13242; product: stock in whole units by location (packages/db/prisma/schema.prisma:5900; apps/server/src/modules/marketplace/marketplace.controller.ts:636)"
+  },
+  {
+   "name": "Advance order",
+   "fields": [
+    "customer and phone",
+    "cut and how it is wanted",
+    "weight",
+    "day wanted",
+    "deposit",
+    "collected"
+   ],
+   "basis": "tasks 13232, 8785; product: a quote or invoice and a dated task (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "name": "Day's takings",
+   "fields": [
+    "money at the start",
+    "cash sales",
+    "other payments",
+    "cash counted",
+    "over or short"
+   ],
+   "basis": "tasks 697, 23103; product: payments recorded one by one (apps/web/src/app/app/payments/page.tsx:808)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Check what is left and what has been ordered",
+   "duty": "8791"
+  },
+  {
+   "step": "Agree a price with the farmer or dealer",
+   "duty": "8792"
+  },
+  {
+   "step": "Receive the meat and look it over",
+   "duty": "8787",
+   "decision": {
+    "question": "Is the meat good and cold enough to sell?",
+    "branches": [
+     "yes: weigh it, put it away cold and enter the bill",
+     "no: refuse it and tell the dealer at once",
+     "not sure: keep it apart and do not sell it until it is settled"
+    ]
+   }
+  },
+  {
+   "step": "Load the stall and set out the meat",
+   "duty": "L-13242"
+  },
+  {
+   "step": "Weigh and price the piece the customer picks",
+   "duty": "8783"
+  },
+  {
+   "step": "Chop or slice it the way the customer wants",
+   "duty": "8785"
+  },
+  {
+   "step": "Take the money",
+   "duty": "L-697"
+  },
+  {
+   "step": "Write down orders for the weekend",
+   "duty": "L-13232"
+  },
+  {
+   "step": "Clear the stall and deal with what is left",
+   "duty": "L-2197",
+   "decision": {
+    "question": "Can what is left still be sold?",
+    "branches": [
+     "yes: chill or freeze it with the date",
+     "no: throw it away and write down the loss"
+    ]
+   }
+  },
+  {
+   "step": "Clean the block, knives, scale and counter",
+   "duty": "L-18728"
+  },
+  {
+   "step": "Count the cash",
+   "duty": "L-23103"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a meat seller needs a licence, a food badge or a market stall permit, where animals may be killed and who inspects the meat, how it must be kept cold and labelled, whether scales are checked, and which units must be shown were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "8784",
+   "status": "missing",
+   "product": "setting out the meat so that it looks good and stays cold is a physical act. No page does any part of it. Around it only: a dated banner on the public page can say what is on today (apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/book/[slug]/page.tsx:1573)",
+   "followUp": "Not drafted: a physical act with no record of its own (rating rule)."
+  },
+  {
+   "duty": "8783",
+   "status": "partial",
+   "product": "the pricing, not the wrapping or weighing. Each cut can be a product with a name, a description and a price, set and changed at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/hooks/use-products.ts:268; apps/server/src/modules/commerce/commerce.controller.ts:386). An invoice line takes a weight to two decimal places, so 1.25 pounds can be billed (apps/web/src/app/app/commerce/invoices/new/page.tsx:328), but only when the line names no product kept in stock: a stock product must be sold in whole units (apps/server/src/modules/commerce/commerce.service.ts:872). Not held: a field that says the price is by the pound or kilogram, so it is typed in the name (packages/db/prisma/schema.prisma:3490); a label with weight, price and date; and a reading from the scale",
+   "followUp": "L005 draft FU-ATLAS-PRICE-LABELS with its L209 amendment (a pack label with its weight, and a sale that reads it); L004 draft FU-ATLAS-RECIPE-STOCK (part units of stock). Referenced."
+  },
+  {
+   "duty": "8785",
+   "status": "missing",
+   "product": "chopping or slicing the piece the way the customer wants is a physical act. No page does any part of it. The order itself is rated in row L-13232",
+   "followUp": "Not drafted: a physical act (rating rule)."
+  },
+  {
+   "duty": "8787",
+   "status": "missing",
+   "product": "receiving meat, looking it over and putting it away cold is a physical act and an inspection. No page does any part of it. The supplier's bill is rated in row 8789. Not held: where and when the animal was killed, any inspection mark, the temperature on arrival, and a use-by date",
+   "followUp": "Planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo); L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L076 readings amendment; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Referenced."
+  },
+  {
+   "duty": "8789",
+   "status": "partial",
+   "product": "the paper side of buying. What was bought can be an expense or a bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), with the farmer or meat dealer as a contact (apps/server/src/modules/expenses/bills.controller.ts:45), and what is on hand can be counted on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219) at storefront write. Counts are whole units (packages/db/prisma/schema.prisma:5900), so packs can be counted and part pounds cannot. No page lets the vendor set the level at which to buy again; it comes only with a spreadsheet import. Not held: an order with items, weights and prices. Purchase orders are hidden (packages/shared/src/v1-modules.ts:661), and an approval request for a purchase carries a title and a description only (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:153). Judging how much will sell is the vendor's own",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; L004 draft FU-ATLAS-RECIPE-STOCK (part units of stock). Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "8791",
+   "status": "partial",
+   "product": "part of the record. Sales that were invoiced and paid are totalled for each product on the Reports page (apps/web/src/lib/nav-config.ts:250; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:226; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32), and packs received can be added on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219) at storefront write, with a reason for each change (apps/server/src/modules/marketplace/marketplace.controller.ts:623). Not held: part pounds in stock (packages/db/prisma/schema.prisma:5900); stock that goes down when meat is sold on an invoice, since the sales server code writes no stock; and sales made for cash without an invoice",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (part units of stock); L002 draft FU-ATLAS-INVOICE-STOCK; L059 draft FU-ATLAS-STOCK-COUNT-SHRINK. Referenced."
+  },
+  {
+   "duty": "8792",
+   "status": "missing",
+   "product": "bargaining with a farmer or meat dealer over price and weight is negotiation. Around it only: the price agreed can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97)",
+   "followUp": "Not drafted: negotiation (rating rule)."
+  },
+  {
+   "duty": "L-697",
+   "status": "partial",
+   "product": "adding up and recording the money. The sale is an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/new/page.tsx:215). An invoice line takes a weight to two decimal places, so 1.25 pounds can be billed (apps/web/src/app/app/commerce/invoices/new/page.tsx:328), but only when the line names no product kept in stock: a stock product must be sold in whole units (apps/server/src/modules/commerce/commerce.service.ts:872). Once the invoice is sent (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:568), a payment is recorded with its method, cash among them (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:870). It needs a named customer (apps/web/src/app/app/commerce/invoices/new/page.tsx:180), so people in a line can only share one contact made for them, and the Free plan allows 5 invoices a month (apps/server/src/modules/subscriptions/plans.ts:345; no limit on Flow, apps/server/src/modules/subscriptions/plans.ts:399). Quick sale, made for a counter, is refused to a new v1 business (apps/web/src/app/app/commerce/quick-sale/page.tsx:141; packages/shared/src/v1-modules.ts:357). Not held: cash handed over and change to give; the page only warns when more than the balance is typed (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:330)",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT with its L005 (walk-in) and L028 (change due, Free plan) amendments; KP2-STORE-ENTITLEMENT-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:13743, todo). Referenced."
+  },
+  {
+   "duty": "L-23099",
+   "status": "partial",
+   "product": "what customers can see, and the complaint. The public page shows each active product with its price and marks it not for sale for a new business (apps/web/src/app/book/[slug]/page.tsx:668; apps/web/src/app/book/[slug]/page.tsx:673); a button there opens a WhatsApp chat naming the item when the business has a phone number (apps/web/src/app/book/[slug]/components/item-detail-modal.tsx:75). A cut that is finished can be made inactive (apps/web/src/app/app/commerce/products/product-form-modal.tsx:827). A complaint can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which needs a contact. Not held: the chat itself, since WhatsApp in KEYFLOW is hidden (packages/shared/src/v1-modules.ts:784). The talk at the stall is the vendor's",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L027 draft FU-ATLAS-ORDER-TICKET with its L031 amendment (order number, instructions, run-out flag). Referenced."
+  },
+  {
+   "duty": "L-13232",
+   "status": "partial",
+   "product": "writing the order. It can be a quote at revenue write with the cut, the weight and how it is wanted typed on the line (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669), which the customer accepts on a link (apps/server/src/modules/commerce/commerce.controller.ts:1261) and which then becomes an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362); or an invoice at once (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/new/page.tsx:215). The day it is wanted can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: an order with a collection date and a deposit in one place, a list of what is ordered for Saturday added up by cut, and an order for a person who is not a contact",
+   "followUp": "L005 draft FU-ATLAS-SPECIAL-ORDER with its L067 amendment; L006 draft FU-ATLAS-ORDER-DELIVERY. Referenced."
+  },
+  {
+   "duty": "L-13242",
+   "status": "partial",
+   "product": "the count of packed meat. The stall can be a second stock location, and packs moved to it and back by a transfer at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198); the Free plan allows one location (apps/server/src/modules/subscriptions/plans.ts:364) and Flow three (apps/server/src/modules/subscriptions/plans.ts:412). Counts are whole units (packages/db/prisma/schema.prisma:5900). Loading is physical. Not held: what was loaded, sold and brought back in one day, by weight",
+   "followUp": "L032 draft FU-ATLAS-ROUTE-SETTLEMENT; L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  },
+  {
+   "duty": "L-2197",
+   "status": "missing",
+   "product": "keeping meat cold is a physical act. No page does any part of it. Around it only: spoiled packs can be taken off stock with the reason Damaged/Expired (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646). Settings > Compliance has an expiry-date tool, but it runs on made-up batches and saves nothing (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:188; apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:198)",
+   "followUp": "Planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo); L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L076 readings amendment. Referenced."
+  },
+  {
+   "duty": "L-18728",
+   "status": "missing",
+   "product": "cleaning is a physical act. No page does any part of it. Not held: a cleaning list with a tick and a time for each item",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L004 kitchen amendment. Referenced."
+  },
+  {
+   "duty": "L-23103",
+   "status": "partial",
+   "product": "one side of the count. The Payments page lists each payment recorded by hand with its amount, method and date (apps/web/src/lib/nav-config.ts:242; apps/web/src/app/app/payments/page.tsx:804; apps/web/src/app/app/payments/page.tsx:808). It covers only sales that were invoiced. Not held: the money the box started with, the cash counted, the day's total by method, and an amount over or short",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP with its L004 and L005 amendments; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Meat vendor (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "rows 8783, 8791, L-697, L-23099, L-13232 and L-23103: price list, quotes, invoices, payments and the money figures on Reports (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "role": "Meat vendor (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "rows 8789, 8791 and L-13242: counts, changes and moves of stock (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636); the Inventory entry sits in the Sales menu (apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Meat vendor (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "row 8789: bills and expenses for meat bought (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Meat vendor (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows L-23099 and L-13232: customers, complaints and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Meat vendor (owner)",
+   "module": "analytics",
+   "access": "read",
+   "why": "row 8791: opens Reports (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Helper at the stall (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "sees the price list; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Writing it would also open refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233) and price changes (apps/server/src/modules/commerce/commerce.controller.ts:386), so the vendor keeps the money (author judgement)"
+  },
+  {
+   "role": "Helper at the stall (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "sees the stock (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Helper at the stall (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "the vendor does the buying (author judgement); the Staff role gives read, so it has to be lowered"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The vendor owns the business and holds every module; the rows show what the work uses. A helper is a member, and the Free plan's member limits were not checked here. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Buy meat at the price asked",
+   "approverRole": "Vendor",
+   "moneyLimit": null,
+   "product": "none needed: the vendor decides and pays"
+  },
+  {
+   "decision": "Sell below the marked price at the end of the day",
+   "approverRole": "Vendor",
+   "moneyLimit": null,
+   "product": "none: the price can be changed at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:386)"
+  },
+  {
+   "decision": "Throw meat away",
+   "approverRole": "Vendor",
+   "moneyLimit": null,
+   "product": "none: a stock change with the reason Damaged/Expired (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646)"
+  },
+  {
+   "decision": "Give money back for a bad cut",
+   "approverRole": "Vendor",
+   "moneyLimit": null,
+   "product": "none: a refund at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. The vendor is the owner, so each decision is their own (author judgement).",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: quotes, invoices and payments are shared with every business that sells, and nothing found emits an event of a meat stall.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, food badge, stall permit or meat inspection rule for this work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 8 partial (8783, 8789, 8791, L-697, L-23099, L-13232, L-13242, L-23103); 6 missing (8784, 8785, 8787, 8792, L-2197, L-18728). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All seven anchored rows have their certified status, and so have all seven borrowed rows. The three rows shared with Roti vendor (L-23099, L-13242, L-23103) agree with it too. Each inherited partial was tested against LC-D64: 8783 because the price is kept on a page, 8789 because the purchase is, 8791 because the sale is, and the others because a page keeps the order, the payment or the count. The wording on the reorder level differs from the certified 51-3021.00: no v1 form sets it. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. The main obstacle, a fast sale by weight without a customer name, waits on the open plan item KP2-STORE-ENTITLEMENT-DECISION, which is the owner's to decide. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:45:35Z",
+  "note": "time this file was built; one product survey served both G072 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

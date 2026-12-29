@@ -1,0 +1,504 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G072r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G072",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-480e2f1c6c2a1ad7",
+ "title": "Arbitration case manager",
+ "globalLabel": {
+  "id": "PW-DISC-480e2f1c6c2a1ad7",
+  "title": "Arbitration case manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:575 (canonicalCandidate 23-1022.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "23-1022.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "45.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1081"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 23-1022.00 (L208r3, ledger CL-LEAN-20261214-A222-r1), 43-4031.00 (L033c1, CL-LEAN-20261217-A303-r1), 43-6012.00 (L037r3, AG-LEAN-20261213-A014-r1) and 13-1075.00 (L223c1, CL-LEAN-20261217-A308-r1). 23-2011.00 (L081c3, CL-LEAN-20261217-A294-r1) was read for the duplicate check. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:295 and occupation_data.csv:656. The 20 tasks of 23-1022.00 are task_statements.csv:5795-5814. Title search: O*NET lists no Arbitration Case Manager. Near titles: \"Arbitration Manager\" (23-1022.00, job_titles.csv:11069), \"Alternative Dispute Resolution Coordinator (ADR Coordinator)\" (23-1022.00, job_titles.csv:11066), \"Dispute Coordinator\" (23-1022.00, job_titles.csv:11076), \"Resolution Coordinator\" (23-1022.00, job_titles.csv:11090), \"Arbitration Specialist\" (23-1022.00, job_titles.csv:11070) and \"Arbitration Specialist\" (13-1075.00, job_titles.csv:2854).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on arbitration and on butchers); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: a staff member of a private arbitration centre in Trinidad and Tobago, or of a body that offers one, who runs the office side of each case from the first request to the award: checks the filing, gets the arbitrators appointed, sets dates, passes papers, bills the fees and chases what is late (author judgement; whether and how such centres work there was not checked, UNVERIFIED). The case manager decides nothing about the dispute. THE OTHER JOB the title can mean is a case handler in a law firm or insurer who prepares one side's arbitrations; that is close to the certified 23-2011.00. WHY IT IS NOT AN ALIAS: O*NET lists Arbitration Manager and ADR Coordinator under 23-1022.00, but 18 of that code's 20 tasks are the work of the neutral person who hears or mediates, and only 2 are used here. No other certified code holds the job: 43-4031.00 is a court or municipal office, 43-6012.00 works for a lawyer, and choosing arbitrators is in 13-1075.00. The queue's anchor is kept, although 43-4031.00 fits better by its tasks. MEDIATION COORDINATOR (PW-DISC-07046199894f69b0, scope/ingest/IG015, queued with the same anchor, no dossier found): for the reviewer, this is much the same office job in another setting. Both take in requests, match a neutral person, set dates and send papers. What arbitration adds is the filing check against rules, answers and papers by set dates, challenges to an arbitrator, sharing of fees and the issue of an award; what mediation adds is private sessions and a settlement that the sides may sign. If the owner sees one job, this dossier is the first written. OTHER NEAR LABELS: Mediator (PW-DISC-213e88ec8794cce8, IG070) and Industrial relations mediator (PW-DISC-e8cbb6ef0433c1ee, IG303) are proposed aliases of 23-1022.00 and do the mediating; Court registrar (PW-DISC-f658e2d83a95757c, IG332, queued) is an officer of a court. WHAT IS KEPT OUT: the certified 23-1022.00 records that a dispute's facts, evidence and outcome are sensitive and that the owner has not ruled whether they may be kept in KEYFLOW. So the partial rows here hold names, a case number, dates and fees only. Whether private dispute resolution is in v1's audience is itself an owner question (point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first)). A search of the web app, the shared code, the schema and the contact, booking and sales server code for arbitrator, arbitration, mediation, tribunal, disputant, claimant, case number and docket finds nothing; the document generator only names arbitration as a clause in the business's own contracts (apps/server/src/modules/documents/document-blueprints.ts:32).",
+ "coreDuties": [
+  {
+   "id": "13008",
+   "duty": "Conduct initial meetings with disputants to outline the arbitration process, settle procedural matters, such as fees, or determine details, such as witness numbers or time requirements.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:5802",
+    "task_ratings.csv:50481"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "12995",
+   "duty": "Set up appointments for parties to meet for mediation.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:5806",
+    "task_ratings.csv:50517"
+   ],
+   "anchor": "23-1022.00"
+  },
+  {
+   "id": "L-23282",
+   "duty": "Examine legal documents submitted to courts for adherence to laws or court procedures.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:12673",
+    "task_ratings.csv:110925"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4031.00 Court, Municipal, and License Clerks, task 23282, statement copied exactly (task_statements.csv:12673; importance and type are that occupation's). For this title: checking a new request for arbitration against the centre's rules: is it signed, is the arbitration clause attached, is the fee paid, are copies there for the other side. O*NET words it for a court; here the rules are a private centre's."
+  },
+  {
+   "id": "L-18903",
+   "duty": "Select mediators or arbitrators for labor disputes or contract negotiations.",
+   "taskType": "Core",
+   "importance": 3.28,
+   "rows": [
+    "task_statements.csv:1521",
+    "task_ratings.csv:13068"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1075.00 Labor Relations Specialists, task 18903, statement copied exactly (task_statements.csv:1521; importance and type are that occupation's). For this title: the panel: proposing arbitrators from the centre's list, sending the names to both sides, checking that a person is free and has no link with a side, and putting the appointment in writing. O*NET words it for labour disputes. The centre's committee or the parties make the choice."
+  },
+  {
+   "id": "L-18894",
+   "duty": "Schedule or coordinate the details of grievance hearings or other meetings.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:1519",
+    "task_ratings.csv:13050"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1075.00 Labor Relations Specialists, task 18894, statement copied exactly (task_statements.csv:1519; importance and type are that occupation's). For this title: the hearing itself: the room or video link, the transcript writer, an interpreter, screens for each side and the timetable. O*NET words it for grievance hearings."
+  },
+  {
+   "id": "L-23296",
+   "duty": "Prepare dockets or calendars of cases to be called.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12690",
+    "task_ratings.csv:111078"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4031.00 Court, Municipal, and License Clerks, task 23296, statement copied exactly (task_statements.csv:12690; importance and type are that occupation's). For this title: the list of hearings and case meetings for the week or month, by case number, arbitrator and room."
+  },
+  {
+   "id": "L-23290",
+   "duty": "Instruct parties about timing of court appearances.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12678",
+    "task_ratings.csv:110970"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4031.00 Court, Municipal, and License Clerks, task 23290, statement copied exactly (task_statements.csv:12678; importance and type are that occupation's). For this title: telling each side, its lawyer and its witnesses when and where to appear."
+  },
+  {
+   "id": "L-23287",
+   "duty": "Coordinate or maintain office tracking systems for correspondence or follow-up actions.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:12681",
+    "task_ratings.csv:110997"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4031.00 Court, Municipal, and License Clerks, task 23287, statement copied exactly (task_statements.csv:12681; importance and type are that occupation's). For this title: watching every date the rules or the arbitrators set: answer due, papers due, fee due, award due, and chasing what is late. This is the largest part of the job and no task of the anchor names it."
+  },
+  {
+   "id": "L-23288",
+   "duty": "Answer inquiries from the general public regarding judicial procedures, court appearances, trial dates, adjournments, outstanding warrants, summonses, subpoenas, witness fees, or payment of fines.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12675",
+    "task_ratings.csv:110943"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4031.00 Court, Municipal, and License Clerks, task 23288, statement copied exactly (task_statements.csv:12675; importance and type are that occupation's). For this title: explaining the steps, forms and fees to people who ask, without giving legal advice."
+  },
+  {
+   "id": "L-768",
+   "duty": "Organize and maintain law libraries, documents, and case files.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:13180",
+    "task_ratings.csv:115443"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6012.00 Legal Secretaries and Administrative Assistants, task 768, statement copied exactly (task_statements.csv:13180; importance and type are that occupation's). For this title: one file for each case, from the first request to the award, complete enough to hand to the arbitrators."
+  },
+  {
+   "id": "L-764",
+   "duty": "Mail, fax, or arrange for delivery of legal correspondence to clients, witnesses, and court officials.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:13181",
+    "task_ratings.csv:115452"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6012.00 Legal Secretaries and Administrative Assistants, task 764, statement copied exactly (task_statements.csv:13181; importance and type are that occupation's). For this title: passing papers between the sides and the arbitrators, serving notices and sending out the signed award with a record of the date."
+  },
+  {
+   "id": "L-18780",
+   "duty": "Prepare and distribute invoices to bill clients or pay account expenses.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:13182",
+    "task_ratings.csv:115461"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6012.00 Legal Secretaries and Administrative Assistants, task 18780, statement copied exactly (task_statements.csv:13182; importance and type are that occupation's). For this title: billing the filing fee, the centre's fee and each side's share of the arbitrators' fees, and paying the arbitrators and the hearing's suppliers."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 23-1022.00: 2 of 20 tasks, 12995 (setting dates) and 13008 (the first meeting, which the case manager calls and minutes). Left out as the arbitrator's or mediator's: 12999, 20238, 20239, 20240, 13001, 12993, 12994, 13003, 13005, 13010, 13007, 12996, 13011, 13004, 13012, 19807 and 13009; 12997 (talks about mediation) is the centre's promotion. Label-specific: five tasks of 43-4031.00, three of 43-6012.00 and two of 13-1075.00, copied exactly. Not used: 23278 of 43-4031.00 (fees and results, near 18780 and 768), 23283 (office duties, near 12995 and 764), 23269 (minutes); 766 of 43-6012.00 (near 12995), 21078 (preparing legal documents, which the sides and arbitrators do); 1638 of 23-2011.00 (calling witnesses, the sides' own work). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Case management software",
+   "row": "software_skills.csv:27931"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:18728"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:18721"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18724"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18719"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:18723"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Web conferencing software",
+   "row": "software_skills.csv:27962"
+  }
+ ],
+ "toolsNote": "Five software rows of 23-1022.00 and two of 43-6012.00. Which case system local centres use was not checked.",
+ "records": [
+  {
+   "name": "Case register",
+   "fields": [
+    "case number",
+    "date received",
+    "sides and their lawyers",
+    "arbitrators",
+    "stage",
+    "date closed"
+   ],
+   "basis": "tasks 768, 23282; product: contacts with a tag and an added field (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); no case record"
+  },
+  {
+   "name": "Filing checklist",
+   "fields": [
+    "request signed",
+    "arbitration clause attached",
+    "fee paid",
+    "copies for the other side",
+    "what is missing and by when"
+   ],
+   "basis": "task 23282; product: none"
+  },
+  {
+   "name": "List of arbitrators",
+   "fields": [
+    "name",
+    "field of work",
+    "languages",
+    "free or not",
+    "links declared",
+    "cases given"
+   ],
+   "basis": "task 18903; product: contacts with added fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47); no declaration"
+  },
+  {
+   "name": "Timetable of the case",
+   "fields": [
+    "step",
+    "who must act",
+    "due date",
+    "done on",
+    "extra time given"
+   ],
+   "basis": "tasks 23287, 23296; product: single tasks and events (apps/server/src/modules/crm/crm.controller.ts:1293; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Log of papers",
+   "fields": [
+    "paper",
+    "from",
+    "sent to",
+    "date",
+    "proof of receipt"
+   ],
+   "basis": "task 764; product: none"
+  },
+  {
+   "name": "Fee account of the case",
+   "fields": [
+    "fee",
+    "share of each side",
+    "paid",
+    "paid out to arbitrators",
+    "left"
+   ],
+   "basis": "task 18780; product: invoices and bills one by one (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/expenses/bills.controller.ts:30); money held for others is an open owner question"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Receive a request and check it against the rules",
+   "duty": "L-23282",
+   "decision": {
+    "question": "Is the request complete?",
+    "branches": [
+     "yes: give it a number and send it to the other side",
+     "no: tell the sender what is missing and by when",
+     "the clause names another centre or none: send it to the head of the centre"
+    ]
+   }
+  },
+  {
+   "step": "Open the file",
+   "duty": "L-768"
+  },
+  {
+   "step": "Bill the filing fee",
+   "duty": "L-18780"
+  },
+  {
+   "step": "Send the request to the other side and note the day the answer is due",
+   "duty": "L-764"
+  },
+  {
+   "step": "Get the arbitrators appointed",
+   "duty": "L-18903",
+   "decision": {
+    "question": "Do both sides accept the person?",
+    "branches": [
+     "yes: confirm the appointment in writing",
+     "a side objects or a link is declared: send it to the head of the centre, who follows the rules",
+     "no answer in time: the rules say who chooses"
+    ]
+   }
+  },
+  {
+   "step": "Call the first case meeting and note the dates agreed",
+   "duty": "13008"
+  },
+  {
+   "step": "Chase papers and fees as they fall due",
+   "duty": "L-23287"
+  },
+  {
+   "step": "Arrange the hearing",
+   "duty": "L-18894"
+  },
+  {
+   "step": "Tell each side and its witnesses when to appear",
+   "duty": "L-23290"
+  },
+  {
+   "step": "Send out the signed award and close the file",
+   "duty": "L-764"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts; each centre's rules set the real steps.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which law governs arbitration, who may run a centre, how notices must be served, who appoints when a side does not answer, how long a file must be kept, what must be kept secret and how money held for arbitrators must be treated were not checked against a primary source, so nothing is stated and no law, court or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "13008",
+   "status": "missing",
+   "product": "the first case meeting, where the steps, the fees and the dates are talked through, is a talk with both sides. In a run case the arbitrator leads it and the case manager calls the meeting and writes down the dates. Around it only: the meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and its dates followed in row L-23287",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first). Referenced. The meeting: not drafted."
+  },
+  {
+   "duty": "12995",
+   "status": "partial",
+   "product": "setting the meeting. It can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) of a service the centre sets up, such as Case meeting, with the arbitrator or mediator as the staff member and the place (packages/db/prisma/schema.prisma:3918). The contact gets an email reminder when Gmail is connected (apps/server/src/modules/bookings/bookings.service.ts:408). Limits: a booking holds one contact (packages/db/prisma/schema.prisma:3900), so the other side is not on it, and a second booking of the same arbitrator at that time is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). The number of bookable staff is 1 on Free (apps/server/src/modules/subscriptions/plans.ts:347) and 5 on Flow (apps/server/src/modules/subscriptions/plans.ts:401), fewer than a list of outside arbitrators. Not held: dates offered to both sides and their answers",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L104 draft FU-ATLAS-JOINT-SESSION. Referenced."
+  },
+  {
+   "duty": "L-23282",
+   "status": "missing",
+   "product": "checking filed papers against the rules is reading and judging. Around it only: what is missing can be asked for by email (row L-764) and followed as a task (row L-23287). Not held: the request as a record with a list of what must be there, and papers coming in from outside: no page takes a file from a party or shows incoming email (apps/server/src/modules/commerce/commerce.controller.ts:1528 has no page that calls it)",
+   "followUp": "point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first); L011 draft FU-ATLAS-RECORD-FILING. Referenced. The check: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-18903",
+   "status": "missing",
+   "product": "choosing who will decide a case is a judgement. Around it only: each arbitrator can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) marked Contractor or Advisor (apps/web/src/components/contacts/contact-form.tsx:593; packages/shared/src/contact-relationship.ts:9; packages/shared/src/contact-relationship.ts:12) with fields such as field of work and languages (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861). Not held: a list of names sent to both sides and their answers, a signed statement that the person has no link with a side, and a check of old cases for such links",
+   "followUp": "point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first); L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE. Referenced. The choice: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-18894",
+   "status": "partial",
+   "product": "the timetable, not the room. The hearing can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the description can name the room, the transcript writer and the interpreter. An invitation goes as an email from the centre's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). What outside help costs can be a bill at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: the people invited and their answers, a room that cannot be booked twice, and a hearing of several days as one record",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "L-23296",
+   "status": "partial",
+   "product": "the calendar. Bookings and events show on the Schedule pages at bookings write (apps/web/src/lib/nav-config.ts:229; apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) by day, week or month, and can be filtered by staff member (apps/web/src/app/app/bookings/components/schedule-filters.tsx:159). The case number can be typed in an event's title. Not held: a hearing list to print or send with case number, sides, arbitrators and room, because an event names no case and no page prints one",
+   "followUp": "point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first); L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "L-23290",
+   "status": "partial",
+   "product": "the notice. Each side can be told by an email from the centre's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). The contact on a booking also gets the reminder (apps/server/src/modules/bookings/bookings.service.ts:408). Limits: a booking holds one contact (packages/db/prisma/schema.prisma:3900), so the other side is not on it, and a second booking of the same arbitrator at that time is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). Not held: one notice to all with proof that each received it, and a new notice to all when the date moves",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-23287",
+   "status": "partial",
+   "product": "following what is due. A dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) holds the next thing expected from that side, with a due date. Limits: the task belongs to a contact and not to a case, no page gives it to a named colleague, and moving a hearing changes no due date. Not held: all dates of one case in order, dates worked out from the rules, and a register of papers in and out. Projects and tasks are hidden (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L005 draft FU-ATLAS-INTERACTION-LOG; L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE, the dates of a matter; planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo), on support cases. Referenced."
+  },
+  {
+   "duty": "L-23288",
+   "status": "partial",
+   "product": "the reply. For a known side, the next meeting and the invoices are on its contact's pages (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:48; apps/web/src/app/app/crm/contacts/[contactId]/money/page.tsx:99), and an answer can go as an email from the centre's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). What was asked can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Questions and answers written on Your page do not reach the public page: the editor saves them under one name (apps/web/src/app/app/store/components/faq-manager.tsx:35) and the page reads another (apps/web/src/app/book/[slug]/page.tsx:1507). Not held: the stage of the case, and a question from someone who is not a contact",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; FU-ATLAS-BOOKING-PAGE-FAQ, as the certified 43-4031.00 names it; point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-768",
+   "status": "partial",
+   "product": "a register of the people, not the file. Each side and lawyer can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) with a tag for the case (apps/web/src/components/contacts/contact-form.tsx:509), the case number in a field the head of the centre sets up (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) and dated notes (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Only names, a case number, dates and fees are meant here; what the dispute is about stays out (scopeStatement). Limits: a field keeps one value per contact (packages/db/prisma/schema.prisma:2746), so a lawyer with two cases cannot hold both numbers; and any member with crm rights to all contacts can read the notes (packages/db/src/crm-access.ts:47). Not held: no page holds a case with two sides, its lawyers, its arbitrators, its stage and its result, and no page files a paper against a contact",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE; point (1) of the L139 amendment of L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (private dispute resolution, owner ruling first); WORK-LEDGER OQ-A2-03 (open, docs/reconstruction/WORK-LEDGER.json:9465) on who may read notes. Referenced."
+  },
+  {
+   "duty": "L-764",
+   "status": "partial",
+   "product": "a letter without papers. A notice can go as an email from the centre's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient and with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356) or from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315). A task can remind the case manager to check that it arrived (apps/web/src/components/contacts/contact-detail-info.tsx:237). Because nothing can be attached, the request, the answer and the award are sent outside KEYFLOW. Not held: what was sent to whom on which day, delivery by hand, and proof of receipt",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING with its L013 amendment (a filed document attached to an email); L004 draft FU-ATLAS-ITEM-CUSTODY. Referenced."
+  },
+  {
+   "duty": "L-18780",
+   "status": "partial",
+   "product": "most of the billing. Each fee can be an invoice to one side at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/new/page.tsx:215), sent by email (apps/server/src/modules/commerce/commerce.controller.ts:1783; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:267), with payments recorded (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336) or a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312). The arbitrator's fee and the hearing costs can be bills at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55). Not held: one case's fees shared between two sides, and money held for the arbitrators until the case ends. Holding clients' money is an open owner question (docs/reconstruction/WORK-LEDGER.json:9537), so a deposit is not shown as solved",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE; WORK-LEDGER OQ-ALA-R9 (open, docs/reconstruction/WORK-LEDGER.json:9537). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Arbitration case manager (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "rows L-23287, L-23288 and L-768: contacts, fields, notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Arbitration case manager (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows 12995, L-18894, L-23296 and L-23290: bookings and calendar events (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Arbitration case manager (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "rows L-18894, L-23290, L-23288 and L-764 for email, and L-18780 for invoices (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:922). It also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Arbitration case manager (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "rows L-18894 and L-18780: the bills are entered by accounts; author judgement"
+  },
+  {
+   "role": "Accounts clerk (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "enters and pays the arbitrators' and suppliers' bills in rows L-18780 and L-18894 (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Head of the centre (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "sets up the service that a case meeting is booked under, in row 12995 (apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  },
+  {
+   "role": "Head of the centre (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "sees every case, decides objections and appointments, and sets up the added field for the case number on the settings page (apps/web/src/app/app/settings/custom-fields/page.tsx:179), in row L-768"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff preset gives bookings write and read only for crm and revenue (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so levels are set one by one (apps/web/src/app/app/settings/team/page.tsx:240). Email needs revenue write, so a case manager who writes to the sides can also see and change money; that is part of the open row FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept or refuse a request",
+   "approverRole": "Head of the centre",
+   "moneyLimit": null,
+   "product": "none: no case record"
+  },
+  {
+   "decision": "Appoint an arbitrator, or remove one after an objection",
+   "approverRole": "The parties, or the person the centre's rules name (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Give more time to a side",
+   "approverRole": "The arbitrators, or the head of the centre before they are appointed (author judgement)",
+   "moneyLimit": null,
+   "product": "none: a new due date is a changed task"
+  },
+  {
+   "decision": "Pay an arbitrator",
+   "approverRole": "Head of the centre",
+   "moneyLimit": null,
+   "product": "an Expense request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:412; apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to the bill paid later"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: bookings, calendar events and invoices are shared with other roles, and nothing found emits an event for a dispute.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, membership or certificate for this work or for an arbitration centre in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 9 partial (12995, L-18894, L-23296, L-23290, L-23287, L-23288, L-768, L-764, L-18780); 3 missing (13008, L-23282, L-18903). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Both anchored rows and all ten borrowed rows have their certified status. Each inherited partial was tested against LC-D64: 12995, L-18894 and L-23296 because a page keeps the date; L-23290, L-23288 and L-764 because a user can send the message by email; L-23287 because a page keeps the due date; L-18780 because pages make the invoice and the bill; and L-768, the weakest, because the contact, its case number and its notes are part of the file's record. No page holds a case with two sides, its lawyers, its arbitrators, its stage and its result, so every partial row works person by person. No new follow-up is drafted: the case file, the shared meeting and the filing of papers are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:45:37Z",
+  "note": "time this file was built; one product survey served both G072 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

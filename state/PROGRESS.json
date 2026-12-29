@@ -12682,10 +12682,10 @@
    "ready": 357,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 531,
+   "remainingLabels": 529,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 12,
+   "openBatches": 13,
    "next": [
     "G001-LEAN-RECORD",
     "G038-LEAN-RECORD",

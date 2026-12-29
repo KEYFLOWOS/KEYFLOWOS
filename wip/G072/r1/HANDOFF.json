@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G072-LEAN-AUTHOR",
+ "batch": "G072",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G072",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-422cce243a02f086",
+   "file": "LEAN-PW-DISC-422cce243a02f086-G072r1.json",
+   "sha256": "907aadbe6b643118379c7c1dac1629eb1484bcbbf8ad01de30f04e22c10cd241",
+   "branchPath": "wip/G072/r1/LEAN-PW-DISC-422cce243a02f086-G072r1.json",
+   "driveId": "1Cm7ZDkBkahby6E9xfV1okGpJx9ckInqK",
+   "receiptSha256": "1b59f5c45969bd712ea40736fd247af361c8dea98b09226b481722434d17b86e",
+   "receiptFile": "wip/G072/r1/LEAN-PW-DISC-422cce243a02f086-G072r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-480e2f1c6c2a1ad7",
+   "file": "LEAN-PW-DISC-480e2f1c6c2a1ad7-G072r1.json",
+   "sha256": "d5758296089e7549fa40e3f4029696fe1b7849740a2063a5a49405870955c7b8",
+   "branchPath": "wip/G072/r1/LEAN-PW-DISC-480e2f1c6c2a1ad7-G072r1.json",
+   "driveId": "16EYV0XxwuNiOAGOdzeow1Hn3aUlf8FfR",
+   "receiptSha256": "b5ea702353e878dd354fa3891db0c8bfcd1125a91a1041ff32ad94e36b820466",
+   "receiptFile": "wip/G072/r1/LEAN-PW-DISC-480e2f1c6c2a1ad7-G072r1-receipt.json"
+  }
+ ],
+ "note": "For the reviewer. Meat vendor is read as an owner-seller of meat by weight at a stall, van or small shop; 7 of 14 duties are the anchor's. Please judge first whether it is the same job as a certified code: O*NET lists Meat Counter Clerk under 51-3021.00, and the queue aliases Fruit and vegetable market vendor to 41-9091.00. Test the inherited partials L-697, L-23099, L-13232, L-13242 and L-23103 against LC-D64. Arbitration case manager is read as running the office side of cases at a private arbitration centre; the queued Mediation coordinator (PW-DISC-07046199894f69b0, IG015) is much the same office job: this is the first dossier, so please say whether you agree that the queued title is the duplicate. Weakest partials: L-768 and L-23288. Facts about a dispute are not counted, because the owner has not ruled on keeping them."
+}
