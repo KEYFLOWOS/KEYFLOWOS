@@ -14,9 +14,23 @@
  "ttlMin": 240,
  "handoff": {
   "branchPaths": [],
-  "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "driveFiles": [
+   {
+    "name": "REVIEW-a1ad-G003.json",
+    "driveId": "1aR4rxbn2ENKytmgZ2MDR8LQ0GYGGO155",
+    "receiptSha256": "6bc418394aeb20bc1d1533b0db8c89ba5f893e4b7c0208a67788684729ce1eeb"
+   },
+   {
+    "name": "REVIEW-a34b-G003.json",
+    "driveId": "1MufvhusMrFpVWL6CPPmRUF_QDtg5juT0",
+    "receiptSha256": "ad2ee1e60d65fce8e44c855879c04485e30674104bda8e73e21a340af7e67d68"
+   }
+  ],
+  "driveFolder": "Claude/w2/",
+  "note": "not pushed (lost 11 sync_push rounds); review done, verdict PASS/PASS; Drive copies in Claude/w2/",
+  "atUtc": "2026-12-29T02:25:09Z",
+  "by": "Claude-w2",
+  "token": 2
  },
  "history": [
   {
