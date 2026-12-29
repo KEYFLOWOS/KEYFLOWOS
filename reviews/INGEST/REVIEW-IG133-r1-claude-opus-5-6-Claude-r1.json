@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG133-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG133",
+ "record": {
+  "file": "scope/ingest/IG133.json",
+  "sha256": "65398e40376e910c666c86fcc66368c6db1e0e91303a11bf7944807428a6bcc7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-7d9c061e3f5b768d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Electoral registration officer -> 43-4031.00 (related, NEEDS_DOSSIER). Agree. None of the 29 tasks of 43-4031.00 names voters or elections, and no O*NET title is a voter registration post, so related and NEEDS_DOSSIER are right; the municipal clerk code is a sensible nearest anchor. Checked line by line: 1 of 1 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-7eecdbaf66f32272",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Landfill operator -> 47-2073.00 (exact, ALIAS). Agree. 'Sanitary Landfill Operator' is listed only under 47-2073.00 and Task 9866 is compacting and covering refuse at disposal grounds. The landfill gas titles are a different job. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
