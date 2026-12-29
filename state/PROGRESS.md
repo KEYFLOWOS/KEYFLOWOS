@@ -122,7 +122,7 @@ No breach: every measured workflow metric is within its bound.
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T05:52:38Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T05:58:24Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -138,7 +138,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 9 | 12 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 103 open, 100 stale (expired, free to take over), 1253 done, 1 released, 6 takeovers.
+Leases: 57 open, 147 stale (expired, free to take over), 1253 done, 1 released, 6 takeovers.
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:56Z)
 - STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:02Z)
 - STALE IG007-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:13Z)
@@ -239,6 +239,53 @@ Leases: 103 open, 100 stale (expired, free to take over), 1253 done, 1 released,
 - STALE IG118-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:44:15Z)
 - STALE IG119-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:44:09Z)
 - STALE IG120-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:44:03Z)
+- STALE IG285-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:58:19Z)
+- STALE IG286-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:58:13Z)
+- STALE IG287-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:58:06Z)
+- STALE IG288-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:58:00Z)
+- STALE IG289-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:54Z)
+- STALE IG290-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:48Z)
+- STALE IG291-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:42Z)
+- STALE IG292-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:36Z)
+- STALE IG293-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:30Z)
+- STALE IG294-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:25Z)
+- STALE IG295-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:19Z)
+- STALE IG296-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:13Z)
+- STALE IG297-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:07Z)
+- STALE IG298-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:57:01Z)
+- STALE IG299-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:55Z)
+- STALE IG300-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:49Z)
+- STALE IG301-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:43Z)
+- STALE IG302-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:37Z)
+- STALE IG303-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:31Z)
+- STALE IG304-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:25Z)
+- STALE IG305-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:19Z)
+- STALE IG306-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:12Z)
+- STALE IG307-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:06Z)
+- STALE IG308-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:56:00Z)
+- STALE IG309-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:54Z)
+- STALE IG310-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:48Z)
+- STALE IG311-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:42Z)
+- STALE IG312-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:36Z)
+- STALE IG313-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:31Z)
+- STALE IG314-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:25Z)
+- STALE IG315-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:19Z)
+- STALE IG316-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:13Z)
+- STALE IG317-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:07Z)
+- STALE IG318-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:55:01Z)
+- STALE IG319-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:55Z)
+- STALE IG320-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:49Z)
+- STALE IG321-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:43Z)
+- STALE IG322-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:37Z)
+- STALE IG323-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:31Z)
+- STALE IG324-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:25Z)
+- STALE IG325-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:19Z)
+- STALE IG326-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:13Z)
+- STALE IG327-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:07Z)
+- STALE IG328-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:54:01Z)
+- STALE IG329-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:53:55Z)
+- STALE IG330-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:53:48Z)
+- STALE IG331-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T05:53:42Z)
 Queue depth: 398 units (397 ready, 0 waiting, 1 owner-blocked); 609 global labels still to author; 0 global labels not on the branch; WIP cap 16 (15 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, IG011-INGEST-RECORD, IG052-INGEST-RECORD.
 
 Checks: OK
