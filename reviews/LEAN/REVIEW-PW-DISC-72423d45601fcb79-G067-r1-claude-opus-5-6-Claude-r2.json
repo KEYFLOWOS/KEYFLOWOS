@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-72423d45601fcb79-G067r1.json",
+  "sha256": "305505c083a10de371a776f681b018c550f32df8a8e91d7e5e307a6484940bc2"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? Judged first, as the author asked. In my judgement yes: this label is part of the certified 13-1041.08 Customs Brokers. O*NET lists Customs Entry Writer, Customs Entry Specialist and Customs Specialist there (job_titles.csv:2688, 2687, 2690), all eight label rows are that code's tasks, and the three anchor rows (invoice, data entry, reading the papers) add no duty that would make a separate job. The one difference is that this person prepares and does not sign, which is a level and not another job. The dossier says all this openly and is correct for the reading it states, so it passes; whether to record it or to make the label an alias, and whether Customs clearance clerk (PW-DISC-28cefe5673d65dd1) is the same job again, should be settled first.",
+   "fix": "For the owner, before recording; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 11 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 43-5011.00 and 13-1041.08 (sha256 as certified): the three anchor rows and seven of the eight label rows have the same status; L-15932 differs (next note). The selection note accounts for all 23 tasks of 13-1041.08. Every server route counted in a partial row has a caller in apps/web/src; GET gmail/threads has none, and the dossier says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-15932 (partial; the certified 13-1041.08 row is missing) weighed as the author asked. Partial is acceptable on the request alone: the task names requesting, an email sends it, and tasks to notify or correspond by mail are rated partial in earlier batches, for example L-6462 in School admissions clerk (G029r1), writing to applicants for more information. The row says that compiling the file is missing. It is a close call: the certified row counts requesting as contacting, and Trade finance officer (G021r2, LS-15932) rates the same task missing on the same product. I passed both, so the two dossiers now differ on one point of judgement.",
+   "fix": "None needed here; settle one reading of this task when either dossier is next revised."
+  },
+  {
+   "severity": "note",
+   "text": "The server's customs declaration record is not counted, which is right: I found no page that calls its routes, and customs-tab.tsx is marked dormant and used by no page. I repeated the search for tariff, bill of lading, waybill, packing list, certificate of origin and the other words listed: nothing found. No customs law, form, rate or body is stated.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T17:05:23Z"
+}

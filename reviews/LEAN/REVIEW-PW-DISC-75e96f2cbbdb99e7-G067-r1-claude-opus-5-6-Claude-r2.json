@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1.json",
+  "sha256": "5238e2fa36fe36d41ff5c59188041bbb86f2783ee6a2cb8e7af282f4b07cda18"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as a certified code? Judged first, as the author asked. In my judgement yes: this label is the certified 43-5111.00 Weighers, Measurers, Checkers, and Samplers, Recordkeeping, applied to cargo. O*NET lists Tally Clerk, Freight Tallier, Cargo Checker and Freight Checker there (job_titles.csv:25648, 25576, 25552, 25575), and the queue's own reason names that code (CL-GLOBAL-TITLES-D69-r5.json, REVIEW_R3_DEFECT). Counting, comparing, examining and documenting are its tasks 11382, 11381, 11397 and 11380, and the three anchor rows say nearly the same again. Only writing to the carrier about differences (4741) is outside it, and the office does that. The dossier says this openly and is correct for the reading it states, so it passes; whether to record it or to make the label an alias should be settled first.",
+   "fix": "For the owner, before recording; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 8 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 43-5011.00 and 43-5111.00 (sha256 as certified): the three anchor rows and three of the four rows from 43-5111.00 have the same status; L-11382 differs (next note). 43-5071.00 has no lean dossier. Every server route counted in a partial row has a caller in apps/web/src; GET gmail/threads has none, and the dossier says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-11382 (missing; the certified 43-5111.00 row is partial) weighed as the author asked. Missing is right here: the certified row rests on the Inventory page, which counts the business's own stock, while this cargo belongs to other people, and the record of the count is already rated in L-11380.",
+   "fix": "None; the reason is in the row."
+  },
+  {
+   "severity": "note",
+   "text": "L-4741 (partial; Order fulfilment coordinator, G041r1, has it missing) weighed as the author asked. Partial is acceptable: the task names corresponding, an email does that, and the row and roleAccess both say the office sends it and that settling the count is missing. G041 is not reviewed yet, so the two can still be made alike.",
+   "fix": "Make L-4741 and row 4741 of G041 alike when G041 is handed off."
+  },
+  {
+   "severity": "note",
+   "text": "8199, 8201, 8195 and L-11380 are partial on typed booking notes, and the rows say that saving replaces the earlier text (bookings.service.ts:1105, confirmed), so no row claims a proper tally record. No port, pass or body is named.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T17:05:23Z"
+}
