@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w1-s1/review-G001",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-a3812d9ec69a1aa4-G001r1.json",
+  "sha256": "20028d91f979f93b7b0677863633e3a0d13ee6785466c802972c0fd32e3a61de",
+  "branchPath": "wip/G001/r2/LEAN-PW-DISC-a3812d9ec69a1aa4-G001r1.json"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Unchanged since round 1: the r2 hand-off carries the r1 file byte for byte (sha256 20028d91... matches the r1 payload this reviewer passed in REVIEW-PW-DISC-a3812d9ec69a1aa4-G001-claude-opus-5-5.json). lean_check LEAN_OK and lane_check LANE_OK again. The round-1 PASS and its notes stand; nothing in the r2 repair of the other label touches it.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T20:13:44Z"
+}
