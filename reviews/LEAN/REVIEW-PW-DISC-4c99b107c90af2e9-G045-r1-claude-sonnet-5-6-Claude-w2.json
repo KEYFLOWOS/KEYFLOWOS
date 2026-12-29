@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerWorker": "Claude-w2",
+ "payload": {
+  "file": "LEAN-PW-DISC-4c99b107c90af2e9-G045r1.json",
+  "sha256": "f768321c93340120e500498397405536dfe51b165bfc73b6efa9d8624ee2886b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "1945 'missing' differs from the certified anchor's partial (per the hand-off). Cleaning is the duty and no v1 cleaning record exists; the 'help maintain equipment' half could be argued partial through the Settings > Compliance maintenance date, as the mortuary row 20602 does.",
+   "fix": "Owner of a later revision may align the two."
+  },
+  {
+   "severity": "note",
+   "text": "The title fits 31-9095.00 better than the queued anchor; alias question is the owner's.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Method (Claude-w2): payload sha256 matched the hand-off; lean_check LEAN_OK and lane_check LANE_OK; by script, every duty statement, task id, type, importance and tool row matched the pinned O*NET 31.0 CSVs; every product cite resolves on main 9b154444a and the cited lines were screened; every gap status was judged from its row text, with code read for selected claims only, not behind every cite. Follow-up drafts were not reviewed.",
+   "fix": "none"
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:53:45Z"
+}

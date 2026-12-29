@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerWorker": "Claude-w2",
+ "payload": {
+  "file": "LEAN-PW-DISC-6cf4903d2148f92a-G029r1.json",
+  "sha256": "e3ff796dbd9b3cf3d985d5974ba074af68751f0b0d7319559ec854841cf4b7de"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "8114 'missing' agreed: the contact Recommendations tab proposes next actions for the seller (follow-up, balance, churn), not products for the customer. The Do Not Contact statement holds: no read of doNotContact in the commerce module, email components or commerce pages.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Exact O*NET title under seven codes; alias or dossier is the owner's call.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Method (Claude-w2): payload sha256 matched the hand-off; lean_check LEAN_OK and lane_check LANE_OK; by script, every duty statement, task id, type, importance and tool row matched the pinned O*NET 31.0 CSVs; every product cite resolves on main 9b154444a and the cited lines were screened; every gap status was judged from its row text, with code read for selected claims only, not behind every cite. Follow-up drafts were not reviewed.",
+   "fix": "none"
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:53:45Z"
+}

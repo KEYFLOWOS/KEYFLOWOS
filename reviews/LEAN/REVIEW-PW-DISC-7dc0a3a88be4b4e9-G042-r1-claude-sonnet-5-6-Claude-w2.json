@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerWorker": "Claude-w2",
+ "payload": {
+  "file": "LEAN-PW-DISC-7dc0a3a88be4b4e9-G042r1.json",
+  "sha256": "dc3b566abfda19e8e1c982816194f2e54219c578159e2a9ec534c8d1abda7712"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "4499 is partial on the family's booking notes listing the deceased's clothing and valuables, while scopeStatement says no record about the deceased is counted until the data rule (L201) is answered. The rating is defensible as a property list; the wording overstates the exclusion.",
+   "fix": "Say in a later revision that the property list is counted and person records are not."
+  },
+  {
+   "severity": "note",
+   "text": "20602 partial (maintenance dates) while L-2033 is missing: consistent with rating dates of upkeep but not the physical work.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Method (Claude-w2): payload sha256 matched the hand-off; lean_check LEAN_OK and lane_check LANE_OK; by script, every duty statement, task id, type, importance and tool row matched the pinned O*NET 31.0 CSVs; every product cite resolves on main 9b154444a and the cited lines were screened; every gap status was judged from its row text, with code read for selected claims only, not behind every cite. Follow-up drafts were not reviewed.",
+   "fix": "none"
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:53:45Z"
+}

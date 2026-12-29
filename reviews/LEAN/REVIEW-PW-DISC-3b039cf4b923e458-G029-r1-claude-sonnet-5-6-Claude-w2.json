@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerWorker": "Claude-w2",
+ "payload": {
+  "file": "LEAN-PW-DISC-3b039cf4b923e458-G029r1.json",
+  "sha256": "d3335532cef24eb7bba8b4a59440b595ca277e3bb2faa8741a9d23f05147ad6a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Spot-checked in code: the FAQ name mismatch (faq-manager writes faqEntries, the public page reads faq.entries). 751 and 745 covered agree with v1 Bookings and invoices.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Alias question (Admissions Clerk under certified codes; School registrar label) is the owner's; no rating depends on it.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Method (Claude-w2): payload sha256 matched the hand-off; lean_check LEAN_OK and lane_check LANE_OK; by script, every duty statement, task id, type, importance and tool row matched the pinned O*NET 31.0 CSVs; every product cite resolves on main 9b154444a and the cited lines were screened; every gap status was judged from its row text, with code read for selected claims only, not behind every cite. Follow-up drafts were not reviewed.",
+   "fix": "none"
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:53:45Z"
+}

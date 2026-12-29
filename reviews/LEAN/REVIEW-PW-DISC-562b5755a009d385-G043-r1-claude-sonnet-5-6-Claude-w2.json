@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerWorker": "Claude-w2",
+ "payload": {
+  "file": "LEAN-PW-DISC-562b5755a009d385-G043r1.json",
+  "sha256": "8e6005177c5e052f0d629c75bf173fbc89d9fb124e4122171c2f682117b50c14"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The author hand-off note calls L-7222 missing; the payload rates it partial (complaint kept as a note and task). The payload governs and partial is consistent with the other complaint rows.",
+   "fix": "Recorder: record the payload's status."
+  },
+  {
+   "severity": "note",
+   "text": "/app/presence is visible in v1 (only /app/presence/pages is hidden), and ReviewsPanel is defined but imported nowhere, as the rows say.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Method (Claude-w2): payload sha256 matched the hand-off; lean_check LEAN_OK and lane_check LANE_OK; by script, every duty statement, task id, type, importance and tool row matched the pinned O*NET 31.0 CSVs; every product cite resolves on main 9b154444a and the cited lines were screened; every gap status was judged from its row text, with code read for selected claims only, not behind every cite. Follow-up drafts were not reviewed.",
+   "fix": "none"
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:53:45Z"
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w2-s1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewerWorker": "Claude-w2",
+ "payload": {
+  "file": "LEAN-PW-DISC-617aeec3b378f60d-G042r1.json",
+  "sha256": "71d2ed618a9c0b3453be7062a0660bccc2fa7dbe306f46c8e3e416efc98683be"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The only file inputs on contact screens are contact import and card scan, so 3411 'missing' and the no-documents statements hold. Unrated tasks 21638 and 21639 carry no O*NET rating in the CSV.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "O*NET lists Mortgage Advisor under 13-2071.00, not the queued anchor; alias question is the owner's.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Method (Claude-w2): payload sha256 matched the hand-off; lean_check LEAN_OK and lane_check LANE_OK; by script, every duty statement, task id, type, importance and tool row matched the pinned O*NET 31.0 CSVs; every product cite resolves on main 9b154444a and the cited lines were screened; every gap status was judged from its row text, with code read for selected claims only, not behind every cite. Follow-up drafts were not reviewed.",
+   "fix": "none"
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:53:45Z"
+}
