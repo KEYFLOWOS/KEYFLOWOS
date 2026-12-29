@@ -10,6 +10,7 @@
    "G001",
    "G016",
    "G019",
+   "G026",
    "IG011",
    "IG052",
    "IG070",
@@ -33,15 +34,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 8,
-    "REVIEW": 1,
+    "REVIEW": 2,
     "REPAIR": 5,
-    "AUTHOR": 392
+    "AUTHOR": 391
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 629,
+  "remainingLabels": 627,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -320,6 +321,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G026-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G026",
+   "ids": [
+    "PW-DISC-4607b4176b5d8679",
+    "PW-DISC-472de1493fc9f9ed"
+   ],
+   "titles": [
+    "AI safety researcher",
+    "AI evaluation specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G026-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    25,
+    "G026-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "IG070-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -348,7 +381,7 @@
     69,
     "IG070-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "IG132-INGEST-REPAIR-R2",
@@ -379,7 +412,7 @@
     131,
     "IG132-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG141-INGEST-REPAIR-R2",
@@ -410,7 +443,7 @@
     140,
     "IG141-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "IG155-INGEST-REPAIR-R2",
@@ -441,7 +474,7 @@
     154,
     "IG155-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -472,7 +505,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -501,7 +534,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G018-LEAN-AUTHOR",
@@ -530,7 +563,7 @@
     17,
     "G018-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G020-LEAN-AUTHOR",
@@ -559,7 +592,7 @@
     19,
     "G020-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -588,7 +621,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -617,7 +650,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G023-LEAN-AUTHOR",
@@ -646,7 +679,7 @@
     22,
     "G023-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G024-LEAN-AUTHOR",
@@ -675,7 +708,7 @@
     23,
     "G024-LEAN-AUTHOR"
    ],
-   "queuePosition": 21
+   "queuePosition": 22
   },
   {
    "id": "G025-LEAN-AUTHOR",
@@ -703,35 +736,6 @@
     1,
     24,
     "G025-LEAN-AUTHOR"
-   ],
-   "queuePosition": 22
-  },
-  {
-   "id": "G026-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G026",
-   "ids": [
-    "PW-DISC-4607b4176b5d8679",
-    "PW-DISC-472de1493fc9f9ed"
-   ],
-   "titles": [
-    "AI safety researcher",
-    "AI evaluation specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    25,
-    "G026-LEAN-AUTHOR"
    ],
    "queuePosition": 23
   },

@@ -1,0 +1,611 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G026r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G026",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-472de1493fc9f9ed",
+ "title": "AI evaluation specialist",
+ "globalLabel": {
+  "id": "PW-DISC-472de1493fc9f9ed",
+  "title": "AI evaluation specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:521 (canonicalCandidate 15-1253.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1253.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 40.4,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1075"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 15-1253.00 (L230c1, which corrects L230r5) and, for the label-specific duties, 15-2051.00 (L481) and 15-2041.00 (L468). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:125. The 30 tasks of 15-1253.00 are task_statements.csv:2484-2513. No O*NET task statement names the evaluation of AI models.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Public pages (nist.gov and careerexplorer.com) were tried once each and could not be opened from this session, so none is a source. A web search returned summaries of job advertisements only; no duty rests on them."
+ },
+ "scopeStatement": "Rated for a specialist in a small private firm in Trinidad and Tobago that tests AI models and AI features for clients, per project: a lead who quotes and invoices, one or two specialists and part-time graders. The work is to build test sets, score what a model produces, compare versions and report. It differs from software testing because the same input can give different outputs, quality is a score or a human grade more often than a pass or a fail, and the result is a comparison, not a list of defects to fix. This frame is author judgement, and whether such firms exist there or use KEYFLOW is UNVERIFIED; it is outside the v1 launch focus on service businesses getting paid faster (D-263, docs/reconstruction/BUILD-MAP-001.md:1270). Specialists employed inside a company that builds AI models use their employer's systems and are not rated. Attacking a model to find dangerous behaviour is left to the AI safety researcher dossier of this batch, although some jobs combine the two (author judgement).",
+ "coreDuties": [
+  {
+   "id": "14642",
+   "duty": "Identify, analyze, and document problems with program function, output, online screen, or content.",
+   "taskType": "Core",
+   "importance": 4.7,
+   "rows": [
+    "task_statements.csv:2484",
+    "task_ratings.csv:21114"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14640",
+   "duty": "Develop testing programs that address areas such as database impacts, software scenarios, regression testing, negative testing, error or bug retests, or usability.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:2486",
+    "task_ratings.csv:21132"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14638",
+   "duty": "Design test plans, scenarios, scripts, or procedures.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:2487",
+    "task_ratings.csv:21141"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14648",
+   "duty": "Document test procedures to ensure replicability and compliance with standards.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:2488",
+    "task_ratings.csv:21150"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14653",
+   "duty": "Provide feedback and recommendations to developers on software usability and functionality.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:2489",
+    "task_ratings.csv:21159"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14652",
+   "duty": "Install, maintain, or use software testing programs.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:2490",
+    "task_ratings.csv:21168"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14649",
+   "duty": "Develop or specify standards, methods, or procedures to determine product quality or release readiness.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:2493",
+    "task_ratings.csv:21195"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14650",
+   "duty": "Update automated test scripts to ensure currency.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:2495",
+    "task_ratings.csv:21213"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14659",
+   "duty": "Design or develop automated testing tools.",
+   "taskType": "Core",
+   "importance": 3.6,
+   "rows": [
+    "task_statements.csv:2504",
+    "task_ratings.csv:21294"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14660",
+   "duty": "Coordinate user or third-party testing.",
+   "taskType": "Core",
+   "importance": 3.34,
+   "rows": [
+    "task_statements.csv:2507",
+    "task_ratings.csv:21321"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "14664",
+   "duty": "Conduct historical analyses of test results.",
+   "taskType": "Core",
+   "importance": 3.29,
+   "rows": [
+    "task_statements.csv:2509",
+    "task_ratings.csv:21339"
+   ],
+   "anchor": "15-1253.00"
+  },
+  {
+   "id": "L-21827",
+   "duty": "Compare models using statistical performance metrics, such as loss functions or proportion of explained variance.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:2906",
+    "task_ratings.csv:24867"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.00 Data Scientists, task 21827, statement copied exactly (task_statements.csv:2906; importance and type are that occupation's). For this title: benchmarking: scoring two or more models, or versions, on the same test set and comparing the scores."
+  },
+  {
+   "id": "L-8960",
+   "duty": "Plan data collection methods for specific projects, and determine the types and sizes of sample groups to be used.",
+   "taskType": "Core",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:2870",
+    "task_ratings.csv:24543"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8960, statement copied exactly (task_statements.csv:2870; importance and type are that occupation's). For this title: building the test set: deciding which prompts or cases to include, and how many of each kind, so the score means something."
+  },
+  {
+   "id": "L-21830",
+   "duty": "Design surveys, opinion polls, or other instruments to collect data.",
+   "taskType": "Supplemental",
+   "importance": 2.95,
+   "rows": [
+    "task_statements.csv:2915",
+    "task_ratings.csv:24948"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.00 Data Scientists, task 21830, statement copied exactly (task_statements.csv:2915; importance and type are that occupation's). For this title: writing the scoring guide and rating form that people use to grade answers with no single right result."
+  },
+  {
+   "id": "L-8963",
+   "duty": "Supervise and provide instructions for workers collecting and tabulating data.",
+   "taskType": "Core",
+   "importance": 3.0,
+   "rows": [
+    "task_statements.csv:2873",
+    "task_ratings.csv:24570"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8963, statement copied exactly (task_statements.csv:2873; importance and type are that occupation's). For this title: instructing and checking the people who grade the outputs."
+  },
+  {
+   "id": "L-8958",
+   "duty": "Evaluate the statistical methods and procedures used to obtain data to ensure validity, applicability, efficiency, and accuracy.",
+   "taskType": "Core",
+   "importance": 4.67,
+   "rows": [
+    "task_statements.csv:2857",
+    "task_ratings.csv:24426"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8958, statement copied exactly (task_statements.csv:2857; importance and type are that occupation's). For this title: checking that a benchmark or automatic grader measures what it claims, for example that the model has not seen the answers."
+  },
+  {
+   "id": "L-8953",
+   "duty": "Report results of statistical analyses, including information in the form of graphs, charts, and tables.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:2858",
+    "task_ratings.csv:24435"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8953, statement copied exactly (task_statements.csv:2858; importance and type are that occupation's). For this title: reporting scores, differences and their uncertainty to the people choosing a model."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 30 tasks of 15-1253.00. Left out because they are about software defects that developers fix, not scored outputs: 14641, 14644, 14643, 14651, 14661, 14657 and 14658; because they are about software releases, platforms, sites and documents: 14639, 14655, 14656, 14654, 14646, 14645, 14647 and 14662; and 14663, 21680, 21681 and 21682 (choosing bug-tracking software, changing software, room equipment and system data). The certified dossier rates them all. Label-specific: six tasks of data scientists and statisticians that make this job different from software testing: comparing models by score, building the test set, writing the scoring guide, instructing graders, checking that a benchmark is valid, and reporting scores.",
+ "tools": [
+  {
+   "category": "Object or component oriented development software",
+   "example": "Python",
+   "row": "software_skills.csv:9633"
+  },
+  {
+   "category": "Object or component oriented development software",
+   "example": "Jupyter Notebook",
+   "row": "software_skills.csv:9517"
+  },
+  {
+   "category": "File versioning software",
+   "example": "Git",
+   "row": "software_skills.csv:9457"
+  },
+  {
+   "category": "Application server software",
+   "example": "GitHub",
+   "row": "software_skills.csv:9458"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Structured query language SQL",
+   "row": "software_skills.csv:9689"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:9544"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "PyTorch",
+   "row": "software_skills.csv:11930"
+  },
+  {
+   "category": "Development environment software",
+   "example": "OpenAI ChatGPT",
+   "row": "software_skills.csv:11923"
+  }
+ ],
+ "toolsNote": "6 software rows of 15-1253.00 and 2 of 15-2051.00, the source of two label-specific duties. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Test set",
+   "fields": [
+    "name and version",
+    "the prompts or cases",
+    "kind and difficulty of each",
+    "expected answer or scoring guide",
+    "where the cases came from",
+    "how many of each kind"
+   ],
+   "basis": "tasks 8960, 14638; no product record"
+  },
+  {
+   "name": "Evaluation run",
+   "fields": [
+    "model and version",
+    "settings and system prompt",
+    "test set version",
+    "date and who ran it",
+    "score per case and overall",
+    "cost and time"
+   ],
+   "basis": "tasks 21827, 14648, 14664; no product record"
+  },
+  {
+   "name": "Scoring guide",
+   "fields": [
+    "what is graded",
+    "what each grade means, with examples",
+    "what to do when unsure",
+    "version"
+   ],
+   "basis": "task 21830; the text can be a generated document (apps/server/src/modules/documents/document-taxonomy.ts:224), with no form that collects grades"
+  },
+  {
+   "name": "Human grade",
+   "fields": [
+    "output graded",
+    "grader",
+    "grade and reason",
+    "second grader and whether they agree"
+   ],
+   "basis": "tasks 8963, 14660; no product record; the grader's time can be a booking"
+  },
+  {
+   "name": "Evaluation report",
+   "fields": [
+    "question asked",
+    "models compared",
+    "scores with their uncertainty",
+    "typical failures",
+    "limits",
+    "recommendation",
+    "status and who approved"
+   ],
+   "basis": "task 8953; product DocumentInstance (packages/db/prisma/schema.prisma:7063)"
+  },
+  {
+   "name": "Client",
+   "fields": [
+    "name, phone, email",
+    "dated notes",
+    "quotes and invoices"
+   ],
+   "basis": "product Contact (apps/server/src/modules/crm/crm.controller.ts:617), Quote (apps/server/src/modules/commerce/commerce.controller.ts:1298) and Invoice (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "A client asks which model or version to use, and the lead agrees what good means and what score is enough",
+   "duty": "14649"
+  },
+  {
+   "step": "The specialist decides which cases to test and how many of each kind",
+   "duty": "L-8960"
+  },
+  {
+   "step": "The specialist writes the scoring guide",
+   "duty": "L-21830",
+   "decision": {
+    "question": "Can a program grade the answers?",
+    "branches": [
+     "yes, there is a clear right answer: grade automatically",
+     "no: use human graders",
+     "partly: grade automatically and have people check a sample"
+    ]
+   }
+  },
+  {
+   "step": "Graders are instructed and given their times",
+   "duty": "14660"
+  },
+  {
+   "step": "The models are run on the same test set and scored",
+   "duty": "L-21827"
+  },
+  {
+   "step": "The specialist checks that the test itself is sound",
+   "duty": "L-8958",
+   "decision": {
+    "question": "Can the scores be trusted?",
+    "branches": [
+     "yes: go on to the report",
+     "graders disagree: fix the guide and grade again",
+     "the model may have seen the answers: replace those cases"
+    ]
+   }
+  },
+  {
+   "step": "Typical bad outputs are written up",
+   "duty": "14642"
+  },
+  {
+   "step": "The lead reports the scores and recommends a model",
+   "duty": "L-8953",
+   "decision": {
+    "question": "Is the difference larger than chance?",
+    "branches": [
+     "yes: recommend the better model",
+     "no: say so, and choose on cost or test more cases"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement. Test sets, runs and scores are kept outside KEYFLOW.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an AI evaluation specialist needs a licence or registration, and which rules on personal data, client confidentiality or contract graders apply, were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "14642",
+   "status": "partial",
+   "product": "Finding and analysing bad output is the specialist's skill and missing within the row; writing it down is kept in part. A note on the client's contact holds text of up to 10,000 characters with its date (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/dto/create-note.dto.ts:6), and a problem can be a contact task, added by title only on the Tasks page and marked done or reopened there (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:84). Not held: the input, the output, the model version, the grade and the kind of failure as fields, and any count by kind",
+   "followUp": "The record of a problem: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (1), referenced; output, grade and model version: this batch's draft amendment FU-ATLAS-SCORED-EVALUATION-RUN (followups-G026.json)."
+  },
+  {
+   "duty": "14640",
+   "status": "missing",
+   "product": "Developing a test programme (scenarios, negative tests, repeats after a change) is test design.",
+   "followUp": "The design is not proposed (rating rule); test cases grouped into a plan: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (2), referenced."
+  },
+  {
+   "duty": "14638",
+   "status": "partial",
+   "product": "Designing scenarios and scripts is missing within the row; the written test plan it names is kept in part: the text can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72, operations write by apps/server/src/modules/documents/documents.controller.ts:21), which always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237); a section can be typed over by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:485), and the document can be marked Draft, In Review, Approved or Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), an approval keeping who and when (apps/server/src/modules/documents/documents.service.ts:524). No document type is a test plan by name; the nearest are the Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) and the Quality Control Checklist (apps/server/src/modules/documents/document-taxonomy.ts:302). It is the business's own document with no client or project field (packages/db/prisma/schema.prisma:7063); the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822). Not held: the test cases themselves and the plan's dates",
+   "followUp": "The plan and its cases as records: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (2), referenced."
+  },
+  {
+   "duty": "14648",
+   "status": "partial",
+   "product": "Writing the procedure down so a run can be repeated is the duty, and is kept in part: the text can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72, operations write by apps/server/src/modules/documents/documents.controller.ts:21), which always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237); a section can be typed over by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:485), and the document can be marked Draft, In Review, Approved or Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), an approval keeping who and when (apps/server/src/modules/documents/documents.service.ts:524), for example as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224). It is the business's own document with no client or project field (packages/db/prisma/schema.prisma:7063); the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822). Not held: the exact model version, prompt, settings and test set that make an evaluation repeatable",
+   "followUp": "L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (2), referenced; model version and settings kept on a run: this batch's draft amendment FU-ATLAS-SCORED-EVALUATION-RUN (followups-G026.json)."
+  },
+  {
+   "duty": "14653",
+   "status": "missing",
+   "product": "Giving developers feedback and recommendations is advising. Around it only: it can be sent as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405).",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14652",
+   "status": "missing",
+   "product": "Using testing programs is technical work outside KEYFLOW. Around it only: a paid tool can be recorded as an expense (apps/server/src/modules/expenses/expenses.controller.ts:169) or a Software entry in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:41).",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14649",
+   "status": "missing",
+   "product": "Deciding the standard a model must reach before release is judgement; the task names no written document, so the generator does no part of it.",
+   "followUp": "Release criteria checked against results: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (3), referenced."
+  },
+  {
+   "duty": "14650",
+   "status": "missing",
+   "product": "Keeping automated test scripts current is programming, in a code repository KEYFLOW does not hold.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14659",
+   "status": "missing",
+   "product": "Building automated testing tools, here the program that sends prompts to a model and grades the answers, is programming. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14660",
+   "status": "partial",
+   "product": "Leading outside testers is missing within the row; fixing who grades what and when is a schedule that is kept in part. A booking gives a named person kept as staff a time (apps/server/src/modules/bookings/bookings.controller.ts:207; the form will not submit without one, apps/web/src/app/app/bookings/components/booking-form.tsx:245; packages/db/prisma/schema.prisma:3904) for one contact, the client (packages/db/prisma/schema.prisma:3900). Not held: a round shared by several graders, what each was given and what is finished",
+   "followUp": "The round and its results: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (2), referenced; several graders on one item: this batch's draft amendment FU-ATLAS-SCORED-EVALUATION-RUN (followups-G026.json)."
+  },
+  {
+   "duty": "14664",
+   "status": "missing",
+   "product": "Analysing past results is analysis, and no v1 page stores evaluation results to analyse.",
+   "followUp": "The analysis is not proposed (rating rule); stored scores per run: this batch's draft amendment FU-ATLAS-SCORED-EVALUATION-RUN (followups-G026.json)."
+  },
+  {
+   "duty": "L-21827",
+   "status": "missing",
+   "product": "Comparing models by score is analysis in the specialist's own tools. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model. No line of apps/web/src or the Prisma schema matches 'evaluate' or 'evaluation' followed by 'model' or 'prompt'.",
+   "followUp": "The comparing is not proposed (rating rule); the scores compared: this batch's draft amendment FU-ATLAS-SCORED-EVALUATION-RUN (followups-G026.json)."
+  },
+  {
+   "duty": "L-8960",
+   "status": "missing",
+   "product": "Planning what data to collect and how large each group must be is design and judgement.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-21830",
+   "status": "missing",
+   "product": "Designing a rating form or other instrument is design. A search of apps and packages for 'rubric' finds nothing.",
+   "followUp": "A questionnaire with its answers: L019 draft FU-ATLAS-QUESTIONNAIRE with its L271 and L314 amendments, referenced; it is about people answering, not about grading a model."
+  },
+  {
+   "duty": "L-8963",
+   "status": "missing",
+   "product": "Supervising and instructing the graders is supervision; the task names no scheduling (LC-D64 (1)). Their times are on row 14660.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-8958",
+   "status": "missing",
+   "product": "Judging whether a method or benchmark is valid is professional judgement.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-8953",
+   "status": "partial",
+   "product": "The written report is kept in part: the text can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72, operations write by apps/server/src/modules/documents/documents.controller.ts:21), which always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237); a section can be typed over by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:485), and the document can be marked Draft, In Review, Approved or Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), an approval keeping who and when (apps/server/src/modules/documents/documents.service.ts:524). No document type is an evaluation report by name. It is the business's own document with no client or project field (packages/db/prisma/schema.prisma:7063); the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822); it can be downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: the graphs, charts and tables, which are made in the specialist's tools, and a link from the report to the runs behind it",
+   "followUp": "Referenced, not drafted: an issued deliverable with revisions and a named checker, L036 draft FU-ATLAS-DELIVERABLE-REVISION; files kept against the client, L011 draft FU-ATLAS-RECORD-FILING; a document written without AI, L247 draft FU-ATLAS-DOCUMENT-WITHOUT-AI (named as the certified dossiers name them; not opened here)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and email to clients (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 14638, 14648, 8953: the document generator (apps/server/src/modules/documents/documents.controller.ts:21) and deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "settings",
+   "access": "read",
+   "why": "the generator's door is under Settings (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 14660: graders' sessions (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "model usage and tools bought (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Evaluation specialist",
+   "module": "crm",
+   "access": "write",
+   "why": "task 14642: notes of problems on the client (apps/server/src/modules/crm/crm.controller.ts:1056); above the Staff default of read (apps/server/src/core/authority/module-vocabulary.ts:133), so a per-member grant (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Evaluation specialist",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 14638, 14648 and 8953 (apps/server/src/modules/documents/documents.controller.ts:21); above the Staff default of read (apps/server/src/core/authority/module-vocabulary.ts:133), with settings read for the door, which the Staff default denies (apps/server/src/core/authority/module-vocabulary.ts:114)"
+  },
+  {
+   "role": "Evaluation specialist",
+   "module": "bookings",
+   "access": "write",
+   "why": "the Staff default gives it (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Evaluation specialist",
+   "module": "ai",
+   "access": "none",
+   "why": "the Staff default denies it (apps/server/src/core/authority/module-vocabulary.ts:114); no duty here needs KEY"
+  },
+  {
+   "role": "Grader (part-time or contract)",
+   "module": "crm",
+   "access": "none",
+   "why": "graders should not see client details; author judgement"
+  },
+  {
+   "role": "Grader (part-time or contract)",
+   "module": "revenue",
+   "access": "none",
+   "why": "author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles are author judgement. The two none rows for a grader are what the work needs: the Staff default would give read on both (apps/server/src/core/authority/module-vocabulary.ts:133), so it must be changed for that member.",
+ "approvals": [
+  {
+   "decision": "Say a model is good enough to release",
+   "approverRole": "The client, on the lead evaluator's recommendation",
+   "moneyLimit": null,
+   "product": "the report can be marked Approved inside the business (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524); the client's decision is not recorded"
+  },
+  {
+   "decision": "Accept a test set and scoring guide for use",
+   "approverRole": "Lead evaluator",
+   "moneyLimit": null,
+   "product": "the guide, as a document, can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575); the test set is outside KEYFLOW"
+  },
+  {
+   "decision": "Spend on model usage, tools or graders",
+   "approverRole": "Lead evaluator (owner)",
+   "moneyLimit": null,
+   "product": "a Purchase Order request (apps/server/src/modules/approvals/approval-request.service.ts:27) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The router has a hint for the prefix 'qa.' (apps/server/src/modules/flow-signal/flow-router.service.ts:94); no emitter of it was looked for here, and the certified 15-1253.00 (L230c1) found none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of AI evaluation specialists in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (14642, 14638, 14648, 14660, L-8953); 12 missing (14640, 14653, 14652, 14649, 14650, 14659, 14664, L-21827, L-8960, L-21830, L-8963, L-8958). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; researching, designing, testing, analysing, judging, advising, meeting and supervising are missing. The 11 anchored rows have the same status as in the certified 15-1253.00 (L230c1). One reason differs: that dossier says the contact's Tasks tab takes a due date and priority and counts overdue tasks; on this commit the Tasks page sends a title only and counts pending and done, so row 14642 rests mainly on the dated note. The label-specific rows have the same status as their certified sources: L-21827 and L-21830 as 15-2051.00 (L481); L-8960, L-8963, L-8958 and L-8953 as 15-2041.00 (L468). One amendment is drafted in followups-G026.json.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:52:42Z",
+  "note": "time this file was built; one product survey served both G026 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

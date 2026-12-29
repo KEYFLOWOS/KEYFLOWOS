@@ -1623,10 +1623,10 @@
    "ready": 406,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 629,
+   "remainingLabels": 627,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 15,
    "next": [
     "G016-LEAN-RECORD",
     "G019-LEAN-RECORD",

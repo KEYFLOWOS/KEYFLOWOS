@@ -1,0 +1,492 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G026r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G026",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-4607b4176b5d8679",
+ "title": "AI safety researcher",
+ "globalLabel": {
+  "id": "PW-DISC-4607b4176b5d8679",
+  "title": "AI safety researcher",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:476 (canonicalCandidate 15-1221.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1221.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 41.7,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1070"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 15-1221.00 (L224r2) and, for the label-specific duties, 17-2111.00 (L450), 15-1299.04 (L418r2), 15-2041.00 (L468) and 15-2051.00 (L481). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:114. The 15 tasks of 15-1221.00 are task_statements.csv:2253-2267. No O*NET task statement names AI safety.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Public pages (nist.gov and careerexplorer.com) were tried once each and could not be opened from this session, so none is a source. A web search returned summaries of job advertisements only; no duty rests on them."
+ },
+ "scopeStatement": "READING CHOSEN: the title is ambiguous. It can mean technical research on machine-learning models (finding dangerous behaviour, testing safeguards) or research on AI policy and governance (rules, institutions, public advice). This dossier is written for the TECHNICAL reading, because the queue anchors the title on 15-1221.00, computer research science; the title alone does not settle it, and the choice is the owner's to confirm. WHAT THE OTHER READING WOULD CHANGE: the anchor would no longer fit; the work would be nearer 19-3094.00 (Political Scientists), with duties such as analysing policies and legislation (task_statements.csv:5053), evaluating programs and policies and recommending changes (task_statements.csv:5058) and publishing research (task_statements.csv:5050); the experiments, attacks on models and model changes (L-21749, L-8966, L-21837) and the programming tools would go, and interviews, consultations and policy papers would replace them as records. FRAME: a lead researcher with one or two researchers in a small private research firm in Trinidad and Tobago, paid per project by companies that build or use AI models. This frame is author judgement, and whether such firms exist there or use KEYFLOW is UNVERIFIED; it is outside the v1 launch focus on service businesses getting paid faster (D-263, docs/reconstruction/BUILD-MAP-001.md:1270). Researchers employed by a public university or institute, or inside a large AI company, use their employer's systems and are not rated.",
+ "coreDuties": [
+  {
+   "id": "14623",
+   "duty": "Analyze problems to develop solutions involving computer hardware and software.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:2253",
+    "task_ratings.csv:19035"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "14626",
+   "duty": "Apply theoretical expertise and innovation to create or apply new technology, such as adapting principles for applying computers to new uses.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:2254",
+    "task_ratings.csv:19044"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "14629",
+   "duty": "Conduct logical analyses of business, scientific, engineering, and other technical problems, formulating mathematical models of problems for solution by computers.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:2258",
+    "task_ratings.csv:19080"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "14625",
+   "duty": "Evaluate project plans and proposals to assess feasibility issues.",
+   "taskType": "Core",
+   "importance": 3.46,
+   "rows": [
+    "task_statements.csv:2259",
+    "task_ratings.csv:19089"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "14635",
+   "duty": "Participate in multidisciplinary projects in areas such as virtual reality, human-computer interaction, or robotics.",
+   "taskType": "Core",
+   "importance": 3.37,
+   "rows": [
+    "task_statements.csv:2260",
+    "task_ratings.csv:19098"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "14628",
+   "duty": "Meet with managers, vendors, and others to solicit cooperation and resolve problems.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:2256",
+    "task_ratings.csv:19062"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "14624",
+   "duty": "Assign or schedule tasks to meet work priorities and goals.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:2255",
+    "task_ratings.csv:19053"
+   ],
+   "anchor": "15-1221.00"
+  },
+  {
+   "id": "L-21867",
+   "duty": "Evaluate potential health hazards or damage that could occur from product misuse.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:3330",
+    "task_ratings.csv:28683"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2111.00 Health and Safety Engineers, Except Mining Safety Engineers and Inspectors, task 21867, statement copied exactly (task_statements.csv:3330; importance and type are that occupation's). For this title: judging what harm a model could do if it is misused; the O*NET task is about products in general."
+  },
+  {
+   "id": "L-21749",
+   "duty": "Develop and execute tests that simulate the techniques of known cyber threat actors.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:2696",
+    "task_ratings.csv:22977"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.04 Penetration Testers, task 21749, statement copied exactly (task_statements.csv:2696; importance and type are that occupation's). For this title: attacking a model on purpose, as a hostile user would, to find how its safeguards fail; the O*NET task is about computer systems and cyber attackers, the nearest there is."
+  },
+  {
+   "id": "L-8966",
+   "duty": "Develop and test experimental designs, sampling techniques, and analytical methods.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:2861",
+    "task_ratings.csv:24462"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 8966, statement copied exactly (task_statements.csv:2861; importance and type are that occupation's). For this title: designing controlled experiments that show whether a model has a dangerous behaviour or a safeguard works."
+  },
+  {
+   "id": "L-21837",
+   "duty": "Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:2902",
+    "task_ratings.csv:24831"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.00 Data Scientists, task 21837, statement copied exactly (task_statements.csv:2902; importance and type are that occupation's). For this title: checking a trained model against the behaviour intended and changing it when it falls short; the O*NET task speaks of prediction accuracy, the researcher also tests for harmful behaviour."
+  },
+  {
+   "id": "L-20192",
+   "duty": "Report results of statistical analyses in peer-reviewed papers and technical manuals.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:2869",
+    "task_ratings.csv:24534"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2041.00 Statisticians, task 20192, statement copied exactly (task_statements.csv:2869; importance and type are that occupation's). For this title: publishing the findings, and writing the technical report the client or funder receives."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 7 of the 15 tasks of 15-1221.00. Left out: 14633 (designing computers), 14634 (network upkeep), 14627 (computing needs and system requirements), and 14630, 14632, 14637, 14631 and 14636 (policies, staff standards, departments, staffing and budgets), which belong to a manager of a larger group; the certified dossier rates them all. Label-specific: five tasks of other occupations for what sets this title apart: judging harm from misuse, attacking a model, controlled experiments on behaviour, checking and changing a model, and publishing. The first two were written for products and for cyber security, so their use here is an analogy by author judgement.",
+ "tools": [
+  {
+   "category": "Object or component oriented development software",
+   "example": "Python",
+   "row": "software_skills.csv:6787"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "PyTorch",
+   "row": "software_skills.csv:6788"
+  },
+  {
+   "category": "Development environment software",
+   "example": "Hugging Face",
+   "row": "software_skills.csv:6720"
+  },
+  {
+   "category": "Object or component oriented development software",
+   "example": "Jupyter Notebook",
+   "row": "software_skills.csv:6733"
+  },
+  {
+   "category": "File versioning software",
+   "example": "Git",
+   "row": "software_skills.csv:6710"
+  },
+  {
+   "category": "Application server software",
+   "example": "Docker",
+   "row": "software_skills.csv:6699"
+  },
+  {
+   "category": "Object or component oriented development software",
+   "example": "LangChain",
+   "row": "software_skills.csv:6735"
+  }
+ ],
+ "toolsNote": "7 of the software rows of 15-1221.00. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Risk or threat statement",
+   "fields": [
+    "model and version",
+    "who could misuse it and how",
+    "harm that could follow",
+    "how likely and how serious",
+    "what would show it is happening"
+   ],
+   "basis": "task 21867; no product record"
+  },
+  {
+   "name": "Experiment plan and log",
+   "fields": [
+    "question and expected result",
+    "model and version",
+    "method and controls",
+    "settings and random seed",
+    "result",
+    "who ran it and when"
+   ],
+   "basis": "task 8966; no product record; kept in code and notebooks"
+  },
+  {
+   "name": "Attack finding",
+   "fields": [
+    "model and version",
+    "the attack used",
+    "what the model did",
+    "how serious",
+    "who was told and when",
+    "fixed and retested or not"
+   ],
+   "basis": "task 21749; no product record; sensitive, so who may see it matters (author judgement)"
+  },
+  {
+   "name": "Report or paper",
+   "fields": [
+    "title and authors",
+    "question, method, findings and limits",
+    "version",
+    "status",
+    "who approved release"
+   ],
+   "basis": "task 20192; product DocumentInstance (packages/db/prisma/schema.prisma:7063) for the business's own text"
+  },
+  {
+   "name": "Research client or partner",
+   "fields": [
+    "name, phone, email",
+    "what was agreed",
+    "dated notes"
+   ],
+   "basis": "task 14628; product Contact (apps/server/src/modules/crm/crm.controller.ts:617) and notes (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "A client asks whether a model is safe for a use; the lead meets them and notes what was agreed",
+   "duty": "14628"
+  },
+  {
+   "step": "The team states how the model could be misused and what harm would follow",
+   "duty": "L-21867"
+  },
+  {
+   "step": "The lead shares out the work and sets dates",
+   "duty": "14624"
+  },
+  {
+   "step": "A researcher designs an experiment that would show the behaviour, with controls",
+   "duty": "L-8966"
+  },
+  {
+   "step": "The team attacks the model and runs the experiment",
+   "duty": "L-21749",
+   "decision": {
+    "question": "Did the model behave dangerously?",
+    "branches": [
+     "yes, and it is serious: tell the client privately at once",
+     "yes, but limited: record it and test a safeguard",
+     "no: check the test was strong enough before saying so"
+    ]
+   }
+  },
+  {
+   "step": "A safeguard or model change is made and tested again",
+   "duty": "L-21837",
+   "decision": {
+    "question": "Does the change hold under new attacks?",
+    "branches": [
+     "yes: write it up",
+     "no: rework the change or the experiment"
+    ]
+   }
+  },
+  {
+   "step": "The lead writes the report and decides what may be published",
+   "duty": "L-20192",
+   "decision": {
+    "question": "Would publishing the details help an attacker?",
+    "branches": [
+     "no: publish in full",
+     "yes: hold back the details or wait for the fix"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement. Everything except the client notes, the schedule and the report text happens outside KEYFLOW.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an AI safety researcher needs a licence or registration, and which rules on personal data, research ethics, or testing of a client's system apply, were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "14623",
+   "status": "missing",
+   "product": "Analysing the problem and working out a solution is skilled work done in the researcher's own tools. Around it only: the client and dated notes of what was agreed can be kept on a contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97).",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14626",
+   "status": "missing",
+   "product": "Applying theory to create or apply new technology is research; the task names no record that a KEYFLOW page keeps.",
+   "followUp": "Not drafted: the act is not proposed (rating rule). Work product filed against a client is L011 draft FU-ATLAS-RECORD-FILING, referenced."
+  },
+  {
+   "duty": "14629",
+   "status": "missing",
+   "product": "Formulating mathematical models of a problem is analysis, done in code and notebooks outside KEYFLOW.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14625",
+   "status": "missing",
+   "product": "Judging whether a plan or proposal is feasible is a judgement. Around it only: the business's own proposal can be drafted as a Proposal Template (apps/server/src/modules/documents/document-taxonomy.ts:206).",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "14635",
+   "status": "missing",
+   "product": "Taking part in projects across disciplines is participation. The Projects module is deferred in v1 (packages/shared/src/v1-modules.ts:515) and is not counted.",
+   "followUp": "Projects returns in V1.2 (D-152, D-178); referenced, not drafted."
+  },
+  {
+   "duty": "14628",
+   "status": "missing",
+   "product": "Meeting managers, vendors and others to win cooperation is conferring. Around it only: the time can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450), whose form names no attendee (apps/web/src/app/app/calendar/create-event-dialog.tsx:166), and the client and dated notes of what was agreed can be kept on a contact (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97).",
+   "followUp": "A meeting with attendees and actions: L013 draft FU-ATLAS-MEETING-SCHEDULE, referenced."
+  },
+  {
+   "duty": "14624",
+   "status": "partial",
+   "product": "The schedule of assigned work is kept in part. A booking gives a named staff member a time (apps/server/src/modules/bookings/bookings.controller.ts:207; the form will not submit without one, apps/web/src/app/app/bookings/components/booking-form.tsx:245; packages/db/prisma/schema.prisma:3904), but it also needs a service and a contact (packages/db/prisma/schema.prisma:3900), so internal research work needs a stand-in contact. A calendar event holds planned work with no assignee (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). The contact's Tasks page adds a task by title only and marks it done or reopens it (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:84); the route also accepts a due date, priority and assignee, which that page does not send (apps/server/src/modules/crm/crm.controller.ts:1293). Not held: work given to a member with a deadline, linked to a project; Projects is deferred (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "Work given to a member with a deadline: L012 draft FU-ATLAS-WORK-ASSIGNMENT; Projects returns in V1.2 (D-152, D-178); referenced, not drafted."
+  },
+  {
+   "duty": "L-21867",
+   "status": "missing",
+   "product": "Judging the harm that misuse could cause is a judgement, and the task names no written report. Around it only: the generator lists a Risk Assessment Report (apps/server/src/modules/documents/document-taxonomy.ts:281), described as being about business risks.",
+   "followUp": "Not drafted: the act is not proposed (rating rule). A register of risks scored by likelihood and impact: L183 draft FU-ATLAS-BUSINESS-RISK-REGISTER, drafted for the business's own risks; referenced."
+  },
+  {
+   "duty": "L-21749",
+   "status": "missing",
+   "product": "Designing and running attacks on a model is technical testing on a system KEYFLOW does not hold or connect to. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model. A search of apps and packages (.ts, .tsx, .prisma, tests left out) finds no line with 'jailbreak' or 'rubric'.",
+   "followUp": "Referenced: the client's written permission to test, with scope and window, is L418's amendment of L001 draft FU-ATLAS-SERVICE-CONSENT. The testing is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-8966",
+   "status": "missing",
+   "product": "Designing and testing experiments is research method. The Business Genome page can propose a 'Controlled experiment' (apps/web/src/app/app/profile/components/business-genome/recommendation-bridge-modal.tsx:44), which is about running the business, not about a model, so it does not count.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-21837",
+   "status": "missing",
+   "product": "Testing, validating and reworking a model is done in the researcher's own code and compute. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model.",
+   "followUp": "Not drafted: the act is not proposed (rating rule)."
+  },
+  {
+   "duty": "L-20192",
+   "status": "partial",
+   "product": "The written half is kept in part: the text can be drafted with the document generator (door: Settings > Business profile > Outputs, apps/web/src/lib/nav-config.ts:282, apps/web/src/app/app/profile/page.tsx:74, apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72, operations write by apps/server/src/modules/documents/documents.controller.ts:21), which always calls an AI model (apps/server/src/modules/documents/documents.service.ts:237); a section can be typed over by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:485), and the document can be marked Draft, In Review, Approved or Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), an approval keeping who and when (apps/server/src/modules/documents/documents.service.ts:524). No document type is a research report or technical manual by name; the nearest are the Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) and the Risk Assessment Report (apps/server/src/modules/documents/document-taxonomy.ts:281). It is the business's own document with no client or project field (packages/db/prisma/schema.prisma:7063); the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822). Not held: the peer-reviewed paper itself, its authors, submission and review, and charts or tables from the experiments; a search of apps/web/src and the Prisma schema for 'peer review', 'research paper' and 'preprint' finds nothing",
+   "followUp": "Referenced, not drafted: an issued deliverable with revisions and a named checker, L036 draft FU-ATLAS-DELIVERABLE-REVISION; files kept against the client, L011 draft FU-ATLAS-RECORD-FILING; a document written without AI, L247 draft FU-ATLAS-DOCUMENT-WITHOUT-AI (named as the certified dossiers name them; not opened here)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Lead researcher (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "task 14628: clients and partners with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Lead researcher (owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "task 14624: calendar events and bookings (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Lead researcher (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "task 20192: the document generator (apps/server/src/modules/documents/documents.controller.ts:21) and deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Lead researcher (owner)",
+   "module": "settings",
+   "access": "read",
+   "why": "the generator's door is under Settings (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Lead researcher (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes and invoices for projects (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Lead researcher (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "computing time and tools bought (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Researcher",
+   "module": "bookings",
+   "access": "write",
+   "why": "own schedule; the Staff default gives it (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Researcher",
+   "module": "crm",
+   "access": "read",
+   "why": "the Staff default gives it (apps/server/src/core/authority/module-vocabulary.ts:133)"
+  },
+  {
+   "role": "Researcher",
+   "module": "operations",
+   "access": "read",
+   "why": "reads documents; drafting needs write, which the Staff default does not give (apps/server/src/core/authority/module-vocabulary.ts:133) and the owner can grant (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Researcher",
+   "module": "ai",
+   "access": "none",
+   "why": "the Staff default denies it (apps/server/src/core/authority/module-vocabulary.ts:114); no duty here needs KEY"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles are author judgement. Attack findings should not be kept in contact notes that other staff can read (author judgement).",
+ "approvals": [
+  {
+   "decision": "Publish or release a finding",
+   "approverRole": "Lead researcher, with the client where the contract says so",
+   "moneyLimit": null,
+   "product": "a document can be marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524); the client's agreement is not recorded"
+  },
+  {
+   "decision": "Start attacking a client's model",
+   "approverRole": "The client, in writing, then the lead researcher",
+   "moneyLimit": null,
+   "product": "none for the client's permission; a General request can be filed and decided inside the business at operations write (apps/server/src/modules/approvals/approval-request.service.ts:34; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Buy computing time or tools",
+   "approverRole": "Lead researcher (owner)",
+   "moneyLimit": null,
+   "product": "a Purchase Order request (apps/server/src/modules/approvals/approval-request.service.ts:27) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. No event about a model, an experiment or a finding was seen in the files read; events raised by bookings and documents were not traced for this dossier.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of AI safety researchers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (14624, L-20192); 10 missing (14623, 14626, 14629, 14625, 14635, 14628, L-21867, L-21749, L-8966, L-21837). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; researching, designing, testing, analysing, judging, advising, meeting and supervising are missing. The 7 anchored rows have the same status as in the certified 15-1221.00 (L224r2). One reason differs: that dossier says the contact's Tasks tab takes a due date and priority; on this commit the Tasks page sends a title only, so row 14624 rests on the booking and calendar event. The label-specific rows have the same status as their certified sources: L-21867 as 17-2111.00 (L450), L-21749 as 15-1299.04 (L418r2), L-8966 and L-20192 as 15-2041.00 (L468), L-21837 as 15-2051.00 (L481). No new follow-up is drafted for this title.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:52:42Z",
+  "note": "time this file was built; one product survey served both G026 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

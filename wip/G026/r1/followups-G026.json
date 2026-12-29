@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G026",
+ "rows": [
+  {
+   "id": "FU-ATLAS-SCORED-EVALUATION-RUN",
+   "title": "Amendment of L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG, point (2): let a test run hold a score as well as passed, failed or blocked. For each run: the model or product version and its settings, the test set version, a score or grade per case, one or more graders per case with whether they agree, and the total set beside an earlier run. The draft's test runs hold pass, fail or blocked only. On this commit no v1 page holds a test run or a grade: a search of apps/web/src and packages/db/prisma/schema.prisma for 'evaluation run', 'eval score' and 'grader' finds nothing; a contact note (apps/server/src/modules/crm/crm.controller.ts:1056) and a document (packages/db/prisma/schema.prisma:7063) hold free text only",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "Workforce Atlas lean batch G026 (LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G026; draft only, not in WORK-LEDGER; PW-DISC-472de1493fc9f9ed (AI evaluation specialist) rows 14642, 14648, 14660, 14664, L-21827",
+   "note": "Amends, does not replace. The owner question of the L230 draft comes first: whether KEYFLOW holds test records at all or only a reference to the client's own tool. P3: outside the D-263 launch focus. The L230 draft row was read from Drive (LEAN-L230-followups.json); other batches' drafts were searched by text only, not read one by one.",
+   "amendsDrafts": [
+    "FU-ATLAS-SOFTWARE-DEFECT-LOG"
+   ],
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
