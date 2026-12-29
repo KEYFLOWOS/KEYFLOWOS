@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G057",
+ "rows": [
+  {
+   "id": "FU-ATLAS-REORDER-LEVEL-FORM",
+   "title": "The Inventory page shows and filters by a reorder level (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158) but its add-stock step sends only product, location and quantity (apps/web/src/app/app/inventory/page.tsx:163), so a business can set the level only by importing a spreadsheet (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:281; apps/server/src/modules/marketplace/delegates/marketplace-inventory-excel.delegate.ts:460)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "G057 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G057 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-78e46446099219c9 (Materials recovery facility supervisor) row L-8463 and PW-DISC-7775ffb38c19627b (Offshore installation manager) row 34",
+   "note": "let the user type or change the reorder level (and cost per unit) when adding stock and on an existing stock row. Found by reading the code, not by running it. A search for reorder in WORK-LEDGER.json, PROGRAMME-PLAN-001.json, the follow-up files in the atlas repository and the other batches' drafts found no row for it; drafts kept only on Drive were not searched",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

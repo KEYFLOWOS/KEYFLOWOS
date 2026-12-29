@@ -1,0 +1,655 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G057r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G057",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-78e46446099219c9",
+ "title": "Materials recovery facility supervisor",
+ "globalLabel": {
+  "id": "PW-DISC-78e46446099219c9",
+  "title": "Materials recovery facility supervisor",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2784 (canonicalCandidate 11-3051.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-3051.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "59.5",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1321"
+ },
+ "derivedFrom": "New dossier. Anchor baseline: certified 11-3051.00 (LEAN-11-3051.00-L083c5.json, ledgers/CL-LEAN-20261222-A569-r1.json). Label rows were compared by script with the newest certified lean dossiers of their own codes: 51-1011.00 (L304, CL-LEAN-20261218-A355-r1) and 53-1042.01 (L225c1, CL-LEAN-20261217-A307-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:18, occupation_data.csv:944, occupation_data.csv:828. The 21 tasks of 11-3051.00 are task_statements.csv:334-354. O*NET lists no title with the words recovery facility. Near titles: \"Recycling Supervisor\" (53-1042.01, job_titles.csv:50057), \"Recycle Supervisor\" (53-1042.01, job_titles.csv:50047), \"Recycling Crew Supervisor\" (53-1042.01, job_titles.csv:50050), \"Recycling Operations Manager\" (53-1042.01, job_titles.csv:50052), \"Solid Waste Division Supervisor\" (53-1042.01, job_titles.csv:50062), \"Recycling Center Operator\" (53-1042.01, job_titles.csv:50048), \"Recycling Manager\" (53-1042.00, job_titles.csv:50016), \"Recyclable Materials Sorter\" (53-7062.04, job_titles.csv:52503). 53-1047.00 is not in these O*NET files.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on offshore installation manager and on materials recovery facility) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the shift or floor supervisor of a plant that takes in mixed recyclables, sorts them on a line by hand and machine, bales each material and sends it to buyers. They place and lead the crew, keep the line running, watch how clean the bales are, count material in and out, and keep people safe near belts, balers and loaders. Setting: a small or medium recycler in Trinidad and Tobago (author judgement). Level: this is first-line supervision, below the anchor, which is a production manager. FOR THE QUEUE OWNER: O*NET lists Recycling Supervisor and Recycle Supervisor under 53-1042.01 Recycling Coordinators, which is already certified, so this label may be an alias of that code. The queue's anchor is kept here, and 7 of the 12 label duties come from 53-1042.01. What that code lacks for a sorting plant is roster, attendance, floor safety, crew complaints and requisitions (from 51-1011.00) and checking material quality (the anchor's task 39). Nearest labels in the queue: Recycling plant operator (PW-DISC-c1828087d6635a2e, ingest IG209, 53-7062.04) runs the machines and Recycling sorter (PW-DISC-2b4156a9dc79bcf2, IG092) works the line; this person leads both. Waste transfer station operator (PW-DISC-895d9e40df0143e2, 53-7081.00) handles waste passing through and does not sort for sale. Fit with KEYFLOW: v1 launches for a Trinidad and Tobago service business (docs/reconstruction/BUILD-MAP-001.md:1270), so a recycler is outside the launch audience, but its stock, invoices, bills and calendar work the same way.",
+ "coreDuties": [
+  {
+   "id": "39",
+   "duty": "Set and monitor product standards, examining samples of raw products or directing testing during processing, to ensure finished products are of prescribed quality.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:334",
+    "task_ratings.csv:2637"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "32",
+   "duty": "Direct or coordinate production, processing, distribution, or marketing activities of industrial organizations.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:335",
+    "task_ratings.csv:2646"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "35",
+   "duty": "Review operations and confer with technical or administrative staff to resolve production or processing problems.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:337",
+    "task_ratings.csv:2664"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "38",
+   "duty": "Prepare and maintain production reports or personnel records.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:340",
+    "task_ratings.csv:2691"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "43",
+   "duty": "Coordinate or recommend procedures for facility or equipment maintenance or modification, including the replacement of machines.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:344",
+    "task_ratings.csv:2727"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21334",
+   "duty": "Implement operational and emergency procedures.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:349"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21335",
+   "duty": "Maintain records to demonstrate compliance with safety and environmental laws, regulations, or policies.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:350"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "L-8454",
+   "duty": "Plan and establish work schedules, assignments, and production sequences to meet production goals.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:15790",
+    "task_ratings.csv:138699"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-1011.00 First-Line Supervisors of Production and Operating Workers, task 8454, statement copied exactly (task_statements.csv:15790; importance and type are that occupation's). For this title: placing sorters, loader drivers and baler operators on the line for each shift. The anchor's task 34 is the manager's decision on staffing; this is the supervisor's roster"
+  },
+  {
+   "id": "L-20155",
+   "duty": "Keep records of employees' attendance and hours worked.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:15787",
+    "task_ratings.csv:138672"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-1011.00 First-Line Supervisors of Production and Operating Workers, task 20155, statement copied exactly (task_statements.csv:15787; importance and type are that occupation's). For this title: marking who came and the hours worked on each shift. The anchor keeps personnel records in general"
+  },
+  {
+   "id": "L-17889",
+   "duty": "Supervise recycling technicians, community service workers, or other recycling operations employees or volunteers.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:17958",
+    "task_ratings.csv:158058"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17889, statement copied exactly (task_statements.csv:17958; importance and type are that occupation's). For this title: being on the floor with the crew on the sorting line and in the yard. This is the centre of the job and the reason the title sits below a production manager"
+  },
+  {
+   "id": "L-17909",
+   "duty": "Provide training to recycling technicians or community service workers on topics such as safety, solid waste processing, or general recycling operations.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:17960",
+    "task_ratings.csv:158076"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17909, statement copied exactly (task_statements.csv:17960; importance and type are that occupation's). For this title: showing new workers how to sort, stay clear of moving belts and deal with needles, batteries and gas bottles"
+  },
+  {
+   "id": "L-8450",
+   "duty": "Enforce safety and sanitation regulations.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:15786",
+    "task_ratings.csv:138663"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-1011.00 First-Line Supervisors of Production and Operating Workers, task 8450, statement copied exactly (task_statements.csv:15786; importance and type are that occupation's). For this title: making sure gloves, guards, lockouts and housekeeping rules are kept during the shift"
+  },
+  {
+   "id": "L-8458",
+   "duty": "Confer with management or subordinates to resolve worker problems, complaints, or grievances.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:15797",
+    "task_ratings.csv:138762"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-1011.00 First-Line Supervisors of Production and Operating Workers, task 8458, statement copied exactly (task_statements.csv:15797; importance and type are that occupation's). For this title: dealing with complaints and disputes in the crew, and taking to the manager what cannot be settled on the floor"
+  },
+  {
+   "id": "L-17907",
+   "duty": "Maintain logs of recycling materials received or shipped to processing companies.",
+   "taskType": "Core",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:17957",
+    "task_ratings.csv:158049"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17907, statement copied exactly (task_statements.csv:17957; importance and type are that occupation's). For this title: counting loads in and bales out by material. The anchor names no log of material received"
+  },
+  {
+   "id": "L-17904",
+   "duty": "Schedule movement of recycling materials into and out of storage areas.",
+   "taskType": "Supplemental",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:17970",
+    "task_ratings.csv:158166"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17904, statement copied exactly (task_statements.csv:17970; importance and type are that occupation's). For this title: moving mixed material from the tipping floor to the line, and bales to the yard, before either fills up"
+  },
+  {
+   "id": "L-17892",
+   "duty": "Coordinate shipments of recycling materials with shipping brokers or processing companies.",
+   "taskType": "Supplemental",
+   "importance": 3.77,
+   "rows": [
+    "task_statements.csv:17967",
+    "task_ratings.csv:158139"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17892, statement copied exactly (task_statements.csv:17967; importance and type are that occupation's). For this title: lining up trucks or containers with the buyers of baled material and the haulier of what is left over"
+  },
+  {
+   "id": "L-17908",
+   "duty": "Prepare bills of lading, statements of shipping records, or customer receipts related to recycling or hazardous material services.",
+   "taskType": "Supplemental",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:17964",
+    "task_ratings.csv:158112"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17908, statement copied exactly (task_statements.csv:17964; importance and type are that occupation's). For this title: making out the paper that goes with a load and the receipt for whoever delivered one"
+  },
+  {
+   "id": "L-17906",
+   "duty": "Inspect physical condition of recycling or hazardous waste facility for compliance with safety, quality, and service standards.",
+   "taskType": "Supplemental",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:17965",
+    "task_ratings.csv:158121"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-1042.01 Recycling Coordinators, task 17906, statement copied exactly (task_statements.csv:17965; importance and type are that occupation's). For this title: walking the plant for fire risk, blocked exits, pests, litter and worn guards"
+  },
+  {
+   "id": "L-8463",
+   "duty": "Requisition materials, supplies, equipment parts, or repair services.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:15802",
+    "task_ratings.csv:138807"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-1011.00 First-Line Supervisors of Production and Operating Workers, task 8463, statement copied exactly (task_statements.csv:15802; importance and type are that occupation's). For this title: asking for baling wire, gloves, belts and a repair call when stock or a machine runs down"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 7 of the anchor's 21 tasks. Left out as the manager's or owner's: 33 (budgets), 36 (hiring and discharge), 37 (stock and cost programs), 40 (quality systems), 41 (new products), 45 (supplier prices), 21333 (writing procedures), 21336 (permits) and 21337 (operating cost). Left out as covered by a closer label duty: 34 by L-8454, 21332 by L-17906, 21339 by L-17889 and 21338 by 38. Left out: 44 (quality literature). Label-specific: twelve tasks copied exactly, seven from 53-1042.01 and five from 51-1011.00. Also left out from 53-1042.01: 17901 and 17900 (running sorters, balers and fork lifts), the operators' work, though a supervisor may stand in; and its collection-route, public education, grant and ordinance tasks, which belong to a municipal programme and not to a plant floor.",
+ "tools": [
+  {
+   "category": "Industrial control software",
+   "example": "Industrial production manager and stock control software",
+   "row": "software_skills.csv:1176"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Employee scheduling software",
+   "row": "software_skills.csv:1170"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system CMMS",
+   "row": "software_skills.csv:1164"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:31222"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Operational databases",
+   "row": "software_skills.csv:31227"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:31230"
+  },
+  {
+   "category": "Time accounting software",
+   "example": "Timekeeping software",
+   "row": "software_skills.csv:30080"
+  }
+ ],
+ "toolsNote": "Three software rows O*NET lists for 11-3051.00, three for 53-1042.01 and one for 51-1011.00. O*NET lists no weighbridge software for these codes. Which systems a Trinidad and Tobago recycler uses was not checked. Conveyors, magnets, balers, loaders and scales are equipment, not software.",
+ "records": [
+  {
+   "name": "Load ticket (in)",
+   "fields": [
+    "date and time",
+    "truck and source",
+    "kind of material",
+    "gross, empty and net weight",
+    "condition: accepted, sorted again or refused",
+    "signed by"
+   ],
+   "basis": "tasks 17907, 39; product: a stock adjustment with a note, whole units"
+  },
+  {
+   "name": "Bale stock by material",
+   "fields": [
+    "material and grade",
+    "bales and weight",
+    "bay",
+    "date made",
+    "quality note",
+    "sold to"
+   ],
+   "basis": "tasks 17907, 17904; product: stock products per location with movements"
+  },
+  {
+   "name": "Shift report",
+   "fields": [
+    "date, shift and crew",
+    "tonnes sorted",
+    "bales made by material",
+    "waste left over",
+    "stops with cause and minutes",
+    "injuries or fires"
+   ],
+   "basis": "tasks 38, 32; product: free text in a calendar event"
+  },
+  {
+   "name": "Shift roster and attendance",
+   "fields": [
+    "worker",
+    "place on the line",
+    "start and end",
+    "present, late or absent",
+    "trained for the machine"
+   ],
+   "basis": "tasks 8454, 20155, 17909; product: free text in a calendar event"
+  },
+  {
+   "name": "Outgoing load",
+   "fields": [
+    "buyer",
+    "bales and weight by material",
+    "truck or container and seal",
+    "papers given",
+    "accepted or claim",
+    "invoice number"
+   ],
+   "basis": "tasks 17892, 17908; product: a calendar event and an invoice"
+  },
+  {
+   "name": "Plant check",
+   "fields": [
+    "point checked",
+    "safe or not",
+    "what was done",
+    "machine locked out",
+    "closed by and when"
+   ],
+   "basis": "tasks 17906, 8450, 21335; product: none as a list"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Mark who is present and place the crew on the line",
+   "duty": "L-8454",
+   "decision": {
+    "question": "Are there enough trained people for every place?",
+    "branches": [
+     "yes: start the line",
+     "no: run slower or fewer materials, or call in help"
+    ]
+   }
+  },
+  {
+   "step": "Check guards, exits, fire equipment and the tipping floor",
+   "duty": "L-17906",
+   "decision": {
+    "question": "Is it safe to start?",
+    "branches": [
+     "yes: start",
+     "no: lock out the machine or clear the hazard first"
+    ]
+   }
+  },
+  {
+   "step": "Look at each load that comes in",
+   "duty": "39",
+   "decision": {
+    "question": "Is the load clean enough to sort?",
+    "branches": [
+     "yes: tip it and log it",
+     "partly: set it aside and sort it by hand",
+     "no: refuse it or send it for disposal"
+    ]
+   }
+  },
+  {
+   "step": "Log what came in, by material",
+   "duty": "L-17907"
+  },
+  {
+   "step": "Lead the line and deal with jams, hazards and slow spots",
+   "duty": "L-17889"
+  },
+  {
+   "step": "Have a jam or fault put right with maintenance",
+   "duty": "35",
+   "decision": {
+    "question": "Can the crew clear it safely with the machine locked out?",
+    "branches": [
+     "yes: clear it and restart",
+     "no: stop the line and call the repair firm"
+    ]
+   }
+  },
+  {
+   "step": "Move bales to the yard and count them",
+   "duty": "L-17904"
+  },
+  {
+   "step": "Line up the truck or container for a full load",
+   "duty": "L-17892"
+  },
+  {
+   "step": "Give the office the bale counts for the papers and invoice",
+   "duty": "L-17908"
+  },
+  {
+   "step": "Write up the shift: hours, tonnes, bales, stops and incidents",
+   "duty": "38"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a sorting plant or its waste needs a permit, which materials may be taken, how batteries and other hazardous items must be handled, what safety, first-aid and fire rules apply on the floor, whether baled material needs papers for export, and what hours and pay records must be kept were not checked against a primary source. Nothing is stated, and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "39",
+   "status": "missing",
+   "product": "looking at incoming loads and at bales for food waste, wrong plastics or wet paper is inspecting and judging. Around it only: a bale that must be scrapped can be taken out of stock with the reason Damaged/Expired (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176). Not held: an inspection of a load or bale with the material, the share of wrong material, and the decision to accept, sort again or refuse",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER with its L083 quality amendment; L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "32",
+   "status": "partial",
+   "product": "the coordinating half only. A shift's run, by material, can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. What was made is a stock count (row L-17907). Not held: a run with its crew, tonnes in, bales out and what was left over. Directing the line is missing (row L-17889)",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "35",
+   "status": "missing",
+   "product": "working out with maintenance, the manager or a buyer why the line jams or bales are refused is conferring and judging. Around it only: a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) can keep what was agreed with an outside firm. Not held: a problem with its cause, action and closing date",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER with its L083 non-conformance amendment; L003 draft FU-ATLAS-INCIDENT. Referenced."
+  },
+  {
+   "duty": "38",
+   "status": "partial",
+   "product": "two parts of the record. Bales made are stock movements with a quantity, reason and note at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:613), and downtime and tonnes can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). A worker can be a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), with weekly bookable hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280); the Free plan allows one and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). Not held: a shift report with tonnes in, bales out, leftover waste and downtime that adds up by week",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER (production report); L004 draft FU-ATLAS-STAFF-FILE. Referenced."
+  },
+  {
+   "duty": "43",
+   "status": "partial",
+   "product": "the date and the request. A planned belt, baler or loader service can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. The repair firm can be asked through a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). The machine can be an Equipment entry with one expiry date in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117), which the manager adds at content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19). Not held: faults, downtime, repairs done, or a machine marked out of use. Recommending a replacement is a judgement",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; G013 draft FU-ATLAS-EQUIPMENT-MAINT-LOG; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "21334",
+   "status": "missing",
+   "product": "carrying out the operating and emergency steps, for instance when a battery starts a fire in the pile or someone is caught in a belt, is directing people at the work. The certified anchor lists this task without rating it. Around it only: the manager can have a Standard Operating Procedure drafted (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72)",
+   "followUp": "L236 draft FU-ATLAS-EMERGENCY-PLAN; L004 draft FU-ATLAS-STAFF-FILE with its L012 policy-acknowledgement amendment. Referenced."
+  },
+  {
+   "duty": "21335",
+   "status": "partial",
+   "product": "a dated note and a document. What was checked on a shift can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). The manager can have an Incident Report Template or a Health & Safety Policy drafted, filled in and kept with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:282; apps/server/src/modules/documents/document-taxonomy.ts:310). Not held: injuries, fires, checks and waste sent away as records that can be listed and proved. Which records are required locally is UNVERIFIED",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L083 draft FU-ATLAS-WASTE-LOAD-DISPOSAL; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "L-8454",
+   "status": "partial",
+   "product": "a roster kept as text. A shift can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. Names and line places are typed in. A booking does more: it names one staff member and refuses a second booking for that person at the same time (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:472; apps/server/src/modules/bookings/bookings.service.ts:1388). The form needs a service, so a service called Shift has to be made first (apps/web/src/app/app/bookings/components/booking-form.tsx:245), and each worker's shift is one booking, 25 a month on the Free plan (apps/server/src/modules/subscriptions/plans.ts:346). Not held: a rota with each worker's station and shift. Planning the order of work is missing",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo); L046 draft FU-ATLAS-PRODUCTION-ORDER. Referenced."
+  },
+  {
+   "duty": "L-20155",
+   "status": "partial",
+   "product": "free text. Who came, who was late and the hours worked can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. Not held: attendance per worker and day that adds up for pay. Time tracking and Payroll are hidden (packages/shared/src/v1-modules.ts:235; packages/shared/src/v1-modules.ts:256)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L007 time-card and L019 attendance amendments; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "L-17889",
+   "status": "missing",
+   "product": "supervising sorters, drivers and baler operators is done on the floor. Around it only: a worker can be a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661). Not held: what each person was given to do and how it went. The certified 53-1042.01 rates it the same way",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; L004 draft FU-ATLAS-STAFF-FILE. Referenced."
+  },
+  {
+   "duty": "L-17909",
+   "status": "missing",
+   "product": "showing people how to work is training. Around it only: a session can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: who was trained on which machine, by whom, and when it must be repeated",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L020 credential amendment; planned S3-E6-CREDENTIAL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6587, todo). Referenced."
+  },
+  {
+   "duty": "L-8450",
+   "status": "missing",
+   "product": "making people keep the safety and hygiene rules is directing and checking. Writing the rules is rated in row 21335 and not here. Not held: a breach with what was done about it",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L003 draft FU-ATLAS-INCIDENT; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). Referenced."
+  },
+  {
+   "duty": "L-8458",
+   "status": "missing",
+   "product": "settling a worker's complaint is a private talk and a judgement. Around it only: a meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277); a complaint should not be typed into an event the team can see. Not held: a confidential note on a staff member",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L012 amendment (a problem and agreed fix per worker); referenced."
+  },
+  {
+   "duty": "L-17907",
+   "status": "partial",
+   "product": "a count of what came in and went out. Each material can be a stock product with a quantity per location (apps/web/src/lib/nav-config.ts:223; apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/web/src/app/app/inventory/page.tsx:162; packages/db/prisma/schema.prisma:5900), raised or lowered by an adjustment with a reason and note at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649), and every change stays in the movement list (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Quantities are whole numbers, so bales or whole kilograms. Not held: a weighed ticket per load with truck, source, gross, empty and net weight, and what each buyer paid by grade. A search of the web app, server, schema and shared code for recycling, bale, baler, weighbridge, scale ticket, tonnage, conveyor and materials recovery finds nothing",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 scale-ticket and L225 grade-balance amendments; L004 draft FU-ATLAS-RECIPE-STOCK (fractions). Referenced."
+  },
+  {
+   "duty": "L-17904",
+   "status": "partial",
+   "product": "the move and its result. The tipping floor, line and bale yard can be separate locations, and moving stock between two is a transfer at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198) kept in the movement list (apps/server/src/modules/marketplace/marketplace.controller.ts:613). The Free plan allows one location and the next plan three (apps/server/src/modules/subscriptions/plans.ts:364; apps/server/src/modules/subscriptions/plans.ts:412), so a transfer needs a paid plan. The planned time can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: the move as a planned task with a quantity, and a warning that a bay is nearly full",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK; L040 draft FU-ATLAS-PRODUCE-INTAKE with its L225 amendment. Referenced."
+  },
+  {
+   "duty": "L-17892",
+   "status": "partial",
+   "product": "the schedule of loads. A pick-up can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. The buyer or haulier is a contact, followed up by a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a shipment with its bales, container, carrier, promised date and the buyer's acceptance. Agreeing it with them is a talk by phone",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L214 amendment; L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 amendment. Referenced."
+  },
+  {
+   "duty": "L-17908",
+   "status": "partial",
+   "product": "the invoice and the receipt. The office raises an invoice for the bales sold at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/lib/nav-config.ts:221) and can send the receipt again after payment (apps/server/src/modules/commerce/commerce.controller.ts:1862; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:618); the supervisor gives the counts and can read the invoice, not write it. Not held: a bill of lading, a delivery note, a weight ticket, or a receipt for someone who drops off material without a sale",
+   "followUp": "L006 draft FU-ATLAS-ORDER-DELIVERY with its L214 amendment (papers for the haul); L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 scale-ticket amendment. Referenced."
+  },
+  {
+   "duty": "L-17906",
+   "status": "missing",
+   "product": "walking the plant to look at its condition is inspecting. Around it only: findings can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: a round with fixed points, findings, a photo, an owner and a closing date",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). Referenced."
+  },
+  {
+   "duty": "L-8463",
+   "status": "partial",
+   "product": "knowing what is short and recording what was bought. Wire, gloves and spare belts can be stock with a reorder level, and the stock list can be filtered to what is at or below it (packages/db/prisma/schema.prisma:5902; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158); the reorder level itself comes in only with a spreadsheet import (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:281; apps/server/src/modules/marketplace/delegates/marketplace-inventory-excel.delegate.ts:460), because the page's own add-stock step asks for a quantity and no level (apps/web/src/app/app/inventory/page.tsx:163). The purchase or repair is an expense or a supplier bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). A Purchase Order request can also be filed on the Approvals page (apps/web/src/app/app/approvals/page.tsx:415), but that page needs operations access (apps/web/src/lib/nav-config.ts:339) and asks for the approver's user ID to be typed (apps/web/src/app/app/approvals/page.tsx:423), so it is left to the manager. Not held: a purchase order with items sent to a supplier (Procurement is hidden, packages/shared/src/v1-modules.ts:661), or a repair request with the machine named",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L004 repair-request amendment; L001 draft FU-ATLAS-BILL-PAY-APPROVAL. Referenced. New draft FU-ATLAS-REORDER-LEVEL-FORM (followups-G057.json)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "loads in, bales, transfers and scrap (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636); it also opens the products and settings of the store"
+  },
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "shifts, attendance text, services and pick-ups in the calendar, and staff members (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:542)"
+  },
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "notes and dated tasks on buyers, hauliers and repair firms (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives read only here (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplies and repairs (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30); the same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page sits in the Sales area (apps/web/src/lib/nav-config.ts:223); reads the invoice for a load"
+  },
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "operations",
+   "access": "none",
+   "why": "documents and approval decisions stay with the manager (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Materials recovery facility supervisor (member)",
+   "module": "content",
+   "access": "none",
+   "why": "the manager adds machines to the Asset Registry (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Owner or plant manager",
+   "module": "operations",
+   "access": "write",
+   "why": "procedures, incident reports and approval decisions (apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Owner or plant manager",
+   "module": "content",
+   "access": "write",
+   "why": "machines in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Office or bookkeeper",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoices and receipts for bales sold (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1862)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row except L-17908 can be done in part with the supervisor's own access; L-17908 names the office. Rows 43, 21335 and L-8463 also name what the manager adds. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Refuse or send away a dirty load",
+   "approverRole": "Supervisor; the manager when a contract customer is affected",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Stop the line for safety",
+   "approverRole": "Supervisor, at once",
+   "moneyLimit": null,
+   "product": "none, and none is needed"
+  },
+  {
+   "decision": "Buy supplies or call a repair firm",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "expenses write saves the bill without approval (apps/server/src/modules/expenses/bills.controller.ts:30); a Purchase Order request can be filed separately (apps/web/src/app/app/approvals/page.tsx:415)"
+  },
+  {
+   "decision": "Write off bales that cannot be sold",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "storefront write only (apps/server/src/modules/marketplace/marketplace.controller.ts:623); no approval is asked"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: stock, calendar events and expenses are shared with other roles. A search of the web app, server, schema and shared code for recycling, bale, baler, weighbridge, scale ticket, tonnage, conveyor and materials recovery finds nothing, so no event for a load, a bale or a line stop exists.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, certificate or safety training for this job, for loader or baler operators, or for the plant in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 11 partial (32, 38, 43, 21335, L-8454, L-20155, L-17907, L-17904, L-17892, L-17908, L-8463); 8 missing (39, 35, 21334, L-17889, L-17909, L-8450, L-8458, L-17906). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The six anchor rows that the certified 11-3051.00 rates have the same status here. Row 21334 is listed there without a rating; it is directing and is missing here. All twelve label rows have the status of their own certified dossiers. For the reviewer's eye: L-20155 and L-8454 are partial on free text in a calendar event, as certified (L-8454 also on bookings); a stricter reader could call them missing. One fact differs from the certified 51-1011.00 text and not from its rating: the booking page does not require a customer. L-17908 rests on work the office does, because the supervisor holds read only on revenue; the row says so. L-17904 needs a paid plan for a second location. One new follow-up is drafted, FU-ATLAS-REORDER-LEVEL-FORM; the other gaps are held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:15:02Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

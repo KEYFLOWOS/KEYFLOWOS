@@ -1,0 +1,665 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G057r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G057",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7775ffb38c19627b",
+ "title": "Offshore installation manager",
+ "globalLabel": {
+  "id": "PW-DISC-7775ffb38c19627b",
+  "title": "Offshore installation manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2673 (canonicalCandidate 11-3051.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-3051.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "59.5",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1309"
+ },
+ "derivedFrom": "New dossier. Anchor baseline: certified 11-3051.00 (LEAN-11-3051.00-L083c5.json, ledgers/CL-LEAN-20261222-A569-r1.json). Label rows were compared by script with the newest certified lean dossiers of their own codes: 11-9161.00 (L236c2, CL-LEAN-20261217-A310-r1), 53-5021.00 (L220c2, CL-LEAN-20261218-A313-r1), 11-3051.03 (L207c1, CL-LEAN-20261217-A292-r1) and 51-8011.00 (L503, CL-LEAN-20261221-A550-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:18. The 21 tasks of 11-3051.00 are task_statements.csv:334-354. O*NET lists no title spelled Offshore Installation Manager, Offshore Manager or Platform Manager. Near titles: \"Production Superintendent\" (11-3051.00, job_titles.csv:645), \"Drilling and Production Superintendent\" (11-1021.00, job_titles.csv:119), \"Oil Well Drilling Manager\" (11-9199.00, job_titles.csv:1990), \"Offshore Wind Operations Manager\" (11-9199.09, job_titles.csv:2136), \"Rig Superintendent\" (47-1011.00, job_titles.csv:28180), \"Rig Manager\" (49-1011.00, job_titles.csv:31231), \"Barge Master\" (53-5021.00, job_titles.csv:51008), \"Offshore Production Worker\" (51-8093.00, job_titles.csv:42252). No task statement names a safety case, a muster or a permit to work.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on offshore installation manager and on materials recovery facility) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person in charge on board a fixed or floating oil or gas installation. They have overall command of everyone on it, whichever company employs them; they keep the operation inside its safety limits, control hazardous work, and lead the response when something goes wrong. The title is real in Trinidad and Tobago because oil and gas are produced offshore there (given in the batch brief, not checked here). Which legal duties, appointment or certificate go with the title is UNVERIFIED. It differs from the anchor, a production manager on a factory floor, in command of a place where people live and work, emergency response, drills, persons on board and control of permits. Not this job: the drilling supervisor who runs the well, the marine master of a drilling vessel, or the operations manager ashore. Nearest labels in the queue: Rig clerk (PW-DISC-d4f2b2bc46bff194, ingest IG254), who prepares the daily reports and people lists, Offshore medic (PW-DISC-bd8c655d032e5f92, IG198) and Offshore catering steward (PW-DISC-d8b357c74d8124a0, IG262); none is the same job. Fit with KEYFLOW is weak: v1 launches for a Trinidad and Tobago service business (docs/reconstruction/BUILD-MAP-001.md:1270), and an offshore operator uses its own control, permit and personnel systems. The rows are rated for what a v1 user could keep at all, for example a small contractor; no row says KEYFLOW is suited to run an installation or is safe to use in an emergency.",
+ "coreDuties": [
+  {
+   "id": "32",
+   "duty": "Direct or coordinate production, processing, distribution, or marketing activities of industrial organizations.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:335",
+    "task_ratings.csv:2646"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "34",
+   "duty": "Review processing schedules or production orders to make decisions concerning inventory requirements, staffing requirements, work procedures, or duty assignments, considering budgetary limitations and time constraints.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:336",
+    "task_ratings.csv:2655"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "35",
+   "duty": "Review operations and confer with technical or administrative staff to resolve production or processing problems.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:337",
+    "task_ratings.csv:2664"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "36",
+   "duty": "Hire, train, evaluate, or discharge staff or resolve personnel grievances.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:338",
+    "task_ratings.csv:2673"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "38",
+   "duty": "Prepare and maintain production reports or personnel records.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:340",
+    "task_ratings.csv:2691"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "43",
+   "duty": "Coordinate or recommend procedures for facility or equipment maintenance or modification, including the replacement of machines.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:344",
+    "task_ratings.csv:2727"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21332",
+   "duty": "Conduct site audits to ensure adherence to safety and environmental regulations.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:347"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21333",
+   "duty": "Develop or enforce procedures for normal operation of manufacturing systems.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:348"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21334",
+   "duty": "Implement operational and emergency procedures.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:349"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21335",
+   "duty": "Maintain records to demonstrate compliance with safety and environmental laws, regulations, or policies.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:350"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "21336",
+   "duty": "Monitor permit requirements for updates.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:351"
+   ],
+   "anchor": "11-3051.00"
+  },
+  {
+   "id": "L-7257",
+   "duty": "Coordinate disaster response or crisis management activities, such as ordering evacuations, opening public shelters, and implementing special needs plans and programs.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:989",
+    "task_ratings.csv:8334"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9161.00 Emergency Management Directors, task 7257, statement copied exactly (task_statements.csv:989; importance and type are that occupation's). For this title: taking command in a fire, gas release, collision, storm or loss of well control, and deciding whether people muster, stay or leave the installation. The O*NET task is a public emergency director's and names public shelters, which do not apply; on an installation the order covers only the people on board"
+  },
+  {
+   "id": "L-7254",
+   "duty": "Prepare plans that outline operating procedures to be used in response to disasters or emergencies, such as hurricanes, nuclear accidents, and terrorist attacks, and in recovery from these events.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:992",
+    "task_ratings.csv:8361"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9161.00 Emergency Management Directors, task 7254, statement copied exactly (task_statements.csv:992; importance and type are that occupation's). For this title: settling with the operator ashore how the installation will respond to each kind of emergency, and keeping that plan right for the crew and work now on board. The O*NET task names other kinds of emergency"
+  },
+  {
+   "id": "L-23831",
+   "duty": "Conduct safety drills such as man overboard or fire drills.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:18426"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5021.00 Captains, Mates, and Pilots of Water Vessels, task 23831, statement copied exactly (task_statements.csv:18426; importance and type are that occupation's). For this title: holding muster, fire and abandonment drills with everyone on board. The statement is a ship's captain's; no task of the anchor names a drill"
+  },
+  {
+   "id": "L-7262",
+   "duty": "Inspect facilities and equipment, such as emergency management centers and communications equipment, to determine their operational and functional capabilities in emergency situations.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:997",
+    "task_ratings.csv:8406"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9161.00 Emergency Management Directors, task 7262, statement copied exactly (task_statements.csv:997; importance and type are that occupation's). For this title: checking that alarms, radios, firewater, lifeboats and the control room are ready for use. The O*NET task names emergency management centres"
+  },
+  {
+   "id": "L-7260",
+   "duty": "Prepare emergency situation status reports that describe response and recovery efforts, needs, and preliminary damage assessments.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:990",
+    "task_ratings.csv:8343"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9161.00 Emergency Management Directors, task 7260, statement copied exactly (task_statements.csv:990; importance and type are that occupation's). For this title: reporting to the shore while an emergency goes on: what happened, who is safe, what is needed"
+  },
+  {
+   "id": "L-15455",
+   "duty": "Shut down and restart biofuels plant or equipment in emergency situations or for equipment maintenance, repairs, or replacements.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:407",
+    "task_ratings.csv:3222"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3051.03 Biofuels Production Managers, task 15455, statement copied exactly (task_statements.csv:407; importance and type are that occupation's). For this title: ordering production or drilling to stop when it is not safe and agreeing when it may start again. The O*NET statement is about a biofuels plant; the same act is done here with oil, gas and wells"
+  },
+  {
+   "id": "L-20680",
+   "duty": "Develop or implement actions such as lockouts, tagouts, or clearances to allow equipment to be safely repaired.",
+   "taskType": "Core",
+   "importance": 4.78,
+   "rows": [
+    "task_statements.csv:17023",
+    "task_ratings.csv:149787"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8011.00 Nuclear Power Reactor Operators, task 20680, statement copied exactly (task_statements.csv:17023; importance and type are that occupation's). For this title: controlling isolations and permits, so that hot work, vessel entry or repair does not start on live plant. The O*NET statement is a nuclear operator's; its words fit any plant with hazardous energy"
+  },
+  {
+   "id": "L-23819",
+   "duty": "Maintain records of daily activities, personnel reports, ship positions and movements, ports of call, weather and sea conditions, pollution control efforts, or cargo or passenger status.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:18413",
+    "task_ratings.csv:161982"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5021.00 Captains, Mates, and Pilots of Water Vessels, task 23819, statement copied exactly (task_statements.csv:18413; importance and type are that occupation's). For this title: keeping the installation's daily log: who is on board, weather and sea, vessel and helicopter movements, events and discharges. The O*NET statement is a ship's captain's; an installation that stays in one place has no ports of call"
+  },
+  {
+   "id": "L-23829",
+   "duty": "Assign watches or living quarters to crew members.",
+   "taskType": "Supplemental",
+   "importance": 3.54,
+   "rows": [
+    "task_statements.csv:18424",
+    "task_ratings.csv:162081"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5021.00 Captains, Mates, and Pilots of Water Vessels, task 23829, statement copied exactly (task_statements.csv:18424; importance and type are that occupation's). For this title: setting shifts and bunks, because the crew lives on the installation and beds and lifeboat seats limit how many may be on board"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 11 of the anchor's 21 tasks. Left out: 39 (product samples) and 40 (quality systems), done by laboratory and production staff; 41 (new products), 44 (quality literature) and 45 (supplier prices), not this job; 33 (budgets), 37 (stock and cost programs) and 21337 (operating cost), held mainly ashore (author judgement); 21338 (productivity reports), covered by 38; and 21339 (supervising subordinates), covered by 32 and 36. Label-specific: nine tasks copied exactly from four other codes. They cover emergency command, emergency plans, drills, emergency equipment, situation reports, shutdown, isolation and permits, the daily log with persons on board, and shifts and bunks. Several come from settings unlike an installation; each source line says how the wording differs.",
+ "tools": [
+  {
+   "category": "Industrial control software",
+   "example": "Distributed control system DCS",
+   "row": "software_skills.csv:1166"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Supervisory control and data acquisition SCADA software",
+   "row": "software_skills.csv:1203"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system CMMS",
+   "row": "software_skills.csv:1164"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Employee scheduling software",
+   "row": "software_skills.csv:1170"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:1182"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:1184"
+  },
+  {
+   "category": "Project management software",
+   "example": "Emergency Services Integrators ESi WebEOC",
+   "row": "software_skills.csv:2702"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Log book software",
+   "row": "software_skills.csv:31536"
+  }
+ ],
+ "toolsNote": "Six software rows O*NET lists for 11-3051.00, one for 11-9161.00 (emergency log) and one for 53-5021.00 (log book). O*NET lists no permit-to-work or persons-on-board software for these codes. Which systems operators in Trinidad and Tobago use was not checked. Alarms, public address, radios and lifeboats are equipment, not software.",
+ "records": [
+  {
+   "name": "Persons on board list",
+   "fields": [
+    "name and company",
+    "job",
+    "arrived and due to leave",
+    "bunk",
+    "muster point and lifeboat",
+    "safety training valid until"
+   ],
+   "basis": "tasks 23819, 23829; product: free text in a calendar event"
+  },
+  {
+   "name": "Installation daily log",
+   "fields": [
+    "date and time",
+    "event or order",
+    "weather and sea",
+    "vessels and helicopters",
+    "discharges",
+    "entered by"
+   ],
+   "basis": "task 23819; product: free text in a calendar event"
+  },
+  {
+   "name": "Permit to work",
+   "fields": [
+    "job and place",
+    "hazards and controls",
+    "isolations applied and removed",
+    "gas test",
+    "valid from and to",
+    "issued, accepted and closed by"
+   ],
+   "basis": "task 20680; product: none"
+  },
+  {
+   "name": "Drill record",
+   "fields": [
+    "date and scenario",
+    "who took part",
+    "time to full muster",
+    "faults found",
+    "action, owner and date"
+   ],
+   "basis": "task 23831; product: a calendar date only"
+  },
+  {
+   "name": "Emergency log and situation report",
+   "fields": [
+    "time",
+    "what happened",
+    "persons accounted for",
+    "orders given",
+    "help asked for",
+    "sent to"
+   ],
+   "basis": "tasks 7257, 7260; product: a drafted incident report"
+  },
+  {
+   "name": "Safety-case and permit register",
+   "fields": [
+    "document",
+    "what it commits the installation to",
+    "check that shows it is met",
+    "last checked",
+    "valid until",
+    "change needing approval"
+   ],
+   "basis": "tasks 21335, 21336; product: a License entry with an expiry date"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take over command: read the log, the open permits, the people on board and the weather",
+   "duty": "L-23819"
+  },
+  {
+   "step": "Agree the day's plan with the drilling, production, maintenance and marine leads",
+   "duty": "32",
+   "decision": {
+    "question": "Can all the planned jobs run safely at the same time?",
+    "branches": [
+     "yes: confirm the plan",
+     "no: put one off or separate them"
+    ]
+   }
+  },
+  {
+   "step": "Control the permits and isolations for hazardous work",
+   "duty": "L-20680",
+   "decision": {
+    "question": "Is the plant isolated and the area safe for this job?",
+    "branches": [
+     "yes: the permit is given",
+     "no: the job does not start"
+    ]
+   }
+  },
+  {
+   "step": "Walk the installation and look at the work and the safety equipment",
+   "duty": "21332"
+  },
+  {
+   "step": "Check that alarms, radios, firewater and lifeboats are ready",
+   "duty": "L-7262",
+   "decision": {
+    "question": "Is any critical item out of service?",
+    "branches": [
+     "no: carry on",
+     "yes: put another safeguard in place, cut back or stop the work, and tell the shore"
+    ]
+   }
+  },
+  {
+   "step": "Settle shifts and bunks for the next crew change",
+   "duty": "L-23829"
+  },
+  {
+   "step": "Hold a muster or fire drill and note what went wrong",
+   "duty": "L-23831"
+  },
+  {
+   "step": "If an alarm is real, take command",
+   "duty": "L-7257",
+   "decision": {
+    "question": "Can the event be controlled with people staying on board?",
+    "branches": [
+     "yes: muster, respond and keep the shore informed",
+     "no: order people off by the safest way open",
+     "not known yet: muster and make ready to leave"
+    ]
+   }
+  },
+  {
+   "step": "Stop production or drilling and agree when it may restart",
+   "duty": "L-15455"
+  },
+  {
+   "step": "Write the report and close the day",
+   "duty": "L-7260"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an offshore installation must have a named person in command, what powers, duties and certificate that person has, whether a safety case or similar document is required and who accepts it, how often drills are held, how incidents and spills are reported, and which rules apply at sea were not checked against a primary source. Nothing is stated, and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "32",
+   "status": "partial",
+   "product": "the coordinating half only. A planned activity on the installation can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. Not held: one plan that shows drilling, production, maintenance and vessel work together, with who does each and which jobs may not run at the same time, and the output made. Directing the work is missing",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "34",
+   "status": "partial",
+   "product": "the two things the decision is made from. Stores on board can be counted per location with a reorder level, and the stock list can be filtered to what is at or below it (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5902; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158); the reorder level itself comes in only with a spreadsheet import (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:281; apps/server/src/modules/marketplace/delegates/marketplace-inventory-excel.delegate.ts:460), because the page's own add-stock step asks for a quantity and no level (apps/web/src/app/app/inventory/page.tsx:163). The storekeeper or the base keeps the counts at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/web/src/app/app/inventory/page.tsx:162). Each person can be a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), with weekly bookable hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280); the Free plan allows one and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). Not held: a crew change plan, a minimum crew, dated shifts, or a budget (Expense budgets is hidden, packages/shared/src/v1-modules.ts:279). The decision is a judgement",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo); L046 draft FU-ATLAS-PRODUCTION-ORDER. Referenced. New draft FU-ATLAS-REORDER-LEVEL-FORM (followups-G057.json)."
+  },
+  {
+   "duty": "35",
+   "status": "missing",
+   "product": "reviewing the operation and talking a problem through with the drilling, production, maintenance and marine leads is conferring and judging. Around it only: a meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: a problem with its cause, action, owner and closing date",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; L013 draft FU-ATLAS-MEETING-SCHEDULE; planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "36",
+   "status": "partial",
+   "product": "the paper beside it. A person can be a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), with weekly bookable hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280); the Free plan allows one and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). A Job Description Template and a Performance Review Template can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:241; apps/server/src/modules/documents/document-taxonomy.ts:242); they start as general texts and are tied to no staff member. Not held: applicants, training and certificates with expiry dates, evaluations, grievances. Interviewing, training, judging and settling grievances are missing, and hiring usually sits ashore (author judgement)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L020 credential amendment; planned S3-E6-CREDENTIAL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6587, todo). Referenced."
+  },
+  {
+   "duty": "38",
+   "status": "partial",
+   "product": "free text. The day's production and downtime can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. A personnel record is the staff member's name, email and weekly hours (apps/web/src/app/app/bookings/page.tsx:661; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280). Not held: a daily production report with volumes, downtime and cause that adds up over a month",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER (production report); L004 draft FU-ATLAS-STAFF-FILE. Referenced."
+  },
+  {
+   "duty": "43",
+   "status": "partial",
+   "product": "the date of the work. A planned shutdown or service can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. The plant item can be an Equipment entry with an identifier and an expiry date in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117), which the base adds because it needs content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19). A Maintenance Schedule can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:296). Not held: work orders, a service history, or a list of overdue checks on safety equipment. Recommending a change to plant is a judgement",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; G013 draft FU-ATLAS-EQUIPMENT-MAINT-LOG; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "21332",
+   "status": "missing",
+   "product": "walking the installation and checking work against its rules is inspecting. The certified anchor lists this task without rating it. Around it only: findings can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: an audit with questions, findings, owner and closing date",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L059 scored-audit amendment; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). Referenced."
+  },
+  {
+   "duty": "21333",
+   "status": "partial",
+   "product": "writing the procedure down. A Standard Operating Procedure can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:224), and its status can be set there. Not held: who has read which version, and a procedure tied to one plant item. Enforcing it is missing",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L012 policy-acknowledgement amendment; L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "21334",
+   "status": "missing",
+   "product": "putting an operating or emergency procedure into effect is directing people at the work. The certified anchor lists this task without rating it and says a drill or an emergency is physical work. The written text is rated in row 21333",
+   "followUp": "L236 draft FU-ATLAS-EMERGENCY-PLAN; L004 draft FU-ATLAS-STAFF-FILE with its L012 amendment. Referenced."
+  },
+  {
+   "duty": "21335",
+   "status": "partial",
+   "product": "some of the written side. An Incident Report Template, a Health & Safety Policy or a Risk Assessment Report can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:282; apps/server/src/modules/documents/document-taxonomy.ts:310; apps/server/src/modules/documents/document-taxonomy.ts:281) and kept. Safety-case upkeep belongs here: no O*NET statement names a safety case, and whether one is required locally is UNVERIFIED. Not held: a safety case with its hazards, controls and the proof that each control still works, and dated records of checks, incidents and discharges. Evidence is hidden (packages/shared/src/v1-modules.ts:588)",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L011 draft FU-ATLAS-RECORD-FILING; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "21336",
+   "status": "partial",
+   "product": "the end date only. A permit or certificate for the installation can be a License entry with a number and an expiry date in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117), and the panel lists what ends within 30 days or has ended (apps/server/src/modules/business-assets/business-assets.service.ts:156; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:233). The base adds it, because it needs content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19); the manager on board can put the renewal date in the calendar at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450). Not held: the conditions of a permit, reports due under it, or a change in what is required",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L057 licences amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-7257",
+   "status": "missing",
+   "product": "commanding the response and ordering a muster or evacuation is directing people in an emergency, done by alarm, public address and radio. KEYFLOW is not an emergency system and should not be relied on as one. Not held: a muster list, who is accounted for, and a timed log of orders. A search of the web app, server, schema and shared code for muster, persons on board, safety case, permit to work, evacuation, offshore, lifeboat and helideck finds nothing",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT with its L087 amendment (an emergency response as a kind of incident). The commanding is not proposed. Referenced."
+  },
+  {
+   "duty": "L-7254",
+   "status": "missing",
+   "product": "deciding the emergencies, the responses and who does what is planning. Around it only: the text can be drafted as a Business Continuity Plan or a Health & Safety Policy (apps/server/src/modules/documents/document-taxonomy.ts:226; apps/server/src/modules/documents/document-taxonomy.ts:310; apps/server/src/modules/documents/documents.controller.ts:72), which start as general texts and know nothing of the installation. Row 21333 is partial for writing a procedure; this task is the planning itself, and it is missing in the certified 11-9161.00 too",
+   "followUp": "L236 draft FU-ATLAS-EMERGENCY-PLAN; referenced."
+  },
+  {
+   "duty": "L-23831",
+   "status": "missing",
+   "product": "leading a drill is done on deck. Around it only: its date can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: a drill record with the scenario, who took part, the time to full muster, faults found and the next date due",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L087 emergency-drill amendment; L236 draft FU-ATLAS-EMERGENCY-PLAN. Referenced."
+  },
+  {
+   "duty": "L-7262",
+   "status": "missing",
+   "product": "checking alarms, radios, pumps and lifeboats is physical inspection. Around it only: an item can be in the Asset Registry with one expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117). Not held: each check with its result, who made it and the next one due",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L003 draft FU-ATLAS-EQUIPMENT-REGISTER; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). Referenced."
+  },
+  {
+   "duty": "L-7260",
+   "status": "partial",
+   "product": "the written report. An Incident Report Template can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:282), filled in by hand and kept. Drafting calls an AI service (apps/server/src/modules/documents/documents.service.ts:237) and needs a working connection, so it suits the report after the event more than one sent during it. Not held: numbered reports over the life of one emergency, with needs, damage and persons accounted for",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT with its L087 and L236 amendments (emergency response, situation reports); planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "L-15455",
+   "status": "missing",
+   "product": "stopping and restarting plant is done from the control room and at the plant, outside KEYFLOW. Not held: a shutdown with its cause, start, end, isolations and who agreed the restart",
+   "followUp": "L097 draft FU-ATLAS-PERMIT-TO-WORK (isolations); L003 draft FU-ATLAS-INCIDENT. Referenced."
+  },
+  {
+   "duty": "L-20680",
+   "status": "missing",
+   "product": "isolating plant and giving clearance to work is a safety act at the equipment and a judgement by an authorised person. Around it only: a General request can be filed and decided on the Approvals page at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134); it holds no hazards, gas test, isolation points or end time, so it is not a permit and must not be used as one",
+   "followUp": "L097 draft FU-ATLAS-PERMIT-TO-WORK; referenced."
+  },
+  {
+   "duty": "L-23819",
+   "status": "partial",
+   "product": "free text. A day's entry can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. Not held: a log with timed entries that cannot be changed, and a count of persons on board by name, company, arrival and departure, checked against beds and lifeboat seats",
+   "followUp": "L072 draft FU-ATLAS-AIR-CARRIER-SCOPE with its L220 amendment (trip record and log), an owner question on audience; L002 draft FU-ATLAS-SLOT-CAPACITY with its L029 manifest amendment. Referenced."
+  },
+  {
+   "duty": "L-23829",
+   "status": "partial",
+   "product": "a list kept as text. A shift can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times, and with text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. Names and bunks are typed in. A staff member's weekly hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280) say when a person can be booked, not the shift worked. Not held: a rota of weeks on and off, a bunk per person, or a warning when beds run out",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo); L072 draft FU-ATLAS-AIR-CARRIER-SCOPE with its L220 amendment. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Offshore installation manager (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "plans, log text, shifts and drill dates in the calendar, and staff members (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:542)"
+  },
+  {
+   "role": "Offshore installation manager (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "procedures and reports (apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); the same access also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Offshore installation manager (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the way to Business profile, where the documents and the Asset Registry are (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Offshore installation manager (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "reads stores on board (apps/web/src/lib/nav-config.ts:223); row 34"
+  },
+  {
+   "role": "Offshore installation manager (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page sits in the Sales area (apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Offshore installation manager (member)",
+   "module": "content",
+   "access": "none",
+   "why": "the base adds Asset Registry entries (apps/server/src/modules/business-assets/business-assets.controller.ts:19); rows 43 and 21336 also rest on the calendar, which this role can write"
+  },
+  {
+   "role": "Owner or operations manager ashore",
+   "module": "content",
+   "access": "write",
+   "why": "equipment and permits with an expiry date (apps/server/src/modules/business-assets/business-assets.controller.ts:19; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110)"
+  },
+  {
+   "role": "Owner or operations manager ashore",
+   "module": "operations",
+   "access": "write",
+   "why": "decides requests from the installation"
+  },
+  {
+   "role": "Storekeeper or logistics base",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock on board (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff preset gives no settings access and only read on operations, so access is set per member (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). Every partial row can be done in part with the manager's own access; rows 34, 43 and 21336 name what others add. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Stop work, shut down or evacuate",
+   "approverRole": "Offshore installation manager, alone and at once",
+   "moneyLimit": null,
+   "product": "none, and no approval step should stand in the way. The legal basis of this power is UNVERIFIED"
+  },
+  {
+   "decision": "Give a permit for hazardous work",
+   "approverRole": "Offshore installation manager or the person they authorise",
+   "moneyLimit": null,
+   "product": "none; a General request is not a permit"
+  },
+  {
+   "decision": "Restart after an emergency shutdown",
+   "approverRole": "Offshore installation manager with the operations manager ashore",
+   "moneyLimit": null,
+   "product": "none; a General request can be filed and decided at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Take more people on board than the plan allows",
+   "approverRole": "Offshore installation manager; never above beds or lifeboat seats",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; a real installation follows its own written authority and the law, which was not checked.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Calendar events and documents are shared with other roles. A search of the web app, server, schema and shared code for muster, persons on board, safety case, permit to work, evacuation, offshore, lifeboat and helideck finds nothing, so no event for a muster, drill, permit or shutdown exists.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on an appointment, licence, competence certificate or offshore safety training for this job in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 11 partial (32, 34, 36, 38, 43, 21333, 21335, 21336, L-7260, L-23819, L-23829); 9 missing (35, 21332, 21334, L-7257, L-7254, L-23831, L-7262, L-15455, L-20680). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The nine anchor rows that the certified 11-3051.00 rates have the same status here. Rows 21332 and 21334 are listed there without a rating; both are inspecting or directing and are missing here. All nine label rows have the status of their own certified dossiers. For the reviewer's eye: L-23819 and L-23829 are partial on free text in a calendar event, as certified; a stricter reader could call them missing. Row 21333 is partial and L-7254 missing, though both can end in a text: the first names a procedure to be developed, the second the planning of a response, and the two certified dossiers split them the same way. One new follow-up is drafted, FU-ATLAS-REORDER-LEVEL-FORM; the other gaps are held by a draft, plan item or owner question named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:15:01Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -17,6 +17,7 @@
    "G052",
    "G054",
    "G056",
+   "G057",
    "G059",
    "IG214"
   ],
@@ -31,14 +32,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
-    "REVIEW": 7,
-    "AUTHOR": 365
+    "REVIEW": 8,
+    "AUTHOR": 364
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 571,
+  "remainingLabels": 569,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -358,6 +359,38 @@
    "queuePosition": 10
   },
   {
+   "id": "G057-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G057",
+   "ids": [
+    "PW-DISC-7775ffb38c19627b",
+    "PW-DISC-78e46446099219c9"
+   ],
+   "titles": [
+    "Offshore installation manager",
+    "Materials recovery facility supervisor"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G057-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    56,
+    "G057-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 11
+  },
+  {
    "id": "G059-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -387,7 +420,7 @@
     58,
     "G059-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -419,7 +452,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -448,7 +481,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -477,7 +510,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -506,7 +539,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -535,7 +568,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -564,7 +597,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -593,7 +626,7 @@
     45,
     "G046-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G048-LEAN-AUTHOR",
@@ -622,7 +655,7 @@
     47,
     "G048-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -651,7 +684,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -679,35 +712,6 @@
     1,
     54,
     "G055-LEAN-AUTHOR"
-   ],
-   "queuePosition": 21
-  },
-  {
-   "id": "G057-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G057",
-   "ids": [
-    "PW-DISC-7775ffb38c19627b",
-    "PW-DISC-78e46446099219c9"
-   ],
-   "titles": [
-    "Offshore installation manager",
-    "Materials recovery facility supervisor"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    56,
-    "G057-LEAN-AUTHOR"
    ],
    "queuePosition": 22
   },
