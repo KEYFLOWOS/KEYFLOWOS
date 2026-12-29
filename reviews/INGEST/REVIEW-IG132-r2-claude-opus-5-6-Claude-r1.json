@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG132-INGEST-REVIEW-R2",
+ "ingestBatch": "IG132",
+ "record": {
+  "file": "scope/ingest/IG132.json",
+  "sha256": "babe95f1a986b3c895a62e801f1f0391ad1dcaeb2fd9b29969df405a27cb9a1d",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-7d4dc4fee97ee172",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Satellite communications engineer -> 15-1241.01 (narrower, NEEDS_DOSSIER). Agree. The definition of 15-1241.01 names satellite communications systems (occupation_data.csv:118), and no task of the rejected draft 17-2072.00 (20 read) names satellites, antennas or radio. The same search over the 26 tasks of 15-1241.01 finds none either, so the link and ground station duties are the label's own and a dossier is right. Checked line by line: 3 of 3 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-7d5e67ea89190f03",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Subsistence fisher -> 45-3031.00 (narrower, ALIAS). Agree, unchanged from revision 1. 45-3031.00 states catching with nets, traps and lines, care of the gear and keeping the catch; no duty of its own. Checked line by line: 0 of 0 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Finding of revision 1 closed: code, evidence, draft verdict and aliasRefused rewritten as asked. Only the disputed label changed.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T10:12:29Z"
+}
