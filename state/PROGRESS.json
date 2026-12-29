@@ -10553,7 +10553,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T10:55:07Z",
+  "asOf": "2026-12-29T10:58:51Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -10740,9 +10740,9 @@
    }
   },
   "leases": {
-   "open": 3,
+   "open": 2,
    "stale": 201,
-   "done": 1271,
+   "done": 1272,
    "released": 2,
    "takeovers": 6,
    "openUnits": [
@@ -10759,13 +10759,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T12:55:00Z"
-    },
-    {
-     "unit": "G039-LEAN-AUTHOR",
-     "worker": "Claude-Gauss",
-     "role": "AUTHOR",
-     "token": 1,
-     "expiresUtc": "2026-12-29T14:48:54Z"
     }
    ],
    "staleUnits": [
