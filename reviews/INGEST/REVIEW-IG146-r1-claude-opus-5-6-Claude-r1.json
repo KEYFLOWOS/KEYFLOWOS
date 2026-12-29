@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG146-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG146",
+ "record": {
+  "file": "scope/ingest/IG146.json",
+  "sha256": "cbe239bab5b8f96eecf7827cef7e116781415d1b75de5b0eb18c2686ac253a9f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a044e4e9156076d0",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Card dispute analyst -> 43-4021.00 (narrower, NEEDS_DOSSIER). Agree. The dispute titles and 'Chargeback Specialist' are listed only under 43-4021.00, apart from legal mediation (23-1022.00), so the code is right. None of its 17 tasks names cards, scheme rules or chargebacks, so NEEDS_DOSSIER is right. Rejecting 13-2099.04 is honest. Checked line by line: 2 of 2 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a0800997eb2fed3f",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Notary -> 43-9199.00 (exact, NEEDS_REVIEW). Agree. 'Notary Public' is listed only under residual 43-9199.00, which has no task statements and holds only an LC-D66a alias, so NEEDS_REVIEW is the method the rule gives; the common-law / civil-law ambiguity is a fair owner question. The '29 task statements' in the evidence are those of the rejected draft 43-4031.00, and that count is right. The owner has since ruled on this label (LC-D73a); this review only judges the record. Checked line by line: 1 of 1 job_titles.csv and 0 of 0 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
