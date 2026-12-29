@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG220-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG220",
+ "record": {
+  "file": "scope/ingest/IG220.json",
+  "sha256": "1e3f18e690988f21dd6957233dac212c36e5ffd2015a133fc28f1ff8dadad264",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c61debe348740a58",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Truck driver -> 53-3032.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under five non-residual codes, the LC-D69 MULTI case, so an alias is refused; 53-3032.00 is the best single anchor. Checked line by line: 5 of 5 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c6753bdeb473326e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Inventory analyst -> 13-1081.02 (exact, NEEDS_DOSSIER). Agree. The exact title is under four non-residual codes, the LC-D69 MULTI case, so an alias is refused; 13-1081.02, with tasks on inventory flow and stock reduction, is the best single anchor. Checked line by line: 4 of 4 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
