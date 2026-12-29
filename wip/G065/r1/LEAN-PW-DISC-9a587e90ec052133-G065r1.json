@@ -1,0 +1,522 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G065r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G065",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9a587e90ec052133",
+ "title": "Crop protection technician",
+ "globalLabel": {
+  "id": "PW-DISC-9a587e90ec052133",
+  "title": "Crop protection technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3988 (canonicalCandidate 37-3012.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "37-3012.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "51.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1452"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 37-3012.00 (L190c2, ledger CL-LEAN-20261217-A302-r1), 19-4012.00 (L469r2, CL-LEAN-20261221-A517-r1) and 19-1013.00 (L432, CL-LEAN-20261221-A478-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:582 and occupation_data.csv:256. The 12 tasks of 37-3012.00 are task_statements.csv:11350-11361; the 26 of 19-4012.00 are task_statements.csv:5083-5108. A search of the title and alternate-title columns finds no Crop Protection Technician, Plant Protection Technician, Plant Health Technician, Pest Scout or Crop Protection Specialist. Near titles: \"IPM Technician (Integrated Pest Management Technician)\" (37-3012.00, job_titles.csv:20755), \"Crop Applicator\" (37-3012.00, job_titles.csv:20743), \"Agronomy Technician (Agronomy Tech)\" (19-4012.00, job_titles.csv:9137), \"Insect Control Aide\" (19-4012.00, job_titles.csv:9160), \"Crop Scout\" (45-2099.00, job_titles.csv:27390) and \"Crop Protection Research Agronomist\" (19-1013.00, job_titles.csv:7896). 45-2099.00 is an All Other code with no task statements.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on vocational qualifications and on crop protection); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: a field technician of a small agricultural service or farm supply firm in Trinidad and Tobago who visits growers, scouts crops for pests, disease and weeds, keeps the counts, passes on advice, sets and often carries out the treatment, and helps with small product trials (author judgement, UNVERIFIED). The other job the title can mean is a spray operator who only applies what is ordered; that is the anchor 37-3012.00 itself and its certified file covers it. The same work done as an employee of one large farm shares the duties, but the grower is then not a customer. The anchor covers application only, so 6 of its 12 tasks are used and 7 duties come from 19-4012.00 Agricultural Technicians and 19-1013.00 Soil and Plant Scientists; 19-4012.00 fits the scouting and trials better, but the queued anchor is kept, as the queue owner decides. How it differs from near labels: Pest control technician (PW-DISC-53b3e3435d8fc9ca) is an alias of 37-2021.00 and treats buildings; Agronomist (PW-DISC-5741c9b90becfece) is an alias of 19-1013.00 and designs the advice and research; Agricultural technical aide (PW-DISC-41da6ed71944254f) is an alias of 19-4012.00 and does general farm and laboratory support; Precision agriculture technician (PW-DISC-c6d5cacc8fd48a65, scope/ingest/IG222.json) is an alias of 19-4012.01 and works from maps and sensors; Entomology technician (PW-DISC-bcd58d6f594b9e40, scope/ingest/IG196.json) and Agricultural extension aide (PW-DISC-7c9957835b059ff2, scope/ingest/IG131.json) are queued only, one working with insects in research and the other teaching farmers for an extension service. Technicians of a ministry or public board are outside this reading (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)).",
+ "coreDuties": [
+  {
+   "id": "24043",
+   "duty": "Record information about pesticide applications, such as the type used and amount applied.",
+   "taskType": "Core",
+   "importance": 4.75,
+   "rows": [
+    "task_statements.csv:11351",
+    "task_ratings.csv:99189"
+   ],
+   "anchor": "37-3012.00"
+  },
+  {
+   "id": "20762",
+   "duty": "Identify lawn or plant diseases to determine the appropriate course of treatment.",
+   "taskType": "Supplemental",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:11359",
+    "task_ratings.csv:99261"
+   ],
+   "anchor": "37-3012.00"
+  },
+  {
+   "id": "11228",
+   "duty": "Mix pesticides, herbicides, or fungicides for application to trees, shrubs, lawns, or botanical crops.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:11352",
+    "task_ratings.csv:99198"
+   ],
+   "anchor": "37-3012.00"
+  },
+  {
+   "id": "11232",
+   "duty": "Connect hoses and nozzles selected according to terrain, distribution pattern requirements, types of infestations, and velocities.",
+   "taskType": "Core",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:11357",
+    "task_ratings.csv:99243"
+   ],
+   "anchor": "37-3012.00"
+  },
+  {
+   "id": "11229",
+   "duty": "Cover areas to specified depths with pesticides, applying knowledge of weather conditions, droplet sizes, elevation-to-distance ratios, and obstructions.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:11358",
+    "task_ratings.csv:99252"
+   ],
+   "anchor": "37-3012.00"
+  },
+  {
+   "id": "11233",
+   "duty": "Clean or service machinery to ensure operating efficiency, using water, gasoline, lubricants, or hand tools.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:11356",
+    "task_ratings.csv:99234"
+   ],
+   "anchor": "37-3012.00"
+  },
+  {
+   "id": "L-5538",
+   "duty": "Conduct insect or plant disease surveys.",
+   "taskType": "Supplemental",
+   "importance": 3.51,
+   "rows": [
+    "task_statements.csv:5100",
+    "task_ratings.csv:44406"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4012.00 Agricultural Technicians, task 5538, statement copied exactly (task_statements.csv:5100; importance and type are that occupation's). For this title: walking the field on a set pattern and checking traps, to count pests, disease and weeds before anything is sprayed. The anchor starts when the spraying is already ordered."
+  },
+  {
+   "id": "L-20530",
+   "duty": "Collect animal or crop samples.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:5088",
+    "task_ratings.csv:44298"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4012.00 Agricultural Technicians, task 20530, statement copied exactly (task_statements.csv:5088; importance and type are that occupation's). For this title: taking leaves, soil or insects to be named or tested when the cause is not clear."
+  },
+  {
+   "id": "L-19782",
+   "duty": "Record environmental data from field samples of soil, air, water, or pests to monitor the effectiveness of integrated pest management (IPM) practices.",
+   "taskType": "Supplemental",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:5102",
+    "task_ratings.csv:44424"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4012.00 Agricultural Technicians, task 19782, statement copied exactly (task_statements.csv:5102; importance and type are that occupation's). For this title: keeping the trap counts, pest counts and weather from each visit, to see whether the control works. The anchor's record, 24043, is of the product used."
+  },
+  {
+   "id": "L-9022",
+   "duty": "Provide information or recommendations to farmers or other landowners regarding ways in which they can best use land, promote plant growth, or avoid or correct problems such as erosion.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:4234",
+    "task_ratings.csv:36666"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-1013.00 Soil and Plant Scientists, task 9022, statement copied exactly (task_statements.csv:4234; importance and type are that occupation's). For this title: telling the grower what was found, whether to treat and what else would help. In O*NET this is the soil and plant scientist's task; a technician gives it within what the firm or its agronomist recommends (author judgement)."
+  },
+  {
+   "id": "L-20531",
+   "duty": "Supervise pest or weed control operations, including locating and identifying pests or weeds, selecting chemicals and application methods, or scheduling application.",
+   "taskType": "Supplemental",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:5098",
+    "task_ratings.csv:44388"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4012.00 Agricultural Technicians, task 20531, statement copied exactly (task_statements.csv:5098; importance and type are that occupation's). For this title: choosing product and method with the grower or agronomist and setting the day of each treatment."
+  },
+  {
+   "id": "L-5528",
+   "duty": "Record data pertaining to experimentation, research, or animal care.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:5085",
+    "task_ratings.csv:44271"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4012.00 Agricultural Technicians, task 5528, statement copied exactly (task_statements.csv:5085; importance and type are that occupation's). For this title: keeping the counts and scores of each plot in a small trial of a product or variety."
+  },
+  {
+   "id": "L-5530",
+   "duty": "Prepare data summaries, reports, or analyses that include results, charts, or graphs to document research findings and results.",
+   "taskType": "Supplemental",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:5096",
+    "task_ratings.csv:44370"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4012.00 Agricultural Technicians, task 5530, statement copied exactly (task_statements.csv:5096; importance and type are that occupation's). For this title: the written scouting report or trial summary for the grower, supplier or agronomist."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 37-3012.00: 6 of 12 tasks. Left out: 11227 and 11231 (filling the tank and starting the pump, parts of the same job as 11228 and 11229), 11230 (swinging hoses, the full-time spray operator's work), 24044 (driving routes), 11234 (signalling to truck drivers) and 11235 (grass seeding and straw). Label-specific: six tasks of 19-4012.00 and one of 19-1013.00, copied exactly. Not used from 19-4012.00: land preparation, machinery, planting, harvesting and nursery work (20533, 5541, 5542, 5547, 5540, 5544), laboratory work (20528, 20526, 20534, 20536, 20535, 20537), 20529 (examining specimens, near 20762 and 5538), 20527, 5548, 19781, 5543, 19780, 20532 and 5549 (field days, which an extension officer gives). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Analytical or scientific software",
+   "example": "Rate calculation software",
+   "row": "software_skills.csv:25390"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Unit conversion software",
+   "row": "software_skills.csv:25391"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Materials inventory software",
+   "row": "software_skills.csv:25386"
+  },
+  {
+   "category": "Geographic information system",
+   "example": "Geographic information system GIS systems",
+   "row": "software_skills.csv:25384"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:17690"
+  },
+  {
+   "category": "Mobile location based services software",
+   "example": "Global positioning system GPS software",
+   "row": "software_skills.csv:17688"
+  }
+ ],
+ "toolsNote": "Four software rows of 37-3012.00 and two of 19-4012.00. Sprayers, nozzles, traps, hand lenses, measuring cylinders and protective clothing are not software. Which programs local firms use was not checked.",
+ "records": [
+  {
+   "name": "Scouting sheet",
+   "fields": [
+    "grower, field and crop",
+    "date and growth stage",
+    "points checked",
+    "pest, disease or weed",
+    "count or share of plants hit",
+    "helpful insects seen",
+    "picture"
+   ],
+   "basis": "tasks 5538, 19782; product: typed text in the booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172)"
+  },
+  {
+   "name": "Trap record",
+   "fields": [
+    "trap number and place",
+    "kind of lure",
+    "date checked",
+    "count",
+    "lure changed"
+   ],
+   "basis": "task 19782; product: typed text only"
+  },
+  {
+   "name": "Recommendation",
+   "fields": [
+    "problem found",
+    "treat, wait or use another method",
+    "product and rate from the label",
+    "who agreed it",
+    "date to look again"
+   ],
+   "basis": "tasks 9022, 20531; product: a dated note on the grower's contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Application record",
+   "fields": [
+    "field, crop and area",
+    "product and batch",
+    "rate, water and total used",
+    "target pest",
+    "start and end, wind and rain",
+    "who applied it and with what",
+    "keep-out time and wait before harvest from the label"
+   ],
+   "basis": "task 24043; product: typed text in the booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172). Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Trial sheet",
+   "fields": [
+    "trial and sponsor",
+    "plot, treatment and repeat",
+    "date",
+    "score or count",
+    "remarks"
+   ],
+   "basis": "tasks 5528, 5530; product: typed text only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Walk the field, check the traps and count what is there",
+   "duty": "L-5538"
+  },
+  {
+   "step": "Write down the counts and the weather",
+   "duty": "L-19782"
+  },
+  {
+   "step": "Name the problem",
+   "duty": "20762",
+   "decision": {
+    "question": "Is the cause clear?",
+    "branches": [
+     "yes: go on to the advice",
+     "no: take a sample and wait for the result",
+     "it looks like a new or serious pest: tell the agronomist at once"
+    ]
+   }
+  },
+  {
+   "step": "Take and send a sample when the cause is not clear",
+   "duty": "L-20530"
+  },
+  {
+   "step": "Advise the grower",
+   "duty": "L-9022",
+   "decision": {
+    "question": "Is there enough damage to treat?",
+    "branches": [
+     "no: look again on a set day",
+     "yes, without chemicals: remove, trap or change practice",
+     "yes, with a chemical: choose one whose label allows this crop"
+    ]
+   }
+  },
+  {
+   "step": "Choose the product and book the day",
+   "duty": "L-20531"
+  },
+  {
+   "step": "Measure and mix",
+   "duty": "11228"
+  },
+  {
+   "step": "Fit the right nozzle and spray",
+   "duty": "11229",
+   "decision": {
+    "question": "Are wind, rain and people in the field safe for spraying?",
+    "branches": [
+     "yes: spray",
+     "changes while working: stop and note how far it went",
+     "no: move the day"
+    ]
+   }
+  },
+  {
+   "step": "Record what was applied and tell the grower the waiting times on the label",
+   "duty": "24043"
+  },
+  {
+   "step": "Rinse and service the sprayer",
+   "duty": "11233"
+  },
+  {
+   "step": "Come back, score the result and report",
+   "duty": "L-5530"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which pesticides may be sold or used, who may buy, mix or apply them, what training or licence a technician needs, what spray records must be kept and for how long, waiting times before harvest or re-entry, storage and disposal of containers, and who must be told of a new pest were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "24043",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps it as text: product, amount, area and field are typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the grower's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). The booking alone shows only that a visit was planned; it is the typed text that records the spraying. Not held as fields: product, rate, quantity, area, target pest, field, weather, who sprayed, and how long to keep people out or wait before harvest, so nothing can be totalled or listed by field. A whole-word search of the web, shared and schema code (tests left out) for pesticide, herbicide, fungicide, insecticide, infestation, agronomy, field trial, trial plot, crop scouting, pre-harvest, re-entry interval and wind speed finds nothing",
+   "followUp": "L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments (an application line per product, a mix record, a field and crop with a wait before harvest). Referenced."
+  },
+  {
+   "duty": "20762",
+   "status": "missing",
+   "product": "naming the disease and choosing the treatment is judgement. Around it only: what was seen can be typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the grower's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). A picture cannot be filed with the visit: no upload to a booking was found",
+   "followUp": "Not drafted: diagnosis (rating rule). The finding tied to the treatment: L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments; a picture filed against the visit: L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "11228",
+   "status": "missing",
+   "product": "mixing is a physical act. Around it only: the product can be held as stock in whole units (packages/db/prisma/schema.prisma:5900), so half a litre used cannot be taken off exactly",
+   "followUp": "The act is not drafted (rating rule). The mix per tank: L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments; stock used on a job: L001 draft FU-ATLAS-SERVICE-CONSUMPTION; batch and expiry: MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo). Referenced."
+  },
+  {
+   "duty": "11232",
+   "status": "missing",
+   "product": "choosing and fitting hoses and nozzles for the crop, the pest and the land is a physical act and a judgement. No v1 page holds the nozzle used on a job",
+   "followUp": "The act is not drafted (rating rule). The method used: L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments. Referenced."
+  },
+  {
+   "duty": "11229",
+   "status": "missing",
+   "product": "covering the crop evenly, and stopping when wind or rain makes it wrong, is a physical act and a judgement. The record of it is row 24043 and is not counted again. Around it only: the visit's booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) names the grower, the place and the technician (packages/db/prisma/schema.prisma:3900; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3904). The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72), so a spraying that starts at dawn, before 7, cannot be booked at its true time",
+   "followUp": "The act is not drafted (rating rule). Weather at the time: L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments; early start times: G063 draft FU-ATLAS-EVENING-BOOKING-TIMES (start times from the day's own hours). Referenced."
+  },
+  {
+   "duty": "11233",
+   "status": "missing",
+   "product": "cleaning and servicing the sprayer is a physical act. Around it only: a sprayer can be one Equipment entry with an end date in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38). Not held: cleaned after which product, last calibrated, faults and parts",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "L-5538",
+   "status": "missing",
+   "product": "the survey is inspection in the field. Around it only: the visit's booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) names the grower, the place and the technician (packages/db/prisma/schema.prisma:3900; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3904); the counts themselves are rated in row L-19782. Not held: a map of the field with the points checked, and the pattern walked",
+   "followUp": "Not drafted: inspection (rating rule). Pests found as an observation against a field: L070 draft FU-ATLAS-FARM-PRODUCTION-RECORD with its L226 amendment; trap checks per visit: L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments. Referenced."
+  },
+  {
+   "duty": "L-20530",
+   "status": "missing",
+   "product": "taking and sending a sample is a physical act. Around it only: a reminder to chase the result can be raised from the grower's contact at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the sample's number, where it was taken, the laboratory and the result",
+   "followUp": "The L186 amendment of L183 draft FU-ATLAS-SITE-REMEDIATION-FILE (a sample from collection to the laboratory) and the L425 amendment of FU-ATLAS-WORK-ORDER (a test result on a sample). Referenced."
+  },
+  {
+   "duty": "L-19782",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps it as text: trap and pest counts and the weather are typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the grower's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). Not held: each count as a number with its trap, field and date, so the season cannot be drawn as a line or compared between fields",
+   "followUp": "L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments (trap stations with a check at each visit); L070 draft FU-ATLAS-FARM-PRODUCTION-RECORD with its L226 amendment. Referenced."
+  },
+  {
+   "duty": "L-9022",
+   "status": "missing",
+   "product": "advising the grower is judgement and talk. Around it only: the advice can be typed as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). The report in row L-5530 can carry it, and is not counted again here. Not held: whether the grower followed the advice and what happened",
+   "followUp": "L117 draft FU-ATLAS-ADVICE-OUTCOME. Referenced."
+  },
+  {
+   "duty": "L-20531",
+   "status": "partial",
+   "product": "the scheduling half only, which the task names: each treatment is booked on a day for a named technician at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3904), and the same person cannot be given two overlapping bookings (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). LC-D64(1) rates scheduling staff work partial where the booking keeps that schedule. Finding the pest, choosing the chemical and supervising are missing. The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72). Not held: treatments due again after so many days, and the target pest and product planned for each",
+   "followUp": "L045 draft FU-ATLAS-PESTICIDE-USE-RECORD with its L069 and L070 amendments; L070 draft FU-ATLAS-FARM-PRODUCTION-RECORD with its L226 amendment; repeat visits: L050 draft FU-ATLAS-REPEAT-BOOKING. Referenced."
+  },
+  {
+   "duty": "L-5528",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps it as text: each visit's plot scores are typed text in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), which stays listed under the grower's bookings (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). Not held: plots with their treatment and repeat, and each score as a number that can be compared. A whole-word search of the web, shared and schema code (tests left out) for pesticide, herbicide, fungicide, insecticide, infestation, agronomy, field trial, trial plot, crop scouting, pre-harvest, re-entry interval and wind speed finds nothing",
+   "followUp": "the L432 amendment of L002 draft FU-ATLAS-ENGAGEMENT-RECORD (a contracted field trial). Referenced."
+  },
+  {
+   "duty": "L-5530",
+   "status": "partial",
+   "product": "the written report only, which is what the task produces. Its text is kept as a dated note on the grower's or supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:51), and the owner can send it by email at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), with no file attached. Working out the results, tables and charts is missing and is done in a spreadsheet. Not held: a report with its own number, version and pictures",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L011 draft FU-ATLAS-RECORD-FILING; the L432 amendment of L002 draft FU-ATLAS-ENGAGEMENT-RECORD (a contracted field trial). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Crop protection technician (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows 24043, L-19782, L-20531 and L-5528: visits, treatments and their notes (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Crop protection technician (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "row L-5530, and reading the grower's past visits: notes on the contact (apps/server/src/modules/crm/crm.controller.ts:1056); the Staff preset gives read only, so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Crop protection technician (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices, invoices and email stay with the owner; author judgement"
+  },
+  {
+   "role": "Crop protection technician (member)",
+   "module": "storefront",
+   "access": "none",
+   "why": "the stock is adjusted by whoever keeps the store; author judgement"
+  },
+  {
+   "role": "Owner or agronomist",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and sending the report by email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Owner or agronomist",
+   "module": "crm",
+   "access": "write",
+   "why": "growers and suppliers as contacts (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "role": "Owner or agronomist",
+   "module": "storefront",
+   "access": "write",
+   "why": "chemicals held as stock and adjusted by hand (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Owner or agronomist",
+   "module": "expenses",
+   "access": "write",
+   "why": "chemicals and laboratory fees bought (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Owner or agronomist",
+   "module": "operations",
+   "access": "write",
+   "why": "decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the technician's own access as set here; only the email in row L-5530 needs the owner. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Use a chemical treatment on a field",
+   "approverRole": "Grower, on the advice of the firm",
+   "moneyLimit": null,
+   "product": "none for a treatment; the client can accept a quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261), which agrees the price and not the product used"
+  },
+  {
+   "decision": "Change the product or rate from what was recommended",
+   "approverRole": "Agronomist or owner, within the label",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Buy chemicals or equipment",
+   "approverRole": "Owner",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to the bill or the stock"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; what the law requires is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: bookings are shared with other roles, and nothing found emits an event for a pest count, a spraying or a trial score.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or training for people who recommend, mix or apply pesticides in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (24043, L-19782, L-20531, L-5528, L-5530); 8 missing (20762, 11228, 11232, 11229, 11233, L-5538, L-20530, L-9022). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All six anchored rows have the same status as in the certified 37-3012.00 (L190c2), and the seven label rows as in the certified 19-4012.00 (L469r2) and 19-1013.00 (L432). The five partial rows were tested against LC-D64 itself and not taken over. In 24043, L-19782 and L-5528 the task is keeping a record, and all three are rated alike on the typed text, not on the booking. In L-5530 the task produces a written report, and its text is kept. In L-20531 the task names scheduling, which LC-D64(1) rates partial on the kept schedule. None of these task numbers is under observedOutOfScope in scope/CL-CORRECTION-D66B-r1.json or -r2.json. No new follow-up is drafted: the gaps found are held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:10:25Z",
+  "note": "time this file was built; one product survey served both G065 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G065-LEAN-AUTHOR",
+ "batch": "G065",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G065",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-8a65c0ff6c93d79b",
+   "file": "LEAN-PW-DISC-8a65c0ff6c93d79b-G065r1.json",
+   "sha256": "faeb57ad261e02123ead767e394ba932041641d7b274cf3d01310fa82093e067",
+   "branchPath": "wip/G065/r1/LEAN-PW-DISC-8a65c0ff6c93d79b-G065r1.json",
+   "driveId": "1gRiLPpTnmdU9rT3luoJajmkgyuHWS-ua",
+   "receiptSha256": "e874dca24d1c4b472e35953f6d162ff46ba27701e8419be919722578ac3017d3",
+   "receiptFile": "wip/G065/r1/LEAN-PW-DISC-8a65c0ff6c93d79b-G065r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-9a587e90ec052133",
+   "file": "LEAN-PW-DISC-9a587e90ec052133-G065r1.json",
+   "sha256": "cdee61d4fcb6d4123ab74b35ff1c88c562aebc149d5bf982cd8121341ad082e3",
+   "branchPath": "wip/G065/r1/LEAN-PW-DISC-9a587e90ec052133-G065r1.json",
+   "driveId": "1bBCOKKe0dmlmFm3WMR2mAbY9AwvzGTJ9",
+   "receiptSha256": "9767e02836938669b333609711d6e1d6667d787e78f9fa6c35e95010a218c056",
+   "receiptFile": "wip/G065/r1/LEAN-PW-DISC-9a587e90ec052133-G065r1-receipt.json"
+  },
+  {
+   "id": "followups-G065",
+   "file": "followups-G065.json",
+   "sha256": "998220a8b5388bbae50f3d59ba23cd13d7dc987b27b9ab2f1e242dda2a903c7f",
+   "branchPath": "wip/G065/r1/followups-G065.json",
+   "driveId": "1LfKEC9sGM0deUjQsW7w1eowjfslYIznu",
+   "receiptSha256": "cc59b4f8ddd6ad9203028cee296c03d56b4c6c9b24888dcd26e5dded3d54c649",
+   "receiptFile": "wip/G065/r1/followups-G065-receipt.json"
+  }
+ ],
+ "note": "For the reviewer. Vocational qualifications verifier is read as an internal verifier at a private training centre; L-17029 is partial here but missing in Assessment moderator (G009). Crop protection technician is read as a field technician who scouts, advises, treats and helps with trials; L-20531 is partial on scheduling only."
+}

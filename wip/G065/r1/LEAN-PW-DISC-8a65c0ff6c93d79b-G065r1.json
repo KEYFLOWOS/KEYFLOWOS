@@ -1,0 +1,458 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G065r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G065",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8a65c0ff6c93d79b",
+ "title": "Vocational qualifications verifier",
+ "globalLabel": {
+  "id": "PW-DISC-8a65c0ff6c93d79b",
+  "title": "Vocational qualifications verifier",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3425 (canonicalCandidate 13-1151.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1151.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "51.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1391"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 13-1151.00 (L189c1, ledger CL-LEAN-20261217-A293-r1), 25-9031.00 (L252, CL-LEAN-20261217-A280-r1), 25-3041.00 (L237c2, CL-LEAN-20261217-A311-r1) and 11-9179.02 (L020c2, CL-LEAN-20261222-A577-r1), and read beside Education inspector and Education quality assurance officer (wip/G052/r1) and Assessment moderator (wip/G009/r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:86 and occupation_data.csv:67. The 20 tasks of 13-1151.00 are task_statements.csv:1715-1734; the 16 of 13-1041.00 are task_statements.csv:1309-1324. Task 21458 has no task type and no importance rating in O*NET. A search of the title and alternate-title columns finds no Vocational Qualifications Verifier, Internal Verifier, External Verifier, Qualifications Verifier, External Examiner, Assessment Moderator or Apprenticeship Assessor. Near titles: \"Qualifications Examiner\" (13-1041.00, job_titles.csv:2529), \"Test Examiner\" (13-1041.00, job_titles.csv:2537), \"Assessment Coordinator\" (11-9032.00, job_titles.csv:1149) and \"Accreditation Manager\" (11-9199.02, job_titles.csv:2082). Three that only sound near: \"Assessor\" (13-2023.00, job_titles.csv:3653) values property, \"Vocational Examiner\" (21-1012.00, job_titles.csv:10094) is a counselling title, and \"Verifier\" (13-2081.00, job_titles.csv:4135) is a tax title.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on vocational qualifications and on crop protection); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person a private training centre in Trinidad and Tobago engages, on staff or by the day, to check that its assessors' decisions on work-based qualifications are right before certificates are claimed (often called an internal verifier). The verifier picks a sample across assessors, units, learners and sites, reads the evidence, watches assessors, agrees or returns the decision, and reports. The other job the title can mean is an external verifier, sent by an awarding body to check many centres; the acts are much the same, but the client, the visits to approve a centre and the power to stop certificates are different, and it is not rated. The whole reading is author judgement (UNVERIFIED). The anchor, 13-1151.00, is about giving and organising training, so only 4 of its 20 tasks are used. 13-1041.00 Compliance Officers, which lists Qualifications Examiner, fits the checking better; the queued anchor is kept, as the queue owner decides. How it differs from near labels. Assessment moderator (PW-DISC-a6790d9b14ec5592, wip/G009) marks a sample of graded work again and may move a group's marks; the verifier gives no marks, but asks whether the evidence for each unit supports a pass, checks the assessors themselves and clears certificate claims. Education quality assurance officer (PW-DISC-8b81808b23920e59, wip/G052) keeps the whole institute's rules, course reviews and accreditation papers. Education inspector (PW-DISC-8385a4221d6d40ee, wip/G052) judges a school's teaching and leadership from outside. Apprenticeship assessor (PW-DISC-664e818d7b4b2248, anchor 25-1194.00) is queued with no finished dossier found: the assessor makes the first decision on the learner, and must not be the one who verifies it. External examiner (PW-DISC-029d6ed123ad1cd0, scope/ingest/IG005.json, anchor 11-9033.00) is queued only and checks the standard of a college's awards from outside. Accreditation officer (PW-DISC-258f30f98b45d280, scope/ingest/IG079.json) and Assessment designer (PW-DISC-fed5704441dd54cc, scope/ingest/IG356.json) are queued only: one judges institutions, the other writes the tests. Whether fee-charging colleges are in the v1 audience is an open owner question named in the L068 draft; no rating here depends on it. A public awarding body falls under L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first).",
+ "coreDuties": [
+  {
+   "id": "101",
+   "duty": "Evaluate training materials prepared by instructors, such as outlines, text, or handouts.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:1723",
+    "task_ratings.csv:14886"
+   ],
+   "anchor": "13-1151.00"
+  },
+  {
+   "id": "20477",
+   "duty": "Supervise, evaluate, or refer instructors to skill development classes.",
+   "taskType": "Core",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:1731",
+    "task_ratings.csv:14958"
+   ],
+   "anchor": "13-1151.00"
+  },
+  {
+   "id": "99",
+   "duty": "Attend meetings or seminars to obtain information for use in training programs or to inform management of training program status.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:1727",
+    "task_ratings.csv:14922"
+   ],
+   "anchor": "13-1151.00"
+  },
+  {
+   "id": "93",
+   "duty": "Keep up with developments in area of expertise by reading current journals, books, or magazine articles.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:1726",
+    "task_ratings.csv:14913"
+   ],
+   "anchor": "13-1151.00"
+  },
+  {
+   "id": "L-21447",
+   "duty": "Evaluate applications, records, or documents to gather information about eligibility or liability issues.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1310",
+    "task_ratings.csv:11205"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.00 Compliance Officers, task 21447, statement copied exactly (task_statements.csv:1310; importance and type are that occupation's). For this title: reading a learner's evidence file, unit by unit, to see whether it supports the assessor's decision and the claim for a certificate. The anchor trains people and never checks a file of evidence."
+  },
+  {
+   "id": "L-21449",
+   "duty": "Prepare reports of activities, evaluations, recommendations, or decisions.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1312",
+    "task_ratings.csv:11223"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.00 Compliance Officers, task 21449, statement copied exactly (task_statements.csv:1312; importance and type are that occupation's). For this title: the written verification report to the centre manager or awarding body."
+  },
+  {
+   "id": "L-21458",
+   "duty": "Identify compliance issues that require follow-up or investigation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1321"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.00 Compliance Officers, task 21458, statement copied exactly (task_statements.csv:1321; importance and type are that occupation's). For this title: spotting an assessor, a unit or a site whose decisions are not safe and must be followed up before certificates are claimed."
+  },
+  {
+   "id": "L-6871",
+   "duty": "Observe work of teaching staff to evaluate performance and to recommend changes that could strengthen teaching skills.",
+   "taskType": "Core",
+   "importance": 4.51,
+   "rows": [
+    "task_statements.csv:7393",
+    "task_ratings.csv:64800"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 6871, statement copied exactly (task_statements.csv:7393; importance and type are that occupation's). For this title: watching an assessor assess a learner at work or in the workshop. Here the assessor's judging is observed, not the teaching."
+  },
+  {
+   "id": "L-17029",
+   "duty": "Maintain records of students' assessment results, progress, feedback, or school performance, ensuring confidentiality of all records.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:7257",
+    "task_ratings.csv:63576"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-3041.00 Tutors, task 17029, statement copied exactly (task_statements.csv:7257; importance and type are that occupation's). For this title: keeping the verifier's own result for each sampled unit with the learner's record: agreed, more evidence needed, or not agreed."
+  },
+  {
+   "id": "L-17614",
+   "duty": "Verify staff credentials, such as educational and certification requirements.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:1062",
+    "task_ratings.csv:8991"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9179.02 Spa Managers, task 17614, statement copied exactly (task_statements.csv:1062; importance and type are that occupation's). For this title: checking that each assessor holds the trade and assessor papers the qualification asks for. O*NET states this task for spa managers; its wording is general."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 13-1151.00: 4 of 20 tasks; 99 is read as the meeting where assessors agree one standard, and 20477 as support to assessors (author judgement). Left out: giving, designing, scheduling, costing and selling training (94, 20475, 19559, 97, 103, 20474, 102, 20476, 106, 95, 108, 111, 19558), choosing instructors and filling places (105, 100), and 98, recording training activities, because the verifier runs no sessions and the verifier's own record is L-17029. Label-specific: three tasks of 13-1041.00 and one each of 25-9031.00, 25-3041.00 and 11-9179.02, copied exactly. Not used from 13-1041.00: 21455 and 21456 (visiting to see licences on display, and testing applicants, which is an assessor's act), 21451, 21457 and 21461 (interviews on licensing, appeal letters and a firm's own policies). Drawing the sample has no O*NET task of its own; it is in the journey under L-21447.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4387"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:4397"
+  },
+  {
+   "category": "Document management software",
+   "example": "Adobe Acrobat",
+   "row": "software_skills.csv:4321"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Learning management system LMS",
+   "row": "software_skills.csv:4380"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:4391"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Zoom",
+   "row": "software_skills.csv:4437"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1151.00, chosen for sampling sheets, reports, scanned evidence, online learner files, letters and remote observation. O*NET names no e-portfolio program in that list; which systems local centres use was not checked.",
+ "records": [
+  {
+   "name": "Sampling plan",
+   "fields": [
+    "qualification and units",
+    "assessor",
+    "learner and site",
+    "stage (part way or final)",
+    "why chosen (new assessor, new unit, borderline, past problem)",
+    "planned date and done date"
+   ],
+   "basis": "task 21447; product: none. Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Verification decision",
+   "fields": [
+    "learner and unit",
+    "assessor and date assessed",
+    "kinds of evidence seen",
+    "agreed, more evidence needed, or not agreed",
+    "reason",
+    "verifier and date"
+   ],
+   "basis": "tasks 21447, 17029; product: a typed note on the learner's contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Assessor register",
+   "fields": [
+    "assessor",
+    "trade papers and assessor papers",
+    "issuer, number and end date",
+    "units they may assess",
+    "last observed on"
+   ],
+   "basis": "task 17614; product: none"
+  },
+  {
+   "name": "Assessor observation",
+   "fields": [
+    "assessor, learner and site",
+    "unit",
+    "what was seen",
+    "feedback given",
+    "action and due date"
+   ],
+   "basis": "tasks 6871, 20477; product: none"
+  },
+  {
+   "name": "Verification report",
+   "fields": [
+    "period and qualifications",
+    "size of the sample",
+    "findings by assessor and unit",
+    "actions with owner and date",
+    "certificates cleared or held back",
+    "signed by and date"
+   ],
+   "basis": "task 21449; product: a generated document (packages/db/prisma/schema.prisma:7063), not linked to a sample"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Check that each assessor holds the papers the qualification asks for",
+   "duty": "L-17614",
+   "decision": {
+    "question": "May this person assess these units?",
+    "branches": [
+     "yes: add them to the assessor list",
+     "partly: only the units their papers cover",
+     "no: their decisions must be made again by another assessor"
+    ]
+   }
+  },
+  {
+   "step": "Read the current standard and note what changed",
+   "duty": "93"
+  },
+  {
+   "step": "Check the assessment tasks before they are used",
+   "duty": "101"
+  },
+  {
+   "step": "Draw a sample across assessors, units, learners and sites, and read the evidence",
+   "duty": "L-21447",
+   "decision": {
+    "question": "Does the evidence support the assessor's decision?",
+    "branches": [
+     "yes: agree the decision",
+     "not enough: send it back for more evidence",
+     "no, or the work may not be the learner's own: do not agree, and widen the sample"
+    ]
+   }
+  },
+  {
+   "step": "Watch an assessor assess a learner at work",
+   "duty": "L-6871"
+  },
+  {
+   "step": "Write down the result and reason for each sampled unit",
+   "duty": "L-17029"
+  },
+  {
+   "step": "Look across the results for a pattern",
+   "duty": "L-21458",
+   "decision": {
+    "question": "Is the problem one file or a pattern?",
+    "branches": [
+     "none: clear the claim for certificates",
+     "one file: put it right, then clear the claim",
+     "a pattern: hold the claims and tell the centre manager"
+    ]
+   }
+  },
+  {
+   "step": "Give the assessor feedback and agree what they will do",
+   "duty": "20477"
+  },
+  {
+   "step": "Meet the assessors to agree one standard",
+   "duty": "99"
+  },
+  {
+   "step": "Write the verification report",
+   "duty": "L-21449"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which bodies award or approve vocational qualifications, whether verification is required and by whom, what papers an assessor or verifier must hold, how large a sample must be, how long evidence must be kept, how a learner may appeal, and the rules on keeping learners' data were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "101",
+   "status": "missing",
+   "product": "judging whether an assessment task, checklist or evidence guide really tests the unit is evaluation. Around it only: a paper written in KEYFLOW can be marked In Review or Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523); an assessor's own file cannot be put beside it. Not held: which part of the standard each task covers",
+   "followUp": "Not drafted: evaluation (rating rule). The paper by version: L036 draft FU-ATLAS-DELIVERABLE-REVISION; its clearance for use: G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json). Referenced."
+  },
+  {
+   "duty": "20477",
+   "status": "missing",
+   "product": "giving an assessor feedback, coaching them or sending them for more training is supervising. Around it only: the date of the talk can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the action agreed with the assessor, its due date and whether it was done",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE for training per member; the action list: G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json). Referenced."
+  },
+  {
+   "duty": "99",
+   "status": "missing",
+   "product": "meeting the assessors to agree one standard, and telling the centre manager how things stand, is conferring. Around it only: the meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), with no list of who came and no minutes",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "93",
+   "status": "missing",
+   "product": "reading the new version of a trade standard or an awarding body's guidance is the verifier's own learning. No v1 page was found that lists the qualifications offered with the version in force and the date it was last checked",
+   "followUp": "L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS for such a list; the reading is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-21447",
+   "status": "missing",
+   "product": "reading the evidence and deciding whether it is enough, current and the learner's own work is examination. No reachable page holds a learner's evidence by unit. The Evidence page, where a member can mark an item verified (apps/web/src/app/app/evidence/page.tsx:108), is hidden in v1 (packages/shared/src/v1-modules.ts:588) and is not counted",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING for the evidence files; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience) for units and results; the sample itself: G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json). Referenced."
+  },
+  {
+   "duty": "L-21449",
+   "status": "partial",
+   "product": "writing and keeping the report, which is what the task produces. The document generator (Settings > Business profile > Outputs: apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) drafts it with AI (apps/server/src/modules/documents/documents.service.ts:237) from a title and typed notes. It needs settings read to open and operations write to use (apps/server/src/modules/documents/documents.controller.ts:21). The text can be corrected by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:942; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no verification report; the nearest is the Quality Control Checklist (apps/server/src/modules/documents/document-taxonomy.ts:302), whose headings must be rewritten. Reaching the judgement is missing. Not held: a link from the report to the sample, the assessor or the qualification",
+   "followUp": "The report drawn from the sample: G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json); MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo). Referenced."
+  },
+  {
+   "duty": "L-21458",
+   "status": "missing",
+   "product": "seeing a pattern in one assessor's decisions and deciding to hold back certificates is judgement. Around it only: a dated reminder can be raised from a contact at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), with a title that does not name the finding. Not held: a finding with its owner, due date and proof that it was put right, and a stop on certificate claims while it is open",
+   "followUp": "G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json); MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo). Referenced."
+  },
+  {
+   "duty": "L-6871",
+   "status": "missing",
+   "product": "watching an assessor at work and judging how they assess is the verifier's own act, and no v1 page keeps an observation with what was seen and the judgement. A whole-word search of the web, shared and schema code (tests left out) for assessor, awarding body, internal or external verifier, sampling plan, competence, trainee, apprentice and standardisation finds nothing. Around it only: the visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "Not drafted: observation and judgement (rating rule). The note of the observation: G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json). Referenced."
+  },
+  {
+   "duty": "L-17029",
+   "status": "partial",
+   "product": "the task is itself keeping a record, and a page keeps part of it. A private training centre's learner is its customer and can be a contact (apps/server/src/modules/crm/crm.controller.ts:617); each result, with the unit, the assessor and the reason, is typed there as a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and the notes stay listed in the learner's file. Confidential in part: a member can be limited to 'Only their book' (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284), which hides whole contacts and not one note. A note can later be changed or deleted at crm write (apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:131; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:109), so it is not a fixed record. Not held: a result for each unit and assessor that can be counted, and which learners were sampled and why. A custom field keeps one current value for each contact and field (packages/db/prisma/schema.prisma:2746), so the next unit would write over the last",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (4), results per student and course; sample, unit and decision: G009 draft FU-ATLAS-ASSESSMENT-MODERATION with its G065 amendment FU-ATLAS-ASSESSMENT-VERIFICATION (followups-G065.json). Referenced."
+  },
+  {
+   "duty": "L-17614",
+   "status": "missing",
+   "product": "asking for an assessor's papers and deciding that they are genuine, in date and enough for the units is checking. Around it only: a certificate can be typed as a License entry with a name, provider, number and end date in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37; apps/web/src/app/app/profile/components/business-genome-tab.tsx:387), a list of the business's own licences and accounts that names no staff member. Not held: a result of the check, who made it, and the units each assessor may assess. The certified 11-9179.02 (L020c2) rates this task partial, on a skill named on a staff member and a reminder typed in the calendar. Neither keeps the result of a check, so LC-D64 makes it missing here; scope/CL-CORRECTION-D66B-r2.json lists that row under observedOutOfScope with no claim made, so it is not used as a precedent",
+   "followUp": "S3-E6-CREDENTIAL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6587, todo); L004 draft FU-ATLAS-STAFF-FILE with its credential amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Verifier",
+   "module": "crm",
+   "access": "write",
+   "why": "row L-17029: notes on learners (apps/server/src/modules/crm/crm.controller.ts:1056); the Staff preset gives crm read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240). It also lets the member change or delete other notes"
+  },
+  {
+   "role": "Verifier",
+   "module": "operations",
+   "access": "write",
+   "why": "row L-21449: drafting the report (apps/server/src/modules/documents/documents.controller.ts:21); above the Staff preset, and it also opens approval decisions (apps/server/src/modules/approvals/approval.controller.ts:134), more than the job needs"
+  },
+  {
+   "role": "Verifier",
+   "module": "settings",
+   "access": "read",
+   "why": "row L-21449: documents sit behind Settings > Business profile (apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282); the Staff preset has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  },
+  {
+   "role": "Verifier",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits and meetings as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff preset gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); no partial row rests on it"
+  },
+  {
+   "role": "Verifier",
+   "module": "revenue",
+   "access": "none",
+   "why": "no fee or payment in the job; author judgement"
+  },
+  {
+   "role": "Assessor (member)",
+   "module": "crm",
+   "access": "read",
+   "why": "sees the learner's contact and the verifier's notes; does not write the verification result"
+  },
+  {
+   "role": "Centre manager",
+   "module": "operations",
+   "access": "write",
+   "why": "marks the report Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575)"
+  },
+  {
+   "role": "Centre manager",
+   "module": "settings",
+   "access": "read",
+   "why": "opens the documents (apps/web/src/lib/nav-config.ts:282)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Both partial rows can be done with the verifier's own access as set here. The pages that list and open documents call routes with a membership check and no module scope of their own (apps/server/src/modules/documents/documents.controller.ts:55; read, not run), so any member may be able to read a report kept there. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Clear a claim for certificates",
+   "approverRole": "Verifier, who must not have assessed the learner",
+   "moneyLimit": null,
+   "product": "none: no v1 record of a claim"
+  },
+  {
+   "decision": "Stop an assessor from assessing, or have decisions made again",
+   "approverRole": "Centre manager, on the verifier's finding",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Issue the verification report",
+   "approverRole": "Centre manager",
+   "moneyLimit": null,
+   "product": "a document can be marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523); any member with operations write can do it, its author included"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; an awarding body may set its own (UNVERIFIED).",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for a sample, a verification decision or a certificate claim.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on papers a verifier must hold, or on approval of training centres, in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (L-21449, L-17029); 8 missing (101, 20477, 99, 93, L-21447, L-21458, L-6871, L-17614). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All four anchored rows have the same status as in the certified 13-1151.00 (L189c1). L-6871 and L-17029 have the same status as in the certified 25-9031.00 and 25-3041.00. One difference from a certified row: L-17614 is partial in 11-9179.02 and missing here, for the reason given in the row. L-17029 is missing for Assessment moderator (G009), whose sampled candidate is known by number and is no customer; here the learner is the centre's own customer, as the tutor's is. The two partial rows were tested against LC-D64 itself and not taken over: each names a record or report the task produces, and a page keeps that text. 13-1041.00 is certified by depth (sha256 049070d4..., ledger AG-ADMIT-20261210-A009-r2.json), with no status to agree with; L-21447 and L-21458 (missing) and L-21449 (partial) are rated as in Education inspector (G052r1). One new follow-up is drafted, FU-ATLAS-ASSESSMENT-VERIFICATION, as an addition to the G009 draft and not a second record. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; of their files only followups-G009.json was opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:10:23Z",
+  "note": "time this file was built; one product survey served both G065 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G065",
+ "rows": [
+  {
+   "id": "FU-ATLAS-ASSESSMENT-VERIFICATION",
+   "title": "Amendment of G009 draft FU-ATLAS-ASSESSMENT-MODERATION: checking pass decisions on work-based qualifications before certificates are claimed. That draft holds two marks for a piece of work; no v1 page holds a decision on a unit (agreed, more evidence needed, not agreed), the plan that chose it, or a claim held back until it is cleared. Today only a typed note on the learner's contact (apps/server/src/modules/crm/crm.controller.ts:1056) and a generated report (packages/db/prisma/schema.prisma:7063) are possible",
+   "lane": "server",
+   "size": "M",
+   "priority": "P3",
+   "source": "G065 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G065 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-8a65c0ff6c93d79b (Vocational qualifications verifier) rows L-21447, L-17029, L-21458, L-6871",
+   "note": "Build as an addition to the G009 draft, not beside it, and after L068 draft FU-ATLAS-STUDENT-RECORD, which waits on an owner ruling on whether fee-charging colleges are in v1's audience. Adds: (1) a sampling plan by assessor, unit, learner, site and stage with the reason chosen; (2) a decision per sampled unit with its reason, by someone other than the assessor; (3) an observation of an assessor with feedback, action and due date; (4) a list of units not to be claimed until cleared. The assessor's own papers stay with planned S3-E6-CREDENTIAL-SERVER and L004 draft FU-ATLAS-STAFF-FILE. Checked: the follow-up files of the G batches, by the words verifier, awarding body and sampling plan; the L-batch files are on Drive and were not read one by one",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

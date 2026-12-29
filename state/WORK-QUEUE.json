@@ -19,6 +19,7 @@
    "G062",
    "G063",
    "G064",
+   "G065",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -32,14 +33,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 9,
-    "REVIEW": 4,
-    "AUTHOR": 358
+    "REVIEW": 5,
+    "AUTHOR": 357
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 557,
+  "remainingLabels": 555,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -419,6 +420,38 @@
    "queuePosition": 12
   },
   {
+   "id": "G065-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G065",
+   "ids": [
+    "PW-DISC-8a65c0ff6c93d79b",
+    "PW-DISC-9a587e90ec052133"
+   ],
+   "titles": [
+    "Vocational qualifications verifier",
+    "Crop protection technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G065-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    64,
+    "G065-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 13
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -448,7 +481,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -477,7 +510,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -506,7 +539,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -535,7 +568,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -564,7 +597,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -593,7 +626,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -622,7 +655,7 @@
     45,
     "G046-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G048-LEAN-AUTHOR",
@@ -651,7 +684,7 @@
     47,
     "G048-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -680,7 +713,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 21
+   "queuePosition": 22
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -708,35 +741,6 @@
     1,
     54,
     "G055-LEAN-AUTHOR"
-   ],
-   "queuePosition": 22
-  },
-  {
-   "id": "G065-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G065",
-   "ids": [
-    "PW-DISC-8a65c0ff6c93d79b",
-    "PW-DISC-9a587e90ec052133"
-   ],
-   "titles": [
-    "Vocational qualifications verifier",
-    "Crop protection technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    64,
-    "G065-LEAN-AUTHOR"
    ],
    "queuePosition": 23
   },
