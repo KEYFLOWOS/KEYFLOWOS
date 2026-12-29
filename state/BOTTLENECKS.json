@@ -188,53 +188,18 @@
    }
   },
   "leases": {
-   "open": 13,
+   "open": 7,
    "stale": 201,
-   "done": 1321,
-   "released": 0,
+   "done": 1326,
+   "released": 1,
    "takeovers": 6,
    "openUnits": [
-    {
-     "unit": "G017-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:57:41Z"
-    },
-    {
-     "unit": "G021-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:57:42Z"
-    },
-    {
-     "unit": "G023-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:57:42Z"
-    },
     {
      "unit": "G041-LEAN-AUTHOR",
      "worker": "Claude-Gauss",
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T19:05:21Z"
-    },
-    {
-     "unit": "G043-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:57:42Z"
-    },
-    {
-     "unit": "G047-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:57:43Z"
     },
     {
      "unit": "G050-LEAN-AUTHOR",
@@ -277,13 +242,6 @@
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T19:07:58Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 27,
-     "expiresUtc": "2026-12-29T17:57:25Z"
     }
    ],
    "staleUnits": [
