@@ -4803,6 +4803,46 @@
    "file": "CL-LEAN-20261229-A899-r1.json",
    "sha256": "c0f79ec2dc31f1f9fa1958a38a4aa4292a17f99da89cd812f07138994b92c0ca",
    "driveId": "1-VkbfjtSFyrPhe8-7FKto2xCZy2X7xLx"
+  },
+  {
+   "file": "CL-LEAN-20261229-A900-r1.json",
+   "sha256": "7a2191438552e0708d751738cb5b91b7c191cb3d1fbe4b96742e3707bbdcd7fd",
+   "driveId": "1nbuMefyl7Q8KbqTPQeynYqJNE_45eeS2"
+  },
+  {
+   "file": "CL-LEAN-20261229-A901-r1.json",
+   "sha256": "d05a5bd982e903bb4136cc58c068abf536069f9704e6fd8afd3fd5a8604a7a8c",
+   "driveId": "1nX5bVwxGoG0iw-j2dtXbZiH-QEZUeVb9"
+  },
+  {
+   "file": "CL-LEAN-20261229-A902-r1.json",
+   "sha256": "4a76089ba0db2166e86bd0201cc8a373c8fbbb258b2c67ce3d19a93972e6fa14",
+   "driveId": "1ydnWafIJXuaFH5wVlYcStQKENPEV-HOb"
+  },
+  {
+   "file": "CL-LEAN-20261229-A903-r1.json",
+   "sha256": "2db17ffbd0332a9671beca89305b7cbf339149072b501fb020b3f28894bea374",
+   "driveId": "1-d9Nbc-d3i8cTPDo1bdmxbVxKnTlUfFO"
+  },
+  {
+   "file": "CL-LEAN-20261229-A904-r1.json",
+   "sha256": "39e023dc67df129c3458567c6f690910357b4cdfc28223c0b9bb40a4117793d7",
+   "driveId": "1aiIXMg023znsDw1CdB804N5ynHPpl2Hc"
+  },
+  {
+   "file": "CL-LEAN-20261229-A905-r1.json",
+   "sha256": "095bee2918678ff9074ad518b61fc078d50bebfec3c34df2e9ecbb1e0f919985",
+   "driveId": "1Gyyh83p8wG7VnSPQ1Pwog1lYlhitJJSK"
+  },
+  {
+   "file": "CL-LEAN-20261229-A906-r1.json",
+   "sha256": "99f95754a0bd7e272d60d4c0e803793af4ecc033a447838231d299b9f5fd8da3",
+   "driveId": "1MFVkubtLMPF4wJgi14nyXqUIsLMJRxtC"
+  },
+  {
+   "file": "CL-LEAN-20261229-A907-r1.json",
+   "sha256": "abe3535488cdb597f780a2bcd9f4045e55fa2d289c1dd07d6769574b159b43bd",
+   "driveId": "1ATb3eII1a-qb-Hq2ftk6Yf6ax--GuYyi"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

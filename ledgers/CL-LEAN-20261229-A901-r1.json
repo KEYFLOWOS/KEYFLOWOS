@@ -1,0 +1,102 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A901-r1",
+ "ledgerSequence": "A901",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "w2-s1",
+ "recorderWorker": "Claude-w2",
+ "timestampUtc": "2026-12-29T17:26:55Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-w2, author Claude-Gauss, reviewer Claude-r3: different workers)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "G056",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "PW-DISC-7292c7de8686f4ec",
+  "PW-DISC-5df5a972128e915d"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-7292c7de8686f4ec",
+   "title": "Mobile phone repairer",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G056",
+   "authorBatch": "G056",
+   "payload": {
+    "file": "LEAN-PW-DISC-7292c7de8686f4ec-G056r1.json",
+    "sha256": "4311d18b16d95c516cab7b3bce92bb1ed9def0cf47f8822413d276f018940009",
+    "bytes": 39723,
+    "driveFileId": "1I2CO0eoTOJYli2uJanpyvQhcUG-2mwx7",
+    "receiptSha256": "78c129661dae945a388450ba53a59014c15075ce9208f2ea5e02a9d6a396b53c"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r3",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-7292c7de8686f4ec-G056-r1-claude-opus-5-6-Claude-r3.json",
+    "sha256": "7655c377d853243e60955851a323f027df870fa197b9e96886c7759e32c1034d",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-7292c7de8686f4ec-G056-r1-claude-opus-5-6-Claude-r3.json",
+    "driveFileId": "1FSaCZ2rv-jPl0CzSLUuF-keb3oStJFu8",
+    "receiptSha256": "c7ec4dc09f7604bfbd8c9dfa01c36a400ff8daa8cb0cab79757b36be96f10a15",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  },
+  {
+   "id": "PW-DISC-5df5a972128e915d",
+   "title": "Cash management specialist",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G056",
+   "authorBatch": "G056",
+   "payload": {
+    "file": "LEAN-PW-DISC-5df5a972128e915d-G056r1.json",
+    "sha256": "1d66a6c97e7dd9eb469ada1ed83453d23058d8ce365f21d26d354430601dd7e5",
+    "bytes": 28057,
+    "driveFileId": "1tUHW2Td84qty-bcaJZDVYtX15rqbc9xi",
+    "receiptSha256": "19ca6fdb658c5d32d881d44101c720990bf5e7866899d65deb27c0b085762ec1"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r3",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-5df5a972128e915d-G056-r1-claude-opus-5-6-Claude-r3.json",
+    "sha256": "fbc3adfa6003771769d95cd58ef48dda8b7e595c4f42b5205cb123df015a513a",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-5df5a972128e915d-G056-r1-claude-opus-5-6-Claude-r3.json",
+    "driveFileId": "1SebXis43g9xSdFgMhIOq2u2Is8cDH8-5",
+    "receiptSha256": "744c4d6342c94e4c14cd68e1ed445b0ca65a8291daf33c13ae639c7fb8fc5f93",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 996,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 998
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}

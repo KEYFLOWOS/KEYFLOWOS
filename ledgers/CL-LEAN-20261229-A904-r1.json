@@ -1,0 +1,102 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A904-r1",
+ "ledgerSequence": "A904",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "w2-s1",
+ "recorderWorker": "Claude-w2",
+ "timestampUtc": "2026-12-29T17:26:56Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-w2, author Claude-Gauss, reviewer Claude-r3: different workers)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "G060",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "PW-DISC-6e71ab7a8e77fafd",
+  "PW-DISC-73315111f415025c"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-6e71ab7a8e77fafd",
+   "title": "Seamstress",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G060",
+   "authorBatch": "G060",
+   "payload": {
+    "file": "LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1.json",
+    "sha256": "541699e0ab7243aa1ac23ceaed038a2e1d62750ecbb17224a257ddf066697a33",
+    "bytes": 32803,
+    "driveFileId": "1NxLNQt52CfMOcOzin30mRM71blYI9_JA",
+    "receiptSha256": "c0bf15b749490306ff5b6b6db7d910b0d058d54d086849046094400d810e4f37"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r3",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-6e71ab7a8e77fafd-G060-r1-claude-opus-5-6-Claude-r3.json",
+    "sha256": "2ead18b8304a6cfecb2b62a81cf2bec85a2acd0582c7dbb0f5d17584dc780f2e",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-6e71ab7a8e77fafd-G060-r1-claude-opus-5-6-Claude-r3.json",
+    "driveFileId": "1mARmUUJkEzloW9ChEJlNtGImvxmqUtZ_",
+    "receiptSha256": "8f611be1a2b558704b518e716e520a12fa8f519ff7bed1d3ef13c1cb137c04a0",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  },
+  {
+   "id": "PW-DISC-73315111f415025c",
+   "title": "Merchandiser",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G060",
+   "authorBatch": "G060",
+   "payload": {
+    "file": "LEAN-PW-DISC-73315111f415025c-G060r2.json",
+    "sha256": "d88aef05b20d35512f262dcddaa4abdb7ca7a1fd3f164ce22c28b1cb89e16276",
+    "bytes": 34339,
+    "driveFileId": "169tMzpRy7DgaESYprp5nSyeBUtDBverR",
+    "receiptSha256": "c51f4bf9c0c2763a15351339a88d0665e3a2509cb48689d0d2f3f7173d251d27"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r3",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-73315111f415025c-G060-r2-claude-opus-5-6-Claude-r3.json",
+    "sha256": "9078e68cd3c70bb09dc84e895102b4eedf5f976ab845cad290b6ddcccac20084",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-73315111f415025c-G060-r2-claude-opus-5-6-Claude-r3.json",
+    "driveFileId": "1litLI-LPWsdAorzxzvhrNDPAA0wDfwxh",
+    "receiptSha256": "f455679504e10712194ad94f9e5cf9eccb62a7f8a087353ba792cb42f9c29a2b",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 1002,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 1004
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}
