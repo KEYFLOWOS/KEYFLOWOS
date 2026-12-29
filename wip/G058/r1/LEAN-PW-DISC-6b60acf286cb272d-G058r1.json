@@ -1,0 +1,608 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G058r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G058",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6b60acf286cb272d",
+ "title": "Roti vendor",
+ "globalLabel": {
+  "id": "PW-DISC-6b60acf286cb272d",
+  "title": "Roti vendor",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2061 (canonicalCandidate 35-2015.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "35-2015.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "57.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1243"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 35-2015.00 (L096c3, ledger CL-LEAN-20261222-A613-r1), 35-2014.00 (L089c4, CL-LEAN-20261222-A612-r1), 35-3023.00 (L031c2, CL-LEAN-20261222-A612-r1), 41-9091.00 (L032c1, CL-LEAN-20261217-A302-r1) and 51-3011.00 (L317c1, CL-LEAN-20261222-A594-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:563. The 11 tasks of 35-2015.00 are task_statements.csv:11019-11029. O*NET lists no title with roti in it. Near titles: \"Street Vendor\" (41-9091.00, job_titles.csv:23286), \"Lunch Truck Operator\" (41-9091.00, job_titles.csv:23261), \"Sandwich Peddler\" (41-9091.00, job_titles.csv:23284), \"Vendor\" (41-9091.00, job_titles.csv:23289), \"Hot Dog Vendor\" (35-3023.00, job_titles.csv:20109), \"Hot Dog Vendor\" (35-3041.00, job_titles.csv:20208), \"Food Cart Attendant\" (35-3041.00, job_titles.csv:20197), \"Snack Bar Cook\" (35-2015.00, job_titles.csv:19948).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Three public pages (wikipedia.org on roti and on property tax, voa.gov.uk on public valuation) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: one person, sometimes with a helper, who makes roti at home or in a small kitchen in Trinidad and Tobago, cooks the fillings, and sells from a stall, van, shop counter or home. The vendor is the owner, cook, seller and bookkeeper (author judgement, UNVERIFIED). FLAG 1: anchor. The queue's anchor is the short-order cook, which fits the cooking to order. The selling fits 41-9091.00 (Street Vendor) or 35-3023.00 (fast food counter) as well; the anchor is kept, and label duties are taken from the better codes. FLAG 2: possible alias. The certified 41-9091.00 dossier names a doubles, roti, coconut or snow-cone vendor with a cart or van in its own scope, and the queue already treats Snow cone vendor (PW-DISC-8661d8fc3cde696b) and Coconut vendor (PW-DISC-8dfc12d55e494e36) as aliases of that code. The queue refused that for this title because the vendor also cooks. FLAG 3: near titles, each queued for its own dossier under 41-9091.00: Doubles and pies vendor (PW-DISC-f604e838a583d6f2, IG332) fries and fills bara and pies, and sells quickly by the piece, mostly early in the day; Street food vendor (PW-DISC-bb4d0225f840a6ce, IG194) is the general title for food cooked and sold in the street. Home-based caterer (PW-DISC-f9aac8c5eba4b427, IG342) cooks for events by order. A roti vendor's own work is the rolled skin, the cooked fillings held hot and folding to order, at a meal's price. Product setting: a business new to v1 sells by invoice to a named contact. Store orders and quick sale are kept for a business that already used them (packages/shared/src/v1-modules.ts:357; docs/reconstruction/BUILD-MAP-001.md:1270). A search of the sales, stock, catalogue and web code and the schema for change due, cash count, opening float, food safety, temperature log, hot holding, use-by and allergen finds nothing.",
+ "coreDuties": [
+  {
+   "id": "2187",
+   "duty": "Clean food preparation equipment, work areas, and counters or tables.",
+   "taskType": "Core",
+   "importance": 4.83,
+   "rows": [
+    "task_statements.csv:11019",
+    "task_ratings.csv:96201"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "18725",
+   "duty": "Restock kitchen supplies, rotate food, and stamp the time and date on food in coolers.",
+   "taskType": "Core",
+   "importance": 4.69,
+   "rows": [
+    "task_statements.csv:11020",
+    "task_ratings.csv:96210"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "2192",
+   "duty": "Complete orders from steam tables, placing food on plates and serving customers at tables or counters.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:11021",
+    "task_ratings.csv:96219"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "2188",
+   "duty": "Plan work on orders so that items served together are finished at the same time.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:11022",
+    "task_ratings.csv:96228"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "18726",
+   "duty": "Perform food preparation tasks, such as making sandwiches, carving meats, making soups or salads, baking breads or desserts, and brewing coffee or tea.",
+   "taskType": "Core",
+   "importance": 4.43,
+   "rows": [
+    "task_statements.csv:11024",
+    "task_ratings.csv:96246"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "18727",
+   "duty": "Perform general cleaning activities in kitchen and dining areas.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:11025",
+    "task_ratings.csv:96255"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "2190",
+   "duty": "Take orders from customers and cook foods requiring short preparation times, according to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:11026",
+    "task_ratings.csv:96264"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "2194",
+   "duty": "Order supplies and stock them on shelves.",
+   "taskType": "Supplemental",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:11028",
+    "task_ratings.csv:96282"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "2195",
+   "duty": "Accept payments, and make change or write charge slips as necessary.",
+   "taskType": "Supplemental",
+   "importance": 3.06,
+   "rows": [
+    "task_statements.csv:11029",
+    "task_ratings.csv:96291"
+   ],
+   "anchor": "35-2015.00"
+  },
+  {
+   "id": "L-11919",
+   "duty": "Roll, knead, cut, or shape dough to form sweet rolls, pie crusts, tarts, cookies, or other products.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:15963",
+    "task_ratings.csv:140256"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-3011.00 Bakers, task 11919, statement copied exactly (task_statements.csv:15963; importance and type are that occupation's). For this title: making the roti skin: kneading and resting the dough, filling and rolling it, and shaping it for the hot flat plate. It is a baker's task in O*NET; the anchor's only bread words are \"baking breads\" inside a long list"
+  },
+  {
+   "id": "L-2170",
+   "duty": "Season and cook food according to recipes or personal judgment and experience.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:11003",
+    "task_ratings.csv:96057"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2014.00 Cooks, Restaurant, task 2170, statement copied exactly (task_statements.csv:11003; importance and type are that occupation's). For this title: cooking the curried fillings and the sauces, by the vendor's own recipe and taste. The anchor's cooking is grilling, frying and sandwiches"
+  },
+  {
+   "id": "L-18723",
+   "duty": "Ensure food is stored and cooked at correct temperature by regulating temperature of ovens, broilers, grills, and roasters.",
+   "taskType": "Core",
+   "importance": 4.74,
+   "rows": [
+    "task_statements.csv:10999",
+    "task_ratings.csv:96021"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2014.00 Cooks, Restaurant, task 18723, statement copied exactly (task_statements.csv:10999; importance and type are that occupation's). For this title: keeping meat and other fillings hot from the time they are cooked until the last roti is sold, often away from a full kitchen"
+  },
+  {
+   "id": "L-2178",
+   "duty": "Estimate expected food consumption, requisition or purchase supplies, or procure food from storage.",
+   "taskType": "Supplemental",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:11015",
+    "task_ratings.csv:96165"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2014.00 Cooks, Restaurant, task 2178, statement copied exactly (task_statements.csv:11015; importance and type are that occupation's). For this title: judging how many skins and how much of each filling to make for the day, so that little is left over, and buying for it"
+  },
+  {
+   "id": "L-2186",
+   "duty": "Plan and price menu items.",
+   "taskType": "Supplemental",
+   "importance": 3.46,
+   "rows": [
+    "task_statements.csv:11018",
+    "task_ratings.csv:96192"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2014.00 Cooks, Restaurant, task 2186, statement copied exactly (task_statements.csv:11018; importance and type are that occupation's). For this title: deciding which rotis to sell and at what price when the price of meat, flour or oil moves"
+  },
+  {
+   "id": "L-13242",
+   "duty": "Stock carts or stands.",
+   "taskType": "Supplemental",
+   "importance": 2.7,
+   "rows": [
+    "task_statements.csv:12429",
+    "task_ratings.csv:108729"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-9091.00 Door-to-Door Sales Workers, News and Street Vendors, and Related Workers, task 13242, statement copied exactly (task_statements.csv:12429; importance and type are that occupation's). For this title: loading the van, cart or stall with skins, fillings, wrapping and drinks before opening"
+  },
+  {
+   "id": "L-23099",
+   "duty": "Communicate with customers regarding orders, comments, and complaints.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:11085",
+    "task_ratings.csv:96795"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-3023.00 Fast Food and Counter Workers, task 23099, statement copied exactly (task_statements.csv:11085; importance and type are that occupation's). For this title: telling callers and people in the line what is ready and what is finished, taking orders ahead by phone or message, and putting a wrong order right"
+  },
+  {
+   "id": "L-23103",
+   "duty": "Balance receipts and payments in cash registers.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:11084",
+    "task_ratings.csv:96786"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-3023.00 Fast Food and Counter Workers, task 23103, statement copied exactly (task_statements.csv:11084; importance and type are that occupation's). For this title: counting the day's cash against what was sold. The small vendor has a cash box and not a register"
+  },
+  {
+   "id": "L-2185",
+   "duty": "Keep records and accounts.",
+   "taskType": "Supplemental",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:11013",
+    "task_ratings.csv:96147"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-2014.00 Cooks, Restaurant, task 2185, statement copied exactly (task_statements.csv:11013; importance and type are that occupation's). For this title: writing up sales, supplies and costs. The vendor is usually the owner and has no office to do it"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 9 of the anchor's 11 tasks: the 8 that the certified dossier rates, and 18726 (food preparation). Left out: 2189 (fries, eggs and pancakes) and 2191 (hamburgers, steaks and chops), foods this vendor does not sell; cooking the fillings is L-2170. Label-specific: nine tasks copied exactly from four other O*NET codes, for the dough, the fillings, hot holding, how much to make, the menu and prices, loading the stall, customers' messages, the cash count and the accounts.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Inventory control software",
+   "row": "software_skills.csv:25243"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "Plexis Software Plexis POS",
+   "row": "software_skills.csv:25244"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "RestaurantPlus PRO",
+   "row": "software_skills.csv:25245"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26657"
+  }
+ ],
+ "toolsNote": "Three of the five software rows O*NET lists for 35-2015.00 and one for 41-9091.00. The named makes are examples. Many small vendors may use only a phone, a notebook and a cash box (author judgement, UNVERIFIED). The rolling pin, hot flat plate, food warmer and scales are not in the software list.",
+ "records": [
+  {
+   "name": "Menu and prices",
+   "fields": [
+    "roti or filling",
+    "price",
+    "ready today or finished",
+    "extras such as pepper sauce"
+   ],
+   "basis": "task 2186 of 35-2014.00; product: a product with name, description, price and an active switch"
+  },
+  {
+   "name": "Order",
+   "fields": [
+    "customer name or number",
+    "roti, filling and how many",
+    "pepper and other wishes",
+    "collect at what time",
+    "paid or not"
+   ],
+   "basis": "tasks 2190, 23099 of 35-3023.00; product: an invoice to a named contact, with no collection time"
+  },
+  {
+   "name": "Day plan",
+   "fields": [
+    "skins to roll",
+    "amount of each filling",
+    "left over from the day before",
+    "what to buy"
+   ],
+   "basis": "tasks 18726, 2178 of 35-2014.00; product: none"
+  },
+  {
+   "name": "Supplies bought",
+   "fields": [
+    "date",
+    "seller",
+    "item and amount",
+    "cost",
+    "receipt"
+   ],
+   "basis": "task 2194; product: an expense or a bill"
+  },
+  {
+   "name": "Food check",
+   "fields": [
+    "filling",
+    "time cooked",
+    "heat reading and time",
+    "thrown away and why"
+   ],
+   "basis": "tasks 18723 of 35-2014.00, 18725; product: none, except a stock write-off in whole units"
+  },
+  {
+   "name": "Daily cash count",
+   "fields": [
+    "money at the start",
+    "cash sales",
+    "card, transfer or link sales",
+    "cash paid out",
+    "counted at the end",
+    "over or short"
+   ],
+   "basis": "task 23103 of 35-3023.00; product: a list of recorded payments only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Decide how much to make today and buy what is short",
+   "duty": "L-2178",
+   "decision": {
+    "question": "Is there enough flour, meat and wrapping for the day?",
+    "branches": [
+     "yes: start the dough",
+     "no: buy more, or make less and take one filling off the menu"
+    ]
+   }
+  },
+  {
+   "step": "Knead, rest, fill and roll the dough",
+   "duty": "L-11919"
+  },
+  {
+   "step": "Cook the fillings and sauces",
+   "duty": "L-2170"
+  },
+  {
+   "step": "Load the stall or van",
+   "duty": "L-13242"
+  },
+  {
+   "step": "Keep the fillings hot and check them",
+   "duty": "L-18723",
+   "decision": {
+    "question": "Is the filling still hot enough and fresh?",
+    "branches": [
+     "yes: keep selling",
+     "cooling: heat it fully again",
+     "in doubt: throw it away and write it down"
+    ]
+   }
+  },
+  {
+   "step": "Tell people what is ready and take orders ahead",
+   "duty": "L-23099"
+  },
+  {
+   "step": "Take the order at the counter",
+   "duty": "2190",
+   "decision": {
+    "question": "Is that filling still there?",
+    "branches": [
+     "yes: make it",
+     "no: offer another and mark it finished"
+    ]
+   }
+  },
+  {
+   "step": "Fill, fold, wrap and hand over",
+   "duty": "2192"
+  },
+  {
+   "step": "Take the money and give change",
+   "duty": "2195"
+  },
+  {
+   "step": "Clean up",
+   "duty": "2187"
+  },
+  {
+   "step": "Count the cash",
+   "duty": "L-23103"
+  },
+  {
+   "step": "Write up the day",
+   "duty": "L-2185"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. A vendor with a helper splits the cooking and the selling.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a roti vendor needs a food handler's badge, a registered kitchen, a permit for the street or a stall, what heat and cleaning rules apply, whether food made at home may be sold, and what tax and receipts apply to small cash sales were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "2187",
+   "status": "missing",
+   "product": "cleaning the hot plate, pots, counter and stall is a physical act. No page does any part of it. That it was done can be a calendar event marked done (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/event-drawer.tsx:327), which sits around it. Not held: a cleaning list with a tick and a time for each item",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L004 kitchen amendment. Referenced."
+  },
+  {
+   "duty": "18725",
+   "status": "partial",
+   "product": "the count, not the date. Packed goods such as flour, oil, wrapping and drinks can be counted on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219) at storefront write, each with a level at which to buy again (packages/db/prisma/schema.prisma:5902), and spoiled goods taken off with the reason Damaged/Expired (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646). Counts are whole units (packages/db/prisma/schema.prisma:5900), so half a bag of flour cannot be held, and each item kept in stock is a product that counts in the Free plan's 25 (apps/server/src/modules/subscriptions/plans.ts:348). Not held: the date a filling was cooked or a pack opened, and a use-by date. Settings > Compliance has an expiry-date tool, but it runs on made-up batches and saves nothing (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:188; apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:198), and no page calls the server route that would save real ones (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:311)",
+   "followUp": "Planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo); L005 draft FU-ATLAS-PRICE-LABELS with its L027 date-label amendment; L004 draft FU-ATLAS-RECIPE-STOCK (part units). Referenced."
+  },
+  {
+   "duty": "2192",
+   "status": "missing",
+   "product": "filling, folding and handing over the roti is a physical act. No page does any part of it. An invoice line says what was ordered and has no state for ready or handed over",
+   "followUp": "L027 draft FU-ATLAS-ORDER-TICKET with its L031 amendment (order number, instructions, run-out flag). Referenced."
+  },
+  {
+   "duty": "2188",
+   "status": "missing",
+   "product": "working out what to roll, heat and fold so that one customer's order is ready together is the vendor's judgement. main now has a kitchen screen that lists orders (apps/web/src/app/app/display/page.tsx:89), but only the quick sale page sends to it (apps/web/src/app/app/commerce/quick-sale/page.tsx:383), and a new v1 business is told that quick sale is not available (apps/web/src/app/app/commerce/quick-sale/page.tsx:141). It lists orders and times nothing",
+   "followUp": "L027 draft FU-ATLAS-ORDER-TICKET with its L031 amendment (order number, instructions, run-out flag) with the L096 amendment (cook time per item); KP2-STORE-ENTITLEMENT-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:13743, todo). Referenced."
+  },
+  {
+   "duty": "18726",
+   "status": "missing",
+   "product": "preparing vegetables, fillings and drinks is a physical act. No page does any part of it. A list of what to prepare for the day is not held",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER with its L076 daily prep-list amendment. Referenced."
+  },
+  {
+   "duty": "18727",
+   "status": "missing",
+   "product": "cleaning the kitchen and the place where customers stand or sit is a physical act. No page does any part of it",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L004 kitchen amendment. Referenced."
+  },
+  {
+   "duty": "2190",
+   "status": "partial",
+   "product": "taking the order, not the cooking. An order can be an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/web/src/app/app/commerce/invoices/new/page.tsx:215) with the dish, the number and how the customer wants it typed on the line. It needs a named customer (apps/web/src/app/app/commerce/invoices/new/page.tsx:180), so people in a line can only share one contact made for them, and the Free plan allows 5 invoices a month (apps/server/src/modules/subscriptions/plans.ts:345; no limit on Flow, apps/server/src/modules/subscriptions/plans.ts:399). A large order for an event can be a quote the customer accepts (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Quick sale, made for a counter, is refused to a new v1 business (apps/web/src/app/app/commerce/quick-sale/page.tsx:141; packages/shared/src/v1-modules.ts:357). Not held: an order number to call, and the time an order will be collected",
+   "followUp": "L027 draft FU-ATLAS-ORDER-TICKET with its L031 amendment (order number, instructions, run-out flag); L001 draft FU-ATLAS-COUNTER-CHECKOUT with its L005 (walk-in) and L028 (change due, Free plan) amendments; KP2-STORE-ENTITLEMENT-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:13743, todo). Referenced."
+  },
+  {
+   "duty": "2194",
+   "status": "partial",
+   "product": "the paper side of buying. What was bought can be an expense or a bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), under a category such as Ingredients (apps/server/src/modules/templates/templates.service.ts:272), and packed goods can be added to stock on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219) at storefront write. The buying and the stock are two separate entries. Not held: a shopping list or order with items and amounts. Purchase orders are hidden (packages/shared/src/v1-modules.ts:661), and an approval request for a purchase carries a title and a description only (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:153), of little use to one person",
+   "followUp": "L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "2195",
+   "status": "partial",
+   "product": "recording the money. Once the invoice has been sent (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:568), a payment is recorded with its method, among them cash, card and bank transfer (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:870), or the customer is sent a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312). Not held: the cash handed over and the change to give; the page only warns when more than the balance is typed (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:330). For a line at a stall these are too many steps, and the 5-a-month limit applies (apps/server/src/modules/subscriptions/plans.ts:345). Counting change is physical",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT with its L005 (walk-in) and L028 (change due, Free plan) amendments; KP2-STORE-ENTITLEMENT-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:13743, todo). Referenced."
+  },
+  {
+   "duty": "L-11919",
+   "status": "missing",
+   "product": "kneading, filling and rolling dough is a physical act. No page does any part of it",
+   "followUp": "None proposed: shaping dough is outside KEYFLOW, as in the certified 51-3011.00."
+  },
+  {
+   "duty": "L-2170",
+   "status": "missing",
+   "product": "seasoning and cooking is a physical act. No page does any part of it. A recipe could only be typed as general text; no page holds ingredients with amounts",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK with its L025 amendment. Referenced."
+  },
+  {
+   "duty": "L-18723",
+   "status": "missing",
+   "product": "keeping food at a safe heat is a physical act and a check. No page does any part of it. A reading could be typed in a calendar event's description (apps/web/src/app/app/calendar/create-event-dialog.tsx:166) and nowhere as a number with a limit",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L004 food-safety, L027 readings and L076 hot-holding amendments. Referenced."
+  },
+  {
+   "duty": "L-2178",
+   "status": "partial",
+   "product": "two parts of it. What sold before can be read on the Reports page, units for each item in a period (apps/web/src/lib/nav-config.ts:250; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:226; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32), but only for sales that were invoiced and paid. What was bought can be an expense or a bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: how much flour and meat a day's sales will need, and what was left over. Judging tomorrow's crowd is the vendor's own",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (expected use); L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Referenced."
+  },
+  {
+   "duty": "L-2186",
+   "status": "partial",
+   "product": "the menu and its prices. Each roti can be a product with a name, description and price at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/web/src/app/app/commerce/hooks/use-products.ts:268; apps/server/src/modules/commerce/commerce.controller.ts:386), and shows on the public page while active (apps/web/src/app/book/[slug]/page.tsx:668). Onboarding knows the word roti and offers a Food and Beverage set with a Lunch Special (apps/server/src/modules/onboarding-concierge/industry-templates.ts:139; apps/server/src/modules/onboarding-concierge/industry-templates.ts:141). Not held: what one roti costs to make. The product's cost form cannot save: the page sends POST (apps/web/src/lib/api/product-cost.ts:49) and the server takes PATCH (apps/server/src/modules/commerce/commerce.controller.ts:525). It is also made for goods bought to resell",
+   "followUp": "L004 draft FU-ATLAS-RECIPE-STOCK (dish cost from ingredients); L035 draft FU-ATLAS-MENU-SECTIONS; L025 draft FU-ATLAS-COST-PROFILE-SAVE. Referenced."
+  },
+  {
+   "duty": "L-13242",
+   "status": "partial",
+   "product": "the count of packed goods. A van or stall can be a second stock location, and goods moved to it by a transfer at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198); the Free plan allows one location (apps/server/src/modules/subscriptions/plans.ts:364) and Flow three (apps/server/src/modules/subscriptions/plans.ts:412). Nothing sold on an invoice leaves stock: the sales server code writes no stock. Not held: fillings and skins loaded, sold and brought back. Loading is physical",
+   "followUp": "L032 draft FU-ATLAS-ROUTE-SETTLEMENT; L002 draft FU-ATLAS-INVOICE-STOCK. Referenced."
+  },
+  {
+   "duty": "L-23099",
+   "status": "partial",
+   "product": "what customers can see and ask. The public page shows each active product with its price and marks it not for sale to a new business (apps/web/src/app/book/[slug]/page.tsx:668; apps/web/src/app/book/[slug]/page.tsx:673); its Ask about this button opens a WhatsApp chat naming the dish when the business has a phone number (apps/web/src/app/book/[slug]/components/item-detail-modal.tsx:75; apps/web/src/app/book/[slug]/components/item-detail-modal.tsx:166). A dish that is finished can be made inactive (apps/web/src/app/app/commerce/products/product-form-modal.tsx:827), and a dated banner can say what is on today (apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/book/[slug]/page.tsx:1573). A complaint can be a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: the chat in KEYFLOW, since WhatsApp there is hidden (packages/shared/src/v1-modules.ts:784), and an order made from the message",
+   "followUp": "L027 draft FU-ATLAS-ORDER-TICKET with its L031 amendment (order number, instructions, run-out flag); L004 draft FU-ATLAS-COMPLAINT-LOG; KP2-STORE-ENTITLEMENT-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:13743, todo). Referenced."
+  },
+  {
+   "duty": "L-23103",
+   "status": "partial",
+   "product": "one side of the count. The Payments page lists each payment recorded by hand with its amount, method and date (apps/web/src/lib/nav-config.ts:242; apps/web/src/app/app/payments/page.tsx:804; apps/web/src/app/app/payments/page.tsx:808). It covers only sales that were invoiced. Not held: the money the box started with, the cash counted, the day's total by method, and an amount over or short",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP with its L004 and L005 amendments; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo). Referenced."
+  },
+  {
+   "duty": "L-2185",
+   "status": "partial",
+   "product": "each cost can be an expense or a bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279); sales that are invoiced and paid reach the Reports page (apps/web/src/lib/nav-config.ts:250). A day's takings that were not invoiced can be entered by hand as a manual journal at revenue write (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/lib/nav-config.ts:257), which asks for debits and credits. Not held: a plain entry of the day's cash sales, and records of cooking, waste and temperature",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L004 draft FU-ATLAS-RECIPE-STOCK. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Roti vendor (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "menu, orders, quotes, payments, the hand entry of takings and the Reports page: rows 2190, 2195, L-2178, L-2186, L-23103 and L-2185 (apps/server/src/modules/commerce/commerce.controller.ts:364; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/finance/finance.controller.ts:156; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32)"
+  },
+  {
+   "role": "Roti vendor (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock counts, a second location, and the public page's banner and hours: rows 18725, 2194, L-13242 and L-23099 (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/app/store/components/catalog-mode.tsx:200); the Inventory entry sits in the Sales menu (apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Roti vendor (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplies and other costs: rows 2194, L-2178 and L-2185 (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Roti vendor (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "regular customers and complaints: rows 2190 and L-23099 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Roti vendor (owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "calendar events, as context in rows 2187 and L-18723 (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Helper at the stall (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "seeing the menu and orders; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Writing it would also open refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233) and price changes (apps/server/src/modules/commerce/commerce.controller.ts:386), so the vendor may keep the money (author judgement)"
+  },
+  {
+   "role": "Helper at the stall (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "seeing stock (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Helper at the stall (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "the vendor does the buying (author judgement)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The vendor is the business owner and holds every module, so every partial row can be done by the vendor alone. The Free plan allows one bookable staff member (apps/server/src/modules/subscriptions/plans.ts:347). Roles are author judgement.",
+ "approvals": [
+  {
+   "decision": "Set or change a price",
+   "approverRole": "Roti vendor (owner)",
+   "moneyLimit": null,
+   "product": "the product's price at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:386); no approval is asked"
+  },
+  {
+   "decision": "Give a refund or a free roti for a wrong order",
+   "approverRole": "Roti vendor (owner)",
+   "moneyLimit": null,
+   "product": "a refund of the recorded payment at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233); no approval is asked"
+  },
+  {
+   "decision": "Let a regular customer pay later",
+   "approverRole": "Roti vendor (owner)",
+   "moneyLimit": null,
+   "product": "an invoice left unpaid; there is no limit per customer (L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS)"
+  },
+  {
+   "decision": "Throw food away",
+   "approverRole": "Roti vendor (owner)",
+   "moneyLimit": null,
+   "product": "a stock write-off with a reason, for counted goods only (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646)"
+  }
+ ],
+ "approvalsNote": "One person decides everything here, so an approval step would add nothing. Money limits are null: no source sets one.",
+ "ownedEvents": [
+  "invoice."
+ ],
+ "ownedEventsNote": "As in the certified anchor, for the sales the vendor invoices; ownership is author judgement. Nothing found emits an event for a batch cooked, food thrown away or a cash count.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a food badge, street permit or kitchen registration for food vendors in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 10 partial (18725, 2190, 2194, 2195, L-2178, L-2186, L-13242, L-23099, L-23103, L-2185); 8 missing (2187, 2192, 2188, 18726, 18727, L-11919, L-2170, L-18723). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All rows also rated in a certified dossier have the same status here: 8 anchor rows and all 9 label rows. 18726 (food preparation) is not rated in the certified anchor and is missing as a physical act. One fact differs from the certified anchor and not a rating: it says no kitchen display exists; main now has one, fed only by quick sale in the same browser (row 2188). No new follow-up is drafted. The main obstacle, a fast sale without a customer name, waits on the open plan item KP2-STORE-ENTITLEMENT-DECISION, which is the owner's to decide. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:15:46Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
