@@ -117,9 +117,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG003-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -240,9 +238,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG008-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -342,7 +338,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG012-INGEST-RECORD",
     "IL012-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -468,7 +463,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG017-INGEST-RECORD",
     "IL017-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -494,7 +488,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG018-INGEST-RECORD",
     "IL018-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -545,7 +538,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG020-INGEST-RECORD",
     "IL020-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -571,7 +563,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG021-INGEST-RECORD",
     "IL021-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -697,7 +688,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG026-INGEST-RECORD",
     "IL026-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -723,7 +713,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG027-INGEST-RECORD",
     "IL027-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -799,7 +788,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG030-INGEST-RECORD",
     "IL030-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -875,7 +863,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG033-INGEST-RECORD",
     "IL033-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -900,9 +887,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG034-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -926,7 +911,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG035-INGEST-RECORD",
     "IL035-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -952,7 +936,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG036-INGEST-RECORD",
     "IL036-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -978,7 +961,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG037-INGEST-RECORD",
     "IL037-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1004,7 +986,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG038-INGEST-RECORD",
     "IL038-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1029,9 +1010,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG039-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -1054,9 +1033,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG040-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -1155,7 +1132,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG044-INGEST-RECORD",
     "IL044-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1237,9 +1213,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG047-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -1263,7 +1237,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG048-INGEST-RECORD",
     "IL048-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1289,7 +1262,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG049-INGEST-RECORD",
     "IL049-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1340,7 +1312,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG051-INGEST-RECORD",
     "IL051-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1392,7 +1363,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG053-INGEST-RECORD",
     "IL053-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1418,7 +1388,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG054-INGEST-RECORD",
     "IL054-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1469,7 +1438,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG056-INGEST-RECORD",
     "IL056-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1495,7 +1463,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG057-INGEST-RECORD",
     "IL057-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1546,7 +1513,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG059-INGEST-RECORD",
     "IL059-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1877,7 +1843,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG072-INGEST-RECORD",
     "IL072-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -1903,7 +1868,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG073-INGEST-RECORD",
     "IL073-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
@@ -1954,7 +1918,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG075-INGEST-RECORD",
     "IL075-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2005,7 +1968,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG077-INGEST-RECORD",
     "IL077-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2038,7 +2000,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG078-INGEST-RECORD",
     "IL078-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
@@ -2064,7 +2025,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG079-INGEST-RECORD",
     "IL079-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2115,7 +2075,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG081-INGEST-RECORD",
     "IL081-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2141,7 +2100,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG082-INGEST-RECORD",
     "IL082-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2167,7 +2125,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG083-INGEST-RECORD",
     "IL083-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2218,7 +2175,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG085-INGEST-RECORD",
     "IL085-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2244,7 +2200,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG086-INGEST-RECORD",
     "IL086-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2270,7 +2225,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG087-INGEST-RECORD",
     "IL087-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2296,7 +2250,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG088-INGEST-RECORD",
     "IL088-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2322,7 +2275,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG089-INGEST-RECORD",
     "IL089-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2348,7 +2300,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG090-INGEST-RECORD",
     "IL090-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2374,7 +2325,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG091-INGEST-RECORD",
     "IL091-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2399,9 +2349,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG092-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -2457,7 +2405,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG094-INGEST-RECORD",
     "IL094-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2532,9 +2479,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG097-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -2558,7 +2503,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG098-INGEST-RECORD",
     "IL098-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2584,7 +2528,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG099-INGEST-RECORD",
     "IL099-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
@@ -2610,7 +2553,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG100-INGEST-RECORD",
     "IL100-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2636,7 +2578,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG101-INGEST-RECORD",
     "IL101-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2662,7 +2603,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG102-INGEST-RECORD",
     "IL102-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2713,7 +2653,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG104-INGEST-RECORD",
     "IL104-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2739,7 +2678,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG105-INGEST-RECORD",
     "IL105-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2764,9 +2702,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG106-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -2815,7 +2751,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG108-INGEST-RECORD",
     "IL108-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2841,7 +2776,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG109-INGEST-RECORD",
     "IL109-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2867,7 +2801,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG110-INGEST-RECORD",
     "IL110-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2893,7 +2826,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG111-INGEST-RECORD",
     "IL111-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -2919,7 +2851,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG112-INGEST-RECORD",
     "IL112-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -3034,7 +2965,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG116-INGEST-RECORD",
     "IL116-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -3060,7 +2990,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG117-INGEST-RECORD",
     "IL117-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -3085,9 +3014,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG118-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -3118,7 +3045,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG119-INGEST-RECORD",
     "IL119-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
@@ -3144,7 +3070,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG120-INGEST-RECORD",
     "IL120-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6198,7 +6123,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG237-INGEST-RECORD",
     "IL237-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6224,7 +6148,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG238-INGEST-RECORD",
     "IL238-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6275,7 +6198,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG240-INGEST-RECORD",
     "IL240-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6300,9 +6222,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG241-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -6402,7 +6322,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG245-INGEST-RECORD",
     "IL245-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6428,7 +6347,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG246-INGEST-RECORD",
     "IL246-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6454,7 +6372,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG247-INGEST-RECORD",
     "IL247-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6505,7 +6422,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG249-INGEST-RECORD",
     "IL249-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6537,9 +6453,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG250-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
   },
   {
@@ -6670,7 +6584,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG255-INGEST-RECORD",
     "IL255-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
@@ -6695,9 +6608,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG256-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -6746,7 +6657,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG258-INGEST-RECORD",
     "IL258-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6772,7 +6682,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG259-INGEST-RECORD",
     "IL259-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6848,7 +6757,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG262-INGEST-RECORD",
     "IL262-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6874,7 +6782,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG263-INGEST-RECORD",
     "IL263-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6900,7 +6807,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG264-INGEST-RECORD",
     "IL264-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6926,7 +6832,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG265-INGEST-RECORD",
     "IL265-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -6958,9 +6863,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG266-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
   },
   {
@@ -6984,7 +6887,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG267-INGEST-RECORD",
     "IL267-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7035,7 +6937,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG269-INGEST-RECORD",
     "IL269-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7118,7 +7019,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG272-INGEST-RECORD",
     "IL272-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7251,7 +7151,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG277-INGEST-RECORD",
     "IL277-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
@@ -7309,7 +7208,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG279-INGEST-RECORD",
     "IL279-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
@@ -7335,7 +7233,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG280-INGEST-RECORD",
     "IL280-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7360,9 +7257,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG281-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -7474,9 +7369,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG285-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
   },
   {
@@ -7582,7 +7475,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG289-INGEST-RECORD",
     "IL289-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7608,7 +7500,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG290-INGEST-RECORD",
     "IL290-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7666,7 +7557,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG292-INGEST-RECORD",
     "IL292-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7692,7 +7582,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG293-INGEST-RECORD",
     "IL293-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7718,7 +7607,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG294-INGEST-RECORD",
     "IL294-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7744,7 +7632,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG295-INGEST-RECORD",
     "IL295-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7884,7 +7771,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG300-INGEST-RECORD",
     "IL300-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -7960,7 +7846,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG303-INGEST-RECORD",
     "IL303-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8036,7 +7921,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG306-INGEST-RECORD",
     "IL306-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8062,7 +7946,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG307-INGEST-RECORD",
     "IL307-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8088,7 +7971,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG308-INGEST-RECORD",
     "IL308-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8113,9 +7995,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG309-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8139,7 +8019,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG310-INGEST-RECORD",
     "IL310-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8165,7 +8044,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG311-INGEST-RECORD",
     "IL311-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8190,9 +8068,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG312-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8216,7 +8092,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG313-INGEST-RECORD",
     "IL313-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8241,9 +8116,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG314-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8266,9 +8139,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG315-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8292,7 +8163,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG316-INGEST-RECORD",
     "IL316-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8343,7 +8213,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG318-INGEST-RECORD",
     "IL318-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8368,9 +8237,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG319-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8419,7 +8286,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG321-INGEST-RECORD",
     "IL321-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8469,9 +8335,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG323-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8520,7 +8384,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG325-INGEST-RECORD",
     "IL325-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8570,9 +8433,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG327-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8646,7 +8507,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG330-INGEST-RECORD",
     "IL330-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8736,7 +8596,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG333-INGEST-RECORD",
     "IL333-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
@@ -8761,9 +8620,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG334-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
   {
@@ -8787,7 +8644,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG335-INGEST-RECORD",
     "IL335-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -8959,7 +8815,6 @@
    ],
    "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG342-INGEST-RECORD",
     "IL342-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
@@ -9435,9 +9290,7 @@
     }
    ],
    "stateNow": "REVIEWED",
-   "unitsNow": [
-    "IG360-INGEST-RECORD"
-   ],
+   "unitsNow": [],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   }
  ],

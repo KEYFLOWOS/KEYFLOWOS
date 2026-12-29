@@ -701,7 +701,129 @@
   "CL-LEAN-20261229-A672-r1.json",
   "CL-LEAN-20261229-A673-r1.json",
   "CL-LEAN-20261229-A674-r1.json",
-  "CL-LEAN-20261229-A675-r1.json"
+  "CL-LEAN-20261229-A675-r1.json",
+  "CL-GALIAS-20261229-A676-r1.json",
+  "CL-GALIAS-20261229-A677-r1.json",
+  "CL-GALIAS-20261229-A678-r1.json",
+  "CL-GALIAS-20261229-A679-r1.json",
+  "CL-GALIAS-20261229-A680-r1.json",
+  "CL-GALIAS-20261229-A681-r1.json",
+  "CL-GALIAS-20261229-A682-r1.json",
+  "CL-GALIAS-20261229-A683-r1.json",
+  "CL-GALIAS-20261229-A684-r1.json",
+  "CL-GALIAS-20261229-A685-r1.json",
+  "CL-GALIAS-20261229-A686-r1.json",
+  "CL-GALIAS-20261229-A687-r1.json",
+  "CL-GALIAS-20261229-A688-r1.json",
+  "CL-GALIAS-20261229-A689-r1.json",
+  "CL-GALIAS-20261229-A690-r1.json",
+  "CL-GALIAS-20261229-A691-r1.json",
+  "CL-GALIAS-20261229-A692-r1.json",
+  "CL-GALIAS-20261229-A693-r1.json",
+  "CL-GALIAS-20261229-A694-r1.json",
+  "CL-GALIAS-20261229-A695-r1.json",
+  "CL-GALIAS-20261229-A696-r1.json",
+  "CL-GALIAS-20261229-A697-r1.json",
+  "CL-GALIAS-20261229-A698-r1.json",
+  "CL-GALIAS-20261229-A699-r1.json",
+  "CL-GALIAS-20261229-A700-r1.json",
+  "CL-GALIAS-20261229-A701-r1.json",
+  "CL-GALIAS-20261229-A702-r1.json",
+  "CL-GALIAS-20261229-A703-r1.json",
+  "CL-GALIAS-20261229-A704-r1.json",
+  "CL-GALIAS-20261229-A705-r1.json",
+  "CL-GALIAS-20261229-A706-r1.json",
+  "CL-GALIAS-20261229-A707-r1.json",
+  "CL-GALIAS-20261229-A708-r1.json",
+  "CL-GALIAS-20261229-A709-r1.json",
+  "CL-GALIAS-20261229-A710-r1.json",
+  "CL-GALIAS-20261229-A711-r1.json",
+  "CL-GALIAS-20261229-A712-r1.json",
+  "CL-GALIAS-20261229-A713-r1.json",
+  "CL-GALIAS-20261229-A714-r1.json",
+  "CL-GALIAS-20261229-A715-r1.json",
+  "CL-GALIAS-20261229-A716-r1.json",
+  "CL-GALIAS-20261229-A717-r1.json",
+  "CL-GALIAS-20261229-A718-r1.json",
+  "CL-GALIAS-20261229-A719-r1.json",
+  "CL-GALIAS-20261229-A720-r1.json",
+  "CL-GALIAS-20261229-A721-r1.json",
+  "CL-GALIAS-20261229-A722-r1.json",
+  "CL-GALIAS-20261229-A723-r1.json",
+  "CL-GALIAS-20261229-A724-r1.json",
+  "CL-GALIAS-20261229-A725-r1.json",
+  "CL-GALIAS-20261229-A726-r1.json",
+  "CL-GALIAS-20261229-A727-r1.json",
+  "CL-GALIAS-20261229-A728-r1.json",
+  "CL-GALIAS-20261229-A729-r1.json",
+  "CL-GALIAS-20261229-A730-r1.json",
+  "CL-GALIAS-20261229-A731-r1.json",
+  "CL-GALIAS-20261229-A732-r1.json",
+  "CL-GALIAS-20261229-A733-r1.json",
+  "CL-GALIAS-20261229-A734-r1.json",
+  "CL-GALIAS-20261229-A735-r1.json",
+  "CL-GALIAS-20261229-A736-r1.json",
+  "CL-GALIAS-20261229-A737-r1.json",
+  "CL-GALIAS-20261229-A738-r1.json",
+  "CL-GALIAS-20261229-A739-r1.json",
+  "CL-GALIAS-20261229-A740-r1.json",
+  "CL-GALIAS-20261229-A741-r1.json",
+  "CL-GALIAS-20261229-A742-r1.json",
+  "CL-GALIAS-20261229-A743-r1.json",
+  "CL-GALIAS-20261229-A744-r1.json",
+  "CL-GALIAS-20261229-A745-r1.json",
+  "CL-GALIAS-20261229-A746-r1.json",
+  "CL-GALIAS-20261229-A747-r1.json",
+  "CL-GALIAS-20261229-A748-r1.json",
+  "CL-GALIAS-20261229-A749-r1.json",
+  "CL-GALIAS-20261229-A750-r1.json",
+  "CL-GALIAS-20261229-A751-r1.json",
+  "CL-GALIAS-20261229-A752-r1.json",
+  "CL-GALIAS-20261229-A753-r1.json",
+  "CL-GALIAS-20261229-A754-r1.json",
+  "CL-GALIAS-20261229-A755-r1.json",
+  "CL-GALIAS-20261229-A756-r1.json",
+  "CL-GALIAS-20261229-A757-r1.json",
+  "CL-GALIAS-20261229-A758-r1.json",
+  "CL-GALIAS-20261229-A759-r1.json",
+  "CL-GALIAS-20261229-A760-r1.json",
+  "CL-GALIAS-20261229-A761-r1.json",
+  "CL-GALIAS-20261229-A762-r1.json",
+  "CL-GALIAS-20261229-A763-r1.json",
+  "CL-GALIAS-20261229-A764-r1.json",
+  "CL-GALIAS-20261229-A765-r1.json",
+  "CL-GALIAS-20261229-A766-r1.json",
+  "CL-GALIAS-20261229-A767-r1.json",
+  "CL-GALIAS-20261229-A768-r1.json",
+  "CL-GALIAS-20261229-A769-r1.json",
+  "CL-GALIAS-20261229-A770-r1.json",
+  "CL-GALIAS-20261229-A771-r1.json",
+  "CL-GALIAS-20261229-A772-r1.json",
+  "CL-GALIAS-20261229-A773-r1.json",
+  "CL-GALIAS-20261229-A774-r1.json",
+  "CL-GALIAS-20261229-A775-r1.json",
+  "CL-GALIAS-20261229-A776-r1.json",
+  "CL-GALIAS-20261229-A777-r1.json",
+  "CL-GALIAS-20261229-A778-r1.json",
+  "CL-GALIAS-20261229-A779-r1.json",
+  "CL-GALIAS-20261229-A780-r1.json",
+  "CL-GALIAS-20261229-A781-r1.json",
+  "CL-GALIAS-20261229-A782-r1.json",
+  "CL-GALIAS-20261229-A783-r1.json",
+  "CL-GALIAS-20261229-A784-r1.json",
+  "CL-GALIAS-20261229-A785-r1.json",
+  "CL-GALIAS-20261229-A786-r1.json",
+  "CL-GALIAS-20261229-A787-r1.json",
+  "CL-GALIAS-20261229-A788-r1.json",
+  "CL-GALIAS-20261229-A789-r1.json",
+  "CL-GALIAS-20261229-A790-r1.json",
+  "CL-GALIAS-20261229-A791-r1.json",
+  "CL-GALIAS-20261229-A792-r1.json",
+  "CL-GALIAS-20261229-A793-r1.json",
+  "CL-GALIAS-20261229-A794-r1.json",
+  "CL-GALIAS-20261229-A795-r1.json",
+  "CL-GALIAS-20261229-A796-r1.json",
+  "CL-GALIAS-20261229-A797-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1000,9 +1122,9 @@
  },
  "v1_globalAliasCovered": {
   "standard": "LC-D69g alias of a global label (PW-DISC id, queue method ALIAS) to the breadth-, lean- or depth-certified O*NET code it equals or narrows; not a dossier; each label once; separate from breadth, depth, lean and v1_aliasCovered",
-  "covered": 286,
+  "covered": 432,
   "denominator": 2211,
-  "percent": 12.9353,
+  "percent": 19.5387,
   "alsoInV1Breadth": 254,
   "additive": "NOT_ADDITIVE: a label already breadth-admitted counts in v1 too; never add this figure to v1, v1_inScope or any other figure (the queue's countsInV1AtScoping marks 439 such alias labels)",
   "queueAliasLabels": 261,
@@ -1025,7 +1147,7 @@
    "NEEDS_DOSSIER": 450,
    "NEEDS_REVIEW": 0
   },
-  "aliasRecorded": 25,
+  "aliasRecorded": 171,
   "leanCertified": 0,
   "records": [
    "IG001",
@@ -7012,6 +7134,982 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A676-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A677-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A678-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A679-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A680-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A681-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A682-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A683-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A684-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A685-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A686-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A687-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A688-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A689-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A690-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A691-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A692-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A693-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A694-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A695-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A696-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A697-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A698-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A699-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A700-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A701-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A702-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A703-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A704-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A705-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A706-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A707-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A708-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A709-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A710-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A711-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A712-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A713-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A714-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A715-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A716-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A717-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A718-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A719-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A720-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A721-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A722-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A723-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A724-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A725-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A726-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A727-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A728-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A729-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A730-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A731-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A732-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A733-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A734-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A735-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A736-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A737-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A738-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A739-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A740-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A741-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A742-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A743-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A744-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A745-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A746-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A747-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A748-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A749-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A750-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A751-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A752-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A753-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A754-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A755-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A756-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A757-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A758-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A759-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A760-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A761-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A762-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A763-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A764-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A765-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A766-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A767-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A768-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A769-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A770-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A771-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A772-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A773-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A774-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A775-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A776-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A777-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A778-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A779-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A780-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A781-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A782-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A783-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A784-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A785-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A786-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A787-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A788-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A789-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A790-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A791-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A792-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A793-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A794-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A795-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A796-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-GALIAS-20261229-A797-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -9580,18 +10678,93 @@
   "53-7199.00"
  ],
  "globalAliasCoveredIds": [
+  "PW-DISC-01303d3beb16b992",
+  "PW-DISC-01578391e92ad110",
   "PW-DISC-021d22c2c857e8bf",
   "PW-DISC-02a51e9e856119e7",
   "PW-DISC-02ab93bd21d271a2",
   "PW-DISC-031028096ae3d0ca",
+  "PW-DISC-038740ef981ab56f",
+  "PW-DISC-03cdb9fc6ade877a",
   "PW-DISC-046fb2992a97b360",
   "PW-DISC-050c0f302098a117",
+  "PW-DISC-05d9d1e1784b23bb",
   "PW-DISC-05ec67ca6e5b3188",
+  "PW-DISC-07e636222559ff07",
+  "PW-DISC-08b83904e6f952dc",
+  "PW-DISC-099d652de7841a35",
+  "PW-DISC-09f926d906f58cac",
+  "PW-DISC-0c7cb92303c92a8d",
+  "PW-DISC-0d007bf0734d4d2a",
+  "PW-DISC-0e797c57d7b54ebe",
+  "PW-DISC-0ec270d6f0161447",
+  "PW-DISC-0eeab3d346bb192b",
+  "PW-DISC-0f0c169dba069a1a",
+  "PW-DISC-0f9467276fe97da3",
+  "PW-DISC-10c0de00b507b43b",
+  "PW-DISC-10dc1025daac9be8",
+  "PW-DISC-115b08698852cc1a",
+  "PW-DISC-11ebbffcd181ffbe",
+  "PW-DISC-11f62e9edbac395c",
+  "PW-DISC-1227867e7388c175",
+  "PW-DISC-129e9e47938e232c",
+  "PW-DISC-14d266b97339c42f",
+  "PW-DISC-17390066c50e120b",
+  "PW-DISC-17687e595e5db4fd",
+  "PW-DISC-17951214f777c002",
+  "PW-DISC-18ffcc38f5fe1b5b",
+  "PW-DISC-19db7131117e5a70",
+  "PW-DISC-1a34a62d42315a9b",
+  "PW-DISC-1a8af39810e76511",
+  "PW-DISC-1bad865c9d2dc8cd",
+  "PW-DISC-1c0d97ffe208ac0b",
+  "PW-DISC-1c825fcc0da9947b",
   "PW-DISC-1d437f8d43ba1dbd",
   "PW-DISC-1f755f3d3562b016",
   "PW-DISC-1f868c2a2be580b8",
   "PW-DISC-1fe8804c63071637",
   "PW-DISC-20c9abc854f258ac",
+  "PW-DISC-21aca3a2b6b8fdf0",
+  "PW-DISC-227cac71cfa10ade",
+  "PW-DISC-2322482b408c26c6",
+  "PW-DISC-252b69464c1b2df7",
+  "PW-DISC-2553b476dc17ce8b",
+  "PW-DISC-2568a9a19d72fa83",
+  "PW-DISC-26f23ef9ddfcd444",
+  "PW-DISC-27aca5c51ac8651a",
+  "PW-DISC-27ee3b79f9a47613",
+  "PW-DISC-28ca2d21a29ac913",
+  "PW-DISC-28d29cf417a74e7b",
+  "PW-DISC-28d3d6609528e913",
+  "PW-DISC-29b9afda11b1ed07",
+  "PW-DISC-2ab1f6f810a3c318",
+  "PW-DISC-2ae7ca9fda22f84a",
+  "PW-DISC-2b1395042e6b8300",
+  "PW-DISC-2b4156a9dc79bcf2",
+  "PW-DISC-2b860b74dd6da10b",
+  "PW-DISC-2c0826a6f9096b2f",
+  "PW-DISC-2d53eda9fa9f2375",
+  "PW-DISC-2d6cfbde4e830b17",
+  "PW-DISC-2d99365e9899d52d",
+  "PW-DISC-2dfc27de465e90e2",
+  "PW-DISC-2e0ac9a3b3fdac28",
+  "PW-DISC-2e9926caf5a34b36",
+  "PW-DISC-2f30a2ec837cd942",
+  "PW-DISC-2facfa5c942ff3d5",
+  "PW-DISC-30be8192043857e1",
+  "PW-DISC-30cc43d5aa8db4da",
+  "PW-DISC-316ff451a2e101ec",
+  "PW-DISC-31e7ebd6c76b2730",
+  "PW-DISC-32bb6c683453cf80",
+  "PW-DISC-332c50cc7e034da9",
+  "PW-DISC-33cf9b9f9b3d18e1",
+  "PW-DISC-33edfeff1e292d58",
+  "PW-DISC-354f8c9bba9bcd3e",
+  "PW-DISC-36de6c601707f75a",
+  "PW-DISC-370db4c3cdaa47c6",
+  "PW-DISC-371f5ceb3dae0d2c",
+  "PW-DISC-3733f7562a293e8b",
+  "PW-DISC-379bc81045e7780e",
   "PW-DISC-38abcea5537b8a49",
   "PW-DISC-38ad020ad0bc3363",
   "PW-DISC-3ae1e06682ad4720",
@@ -9855,17 +11028,88 @@
   "PW-DISC-9c98bd1bbec6422d",
   "PW-DISC-9c9a1f0476157253",
   "PW-DISC-9c9b7af9a81290b3",
+  "PW-DISC-cccfc53bb73ae440",
+  "PW-DISC-cd29703eb97d7831",
+  "PW-DISC-cde1c9386d2ad701",
+  "PW-DISC-cdf6700cd7af6e32",
+  "PW-DISC-ceac6e3dc597a776",
+  "PW-DISC-d1623716f5e571a1",
+  "PW-DISC-d1b15c1d93b17c6f",
+  "PW-DISC-d20e73bd504b2abd",
+  "PW-DISC-d2c6ded3a6e1c6a6",
+  "PW-DISC-d37aafcb40977c74",
+  "PW-DISC-d38eecba405122cf",
+  "PW-DISC-d5901b3542c0896e",
+  "PW-DISC-d5b7731d96a672a6",
+  "PW-DISC-d64844a56facc582",
+  "PW-DISC-d71fb798d0b1dd45",
+  "PW-DISC-d73a81d0e19f5a76",
+  "PW-DISC-d8ed3f2974f4ecab",
+  "PW-DISC-d9d5864ea6a873e6",
+  "PW-DISC-d9e69ad1395b1f5b",
+  "PW-DISC-da0d581362a0b0b9",
+  "PW-DISC-da38927b6823b7ef",
+  "PW-DISC-da5e056e1dfd83ed",
+  "PW-DISC-da868e8395873e6a",
+  "PW-DISC-db20d1a5865eb62c",
+  "PW-DISC-dbe1dbcaa6dc1afb",
+  "PW-DISC-dd5564d9bcf7a527",
+  "PW-DISC-ddeb717cc849d300",
+  "PW-DISC-de817f1843dce727",
+  "PW-DISC-dea6686e965f7b1e",
+  "PW-DISC-deb015f5b5347051",
+  "PW-DISC-dfc18e4492bf6352",
+  "PW-DISC-e074914fbe62f965",
+  "PW-DISC-e184f5f5da54cf5a",
+  "PW-DISC-e1a4983f19bbff94",
+  "PW-DISC-e2365edeee2b09fd",
+  "PW-DISC-e40379d896a5c3ce",
+  "PW-DISC-e410e2b77000a08f",
+  "PW-DISC-e4c58b41e3a46b04",
+  "PW-DISC-e6ae6dc694a42f2e",
+  "PW-DISC-e8cbb6ef0433c1ee",
+  "PW-DISC-ea4bba27b6146525",
+  "PW-DISC-ea79a11e03fa71d8",
+  "PW-DISC-eb547ff6f05f0f42",
+  "PW-DISC-eb6e8a1b113421c0",
+  "PW-DISC-eb70d73495902567",
+  "PW-DISC-ec319b87f38943fd",
+  "PW-DISC-ed1115e1f31dc127",
+  "PW-DISC-ed69784801b9eec4",
+  "PW-DISC-ed6dd5f03d05b4ab",
+  "PW-DISC-ed74b5276be5a71c",
+  "PW-DISC-ed954f1f8042fda9",
+  "PW-DISC-edd4c6cfec980c4f",
+  "PW-DISC-eddee8edf9206fa9",
+  "PW-DISC-ee01a47671596c34",
+  "PW-DISC-ee8c95133912925a",
+  "PW-DISC-eeef78737167033a",
+  "PW-DISC-f00de00ebc8eb759",
+  "PW-DISC-f07f467ba81b859f",
+  "PW-DISC-f0b8fc74e73324b0",
+  "PW-DISC-f145c6fd2adc7165",
+  "PW-DISC-f1e3476df43ca88e",
+  "PW-DISC-f26f4ed16dd8abed",
+  "PW-DISC-f36875b221dbda23",
+  "PW-DISC-f38e3e0c35e3c980",
+  "PW-DISC-f4f49f1b45c6d1ad",
+  "PW-DISC-f6b11fb5acdf4776",
+  "PW-DISC-f718e0f44f09148e",
+  "PW-DISC-f74c9c66001ffb37",
+  "PW-DISC-f7a4d078421fff3d",
   "PW-DISC-f7b0bf6789c6a48c",
   "PW-DISC-f7c14e720464402c",
   "PW-DISC-f8118a24f5386569",
   "PW-DISC-f83c5df025a3f99d",
   "PW-DISC-f84ce425dbff5985",
   "PW-DISC-f90f3f0591f10963",
+  "PW-DISC-f9f7628e3f2c5e2f",
   "PW-DISC-fa0f790b5da95736",
   "PW-DISC-fb5864373b18cb6f",
   "PW-DISC-fbc17583718806c0",
   "PW-DISC-fbde072d63d41bee",
-  "PW-DISC-fc37c7e4b889adec"
+  "PW-DISC-fc37c7e4b889adec",
+  "PW-DISC-ffc71ff0955dcfcd"
  ],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
