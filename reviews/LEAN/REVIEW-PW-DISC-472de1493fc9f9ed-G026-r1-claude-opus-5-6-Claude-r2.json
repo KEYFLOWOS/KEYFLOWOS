@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-472de1493fc9f9ed-G026r1.json",
+  "sha256": "4d78e71995572af472e1e9585c19f3b21e6ae568c9ff6cf9bb878778fcb27e43"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 17 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 17 statuses equal those in the certified 15-1253.00, 15-2051.00 and 15-2041.00, whose files I opened (sha256 as certified). The selection note accounts for all 30 anchor tasks. My own searches find no rubric, grader, evaluation run or eval score in apps/web/src or the schema.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Task 14645, 'Plan test schedules or strategies in accordance with project scope or delivery dates', is left out as being about software releases. An evaluation paid per project has a scope and a delivery date too. Its substance is held in 14638 (the plan, with its dates named as not held) and 14660 (the graders' times), so no gap is hidden.",
+   "fix": "Consider 14645 as a row if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Row 14642 is right that the Tasks page adds a title only. A dated task can also be made from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:234-237). It holds none of the fields the row names as missing, so partial stands.",
+   "fix": "Add the path if revised."
+  },
+  {
+   "severity": "note",
+   "text": "followups-G026.json was read. It amends an earlier draft, says so, puts that draft's owner question first and proposes nothing as decided. The earlier draft was not opened here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:05:34Z"
+}

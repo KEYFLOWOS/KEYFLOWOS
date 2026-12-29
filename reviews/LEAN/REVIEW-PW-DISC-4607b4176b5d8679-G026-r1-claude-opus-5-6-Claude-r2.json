@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4607b4176b5d8679-G026r1.json",
+  "sha256": "3d254dbb92ba2b3e65c66049c93dbb5aaee373c68563c2a903a3d02ea04bd691"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 12 statuses equal those in the certified 15-1221.00, 17-2111.00, 15-1299.04, 15-2041.00 and 15-2051.00, whose files I opened (sha256 as certified). The selection note accounts for all 15 anchor tasks. My own searches find no jailbreak, rubric, peer review, research paper or preprint, and no page that calls the eval/run route.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The title is ambiguous and the dossier says so first: it is written for the technical reading because the queue anchors it on 15-1221.00, and it lists what the policy reading would change. That is the right reading for this anchor. Confirming it is the owner's choice, not this review's.",
+   "fix": "None; keep the statement."
+  },
+  {
+   "severity": "note",
+   "text": "The analogies are fair and marked as such. 17-2111.00 task 21867 is about harm from product misuse in general, and 15-1299.04 task 21749 is the nearest O*NET states to attacking a model on purpose.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 14624 is right that the contact's Tasks page sends a title only. A dated contact task can still be made in v1 from the contact's detail panel, from the Next Scheduled Interaction date (apps/web/src/components/contacts/contact-detail-info.tsx:234-237), and with a priority from its recommendations page (contacts/[contactId]/recommendations/page.tsx:85). Neither sends an assignee, so work given to a member with a deadline is still not held and partial stands.",
+   "fix": "Add both paths to row 14624 if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:05:34Z"
+}
