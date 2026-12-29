@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-752d3cecaed6cdee-G030r1.json",
+  "sha256": "375f36c96fe219619bf97ab58b3eefa0a2922f5758915cbb1317d7d019dce368"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The write guards of the booking, staff, service, contact, list, import, invoice, payment, refund, bill, Gmail and team routes give the scopes named. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. 0 covered, 10 partial, 3 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-1226, which the hand-off asks to have judged against LC-D64(1): partial is accepted. That rule makes a row missing where the task names supervising, directing, training or evaluating staff only. This task also names hiring, and the staff record or membership is the record that act leaves. The row rests on that alone and says training and supervising are missing. It is thin: createStaff takes a name and nothing else.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The records table says StaffMember holds the name and weekly hours only. The model also has an hourly rate, skills and a contractor flag (schema.prisma:3792-3826). The staff route used here stores a name only, and the other dossier of this batch names the rate and skills. No status depends on it. The statement that each staff member uses a staff place holds: the count in createStaff does not leave out contractors.",
+   "fix": "Say what the model holds and that the route sets the name only."
+  },
+  {
+   "severity": "note",
+   "text": "The hand-off says the title looks like Examinations officer (PW-DISC-abc1f8e47f2d6b4a). The two titles do read as synonyms on the same anchor. One dossier for both is for the owner to decide and not a defect here.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Searches for seating plan, seat number, invigilat, proctor, exam sitting and exam room give no line in apps/web/src or the Prisma schema. The contact export has a fixed column list without custom fields, so a results list for a sitting cannot be exported, as row 831 says. No examining body, centre rule or record period is stated as fact, and medical evidence is kept out of notes.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:43:06Z"
+}

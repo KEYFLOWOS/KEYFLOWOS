@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-56f4e1e53515ebca-G030r1.json",
+  "sha256": "715e38198027992dcebc977f401d749999c0defe828d080b5988512ccf92d5c3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names, and shows what the dossier says. The write guards of the booking, staff, service, contact, list, import, invoice, payment, refund, bill, Gmail and team routes give the scopes named. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. 0 covered, 11 partial, 3 missing is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The hand-off says the title looks like 39-7012.00. The evidence supports that: 'Tour Operator' is a job title of that code (job_titles.csv:21754), and four of its tasks are rated here. The queue anchors the label on 39-7011.00 and lane_check requires that anchor, so this is a question for the queue owner and not a defect. The duties the dossier adds on prices, staff and places left are what running the business needs and neither code states them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The central gap was traced in the code. A service has no number of seats, a booking holds one contact, and the clash check refuses a second booking at an overlapping time for the same guide, or for the same service when no guide is named (bookings.service.ts:1388-1397). So strangers cannot join one departure. Rows L-13157 and L-9756 say this plainly, and partial is the right status for the booking list they do keep.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 20136 is missing although a guide is a staff record. That follows LC-D64(1), because the task names training only. A search for itinerar gives no line. The customer email on a move or a cancellation is wired (flow.listener.ts:493-511). No tour licence, boat, insurance or permit rule is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T04:43:06Z"
+}
