@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T14:57:25Z",
+  "asOf": "2026-12-29T14:57:44Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -131,24 +131,24 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 60,
+     "recordsAuthored": 68,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 64
+     "last7d": 72
     },
     "Claude-r1": {
-     "ledgersRecorded": 136,
+     "ledgersRecorded": 141,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 64,
-     "last7d": 200
+     "last7d": 205
     },
     "Claude-r2": {
      "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 37,
-     "last7d": 106
+     "reviews": 45,
+     "last7d": 114
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
@@ -159,17 +159,17 @@
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
-     "recordsAuthored": 3,
+     "recordsAuthored": 5,
      "attacks": 0,
      "reviews": 0,
-     "last7d": 5
+     "last7d": 7
     },
     "Claude-w2": {
      "ledgersRecorded": 11,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 8,
-     "last7d": 19
+     "reviews": 10,
+     "last7d": 21
     },
     "Claude-w3": {
      "ledgersRecorded": 6,
@@ -188,18 +188,53 @@
    }
   },
   "leases": {
-   "open": 6,
+   "open": 11,
    "stale": 201,
    "done": 1318,
    "released": 0,
    "takeovers": 6,
    "openUnits": [
     {
+     "unit": "G017-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T17:57:41Z"
+    },
+    {
+     "unit": "G021-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T17:57:42Z"
+    },
+    {
+     "unit": "G023-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T17:57:42Z"
+    },
+    {
      "unit": "G041-LEAN-AUTHOR",
      "worker": "Claude-Gauss",
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T15:30:58Z"
+    },
+    {
+     "unit": "G043-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T17:57:42Z"
+    },
+    {
+     "unit": "G047-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T17:57:43Z"
     },
     {
      "unit": "G051-LEAN-AUTHOR",
@@ -1648,20 +1683,20 @@
    ]
   },
   "queue": {
-   "units": 383,
-   "ready": 382,
+   "units": 378,
+   "ready": 377,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 583,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 11,
+   "openBatches": 6,
    "next": [
-    "G017-LEAN-RECORD",
-    "G021-LEAN-RECORD",
-    "G023-LEAN-RECORD",
     "G029-LEAN-RECORD",
-    "G042-LEAN-RECORD"
+    "G042-LEAN-RECORD",
+    "G045-LEAN-RECORD",
+    "G049-LEAN-RECORD",
+    "G001-LEAN-REVIEW-R2"
    ]
   }
  },
@@ -3433,7 +3468,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 9.29,
+    "measured": 10.71,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3473,7 +3508,7 @@
     "direction": "max",
     "bound": 3,
     "target": 0,
-    "measured": 1.61,
+    "measured": 1.6,
     "ownerWave": "W4: hermetic prepush (TIER_2, owner)",
     "enforcement": "REPORT_ONLY"
    }
@@ -3524,8 +3559,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 8.361,
-    "measured": 9.29,
+    "suggested": 9.639,
+    "measured": 10.71,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -3552,8 +3587,8 @@
    {
     "metric": "test_hermeticity_fixes_per_week",
     "current": 3,
-    "suggested": 1.771,
-    "measured": 1.61,
+    "suggested": 1.76,
+    "measured": 1.6,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    }
   ],
@@ -4903,12 +4938,12 @@
    "review",
    "record"
   ],
-  "certificates": 1887,
+  "certificates": 1897,
   "supersedingRevisions": 921,
   "reviews": 2546,
   "holdReviews": 348,
   "passReviews": 2183,
-  "holdsPerCertificate": 0.184,
+  "holdsPerCertificate": 0.183,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -4920,7 +4955,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 53
+   "2026-12-29": 63
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1344,
