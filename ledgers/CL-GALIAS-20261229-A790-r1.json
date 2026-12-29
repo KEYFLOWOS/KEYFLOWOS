@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.global-alias-coverage-ledger.v1",
+ "admissionId": "CL-GALIAS-20261229-A790-r1",
+ "ledgerSequence": "A790",
+ "program": "LC-D69g",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "recorderWorker": "Claude-r1",
+ "timestampUtc": "2026-12-29T02:58:34Z",
+ "authority": "LC-D69g; LC-D70b; LC-D72j (scope/ingest/IG325.json); LC-D74",
+ "stage": "GLOBAL_ALIAS_COVERAGE_LEDGER_OF_RECORD",
+ "exactIdCount": 1,
+ "exactIdList": [
+  "PW-DISC-f26f4ed16dd8abed"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "globalAliasCovered": {
+  "mapFile": "scope/ingest/IG325.json",
+  "mapSha256": "f03c3a16f294e998329b6b5279b8de9c074c79472644bdf55e9969051c14cfc0",
+  "mapAuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG325",
+  "review": {
+   "file": "REVIEW-IG325-r1-claude-opus-5-6-Claude-r3.json",
+   "sha256": "4a07b0234f8bcce1cbb6c283992b39fe6e42f04cf71edafad4dc9bded45b2978",
+   "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+   "model": "claude-opus-5-6",
+   "result": "PASS"
+  },
+  "labels": [
+   {
+    "globalId": "PW-DISC-f26f4ed16dd8abed",
+    "onetCode": "17-2031.00",
+    "canonicalLedger": "CL-LEAN-20261222-A617-r1.json"
+   }
+  ]
+ }
+}
