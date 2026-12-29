@@ -19,6 +19,7 @@
    "G070",
    "G071",
    "G072",
+   "G073",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -32,15 +33,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 3,
-    "REVIEW": 9,
+    "REVIEW": 10,
     "REPAIR": 1,
-    "AUTHOR": 344
+    "AUTHOR": 343
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 529,
+  "remainingLabels": 527,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -394,6 +395,38 @@
    "queuePosition": 11
   },
   {
+   "id": "G073-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G073",
+   "ids": [
+    "PW-DISC-41b756d351e78267",
+    "PW-DISC-7e5f7a7de31efb35"
+   ],
+   "titles": [
+    "Battery recycling technician",
+    "Learning management system administrator"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G073-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    72,
+    "G073-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 12
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -423,7 +456,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G048-LEAN-REPAIR-R2",
@@ -454,7 +487,7 @@
     47,
     "G048-LEAN-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -483,7 +516,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -512,7 +545,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -540,35 +573,6 @@
     1,
     54,
     "G055-LEAN-AUTHOR"
-   ],
-   "queuePosition": 16
-  },
-  {
-   "id": "G073-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G073",
-   "ids": [
-    "PW-DISC-41b756d351e78267",
-    "PW-DISC-7e5f7a7de31efb35"
-   ],
-   "titles": [
-    "Battery recycling technician",
-    "Learning management system administrator"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    72,
-    "G073-LEAN-AUTHOR"
    ],
    "queuePosition": 17
   },

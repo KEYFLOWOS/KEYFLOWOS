@@ -1,0 +1,570 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G073r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G073",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7e5f7a7de31efb35",
+ "title": "Learning management system administrator",
+ "globalLabel": {
+  "id": "PW-DISC-7e5f7a7de31efb35",
+  "title": "Learning management system administrator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3024 (canonicalCandidate 15-1244.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1244.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "43.5",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1347"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 15-1244.00 (ledger CL-LEAN-20261217-A293-r1), 15-1242.00, 15-1232.00, 15-1211.00 and 13-1151.00 from the same ledger, 15-1299.01 (L358, CL-LEAN-20261218-A410-r1), 43-9021.00 (L184, CL-LEAN-20261214-A200-r1) and 25-9031.00 (L252, CL-LEAN-20261217-A280-r1), and with the finished, not yet certified, Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:122, occupation_data.csv:362. The anchor's 20 tasks are task_statements.csv:2430-2449. Title search: no title names a learning management system or an administrator of one. Near titles: \"Instructional Technology Specialist\" (25-9031.00, job_titles.csv:13877), \"Instructional Technology Coordinator\" (25-9031.00, job_titles.csv:13873), \"Instructional Technologist\" (25-9031.00, job_titles.csv:13872), \"E-Learning Manager (Electronic Learning Manager)\" (11-3131.00, job_titles.csv:978), \"E-Learning Designer\" (13-1151.00, job_titles.csv:3179) and \"Application Systems Administrator\" (15-1244.00, job_titles.csv:4815).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on learning management systems and on battery recycling); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: the person in a private school, training firm or company in Trinidad and Tobago who runs the online learning program, for example Moodle, which O*NET lists for the anchor (software_skills.csv:8474): users and roles, course pages, enrolment, settings, help and reports. The program is separate from KEYFLOW; which programs local schools use was not checked (UNVERIFIED). THE OTHER JOB the title can mean is the server administrator who hosts it, which is 15-1244.00 itself. Whether public schools and universities are in scope is an open owner question, held in L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). DUPLICATE CHECK: no certified code is the same job. 15-1244.00 shares 7 of its 20 tasks, most of them about networks and equipment in O*NET's words. 15-1242.00 runs databases and 15-1299.01 runs web sites. 25-9031.00 lists the instructional technology titles but its tasks plan curriculum, judge teaching and write materials; one of them, teaching instructors to use the technology, is this job's. How it differs from near labels: Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) does the same kind of work on customers; its program is KEYFLOW, so its rows on access, settings and lists are partial and here they are missing. E-learning content producer (PW-DISC-4bd540e5762bf1e7, 25-9031.00, queued) makes the lessons, videos and quizzes that this person loads.",
+ "coreDuties": [
+  {
+   "id": "1318",
+   "duty": "Maintain and administer computer networks and related computing environments, including computer hardware, systems software, applications software, and all configurations.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:2433",
+    "task_ratings.csv:20655"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "15205",
+   "duty": "Diagnose, troubleshoot, and resolve hardware, software, or other network and system problems, and replace defective components when necessary.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:2432",
+    "task_ratings.csv:20646"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1317",
+   "duty": "Perform data backups and disaster recovery operations.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:2431",
+    "task_ratings.csv:20637"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1324",
+   "duty": "Confer with network users about solutions to existing system problems.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:2435",
+    "task_ratings.csv:20673"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1326",
+   "duty": "Train people in computer system use.",
+   "taskType": "Core",
+   "importance": 3.23,
+   "rows": [
+    "task_statements.csv:2446",
+    "task_ratings.csv:20772"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1323",
+   "duty": "Recommend changes to improve systems and network configurations, and determine hardware or software requirements related to such changes.",
+   "taskType": "Core",
+   "importance": 3.32,
+   "rows": [
+    "task_statements.csv:2442",
+    "task_ratings.csv:20736"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1333",
+   "duty": "Coordinate with vendors and with company personnel to facilitate purchases.",
+   "taskType": "Core",
+   "importance": 3.32,
+   "rows": [
+    "task_statements.csv:2443",
+    "task_ratings.csv:20745"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "L-1305",
+   "duty": "Specify users and user access levels for each segment of database.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:2372",
+    "task_ratings.csv:20106"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1242.00 Database Administrators, task 1305, statement copied exactly (task_statements.csv:2372; importance and type are that occupation's). For this title: giving each person the right role in the learning system: learner, teacher, course editor or manager, and for which courses."
+  },
+  {
+   "id": "L-11402",
+   "duty": "Compile, sort, and verify the accuracy of data before it is entered.",
+   "taskType": "Core",
+   "importance": 4.72,
+   "rows": [
+    "task_statements.csv:13241",
+    "task_ratings.csv:115992"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-9021.00 Data Entry Keyers, task 11402, statement copied exactly (task_statements.csv:13241; importance and type are that occupation's). For this title: getting the list of learners and their courses right before it is loaded: names, emails, class groups, start and end dates. In O*NET this is a data entry keyer's task."
+  },
+  {
+   "id": "L-14733",
+   "duty": "Review or update Web page content or links in a timely manner, using appropriate tools.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:2612",
+    "task_ratings.csv:22221"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.01 Web Administrators, task 14733, statement copied exactly (task_statements.csv:2612; importance and type are that occupation's). For this title: setting up course pages and keeping their files, links, quizzes and dates working, from what the teacher supplies. In O*NET this is a web administrator's task."
+  },
+  {
+   "id": "L-1296",
+   "duty": "Modify and customize commercial programs for internal needs.",
+   "taskType": "Supplemental",
+   "importance": 2.89,
+   "rows": [
+    "task_statements.csv:2309",
+    "task_ratings.csv:19539"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1232.00 Computer User Support Specialists, task 1296, statement copied exactly (task_statements.csv:2309; importance and type are that occupation's). For this title: changing the settings of a bought system to fit the school or firm: course layout, grade scales, certificates, sign-up forms and look."
+  },
+  {
+   "id": "L-3468",
+   "duty": "Coordinate and link the computer systems within an organization to increase compatibility so that information can be shared.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:2207",
+    "task_ratings.csv:18621"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3468, statement copied exactly (task_statements.csv:2207; importance and type are that occupation's). For this title: joining the learning system to the student or staff list, the video meeting program and the sign-in people already use."
+  },
+  {
+   "id": "L-21651",
+   "duty": "Test changes to database applications or systems.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:2373",
+    "task_ratings.csv:20115"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1242.00 Database Administrators, task 21651, statement copied exactly (task_statements.csv:2373; importance and type are that occupation's). For this title: trying a new version, add-on or course layout on a test course before learners see it."
+  },
+  {
+   "id": "L-22453",
+   "duty": "Teach instructors to use instructional technology or to integrate technology with teaching.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7422"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9031.00 Instructional Coordinators, task 22453, statement copied exactly (task_statements.csv:7422; importance and type are that occupation's). For this title: showing teachers and trainers how to build a course, mark work and run an online class."
+  },
+  {
+   "id": "L-1298",
+   "duty": "Develop standards and guidelines for the use and acquisition of software and to protect vulnerable information.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2378",
+    "task_ratings.csv:20160"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1242.00 Database Administrators, task 1298, statement copied exactly (task_statements.csv:2378; importance and type are that occupation's). For this title: writing the rules: how courses are named, who may add learners, how long records are kept and what may be uploaded."
+  },
+  {
+   "id": "L-14752",
+   "duty": "Inform Web site users of problems, problem resolutions, or application changes and updates.",
+   "taskType": "Core",
+   "importance": 3.56,
+   "rows": [
+    "task_statements.csv:2625",
+    "task_ratings.csv:22338"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.01 Web Administrators, task 14752, statement copied exactly (task_statements.csv:2625; importance and type are that occupation's). For this title: telling learners and teachers about planned down time, faults that are fixed and new features."
+  },
+  {
+   "id": "L-98",
+   "duty": "Monitor, evaluate, or record training activities or program effectiveness.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1720",
+    "task_ratings.csv:14859"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1151.00 Training and Development Specialists, task 98, statement copied exactly (task_statements.csv:1720; importance and type are that occupation's). For this title: the reports teachers and managers ask for: who enrolled, who finished, marks, and who has not logged in. This person draws the record; judging the course belongs to the teacher."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 15-1244.00: 7 of 20 tasks. Left out as network, server, telephone or equipment work: 1319 (who may see what is row L-1305), 15206, 1320, 1330, 1325, 1322, 1332, 1321, 1329, 15208 and 1327. Left out as near another row: 1328 (near 1323) and 15207. Label-specific: three tasks of 15-1242.00, two of 15-1299.01 and one each of 15-1232.00, 15-1211.00, 43-9021.00, 25-9031.00 and 13-1151.00, copied exactly. Not used: 14748 of 15-1299.01 (near L-1305), 14753 (near L-1298), 22443 and 22444 of 25-9031.00 (making lessons, the content producer's work) and 22439 (judging teaching). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Computer based training software",
+   "example": "Moodle",
+   "row": "software_skills.csv:8474"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:8450"
+  },
+  {
+   "category": "Helpdesk or call center software",
+   "example": "Help desk software",
+   "row": "software_skills.csv:8406"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Cisco Webex",
+   "row": "software_skills.csv:8369"
+  },
+  {
+   "category": "Internet directory services software",
+   "example": "Microsoft Active Directory",
+   "row": "software_skills.csv:8442"
+  }
+ ],
+ "toolsNote": "Five software rows of 15-1244.00. Other learning systems are listed under 25-9031.00, such as Blackboard Learn, Instructure Canvas and Google Classroom. Which of them local schools and firms use was not checked.",
+ "records": [
+  {
+   "name": "User and role list",
+   "fields": [
+    "person",
+    "role",
+    "courses",
+    "given by and date",
+    "end date"
+   ],
+   "basis": "task 1305; product: none for the learning system"
+  },
+  {
+   "name": "Enrolment list",
+   "fields": [
+    "learner",
+    "email",
+    "course",
+    "class group",
+    "start and end"
+   ],
+   "basis": "task 11402; product: none"
+  },
+  {
+   "name": "Course set-up sheet",
+   "fields": [
+    "course",
+    "teacher",
+    "layout used",
+    "files and quizzes loaded",
+    "checked by",
+    "open date"
+   ],
+   "basis": "task 14733; product: none"
+  },
+  {
+   "name": "Change record",
+   "fields": [
+    "what is changed",
+    "why",
+    "tested on",
+    "agreed by",
+    "date live"
+   ],
+   "basis": "tasks 21651, 1296; product: none"
+  },
+  {
+   "name": "Problem list",
+   "fields": [
+    "who",
+    "course",
+    "what went wrong",
+    "state",
+    "fixed on"
+   ],
+   "basis": "task 15205; product: none, Support is hidden in v1 (packages/shared/src/v1-modules.ts:189)"
+  },
+  {
+   "name": "Completion report",
+   "fields": [
+    "course",
+    "enrolled",
+    "finished",
+    "marks",
+    "not logged in",
+    "period"
+   ],
+   "basis": "task 98; product: none"
+  },
+  {
+   "name": "Licence and hosting record",
+   "fields": [
+    "vendor",
+    "what is covered",
+    "price",
+    "renewal date"
+   ],
+   "basis": "task 1333; product: a request and a bill (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/expenses/bills.controller.ts:30), no renewal date"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Get the term's courses and class lists from the school office",
+   "duty": "L-11402",
+   "decision": {
+    "question": "Is each learner named once, with a working email and the right course?",
+    "branches": [
+     "yes: load the list",
+     "no: send it back with the faults marked"
+    ]
+   }
+  },
+  {
+   "step": "Set up the course pages and load the teacher's files",
+   "duty": "L-14733"
+  },
+  {
+   "step": "Try the course as a learner would",
+   "duty": "L-21651",
+   "decision": {
+    "question": "Do the links, quizzes and dates work?",
+    "branches": [
+     "yes: open the course",
+     "no: fix it and try again"
+    ]
+   }
+  },
+  {
+   "step": "Give teachers and learners their roles",
+   "duty": "L-1305"
+  },
+  {
+   "step": "Show teachers how to run the course",
+   "duty": "L-22453"
+  },
+  {
+   "step": "Help people who cannot log in or submit work",
+   "duty": "15205"
+  },
+  {
+   "step": "Tell everyone about planned down time",
+   "duty": "L-14752"
+  },
+  {
+   "step": "Back up courses and marks",
+   "duty": "1317"
+  },
+  {
+   "step": "Send managers the completion report",
+   "duty": "L-98"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what the rules on personal data ask of a school or firm that keeps learners' marks, above all for children, how long such records are kept, whether they may be held on servers abroad, and what bodies that approve courses ask of online records were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1318",
+   "status": "missing",
+   "product": "keeping the system, its add-ons and its settings running is technical work, and the learning system is a program outside KEYFLOW. KEYFLOW has a Learn page, and it is not such a system: it is hidden in v1 (packages/shared/src/v1-modules.ts:768; packages/shared/src/v1-modules.ts:772; apps/web/src/app/app/learn/layout.tsx:6), shows only one shared catalogue that belongs to no business (apps/server/src/modules/education/education.service.ts:19), has no route for a business to add a course, and counts progress once for each business and not for each learner (packages/db/prisma/schema.prisma:5502)",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L202 amendment, for the system as a covered unit with its upgrades. The upkeep is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "15205",
+   "status": "missing",
+   "product": "finding and fixing why a course, quiz or login does not work is technical work",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment, for the problem and its state. Referenced."
+  },
+  {
+   "duty": "1317",
+   "status": "missing",
+   "product": "backing up courses, marks and learner work, and getting them back, is done in the learning system or by its host; the learning system is a program outside KEYFLOW",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L202 amendment, for backup checks and restore tests as due items. Referenced."
+  },
+  {
+   "duty": "1324",
+   "status": "missing",
+   "product": "talking a problem through with a teacher or learner is conversation",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment. Referenced."
+  },
+  {
+   "duty": "1326",
+   "status": "missing",
+   "product": "showing people how to use the system is teaching. The written rules are rated in row L-1298",
+   "followUp": "L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, for who was trained and when. The teaching is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "1323",
+   "status": "missing",
+   "product": "advising on a new version, add-on or host is judgement",
+   "followUp": "Not drafted: the act is judgement (rating rule)."
+  },
+  {
+   "duty": "1333",
+   "status": "partial",
+   "product": "the purchase record. A yearly licence, hosting or an add-on can be put up as a Purchase Order request on the Approvals page (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:153), which can be made at expenses write (apps/server/src/modules/approvals/approval-request.service.ts:27) and is decided from Today at operations write (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/app/app/command-center/today/today-blocks.tsx:105; apps/web/src/lib/api/today.ts:165). As read, Approve on the request's own page is refused, because it sends no decision (apps/web/src/lib/api/approvals.ts:83) and the server requires one (apps/server/src/modules/approvals/dto/decide-approval-step.dto.ts:6). The menu entry needs operations (apps/web/src/lib/nav-config.ts:339). The form takes a title, a description and the approver's user ID (apps/web/src/app/app/approvals/page.tsx:423), with no amount. The vendor's bill is entered at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Talking to the vendor and to colleagues is missing. Not held: an order sent to the vendor, because Procurement is hidden (packages/shared/src/v1-modules.ts:661), and the date the licence runs out",
+   "followUp": "Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). A renewal date: the research draft FU-ATLAS-MAINTENANCE-PLAN with its L202 amendment. Referenced."
+  },
+  {
+   "duty": "L-1305",
+   "status": "missing",
+   "product": "users and roles are set inside the learning system, and the learning system is a program outside KEYFLOW. This is the certified 15-1242.00 status. Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) rates the same task partial, and the setting is the reason: there the program is KEYFLOW, whose Team page sets access; here that page gives no access to a course",
+   "followUp": "L057 draft FU-ATLAS-MEMBER-SIGN-IN-SECURITY, part (4), covers a review of KEYFLOW's own members only; a request for access with its approver: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment, point (3). Referenced."
+  },
+  {
+   "duty": "L-11402",
+   "status": "missing",
+   "product": "checking the enrolment list before it is loaded. The list is checked in a spreadsheet and goes into the learning system. The certified 43-9021.00 and Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) rate this task partial on KEYFLOW's own contact import; that page checks customers for KEYFLOW and has no course, class group or dates, so it does no part of this list. A business that also keeps its learners as contacts can use it for those contacts, which is a separate list",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, for a learner's enrolment. Referenced."
+  },
+  {
+   "duty": "L-14733",
+   "status": "missing",
+   "product": "course pages are in the learning system. The certified 15-1299.01 is partial because that dossier counts the business's own public page in KEYFLOW; that page holds services and products, not lessons, files or quizzes",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, with its L252 amendment on a course's curriculum and materials by version. Referenced."
+  },
+  {
+   "duty": "L-1296",
+   "status": "missing",
+   "product": "the settings changed are the learning system's. This is the certified 15-1232.00 status. Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) rates the same task partial, because there the program changed is KEYFLOW and its Custom Fields page does part of it",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment, point (3), for a change with its reason and approver. Referenced."
+  },
+  {
+   "duty": "L-3468",
+   "status": "missing",
+   "product": "joining systems is technical work. The Integrations page (apps/web/src/lib/nav-config.ts:294) shows Gmail only in v1 (packages/shared/src/v1-modules.ts:508); API keys and webhooks are hidden (packages/shared/src/v1-modules.ts:425; packages/shared/src/v1-modules.ts:438). Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) rates it the same",
+   "followUp": "These connections return after v1 by the release list above. Not drafted."
+  },
+  {
+   "duty": "L-21651",
+   "status": "missing",
+   "product": "trying a change before others see it is testing. Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) rates it the same",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 amendment, point (3), the change request. The testing is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-22453",
+   "status": "missing",
+   "product": "teaching teachers to use the system is training",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE, for training given to a member. The teaching is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-1298",
+   "status": "partial",
+   "product": "the written rules. They can be a Standard Operating Procedure or a Data Handling Policy (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:254) in the document generator under Settings > Business profile > Outputs, drafted with AI at operations write (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Deciding the rules is judgement and is missing. Not held: who has read them, and a copy that learners can open. Customer relationship management administrator (PW-DISC-64e9b3cf4e74eac8, G069) rates it the same",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-14752",
+   "status": "partial",
+   "product": "the message by email. To teachers and learners who are contacts, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Sending needs revenue write, which the office holds here. Not held: one send to everyone in a course, and a notice on the learning system's own page, where most of these messages are put",
+   "followUp": "L049 draft FU-ATLAS-COMPOSER-HIDDEN-ROUTE, for one send to a group; L005 draft FU-ATLAS-INTERACTION-LOG, for what was sent. Referenced."
+  },
+  {
+   "duty": "L-98",
+   "status": "missing",
+   "product": "who started, finished and passed is recorded by the learning system, and the learning system is a program outside KEYFLOW. The certified 13-1151.00 is partial because its sessions are taught at a booked time, and a booking can be marked complete or no-show; an online course has no booked time. A note typed on one learner's contact is around it only. The Learn page keeps progress once for each business and is hidden (row 1318)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, parts (3) to (5), for results and completion. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Learning system administrator (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "row L-1298: drafts and edits the rules (apps/server/src/modules/documents/documents.controller.ts:21); row 1333: opens the Approvals page (apps/web/src/lib/nav-config.ts:339)"
+  },
+  {
+   "role": "Learning system administrator (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "row L-1298: the door to the document generator (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "Learning system administrator (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "row 1333: files the request and enters the vendor's bill (apps/server/src/modules/approvals/approval-request.service.ts:27; apps/server/src/modules/expenses/bills.controller.ts:30); the same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Office",
+   "module": "revenue",
+   "access": "write",
+   "why": "row L-14752: sends the email from the business's Gmail (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Office",
+   "module": "crm",
+   "access": "read",
+   "why": "row L-14752: opens the contact the email is written from"
+  },
+  {
+   "role": "Owner or head of the school",
+   "module": "operations",
+   "access": "write",
+   "why": "decides the request to buy (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff preset gives no settings access and only reads operations and expenses (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner sets these levels one member at a time (apps/web/src/app/app/settings/team/page.tsx:240). KEYFLOW access gives no access to the learning system. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Renew or buy a licence, hosting or an add-on",
+   "approverRole": "Owner or head of the school",
+   "moneyLimit": null,
+   "product": "a Purchase Order request decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); nobody may approve their own request, and it holds no amount field"
+  },
+  {
+   "decision": "Give someone manager rights over all courses",
+   "approverRole": "Owner or head of the school",
+   "moneyLimit": null,
+   "product": "none: this is set in the learning system"
+  },
+  {
+   "decision": "Delete a course with learners' marks in it",
+   "approverRole": "Owner or head of the school",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: the work happens in a program outside KEYFLOW.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or certificate for this work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (1333, L-1298, L-14752); 14 missing (1318, 15205, 1317, 1324, 1326, 1323, L-1305, L-11402, L-14733, L-1296, L-3468, L-21651, L-22453, L-98). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All seven anchored rows and seven of the ten borrowed rows have their certified status. Three differ, for one reason: L-11402, L-14733 and L-98 are partial where KEYFLOW holds the list, page or session, and missing here because a learning system outside KEYFLOW holds them. Of six tasks shared with the G069 CRM administrator, L-3468, L-21651 and L-1298 are rated the same, and L-1305, L-1296 and L-11402 are missing here and partial there for that same reason. No new follow-up is drafted: each gap is held by a draft named in its row. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:44:55Z",
+  "note": "time this file was built; one product survey served both G073 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

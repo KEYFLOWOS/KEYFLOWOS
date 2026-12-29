@@ -1,0 +1,561 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G073r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G073",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-41b756d351e78267",
+ "title": "Battery recycling technician",
+ "globalLabel": {
+  "id": "PW-DISC-41b756d351e78267",
+  "title": "Battery recycling technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:332 (canonicalCandidate 47-4041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "47-4041.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "44.5",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1054"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 47-4041.00 (L213c1, ledger CL-LEAN-20261217-A304-r1), 53-7062.04 (L371, CL-LEAN-20261218-A415-r1), 51-9012.00 (L481, CL-LEAN-20261221-A528-r1), 47-2221.00 (L131c2, CL-LEAN-20261217-A304-r1) and 49-2092.00 (CL-LEAN-20261217-A305-r1); read for the duplicate check: 53-7063.00 (L428, CL-LEAN-20261221-A474-r1), 53-7081.00 (L351, CL-LEAN-20261218-A396-r1), 51-9021.00 (L506, CL-LEAN-20261221-A553-r1) and 51-9061.00 (L473, CL-LEAN-20261221-A520-r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:755, occupation_data.csv:989. The anchor's 19 tasks are task_statements.csv:14435-14453; the 14 tasks of 53-7062.04 are task_statements.csv:18697-18710. Title search: no title holds battery and recycling together. Near titles: \"Battery Wrecker Operator\" (53-7063.00, job_titles.csv:52531), \"Recycling Technician\" (53-7062.04, job_titles.csv:52506), \"Recycling Technician\" (53-1042.01, job_titles.csv:50058), \"Computer Recycling Worker\" (53-7062.04, job_titles.csv:52495), \"Household Hazardous Waste Recycling Worker\" (53-7062.04, job_titles.csv:52498), \"Shredding Specialist\" (53-7062.04, job_titles.csv:52511) and \"Battery Repairer\" (49-2092.00, job_titles.csv:31538).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (en.wikipedia.org on learning management systems and on battery recycling); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "READING CHOSEN: the person in a small recycling plant or yard in Trinidad and Tobago who takes in used batteries, from cars, phones, tools, backup power units and electric vehicles, tests and discharges them, takes them apart or feeds them to a breaker, and stores or sells what comes out. Whether local plants do all these steps or only collect, drain and export was not checked (UNVERIFIED). THE OTHER JOB the title can mean is a repairer who reconditions batteries for resale, which is 49-2092.00. DUPLICATE CHECK: the closest certified code is 53-7062.04, a better fit than the queued anchor, which is kept. It shares the work on metals, breaker, upkeep, loading and the log. It was not treated as the same job because testing and discharging a battery, taking it apart, draining and separating acid, sampling, storing dangerous goods and dealing with a spill or a battery fire are outside its 14 tasks. 53-7063.00 lists the battery wrecker, who feeds one machine. 53-7081.00 collects on a round; 51-9021.00 and 51-9012.00 run one kind of machine on any material. How it differs from near labels: Recycling plant operator (PW-DISC-c1828087d6635a2e, scope/ingest) runs a sorting line for mixed recyclables and takes batteries out as a hazard; Recycling sorter (PW-DISC-2b4156a9dc79bcf2, scope/ingest) sorts by hand and is proposed as an alias of 53-7062.04; Battery storage technician (PW-DISC-3e1a48cc5a138712, 49-2094.00, queued) installs and services working battery systems; Materials recovery facility supervisor (PW-DISC-78e46446099219c9) leads a crew.",
+ "coreDuties": [
+  {
+   "id": "19870",
+   "duty": "Identify or separate waste products or materials for recycling or reuse.",
+   "taskType": "Supplemental",
+   "importance": 3.34,
+   "rows": [
+    "task_statements.csv:14449",
+    "task_ratings.csv:126792"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "19873",
+   "duty": "Sort specialized hazardous waste at landfills or disposal centers, following proper disposal procedures.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:14444",
+    "task_ratings.csv:126747"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "20797",
+   "duty": "Prepare hazardous material for removal or storage.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:14437",
+    "task_ratings.csv:126684"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "11584",
+   "duty": "Comply with prescribed safety procedures or federal laws regulating waste disposal methods.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:14438",
+    "task_ratings.csv:126693"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "19871",
+   "duty": "Process e-waste, such as computer components containing lead or mercury.",
+   "taskType": "Supplemental",
+   "importance": 3.04,
+   "rows": [
+    "task_statements.csv:14450",
+    "task_ratings.csv:126801"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "11587",
+   "duty": "Operate machines or equipment to remove, package, store, or transport loads of waste materials.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:14442",
+    "task_ratings.csv:126729"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "11588",
+   "duty": "Load or unload materials into containers or onto trucks, using hoists or forklifts.",
+   "taskType": "Core",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:14443",
+    "task_ratings.csv:126738"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "11589",
+   "duty": "Clean contaminated equipment or areas for reuse, using detergents or solvents, sandblasters, filter pumps, or steam cleaners.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:14440",
+    "task_ratings.csv:126711"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "19872",
+   "duty": "Remove or limit contamination following emergencies involving hazardous substances.",
+   "taskType": "Supplemental",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:14446",
+    "task_ratings.csv:126765"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "11585",
+   "duty": "Record numbers of containers stored at disposal sites, specifying amounts or types of equipment or waste disposed.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:14439",
+    "task_ratings.csv:126702"
+   ],
+   "anchor": "47-4041.00"
+  },
+  {
+   "id": "L-11721",
+   "duty": "Test battery charges, and replace or recharge batteries as necessary.",
+   "taskType": "Supplemental",
+   "importance": 2.86,
+   "rows": [
+    "task_statements.csv:14930",
+    "task_ratings.csv:130959"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2092.00 Electric Motor, Power Tool, and Related Repairers, task 11721, statement copied exactly (task_statements.csv:14930; importance and type are that occupation's). For this title: measuring what charge is left in each battery before anyone opens it, and running it down to a safe level. In O*NET this is a repairer's task, done there to put the battery back to work; here the test decides between second use and recycling."
+  },
+  {
+   "id": "L-11559",
+   "duty": "Dismantle structures or equipment.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:14221",
+    "task_ratings.csv:124740"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2221.00 Structural Iron and Steel Workers, task 11559, statement copied exactly (task_statements.csv:14221; importance and type are that occupation's). For this title: taking battery cases, packs and modules apart to reach the cells, cables, circuit boards and plates. In O*NET this is a steel worker's task; the statement is general and no O*NET task names taking a battery apart. The description of Recycling and Reclamation Workers does name dismantling components of products."
+  },
+  {
+   "id": "L-17882",
+   "duty": "Sort metals to separate high-grade metals, such as copper, brass, and aluminum, for recycling.",
+   "taskType": "Core",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:18700",
+    "task_ratings.csv:164529"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7062.04 Recycling and Reclamation Workers, task 17882, statement copied exactly (task_statements.csv:18700; importance and type are that occupation's). For this title: separating the copper, aluminium, steel and lead that come out of the batteries."
+  },
+  {
+   "id": "L-17879",
+   "duty": "Operate processing equipment, such as fiber-sorters and grinders, to sort, crush, or grind recyclable materials.",
+   "taskType": "Supplemental",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:18708",
+    "task_ratings.csv:164601"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7062.04 Recycling and Reclamation Workers, task 17879, statement copied exactly (task_statements.csv:18708; importance and type are that occupation's). For this title: running the shredder, crusher or breaker and the screens that separate plastic, metal and the fine powder."
+  },
+  {
+   "id": "L-20824",
+   "duty": "Turn valves or move controls to admit, drain, separate, filter, clarify, mix, or transfer materials.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:17275",
+    "task_ratings.csv:151983"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 20824, statement copied exactly (task_statements.csv:17275; importance and type are that occupation's). For this title: working the valves and pumps that drain and move acid or other liquid and separate it from solids."
+  },
+  {
+   "id": "L-12360",
+   "duty": "Collect samples of materials or products for laboratory analysis.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:17264",
+    "task_ratings.csv:151884"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 12360, statement copied exactly (task_statements.csv:17264; importance and type are that occupation's). For this title: taking samples of the recovered metal, powder or liquid for the buyer's or the plant's laboratory."
+  },
+  {
+   "id": "L-17886",
+   "duty": "Clean, inspect, or lubricate recyclable collection equipment or perform routine maintenance or minor repairs on recycling equipment, such as star gears, finger sorters, destoners, belts, and grinders.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:18701",
+    "task_ratings.csv:164538"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7062.04 Recycling and Reclamation Workers, task 17886, statement copied exactly (task_statements.csv:18701; importance and type are that occupation's). For this title: keeping the breaker, belts, screens and tools clean, greased and in small repair."
+  },
+  {
+   "id": "L-17881",
+   "duty": "Record logs of recycled materials or waste chemicals removed from products.",
+   "taskType": "Supplemental",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:18707",
+    "task_ratings.csv:164592"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7062.04 Recycling and Reclamation Workers, task 17881, statement copied exactly (task_statements.csv:18707; importance and type are that occupation's). For this title: writing down what came out: weight of lead, copper, plastic and powder, and the liquid removed."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 47-4041.00: 10 of 19 tasks. Left out as building and site clean-up: 11591, 20796, 19869, 11594, 19868 and 11600. Left out as landfill, haulage or crane work: 11597, 11586 and 11598. Label-specific: four tasks of 53-7062.04, two of 51-9012.00, one of 49-2092.00 and one of 47-2221.00, copied exactly. Not used: 17878 of 53-7062.04 (near 11588), 17872 (near 19870), 17874 (feeding the belt, near L-17879) and 12357 of 51-9012.00 (watching gauges, near L-20824). Buying batteries from the public and pricing them is left to the office. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:29209"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system software CMMS",
+   "row": "software_skills.csv:29207"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:29208"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29211"
+  }
+ ],
+ "toolsNote": "Four software rows of 47-4041.00; the job is mostly done with hand tools and machines, which these rows do not list: multimeter, discharge unit, insulated tools, breaker, screens, forklift, scale and acid-proof bins are author judgement. Which of them local plants own was not checked.",
+ "records": [
+  {
+   "name": "Intake sheet",
+   "fields": [
+    "date",
+    "who brought them",
+    "kind of battery",
+    "count or weight",
+    "damaged or not"
+   ],
+   "basis": "tasks 19873, 19870; product: a stock quantity only, no sheet"
+  },
+  {
+   "name": "Battery test",
+   "fields": [
+    "battery or batch",
+    "charge found",
+    "discharged to",
+    "second use or recycle",
+    "tested by"
+   ],
+   "basis": "task 11721; product: none"
+  },
+  {
+   "name": "Container list",
+   "fields": [
+    "container number",
+    "what is in it",
+    "hazard",
+    "date filled",
+    "store",
+    "sent to"
+   ],
+   "basis": "tasks 11585, 20797; product: a count per kind and store (apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "name": "Recovery log",
+   "fields": [
+    "batch",
+    "weight in",
+    "lead, copper, aluminium, plastic and powder out",
+    "liquid removed",
+    "loss"
+   ],
+   "basis": "task 17881; product: stock changes with a note (apps/server/src/modules/marketplace/marketplace.controller.ts:613)"
+  },
+  {
+   "name": "Sample label",
+   "fields": [
+    "sample number",
+    "batch",
+    "material",
+    "date",
+    "laboratory result"
+   ],
+   "basis": "task 12360; product: none"
+  },
+  {
+   "name": "Spill or fire report",
+   "fields": [
+    "when and where",
+    "what happened",
+    "what was done",
+    "who was told"
+   ],
+   "basis": "task 19872; product: none that this person opens"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Sort the batteries that came in by kind and set damaged ones apart",
+   "duty": "19873",
+   "decision": {
+    "question": "Is the battery swollen, leaking, hot or broken?",
+    "branches": [
+     "yes: pack it apart in a safe container and tell the manager",
+     "no: send it for testing"
+    ]
+   }
+  },
+  {
+   "step": "Pack and label the ones that cannot be worked on today",
+   "duty": "20797"
+  },
+  {
+   "step": "Test the charge and run it down",
+   "duty": "L-11721",
+   "decision": {
+    "question": "Can it have a second use?",
+    "branches": [
+     "yes: put it with the ones to be sold or reused",
+     "no: send it to be taken apart"
+    ]
+   }
+  },
+  {
+   "step": "Take the pack or case apart",
+   "duty": "L-11559"
+  },
+  {
+   "step": "Drain and separate the liquid",
+   "duty": "L-20824"
+  },
+  {
+   "step": "Run the breaker and screens",
+   "duty": "L-17879"
+  },
+  {
+   "step": "Separate the metals",
+   "duty": "L-17882"
+  },
+  {
+   "step": "Take a sample for the laboratory",
+   "duty": "L-12360"
+  },
+  {
+   "step": "Write down what came out and count the containers",
+   "duty": "L-17881"
+  },
+  {
+   "step": "Wash down the area and tools",
+   "duty": "11589"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. A plant that handles only car batteries skips some steps.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what permits a plant needs to take in, store, break, move or export used batteries, how acid and dust must be handled, and what health checks workers need were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "19870",
+   "status": "missing",
+   "product": "deciding by eye, label and test which batteries can have a second use and which are for recycling is hands-on inspection and sorting. No page sorts or grades a battery. Around it only: each group can be counted in stock afterwards (rows 11585 and L-17881)",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 scale-ticket and L225 grade-balance amendments, for a grade given at intake. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "19873",
+   "status": "missing",
+   "product": "sorting batteries by kind, such as lead-acid, lithium and nickel, and setting damaged ones apart is a physical act",
+   "followUp": "L207 FU-ATLAS-HAZARDOUS-STOCK, for a hazard class on what is stored. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "20797",
+   "status": "missing",
+   "product": "covering terminals, packing and labelling damaged batteries for storage is a physical act",
+   "followUp": "L207 FU-ATLAS-HAZARDOUS-STOCK, for a hazard class and a limit for each storage area. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11584",
+   "status": "missing",
+   "product": "following the safety steps while working is conduct on the job. The owner can keep the written procedure in the document generator, which is the owner's document and not the following of it",
+   "followUp": "L097 FU-ATLAS-PERMIT-TO-WORK, for the hazards, controls and briefing of a job; L004 draft FU-ATLAS-STAFF-FILE, for a worker's training and its expiry. Which rules apply in Trinidad and Tobago is UNVERIFIED. Referenced."
+  },
+  {
+   "duty": "19871",
+   "status": "missing",
+   "product": "handling the circuit boards and other electronic parts that come with a battery pack is a physical act",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 scale-ticket and L225 grade-balance amendments, for what each load held. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11587",
+   "status": "missing",
+   "product": "working lifting, packing and moving machines is a physical act",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER, for the machine and its service history. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11588",
+   "status": "missing",
+   "product": "loading and unloading with a forklift or hoist is a physical act",
+   "followUp": "L083 draft FU-ATLAS-WASTE-LOAD-DISPOSAL with its L183 and L213 amendments, for the load once it is on the truck. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11589",
+   "status": "missing",
+   "product": "washing acid and dust off benches, floors and tools is a physical act",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST, for a cleaning round and who did it. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "19872",
+   "status": "missing",
+   "product": "containing an acid spill or a battery that is heating up or burning is a physical act done at once",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT, for the report afterwards. The response is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "11585",
+   "status": "partial",
+   "product": "the count of containers. For drums, bins or pallets, a named kind of material or container can be a product with a whole-number quantity in each store (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/web/src/app/app/inventory/page.tsx:162; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/web/src/app/app/inventory/page.tsx:219; packages/db/prisma/schema.prisma:5900) on the Inventory page (apps/web/src/lib/nav-config.ts:223). A change is an adjustment with a reason and, for a manual change, a note, at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649), and each change stays in the movement list with its reason, note and date (apps/server/src/modules/marketplace/marketplace.controller.ts:613; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:349; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:357). A product called, for example, drum of damaged lithium cells then shows how many are in each store. The office must first create the product, at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:364). Not held: a label or number for each container, its weight, hazard, date filled and limit, and the ticket of the place that received it. A search of the web app, server, schema and shared code for hazardous, recycling, electrolyte, lithium and black mass finds nothing. The certified anchor is partial on booking notes; stock is used here because the containers stand in the plant's own store",
+   "followUp": "L207 FU-ATLAS-HAZARDOUS-STOCK; L083 draft FU-ATLAS-WASTE-LOAD-DISPOSAL with its L183 and L213 amendments. Referenced."
+  },
+  {
+   "duty": "L-11721",
+   "status": "missing",
+   "product": "measuring the charge and running it down safely is a physical test. No page takes a reading for a battery",
+   "followUp": "L083 amendment of L046 FU-ATLAS-PRODUCTION-ORDER, for a test for each batch with the value and the time. The act itself is not drafted (rating rule). The certified 49-2092.00 has no row for this task. Referenced."
+  },
+  {
+   "duty": "L-11559",
+   "status": "missing",
+   "product": "taking a battery pack apart is a physical act",
+   "followUp": "L097 FU-ATLAS-PERMIT-TO-WORK, for the hazards and controls of the job. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-17882",
+   "status": "missing",
+   "product": "separating the metals is a physical act",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 scale-ticket and L225 grade-balance amendments, for the grade and weight. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-17879",
+   "status": "missing",
+   "product": "running a shredder, crusher or screen is a physical act",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; L304 amendment of L046 FU-ATLAS-PRODUCTION-ORDER, for what a shift put through. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-20824",
+   "status": "missing",
+   "product": "opening valves and running pumps to drain and separate liquid is a physical act",
+   "followUp": "L207 amendment of L046 FU-ATLAS-PRODUCTION-ORDER, for process readings with their limits. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-12360",
+   "status": "missing",
+   "product": "taking a sample is a physical act. No page holds a sample or its result",
+   "followUp": "L083 amendment of L046 FU-ATLAS-PRODUCTION-ORDER, for the sample taken and each value measured. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-17886",
+   "status": "missing",
+   "product": "cleaning, greasing and small repairs are physical acts",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; the research draft FU-ATLAS-MAINTENANCE-PLAN, for work due. The act itself is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "L-17881",
+   "status": "partial",
+   "product": "a running count of what came out. For lead, copper, plastic or powder, a named kind of material or container can be a product with a whole-number quantity in each store (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/web/src/app/app/inventory/page.tsx:162; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117; apps/web/src/app/app/inventory/page.tsx:219; packages/db/prisma/schema.prisma:5900) on the Inventory page (apps/web/src/lib/nav-config.ts:223). A change is an adjustment with a reason and, for a manual change, a note, at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:649), and each change stays in the movement list with its reason, note and date (apps/server/src/modules/marketplace/marketplace.controller.ts:613; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:349; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:357). Quantities are whole numbers, so whole kilograms or bags. As in row 11585, the office creates the product first. Not held: a log line for each batch of batteries with what went in, what came out and what was lost; the liquid removed and the container it went into; and a weighed ticket for each load",
+   "followUp": "L040 draft FU-ATLAS-PRODUCE-INTAKE with its L137 scale-ticket and L225 grade-balance amendments; L004 draft FU-ATLAS-RECIPE-STOCK, for fractions; L083 draft FU-ATLAS-WASTE-LOAD-DISPOSAL with its L183 and L213 amendments, for waste sent away. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Battery recycling technician (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "rows 11585 and L-17881: stock quantities and adjustments (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623); the same access also opens the store settings"
+  },
+  {
+   "role": "Battery recycling technician (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page sits under Sales, which needs revenue (apps/web/src/lib/nav-config.ts:219; apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Office",
+   "module": "revenue",
+   "access": "write",
+   "why": "rows 11585 and L-17881: creates the product for each material and container (apps/server/src/modules/commerce/commerce.controller.ts:364)"
+  },
+  {
+   "role": "Owner or plant manager",
+   "module": "team",
+   "access": "write",
+   "why": "sets the technician's levels; changing them needs team admin, one level above write, which this dossier form cannot show"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff preset reads the storefront and revenue but does not write stock (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner gives this person storefront write one member at a time (apps/web/src/app/app/settings/team/page.tsx:240). In a small yard the office may enter the counts from a paper sheet. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Take in a load of damaged or unknown batteries",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Release a battery for second use instead of recycling",
+   "approverRole": "Plant manager",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Write off stock that was lost or spoiled",
+   "approverRole": "Owner or plant manager",
+   "moneyLimit": null,
+   "product": "none: any member with storefront write adjusts stock at once (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: stock changes are shared with everyone who handles goods.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "The O*NET description of the anchor says special training and certification are generally required for hazardous materials handling in the United States. What applies to a plant or a worker in Trinidad and Tobago was not checked; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (11585, L-17881); 16 missing (19870, 19873, 20797, 11584, 19871, 11587, 11588, 11589, 19872, L-11721, L-11559, L-17882, L-17879, L-20824, L-12360, L-17886). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All ten anchored rows and the seven borrowed rows that have a certified status keep it; L-11721 has none to compare. Both partial rows rest on stock counts in the plant's own store, as row L-17907 of Materials recovery facility supervisor (G057) does. No new follow-up is drafted: each gap is held by a draft named in its row. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T19:44:53Z",
+  "note": "time this file was built; one product survey served both G073 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

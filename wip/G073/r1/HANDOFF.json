@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G073-LEAN-AUTHOR",
+ "batch": "G073",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G073",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-41b756d351e78267",
+   "file": "LEAN-PW-DISC-41b756d351e78267-G073r1.json",
+   "sha256": "17cfd87598b9715dd118a08a3c620fccd032221b8d2821ef0769e03964bbb902",
+   "branchPath": "wip/G073/r1/LEAN-PW-DISC-41b756d351e78267-G073r1.json",
+   "driveId": "1PkaVwnOakCCzV2wGm2VE-9YvmzezTSp7",
+   "receiptSha256": "55dd095ff22844805725c0a35bf0fcae833adabeb4868df6f88c628d7be877c4",
+   "receiptFile": "wip/G073/r1/LEAN-PW-DISC-41b756d351e78267-G073r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-7e5f7a7de31efb35",
+   "file": "LEAN-PW-DISC-7e5f7a7de31efb35-G073r1.json",
+   "sha256": "96c7c095378b206338bdbdc76ca0a22fa42246482881161867492a1a8b4540e3",
+   "branchPath": "wip/G073/r1/LEAN-PW-DISC-7e5f7a7de31efb35-G073r1.json",
+   "driveId": "1FfJc5jlktZanAY1DbNvs3DDKaJhAJYzp",
+   "receiptSha256": "8f096f3e38e6289adac9901e3ed6d7f038cd8fb6f19c5b8629de8fba838913fc",
+   "receiptFile": "wip/G073/r1/LEAN-PW-DISC-7e5f7a7de31efb35-G073r1-receipt.json"
+  }
+ ],
+ "note": "For the reviewer. Battery recycling technician: please judge first whether it is the same job as certified 53-7062.04, under which O*NET lists Recycling Technician; it was written because testing and discharging, dismantling, draining acid, sampling, storing dangerous goods and battery fires fall outside. Read as a plant or yard technician, not a repairer who reconditions batteries (49-2092.00). Rows 11585 and L-17881 both rest on Inventory stock counts: please test them against LC-D64. Learning management system administrator is read as running a school's or firm's learning system outside KEYFLOW, so L-1305, L-1296 and L-11402 are missing here and partial in the CRM administrator dossier (G069), whose program is KEYFLOW itself; L-11402, L-14733 and L-98 differ from certified for the same reason. L-14752 depends on the office sending the email."
+}
