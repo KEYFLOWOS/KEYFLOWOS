@@ -32,8 +32,9 @@
   "doneBatches": 58,
   "byStatusRole": {
    "READY": {
-    "RECORD": 9,
-    "REVIEW": 5,
+    "RECORD": 10,
+    "REVIEW": 3,
+    "REPAIR": 1,
     "AUTHOR": 357
    },
    "OWNER_BLOCKED": {
@@ -293,6 +294,37 @@
    "queuePosition": 8
   },
   {
+   "id": "G062-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G062",
+   "ids": [
+    "PW-DISC-7b85d644f9504751",
+    "PW-DISC-5e6917ccc4423440"
+   ],
+   "titles": [
+    "Public works supervisor",
+    "Livestream producer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G062-LEAN-REVIEW-R2"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    61,
+    "G062-LEAN-RECORD"
+   ],
+   "queuePosition": 9
+  },
+  {
    "id": "G063-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -321,7 +353,7 @@
     62,
     "G063-LEAN-RECORD"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -353,71 +385,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 10
-  },
-  {
-   "id": "G062-LEAN-REVIEW-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G062",
-   "ids": [
-    "PW-DISC-7b85d644f9504751",
-    "PW-DISC-5e6917ccc4423440"
-   ],
-   "titles": [
-    "Public works supervisor",
-    "Livestream producer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G062-LEAN-REPAIR-R2"
-   ],
-   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
-   "eligibility": {
-    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    61,
-    "G062-LEAN-REVIEW-R2"
-   ],
    "queuePosition": 11
-  },
-  {
-   "id": "G064-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G064",
-   "ids": [
-    "PW-DISC-7a8e46ee655b71a6",
-    "PW-DISC-77bc6198b44be028"
-   ],
-   "titles": [
-    "Automotive electrician",
-    "Solar farm operations technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G064-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    63,
-    "G064-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 12
   },
   {
    "id": "G065-LEAN-REVIEW-R1",
@@ -449,7 +417,7 @@
     64,
     "G065-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 13
+   "queuePosition": 12
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -480,6 +448,37 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 13
+  },
+  {
+   "id": "G064-LEAN-REPAIR-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REPAIR",
+   "batch": "G064",
+   "ids": [
+    "PW-DISC-7a8e46ee655b71a6",
+    "PW-DISC-77bc6198b44be028"
+   ],
+   "titles": [
+    "Automotive electrician",
+    "Solar farm operations technician"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G064-LEAN-REVIEW-R1"
+   ],
+   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    2,
+    1,
+    63,
+    "G064-LEAN-REPAIR-R2"
    ],
    "queuePosition": 14
   },
