@@ -1,0 +1,96 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A892-r1",
+ "ledgerSequence": "A892",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "recorderWorker": "Claude-r1",
+ "timestampUtc": "2026-12-29T15:18:23Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-r1, author Claude-Gauss, reviewer Claude-r2: all different workers)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "G051",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "PW-DISC-56bcd10a27de1e45",
+  "PW-DISC-6498e079d2e6247b"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-56bcd10a27de1e45",
+   "title": "Municipal inspector",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G051",
+   "authorBatch": "G051",
+   "payload": {
+    "file": "LEAN-PW-DISC-56bcd10a27de1e45-G051r1.json",
+    "sha256": "6e68ca25a95dc897351a4678fde85194df53fd5ba7e16f04d6e0be960bbe2243",
+    "bytes": 37005,
+    "driveFileId": "15u0XjzeTTJqPfBRVBIbMS3Gww-AMPvY2",
+    "receiptSha256": "e9997dec96a90894e2f51cc4c42f907bc7e215b6f12f78e854768d11ab800e64"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-56bcd10a27de1e45-G051-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "74d6bcc5dda88e66be665a4721a03e2bc003d41eca8f983aa4c55c2264bfa944",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-56bcd10a27de1e45-G051-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  },
+  {
+   "id": "PW-DISC-6498e079d2e6247b",
+   "title": "Anti-money laundering analyst",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G051",
+   "authorBatch": "G051",
+   "payload": {
+    "file": "LEAN-PW-DISC-6498e079d2e6247b-G051r1.json",
+    "sha256": "aeda4648ef97964fc428835489da324a2fc16fd35c6e5a1b950dc2fc0b17f9a4",
+    "bytes": 39410,
+    "driveFileId": "1C8EHWhZyWIuodNXiyJpKXCcYltvML9q6",
+    "receiptSha256": "64326614daa93e588bb3167312d0205a16157611d5dfd268af988d2198a09f96"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-6498e079d2e6247b-G051-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "79011166307f066d17a1c129b2e5d72cb5357f66d136901b7df2fa3af5653e70",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-6498e079d2e6247b-G051-r1-claude-opus-5-6-Claude-r2.json"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 978,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 980
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 CSVs and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}
