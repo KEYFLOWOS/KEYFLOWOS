@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG070-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG070",
+ "record": {
+  "file": "scope/ingest/IG070.json",
+  "sha256": "8ffc26247737ff0ca0f7ce9710a7bb7398b525ae5444c8d4bf697109e888c80a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-213e88ec8794cce8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "23-1022.00 opened: 4 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Bare title only here and under the residual 13-1199.00; the code also covers arbitrators, so narrower is right."
+  },
+  {
+   "id": "PW-DISC-2144d64513ec695e",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "39-5091.00 opened: 5 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Wrong relation, and so wrong method: Makeup artist is not exact to 39-5091.00 Makeup Artists, Theatrical and Performance."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Makeup artist: Wrong relation, and so wrong method: Makeup artist is not exact to 39-5091.00 Makeup Artists, Theatrical and Performance. The code is defined as applying makeup to performers 'to reflect period, setting, and situation of their role', and nearly all of its 22 tasks are production work (scripts, characters, performers, prostheses). The queue label has no such limit and its family is Personal household services, where the work is on private clients; the record itself notes that Wedding Makeup Artist is filed under 39-5012.00. The label is broader than the code, so it cannot be an alias (LC-D69g).",
+   "fix": "Set semanticRelation broader and proposedMethod NEEDS_DOSSIER, keeping 39-5091.00; name private-client makeup (weddings, events, lessons) as the work the code does not state and 39-5012.00 as the second code to settle."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
