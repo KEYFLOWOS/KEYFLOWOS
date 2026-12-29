@@ -283,14 +283,19 @@ describe('SPATIAL-01 / SPATIAL-02B / SYNTH-01: 3D Omnidirectional Spatial Atlas 
           repoRoot: tmpRoot,
         });
 
-        expect(snapshotDraft.facets.STRUCTURAL.status).toBe('available');
-        expect(snapshotDraft.facets.STRUCTURAL.entityCount).toBe(manifest.modules.length);
-        expect(snapshotDraft.facets.STRUCTURAL.edgeCount).toBeGreaterThan(0);
-        expect(snapshotDraft.facets.SPATIAL.status).toBe('available');
-        expect(snapshotDraft.facets.SPATIAL.entityCount).toBe(
+        const structural = snapshotDraft.facets.STRUCTURAL;
+        const spatial = snapshotDraft.facets.SPATIAL;
+        expect(structural.status).toBe('available');
+        expect(spatial.status).toBe('available');
+        if (structural.status !== 'available' || spatial.status !== 'available') {
+          throw new Error('Expected STRUCTURAL and SPATIAL facets to be available');
+        }
+        expect(structural.entityCount).toBe(manifest.modules.length);
+        expect(structural.edgeCount).toBeGreaterThan(0);
+        expect(spatial.entityCount).toBe(
           manifest.webRoutes.length + manifest.prismaModels.length,
         );
-        expect(snapshotDraft.facets.SPATIAL.edgeCount).toBeGreaterThan(0);
+        expect(spatial.edgeCount).toBeGreaterThan(0);
         expect(snapshotDraft.unavailableFacets).not.toContain('STRUCTURAL');
         expect(snapshotDraft.unavailableFacets).not.toContain('SPATIAL');
         expect(snapshotDraft.edges.some((e) => e.relationType === 'DEPENDS_ON')).toBe(true);
