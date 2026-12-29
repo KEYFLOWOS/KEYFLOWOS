@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG346-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG346",
+ "record": {
+  "file": "scope/ingest/IG346.json",
+  "sha256": "65b7015c2ac3a71c7226d1027de7fd3ed860b2f83402112c49cd795d1d4c9071",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-faf795c650b354f5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "49-9063.00 opened: 3 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. No task of 49-9063.00 makes an instrument or names steel drums."
+  },
+  {
+   "id": "PW-DISC-fb3e29cd44c1e918",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "17-2111.00 opened: 2 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. O*NET also lists Loss Control Inspector and Risk Control Consultant under 13-2054.00 Financial Risk Specialists. The hazard tasks (21867, 21865) support 17-2111.00; the dossier should weigh 13-2054.00."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
