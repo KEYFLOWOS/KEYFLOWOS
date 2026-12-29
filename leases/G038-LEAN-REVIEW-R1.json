@@ -9,8 +9,8 @@
  "token": 1,
  "fencing": 1,
  "sinceUtc": "2026-12-29T18:44:17Z",
- "heartbeatUtc": "2026-12-29T19:14:22Z",
- "expiresUtc": "2026-12-29T21:14:22Z",
+ "heartbeatUtc": "2026-12-29T20:30:09Z",
+ "expiresUtc": "2026-12-29T22:30:09Z",
  "ttlMin": 120,
  "handoff": {
   "branchPaths": [],
@@ -21,5 +21,5 @@
  "history": [],
  "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
  "mirrorOf": "atlas-coordination:leases/G038-LEAN-REVIEW-R1.json",
- "mirroredUtc": "2026-12-29T20:06:20Z"
+ "mirroredUtc": "2026-12-29T20:54:04Z"
 }
