@@ -1,0 +1,382 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G022r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G022",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-3bfed6f6b03567f0",
+ "title": "Data governance specialist",
+ "globalLabel": {
+  "id": "PW-DISC-3bfed6f6b03567f0",
+  "title": "Data governance specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1028"
+ },
+ "anchorOnetCodes": [
+  "15-1211.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 52.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1028"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv (13-2051.00 has no task type or importance)",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "A specialist inside one organisation who sets its data policies, names data stewards, keeps data definitions, controls who can see and change data and checks data quality. The product is read as the organisation's own system, so its access grid and retention settings count for its own records; data held in other systems is not governed by KEYFLOW. The reading is author judgement.",
+ "coreDuties": [
+  {
+   "id": "3477",
+   "duty": "Develop, document, and revise system design procedures, test procedures, and quality standards.",
+   "taskType": "Core",
+   "importance": 3.21,
+   "rows": [
+    "task_statements.csv:2217",
+    "task_ratings.csv:18711"
+   ],
+   "anchor": "15-1211.00"
+  },
+  {
+   "id": "3469",
+   "duty": "Consult with management to ensure agreement on system principles.",
+   "taskType": "Core",
+   "importance": 3.57,
+   "rows": [
+    "task_statements.csv:2210",
+    "task_ratings.csv:18648"
+   ],
+   "anchor": "15-1211.00"
+  },
+  {
+   "id": "3471",
+   "duty": "Interview or survey workers, observe job performance, or perform the job to determine what information is processed and how it is processed.",
+   "taskType": "Supplemental",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:2222",
+    "task_ratings.csv:18756"
+   ],
+   "anchor": "15-1211.00"
+  },
+  {
+   "id": "3473",
+   "duty": "Train staff and users to work with computer systems and programs.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2213",
+    "task_ratings.csv:18675"
+   ],
+   "anchor": "15-1211.00"
+  },
+  {
+   "id": "3475",
+   "duty": "Assess the usefulness of pre-developed application packages and adapt them to a user environment.",
+   "taskType": "Core",
+   "importance": 3.34,
+   "rows": [
+    "task_statements.csv:2214",
+    "task_ratings.csv:18684"
+   ],
+   "anchor": "15-1211.00"
+  },
+  {
+   "id": "3468",
+   "duty": "Coordinate and link the computer systems within an organization to increase compatibility so that information can be shared.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:2207",
+    "task_ratings.csv:18621"
+   ],
+   "anchor": "15-1211.00"
+  },
+  {
+   "id": "L-16112",
+   "duty": "Create and enforce database development standards.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:2394",
+    "task_ratings.csv:20304"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1243.00 Database Architects, task 16112, statement copied exactly (task_statements.csv:2394). For this title: writing and enforcing data entry, naming and quality standards"
+  },
+  {
+   "id": "L-16104",
+   "duty": "Identify and correct deviations from database development standards.",
+   "taskType": "Core",
+   "importance": 3.57,
+   "rows": [
+    "task_statements.csv:2405",
+    "task_ratings.csv:20403"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1243.00 Database Architects, task 16104, statement copied exactly (task_statements.csv:2405). For this title: finding records that break the standard and getting them corrected"
+  },
+  {
+   "id": "L-1305",
+   "duty": "Specify users and user access levels for each segment of database.",
+   "taskType": "Core",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:2372",
+    "task_ratings.csv:20106"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1242.00 Database Administrators, task 1305, statement copied exactly (task_statements.csv:2372). For this title: deciding who may see and change each set of data"
+  },
+  {
+   "id": "L-1315",
+   "duty": "Revise company definition of data as defined in data dictionary.",
+   "taskType": "Supplemental",
+   "importance": 2.7,
+   "rows": [
+    "task_statements.csv:2386",
+    "task_ratings.csv:20232"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1242.00 Database Administrators, task 1315, statement copied exactly (task_statements.csv:2386). For this title: keeping the organisation's data definitions up to date"
+  }
+ ],
+ "coreDutiesSelectionNote": "Six of the 22 tasks of 15-1211.00 (procedures, management agreement, fact-finding, training, package assessment, linking systems); programming, debugging and system design tasks are left out. Four label duties copied exactly from 15-1243.00 and 15-1242.00, because the queue says the title goes beyond the anchor. Author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:6193"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:6203"
+  },
+  {
+   "category": "Process mapping and design software",
+   "example": "Microsoft Visio",
+   "row": "software_skills.csv:6209"
+  },
+  {
+   "category": "Metadata management software",
+   "example": "Informatica Corporation PowerCenter",
+   "row": "software_skills.csv:6162"
+  },
+  {
+   "category": "Content workflow software",
+   "example": "Atlassian JIRA",
+   "row": "software_skills.csv:6083"
+  }
+ ],
+ "records": [
+  {
+   "name": "Data policy and standard",
+   "fields": [
+    "title",
+    "scope",
+    "rule",
+    "owner",
+    "approved date",
+    "next review"
+   ],
+   "basis": "tasks 3477, 16112; product: drafted text from the document generator (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686)"
+  },
+  {
+   "name": "Data dictionary",
+   "fields": [
+    "data item",
+    "definition",
+    "source system",
+    "steward",
+    "allowed values"
+   ],
+   "basis": "task 1315; not held as structured data"
+  },
+  {
+   "name": "Access register",
+   "fields": [
+    "person",
+    "data set or module",
+    "level",
+    "granted by",
+    "date",
+    "review date"
+   ],
+   "basis": "task 1305; product: per-member module levels (apps/web/src/app/app/settings/team/page.tsx:439); no review date"
+  },
+  {
+   "name": "Quality issue log",
+   "fields": [
+    "date",
+    "record",
+    "rule broken",
+    "owner",
+    "fix",
+    "closed"
+   ],
+   "basis": "task 16104; not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Find out what data each team keeps and how it is used",
+   "duty": "3471"
+  },
+  {
+   "step": "Agree principles and owners with management",
+   "duty": "3469"
+  },
+  {
+   "step": "Write standards and definitions",
+   "duty": "L-16112"
+  },
+  {
+   "step": "Set who may see and change what",
+   "duty": "L-1305",
+   "decision": {
+    "question": "Does a person need to change this data for their work?",
+    "branches": [
+     "Yes: give write on that module only",
+     "No: give read or none"
+    ]
+   }
+  },
+  {
+   "step": "Train staff on the rules",
+   "duty": "3473"
+  },
+  {
+   "step": "Check records against the standard",
+   "duty": "L-16104",
+   "decision": {
+    "question": "Does a record break the rule?",
+    "branches": [
+     "Yes: log it and have the owner correct it",
+     "No: record the check"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: data protection duties, retention periods and any role the law requires an organisation to name were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "3477",
+   "status": "partial",
+   "product": "the written half, documenting and revising procedures and standards, can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686), including a Data Handling Policy type (apps/server/src/modules/documents/document-taxonomy.ts:254). Designing test procedures is design work. Not held: review dates or staff acknowledgement",
+   "followUp": "Draft FU-ATLAS-POLICY-REGISTER (review date and acknowledgement per policy); referenced"
+  },
+  {
+   "duty": "3469",
+   "status": "missing",
+   "product": "consulting with management is conferring (rating rule)",
+   "followUp": "Not drafted: conferring is not proposed"
+  },
+  {
+   "duty": "3471",
+   "status": "missing",
+   "product": "interviewing and observing workers is fact-finding (rating rule)",
+   "followUp": "Not drafted: the fact-finding has no record of its own"
+  },
+  {
+   "duty": "3473",
+   "status": "missing",
+   "product": "training staff is teaching (rating rule)",
+   "followUp": "L078 draft programme attendance record; referenced"
+  },
+  {
+   "duty": "3475",
+   "status": "missing",
+   "product": "assessing application packages is judgement and configuration (rating rule)",
+   "followUp": "Not drafted: the specialist's judgement"
+  },
+  {
+   "duty": "3468",
+   "status": "missing",
+   "product": "coordinating and linking the organisation's computer systems is integration work (rating rule)",
+   "followUp": "Not drafted: integration is the specialist's own work"
+  },
+  {
+   "duty": "L-16112",
+   "status": "partial",
+   "product": "the written standard can be drafted as a policy document (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686; apps/server/src/modules/documents/document-taxonomy.ts:254). Enforcing it is reviewing others' work. Not held: field-level rules or validation the specialist can set across records; a custom field can be defined (apps/web/src/app/app/settings/custom-fields/page.tsx:179)",
+   "followUp": "Draft FU-ATLAS-DATA-RULES: required-field and allowed-value rules per record type, set by the business"
+  },
+  {
+   "duty": "L-16104",
+   "status": "missing",
+   "product": "finding deviations from a standard is reviewing work (rating rule); no quality check or issue record for data was found. A finding can only be typed as a note on a contact (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "followUp": "Draft FU-ATLAS-DATA-RULES (a list of records that break a rule)"
+  },
+  {
+   "duty": "L-1305",
+   "status": "partial",
+   "product": "an administrator sets none, read, write or admin per module for each member (apps/web/src/app/app/settings/team/page.tsx:439), saved at team admin (apps/server/src/modules/identity/identity.controller.ts:1364). This covers KEYFLOW's own records by module; not by field or record set, with no access review date, and not other systems",
+   "followUp": "Draft FU-ATLAS-ACCESS-REVIEW: periodic review and sign-off of member access"
+  },
+  {
+   "duty": "L-1315",
+   "status": "partial",
+   "product": "a dictionary can be kept as drafted text (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686) and custom fields are defined by name and type (apps/web/src/app/app/settings/custom-fields/page.tsx:179). Not held: definitions for built-in fields, stewards or versions",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Data governance specialist",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting policies (apps/server/src/modules/documents/documents.controller.ts:72)"
+  },
+  {
+   "role": "Data governance specialist",
+   "module": "team",
+   "access": "read",
+   "why": "reviewing who has which access (apps/server/src/modules/identity/identity.controller.ts:1329); changing it stays with an administrator (apps/server/src/modules/identity/identity.controller.ts:1364)"
+  },
+  {
+   "role": "Data governance specialist",
+   "module": "crm",
+   "access": "read",
+   "why": "checking record quality; correcting stays with the record owner (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The split is author judgement.",
+ "approvals": [
+  {
+   "decision": "Adopt or change a data policy",
+   "approverRole": "Owner or managing director",
+   "moneyLimit": null,
+   "product": "none: a document has no policy approval step found by the author"
+  },
+  {
+   "decision": "Grant or raise a member's access",
+   "approverRole": "Team administrator",
+   "moneyLimit": null,
+   "product": "saved at team admin (apps/server/src/modules/identity/identity.controller.ts:1364)"
+  },
+  {
+   "decision": "Set how long deleted contact data is kept before purge",
+   "approverRole": "Owner or administrator",
+   "moneyLimit": null,
+   "product": "a grace window in days on the privacy settings page (apps/web/src/app/app/settings/privacy/page.tsx:121)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: none of these is a money decision. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: no event for a policy, quality check or access review was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certification for this work."
+ },
+ "productGapsNote": "0 covered; 4 partial (3477, L-16112, L-1305, L-1315); 6 missing (3469, 3471, 3473, 3475, 3468, L-16104). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; judging, conferring, supervising, teaching and design acts are missing. Differences from certified rows: 1305 is missing in 15-1242.00 (a client's database) and partial here, because the organisation's own member access is set in KEYFLOW. New follow-up drafts named: FU-ATLAS-DATA-RULES, FU-ATLAS-ACCESS-REVIEW.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:28:59Z"
+ }
+}

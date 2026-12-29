@@ -1,0 +1,376 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G022r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G022",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-41f2ccea150ee6cd",
+ "title": "Investment operations analyst",
+ "globalLabel": {
+  "id": "PW-DISC-41f2ccea150ee6cd",
+  "title": "Investment operations analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1056"
+ },
+ "anchorOnetCodes": [
+  "13-2051.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 60.0,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1056"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv (13-2051.00 has no task type or importance)",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "Back-office analyst at a firm that handles investment transactions (a broker, fund or asset manager, trust company or an insurer's investment desk): settles trades, reconciles cash and holdings and keeps the transaction records. The queue refused an alias because this is trade settlement, reconciliation and fund operations, not investment analysis. A search of packages/db/prisma/schema.prisma for security, holding and portfolio models found none, so no client security, holding or trade record exists in KEYFLOW; whether KEYFLOW serves regulated financial firms at all is an owner question already held in the L009 draft. The reading is author judgement.",
+ "coreDuties": [
+  {
+   "id": "21598",
+   "duty": "Prepare all materials for transactions or execution of deals.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1991"
+   ],
+   "anchor": "13-2051.00"
+  },
+  {
+   "id": "21589",
+   "duty": "Draw charts and graphs, using computer spreadsheets, to illustrate technical reports.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1982"
+   ],
+   "anchor": "13-2051.00"
+  },
+  {
+   "id": "21582",
+   "duty": "Collaborate on projects with other professionals, such as lawyers, accountants, or public relations experts.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1975"
+   ],
+   "anchor": "13-2051.00"
+  },
+  {
+   "id": "21604",
+   "duty": "Supervise, train, or mentor junior team members.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1997"
+   ],
+   "anchor": "13-2051.00"
+  },
+  {
+   "id": "L-2503",
+   "duty": "Reconcile records of bank transactions.",
+   "taskType": "Supplemental",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:12549",
+    "task_ratings.csv:109809"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2503, statement copied exactly (task_statements.csv:12549). For this title: reconciling the firm's cash accounts against bank records after settlement"
+  },
+  {
+   "id": "L-2496",
+   "duty": "Reconcile or note and report discrepancies found in records.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12539",
+    "task_ratings.csv:109719"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2496, statement copied exactly (task_statements.csv:12539). For this title: recording and reporting breaks between the firm's books and outside records"
+  },
+  {
+   "id": "L-20622",
+   "duty": "Document security transactions, such as purchases, sales, conversions, redemptions, or payments, using computers, accounting ledgers, or certificate records.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:12646",
+    "task_ratings.csv:110682"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4011.00 Brokerage Clerks, task 20622, statement copied exactly (task_statements.csv:12646). For this title: keeping the record of each purchase, sale, redemption and payment"
+  },
+  {
+   "id": "L-8147",
+   "duty": "Schedule and coordinate transfer and delivery of security certificates between companies, departments, and customers.",
+   "taskType": "Supplemental",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:12650",
+    "task_ratings.csv:110718"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4011.00 Brokerage Clerks, task 8147, statement copied exactly (task_statements.csv:12650). For this title: scheduling delivery and transfer of securities between firms and clients"
+  },
+  {
+   "id": "L-8153",
+   "duty": "Verify ownership and transaction information and dividend distribution instructions to ensure conformance with governmental regulations, using stock records and reports.",
+   "taskType": "Supplemental",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:12652",
+    "task_ratings.csv:110736"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4011.00 Brokerage Clerks, task 8153, statement copied exactly (task_statements.csv:12652). For this title: checking ownership and dividend instructions before a transfer or distribution"
+  },
+  {
+   "id": "L-8145",
+   "duty": "Correspond with customers and confer with coworkers to answer inquiries, discuss market fluctuations, or resolve account problems.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:12645",
+    "task_ratings.csv:110673"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4011.00 Brokerage Clerks, task 8145, statement copied exactly (task_statements.csv:12645). For this title: answering client and counterparty queries and resolving account problems"
+  }
+ ],
+ "coreDutiesSelectionNote": "Four of the 26 tasks of 13-2051.00 (the ones an operations seat shares); the analysis, valuation, recommendation and syndication tasks are left out as investment analysis, which the queue says this title is not. Six label duties copied exactly from 43-3031.00 and 43-4011.00. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:5347"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Bloomberg Professional",
+   "row": "software_skills.csv:5292"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Microsoft Power BI",
+   "row": "software_skills.csv:5352"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Transaction processing software",
+   "row": "software_skills.csv:27111"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27100"
+  }
+ ],
+ "records": [
+  {
+   "name": "Transaction record",
+   "fields": [
+    "client",
+    "security",
+    "quantity",
+    "price",
+    "trade date",
+    "settlement date",
+    "state"
+   ],
+   "basis": "task 20622; no such record in the product. Field list is trade practice (UNVERIFIED)"
+  },
+  {
+   "name": "Cash reconciliation",
+   "fields": [
+    "account",
+    "period",
+    "statement balance",
+    "matched lines",
+    "unmatched lines",
+    "completed by"
+   ],
+   "basis": "tasks 2503, 2496; product: bank statement import, matching and completion (apps/server/src/modules/finance/finance.controller.ts:948; apps/server/src/modules/finance/finance.controller.ts:1160)"
+  },
+  {
+   "name": "Break log",
+   "fields": [
+    "date found",
+    "account",
+    "amount",
+    "counterparty",
+    "cause",
+    "owner",
+    "cleared date"
+   ],
+   "basis": "task 2496; product: unmatched bank lines and a typed note on a contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Instruction and ownership file",
+   "fields": [
+    "client",
+    "instruction",
+    "evidence checked",
+    "checked by",
+    "date"
+   ],
+   "basis": "task 8153; not held as a record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the day's executed trades and prepare the settlement papers",
+   "duty": "21598"
+  },
+  {
+   "step": "Check ownership and instructions before anything moves",
+   "duty": "L-8153",
+   "decision": {
+    "question": "Do the instruction and the ownership record agree?",
+    "branches": [
+     "Yes: release for settlement",
+     "No: hold it and go back to the client"
+    ]
+   }
+  },
+  {
+   "step": "Schedule delivery and payment",
+   "duty": "L-8147"
+  },
+  {
+   "step": "Record the settled transaction",
+   "duty": "L-20622"
+  },
+  {
+   "step": "Import the bank statement and reconcile the cash",
+   "duty": "L-2503",
+   "decision": {
+    "question": "Does every line match?",
+    "branches": [
+     "Yes: complete the reconciliation",
+     "No: log the break and chase it"
+    ]
+   }
+  },
+  {
+   "step": "Report breaks and resolve account problems",
+   "duty": "L-2496"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: registration or licensing of securities firms and their staff, settlement rules and record-keeping periods were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21598",
+   "status": "partial",
+   "product": "a written deal paper can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Not held: a settlement instruction, a transaction checklist or the papers of one deal filed together",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced"
+  },
+  {
+   "duty": "21589",
+   "status": "partial",
+   "product": "the firm's own figures are charted on the Reports page, for example the cash flow forecast as an area chart (apps/web/src/app/app/reports/components/cash-flow-forecast-view.tsx:325). Charting other data is spreadsheet work",
+   "followUp": "Not drafted: the analyst's spreadsheet work"
+  },
+  {
+   "duty": "21582",
+   "status": "missing",
+   "product": "collaborating with lawyers and accountants is conferring, a spoken act (rating rule)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD (third parties on an engagement); referenced"
+  },
+  {
+   "duty": "21604",
+   "status": "partial",
+   "product": "a junior can be given a level per module on the team permission grid (apps/web/src/app/app/settings/team/page.tsx:439; apps/server/src/modules/identity/identity.controller.ts:1364) and dated follow-ups can be set as contact tasks (apps/server/src/modules/crm/crm.controller.ts:1293). Not held: training records or mentoring notes",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; referenced"
+  },
+  {
+   "duty": "L-2503",
+   "status": "partial",
+   "product": "bank statements import and auto-match and a reconciliation is completed and exported: apps/web/src/app/app/finance/reconciliation/page.tsx:138, 162, 171, 669, 706; apps/server/src/modules/finance/finance.controller.ts:948, 1060, 1128, 1160, 1184; reached from the Money menu (apps/web/src/lib/nav-config.ts:253). These need revenue write, set per member. Not held: custodian, broker or securities-position reconciliation",
+   "followUp": "L009 draft FU-ATLAS-CLIENT-PORTFOLIO (owner ruling first) for positions; referenced"
+  },
+  {
+   "duty": "L-2496",
+   "status": "partial",
+   "product": "unmatched bank lines stay visible for matching (apps/web/src/app/app/finance/reconciliation/page.tsx:171) and the report downloads as CSV (apps/server/src/modules/finance/finance.controller.ts:1184). Not held: a break log with cause, owner and age, or breaks against a counterparty",
+   "followUp": "Draft FU-ATLAS-RECON-BREAK: a reason, owner and follow-up date on an unmatched line"
+  },
+  {
+   "duty": "L-20622",
+   "status": "missing",
+   "product": "no record holds a security transaction for a client: no security, holding, client account or order model exists in schema.prisma. A manual journal line records money only (apps/server/src/modules/finance/finance.controller.ts:156), with no client security or quantity",
+   "followUp": "L009 draft FU-ATLAS-CLIENT-PORTFOLIO (owner ruling first); referenced"
+  },
+  {
+   "duty": "L-8147",
+   "status": "partial",
+   "product": "a delivery can be scheduled as a calendar event (apps/web/src/app/app/calendar/create-event-dialog.tsx:165) or as a dated task on the client's contact (apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the securities, who holds them, or confirmation of receipt",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY; L009 draft FU-ATLAS-CLIENT-PORTFOLIO; referenced"
+  },
+  {
+   "duty": "L-8153",
+   "status": "missing",
+   "product": "no ownership, transfer or dividend instruction record exists for a client's securities",
+   "followUp": "L009 draft FU-ATLAS-CLIENT-PORTFOLIO (owner ruling first); referenced"
+  },
+  {
+   "duty": "L-8145",
+   "status": "partial",
+   "product": "a query can be kept as a dated note on the client's contact (apps/server/src/modules/crm/crm.controller.ts:1056) with a follow-up task (apps/server/src/modules/crm/crm.controller.ts:1293), and email sent from the connected mailbox (apps/server/src/modules/commerce/commerce.controller.ts:1591). Not held: a case with a state, or a call log",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; referenced"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Investment operations analyst",
+   "module": "revenue",
+   "access": "write",
+   "why": "importing and completing reconciliations (apps/server/src/modules/finance/finance.controller.ts:1160); above the Staff preset, so set per member (apps/web/src/app/app/settings/team/page.tsx:439)"
+  },
+  {
+   "role": "Investment operations analyst",
+   "module": "crm",
+   "access": "write",
+   "why": "client notes and tasks (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Investment operations analyst",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting deal papers (apps/server/src/modules/documents/documents.controller.ts:72)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The split is author judgement.",
+ "approvals": [
+  {
+   "decision": "Release a payment or transfer of securities",
+   "approverRole": "Operations manager (who may approve is UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "an approval request can be decided (apps/server/src/modules/approvals/approval.controller.ts:134); nothing found makes a transfer wait for one"
+  },
+  {
+   "decision": "Write off or adjust an unexplained break",
+   "approverRole": "Finance manager or owner",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: nothing found emits an event for a settlement, break or instruction.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "Whether staff of securities firms doing this work must be registered in Trinidad and Tobago was not checked."
+ },
+ "productGapsNote": "0 covered; 7 partial; 3 missing (21582, L-20622, L-8153). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; judging, conferring, supervising, teaching and design acts are missing. L-2503 and L-2496 are partial as in the certified 43-3031.00 (L001c1), here because securities and custodian reconciliation is not held. New follow-up draft named: FU-ATLAS-RECON-BREAK.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:28:59Z"
+ }
+}

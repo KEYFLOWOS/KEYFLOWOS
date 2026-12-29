@@ -8,6 +8,7 @@
   "value": 16,
   "openBatches": [
    "G001",
+   "G022",
    "G042",
    "G045",
    "G067",
@@ -25,14 +26,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 4,
-    "REVIEW": 2,
-    "AUTHOR": 354
+    "REVIEW": 3,
+    "AUTHOR": 353
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 549,
+  "remainingLabels": 547,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -193,6 +194,38 @@
    "queuePosition": 5
   },
   {
+   "id": "G022-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G022",
+   "ids": [
+    "PW-DISC-41f2ccea150ee6cd",
+    "PW-DISC-3bfed6f6b03567f0"
+   ],
+   "titles": [
+    "Investment operations analyst",
+    "Data governance specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G022-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    21,
+    "G022-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 6
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -221,35 +254,6 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
-   ],
-   "queuePosition": 6
-  },
-  {
-   "id": "G022-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G022",
-   "ids": [
-    "PW-DISC-41f2ccea150ee6cd",
-    "PW-DISC-3bfed6f6b03567f0"
-   ],
-   "titles": [
-    "Investment operations analyst",
-    "Data governance specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    21,
-    "G022-LEAN-AUTHOR"
    ],
    "queuePosition": 7
   },
