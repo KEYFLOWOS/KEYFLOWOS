@@ -35,8 +35,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 13,
-    "REVIEW": 1,
-    "REPAIR": 2,
+    "REVIEW": 2,
+    "REPAIR": 1,
     "AUTHOR": 381
    },
    "OWNER_BLOCKED": {
@@ -477,10 +477,10 @@
    "queuePosition": 14
   },
   {
-   "id": "G039-LEAN-REPAIR-R2",
+   "id": "G039-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
-   "role": "REPAIR",
+   "role": "REVIEW",
    "batch": "G039",
    "ids": [
     "PW-DISC-59458508a0827cff",
@@ -493,17 +493,18 @@
    "revision": 2,
    "status": "READY",
    "dependsOn": [
-    "G039-LEAN-REVIEW-R1"
+    "G039-LEAN-REPAIR-R2"
    ],
-   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
    "eligibility": {
+    "requiredSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
     "claudeOnly": true
    },
    "rank": [
-    2,
+    1,
     1,
     38,
-    "G039-LEAN-REPAIR-R2"
+    "G039-LEAN-REVIEW-R2"
    ],
    "queuePosition": 15
   },
