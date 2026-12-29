@@ -1,0 +1,109 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261229-A908-r1",
+  "ledgerSequence": "A908",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderWorker": "Claude-w3",
+  "recorderSession": "w3-s1",
+  "recorderModel": "claude-opus-5-5",
+  "timestampUtc": "2026-12-29T18:24:33Z",
+  "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (author Claude-Gauss, reviewer Claude-r2, recorder Claude-w3: three different workers)",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "G067",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "PW-DISC-72423d45601fcb79",
+    "PW-DISC-75e96f2cbbdb99e7"
+  ],
+  "leanCertified": [
+    {
+      "id": "PW-DISC-72423d45601fcb79",
+      "title": "Customs documentation specialist",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G067",
+      "authorBatch": "G067",
+      "payload": {
+        "file": "LEAN-PW-DISC-72423d45601fcb79-G067r1.json",
+        "sha256": "305505c083a10de371a776f681b018c550f32df8a8e91d7e5e307a6484940bc2",
+        "bytes": 30350,
+        "branchPath": "wip/G067/r1/LEAN-PW-DISC-72423d45601fcb79-G067r1.json",
+        "driveFileId": "1EMHxbOi5nuxZUfHxO8OPXA3V8Ns_CVsH",
+        "receiptFile": "wip/G067/r1/LEAN-PW-DISC-72423d45601fcb79-G067r1-receipt.json",
+        "receiptSha256": "f7a13ce71e8c66c6e970f453e0bcddfa94cec739aa5f2f143461f61d445474ca"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+        "worker": "Claude-r2",
+        "model": "claude-opus-5-6",
+        "result": "PASS",
+        "round": 1,
+        "file": "REVIEW-PW-DISC-72423d45601fcb79-G067-r1-claude-opus-5-6-Claude-r2.json",
+        "sha256": "6af86e8d945027877cdb990718d40bdafd3d364ef4d782e02f5b619284e8b6b7",
+        "branchPath": "reviews/LEAN/REVIEW-PW-DISC-72423d45601fcb79-G067-r1-claude-opus-5-6-Claude-r2.json",
+        "driveFileId": "1bxMHZgIoHX7WeFZ4z5i1KnFdvqqXoEMV",
+        "receiptSha256": "2a412213987949a40791122941902c7ed7e9e68003a72cf5a127d1d12737e4d8",
+        "receiptDriveFileId": "1S33AmeFOjstsU7_pnhW5ote09AncJmfF",
+        "findingsBacklog": "4 note-severity findings stay in the review file; payload not edited"
+      }
+    },
+    {
+      "id": "PW-DISC-75e96f2cbbdb99e7",
+      "title": "Cargo tally clerk",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G067",
+      "authorBatch": "G067",
+      "payload": {
+        "file": "LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1.json",
+        "sha256": "5238e2fa36fe36d41ff5c59188041bbb86f2783ee6a2cb8e7af282f4b07cda18",
+        "bytes": 25786,
+        "branchPath": "wip/G067/r1/LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1.json",
+        "driveFileId": "16yRvJYQAW7S7anR6Lnk1GpZXChVtYb4Z",
+        "receiptFile": "wip/G067/r1/LEAN-PW-DISC-75e96f2cbbdb99e7-G067r1-receipt.json",
+        "receiptSha256": "222c66817159e80f21b3a533d42deed362da74b55a205b92ff824372b3257912"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+        "worker": "Claude-r2",
+        "model": "claude-opus-5-6",
+        "result": "PASS",
+        "round": 1,
+        "file": "REVIEW-PW-DISC-75e96f2cbbdb99e7-G067-r1-claude-opus-5-6-Claude-r2.json",
+        "sha256": "ae2695eb51a60e4371ef7da0cea5208624cad4150d27f4c84a603cb049ad9d02",
+        "branchPath": "reviews/LEAN/REVIEW-PW-DISC-75e96f2cbbdb99e7-G067-r1-claude-opus-5-6-Claude-r2.json",
+        "driveFileId": "1Qkd4ch5OBAntSNxPgbjX6Yue9AL3EEpF",
+        "receiptSha256": "ae8bf1c957552ee2b9ec1c154dbda6fa576916946625730eb9aeb3e858e5e7f0",
+        "receiptDriveFileId": "1lKSJPZUnpn7XkjnTcUru448Lbo-ZKInd",
+        "findingsBacklog": "5 note-severity findings stay in the review file; payload not edited"
+      }
+    }
+  ],
+  "batchNotes": [
+    "Recorder checks: payload sha256 equals wip/G067/r1/HANDOFF.json and each review's payload sha256; Drive payloads downloaded and byte-equal; HANDOFF receipt files hash to receiptSha256; tools/lean_check.py --onet (pinned O*NET 31.0) LEAN_OK and tools/lane_check.py LANE_OK rerun by the recorder. The batch has no followups file.",
+    "Reviewer Claude-r2 PASSed both payloads; its finding 1 (each label may be the same job as a certified code: 13-1041.08 / 43-5111.00) is noted for later owner review only. Both labels are NEEDS_DOSSIER with aliasRefused in the pinned queue scope/CL-GLOBAL-TITLES-D69-r5.json (owner LC-D70b); coordinator answer 2026-12-29 in DECISIONS_NEEDED: record as lean dossiers. No owner decision is recorded here.",
+    "Claude-r2 review files were not on Drive; the recorder uploaded them to Claude/w3/ with byte-equal readback and receipts (tools/make_receipt.py)."
+  ],
+  "counts": {
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2
+  },
+  "baseline": {
+    "before": {
+      "leanCertified": 1010
+    },
+    "after": {
+      "leanCertified": 1012
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
