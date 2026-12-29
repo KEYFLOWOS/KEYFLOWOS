@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG126-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG126",
+ "record": {
+  "file": "scope/ingest/IG126.json",
+  "sha256": "7227097eb8b7969dbfeb35e81344736af2fd26309033053f00bd3ac6dc02b888",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3995def37eec9d84",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Landfill gas technician -> 51-8013.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under 51-8013.00, 19-4031.00 and 51-8092.00, that is two other non-residual codes, so the LC-D69 MULTI rule refuses an alias. Of the three, 51-8013.00 is the one whose tasks name landfill gas, gas collection systems and well fields. None of its 30 tasks names a flare, a blower or a surface leak check. Rejecting draft 49-9041.00 is honest. Checked line by line: 3 of 3 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-3998f8e3d43a1c10",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Personal lines broker -> 41-3021.00 (narrower, ALIAS). Agree. 41-3021.00 covers independent brokers in its description, and Tasks 722, 729, 724 and 720 state the broker's work for a private client. No duty of its own; lean-certified. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
