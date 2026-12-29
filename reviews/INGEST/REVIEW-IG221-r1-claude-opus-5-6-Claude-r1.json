@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG221-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG221",
+ "record": {
+  "file": "scope/ingest/IG221.json",
+  "sha256": "90b92814aefb9f6277e76dc562c60cb8b1757fcc5408b9b337ec0c67561bf37f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c6b8f1cedf7c32a2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Vehicle body repairer -> 49-3021.00 (exact, ALIAS). Agree. 'Automobile Body Repairer' and 'Truck Body Repairer' are under 49-3021.00, whose title and description are the job. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 6 of 6 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c6d43caf9dd7c0e5",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Technical vocational teacher -> 25-2032.00 (exact, NEEDS_DOSSIER). Agree. The title names no level, and O*NET has separate codes for middle school, secondary and postsecondary, the LC-D69 EDU_LEVEL pattern, so an alias is refused. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
