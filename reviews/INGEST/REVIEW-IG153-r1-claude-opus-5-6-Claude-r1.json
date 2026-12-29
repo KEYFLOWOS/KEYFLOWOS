@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG153-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG153",
+ "record": {
+  "file": "scope/ingest/IG153.json",
+  "sha256": "ea05b5b48a4b11bb77d032b9ca90c877c4c817d080b874e590bb1b00d10b195c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a4b168e5352a4095",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Claims fraud analyst -> 13-2099.04 (narrower, ALIAS). Agree. The head title 'Fraud Analyst' is listed only under 13-2099.04, so the LC-D69 FINANCE pattern (no title match) does not apply. Reviewing suspected fraud, detecting irregularities and recommending action are its tasks. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a4ec3de39167adf3",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "School transport attendant -> 33-9094.00 (exact, ALIAS). Agree. 'School Bus Attendant' is listed only under 33-9094.00, whose 18 tasks are the attendant's; rejecting the driver code 53-3051.00 is honest. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
