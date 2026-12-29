@@ -8704,9 +8704,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG332-INGEST-REVIEW-R1-REDO2"
+    "IL332-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
@@ -8736,9 +8736,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG333-INGEST-REVIEW-R2-REDO2"
+    "IG333-INGEST-RECORD",
+    "IL333-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
   },
@@ -8761,9 +8762,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG334-INGEST-REVIEW-R1-REDO2"
+    "IG334-INGEST-RECORD"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
@@ -8786,9 +8787,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG335-INGEST-REVIEW-R1-REDO2"
+    "IG335-INGEST-RECORD",
+    "IL335-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
@@ -8962,9 +8964,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG342-INGEST-REVIEW-R1-REDO2"
+    "IG342-INGEST-RECORD",
+    "IL342-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
@@ -9386,9 +9389,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG358-INGEST-REVIEW-R1-REDO2"
+    "IL358-LEAN-AUTHOR"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
@@ -9418,9 +9421,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG359-INGEST-REVIEW-R2-REDO2"
+    "IL359-LEAN-AUTHOR"
    ],
    "action": "re-review of the author's repair (revision 2) by a different worker (LC-D74b); the record stays authored"
   },
@@ -9443,9 +9446,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG360-INGEST-REVIEW-R1-REDO2"
+    "IG360-INGEST-RECORD"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   }
