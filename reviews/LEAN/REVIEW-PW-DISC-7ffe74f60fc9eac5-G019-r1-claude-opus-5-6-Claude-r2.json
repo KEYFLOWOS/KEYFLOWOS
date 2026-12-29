@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7ffe74f60fc9eac5-G019r1.json",
+  "sha256": "f88e145d6355b6c546678bdf0eac212dfdf41677807d9bc8f076d4ee557c9cbf"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 13 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 13 statuses equal those in the certified 13-1082.00, 11-9199.10, 11-9199.09 and 11-9199.11, whose files I opened (sha256 as certified). My own search over apps and packages finds none of the eight land, grid and power terms the dossier lists.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "sources.onet calls two titles of 11-9199.10 the nearest. O*NET also lists 'Renewable Energy Development Manager' under 11-9199.09 (job_titles.csv:2137), which is nearer in wording. No code, duty or rating rests on the sentence; it bears only on the closer-anchor question that anchorNote leaves to the queue owner, where 11-9199.09 should be named beside 11-9199.10.",
+   "fix": "Add job_titles.csv:2137 to sources.onet and anchorNote if revised."
+  },
+  {
+   "severity": "note",
+   "text": "Keeping a project's estimates and forecasts, by which a developer judges whether a site pays, is not a row of its own. O*NET states it as task 15828 of 11-9199.10 (task_statements.csv:1184; partial in the certified dossier). The dossier holds its substance in 21466 and 21469, and the missing cost against a budget is named there, so no gap is hidden.",
+   "fix": "Consider 15828 as a row if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The Asset Registry and the document generator sit on controllers marked with hidden v1 modules (assets, legal). I read the decorator (apps/server/src/core/auth/hidden-module-writes.decorator.ts): it sets the permission level a write needs and does not refuse it, so the partial ratings stand.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T03:46:38Z"
+}

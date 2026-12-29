@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-798e29d9dde2282c-G019r1.json",
+  "sha256": "58fad53082d7059279d6810d2ef0c4f75e123f297bf5b685413509746a1c9616"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 7 tool rows to the pinned CSVs; 23336 has no row in task_ratings.csv, so a null importance is right; every path:line cite resolves on main 9b154444. Statuses equal those in the certified 43-9041.00 (7 shared rows), 43-3021.00 and 43-3031.00, whose files I opened (sha256 as certified). My own search over apps and packages finds no reinsur, cedant or bordereau; the three hits for cession are parts of other words.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-21440 has no certified rating, as the dossier says. It does not say that the certified 13-1031.00 lists task 21440 as 'insurer work, out of scope'. Rating it partial like 23317 is consistent: the same contact, email, task and note do part of it.",
+   "fix": "Quote the anchor's remark if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The dossier rates a job in insurance while the owner question on insurance businesses in v1 is open. It says so in the scope statement and in every row, claims nothing as covered and drafts no feature, so it does not decide that question.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T03:46:38Z"
+}
