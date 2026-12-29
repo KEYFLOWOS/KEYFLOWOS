@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-3bfed6f6b03567f0-G022r1.json",
+  "sha256": "a7fc4a4dbc8ec42be825927b3981d71a407906a77fbf200981eabd40df0703a3"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "L-16104 (identify and correct deviations from standards) is rated missing because 'no quality check or issue record for data was found'. That is not true. The Customers menu opens Data quality (nav-config.ts:206; crm/data-quality/page.tsx). It scans the contacts, lists each issue by kind (invalid email, invalid phone, missing required field, stale data, possible duplicate), keeps the open issues, a score and the last scan, and applies or dismisses a fix one by one or in bulk (crm.controller.ts:919, 979, 987, 1002). A Duplicates page stands beside it (nav-config.ts:207). For this title the row itself reads the task as 'finding records that break the standard and getting them corrected', which is what the page does for contacts.",
+   "fix": "Rate L-16104 partial on that page. Say what is not held: rules the business sets itself (only the days until data counts as stale can be set), records other than contacts, and who should fix an issue. Correct the counts to 0 covered, 5 partial, 5 missing, the record 'Quality issue log' ('not held'), ownedEventsNote if it changes, the draft FU-ATLAS-DATA-RULES, and the role: reading issues needs crm read, a scan or a fix needs crm write."
+  },
+  {
+   "severity": "note",
+   "text": "L-16112 says that no field-level rules exist. Required fields by relationship type do exist, but they are fixed in code (crm-data-quality.util.ts:337), so the specialist cannot set them. The status stands.",
+   "fix": "Name them."
+  },
+  {
+   "severity": "note",
+   "text": "L-1305, weighed as asked: partial is accepted, though the certified 15-1242.00 is missing. The task is to specify users and their levels, and the team page keeps exactly that for each module. In this reading the organisation's own records are governed, not a client's database.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading is sound: a specialist inside one organisation. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Except where a finding says otherwise, every controller route a row counts has a web caller. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. No data protection law or body of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:33:00Z"
+}

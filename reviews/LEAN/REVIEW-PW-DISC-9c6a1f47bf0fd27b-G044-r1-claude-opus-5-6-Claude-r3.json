@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9c6a1f47bf0fd27b-G044r1.json",
+  "sha256": "02d746d7d0a20277aa63c4da54782f350e315a4172f00f9b4d3bf575bb1bf2a0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Except where a finding says otherwise, every controller route a row counts has a web caller. 0 covered, 7 partial, 4 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21 (prepare and review operational reports and schedules): partial is right, but not for the reason given. The profit and loss page is not a department's operational report. The written report can be drafted and kept with the document generator, and dates of work can be calendar entries, as Data centre facilities engineer (G018, 21281) and IT service desk manager (G018, 980) say.",
+   "fix": "Rest the row on the document generator and the calendar."
+  },
+  {
+   "severity": "note",
+   "text": "The access given does not reach all that the rows count. Creating a product (23) and sending an email (21262) need revenue write, and the profit and loss page (21) needs revenue read; the role holds operations, expenses and crm only.",
+   "fix": "Add revenue, or say who does these steps."
+  },
+  {
+   "severity": "note",
+   "text": "The physical and spoken parts (storing supplies, attending and presenting at the council) are kept out of the partials. L-8853 is partial for the written draft only, and enforcement is named as not held. Budgets and contracts are hidden in v1, as stated (v1-modules.ts:279, 562).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading as the senior administrative officer, between a clerk and a city manager, is sound and is marked as author judgement. The dossier is a public post, so its record should wait for the owner's ruling on public bodies (L033), like Public works supervisor (G062). No municipal, procurement or records law of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:33:00Z"
+}

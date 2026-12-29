@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-480ef98d99134886-G044r1.json",
+  "sha256": "7633b4db7a873509bcb5c65e5d85406075264de35b5798dad7ee757cbfa6c1a7"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Three physical acts are rated partial, against LC-D64 and the dossier's own rule for the mooring rows. 10715 (clean parking areas, restrooms, equipment): the calendar entry is not the cleaning. The D66B list names 10715 among 'physical cleaning or maintenance rows rated partial', an open question, so 'as the certified row rates it' is no reason. Cleaning rows are missing in the other dossiers of this set, for example 2187 in Roti vendor (G058), L-23180 in G028 and L-23930 in G042. L-14541 (maintain extinguishers, fenders, lines, pumps): a date in the calendar is not the maintenance, and the task names no record; 11233 in Crop protection technician (G065) is missing for the same act.",
+   "fix": "Rate 10715 and L-14541 missing, with the calendar as 'around it only'."
+  },
+  {
+   "severity": "major",
+   "text": "10713 (activate fuel pumps and fill fuel tanks) is rated partial because fuel can be sold on an invoice line. The sale is the duty of 10712, which already counts it. Pumping is physical and leaves no record that a v1 page keeps; the row itself says pump readings and tank levels are not held.",
+   "fix": "Rate 10713 missing and keep the priced product under 10712, or show what record this act produces that 10712 does not count. With all three changes the counts are 0 covered, 4 partial (10712, 10720, 10714, 10723), 7 missing."
+  },
+  {
+   "severity": "note",
+   "text": "10714: the status stands but the cite does not. No page calls GET reports/revenue-by (reports.controller.ts:340); its web function fetchLedgerRevenueBy has no caller. Sales by product are on the Reports page under 'Revenue by Service / Product', for the dates chosen (revenue-reports-view.tsx:37; revenue-finance-cockpit.ts:393).",
+   "fix": "Change the cite."
+  },
+  {
+   "severity": "note",
+   "text": "10723 counts notes and follow-up tasks, which need crm write, but the attendant is given crm read.",
+   "fix": "Give crm write, or say that the office keeps them."
+  },
+  {
+   "severity": "note",
+   "text": "The reading and the choice of label duties for dock work are sound. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Except where a finding says otherwise, every controller route a row counts has a web caller. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. No fuel, fire, spill or berthing rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:33:00Z"
+}

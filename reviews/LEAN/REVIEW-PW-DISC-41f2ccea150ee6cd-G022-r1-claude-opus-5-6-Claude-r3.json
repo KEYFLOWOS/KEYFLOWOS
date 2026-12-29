@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-41f2ccea150ee6cd-G022r1.json",
+  "sha256": "a58e30fc52f8df5fe29392478e93c18661fed68e59d85b6b9d0a44d02a267aeb"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "21604 (supervise, train, or mentor junior team members) is rated partial on the permission grid and contact tasks. LC-D64(1) rates a row missing where it names supervising, directing, training or evaluating staff only, and this statement names nothing else. The permission grid says what a person may open; it is not the supervision. The same kind of row is missing in G005 (3789), G026 (L-8963) and G031 (9704).",
+   "fix": "Rate 21604 missing. The grid can stay as 'around it only'."
+  },
+  {
+   "severity": "major",
+   "text": "21589 (draw charts and graphs, using computer spreadsheets, to illustrate technical reports) is rated partial because the Reports page draws the firm's own cash flow. LC-D64 asks for a page that keeps the record the task produces. That record is the analyst's chart for a report on a deal or a fund, and no page draws or keeps one. The row says itself that charting other data is spreadsheet work.",
+   "fix": "Rate 21589 missing, with the Reports chart as 'around it only', or show a page that makes a chart from the analyst's figures. With both changes the counts are 0 covered, 5 partial, 5 missing."
+  },
+  {
+   "severity": "note",
+   "text": "L-2503, weighed as asked: partial is accepted and not covered. Bank lines can be imported, matched and completed, and the web calls all three and the CSV report (bank-reconciliation-ops.ts:101, 295; finance/reconciliation/page.tsx:138, 171, 669, 706). For this title custodian and securities positions are part of the work and are not held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-8147 is partial by LC-D64(1), as a schedule. L-20622 and L-8153 are missing: a search of schema.prisma for custodian, brokerage, portfolio, settlement and securities positions finds nothing.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading is sound, and the queue's refusal of an alias is explained. Whether KEYFLOW serves regulated investment firms is for the owner (L009), and the record should wait for that. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Except where a finding says otherwise, every controller route a row counts has a web caller. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch. No registration or settlement rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:33:00Z"
+}
