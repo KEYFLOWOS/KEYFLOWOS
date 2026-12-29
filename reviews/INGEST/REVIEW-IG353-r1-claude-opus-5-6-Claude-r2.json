@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG353-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG353",
+ "record": {
+  "file": "scope/ingest/IG353.json",
+  "sha256": "2ed160a92204531630d598b35f8e8dcd0e0b6d1579a0dea1d4b26257d406da10",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fd95d8c920b6cc0e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "41-3021.00 opened: 6 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Life Insurance Agent is only here and the sales and service tasks cover the label."
+  },
+  {
+   "id": "PW-DISC-fd9a36bd37ad7885",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "11-3061.00 opened: 4 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Category Purchasing Manager is only here; planning, sourcing, contracts and specifications are stated."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
