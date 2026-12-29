@@ -1,0 +1,413 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G044",
+ "authorSession": "w1-s1",
+ "authorBatch": "G044",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-480ef98d99134886",
+ "title": "Marina attendant",
+ "globalLabel": {
+  "id": "PW-DISC-480ef98d99134886",
+  "title": "Marina attendant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1082"
+ },
+ "anchorOnetCodes": [
+  "53-6031.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 66.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1082"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00), re-read for r2 by Claude-w1 on 2026-12-29 (still the tip of main); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w1",
+ "scopeStatement": "Attendant at a small marina: fuels boats, takes payment, sells supplies, keeps the dock clean and helps boats tie up and leave. The queue notes the anchor fits poorly because berthing and dockhand work is more than fuelling; label duties supply that part. Author judgement.",
+ "coreDuties": [
+  {
+   "id": "10712",
+   "duty": "Collect cash payments from customers, and make change or charge purchases to customers' credit cards, providing customers with receipts.",
+   "taskType": "Core",
+   "importance": 4.65,
+   "rows": [
+    "task_statements.csv:18493",
+    "task_ratings.csv:162693"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "10713",
+   "duty": "Activate fuel pumps and fill fuel tanks of vehicles with gasoline or diesel fuel to specified levels.",
+   "taskType": "Supplemental",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:18503",
+    "task_ratings.csv:162783"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "10720",
+   "duty": "Order stock, and price and shelve incoming goods.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:18497",
+    "task_ratings.csv:162729"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "10714",
+   "duty": "Prepare daily reports of fuel, oil, and accessory sales.",
+   "taskType": "Supplemental",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:18501",
+    "task_ratings.csv:162765"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "10715",
+   "duty": "Clean parking areas, offices, restrooms, or equipment, and remove trash.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:18496",
+    "task_ratings.csv:162720"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "10723",
+   "duty": "Maintain customer records and follow up periodically with telephone, mail, or personal reminders of services due.",
+   "taskType": "Supplemental",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:18505",
+    "task_ratings.csv:162801"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "20936",
+   "duty": "Check tire pressure and levels of fuel, motor oil, transmission, radiator, battery, or other fluids, adding air or fluids as required.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:18494",
+    "task_ratings.csv:162702"
+   ],
+   "anchor": "53-6031.00"
+  },
+  {
+   "id": "L-14461",
+   "duty": "Handle lines to moor vessels to wharfs, to tie up vessels to other vessels, or to rig towing lines.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:18374",
+    "task_ratings.csv:161631"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5011.00 Sailors and Marine Oilers, task 14461, statement copied exactly (task_statements.csv:18374). For this title: handling lines to moor visiting boats"
+  },
+  {
+   "id": "L-14540",
+   "duty": "Secure boats to docks with mooring lines, and cast off lines to enable departure.",
+   "taskType": "Core",
+   "importance": 4.63,
+   "rows": [
+    "task_statements.csv:18429",
+    "task_ratings.csv:162117"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5022.00 Motorboat Operators, task 14540, statement copied exactly (task_statements.csv:18429). For this title: securing boats to the dock and casting off"
+  },
+  {
+   "id": "L-14539",
+   "duty": "Issue directions for loading, unloading, and seating in boats.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:18438",
+    "task_ratings.csv:162198"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5022.00 Motorboat Operators, task 14539, statement copied exactly (task_statements.csv:18438). For this title: directing where boats load, unload and seat passengers"
+  },
+  {
+   "id": "L-14541",
+   "duty": "Maintain equipment such as range markers, fire extinguishers, boat fenders, lines, pumps, and fittings.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:18433",
+    "task_ratings.csv:162153"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-5022.00 Motorboat Operators, task 14541, statement copied exactly (task_statements.csv:18433). For this title: keeping fenders, lines, pumps and fire extinguishers in order"
+  }
+ ],
+ "coreDutiesSelectionNote": "Seven anchor tasks that apply to boats and a marina shop; road-vehicle repair tasks left out. Four label duties copied exactly from 53-5011.00 and 53-5022.00. Author judgement.",
+ "tools": [
+  {
+   "category": "Inventory management software",
+   "example": "Inventory management systems",
+   "row": "software_skills.csv:31590"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:31592"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:31593"
+  }
+ ],
+ "records": [
+  {
+   "name": "Fuel and accessory sale",
+   "fields": [
+    "date",
+    "boat",
+    "item",
+    "litres or quantity",
+    "amount",
+    "payment method",
+    "receipt"
+   ],
+   "basis": "tasks 10712, 10714; product: invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "name": "Berth and visiting boat log",
+   "fields": [
+    "berth",
+    "boat",
+    "owner",
+    "arrived",
+    "left",
+    "fee"
+   ],
+   "basis": "tasks 14461, 14540; no berth record in the product"
+  },
+  {
+   "name": "Stock list",
+   "fields": [
+    "item",
+    "quantity",
+    "reorder level",
+    "price",
+    "supplier"
+   ],
+   "basis": "task 10720; product: stock per product (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "name": "Equipment check log",
+   "fields": [
+    "item",
+    "date",
+    "condition",
+    "action"
+   ],
+   "basis": "task 14541; not held (a calendar entry around the work only)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Check dock equipment at the start of the day",
+   "duty": "L-14541",
+   "decision": {
+    "question": "Is an extinguisher, pump or line faulty?",
+    "branches": [
+     "Yes: take it out of use and report it",
+     "No: open"
+    ]
+   }
+  },
+  {
+   "step": "Take the boat's lines and secure it",
+   "duty": "L-14461"
+  },
+  {
+   "step": "Fuel the boat",
+   "duty": "10713"
+  },
+  {
+   "step": "Take payment and give a receipt",
+   "duty": "10712",
+   "decision": {
+    "question": "Is it an account customer?",
+    "branches": [
+     "Yes: invoice to the account",
+     "No: take payment now"
+    ]
+   }
+  },
+  {
+   "step": "Sell supplies and restock",
+   "duty": "10720"
+  },
+  {
+   "step": "Prepare the day's sales report",
+   "duty": "10714"
+  },
+  {
+   "step": "Clean the dock and remind regular customers of services due",
+   "duty": "10723"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: licensing of fuel sales at marinas, fire safety and spill rules and any berthing or port permit were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "10712",
+   "status": "partial",
+   "product": "a sale can be invoiced and its payment recorded (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029) on products (apps/server/src/modules/catalog/catalog.controller.ts:52), fuel priced per litre among them. Handling cash and change is physical; no card-reader charge or cash drawer on a v1 page was checked",
+   "followUp": "Draft FU-ATLAS-COUNTER-SALE: a quick sale with receipt and cash-up; referenced"
+  },
+  {
+   "duty": "10713",
+   "status": "missing",
+   "product": "activating pumps and filling tanks is a physical act and leaves no record a v1 page keeps; pump readings and tank levels are not held (rating rule, LC-D64). The fuel sold is a priced product on an invoice line, counted once under 10712 (apps/server/src/modules/catalog/catalog.controller.ts:52; apps/server/src/modules/commerce/commerce.controller.ts:922), not again here",
+   "followUp": "Not drafted: pumping is physical; a pump reading at the daily close would be part of draft FU-ATLAS-COUNTER-SALE"
+  },
+  {
+   "duty": "10720",
+   "status": "partial",
+   "product": "goods are products with price (apps/server/src/modules/catalog/catalog.controller.ts:52) and stock per location (packages/db/prisma/schema.prisma:5891; apps/web/src/lib/nav-config.ts:223); supplier invoices are bills (apps/server/src/modules/expenses/bills.controller.ts:30). Shelving is physical. Not held: a purchase order",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY; referenced"
+  },
+  {
+   "duty": "10714",
+   "status": "partial",
+   "product": "sales by product, for the dates chosen, are on the Reports page under 'Revenue by Service / Product' (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; GET revenue-reports/:preset at revenue read, apps/server/src/modules/commerce/revenue-reporting.controller.ts:31). Not held: a shift or daily close with litres sold by pump",
+   "followUp": "Draft FU-ATLAS-COUNTER-SALE (daily close)"
+  },
+  {
+   "duty": "10715",
+   "status": "missing",
+   "product": "cleaning parking areas, restrooms and equipment and removing trash is a physical act (rating rule, LC-D64). Around it only: a cleaning round can be put in the calendar at bookings write (apps/web/src/app/app/calendar/create-event-dialog.tsx:165; apps/server/src/modules/calendar/calendar.controller.ts:450), but the entry is not the cleaning. Not held: a checklist of areas",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  },
+  {
+   "duty": "10723",
+   "status": "partial",
+   "product": "boat owners are contacts (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056, crm write) and dated follow-up tasks (apps/server/src/modules/crm/crm.controller.ts:1293, crm write), and email (apps/server/src/modules/commerce/commerce.controller.ts:1591, revenue write). Not held: the boat as an item with service due dates",
+   "followUp": "Draft FU-ATLAS-CUSTOMER-ASSET: a customer's item with next service date"
+  },
+  {
+   "duty": "20936",
+   "status": "missing",
+   "product": "checking fluids and pressures is a physical act (rating rule)",
+   "followUp": "Not drafted: the check is physical"
+  },
+  {
+   "duty": "L-14461",
+   "status": "missing",
+   "product": "handling mooring lines is a physical act (rating rule)",
+   "followUp": "Not drafted: physical"
+  },
+  {
+   "duty": "L-14540",
+   "status": "missing",
+   "product": "securing and casting off boats is a physical act (rating rule)",
+   "followUp": "Not drafted: physical; a berth log would be FU-ATLAS-BERTH-LOG"
+  },
+  {
+   "duty": "L-14539",
+   "status": "missing",
+   "product": "directing loading and seating is spoken direction on the dock (rating rule)",
+   "followUp": "Not drafted: direction is not proposed"
+  },
+  {
+   "duty": "L-14541",
+   "status": "missing",
+   "product": "maintaining extinguishers, fenders, lines, pumps and fittings is a physical act and the task names no record (rating rule, LC-D64). Around it only: a maintenance date can be put in the calendar (apps/web/src/app/app/calendar/create-event-dialog.tsx:165; apps/server/src/modules/calendar/calendar.controller.ts:450), but the entry is not the maintenance. Not held: an equipment list with condition and expiry",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Marina attendant",
+   "module": "revenue",
+   "access": "write",
+   "why": "sales, payments and reminder email (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:1591); revenue write includes the read for the sales report (apps/server/src/modules/commerce/revenue-reporting.controller.ts:31)"
+  },
+  {
+   "role": "Marina attendant",
+   "module": "crm",
+   "access": "write",
+   "why": "finding a boat owner, adding notes and dated follow-up tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Marina attendant",
+   "module": "bookings",
+   "access": "write",
+   "why": "calendar entries around cleaning and equipment checks only (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Revenue write also opens more than a counter sale needs; the split is author judgement.",
+ "approvals": [
+  {
+   "decision": "Refund or discount a sale",
+   "approverRole": "Marina manager or owner",
+   "moneyLimit": null,
+   "product": "none found"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on permits for fuel handling staff."
+ },
+ "productGapsNote": "0 covered; 4 partial (10712, 10720, 10714, 10723); 7 missing (10713, 10715, 20936, L-14461, L-14540, L-14539, L-14541). Rating rule (LC-D64): a physical or spoken act is missing even where a calendar entry can be put around it; a sale is counted once, under 10712. Anchor rows 10712, 10720 and 10723 carry the same status as in the certified 53-6031.00 (L060c1); 10713 and 10715 are rated missing here against that dossier's partial, as the r1 review asked (10715 is on the D66B open list of physical cleaning or maintenance rows rated partial, scope/CL-CORRECTION-D66B-r2.json observedOutOfScope[5]).",
+ "timing": {
+  "builtUtc": "2026-12-29T20:08:06Z"
+ },
+ "authorWorker": "Claude-w1",
+ "authorModel": "claude-opus-5-5",
+ "revisionNo": "r2",
+ "revision": {
+  "supersedes": {
+   "file": "LEAN-PW-DISC-480ef98d99134886-G044r1.json",
+   "sha256": "7633b4db7a873509bcb5c65e5d85406075264de35b5798dad7ee757cbfa6c1a7",
+   "authorWorker": "Claude-w2",
+   "authorSession": "w2-s1"
+  },
+  "answers": "reviews/LEAN/REVIEW-PW-DISC-480ef98d99134886-G044-r1-claude-opus-5-6-Claude-r3.json, HOLD with two major findings and two notes",
+  "holdFindings": [
+   {
+    "row": "10715, L-14541",
+    "fix": "rated missing: the cleaning and the maintenance are physical acts (LC-D64); the calendar is named as around it only"
+   },
+   {
+    "row": "10713",
+    "fix": "rated missing: pumping is physical and leaves no record; the priced fuel stays counted once under 10712"
+   }
+  ],
+  "notesAnswered": [
+   {
+    "row": "10714",
+    "fix": "cite changed to the Reports page preset 'Revenue by Service / Product' (revenue-reports-view.tsx:37) and its fetch (revenue-finance-cockpit.ts:393), with the server route gate (revenue-reporting.controller.ts:31); status stays partial"
+   },
+   {
+    "row": "10723",
+    "fix": "crm access raised from read to write, because notes (crm.controller.ts:1056) and follow-up tasks (crm.controller.ts:1293) need crm write"
+   }
+  ],
+  "alsoChanged": "productGapsNote counts and rule rewritten (0 covered, 4 partial, 7 missing); 10712 names fuel among the products; Equipment check log basis and bookings access reason say 'around it only'; product source line notes the r2 re-read of main 9b154444a (unchanged tip). Duties, tools, journey, approvals, events, T&T note and licensing are unchanged."
+ }
+}
