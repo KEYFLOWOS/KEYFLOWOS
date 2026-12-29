@@ -12031,10 +12031,10 @@
    "ready": 408,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 633,
+   "remainingLabels": 631,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 15,
    "next": [
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",

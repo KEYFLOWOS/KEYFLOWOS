@@ -1,0 +1,511 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G016r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G016",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6e2216765f9915d2",
+ "title": "Dairy processing technician",
+ "globalLabel": {
+  "id": "PW-DISC-6e2216765f9915d2",
+  "title": "Dairy processing technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2173 (canonicalCandidate 51-3092.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "51-3092.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 20.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1255"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 51-3092.00 (L452r2) and, for the label-specific duties, 51-9012.00 (L481) and 19-4013.00 (L507r2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 25 tasks of 51-3092.00 are task_statements.csv:16027-16051. O*NET lists Dairy Technician as a job title of Food Science Technicians (job_titles.csv:9209) and of Agricultural Technicians (job_titles.csv:9149), and describes separating, filtering and clarifying equipment under 51-9012.00 (occupation_data.csv:909).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "A UK occupation page was found by search, but the session's network settings did not allow the site, so it was not opened and is not used."
+ },
+ "scopeStatement": "Rated for a technician at a small private dairy processor in Trinidad and Tobago that pasteurises and packs milk and milk drinks and sells them to shops. The technician prepares and runs the separator, homogeniser and pasteuriser, cleans the line in place, takes samples and does the routine laboratory tests. Recipes and hand batchmaking are another person's work. This frame is author judgement (UNVERIFIED); in a larger plant the line and the laboratory are usually separate jobs (author judgement). The data here is about product and equipment, not people.",
+ "coreDuties": [
+  {
+   "id": "4919",
+   "duty": "Record production and test data for each food product batch, such as the ingredients used, temperature, test results, and time cycle.",
+   "taskType": "Core",
+   "importance": 4.77,
+   "rows": [
+    "task_statements.csv:16027",
+    "task_ratings.csv:140832"
+   ],
+   "anchor": "51-3092.00"
+  },
+  {
+   "id": "4921",
+   "duty": "Clean and sterilize vats and factory processing areas.",
+   "taskType": "Core",
+   "importance": 4.73,
+   "rows": [
+    "task_statements.csv:16028",
+    "task_ratings.csv:140841"
+   ],
+   "anchor": "51-3092.00"
+  },
+  {
+   "id": "4923",
+   "duty": "Observe and listen to equipment to detect possible malfunctions, such as leaks or plugging, and report malfunctions or undesirable tastes to supervisors.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:16036",
+    "task_ratings.csv:140913"
+   ],
+   "anchor": "51-3092.00"
+  },
+  {
+   "id": "4935",
+   "duty": "Test food product samples for moisture content, acidity level, specific gravity, or butter-fat content, and continue processing until desired levels are reached.",
+   "taskType": "Supplemental",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:16041",
+    "task_ratings.csv:140958"
+   ],
+   "anchor": "51-3092.00"
+  },
+  {
+   "id": "4933",
+   "duty": "Inspect vats after cleaning to ensure that fermentable residue has been removed.",
+   "taskType": "Supplemental",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:16042",
+    "task_ratings.csv:140967"
+   ],
+   "anchor": "51-3092.00"
+  },
+  {
+   "id": "4932",
+   "duty": "Homogenize or pasteurize material to prevent separation or to obtain prescribed butterfat content, using a homogenizing device.",
+   "taskType": "Supplemental",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:16047",
+    "task_ratings.csv:141012"
+   ],
+   "anchor": "51-3092.00"
+  },
+  {
+   "id": "L-20828",
+   "duty": "Assemble fittings, valves, bowls, plates, disks, impeller shafts, or other parts to prepare equipment for operation.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:17273",
+    "task_ratings.csv:151965"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 20828, statement copied exactly (task_statements.csv:17273; importance and type are that occupation's). Putting the separator, pump and valve parts together before a run. The anchor states no assembly of equipment."
+  },
+  {
+   "id": "L-12356",
+   "duty": "Set up or adjust machine controls to regulate conditions such as material flow, temperature, or pressure.",
+   "taskType": "Core",
+   "importance": 4.69,
+   "rows": [
+    "task_statements.csv:17263",
+    "task_ratings.csv:151875"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 12356, statement copied exactly (task_statements.csv:17263; importance and type are that occupation's). Setting flow, temperature and pressure on a continuous line. The anchor states vats and mixing."
+  },
+  {
+   "id": "L-12357",
+   "duty": "Monitor material flow or instruments, such as temperature or pressure gauges, indicators, or meters, to ensure optimal processing conditions.",
+   "taskType": "Core",
+   "importance": 4.76,
+   "rows": [
+    "task_statements.csv:17261",
+    "task_ratings.csv:151857"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 12357, statement copied exactly (task_statements.csv:17261; importance and type are that occupation's). Watching a continuous line through its instruments. The anchor states only the mixing chamber temperature (task 4920)."
+  },
+  {
+   "id": "L-12372",
+   "duty": "Turn valves to pump sterilizing solutions or rinse water through pipes or equipment or to spray vats with atomizers.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:17274",
+    "task_ratings.csv:151974"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 12372, statement copied exactly (task_statements.csv:17274; importance and type are that occupation's). Cleaning pipes and equipment in place by pumping solution through them. The anchor states only cleaning vats and areas (task 4921)."
+  },
+  {
+   "id": "L-12360",
+   "duty": "Collect samples of materials or products for laboratory analysis.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:17264",
+    "task_ratings.csv:151884"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-9012.00 Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders, task 12360, statement copied exactly (task_statements.csv:17264; importance and type are that occupation's). Taking samples for the laboratory. The anchor states testing but not sampling for a laboratory."
+  },
+  {
+   "id": "L-7576",
+   "duty": "Conduct standardized tests on food, beverages, additives, or preservatives to ensure compliance with standards and regulations regarding factors such as color, texture, or nutrients.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:5139",
+    "task_ratings.csv:44757"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4013.00 Food Science Technicians, task 7576, statement copied exactly (task_statements.csv:5139; importance and type are that occupation's). Set laboratory tests against a standard. O*NET files Dairy Technician under this occupation. The anchor states only quick process tests (task 4935)."
+  },
+  {
+   "id": "L-7579",
+   "duty": "Record or compile test results or prepare graphs, charts, or reports.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:5136",
+    "task_ratings.csv:44730"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4013.00 Food Science Technicians, task 7579, statement copied exactly (task_statements.csv:5136; importance and type are that occupation's). Laboratory results compiled as reports. The anchor states only data per batch (task 4919)."
+  },
+  {
+   "id": "L-20396",
+   "duty": "Perform regular maintenance of laboratory equipment by inspecting, calibrating, cleaning, or sterilizing.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:5137",
+    "task_ratings.csv:44739"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4013.00 Food Science Technicians, task 20396, statement copied exactly (task_statements.csv:5137; importance and type are that occupation's). Looking after and calibrating laboratory instruments. The anchor states none."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 6 of the 25 tasks of 51-3092.00: run and test records, cleaning, faults, process tests, vat inspection, and homogenising or pasteurising. Left out as batchmaking or kitchen-style work: 4924, 4925, 4926, 4927, 4929, 4930, 4936, 4939, 4940, 4941 and 4943 (setting up mixing, mixing, recipes, weighing, sequences, filling, cooling, refining and handling), and 4931 (directing helpers). Left out as covered by a closer task: 4920, 4922 and 4928 (mixing chamber gauges, switches and valves; see L-12357 and L-12356). Left out as other jobs: 4934 (tasting), 4938 (grading), 4937 and 4942 (packing and moving). These choices are author judgement. Label-specific: five tasks of 51-9012.00 for the equipment and three of 19-4013.00 for the laboratory. 19-4012.00 Agricultural Technicians also lists Dairy Technician, but its tasks are mostly farm and field work, so none is used.",
+ "tools": [
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Plex Systems Plex Manufacturing Cloud",
+   "row": "software_skills.csv:30184"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Edible Software",
+   "row": "software_skills.csv:30182"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "SAP software",
+   "row": "software_skills.csv:30790"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:30785"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:17723"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:17736"
+  }
+ ],
+ "toolsNote": "Two rows of the anchor, two of 51-9012.00 and two of 19-4013.00. The plant and bench equipment (separator, plate heat exchanger, pH meter and the like) has no row in the software file and is named only as author judgement.",
+ "records": [
+  {
+   "name": "Run record",
+   "fields": [
+    "product and batch",
+    "start and end",
+    "flow, temperature and pressure readings with the time",
+    "limits set for each",
+    "stops and faults",
+    "technician"
+   ],
+   "basis": "tasks 4919 and 12357; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450), with no field for a batch or a reading"
+  },
+  {
+   "name": "Sample and test result",
+   "fields": [
+    "batch and sample point",
+    "time taken",
+    "test",
+    "value and limit",
+    "pass or fail",
+    "tested by"
+   ],
+   "basis": "tasks 12360, 7576, 7579, 4935; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450); no result field"
+  },
+  {
+   "name": "Cleaning record",
+   "fields": [
+    "line or vat",
+    "solution and strength",
+    "temperature and time",
+    "rinse",
+    "inspected by"
+   ],
+   "basis": "tasks 4921, 12372, 4933; no product record"
+  },
+  {
+   "name": "Laboratory instrument",
+   "fields": [
+    "instrument and serial number",
+    "last calibration and result",
+    "next calibration date"
+   ],
+   "basis": "task 20396; product: an equipment entry with its next date only (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125)"
+  },
+  {
+   "name": "Finished stock",
+   "fields": [
+    "product",
+    "quantity",
+    "batch and expiry date",
+    "added or taken out, and why"
+   ],
+   "basis": "task 4919; product: InventoryStock (packages/db/prisma/schema.prisma:5900) and StockMovement (packages/db/prisma/schema.prisma:5925), with no batch or expiry"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Assemble the separator, valves and pipe fittings and check that the line was left clean",
+   "duty": "L-20828",
+   "decision": {
+    "question": "Is the line clean and complete?",
+    "branches": [
+     "yes: start the run",
+     "residue found: clean again",
+     "a part is worn or missing: tell the supervisor"
+    ]
+   }
+  },
+  {
+   "step": "Test the raw milk before it is used",
+   "duty": "L-7576",
+   "decision": {
+    "question": "Does the milk meet the plant's limits?",
+    "branches": [
+     "yes: send it to the line",
+     "no: hold it and tell the plant manager"
+    ]
+   }
+  },
+  {
+   "step": "Set flow, temperature and pressure and run the milk through the homogeniser and pasteuriser",
+   "duty": "4932"
+  },
+  {
+   "step": "Watch the instruments and write down the readings",
+   "duty": "L-12357",
+   "decision": {
+    "question": "Did the temperature stay within the limit?",
+    "branches": [
+     "yes: carry on",
+     "no: stop or turn the flow back, hold the product and report it"
+    ]
+   }
+  },
+  {
+   "step": "Take samples and test the finished product",
+   "duty": "L-12360"
+  },
+  {
+   "step": "Record the run and the results",
+   "duty": "4919"
+  },
+  {
+   "step": "Pump cleaning solution and rinse water through the line, and inspect the vats",
+   "duty": "L-12372"
+  }
+ ],
+ "journeyNote": "Author judgement about trade practice, not O*NET facts. All steps but recording are done outside KEYFLOW.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a dairy processor or its technicians must be registered, licensed or inspected, which heat treatment, hygiene, testing and labelling rules apply to milk, and which run and test records must be kept and for how long were not checked against a primary source, so nothing is stated. The regulations named in task 7576 are O*NET's wording and are not identified here. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "4919",
+   "status": "partial",
+   "product": "the record, in part. Readings, times and test values for a run can be typed as free text into the description of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), which the Staff role allows (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It has to be typed when the event is created: afterwards the calendar screens show the text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a later reading is a new event. Finished goods can be added to stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:117) and spoiled goods taken out as Damaged/Expired (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646) on the Inventory page (apps/web/src/lib/nav-config.ts:223) at storefront write, each kept as a movement with who made it (apps/server/src/modules/marketplace/marketplace.controller.ts:613; packages/db/prisma/schema.prisma:5925). Not held: a run or batch as fields, each reading with its limit and time, and a batch and expiry on stock, which counts whole units (packages/db/prisma/schema.prisma:5900). The lot tool in Settings > Compliance (apps/web/src/lib/nav-config.ts:292) runs on sample lots written into the page (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:196), not on stock. A search of apps/web/src and the Prisma schema for pasteuri, homogeni and butterfat finds nothing",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER, with its L207 amendment (readings per run, each with its time and limit) and L083 amendment (test values per batch); planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo) and MD-INV-BATCH-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17638, todo). Referenced."
+  },
+  {
+   "duty": "4921",
+   "status": "missing",
+   "product": "cleaning and sterilising vats and areas is physical, and names no record. A calendar event for the cleaning round holds the time and does no part of it",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "4923",
+   "status": "missing",
+   "product": "watching and listening to equipment is monitoring, and reporting a fault to a supervisor is done in person; the task names no record",
+   "followUp": "A machine's faults and repairs: L003 draft FU-ATLAS-EQUIPMENT-REGISTER, with its L017 amendment; referenced."
+  },
+  {
+   "duty": "4935",
+   "status": "missing",
+   "product": "testing for butterfat or acidity and running on until the level is reached is testing and machine work. A value noted is rated under 4919",
+   "followUp": "Each value measured per batch, with pass or fail: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, point (2); referenced."
+  },
+  {
+   "duty": "4933",
+   "status": "missing",
+   "product": "inspecting a vat after cleaning is an inspecting act, and names no record",
+   "followUp": "Who checked each item and when: L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "4932",
+   "status": "missing",
+   "product": "homogenising or pasteurising is a physical act at the plant, outside KEYFLOW, and names no record; readings noted are rated under 4919",
+   "followUp": "Readings of the run, each with its time and limit: L046 draft FU-ATLAS-PRODUCTION-ORDER, L207 amendment, point (1); referenced."
+  },
+  {
+   "duty": "L-20828",
+   "status": "missing",
+   "product": "assembling fittings, valves, bowls and plates is a physical act at the plant, outside KEYFLOW, and names no record; readings noted are rated under 4919",
+   "followUp": "A setup checklist before the run: L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-12356",
+   "status": "missing",
+   "product": "setting the controls for flow, temperature and pressure is a physical act at the plant, outside KEYFLOW, and names no record; readings noted are rated under 4919",
+   "followUp": "A machine setup per product: L046 draft FU-ATLAS-PRODUCTION-ORDER, L381 amendment, point (1); referenced."
+  },
+  {
+   "duty": "L-12357",
+   "status": "missing",
+   "product": "watching flow, temperature and pressure is monitoring at the plant, and names no record. KEYFLOW reads no plant instrument; readings typed in are rated under 4919",
+   "followUp": "Readings with a limit: L046 draft FU-ATLAS-PRODUCTION-ORDER, L207 amendment, point (1); referenced. No link to plant instruments is proposed."
+  },
+  {
+   "duty": "L-12372",
+   "status": "missing",
+   "product": "pumping cleaning solution and rinse water through the pipes is a physical act at the plant, outside KEYFLOW, and names no record; readings noted are rated under 4919",
+   "followUp": "A cleaning checklist with who did it and when: L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "L-12360",
+   "status": "missing",
+   "product": "taking a sample is physical, and names no record",
+   "followUp": "The sample taken for a batch, and a laboratory's result: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, point (2), and L137 amendment; referenced."
+  },
+  {
+   "duty": "L-7576",
+   "status": "missing",
+   "product": "carrying out a set test at the bench is testing. Its result is rated under L-7579",
+   "followUp": "A standard per product and an inspection per batch: L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, points (1) and (2); referenced. Which standard or regulation applies is not stated here."
+  },
+  {
+   "duty": "L-7579",
+   "status": "partial",
+   "product": "the results and the written report. The technician can type results into the description of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), which the Staff role allows (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It has to be typed when the event is created: afterwards the calendar screens show the text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a later reading is a new event. A report can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282): an AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237) and a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). The Staff role has operations read and no settings access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the report half is the plant manager's. Not held: results as values by product, batch and test, a comparison with a limit, and a graph of them over time",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER, L083 amendment, points (1) to (3), with a hold on a failed batch in point (3); referenced."
+  },
+  {
+   "duty": "L-20396",
+   "status": "missing",
+   "product": "inspecting, calibrating and cleaning instruments is physical. An instrument can be entered in Settings > Compliance with one next maintenance or calibration date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:260; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125), which only the business owner can save (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431); that is a reminder around the work and holds no calibration done or its result",
+   "followUp": "Each calibration with its result: L003 draft FU-ATLAS-EQUIPMENT-REGISTER, L087 amendment; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Dairy processing technician (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the run and test notes as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Dairy processing technician (employee)",
+   "module": "storefront",
+   "access": "read",
+   "why": "the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); adding or adjusting stock needs write and is left to the plant manager"
+  },
+  {
+   "role": "Dairy processing technician (employee)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page opens from the Sales hub, which needs revenue read (apps/web/src/lib/nav-config.ts:223); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), and it also shows sales"
+  },
+  {
+   "role": "Dairy processing technician (employee)",
+   "module": "settings",
+   "access": "none",
+   "why": "the Staff role gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Plant manager or owner",
+   "module": "storefront",
+   "access": "write",
+   "why": "adding finished goods and taking out spoiled stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Plant manager or owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "creating the products that stock is held for (apps/server/src/modules/commerce/commerce.controller.ts:364)"
+  },
+  {
+   "role": "Plant manager or owner",
+   "module": "operations",
+   "access": "write",
+   "why": "written procedures and test reports (apps/server/src/modules/documents/documents.controller.ts:21), decisions on requests (apps/server/src/modules/approvals/approval.controller.ts:134) and, for the owner only, instrument dates (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423)"
+  },
+  {
+   "role": "Plant manager or owner",
+   "module": "settings",
+   "access": "read",
+   "why": "opening documents and Compliance under Settings (apps/web/src/lib/nav-config.ts:282; apps/web/src/lib/nav-config.ts:292)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Release a batch for sale after its tests",
+   "approverRole": "Plant manager or owner",
+   "moneyLimit": null,
+   "product": "no approval type is made for it; a General request (apps/web/src/app/app/approvals/page.tsx:410) could ask for it, decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134), and would not hold the stock"
+  },
+  {
+   "decision": "Destroy or rework a batch that missed its limit",
+   "approverRole": "Plant manager or owner",
+   "moneyLimit": null,
+   "product": "stock taken out as Damaged/Expired at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:646); the route checks for a reason, not an approval"
+  },
+  {
+   "decision": "Change a set limit for time, temperature or flow",
+   "approverRole": "Plant manager or owner",
+   "moneyLimit": null,
+   "product": "none; a written procedure can be a document of type Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends inventory. events to an inventory manager (apps/server/src/modules/flow-signal/flow-router.service.ts:65); a search of apps/server/src for an emit of a batch, production or quality event finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration, licensing or inspection of dairy processors or their technicians in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 2 partial (4919, L-7579); 12 missing (4921, 4923, 4935, 4933, 4932, L-20828, L-12356, L-12357, L-12372, L-12360, L-7576, L-20396). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; teaching, physical, testing, supervising and judging acts are missing. The six anchored rows have the same status as in the certified 51-3092.00 (L452r2); the five from 51-9012.00 as in L481 and the three from 19-4013.00 as in L507r2, all compared by script. One wording differs from the anchor: text typed into a calendar event cannot be corrected or added to on the calendar screens afterwards (row 4919), which L507r2 also says. Two partial rows of the anchor, 4934 (tasting) and 4936 (recipes), are not rated here because this title does not do them. No new follow-up is drafted. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; the draft files themselves were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:42:03Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

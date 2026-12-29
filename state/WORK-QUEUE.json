@@ -8,6 +8,7 @@
   "value": 16,
   "openBatches": [
    "G001",
+   "G016",
    "IG011",
    "IG052",
    "IG070",
@@ -33,15 +34,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 8,
-    "REVIEW": 1,
+    "REVIEW": 2,
     "REPAIR": 5,
-    "AUTHOR": 394
+    "AUTHOR": 393
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 633,
+  "remainingLabels": 631,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -316,6 +317,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G016-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G016",
+   "ids": [
+    "PW-DISC-6e64e38edc472fef",
+    "PW-DISC-6e2216765f9915d2"
+   ],
+   "titles": [
+    "Adjunct lecturer",
+    "Dairy processing technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G016-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    15,
+    "G016-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "IG070-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -344,7 +377,7 @@
     69,
     "IG070-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "IG132-INGEST-REPAIR-R2",
@@ -375,7 +408,7 @@
     131,
     "IG132-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG141-INGEST-REPAIR-R2",
@@ -406,7 +439,7 @@
     140,
     "IG141-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "IG155-INGEST-REPAIR-R2",
@@ -437,7 +470,7 @@
     154,
     "IG155-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -467,35 +500,6 @@
     4,
     213,
     "IG214-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G016-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G016",
-   "ids": [
-    "PW-DISC-6e64e38edc472fef",
-    "PW-DISC-6e2216765f9915d2"
-   ],
-   "titles": [
-    "Adjunct lecturer",
-    "Dairy processing technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    15,
-    "G016-LEAN-AUTHOR"
    ],
    "queuePosition": 15
   },

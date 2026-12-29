@@ -1,0 +1,518 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G016r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G016",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6e64e38edc472fef",
+ "title": "Adjunct lecturer",
+ "globalLabel": {
+  "id": "PW-DISC-6e64e38edc472fef",
+  "title": "Adjunct lecturer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2201 (canonicalCandidate 25-1011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "25-1011.00"
+ ],
+ "relevance": {
+  "tier": "C",
+  "score": 33.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1258"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 25-1011.00 (L296) and, for the label-specific duties, 25-1194.00 (L348), 25-3011.00 (L398r2), 25-1042.00 (L387) and 25-1123.00 (L289). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 25 tasks of 25-1011.00 are task_statements.csv:5865-5889. O*NET lists Adjunct Lecturer as a job title of 25-1011.00 (job_titles.csv:11217) and also of Mathematical Science Teachers (job_titles.csv:11297), and Adjunct Instructor under several other subjects, for example computer science (job_titles.csv:11261) and biology (job_titles.csv:11496).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "Public adjunct handbooks were found by search, but the session's network settings did not allow the sites, so none was opened and none is used."
+ },
+ "scopeStatement": "Rated for a part-time lecturer hired for one or more classes in a term, in any subject, at a small private fee-charging college or training institute in Trinidad and Tobago that runs on KEYFLOW. The lecturer usually has other work, teaches a course that the college has already set, and is paid for the classes or hours taught. This frame is author judgement (UNVERIFIED). Public universities are left out, as in the certified anchor. Whether fee-charging colleges are in the v1 audience is an open owner question named in the anchor; no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "5663",
+   "duty": "Evaluate and grade students' class work, assignments, and papers.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:5866",
+    "task_ratings.csv:51057"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5667",
+   "duty": "Initiate, facilitate, and moderate classroom discussions.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:5867",
+    "task_ratings.csv:51066"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5665",
+   "duty": "Prepare course materials, such as syllabi, homework assignments, and handouts.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:5868",
+    "task_ratings.csv:51075"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5670",
+   "duty": "Keep abreast of developments in the field by reading current literature, talking with colleagues, and participating in professional organizations and conferences.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:5869",
+    "task_ratings.csv:51084"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5666",
+   "duty": "Maintain student attendance records, grades, and other required records.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:5871",
+    "task_ratings.csv:51102"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5664",
+   "duty": "Compile, administer, and grade examinations, or assign this work to others.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:5873",
+    "task_ratings.csv:51120"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "5669",
+   "duty": "Maintain regularly scheduled office hours to advise and assist students.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:5874",
+    "task_ratings.csv:51129"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "20058",
+   "duty": "Develop and maintain course Web sites.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:5877",
+    "task_ratings.csv:51156"
+   ],
+   "anchor": "25-1011.00"
+  },
+  {
+   "id": "L-6447",
+   "duty": "Present lectures and conduct discussions to increase students' knowledge and competence using visual aids, such as graphs, charts, videotapes, and slides.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:6707",
+    "task_ratings.csv:58626"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1194.00 Career/Technical Education Teachers, Postsecondary, task 6447, statement copied exactly (task_statements.csv:6707; importance and type are that occupation's). The teaching itself, stated without naming a subject. The anchor states lecturing only with business topics (task 5662), while this title covers any subject."
+  },
+  {
+   "id": "L-6848",
+   "duty": "Prepare for assigned classes and show written evidence of preparation upon request of immediate supervisors.",
+   "taskType": "Core",
+   "importance": 3.66,
+   "rows": [
+    "task_statements.csv:7175",
+    "task_ratings.csv:62838"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-3011.00 Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors, task 6848, statement copied exactly (task_statements.csv:7175; importance and type are that occupation's). Teaching classes that someone else assigns, and showing the preparation to the person in charge. The anchor states planning and revising the curriculum instead. That this fits a part-time lecturer is author judgement; the statement comes from adult education."
+  },
+  {
+   "id": "L-5803",
+   "duty": "Supervise students' laboratory work.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:6013",
+    "task_ratings.csv:52380"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1042.00 Biological Science Teachers, Postsecondary, task 5803, statement copied exactly (task_statements.csv:6013; importance and type are that occupation's). Part of the job when the subject has laboratories. The anchor, being business, states no laboratory work."
+  },
+  {
+   "id": "L-20098",
+   "duty": "Teach classes using online technology.",
+   "taskType": "Core",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:6569",
+    "task_ratings.csv:57384"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1123.00 English Language and Literature Teachers, Postsecondary, task 20098, statement copied exactly (task_statements.csv:6569; importance and type are that occupation's). Part of the job when the class is given online. The anchor states course websites but not online classes."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 8 of the 25 tasks of 25-1011.00, those a part-time lecturer does in any subject. Left out: 5662 (lectures, whose examples are business topics; the subject-neutral L-6447 stands for it), 5668 (curriculum planning; the course is already set), 5671 (academic and career advising), 5672 and 5678 (choosing textbooks and compiling reading lists, taken as set by the department), 5681 and 5684 (research and grants), 5673, 5674, 5676, 5677, 5679, 5675, 5682, 5680 and 21108 (collaboration, committees, events, administration, recruitment, student bodies, supervising and mentoring), and 5683 (consulting, which would be the lecturer's other work). Leaving them out is author judgement: they belong to full-time staff more than to someone hired per class. Label-specific: four tasks of other occupations. A laboratory or an online class arises only in some subjects or courses. No O*NET task found states signing on for one term or claiming pay for hours taught, so those appear in the journey and records and are not rated.",
+ "tools": [
+  {
+   "category": "Computer based training software",
+   "example": "Learning management system LMS",
+   "row": "software_skills.csv:18881"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Instructure Canvas",
+   "row": "software_skills.csv:18879"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "iParadigms Turnitin",
+   "row": "software_skills.csv:18880"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:18885"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:18886"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:18882"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Email software",
+   "row": "software_skills.csv:18872"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Moodle",
+   "row": "software_skills.csv:19952"
+  }
+ ],
+ "toolsNote": "Seven rows of 25-1011.00 that fit any subject and one of 25-1194.00 (Moodle). The accounting tutor, Sage 50 and statistics rows of the anchor are left out as business-subject tools.",
+ "records": [
+  {
+   "name": "Teaching engagement for the term",
+   "fields": [
+    "lecturer",
+    "course and class",
+    "term start and end",
+    "hours or classes agreed",
+    "rate",
+    "signed on"
+   ],
+   "basis": "author judgement, no O*NET task. Product: a lecturer can be a staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) and the agreement can be drafted from the Independent Contractor Agreement type (apps/server/src/modules/documents/document-taxonomy.ts:247). The engagement is not a record of its own; planned MD-HR-ENGAGEMENTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17240, todo)"
+  },
+  {
+   "name": "Course outline and lesson plans",
+   "fields": [
+    "course",
+    "week and topic",
+    "reading",
+    "assessment and dates",
+    "approved by"
+   ],
+   "basis": "tasks 5665 and 6848; product: a generated document (packages/db/prisma/schema.prisma:7063) with no course field"
+  },
+  {
+   "name": "Class register",
+   "fields": [
+    "class and date",
+    "student",
+    "present, late or absent"
+   ],
+   "basis": "task 5666; product: free text in the calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) or a note on the student (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Mark sheet",
+   "fields": [
+    "student",
+    "assessment and weight",
+    "mark",
+    "final grade",
+    "handed in on"
+   ],
+   "basis": "tasks 5663, 5664, 5666; product: one custom field value per student (packages/db/prisma/schema.prisma:2746), with no course, term, weight or date"
+  },
+  {
+   "name": "Office hours",
+   "fields": [
+    "day",
+    "start and end",
+    "place or link"
+   ],
+   "basis": "task 5669; product: weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "name": "Claim for hours taught",
+   "fields": [
+    "lecturer",
+    "class dates and hours",
+    "rate",
+    "amount",
+    "approved by",
+    "paid on"
+   ],
+   "basis": "author judgement, no O*NET task. Product: the payment can be an expense with the lecturer as vendor (apps/server/src/modules/expenses/expenses.controller.ts:169; packages/db/prisma/schema.prisma:4984). The hours are not held: Time tracking (packages/shared/src/v1-modules.ts:235) and Payroll (packages/shared/src/v1-modules.ts:256) are deferred by the v1 gate. Planned MD-HR-PAY-INPUTS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17271, todo) and MD-HR-PAY-INPUTS-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:17303, todo)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "The coordinator offers the lecturer a class for the term",
+   "duty": "L-6848",
+   "decision": {
+    "question": "Is the lecturer free at the class times, and does the subject fit?",
+    "branches": [
+     "yes: agree the hours and rate and sign",
+     "no: offer another time or class",
+     "no other time fits: the coordinator looks for someone else"
+    ]
+   }
+  },
+  {
+   "step": "The lecturer prepares the course outline and first lessons from the set curriculum and shows them to the coordinator",
+   "duty": "L-6848"
+  },
+  {
+   "step": "The lecturer teaches each class",
+   "duty": "L-6447",
+   "decision": {
+    "question": "How is this class given?",
+    "branches": [
+     "in a room: lecture and discussion",
+     "online: on the meeting or learning platform",
+     "in a laboratory: supervise the practical work"
+    ]
+   }
+  },
+  {
+   "step": "The lecturer takes the register and records marks as work is graded",
+   "duty": "5666"
+  },
+  {
+   "step": "The lecturer sees students at set hours",
+   "duty": "5669"
+  },
+  {
+   "step": "The lecturer writes the examination paper, and marks the scripts",
+   "duty": "5664",
+   "decision": {
+    "question": "Has the coordinator approved the paper?",
+    "branches": [
+     "yes: it is used",
+     "no: revise it and show it again"
+    ]
+   }
+  },
+  {
+   "step": "The lecturer hands in the final grades, and claims pay for the hours taught",
+   "duty": "5666"
+  }
+ ],
+ "journeyNote": "Author judgement about a private college, not O*NET facts. Claiming pay is attached to 5666 only as a record handed in; no O*NET task found states it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: what a part-time lecturer must hold to teach, whether private colleges must be registered or accredited, whether a lecturer hired per class is an employee or a contractor and how the pay is taxed, and how long student records must be kept were not checked against a primary source, so nothing is stated. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "5663",
+   "status": "missing",
+   "product": "judging and marking students' work is assessing. Keeping the marks is rated under 5666",
+   "followUp": "Marks per student and assessment: L068 draft FU-ATLAS-STUDENT-RECORD, part (4), with its L239 amendment; referenced."
+  },
+  {
+   "duty": "5667",
+   "status": "missing",
+   "product": "leading a discussion is teaching. A class meeting is a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), which holds the time and does no part of it",
+   "followUp": "None: a teaching act with no record of its own."
+  },
+  {
+   "duty": "5665",
+   "status": "partial",
+   "product": "the written material. A syllabus, assignment or handout can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:698) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), which needs settings read. An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: the course it belongs to, since a document has no course or student (packages/db/prisma/schema.prisma:7063), and a way for students to open it; a search of apps/web/src and the Prisma schema for syllab finds nothing. The Learn module is deferred by the v1 gate and not counted (packages/shared/src/v1-modules.ts:768)",
+   "followUp": "Materials held against a course: L068 draft FU-ATLAS-STUDENT-RECORD, part (1), with its L239 amendment; referenced."
+  },
+  {
+   "duty": "5670",
+   "status": "missing",
+   "product": "reading, talking with colleagues and going to conferences are done outside KEYFLOW; a calendar event for a conference does no part of it",
+   "followUp": "A member's training record: L004 draft FU-ATLAS-STAFF-FILE; referenced."
+  },
+  {
+   "duty": "5666",
+   "status": "partial",
+   "product": "the records, in part. Each student is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617); a grade can be a custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) set on the contact (apps/server/src/modules/crm/crm.controller.ts:754; apps/web/src/components/contacts/contact-custom-fields.tsx:82), one current value per field and student (packages/db/prisma/schema.prisma:2746), with no course or term; an absence can be a dated note (apps/server/src/modules/crm/crm.controller.ts:1056). The day's register can be typed into the class meeting's calendar event when it is created (apps/server/src/modules/calendar/calendar.controller.ts:450); afterwards the calendar screens show that text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320). Not held: a class list per course and term, present or absent per student and class, and marks per assessment with their weights. One booking holds one contact (packages/db/prisma/schema.prisma:3900) and a second booking at the same time for the same lecturer is refused (apps/server/src/modules/bookings/bookings.service.ts:1397), so a class is not a set of bookings. A search of apps/web/src and the Prisma schema for gradebook and attendance register finds nothing",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD, parts (3) and (4), with its L239 amendment; attendance per class with L002 draft FU-ATLAS-SLOT-CAPACITY. Referenced."
+  },
+  {
+   "duty": "5664",
+   "status": "partial",
+   "product": "the written paper only. An examination paper can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:698) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), which needs settings read. An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Setting, supervising and marking the examination are missing, and so is handing the work to someone else",
+   "followUp": "Results per student and the examination held against its course: L068 draft FU-ATLAS-STUDENT-RECORD, part (4), with its L239 amendment; referenced."
+  },
+  {
+   "duty": "5669",
+   "status": "partial",
+   "product": "the schedule. The lecturer is a staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) with weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597), both at bookings write, and a student can book a chosen person's free time on the public booking page (apps/web/src/app/book/[slug]/page.tsx:972) for a service such as Office hours (apps/server/src/modules/bookings/bookings.controller.ts:466). Each lecturer uses a staff place: one on the Free plan (apps/server/src/modules/subscriptions/plans.ts:347) and five on Flow (apps/server/src/modules/subscriptions/plans.ts:401). Advising the student is missing",
+   "followUp": "None for the schedule: it is held. Advising is an act with no record of its own."
+  },
+  {
+   "duty": "20058",
+   "status": "missing",
+   "product": "building and running a course site is web and teaching work done in a learning platform. The Website pages builder (packages/shared/src/v1-modules.ts:378) and Learn (packages/shared/src/v1-modules.ts:768) are deferred by the v1 gate and not counted; the public booking page describes services, not a course for its enrolled students",
+   "followUp": "The course a site would belong to: L068 draft FU-ATLAS-STUDENT-RECORD, part (1); referenced. No site builder is proposed."
+  },
+  {
+   "duty": "L-6447",
+   "status": "missing",
+   "product": "lecturing is teaching. A class meeting is a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), which holds the time only. Slides, graphs and video are visual aids, which LC-D64(2) rates missing",
+   "followUp": "A class session with seats: L002 draft FU-ATLAS-SLOT-CAPACITY; a weekly class as one series: L050 draft FU-ATLAS-REPEAT-BOOKING. Referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-6848",
+   "status": "partial",
+   "product": "the written evidence. A lesson plan or course outline can be a document drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:698) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), which needs settings read. An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document can be marked Approved (apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Marking it Approved, which the coordinator can do, records who and when (apps/server/src/modules/documents/documents.service.ts:524). Preparing is missing, and the plan is not tied to a class or course",
+   "followUp": "A lesson's material held against its course: L068 draft FU-ATLAS-STUDENT-RECORD, with its L239 amendment; referenced."
+  },
+  {
+   "duty": "L-5803",
+   "status": "missing",
+   "product": "supervising students in a laboratory is supervising. No v1 page books a laboratory for a class: a booking has one staff member and no room field, only a free-text location",
+   "followUp": "Two resources in one booking: L002 draft FU-ATLAS-SLOT-CAPACITY, with its L020 amendment; referenced. Supervising is not proposed."
+  },
+  {
+   "duty": "L-20098",
+   "status": "missing",
+   "product": "teaching online is teaching, done on a meeting or learning platform outside KEYFLOW. A class meeting is a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), and its description can hold the link; that does no part of the teaching",
+   "followUp": "A class session with seats: L002 draft FU-ATLAS-SLOT-CAPACITY; referenced. No draft is proposed for the online class itself."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Adjunct lecturer (part-time)",
+   "module": "bookings",
+   "access": "write",
+   "why": "class meetings and office hours (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:597); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Adjunct lecturer (part-time)",
+   "module": "crm",
+   "access": "write",
+   "why": "grades and notes on students (apps/server/src/modules/crm/crm.controller.ts:754; apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It can be limited to the contacts the member owns (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284)"
+  },
+  {
+   "role": "Adjunct lecturer (part-time)",
+   "module": "operations",
+   "access": "write",
+   "why": "outlines, handouts and examination papers with the document generator (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Adjunct lecturer (part-time)",
+   "module": "settings",
+   "access": "read",
+   "why": "the generator sits inside Settings (apps/web/src/lib/nav-config.ts:282); a grant the Staff role does not give (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Adjunct lecturer (part-time)",
+   "module": "revenue",
+   "access": "none",
+   "why": "course fees and invoices are the administrator's; the Staff role gives read, so this is a reduction (author judgement)"
+  },
+  {
+   "role": "Programme coordinator",
+   "module": "bookings",
+   "access": "write",
+   "why": "lecturers as staff members and their availability (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "role": "Programme coordinator",
+   "module": "operations",
+   "access": "write",
+   "why": "approving outlines and papers (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "role": "Programme coordinator",
+   "module": "settings",
+   "access": "read",
+   "why": "opening the documents under Settings (apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "College administrator",
+   "module": "crm",
+   "access": "write",
+   "why": "enrolling students as contacts and defining the grade field (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "role": "College administrator",
+   "module": "revenue",
+   "access": "write",
+   "why": "invoicing course fees (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "College administrator",
+   "module": "expenses",
+   "access": "write",
+   "why": "paying the lecturer's claim as an expense (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "College administrator",
+   "module": "team",
+   "access": "write",
+   "why": "inviting the lecturer for the term and setting access (apps/server/src/modules/identity/identity.controller.ts:1337; apps/web/src/app/app/settings/team/page.tsx:240)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles are author judgement. Operations write is wide for a part-time lecturer: it also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134). A college that does not want to give it can have the coordinator make the documents, and then rows 5665, 5664 and L-6848 are partial for the coordinator only. No web page offers the contractor mark that a staff member can carry (packages/db/prisma/schema.prisma:3804): a search of apps/web/src for isContractor finds nothing.",
+ "approvals": [
+  {
+   "decision": "Offer the lecturer a class and agree the rate",
+   "approverRole": "Programme coordinator",
+   "moneyLimit": null,
+   "product": "decided outside KEYFLOW; no engagement record is held"
+  },
+  {
+   "decision": "Approve a course outline or examination paper before use",
+   "approverRole": "Programme coordinator",
+   "moneyLimit": null,
+   "product": "marking the document Approved at operations write (apps/web/src/app/app/documents/[instanceId]/page.tsx:575), which records who and when (apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "decision": "Approve the lecturer's claim for hours taught",
+   "approverRole": "Programme coordinator or college administrator",
+   "moneyLimit": null,
+   "product": "an Expense request can be filed (apps/web/src/app/app/approvals/page.tsx:412) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it is not checked against classes taught"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends course. events to a training administrator (apps/server/src/modules/flow-signal/flow-router.service.ts:36); a search of apps/server/src for an emit of a course. or training. event finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications, registration or accreditation for part-time lecturers or private colleges in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (5665, 5666, 5664, 5669, L-6848); 7 missing (5663, 5667, 5670, 20058, L-6447, L-5803, L-20098). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; teaching, physical, testing, supervising and judging acts are missing. The eight anchored rows have the same status as in the certified 25-1011.00 (L296); L-6447 as in 25-1194.00 (L348), L-6848 as in 25-3011.00 (L398r2), L-5803 as in 25-1042.00 (L387) and L-20098 as in 25-1123.00 (L289), all compared by script. One wording differs from the anchor: the register typed into a calendar event cannot be corrected on the calendar screens afterwards (row 5666). Rows 5665, 5664 and L-6848 depend on grants above the Staff role (roleAccessNote). No new follow-up is drafted. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; the draft files themselves were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:42:02Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
