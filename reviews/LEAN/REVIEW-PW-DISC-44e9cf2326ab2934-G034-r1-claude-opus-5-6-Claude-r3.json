@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-44e9cf2326ab2934-G034r1.json",
+  "sha256": "f84ee57e8e33ca9df786588bf5f6f70a9d9891f76746174603015469b100ebdf"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; the pause and resume routes are called through one helper (expenses-ai-chat.ts:359). 2 covered, 16 partial, 0 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The two covered rows, tested as the hand-off asks. 23238: a schedule can be opened and changed before its next run, and a sent invoice is voided and made again or credited, all from pages. 23243: Reconcile bank keeps the match and a journal or credit note keeps the correction. In both, the checking itself is the person's work, but the page keeps the whole record the task produces, which is what LC-D64 asks. Covered is accepted for both.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-2583, partial here and covered in the certified 43-4051.00: accepted. For this title arranging billing includes collecting each period, and a search for a saved card, direct debit, standing order and automatic charge gives no line. The reason is stated in the row.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "23257 says a tax rate can be changed in place (finance.controller.ts:658). The route exists, but the Settings page only sends isDefault to it (finance/settings/page.tsx:554). A user has to add a new rate and delete the old one. The default tax rate on the same page can be edited, by the owner only (lines 107 and 225). The row stays partial on the price change, which is real.",
+   "fix": "Say that a tax rate is replaced by a new one, and that only the owner edits the default rate."
+  },
+  {
+   "severity": "note",
+   "text": "The due date gap, on which four rows and a P1 draft rest, was traced and holds. The invoice made by a schedule is created with no dueDate (recurring-invoice.service.ts:748-767) and sent at once. The overdue job and the due-soon email both select on dueDate, and A/R Aging gives 0 days when there is none (receivables.service.ts:366-368).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The statement that the Dunning rules panel is on no page a v1 user can open holds: it is mounted by invoices-panel.tsx:855, which only billing-panel.tsx uses, and no page mounts that. The three misleading figures on the Recurring tab are as described in the code. The four follow-up drafts match what the code shows, and the one on automatic collection asks for an owner ruling first.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "No VAT, notice, cancellation or late fee rule of Trinidad and Tobago is stated as fact, and KEYFLOW's own plan billing is kept apart from billing the business's customers.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T05:47:28Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-689823f1d9f1ade5-G034r1.json",
+  "sha256": "e903e60b044d48d822fe491df9693b3d79949d395204b8e8869209d1755020a9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows, and the Gmail thread route is named as having none. 0 covered, 13 partial, 6 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The centre of the job, sending (L-4731) and paying out (2550) a transfer, is missing, which is right. A search of apps and packages for money transfer, money order, cashier's cheque, Western Union and MoneyGram gives no line outside tests.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 2551, 2554, 2564 and 2566 are thin partials. They rest on a manual journal or a chart row, so the Books keep the cash movement and not the count, the sender or the transfer. Each row says so. 2555 rests only on the Books refusing an unbalanced journal. They follow the certified teller rows, and none is presented as more than it is.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Reading of the title: the counter agent is chosen, and the reading as a clerk who posts payments (Remittance Clerk, 43-3031.00, job_titles.csv:23906) is described with what it would change. Whether KEYFLOW serves regulated financial businesses is left to the owner and no rating depends on it.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-4408 as missing, with the warning not to write a suspicion about a named customer in a contact note, is the careful choice, since members with contact access can read notes. No licence, identity check, reporting or exchange rule of Trinidad and Tobago is stated as fact. The licensing note calls its one general remark a general statement.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T05:47:28Z"
+}
