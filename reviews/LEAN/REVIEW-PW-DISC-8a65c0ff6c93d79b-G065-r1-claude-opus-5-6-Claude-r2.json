@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8a65c0ff6c93d79b-G065r1.json",
+  "sha256": "faeb57ad261e02123ead767e394ba932041641d7b274cf3d01310fa82093e067"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 10 duty rows and 6 tool rows to the pinned CSVs (importance is null for 21458 because O*NET gives none); every path:line cite resolves on main 9b154444. I opened the certified 13-1151.00, 25-9031.00, 25-3041.00 and 11-9179.02 (sha256 as certified): the four anchor rows, L-6871 and L-17029 have the same status; L-17614 differs (see below). 13-1041.00 has no lean dossier; L-21447, L-21449 and L-21458 have the status of Education inspector (G052r1). The selection note accounts for all 20 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-17029 (partial here, missing in Assessment moderator, G009r1) weighed as the author asked. Partial is right. The task is keeping a record, the certified 25-3041.00 rates it partial, and here the learner is the centre's own customer, so a dated note on the learner's contact keeps the result. In G009 the sampled candidate is known by number and is no customer. The row says that notes can be changed or deleted and that confidentiality is only partly held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-17614 (missing; the certified 11-9179.02 row is partial): accepted. Verifying papers is checking, and neither thing the certified row rests on keeps the result of a check. I confirm that scope/CL-CORRECTION-D66B-r2.json lists the task under observedOutOfScope with no claim made.",
+   "fix": "None needed; the reason is in the row."
+  },
+  {
+   "severity": "note",
+   "text": "The title is ambiguous and the dossier says so first: internal verifier at a private training centre chosen, external verifier for an awarding body named and not rated. That is reasonable, and the ratings do not depend on the open question of fee-charging colleges. It states no local rule and names no awarding body. The queue refused an alias because the work is assessment quality assurance (CL-GLOBAL-TITLES-D69-r5.json, REVIEW_R1_DEFECT), and the four checking duties answer that.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Draft FU-ATLAS-ASSESSMENT-VERIFICATION: it is written as an amendment of the G009 draft and not as a second record, which is right. I repeated the search for assessor, awarding body, verifier, sampling plan, competence, trainee, apprentice and standardisation in the web, shared and schema code: nothing found.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:29:36Z"
+}
