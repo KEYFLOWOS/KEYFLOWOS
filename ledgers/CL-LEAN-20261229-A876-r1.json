@@ -1,0 +1,102 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A876-r1",
+ "ledgerSequence": "A876",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "w2-s1",
+ "recorderWorker": "Claude-w2",
+ "timestampUtc": "2026-12-29T12:02:44Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-w2, author Claude-Gauss, reviewer Claude-r2: three different workers)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "G035",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "PW-DISC-860a38b835e615e8",
+  "PW-DISC-7916d320cfb537ee"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-860a38b835e615e8",
+   "title": "School meal coordinator",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G035",
+   "authorBatch": "G035",
+   "payload": {
+    "file": "LEAN-PW-DISC-860a38b835e615e8-G035r1.json",
+    "sha256": "0757ddfdd6c384e09adf2896f9b5f778fa7d565f1e3bb8b8aae47f0beee06747",
+    "bytes": 30300,
+    "driveFileId": "1nw2_vusC0frujYDHzIlPSpJFXJFbyfCj",
+    "receiptSha256": "36bbbe9fe3aa693986dd720fe8d9a642a83b99c446530e9a989d2606c29e7157"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-860a38b835e615e8-G035-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "468644894e983b46e55174bc9e0ad3c38a013394c038875a95ab7d51cca38d17",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-860a38b835e615e8-G035-r1-claude-opus-5-6-Claude-r2.json",
+    "driveFileId": "1NbZSrOMkcOzZPMNZSaaO8sDCO2VLzCM4",
+    "receiptSha256": "3b1d2e390b8df78c1916df5ebd2db2f9e866ece8e390d4d413a46d0e3445d5db",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  },
+  {
+   "id": "PW-DISC-7916d320cfb537ee",
+   "title": "Civil registry clerk",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G035",
+   "authorBatch": "G035",
+   "payload": {
+    "file": "LEAN-PW-DISC-7916d320cfb537ee-G035r1.json",
+    "sha256": "cc9efba8a83f4edf29fa2858a2bf65246327396d2470a250b15b87dbed3608ad",
+    "bytes": 32085,
+    "driveFileId": "1GE8boBuuBw35K-yXsLSo-QZg_ycfodDS",
+    "receiptSha256": "d3c660191cef1f1d680b7222a2c65d80717f620d8aff65b1c60ee7a6665f14e6"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r2",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-7916d320cfb537ee-G035-r1-claude-opus-5-6-Claude-r2.json",
+    "sha256": "288341995f6dd775f62a475995e9098a0988604990a9273c863cc78c02f6c534",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-7916d320cfb537ee-G035-r1-claude-opus-5-6-Claude-r2.json",
+    "driveFileId": "1s91d2J1AYMZCsOIaq4uGB44pYa28jO5P",
+    "receiptSha256": "808a7dfa74430149af7812634fdd11465d0a4809d337e26494e97a3b07425be2",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 958,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 960
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 CSVs and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261229-A879-r1",
+ "ledgerSequence": "A879",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "w2-s1",
+ "recorderWorker": "Claude-w2",
+ "timestampUtc": "2026-12-29T12:02:44Z",
+ "authority": "LC-D52a; LC-D69a; LC-D72; LC-D74 (recorder Claude-w2, author Claude-Gauss, reviewer Claude-r3: three different workers)",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "G040",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "PW-DISC-4b990150dd3ff49d",
+  "PW-DISC-628ad2c465688100"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "PW-DISC-4b990150dd3ff49d",
+   "title": "Public sector monitoring and evaluation officer",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G040",
+   "authorBatch": "G040",
+   "payload": {
+    "file": "LEAN-PW-DISC-4b990150dd3ff49d-G040r1.json",
+    "sha256": "824d06a613b7ab6ad0e149bfa36f603e1fda648cc9686d89b21bb9c23cdfc83e",
+    "bytes": 27344,
+    "driveFileId": "1Txq3UbNIsx2lxvKs_SCCUQc9VHGOY2Ym",
+    "receiptSha256": "f244865118ef1c5d33a525dfed36a90a7a5c4f3d48b8c2088c89f51897aa55c9"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r3",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-4b990150dd3ff49d-G040-r1-claude-opus-5-6-Claude-r3.json",
+    "sha256": "1a2976db39adcace41f761127e4609f1e76f6a7c09ab6a1a49b03621aa2f3562",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-4b990150dd3ff49d-G040-r1-claude-opus-5-6-Claude-r3.json",
+    "driveFileId": "1otFQq1gwhbSfa8u5E7bepNi7H7aapxjP",
+    "receiptSha256": "baf4923291a626387eb2ecc3efee576097a8ab2036b2eba103cc07318e120f7f",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  },
+  {
+   "id": "PW-DISC-628ad2c465688100",
+   "title": "Business analyst",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G040",
+   "authorBatch": "G040",
+   "payload": {
+    "file": "LEAN-PW-DISC-628ad2c465688100-G040r1.json",
+    "sha256": "a9a2b24c4992376b3d72e54d53988352147ece745590262fa98b23a1ea027803",
+    "bytes": 30344,
+    "driveFileId": "1nOWoKrFGrKUwgbuaCWMGIsO5AZ1OwraI",
+    "receiptSha256": "fc3fbe9543a5d9e89e49721455d656b76db839228292c37a34d03ddb5c8e6874"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "model": "claude-opus-5-6",
+    "worker": "Claude-r3",
+    "result": "PASS",
+    "file": "REVIEW-PW-DISC-628ad2c465688100-G040-r1-claude-opus-5-6-Claude-r3.json",
+    "sha256": "c1f09a781812e5c305fda8db96e1b2881cda59b85d827c3e166d4fd15f79a7ed",
+    "branchPath": "reviews/LEAN/REVIEW-PW-DISC-628ad2c465688100-G040-r1-claude-opus-5-6-Claude-r3.json",
+    "driveFileId": "16eOsE4K725emC8uZ4nVuUQxIUXA0SQIn",
+    "receiptSha256": "8a26a824ab2c1f4a3b254fc6c4edfe09120efdb3406b97be24a0dcff29f2056e",
+    "driveNote": "byte-exact copy uploaded to Claude/w2/ by the recorder"
+   }
+  }
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "leanCertified": 964,
+   "source": "state/ATLAS-STATE.json leanCertifiedIds before this ledger"
+  },
+  "after": {
+   "leanCertified": 966
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false,
+  "note": "Recorder reran lean_check (LEAN_OK) and lane_check (LANE_OK) against pinned O*NET 31.0 CSVs and checked branch payload and receipt bytes against the hand-off sha256. Review note findings stay in the review files."
+ }
+}
