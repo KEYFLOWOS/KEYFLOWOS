@@ -12059,11 +12059,11 @@
    "wipCap": 16,
    "openBatches": 16,
    "next": [
+    "G025-LEAN-RECORD",
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
     "IG159-INGEST-RECORD",
-    "IG160-INGEST-RECORD",
-    "IG242-INGEST-RECORD"
+    "IG160-INGEST-RECORD"
    ]
   }
  },

@@ -34,8 +34,8 @@
   "doneBatches": 31,
   "byStatusRole": {
    "READY": {
-    "RECORD": 6,
-    "REVIEW": 5,
+    "RECORD": 7,
+    "REVIEW": 4,
     "REPAIR": 5,
     "AUTHOR": 388
    },
@@ -47,6 +47,37 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G025-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G025",
+   "ids": [
+    "PW-DISC-748eb7782fdd31cf",
+    "PW-DISC-9bf579c75782e0b8"
+   ],
+   "titles": [
+    "AI infrastructure engineer",
+    "Network operations centre technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G025-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    24,
+    "G025-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "IG011-INGEST-RECORD",
    "class": "ingest",
@@ -74,7 +105,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 1
+   "queuePosition": 2
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -103,7 +134,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -134,7 +165,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -165,7 +196,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -194,7 +225,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -225,7 +256,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -256,38 +287,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G025-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G025",
-   "ids": [
-    "PW-DISC-748eb7782fdd31cf",
-    "PW-DISC-9bf579c75782e0b8"
-   ],
-   "titles": [
-    "AI infrastructure engineer",
-    "Network operations centre technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G025-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    24,
-    "G025-LEAN-REVIEW-R1"
    ],
    "queuePosition": 8
   },
