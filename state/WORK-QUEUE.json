@@ -31,8 +31,8 @@
   "doneBatches": 61,
   "byStatusRole": {
    "READY": {
-    "RECORD": 9,
-    "REVIEW": 4,
+    "RECORD": 10,
+    "REVIEW": 3,
     "AUTHOR": 355
    },
    "OWNER_BLOCKED": {
@@ -323,6 +323,37 @@
    "queuePosition": 9
   },
   {
+   "id": "G067-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G067",
+   "ids": [
+    "PW-DISC-72423d45601fcb79",
+    "PW-DISC-75e96f2cbbdb99e7"
+   ],
+   "titles": [
+    "Customs documentation specialist",
+    "Cargo tally clerk"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G067-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    66,
+    "G067-LEAN-RECORD"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -352,7 +383,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G066-LEAN-REVIEW-R1",
@@ -383,38 +414,6 @@
     1,
     65,
     "G066-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G067-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G067",
-   "ids": [
-    "PW-DISC-72423d45601fcb79",
-    "PW-DISC-75e96f2cbbdb99e7"
-   ],
-   "titles": [
-    "Customs documentation specialist",
-    "Cargo tally clerk"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G067-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    66,
-    "G067-LEAN-REVIEW-R1"
    ],
    "queuePosition": 12
   },
