@@ -1,0 +1,536 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G030r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G030",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-752d3cecaed6cdee",
+ "title": "Exam administrator",
+ "globalLabel": {
+  "id": "PW-DISC-752d3cecaed6cdee",
+  "title": "Exam administrator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2526 (canonicalCandidate 43-9061.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-9061.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 86.3,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1293"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-9061.00 (L011r2) and, for the label-specific duties, 13-1121.00 (L071c2), 25-3041.00 (L237c2) and 25-9042.00 (L220c1). 25-9044.00 (L436) was read for its task on proctoring. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:692. The 20 tasks of 43-9061.00 are task_statements.csv:13340-13359; none names an examination. No job title in O*NET is Exam Administrator, Examination Administrator, Test Administrator or Examinations Officer. Near titles: \"Examination Proctor\" (43-9061.00, job_titles.csv:26132) under the anchor itself; \"Exam Proctor (Examination Proctor)\" (25-9042.00, job_titles.csv:13908); \"Exam Proctor\" (25-9044.00, job_titles.csv:13977); \"Testing Proctor\" (25-9044.00, job_titles.csv:13992); \"Assessment Coordinator\" (11-9032.00, job_titles.csv:1149); \"Certified Driver License Test Administrator\" (13-1041.00, job_titles.csv:2482); and \"Test Examiner\" (13-1041.00, job_titles.csv:2537).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Three public pages (wikipedia.org on tour operators; ncta-testing.org and jcq.org.uk on examinations) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who organises and runs examinations: enters candidates, collects fees, sets the timetable, arranges rooms and invigilators, keeps question papers safe, runs the sitting, and records and sends out results. They do not teach, set papers or mark. The title alone does not settle this, and the queue says it does not establish the anchor: 43-9061.00 Office Clerks, General holds the office half of the work, and the examination half is taken from other O*NET codes. Other readings not used: someone who tests licence applicants, such as drivers (\"Certified Driver License Test Administrator\" (13-1041.00, job_titles.csv:2482); task 21454, task_statements.csv:1317); someone who tests job applicants (13-1071.00 task 18869, task_statements.csv:1489); and someone who looks after examination software. A related label, Examinations officer (PW-DISC-abc1f8e47f2d6b4a, scope/ingest/IG163.json), is a plain synonym with the same anchor and is classed there as needing its own dossier; the owner may want one dossier for both. Rated for one administrator at a small private, fee-charging training institute or test centre in Trinidad and Tobago, running its own examinations and sittings for outside examining bodies. This frame is author judgement (UNVERIFIED). A government school or ministry is a public body and is outside the frame; whether fee-charging colleges are in the v1 audience is an open owner question named in the L068 draft FU-ATLAS-STUDENT-RECORD, and no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "826",
+   "duty": "Communicate with customers, employees, and other individuals to answer questions, disseminate or explain information, take orders, and address complaints.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:13342",
+    "task_ratings.csv:116865"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "832",
+   "duty": "Maintain and update filing, inventory, mailing, and database systems, either manually or using a computer.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:13343",
+    "task_ratings.csv:116874"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "828",
+   "duty": "Compile, copy, sort, and file records of office activities, business transactions, and other activities.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:13344",
+    "task_ratings.csv:116883"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "833",
+   "duty": "Open, sort, and route incoming mail, answer correspondence, and prepare outgoing mail.",
+   "taskType": "Core",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:13346",
+    "task_ratings.csv:116901"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "831",
+   "duty": "Compute, record, and proofread data and other information, such as records or reports.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:13347",
+    "task_ratings.csv:116910"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "837",
+   "duty": "Complete work schedules, manage calendars, and arrange appointments.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:13348",
+    "task_ratings.csv:116919"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "836",
+   "duty": "Inventory and order materials, supplies, and services.",
+   "taskType": "Core",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:13350",
+    "task_ratings.csv:116937"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "829",
+   "duty": "Complete and mail bills, contracts, policies, invoices, or checks.",
+   "taskType": "Supplemental",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:13353",
+    "task_ratings.csv:116964"
+   ],
+   "anchor": "43-9061.00"
+  },
+  {
+   "id": "L-1224",
+   "duty": "Organize registration of event participants.",
+   "taskType": "Supplemental",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:1660",
+    "task_ratings.csv:14319"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1224, statement copied exactly (task_statements.csv:1660; importance and type are that occupation's). For this title: entering candidates for a sitting and checking who has registered. The O*NET task is about event participants."
+  },
+  {
+   "id": "L-1214",
+   "duty": "Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1646",
+    "task_ratings.csv:14193"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1214, statement copied exactly (task_statements.csv:1646; importance and type are that occupation's). For this title: arranging the rooms, special help for candidates who need it, printing of papers and their security. The O*NET task is about events."
+  },
+  {
+   "id": "L-1226",
+   "duty": "Hire, train, and supervise volunteers and support staff required for events.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:1655",
+    "task_ratings.csv:14274"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1226, statement copied exactly (task_statements.csv:1655; importance and type are that occupation's). For this title: finding and briefing invigilators for the sittings. The O*NET task is about event staff."
+  },
+  {
+   "id": "L-17035",
+   "duty": "Administer, proctor, or score academic or diagnostic assessments.",
+   "taskType": "Supplemental",
+   "importance": 2.92,
+   "rows": [
+    "task_statements.csv:7263",
+    "task_ratings.csv:63630"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-3041.00 Tutors, task 17035, statement copied exactly (task_statements.csv:7263; importance and type are that occupation's). For this title: running the sitting itself: starting, timing and watching it. Scoring is done by examiners, not by this person."
+  },
+  {
+   "id": "L-22462",
+   "duty": "Distribute tests and homework assignments and collect them when they are completed.",
+   "taskType": "Supplemental",
+   "importance": 3.55,
+   "rows": [
+    "task_statements.csv:7449",
+    "task_ratings.csv:65151"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-9042.00 Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education, task 22462, statement copied exactly (task_statements.csv:7449; importance and type are that occupation's). For this title: handing out papers and scripts, and counting them back in at the end."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 8 of the 20 tasks of 43-9061.00. Left out: 827 (telephones; questions are rated under 826), 834 (looking things up, part of 826), 825 (cash; entry fees are rated under 829), 835 (errands), 830 (office machines), 840 (typing), 838 (forms and expense reports; entry forms are rated under 832 and L-1224), 839 (directing clerks), 843 (minutes), 842 (training staff on computers), 841 (counting materials; rated as L-22462) and 844 (equipment faults). The certified dossier rates 827, 825 and 835. Label-specific: three tasks of 13-1121.00, one of 25-3041.00 and one of 25-9042.00. The event-planner tasks are an analogy by author judgement: an examination sitting is an event with registration, a venue and staff. 25-9044.00 task 10960 (task_statements.csv:7487) says prepare or proctor and repeats L-17035 on proctoring; it is not counted twice. No O*NET task states checking a candidate's identity, seating, extra time or reporting misconduct; those are in the records and journey as author judgement.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:28330"
+  },
+  {
+   "category": "Document management software",
+   "example": "Records management software",
+   "row": "software_skills.csv:28368"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Blackboard software",
+   "row": "software_skills.csv:28327"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28354"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:28363"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:28357"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Appointment scheduling software",
+   "row": "software_skills.csv:28324"
+  }
+ ],
+ "toolsNote": "7 of the software rows of 43-9061.00. An examining body's own entry and results system is author judgement and has no O*NET row.",
+ "records": [
+  {
+   "name": "Candidate entry",
+   "fields": [
+    "candidate name and contact",
+    "candidate number",
+    "sitting and papers",
+    "fee and whether paid",
+    "special help agreed",
+    "entered with the examining body on"
+   ],
+   "basis": "tasks 832, 1224, 829; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617), a list (apps/server/src/modules/crm/crm.controller.ts:1879) and an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922); the entry itself is not held"
+  },
+  {
+   "name": "Examination timetable",
+   "fields": [
+    "paper",
+    "date, start and length",
+    "room",
+    "number of candidates",
+    "invigilators"
+   ],
+   "basis": "task 837; product: a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) for each paper, with text only for the rest"
+  },
+  {
+   "name": "Question paper and script log",
+   "fields": [
+    "paper and number of copies",
+    "seal number",
+    "received, stored and opened by, with time",
+    "scripts counted in",
+    "sent to, date and tracking number"
+   ],
+   "basis": "tasks 1214, 22462, 833; no product record"
+  },
+  {
+   "name": "Attendance and sitting report",
+   "fields": [
+    "room and date",
+    "present, absent or late",
+    "identity checked",
+    "start and finish times",
+    "incidents",
+    "signed by"
+   ],
+   "basis": "tasks 17035, 1224; no product record"
+  },
+  {
+   "name": "Results list",
+   "fields": [
+    "sitting and paper",
+    "candidate number",
+    "mark or grade",
+    "checked by",
+    "released on"
+   ],
+   "basis": "task 831; product: a custom field value per candidate (packages/db/prisma/schema.prisma:2746), not a list for a sitting"
+  },
+  {
+   "name": "Invigilator list",
+   "fields": [
+    "name and phone",
+    "sittings assigned",
+    "briefed on",
+    "hours worked"
+   ],
+   "basis": "task 1226; product StaffMember (packages/db/prisma/schema.prisma:3792) holds the name and weekly hours only"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Open entries for the sitting and tell candidates the date, fee and closing date",
+   "duty": "826"
+  },
+  {
+   "step": "Register each candidate and send the fee invoice",
+   "duty": "L-1224",
+   "decision": {
+    "question": "Has the candidate paid and given full details by the closing date?",
+    "branches": [
+     "yes: enter the candidate",
+     "no: chase once, then a late entry if the rules allow it",
+     "no answer: leave the candidate out and tell them"
+    ]
+   }
+  },
+  {
+   "step": "Set the timetable and assign invigilators",
+   "duty": "837",
+   "decision": {
+    "question": "Does any candidate have two papers at the same time?",
+    "branches": [
+     "no: publish the timetable",
+     "yes: move a paper, or arrange a supervised break between them"
+    ]
+   }
+  },
+  {
+   "step": "Arrange rooms, special help and printing, and lock the papers away",
+   "duty": "L-1214"
+  },
+  {
+   "step": "Brief the invigilators",
+   "duty": "L-1226"
+  },
+  {
+   "step": "On the day, check identities, start the examination and watch it",
+   "duty": "L-17035",
+   "decision": {
+    "question": "Did anything go wrong in the room?",
+    "branches": [
+     "no: finish on time",
+     "a late start or stoppage: add the time lost and write it down",
+     "suspected cheating: let the candidate finish, write it down and report it"
+    ]
+   }
+  },
+  {
+   "step": "Collect the scripts and count them against the attendance sheet",
+   "duty": "L-22462"
+  },
+  {
+   "step": "Send the scripts to the examiner or examining body",
+   "duty": "833"
+  },
+  {
+   "step": "Record and check the marks, then release results",
+   "duty": "831"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. An examining body's own rules come first where they apply.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which bodies examine here, how a centre is approved, their rules for storing papers, invigilators and special help, whether a private institute must be registered, how long scripts and results must be kept, and which rules protect candidates' data (some are minors) were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "826",
+   "status": "partial",
+   "product": "questions about dates, fees and rules are answered from the candidate's contact and its notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056), and a reply can be sent from the connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one recipient at a time (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Not held: a notice sent to every candidate of a sitting, since Campaigns is deferred by the v1 gate (packages/shared/src/v1-modules.ts:728), and a complaint or appeal as its own record, since Helpdesk is deferred (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; Campaigns returns by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "832",
+   "status": "partial",
+   "product": "the candidate database. Candidates are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617), brought in from a file (apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363) and grouped in a list per sitting (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/server/src/modules/crm/crm.controller.ts:1879); a candidate number or subject can be a custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one value per field and candidate (packages/db/prisma/schema.prisma:2746), so a second sitting overwrites the first. Not held: entries per sitting and paper, and a filing place for signed forms",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), parts (3) and (4); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "828",
+   "status": "partial",
+   "product": "fees and costs, which are kept as invoices (apps/server/src/modules/commerce/commerce.controller.ts:922) and expenses (apps/server/src/modules/expenses/expenses.controller.ts:169), and a dated note on one candidate (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: the file of a sitting, with its attendance sheet, seating plan and invigilator's report; a contact note belongs to one candidate",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced."
+  },
+  {
+   "duty": "833",
+   "status": "partial",
+   "product": "email. Messages in the connected Gmail are read at revenue read (apps/server/src/modules/commerce/commerce.controller.ts:1528) and answered at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), so an administrator with no revenue access can do neither. Not held: question papers and scripts sent and received by courier, with seal numbers and who signed",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY (mail and parcels, who released them and when); L011 amendment of FU-ATLAS-PRESET-SCOPES for email under another permission. Referenced."
+  },
+  {
+   "duty": "831",
+   "status": "partial",
+   "product": "recording. A mark can be typed into a number custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) or a dated note (apps/server/src/modules/crm/crm.controller.ts:1056) on the candidate, one current value per field (packages/db/prisma/schema.prisma:2746). Adding up, scaling and checking marks are missing, and so is a results list for one sitting: the contact export has a fixed set of columns and custom fields are not among them (apps/web/src/lib/contacts-export.ts:5)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (4), results per student and course, and part (5), a certificate; referenced."
+  },
+  {
+   "duty": "837",
+   "status": "partial",
+   "product": "the exam timetable and who works. Each paper can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), private unless the member changes it (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the calendar screens show its text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but afterwards change only its status or times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320). An invigilator can be a bookable staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) with weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597), and a booking names one (packages/db/prisma/schema.prisma:3904), but it also needs a service and a contact (packages/db/prisma/schema.prisma:3900), so a sitting needs a stand-in contact. Not held: rooms, several invigilators on one sitting, a clash check between a candidate's papers, and shifts",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo) and, for rooms with a capacity, MD-CLINIC-RESOURCES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17515, todo), planned for clinics; L002 draft FU-ATLAS-SLOT-CAPACITY. Referenced."
+  },
+  {
+   "duty": "836",
+   "status": "partial",
+   "product": "answer books and stationery can be products with a quantity and a reorder level on the Inventory page (apps/web/src/lib/nav-config.ts:223; apps/server/src/modules/marketplace/marketplace.controller.ts:191; packages/db/prisma/schema.prisma:5902), adjusted at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623), and a purchase is an expense (apps/server/src/modules/expenses/expenses.controller.ts:169). Ordering from a supplier is missing, since Procurement is deferred by the v1 gate (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "Purchase orders return with Procurement (D-152), not drafted; referenced."
+  },
+  {
+   "duty": "829",
+   "status": "partial",
+   "product": "entry-fee invoices. A fee is an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922), emailed (apps/server/src/modules/commerce/commerce.controller.ts:1783) with a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312), and a payment is recorded against it (apps/server/src/modules/commerce/commerce.controller.ts:2029). An examining body's bill is entered and paid at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55). Not held: one fee run for every candidate of a sitting; invoices are made one by one. Contracts and policies are outside this work",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (3), enrolment tied to its fee invoice; referenced. A fee run for a whole sitting is not named there as such."
+  },
+  {
+   "duty": "L-1224",
+   "status": "partial",
+   "product": "part of registration. A candidate is a contact (apps/server/src/modules/crm/crm.controller.ts:617) in a list for the sitting (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774) and billed the fee (apps/server/src/modules/commerce/commerce.controller.ts:922). A candidate can also book a time on the public booking page (apps/server/src/modules/bookings/bookings.controller.ts:330), but one person holds each time: a second booking for the same service and time is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). Not held: places per sitting, a candidate number and seat, identity checked, and present or absent for each candidate. Events, whose attendees can be registered and checked in (packages/db/prisma/schema.prisma:811), is deferred by the v1 gate (packages/shared/src/v1-modules.ts:222) and not counted",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY, with its L015 amendment for a named unit per person (here a seat); planned KP2-EVENTS-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14512, todo) and KP2-EVENTS-OWNER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:14683, todo), where registration, places and check-in are built. Referenced."
+  },
+  {
+   "duty": "L-1214",
+   "status": "missing",
+   "product": "coordinating rooms, printing, paper security and special help is planning and organising. Around it only: a supplier can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) and an event can hold the date (apps/server/src/modules/calendar/calendar.controller.ts:450). A search of apps/web/src and the Prisma schema for seating plan and seat number finds nothing. Medical evidence for extra time should not be typed into notes until a rule is settled: OQ-HB-NOTES (docs/reconstruction/WORK-LEDGER.json:8513) was answered for patient and client notes, and whether it covers candidates was not settled here",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD (one record with its dated arrangements and their confirmation) and L004 draft FU-ATLAS-ITEM-CUSTODY for sealed papers; referenced."
+  },
+  {
+   "duty": "L-1226",
+   "status": "partial",
+   "product": "keeping the invigilators as people who can be assigned. One who signs in is invited at team write (apps/server/src/modules/identity/identity.controller.ts:1337); one who does not is a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542), and each uses a staff place: one on the Free plan (apps/server/src/modules/subscriptions/plans.ts:347), five on Flow (apps/server/src/modules/subscriptions/plans.ts:401). Training and supervising them are missing. Not held: who was briefed and when, the hours worked for pay, and declarations such as knowing a candidate; Time tracking is deferred by the v1 gate (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "L004 drafts FU-ATLAS-STAFF-FILE (training given) and FU-ATLAS-SHIFT-ROTA; referenced."
+  },
+  {
+   "duty": "L-17035",
+   "status": "missing",
+   "product": "running and watching a sitting is done in the room. The calendar event can be marked done afterwards (apps/web/src/app/app/calendar/event-drawer.tsx:272), which records the time and not the sitting. A search of apps/web/src and the Prisma schema for invigilat, proctor, exam sitting and exam room finds nothing. Late arrivals, stoppages and suspected cheating have no record",
+   "followUp": "What went wrong in a sitting: L003 draft FU-ATLAS-INCIDENT and planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo); referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-22462",
+   "status": "missing",
+   "product": "handing out and collecting papers is physical. No v1 page counts papers out and scripts in, or records who holds them",
+   "followUp": "L004 draft FU-ATLAS-ITEM-CUSTODY for scripts held and handed over; referenced. The act itself is not proposed."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Exam administrator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "candidates, lists and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1879; apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Exam administrator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "timetable events, invigilators and their availability (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/bookings/bookings.controller.ts:597); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Exam administrator (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "fee invoices and email to candidates (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591); a grant above the Staff role. It also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the work needs"
+  },
+  {
+   "role": "Exam administrator (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "stationery and examining bodies' bills (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Exam administrator (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "answer books and stationery in stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Exam administrator (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "no duty here needs KEY; the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Head of the institute (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  },
+  {
+   "role": "Head of the institute (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting staff (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Invigilator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "sees the sittings; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). An invigilator who does not sign in needs no access"
+  },
+  {
+   "role": "Invigilator (member)",
+   "module": "crm",
+   "access": "none",
+   "why": "should not read candidates' notes; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner lowers it (apps/web/src/app/app/settings/team/page.tsx:240); author judgement"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Any member with crm read sees candidate notes and marks unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Release results",
+   "approverRole": "Head of the institute, or the examining body for its own examinations",
+   "moneyLimit": null,
+   "product": "none for results; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Accept a late entry or refund a fee",
+   "approverRole": "Head of the institute",
+   "moneyLimit": null,
+   "product": "refund needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "decision": "Agree extra time or other special help",
+   "approverRole": "Head of the institute, or the examining body for its own examinations",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  },
+  {
+   "decision": "Decide what happens after suspected cheating",
+   "approverRole": "Head of the institute, or the examining body for its own examinations",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) is emitted, but an examination sitting is a calendar event here, and whether adding one emits an event was not traced. Nothing in the files read emits an event for an entry, a sitting or a result.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on approval of examination centres or qualifications of exam administrators in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 10 partial (826, 832, 828, 833, 831, 837, 836, 829, L-1224, L-1226); 3 missing (L-1214, L-17035, L-22462). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Seven anchored rows have the same status as in the certified 43-9061.00 (L011r2). Row 831 is not rated there; it is partial on recording a mark, as 25-9042.00 (L220c1) rates task 22464 on recording results. L-1224, L-1214 and L-1226 have the same status as in 13-1121.00 (L071c2), L-17035 as in 25-3041.00 (L237c2) and L-22462 as in 25-9042.00 (L220c1). The certified 25-9044.00 (L436) rates task 10960, prepare or proctor examinations, partial because a paper can be drafted; that half is not this person's work, so 10960 is not used and running the sitting is missing. A paper itself would be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282); an AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237), a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and the document downloaded as a text file (apps/web/src/app/app/documents/[instanceId]/page.tsx:389), but this person does not write papers. No new follow-up is drafted. The drafts L002, L004 and L068 were opened in this session; every other follow-up draft (FU-ATLAS-*) is named as the certified dossiers name it and was not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:33:25Z",
+  "note": "time this file was built; one product survey served both G030 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

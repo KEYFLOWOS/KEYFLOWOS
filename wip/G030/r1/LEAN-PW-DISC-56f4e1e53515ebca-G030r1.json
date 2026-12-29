@@ -1,0 +1,544 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G030r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G030",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-56f4e1e53515ebca",
+ "title": "Tour excursion operator",
+ "globalLabel": {
+  "id": "PW-DISC-56f4e1e53515ebca",
+  "title": "Tour excursion operator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1192 (canonicalCandidate 39-7011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "39-7011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 87.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1148"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 39-7011.00 (L010c1), 39-7012.00 (L002c1), 43-4181.00 (L015c1) and 11-1021.00 (L052c1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:611 and occupation_data.csv:612. The 19 tasks of 39-7011.00 are task_statements.csv:11850-11868; the 17 of 39-7012.00 are task_statements.csv:11869-11885. No job title in O*NET is Tour Excursion Operator or Excursion Operator. Near titles: \"Tour Operator\" (39-7012.00, job_titles.csv:21754), \"Tour Operations Specialist\" (39-7012.00, job_titles.csv:21753), \"Tour Manager\" (39-7012.00, job_titles.csv:21752), \"Tour Coordinator\" (39-7012.00, job_titles.csv:21750), \"Tour Coordinator\" (39-7011.00, job_titles.csv:21718), \"Tour Coordinator\" (41-3041.00, job_titles.csv:22728), \"Tour Agent\" (41-3041.00, job_titles.csv:22727) and \"Motor Coach Tour Operator\" (53-3052.00, job_titles.csv:50659).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Three public pages (wikipedia.org on tour operators; ncta-testing.org and jcq.org.uk on examinations) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: a person who runs a small excursion business: plans day trips, hires boats, buses and guides, sets prices, sells places and pays suppliers, and does not usually guide. O*NET lists the plain title Tour Operator under 39-7012.00 Travel Guides, which is certified, not under the queued anchor 39-7011.00; the anchor is the queue's and is kept, but 39-7012.00 is the closer match and the label may be an alias of it. That is for the owner to settle. What 39-7012.00 does not state is the running of the business: prices (L-20707), who works which departure (L-20701) and places left (L-9756). The words could also mean the driver of a tour coach (\"Motor Coach Tour Operator\" (53-3052.00, job_titles.csv:50659)); that reading is not used. Rated for an owner-run business in Trinidad and Tobago with a booking assistant, one or two guides and hired boats and buses, selling half-day and day trips. This frame is author judgement (UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "20135",
+   "duty": "Research various topics, including site history, environmental conditions, and clients' skills and abilities to plan appropriate expeditions, instruction, and commentary.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:11854",
+    "task_ratings.csv:103590"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "4550",
+   "duty": "Select travel routes and sites to be visited based on knowledge of specific areas.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:11856",
+    "task_ratings.csv:103608"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "4553",
+   "duty": "Assemble and check the required supplies and equipment prior to departure.",
+   "taskType": "Supplemental",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:11858",
+    "task_ratings.csv:103626"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "4542",
+   "duty": "Greet and register visitors, and issue any required identification badges or safety devices.",
+   "taskType": "Supplemental",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:11859",
+    "task_ratings.csv:103635"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "20136",
+   "duty": "Train other guides and volunteers.",
+   "taskType": "Supplemental",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:11862",
+    "task_ratings.csv:103662"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "4548",
+   "duty": "Collect fees and tickets from group members.",
+   "taskType": "Supplemental",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:11865",
+    "task_ratings.csv:103689"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "4551",
+   "duty": "Solicit tour patronage and sell souvenirs.",
+   "taskType": "Supplemental",
+   "importance": 3.11,
+   "rows": [
+    "task_statements.csv:11867",
+    "task_ratings.csv:103707"
+   ],
+   "anchor": "39-7011.00"
+  },
+  {
+   "id": "L-13158",
+   "duty": "Arrange for tour or expedition details such as accommodations, transportation, equipment, and the availability of medical personnel.",
+   "taskType": "Core",
+   "importance": 4.59,
+   "rows": [
+    "task_statements.csv:11869",
+    "task_ratings.csv:103725"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-7012.00 Travel Guides, task 13158, statement copied exactly (task_statements.csv:11869; importance and type are that occupation's). For this title: the operator hires the boat, bus, lunch stop and site entry that make up the excursion. The anchor only leads the group."
+  },
+  {
+   "id": "L-13157",
+   "duty": "Sell travel packages.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:11873",
+    "task_ratings.csv:103761"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-7012.00 Travel Guides, task 13157, statement copied exactly (task_statements.csv:11873; importance and type are that occupation's). For this title: selling the excursion as a package to visitors, hotels, cruise agents and local groups."
+  },
+  {
+   "id": "L-13156",
+   "duty": "Resolve any problems with itineraries, service, or accommodations.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:11871",
+    "task_ratings.csv:103743"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-7012.00 Travel Guides, task 13156, statement copied exactly (task_statements.csv:11871; importance and type are that occupation's). For this title: putting right a cancelled boat, bad weather or a late bus, for the whole group."
+  },
+  {
+   "id": "L-13162",
+   "duty": "Pay bills and record checks issued.",
+   "taskType": "Supplemental",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:11881",
+    "task_ratings.csv:103833"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 39-7012.00 Travel Guides, task 13162, statement copied exactly (task_statements.csv:11881; importance and type are that occupation's). For this title: paying boat owners, drivers, guides and sites after each trip."
+  },
+  {
+   "id": "L-9756",
+   "duty": "Maintain computerized inventories of available passenger space and provide information on space reserved or available.",
+   "taskType": "Supplemental",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:12935",
+    "task_ratings.csv:113238"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-4181.00 Reservation and Transportation Ticket Agents and Travel Clerks, task 9756, statement copied exactly (task_statements.csv:12935; importance and type are that occupation's). For this title: knowing how many places are sold and left on each departure. The O*NET task is about passenger space on carriers."
+  },
+  {
+   "id": "L-20701",
+   "duty": "Prepare staff work schedules and assign specific duties.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:54",
+    "task_ratings.csv:477"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20701, statement copied exactly (task_statements.csv:54; importance and type are that occupation's). For this title: deciding which guide and driver takes which departure."
+  },
+  {
+   "id": "L-20707",
+   "duty": "Set prices or credit terms for goods or services, based on forecasts of customer demand.",
+   "taskType": "Supplemental",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:61",
+    "task_ratings.csv:540"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20707, statement copied exactly (task_statements.csv:61; importance and type are that occupation's). For this title: setting the price per person from the cost of the trip and the number expected."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 7 of the 19 tasks of 39-7011.00, those the person who runs the business does or answers for. Left out as guiding: 4540, 4539, 4541, 4538, 4544, 4545, 4543, 4547, 4549 and 4552; the certified dossier rates 4539, 4541, 4538 and 4545. Also left out: 4554 (driving) and 4555 (clerical duties, done by the booking assistant; the certified dossier rates it). Label-specific: four tasks of 39-7012.00, one of 43-4181.00 and two of 11-1021.00. 39-7012.00 task 13155 (planning itineraries, task_statements.csv:11870) repeats 4550 and is not counted twice; its 13163 (special needs, task_statements.csv:11872) is met by the guide on the day; its 13159 (task_statements.csv:11874) reports findings to the tour organiser, who is this person. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "TourTech Systems TourTools",
+   "row": "software_skills.csv:25647"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "RBS GoTour Online",
+   "row": "software_skills.csv:25644"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Softrip Travel Software System",
+   "row": "software_skills.csv:25646"
+  },
+  {
+   "category": "Mobile location based services software",
+   "example": "Global positioning system GPS software",
+   "row": "software_skills.csv:25633"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook",
+   "row": "software_skills.csv:25632"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:25636"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:25639"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Financial accounting software",
+   "row": "software_skills.csv:25652"
+  }
+ ],
+ "toolsNote": "Seven rows of 39-7011.00, starting with three tour booking systems, and one of 39-7012.00. The museum and classroom rows of the anchor (Padlet, Pear Deck) are left out.",
+ "records": [
+  {
+   "name": "Trip on offer",
+   "fields": [
+    "name and description",
+    "duration",
+    "price",
+    "places",
+    "what is included",
+    "pick-up points"
+   ],
+   "basis": "tasks 13157, 20707, 4551; product Service (packages/db/prisma/schema.prisma:3827) holds name, description, duration and price"
+  },
+  {
+   "name": "Departure",
+   "fields": [
+    "trip, date and time",
+    "places sold and left",
+    "guide and driver",
+    "boat or bus",
+    "runs, or cancelled and why"
+   ],
+   "basis": "tasks 9756, 20701; no product record; a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) is one customer at one time"
+  },
+  {
+   "name": "Passenger list",
+   "fields": [
+    "name and phone",
+    "adult or child",
+    "hotel or pick-up point",
+    "needs",
+    "paid or owing",
+    "arrived"
+   ],
+   "basis": "tasks 4542, 20135; product: the person who booked, as a contact (apps/server/src/modules/crm/crm.controller.ts:617)"
+  },
+  {
+   "name": "Supplier arrangement",
+   "fields": [
+    "supplier",
+    "service, date and number of people",
+    "agreed cost",
+    "confirmed by and when",
+    "bill received and paid"
+   ],
+   "basis": "tasks 13158, 13162; product: a contact (apps/server/src/modules/crm/crm.controller.ts:617) and a bill (apps/server/src/modules/expenses/bills.controller.ts:30); the confirmation is not held"
+  },
+  {
+   "name": "Trip money",
+   "fields": [
+    "sales",
+    "refunds",
+    "supplier and guide costs",
+    "agent commission",
+    "left over"
+   ],
+   "basis": "tasks 4548, 13162; product: payments (apps/server/src/modules/commerce/commerce.controller.ts:2029) and expenses that name the service (packages/db/prisma/schema.prisma:5008); nothing adds them up for one departure"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Choose the sites and the route for a new day trip",
+   "duty": "4550"
+  },
+  {
+   "step": "Ask boat, bus and lunch suppliers for a price and dates",
+   "duty": "L-13158"
+  },
+  {
+   "step": "Work out the price per person and the fewest passengers that cover the cost",
+   "duty": "L-20707"
+  },
+  {
+   "step": "Sell places through the booking page, hotels and phone calls",
+   "duty": "L-13157"
+  },
+  {
+   "step": "Two days before, count the places sold",
+   "duty": "L-9756",
+   "decision": {
+    "question": "Are there enough passengers to cover the cost?",
+    "branches": [
+     "yes: confirm the boat and bus",
+     "not quite: call hotels and agents, or use a smaller vehicle",
+     "no: move passengers to another date or refund them"
+    ]
+   }
+  },
+  {
+   "step": "Name the guide and driver for the departure",
+   "duty": "L-20701"
+  },
+  {
+   "step": "On the morning, check the safety gear and the weather",
+   "duty": "4553",
+   "decision": {
+    "question": "Is it safe to go?",
+    "branches": [
+     "yes: the trip leaves",
+     "no: call it off and tell every passenger"
+    ]
+   }
+  },
+  {
+   "step": "If the trip is called off, offer another date or a refund",
+   "duty": "L-13156"
+  },
+  {
+   "step": "After the trip, pay the boat owner, driver and guide",
+   "duty": "L-13162"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a tour operator or guide must be licensed or registered, which rules cover passenger boats, buses and safety gear, what insurance is needed, whether entry permits apply at protected sites, and which taxes apply to excursions were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20135",
+   "status": "partial",
+   "product": "what is known about the customers. A customer's experience, group size or needs can be a contact custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) or a note (apps/server/src/modules/crm/crm.controller.ts:1056) at crm write. Researching sites and planning the trip are missing. Not held: a passenger list for one departure to read those needs from. Health facts need the note rule first (OQ-HB-NOTES, answered for patient and client notes, docs/reconstruction/WORK-LEDGER.json:8513); whether it covers a tour business was not settled here",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY (it names a tour departure), the participant list; referenced."
+  },
+  {
+   "duty": "4550",
+   "status": "missing",
+   "product": "choosing the route and stops is planning, and the result has no record: a booking has one time and one free-text location (packages/db/prisma/schema.prisma:3918). A search of apps/web/src and the Prisma schema for itinerar finds nothing. Projects, which could carry a plan, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD (it names a tour departure), its dated list of arrangements; referenced."
+  },
+  {
+   "duty": "4553",
+   "status": "missing",
+   "product": "checking life jackets, coolers and first-aid kits before departure is a physical inspection. A stock quantity can be read and adjusted around it (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/lib/nav-config.ts:223), which is not the check; no v1 page has a checklist per departure",
+   "followUp": "L003 drafts FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-EQUIPMENT-REGISTER; referenced."
+  },
+  {
+   "duty": "4542",
+   "status": "partial",
+   "product": "registering the person who booked. A customer is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and the booking is marked complete or no-show on the calendar (apps/web/src/app/app/calendar/event-drawer.tsx:198; apps/server/src/modules/bookings/bookings.controller.ts:140) at bookings write. Not held: the other members of the group, a check-in for each, and safety gear issued and returned; the booking has one contact (packages/db/prisma/schema.prisma:3900)",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY (it names a tour departure); L009 draft FU-ATLAS-VISITOR-LOG with its safety-device amendment; referenced."
+  },
+  {
+   "duty": "20136",
+   "status": "missing",
+   "product": "training guides is training. A guide is a staff member with a name, weekly hours, rate and skills (packages/db/prisma/schema.prisma:3792); no training given is recorded",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L010 amendment for volunteers and guides without a sign-in; referenced."
+  },
+  {
+   "duty": "4548",
+   "status": "partial",
+   "product": "collecting the fee. The trip is invoiced from its booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:151) or directly at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922), sent with a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312), and a cash or transfer payment is recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029); the booking shows unpaid, deposit paid or paid (packages/db/prisma/schema.prisma:3915). Not held: a ticket or voucher per passenger. Events with tickets and attendees (packages/db/prisma/schema.prisma:811) would fit a departure but are deferred by the v1 gate (packages/shared/src/v1-modules.ts:222) and not counted",
+   "followUp": "L001 draft FU-ATLAS-COUNTER-CHECKOUT for payment on the dock; tickets return with Events, planned KP2-EVENTS-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14512, todo) and KP2-EVENTS-OWNER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:14683, todo). Referenced."
+  },
+  {
+   "duty": "4551",
+   "status": "partial",
+   "product": "promoting trips and selling small goods. Each trip can be a service with description and price on the public booking page (apps/web/src/app/book/[slug]/page.tsx:656; apps/server/src/modules/bookings/bookings.controller.ts:466). A cap or T-shirt can be a product with stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191) sold on an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922), but the invoice does not take it out of stock: no code in the commerce module writes stock. Quick sale is offered only to a business that already sold online (packages/shared/src/v1-modules.ts:357; D-263, docs/reconstruction/BUILD-MAP-001.md:1270); Campaigns (packages/shared/src/v1-modules.ts:728) and Social (packages/shared/src/v1-modules.ts:756) are deferred by the v1 gate",
+   "followUp": "L002 draft FU-ATLAS-INVOICE-STOCK and L001 draft FU-ATLAS-COUNTER-CHECKOUT; Campaigns and Social return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-13158",
+   "status": "partial",
+   "product": "the suppliers and what they cost. A boat owner, bus owner or guesthouse is a contact (apps/server/src/modules/crm/crm.controller.ts:617) that can be marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343); a follow-up can be a dated task raised from the contact's next scheduled interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293); an expense can name the supplier contact and the trip's service (packages/db/prisma/schema.prisma:5007; packages/db/prisma/schema.prisma:5008; apps/server/src/modules/expenses/expenses.controller.ts:169). Not held: the arrangements of one departure together, each with a confirmation and a cost. Suppliers is deferred by the v1 gate (packages/shared/src/v1-modules.ts:679); Projects too (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD (it names a tour departure); Projects returns in V1.2 (D-178, docs/reconstruction/BUILD-MAP-001.md:1185). Referenced."
+  },
+  {
+   "duty": "L-13157",
+   "status": "partial",
+   "product": "a trip is a service with price and duration (apps/server/src/modules/bookings/bookings.controller.ts:466; packages/db/prisma/schema.prisma:3827) booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207) or by the visitor from the free times on the public page (apps/server/src/modules/bookings/bookings.controller.ts:292; apps/server/src/modules/bookings/bookings.controller.ts:330); a trip priced for one group is a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298). Not held: seats, so strangers cannot join one departure: a service has no number of seats (packages/db/prisma/schema.prisma:3827), a booking holds one contact (packages/db/prisma/schema.prisma:3900), and a second booking at an overlapping time for the same guide, or for the same service when no guide is named, is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). A group booked by one person fits, with the number typed in the notes (packages/db/prisma/schema.prisma:3917). Events with tickets and attendees (packages/db/prisma/schema.prisma:811) would fit a departure but are deferred by the v1 gate (packages/shared/src/v1-modules.ts:222) and not counted. No record ties a sale to the hotel or agent that sent it with a commission owed; Referrals is deferred by the v1 gate (packages/shared/src/v1-modules.ts:461)",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY (it names a tour departure) with its L004 party-size amendment; planned KP2-EVENTS-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14512, todo) and KP2-EVENTS-OWNER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:14683, todo). Referenced. Commission owed to a hotel or agent: the earlier drafts were not all opened, so whether one holds it is not known; none is drafted here."
+  },
+  {
+   "duty": "L-13156",
+   "status": "partial",
+   "product": "a booking is moved to a new time (apps/server/src/modules/bookings/bookings.controller.ts:161) or cancelled (apps/server/src/modules/bookings/bookings.controller.ts:140) at bookings write, the customer is emailed when it is moved (apps/server/src/modules/flow/flow.listener.ts:416) or cancelled (apps/server/src/modules/flow/flow.listener.ts:416) if the business's Gmail is connected (apps/server/src/modules/notifications/transactional-email.service.ts:653), and money is returned at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233). Not held: one change to a departure passed to everyone on it, which has to be done booking by booking, and the reason kept with the departure",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY (it names a tour departure) with its L015 amendment (one change applied to every traveller on a departure); L002 draft FU-ATLAS-ENGAGEMENT-RECORD (it names a tour departure). Referenced."
+  },
+  {
+   "duty": "L-13162",
+   "status": "partial",
+   "product": "a supplier's bill is entered (apps/server/src/modules/expenses/bills.controller.ts:30) and marked paid (apps/server/src/modules/expenses/bills.controller.ts:55) at expenses write, with the supplier as contact. Paying by cheque is posted as a bank payment (apps/server/src/modules/finance/expense-posting.service.ts:36); the pay route takes no cheque number. The payment itself is made at the bank",
+   "followUp": "L001 drafts FU-ATLAS-CHEQUE-REGISTER and FU-ATLAS-BILL-PAY-APPROVAL; referenced."
+  },
+  {
+   "duty": "L-9756",
+   "status": "partial",
+   "product": "what is sold is the booking list (apps/server/src/modules/bookings/bookings.controller.ts:116) and the calendar (apps/web/src/lib/nav-config.ts:229); free times per service are worked out (apps/server/src/modules/bookings/bookings.controller.ts:292). Not held: places held, sold and left on a departure, because a service has no number of seats (packages/db/prisma/schema.prisma:3827), a booking holds one contact (packages/db/prisma/schema.prisma:3900), and a second booking at an overlapping time for the same guide, or for the same service when no guide is named, is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). The seat count has to be kept outside KEYFLOW",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY (it names a tour departure); planned KP2-EVENTS-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14512, todo) and KP2-EVENTS-OWNER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:14683, todo). Referenced."
+  },
+  {
+   "duty": "L-20701",
+   "status": "partial",
+   "product": "who takes a booked trip. Each guide or driver is a bookable staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) with weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597), and a booking names one of them (packages/db/prisma/schema.prisma:3904; the form will not submit without one, apps/web/src/app/app/bookings/components/booking-form.tsx:245). Not held: a guide and a driver on the same booking, a vehicle or boat, a shift with no booking, and hours worked, since Time tracking is deferred by the v1 gate (packages/shared/src/v1-modules.ts:235). Each person uses a staff place: one on the Free plan (apps/server/src/modules/subscriptions/plans.ts:347), five on Flow (apps/server/src/modules/subscriptions/plans.ts:401)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; two resources on one booking: L002 draft FU-ATLAS-SLOT-CAPACITY (it names a tour departure); planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "L-20707",
+   "status": "partial",
+   "product": "the price itself. A service has one price (packages/db/prisma/schema.prisma:3827; apps/server/src/modules/bookings/bookings.controller.ts:466) at storefront write or bookings admin, and a quote can carry another price for a group (apps/server/src/modules/commerce/commerce.controller.ts:1298). Not held on the service: a price per person, for children or residents, by season or by group size. Working out the price from demand is the operator's own judgement",
+   "followUp": "None drafted: a second service or a quote carries another price today. A price per person waits on seats (L002 draft FU-ATLAS-SLOT-CAPACITY); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Tour excursion operator (owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "departures, staff and availability (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "role": "Tour excursion operator (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "trips and prices on the booking page (apps/server/src/modules/bookings/bookings.controller.ts:466) and small goods in stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191)"
+  },
+  {
+   "role": "Tour excursion operator (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "customers, hotels and suppliers (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Tour excursion operator (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, payments and refunds (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Tour excursion operator (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Tour excursion operator (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting the assistant and guides (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Booking assistant (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "taking and moving bookings; the Front desk choice gives it (apps/web/src/app/app/settings/team/page.tsx:25; apps/web/src/app/app/settings/team/page.tsx:28)"
+  },
+  {
+   "role": "Booking assistant (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "adding customers (apps/server/src/modules/crm/crm.controller.ts:617); a grant above the Front desk choice, which gives read (apps/web/src/app/app/settings/team/page.tsx:28; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Booking assistant (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "the owner records payments and refunds, since revenue write opens both (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:2233); author judgement"
+  },
+  {
+   "role": "Tour guide (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "sees the trip and marks it complete or no-show (apps/web/src/app/app/calendar/event-drawer.tsx:198); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Tour guide (member)",
+   "module": "crm",
+   "access": "read",
+   "why": "the customer's phone and needs; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement; the owner role already holds these levels and the table shows what the work needs.",
+ "approvals": [
+  {
+   "decision": "Call off a departure for weather, safety or too few passengers",
+   "approverRole": "Tour operator (owner)",
+   "moneyLimit": null,
+   "product": "none; each booking is cancelled or moved one by one at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:140; apps/server/src/modules/bookings/bookings.controller.ts:161)"
+  },
+  {
+   "decision": "Refund a passenger, or keep a deposit",
+   "approverRole": "Tour operator (owner)",
+   "moneyLimit": null,
+   "product": "refund needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "decision": "Commit to a boat, bus or guesthouse",
+   "approverRole": "Tour operator (owner)",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be filed (apps/web/src/app/app/approvals/page.tsx:415) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); an owner working alone would not need it"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953), confirmed (apps/server/src/modules/bookings/bookings.service.ts:706), rescheduled (apps/server/src/modules/bookings/bookings.service.ts:1798) and cancelled (apps/server/src/modules/bookings/bookings.service.ts:750) are emitted and the bridge forwards them (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29); the only router hint for bookings is booking.requested, to a meeting scheduler (apps/server/src/modules/flow-signal/flow-router.service.ts:23). That this role owns them is author judgement. The certified anchor also lists contact. and payment.; they are left out here because other roles share them. Nothing emits an event for a departure.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of tour operators in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 11 partial (20135, 4542, 4548, 4551, L-13158, L-13157, L-13156, L-13162, L-9756, L-20701, L-20707); 3 missing (4550, 4553, 20136). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The seven anchored rows have the same status as in the certified 39-7011.00 (L010c1). L-13158, L-13157, L-13156 and L-13162 have the same status as in 39-7012.00 (L002c1), L-9756 as in 43-4181.00 (L015c1), and L-20701 and L-20707 as in 11-1021.00 (L052c1). The statuses do not differ; the reasons were written again for the person who runs the business. No new follow-up is drafted. The drafts L002, L004 and L068 were opened in this session; every other follow-up draft (FU-ATLAS-*) is named as the certified dossiers name it and was not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:33:24Z",
+  "note": "time this file was built; one product survey served both G030 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

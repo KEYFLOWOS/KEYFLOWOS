@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G030-LEAN-AUTHOR",
+ "batch": "G030",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G030",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-56f4e1e53515ebca",
+   "file": "LEAN-PW-DISC-56f4e1e53515ebca-G030r1.json",
+   "sha256": "715e38198027992dcebc977f401d749999c0defe828d080b5988512ccf92d5c3",
+   "branchPath": "wip/G030/r1/LEAN-PW-DISC-56f4e1e53515ebca-G030r1.json",
+   "driveId": "1jKedlLrxijdLGmHJRxOsArB8DNXjb2mi",
+   "receiptSha256": "fd8627156b21848e31f7a11bc554f11f01481d7fb342d8cd1d42243b441706e6",
+   "receiptFile": "wip/G030/r1/LEAN-PW-DISC-56f4e1e53515ebca-G030r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-752d3cecaed6cdee",
+   "file": "LEAN-PW-DISC-752d3cecaed6cdee-G030r1.json",
+   "sha256": "375f36c96fe219619bf97ab58b3eefa0a2922f5758915cbb1317d7d019dce368",
+   "branchPath": "wip/G030/r1/LEAN-PW-DISC-752d3cecaed6cdee-G030r1.json",
+   "driveId": "1HSh2jOu2Fdux_eiVE2qEb28MdZZFLB12",
+   "receiptSha256": "08f598b40fd2a8e8940d6180a112f3aba54421da272ae6c77d7037f94fe0d111",
+   "receiptFile": "wip/G030/r1/LEAN-PW-DISC-752d3cecaed6cdee-G030r1-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers; READY for independent review. For the queue owner: Tour excursion operator looks like O*NET 39-7012.00 (Tour Operator, certified); Exam administrator looks like Examinations officer (PW-DISC-abc1f8e47f2d6b4a). Reviewer: L-1226 is rated partial for keeping invigilators as assignable staff; judge it against LC-D64(1)."
+}

@@ -1616,10 +1616,10 @@
    "ready": 402,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 619,
+   "remainingLabels": 617,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 15,
+   "openBatches": 16,
    "next": [
     "G027-LEAN-RECORD",
     "G028-LEAN-RECORD",
