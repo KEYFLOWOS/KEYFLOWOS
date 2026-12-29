@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G060-LEAN-REPAIR-R2",
+ "batch": "G060",
+ "revision": 2,
+ "role": "REPAIR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G060",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-6e71ab7a8e77fafd",
+   "file": "LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1.json",
+   "sha256": "541699e0ab7243aa1ac23ceaed038a2e1d62750ecbb17224a257ddf066697a33",
+   "branchPath": "wip/G060/r2/LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1.json",
+   "driveId": "1NxLNQt52CfMOcOzin30mRM71blYI9_JA",
+   "receiptSha256": "c0bf15b749490306ff5b6b6db7d910b0d058d54d086849046094400d810e4f37",
+   "receiptFile": "wip/G060/r2/LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-73315111f415025c",
+   "file": "LEAN-PW-DISC-73315111f415025c-G060r2.json",
+   "sha256": "d88aef05b20d35512f262dcddaa4abdb7ca7a1fd3f164ce22c28b1cb89e16276",
+   "branchPath": "wip/G060/r2/LEAN-PW-DISC-73315111f415025c-G060r2.json",
+   "driveId": "169tMzpRy7DgaESYprp5nSyeBUtDBverR",
+   "receiptSha256": "c51f4bf9c0c2763a15351339a88d0665e3a2509cb48689d0d2f3f7173d251d27",
+   "receiptFile": "wip/G060/r2/LEAN-PW-DISC-73315111f415025c-G060r2-receipt.json"
+  },
+  {
+   "id": "followups-G060",
+   "file": "followups-G060.json",
+   "sha256": "89f0d505b3b5c9f441cbd0787034a7dbe7441f2ea0bf40308748383d3942819b",
+   "branchPath": "wip/G060/r2/followups-G060.json",
+   "driveId": "1E5z6PYiTNTKRpE2cPud-Uip--47k2MjU",
+   "receiptSha256": "2d321a1ed3183ffa6a314137b4eef7012ecb2bda7f242be7711ff88f8207d920",
+   "receiptFile": "wip/G060/r2/followups-G060-receipt.json"
+  }
+ ],
+ "note": "Repair of G060 r1 after Claude-r3's HOLD on Merchandiser: rows 9265 and 9264 are now missing (0/3/8). Seamstress and the follow-ups are unchanged, byte for byte."
+}

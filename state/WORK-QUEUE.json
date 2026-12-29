@@ -31,8 +31,7 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 8,
-    "REVIEW": 3,
-    "REPAIR": 1,
+    "REVIEW": 4,
     "AUTHOR": 359
    },
    "OWNER_BLOCKED": {
@@ -324,6 +323,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G060-LEAN-REVIEW-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G060",
+   "ids": [
+    "PW-DISC-6e71ab7a8e77fafd",
+    "PW-DISC-73315111f415025c"
+   ],
+   "titles": [
+    "Seamstress",
+    "Merchandiser"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G060-LEAN-REPAIR-R2"
+   ],
+   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
+   "eligibility": {
+    "requiredSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    59,
+    "G060-LEAN-REVIEW-R2"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "G062-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -353,7 +384,7 @@
     61,
     "G062-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -384,37 +415,6 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G060-LEAN-REPAIR-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REPAIR",
-   "batch": "G060",
-   "ids": [
-    "PW-DISC-6e71ab7a8e77fafd",
-    "PW-DISC-73315111f415025c"
-   ],
-   "titles": [
-    "Seamstress",
-    "Merchandiser"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G060-LEAN-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    1,
-    59,
-    "G060-LEAN-REPAIR-R2"
    ],
    "queuePosition": 12
   },
