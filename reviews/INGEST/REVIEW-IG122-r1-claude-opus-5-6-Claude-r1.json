@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG122-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG122",
+ "record": {
+  "file": "scope/ingest/IG122.json",
+  "sha256": "d48ab22d3a8f3085e62049936fdba8944773607c05dac8c7a6fd010cc2ec3ff1",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-389e96983751dded",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Semiconductor fabrication operator -> 51-9141.00 (exact, ALIAS). Agree. No exact title, but the description and all 17 tasks of 51-9141.00 are wafer and semiconductor processing; the other listing (51-9021.00, crushing and grinding) is plainly not this job. No duty of its own; code lean-certified. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-389fdd8c4bd1f29b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Industrial production scheduler -> 43-5061.00 (exact, ALIAS). Agree. 'Production Scheduler' is listed only under 43-5061.00 and the scheduling tasks (11375, 11370, 11365) are the job; the manager titles that share the words 'industrial production' are a different level. No duty of its own; code lean-certified. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
