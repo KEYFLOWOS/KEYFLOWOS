@@ -10498,7 +10498,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T05:30:36Z",
+  "asOf": "2026-12-29T05:35:42Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -10685,8 +10685,8 @@
    }
   },
   "leases": {
-   "open": 195,
-   "stale": 8,
+   "open": 181,
+   "stale": 23,
    "done": 1250,
    "released": 1,
    "takeovers": 6,
@@ -10699,109 +10699,11 @@
      "expiresUtc": "2026-12-29T07:30:35Z"
     },
     {
-     "unit": "IG013-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
+     "unit": "G034-LEAN-AUTHOR",
+     "worker": "Claude-Gauss",
+     "role": "AUTHOR",
      "token": 1,
-     "expiresUtc": "2026-12-29T05:30:38Z"
-    },
-    {
-     "unit": "IG014-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:30:43Z"
-    },
-    {
-     "unit": "IG015-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:30:49Z"
-    },
-    {
-     "unit": "IG016-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:30:55Z"
-    },
-    {
-     "unit": "IG017-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:33:28Z"
-    },
-    {
-     "unit": "IG018-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:33:35Z"
-    },
-    {
-     "unit": "IG019-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:33:41Z"
-    },
-    {
-     "unit": "IG020-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:33:47Z"
-    },
-    {
-     "unit": "IG021-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:33:53Z"
-    },
-    {
-     "unit": "IG022-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:33:59Z"
-    },
-    {
-     "unit": "IG023-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:34:05Z"
-    },
-    {
-     "unit": "IG024-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:34:11Z"
-    },
-    {
-     "unit": "IG025-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:34:17Z"
-    },
-    {
-     "unit": "IG026-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:34:23Z"
-    },
-    {
-     "unit": "IG027-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:34:42Z"
+     "expiresUtc": "2026-12-29T09:35:42Z"
     },
     {
      "unit": "IG029-INGEST-REVIEW-R1-REDO2",
@@ -12113,6 +12015,111 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:30:32Z"
+    },
+    {
+     "unit": "IG013-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:30:38Z"
+    },
+    {
+     "unit": "IG014-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:30:43Z"
+    },
+    {
+     "unit": "IG015-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:30:49Z"
+    },
+    {
+     "unit": "IG016-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:30:55Z"
+    },
+    {
+     "unit": "IG017-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:33:28Z"
+    },
+    {
+     "unit": "IG018-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:33:35Z"
+    },
+    {
+     "unit": "IG019-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:33:41Z"
+    },
+    {
+     "unit": "IG020-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:33:47Z"
+    },
+    {
+     "unit": "IG021-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:33:53Z"
+    },
+    {
+     "unit": "IG022-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:33:59Z"
+    },
+    {
+     "unit": "IG023-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:34:05Z"
+    },
+    {
+     "unit": "IG024-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:34:11Z"
+    },
+    {
+     "unit": "IG025-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:34:17Z"
+    },
+    {
+     "unit": "IG026-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:34:23Z"
+    },
+    {
+     "unit": "IG027-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:34:42Z"
     }
    ]
   },

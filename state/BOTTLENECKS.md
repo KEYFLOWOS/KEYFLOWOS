@@ -155,7 +155,7 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T05:30:36Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T05:35:42Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
@@ -171,7 +171,7 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | Claude-w3 | claude | active | 1 | 2 | 0 | 9 | 12 |
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 195 open, 8 stale (expired, free to take over), 1250 done, 1 released, 6 takeovers.
+Leases: 181 open, 23 stale (expired, free to take over), 1250 done, 1 released, 6 takeovers.
 - STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:56Z)
 - STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:02Z)
 - STALE IG007-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:29:13Z)
@@ -180,6 +180,21 @@ Leases: 195 open, 8 stale (expired, free to take over), 1250 done, 1 released, 6
 - STALE IG010-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:14Z)
 - STALE IG011-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:20Z)
 - STALE IG012-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:32Z)
+- STALE IG013-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:38Z)
+- STALE IG014-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:43Z)
+- STALE IG015-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:49Z)
+- STALE IG016-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:30:55Z)
+- STALE IG017-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:33:28Z)
+- STALE IG018-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:33:35Z)
+- STALE IG019-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:33:41Z)
+- STALE IG020-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:33:47Z)
+- STALE IG021-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:33:53Z)
+- STALE IG022-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:33:59Z)
+- STALE IG023-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:34:05Z)
+- STALE IG024-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:34:11Z)
+- STALE IG025-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:34:17Z)
+- STALE IG026-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:34:23Z)
+- STALE IG027-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T05:34:42Z)
 Queue depth: 399 units (398 ready, 0 waiting, 1 owner-blocked); 611 global labels still to author; 0 global labels not on the branch; WIP cap 16 (15 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, IG011-INGEST-RECORD, IG052-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.
