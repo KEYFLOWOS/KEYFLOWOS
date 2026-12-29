@@ -890,7 +890,8 @@
   "CL-LEAN-20261229-A861-r1.json",
   "CL-LEAN-20261229-A862-r1.json",
   "CL-LEAN-20261229-A863-r1.json",
-  "CL-LEAN-20261229-A864-r1.json"
+  "CL-LEAN-20261229-A864-r1.json",
+  "CL-LEAN-20261229-A865-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1082,11 +1083,11 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 944,
+  "covered": 946,
   "denominator": 2211,
-  "percent": 42.6956,
+  "percent": 42.7861,
   "onet": 901,
-  "global": 43,
+  "global": 45,
   "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"
  },
  "v1_scopeExclusions": {
@@ -8711,6 +8712,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A865-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -11178,8 +11187,10 @@
   "53-7121.00",
   "PW-DISC-42447e2555f79e30",
   "PW-DISC-4607b4176b5d8679",
+  "PW-DISC-46d7600bd78ff9a0",
   "PW-DISC-472de1493fc9f9ed",
   "PW-DISC-4978726ccd44a4d1",
+  "PW-DISC-5317df9c3b7c9e85",
   "PW-DISC-55874adc561dbc71",
   "PW-DISC-5a8cd4e2daa52e61",
   "PW-DISC-5f61a35301dc8fc6",
