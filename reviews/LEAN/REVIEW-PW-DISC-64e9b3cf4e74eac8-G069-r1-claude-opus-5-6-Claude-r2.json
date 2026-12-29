@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-64e9b3cf4e74eac8-G069r1.json",
+  "sha256": "b3b164cac4224302c2ac491e6bbf8349ec956ecea6fbb7a40a296cbb4c319632"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 13 duty rows and 5 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 15-1242.00, 15-1211.00, 15-1232.00, 43-9021.00, 15-2051.01 and 11-3021.00 (sha256 as certified): 11 of the 13 statuses are the same and the two that differ are the two the dossier names. The selection note accounts for all 18 anchor tasks. The title search is right: only Salesforce Developer and Customer Relationship Specialist come up. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "1305 and L-1296 (partial; missing in the certified 15-1242.00 and 15-1232.00) weighed as the author asked. Partial is right for the reading stated: the system here is the business's own KEYFLOW, Settings > Team sets who may see and change customers, and the Custom Fields page changes the customer form without code. The certified rows are about a client's system, and certified 11-3021.00 row 966 is partial on the same Team page. If the title is ever read as an administrator of another CRM product, these rows must go back to missing; the scope statement says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The product limits stated were confirmed in code: the update body for a field has no type and unknown keys are stripped (custom-field-definition.dto.ts, app-bootstrap.ts whitelist), required shows only a star, the pre-import check reads 100 rows and the column choices are not sent, the Duplicates page reads only importId.",
+   "fix": "None; the follow-up draft states them correctly."
+  },
+  {
+   "severity": "note",
+   "text": "L-11402 says no column can fill a custom field. That is right for the fields defined on the Custom Fields page, but the row leaves out where such a column goes: the import keeps every column it does not recognise as a loose text detail on the contact (apps/server/src/modules/crm/crm-import.service.ts:848-856), and the contact's details show it (apps/web/src/components/contacts/contact-detail-info.tsx:533-541). So the data is not lost, only not in the defined field. Partial stands either way.",
+   "fix": "Add this to the row and to point (3) of FU-ATLAS-CUSTOM-FIELD-SETUP when either is next revised."
+  },
+  {
+   "severity": "note",
+   "text": "Approvals say a merge can be undone from the page just after it is made. The server allows it for 24 hours, but the only button found on the page is in the message shown after the merge, for at most 15 seconds (apps/web/src/app/app/crm/duplicates/page.tsx:128-133). The dossier's wording is correct, only mild.",
+   "fix": "Name the short time if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:35:26Z"
+}

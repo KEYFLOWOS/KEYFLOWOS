@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6e2714cc9e924301-G069r1.json",
+  "sha256": "79f68517fd0bbd864e1744d7e2f4f35648c90f4de56a6537bd25a6b7b630a550"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Same job as the certified 21-1021.00? Judged first, as the author asked. For the reading stated, no: five of the 13 duties (finding and signing up carers, preparing them, the register of homes, keeping up with agencies, community talks) are tasks of 11-9151.00 and not of the anchor, so the title has duties of its own as LC-D69g asks. It is close: O*NET lists Foster Care Worker, Foster Care Social Worker and Adoption Coordinator under the anchor (job_titles.csv:10298, 10297, 10250), and Foster Care Coordinator under no code. The author is right that the queue's stated reason, the phrase Care Coordinator, is a poor one, but its result stands. This is not a condition for recording.",
+   "fix": "None. If the owner prefers the caseworker reading, the label becomes an alias of 21-1021.00."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 13 duty rows and 5 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 21-1021.00 and 11-9151.00 (sha256 as certified): all eight anchor rows and L-1135, L-1128 and L-1127 have the same status, L-18464 differs, and task 1134 is not rated there. The selection note accounts for all 21 tasks of 21-1021.00 and all 16 of 11-9151.00. I repeated the word search (foster, adoptive, respite, social worker, caseworker, home study, safeguarding): nothing found. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-18464 (missing; partial in the certified 11-9151.00 and in Nonprofit programme officer, G054r1) weighed as the author asked. Missing follows LC-D64 (1), since the task names only carrying out and evaluating training; the session's date and the handbook text are named as around it and in L-1128. The two G-batch dossiers now differ on one task.",
+   "fix": "None needed here; settle one reading when either is next revised."
+  },
+  {
+   "severity": "note",
+   "text": "The partial rows hold facts about carers and agencies only, and each says that nothing about a named child is written in KEYFLOW, as the certified anchor does. Who may place a child, approve a home or run such a service is left UNVERIFIED with no law or body named.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T19:35:26Z"
+}
