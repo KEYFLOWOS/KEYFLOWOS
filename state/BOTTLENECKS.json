@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T05:58:24Z",
+  "asOf": "2026-12-29T06:04:51Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -188,341 +188,12 @@
    }
   },
   "leases": {
-   "open": 55,
-   "stale": 147,
-   "done": 1254,
+   "open": 8,
+   "stale": 193,
+   "done": 1255,
    "released": 2,
    "takeovers": 6,
    "openUnits": [
-    {
-     "unit": "G035-LEAN-AUTHOR",
-     "worker": "Claude-Gauss",
-     "role": "AUTHOR",
-     "token": 1,
-     "expiresUtc": "2026-12-29T09:58:24Z"
-    },
-    {
-     "unit": "IG237-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:03:00Z"
-    },
-    {
-     "unit": "IG238-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:54Z"
-    },
-    {
-     "unit": "IG239-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:49Z"
-    },
-    {
-     "unit": "IG240-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:43Z"
-    },
-    {
-     "unit": "IG241-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:37Z"
-    },
-    {
-     "unit": "IG242-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:31Z"
-    },
-    {
-     "unit": "IG243-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:26Z"
-    },
-    {
-     "unit": "IG244-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:20Z"
-    },
-    {
-     "unit": "IG245-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:14Z"
-    },
-    {
-     "unit": "IG246-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:08Z"
-    },
-    {
-     "unit": "IG247-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:02:02Z"
-    },
-    {
-     "unit": "IG248-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:56Z"
-    },
-    {
-     "unit": "IG249-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:50Z"
-    },
-    {
-     "unit": "IG250-INGEST-REVIEW-R2-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:44Z"
-    },
-    {
-     "unit": "IG251-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:38Z"
-    },
-    {
-     "unit": "IG252-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:33Z"
-    },
-    {
-     "unit": "IG253-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:27Z"
-    },
-    {
-     "unit": "IG254-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:21Z"
-    },
-    {
-     "unit": "IG255-INGEST-REVIEW-R2-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:15Z"
-    },
-    {
-     "unit": "IG256-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:09Z"
-    },
-    {
-     "unit": "IG257-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:01:03Z"
-    },
-    {
-     "unit": "IG258-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:57Z"
-    },
-    {
-     "unit": "IG259-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:52Z"
-    },
-    {
-     "unit": "IG260-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:46Z"
-    },
-    {
-     "unit": "IG261-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:40Z"
-    },
-    {
-     "unit": "IG262-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:34Z"
-    },
-    {
-     "unit": "IG263-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:28Z"
-    },
-    {
-     "unit": "IG264-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:22Z"
-    },
-    {
-     "unit": "IG265-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:17Z"
-    },
-    {
-     "unit": "IG266-INGEST-REVIEW-R2-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:11Z"
-    },
-    {
-     "unit": "IG267-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T06:00:05Z"
-    },
-    {
-     "unit": "IG268-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:59Z"
-    },
-    {
-     "unit": "IG269-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:53Z"
-    },
-    {
-     "unit": "IG270-INGEST-REVIEW-R2-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:47Z"
-    },
-    {
-     "unit": "IG272-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:36Z"
-    },
-    {
-     "unit": "IG273-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:30Z"
-    },
-    {
-     "unit": "IG274-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:24Z"
-    },
-    {
-     "unit": "IG275-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:18Z"
-    },
-    {
-     "unit": "IG276-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:12Z"
-    },
-    {
-     "unit": "IG277-INGEST-REVIEW-R2-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:07Z"
-    },
-    {
-     "unit": "IG278-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:59:01Z"
-    },
-    {
-     "unit": "IG279-INGEST-REVIEW-R2-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:58:55Z"
-    },
-    {
-     "unit": "IG280-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:58:49Z"
-    },
-    {
-     "unit": "IG281-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:58:43Z"
-    },
-    {
-     "unit": "IG283-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:58:31Z"
-    },
-    {
-     "unit": "IG284-INGEST-REVIEW-R1-REDO2",
-     "worker": "Claude-r3",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-29T05:58:25Z"
-    },
     {
      "unit": "IG332-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
@@ -1280,6 +951,328 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:44:03Z"
+    },
+    {
+     "unit": "IG237-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:03:00Z"
+    },
+    {
+     "unit": "IG238-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:54Z"
+    },
+    {
+     "unit": "IG239-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:49Z"
+    },
+    {
+     "unit": "IG240-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:43Z"
+    },
+    {
+     "unit": "IG241-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:37Z"
+    },
+    {
+     "unit": "IG242-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:31Z"
+    },
+    {
+     "unit": "IG243-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:26Z"
+    },
+    {
+     "unit": "IG244-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:20Z"
+    },
+    {
+     "unit": "IG245-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:14Z"
+    },
+    {
+     "unit": "IG246-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:08Z"
+    },
+    {
+     "unit": "IG247-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:02:02Z"
+    },
+    {
+     "unit": "IG248-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:56Z"
+    },
+    {
+     "unit": "IG249-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:50Z"
+    },
+    {
+     "unit": "IG250-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:44Z"
+    },
+    {
+     "unit": "IG251-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:38Z"
+    },
+    {
+     "unit": "IG252-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:33Z"
+    },
+    {
+     "unit": "IG253-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:27Z"
+    },
+    {
+     "unit": "IG254-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:21Z"
+    },
+    {
+     "unit": "IG255-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:15Z"
+    },
+    {
+     "unit": "IG256-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:09Z"
+    },
+    {
+     "unit": "IG257-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:01:03Z"
+    },
+    {
+     "unit": "IG258-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:57Z"
+    },
+    {
+     "unit": "IG259-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:52Z"
+    },
+    {
+     "unit": "IG260-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:46Z"
+    },
+    {
+     "unit": "IG261-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:40Z"
+    },
+    {
+     "unit": "IG262-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:34Z"
+    },
+    {
+     "unit": "IG263-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:28Z"
+    },
+    {
+     "unit": "IG264-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:22Z"
+    },
+    {
+     "unit": "IG265-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:17Z"
+    },
+    {
+     "unit": "IG266-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:11Z"
+    },
+    {
+     "unit": "IG267-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T06:00:05Z"
+    },
+    {
+     "unit": "IG268-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:59Z"
+    },
+    {
+     "unit": "IG269-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:53Z"
+    },
+    {
+     "unit": "IG270-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:47Z"
+    },
+    {
+     "unit": "IG272-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:36Z"
+    },
+    {
+     "unit": "IG273-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:30Z"
+    },
+    {
+     "unit": "IG274-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:24Z"
+    },
+    {
+     "unit": "IG275-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:18Z"
+    },
+    {
+     "unit": "IG276-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:12Z"
+    },
+    {
+     "unit": "IG277-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:07Z"
+    },
+    {
+     "unit": "IG278-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:59:01Z"
+    },
+    {
+     "unit": "IG279-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:58:55Z"
+    },
+    {
+     "unit": "IG280-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:58:49Z"
+    },
+    {
+     "unit": "IG281-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:58:43Z"
+    },
+    {
+     "unit": "IG283-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:58:31Z"
+    },
+    {
+     "unit": "IG284-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r3",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:58:25Z"
     },
     {
      "unit": "IG285-INGEST-REVIEW-R2-REDO2",
