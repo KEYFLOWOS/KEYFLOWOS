@@ -8111,7 +8111,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-28T22:58:27Z",
+  "asOf": "2026-12-29T00:06:22Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -8207,7 +8207,7 @@
      "recordsAuthored": 2076,
      "attacks": 134,
      "reviews": 2027,
-     "last7d": 661
+     "last7d": 627
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
@@ -8242,24 +8242,17 @@
      "recordsAuthored": 0,
      "attacks": 8,
      "reviews": 3,
-     "last7d": 3
+     "last7d": 2
     }
    }
   },
   "leases": {
-   "open": 8,
-   "stale": 0,
+   "open": 5,
+   "stale": 4,
    "done": 835,
    "released": 1,
    "takeovers": 2,
    "openUnits": [
-    {
-     "unit": "G003-LEAN-REVIEW-R1",
-     "worker": "Claude-w2",
-     "role": "REVIEW",
-     "token": 1,
-     "expiresUtc": "2026-12-28T23:31:05Z"
-    },
     {
      "unit": "G008-LEAN-RECORD",
      "worker": "Claude-w3",
@@ -8282,6 +8275,29 @@
      "expiresUtc": "2026-12-29T00:29:21Z"
     },
     {
+     "unit": "G107-LEAN-AUTHOR",
+     "worker": "Claude-Gauss",
+     "role": "AUTHOR",
+     "token": 1,
+     "expiresUtc": "2026-12-29T02:06:22Z"
+    },
+    {
+     "unit": "SEQ-CL",
+     "worker": "Claude-w1",
+     "role": "RECORD",
+     "token": 7,
+     "expiresUtc": "2026-12-29T00:29:45Z"
+    }
+   ],
+   "staleUnits": [
+    {
+     "unit": "G003-LEAN-REVIEW-R1",
+     "worker": "Claude-w2",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-28T23:31:05Z"
+    },
+    {
      "unit": "IG003-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-w2",
      "role": "REVIEW",
@@ -8301,16 +8317,8 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-28T23:41:47Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-w1",
-     "role": "RECORD",
-     "token": 7,
-     "expiresUtc": "2026-12-29T00:29:45Z"
     }
-   ],
-   "staleUnits": []
+   ]
   },
   "queue": {
    "units": 461,

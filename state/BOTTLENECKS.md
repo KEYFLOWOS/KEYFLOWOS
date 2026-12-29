@@ -155,20 +155,24 @@ Maps on the branch: AG-GLOBAL-TIER-A-ALIASES-20261213-r1.json, CL-GLOBAL-ALIASES
 
 ## Workforce (LC-D72, any number of Claude workers)
 
-LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-28T22:58:27Z.
+LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py). As of 2026-12-29T00:06:22Z.
 
 | Worker | Kind | Status | Ledgers recorded | Records authored | Attacks | Reviews | Last 7 d |
 |---|---|---|---|---|---|---|---|
 | Antigravity | antigravity | active | 15 | 7 | 0 | 7 | 0 |
 | ChatGPT | chatgpt | active | 14 | 0 | 0 | 0 | 0 |
-| Claude | claude | active | 639 | 2076 | 134 | 2027 | 661 |
+| Claude | claude | active | 639 | 2076 | 134 | 2027 | 627 |
 | Claude-Gauss | claude | active | 0 | 8 | 0 | 4 | 12 |
 | Claude-w1 | claude | active | 2 | 2 | 0 | 0 | 4 |
 | Claude-w2 | claude | active | 3 | 0 | 0 | 2 | 5 |
 | Claude-w3 | claude | active | 1 | 2 | 0 | 6 | 9 |
-| UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 3 |
+| UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
-Leases: 8 open, 0 stale (expired, free to take over), 835 done, 1 released, 2 takeovers.
+Leases: 5 open, 4 stale (expired, free to take over), 835 done, 1 released, 2 takeovers.
+- STALE G003-LEAN-REVIEW-R1 (last holder Claude-w2, expired 2026-12-28T23:31:05Z)
+- STALE IG003-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:19:16Z)
+- STALE IG004-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:30Z)
+- STALE IG005-INGEST-REVIEW-R1-REDO2 (last holder Claude-w2, expired 2026-12-28T23:41:47Z)
 Queue depth: 461 units (461 ready, 0 waiting, 0 owner-blocked); 186 global labels still to author; 0 global labels not on the branch; WIP cap 10 (367 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD, IG006-INGEST-RECORD.
 
 Workforce reading (LC-D72g): stale leases are free work nobody is doing (take them over); a queue whose READY units outnumber active workers x 2 means the constraint is worker supply, not a pipeline stage.
