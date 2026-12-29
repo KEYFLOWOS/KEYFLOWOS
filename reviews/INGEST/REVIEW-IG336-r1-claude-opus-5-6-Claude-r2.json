@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG336-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG336",
+ "record": {
+  "file": "scope/ingest/IG336.json",
+  "sha256": "d9cc6ed7d78de40ad5eba7de7174e1741e2c614aa3a3ff587ad85df5a4b1267d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f7b0bf6789c6a48c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "43-9081.00 opened: 6 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. One other code only (51-5111.00); marking and checking proofs is stated."
+  },
+  {
+   "id": "PW-DISC-f7c14e720464402c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "43-4111.00 opened: 6 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. One other code only (19-4061.00); interviewing tasks are stated."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
