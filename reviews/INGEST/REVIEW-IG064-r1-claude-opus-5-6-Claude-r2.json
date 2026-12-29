@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG064-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG064",
+ "record": {
+  "file": "scope/ingest/IG064.json",
+  "sha256": "b60c5187f70fab4d9a2967b8c3ca6179abba7d20b2b3f55583e31bb158e30858",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1eb289e1ce65c77d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "21-1093.00 opened: 5 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. No task of 21-1093.00 teaches a skill to a goal; related with a dossier is right."
+  },
+  {
+   "id": "PW-DISC-1ec13bb94613ba26",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "27-4014.00 opened: 3 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Sound Effects Technician under 27-4014.00 is the nearest title; performing the sounds is in none of its tasks."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
