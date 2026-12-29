@@ -138,6 +138,6 @@ LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), o
 | UNREGISTERED (pre-LC-D72 history) | - | - | 0 | 0 | 8 | 3 | 2 |
 
 Leases: 214 open, 0 stale (expired, free to take over), 1007 done, 1 released, 6 takeovers.
-Queue depth: 613 units (612 ready, 0 waiting, 1 owner-blocked); 631 global labels still to author; 0 global labels not on the branch; WIP cap 16 (220 open batches). Next: G013-LEAN-RECORD, G004-LEAN-RECORD, G005-LEAN-RECORD, G008-LEAN-RECORD, G010-LEAN-RECORD.
+Queue depth: 613 units (612 ready, 0 waiting, 1 owner-blocked); 631 global labels still to author; 0 global labels not on the branch; WIP cap 16 (220 open batches). Next: G013-LEAN-RECORD, G003-LEAN-RECORD, G004-LEAN-RECORD, G005-LEAN-RECORD, G008-LEAN-RECORD.
 
 Checks: OK

@@ -121,9 +121,9 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG003-INGEST-REVIEW-R1-REDO2"
+    "IG003-INGEST-RECORD"
    ],
    "action": "re-review by a worker other than the author's (LC-D74b); the record stays authored"
   },
@@ -9559,7 +9559,7 @@
    "batch": "G003",
    "status": "independent",
    "unitsNow": [
-    "G003-LEAN-REVIEW-R1"
+    "G003-LEAN-RECORD"
    ],
    "voidReviews": [],
    "voidLeaseHolds": []

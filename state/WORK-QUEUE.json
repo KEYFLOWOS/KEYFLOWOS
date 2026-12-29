@@ -238,8 +238,8 @@
   "doneBatches": 20,
   "byStatusRole": {
    "READY": {
-    "RECORD": 210,
-    "REVIEW": 3,
+    "RECORD": 212,
+    "REVIEW": 1,
     "REPAIR": 7,
     "AUTHOR": 392
    },
@@ -283,6 +283,37 @@
    "queuePosition": 1
   },
   {
+   "id": "G003-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G003",
+   "ids": [
+    "PW-DISC-a1ad39746c00bf20",
+    "PW-DISC-a34b5830cbd48c4b"
+   ],
+   "titles": [
+    "Vehicle sales consultant",
+    "Agricultural supplies salesperson"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G003-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    5,
+    "G003-LEAN-RECORD"
+   ],
+   "queuePosition": 2
+  },
+  {
    "id": "G004-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -311,7 +342,7 @@
     6,
     "G004-LEAN-RECORD"
    ],
-   "queuePosition": 2
+   "queuePosition": 3
   },
   {
    "id": "G005-LEAN-RECORD",
@@ -342,7 +373,7 @@
     7,
     "G005-LEAN-RECORD"
    ],
-   "queuePosition": 3
+   "queuePosition": 4
   },
   {
    "id": "G008-LEAN-RECORD",
@@ -373,7 +404,7 @@
     10,
     "G008-LEAN-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 5
   },
   {
    "id": "G010-LEAN-RECORD",
@@ -404,7 +435,7 @@
     12,
     "G010-LEAN-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 6
   },
   {
    "id": "G014-LEAN-RECORD",
@@ -435,7 +466,7 @@
     13,
     "G014-LEAN-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
   },
   {
    "id": "G015-LEAN-RECORD",
@@ -466,7 +497,7 @@
     14,
     "G015-LEAN-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "G107-LEAN-RECORD",
@@ -496,7 +527,38 @@
     106,
     "G107-LEAN-RECORD"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
+  },
+  {
+   "id": "IG003-INGEST-RECORD",
+   "class": "ingest",
+   "kind": "ingest",
+   "role": "RECORD",
+   "batch": "IG003",
+   "ids": [
+    "PW-DISC-01303d3beb16b992",
+    "PW-DISC-01578391e92ad110"
+   ],
+   "titles": [
+    "Butcher",
+    "Artificial insemination technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "IG003-INGEST-REVIEW-R1"
+   ],
+   "why": "reviewed ALIAS label(s): record them in a globalAliasCovered ledger (mapFile = the record; LC-D69g)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    4,
+    2,
+    "IG003-INGEST-RECORD"
+   ],
+   "queuePosition": 10
   },
   {
    "id": "IG004-INGEST-RECORD",
@@ -525,7 +587,7 @@
     3,
     "IG004-INGEST-RECORD"
    ],
-   "queuePosition": 9
+   "queuePosition": 11
   },
   {
    "id": "IG006-INGEST-RECORD",
@@ -556,7 +618,7 @@
     5,
     "IG006-INGEST-RECORD"
    ],
-   "queuePosition": 10
+   "queuePosition": 12
   },
   {
    "id": "IG007-INGEST-RECORD",
@@ -585,7 +647,7 @@
     6,
     "IG007-INGEST-RECORD"
    ],
-   "queuePosition": 11
+   "queuePosition": 13
   },
   {
    "id": "IG008-INGEST-RECORD",
@@ -616,7 +678,7 @@
     7,
     "IG008-INGEST-RECORD"
    ],
-   "queuePosition": 12
+   "queuePosition": 14
   },
   {
    "id": "IG009-INGEST-RECORD",
@@ -645,7 +707,7 @@
     8,
     "IG009-INGEST-RECORD"
    ],
-   "queuePosition": 13
+   "queuePosition": 15
   },
   {
    "id": "IG010-INGEST-RECORD",
@@ -674,7 +736,7 @@
     9,
     "IG010-INGEST-RECORD"
    ],
-   "queuePosition": 14
+   "queuePosition": 16
   },
   {
    "id": "IG011-INGEST-RECORD",
@@ -703,7 +765,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 15
+   "queuePosition": 17
   },
   {
    "id": "IG012-INGEST-RECORD",
@@ -732,7 +794,7 @@
     11,
     "IG012-INGEST-RECORD"
    ],
-   "queuePosition": 16
+   "queuePosition": 18
   },
   {
    "id": "IG013-INGEST-RECORD",
@@ -761,7 +823,7 @@
     12,
     "IG013-INGEST-RECORD"
    ],
-   "queuePosition": 17
+   "queuePosition": 19
   },
   {
    "id": "IG017-INGEST-RECORD",
@@ -790,7 +852,7 @@
     16,
     "IG017-INGEST-RECORD"
    ],
-   "queuePosition": 18
+   "queuePosition": 20
   },
   {
    "id": "IG018-INGEST-RECORD",
@@ -819,7 +881,7 @@
     17,
     "IG018-INGEST-RECORD"
    ],
-   "queuePosition": 19
+   "queuePosition": 21
   },
   {
    "id": "IG020-INGEST-RECORD",
@@ -848,7 +910,7 @@
     19,
     "IG020-INGEST-RECORD"
    ],
-   "queuePosition": 20
+   "queuePosition": 22
   },
   {
    "id": "IG021-INGEST-RECORD",
@@ -877,7 +939,7 @@
     20,
     "IG021-INGEST-RECORD"
    ],
-   "queuePosition": 21
+   "queuePosition": 23
   },
   {
    "id": "IG026-INGEST-RECORD",
@@ -906,7 +968,7 @@
     25,
     "IG026-INGEST-RECORD"
    ],
-   "queuePosition": 22
+   "queuePosition": 24
   },
   {
    "id": "IG027-INGEST-RECORD",
@@ -935,7 +997,7 @@
     26,
     "IG027-INGEST-RECORD"
    ],
-   "queuePosition": 23
+   "queuePosition": 25
   },
   {
    "id": "IG030-INGEST-RECORD",
@@ -964,7 +1026,7 @@
     29,
     "IG030-INGEST-RECORD"
    ],
-   "queuePosition": 24
+   "queuePosition": 26
   },
   {
    "id": "IG033-INGEST-RECORD",
@@ -993,7 +1055,7 @@
     32,
     "IG033-INGEST-RECORD"
    ],
-   "queuePosition": 25
+   "queuePosition": 27
   },
   {
    "id": "IG034-INGEST-RECORD",
@@ -1024,7 +1086,7 @@
     33,
     "IG034-INGEST-RECORD"
    ],
-   "queuePosition": 26
+   "queuePosition": 28
   },
   {
    "id": "IG035-INGEST-RECORD",
@@ -1053,7 +1115,7 @@
     34,
     "IG035-INGEST-RECORD"
    ],
-   "queuePosition": 27
+   "queuePosition": 29
   },
   {
    "id": "IG036-INGEST-RECORD",
@@ -1082,7 +1144,7 @@
     35,
     "IG036-INGEST-RECORD"
    ],
-   "queuePosition": 28
+   "queuePosition": 30
   },
   {
    "id": "IG037-INGEST-RECORD",
@@ -1111,7 +1173,7 @@
     36,
     "IG037-INGEST-RECORD"
    ],
-   "queuePosition": 29
+   "queuePosition": 31
   },
   {
    "id": "IG038-INGEST-RECORD",
@@ -1140,7 +1202,7 @@
     37,
     "IG038-INGEST-RECORD"
    ],
-   "queuePosition": 30
+   "queuePosition": 32
   },
   {
    "id": "IG039-INGEST-RECORD",
@@ -1171,7 +1233,7 @@
     38,
     "IG039-INGEST-RECORD"
    ],
-   "queuePosition": 31
+   "queuePosition": 33
   },
   {
    "id": "IG040-INGEST-RECORD",
@@ -1202,7 +1264,7 @@
     39,
     "IG040-INGEST-RECORD"
    ],
-   "queuePosition": 32
+   "queuePosition": 34
   },
   {
    "id": "IG044-INGEST-RECORD",
@@ -1231,7 +1293,7 @@
     43,
     "IG044-INGEST-RECORD"
    ],
-   "queuePosition": 33
+   "queuePosition": 35
   },
   {
    "id": "IG047-INGEST-RECORD",
@@ -1262,7 +1324,7 @@
     46,
     "IG047-INGEST-RECORD"
    ],
-   "queuePosition": 34
+   "queuePosition": 36
   },
   {
    "id": "IG048-INGEST-RECORD",
@@ -1291,7 +1353,7 @@
     47,
     "IG048-INGEST-RECORD"
    ],
-   "queuePosition": 35
+   "queuePosition": 37
   },
   {
    "id": "IG049-INGEST-RECORD",
@@ -1320,7 +1382,7 @@
     48,
     "IG049-INGEST-RECORD"
    ],
-   "queuePosition": 36
+   "queuePosition": 38
   },
   {
    "id": "IG051-INGEST-RECORD",
@@ -1349,7 +1411,7 @@
     50,
     "IG051-INGEST-RECORD"
    ],
-   "queuePosition": 37
+   "queuePosition": 39
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -1378,7 +1440,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 38
+   "queuePosition": 40
   },
   {
    "id": "IG053-INGEST-RECORD",
@@ -1407,7 +1469,7 @@
     52,
     "IG053-INGEST-RECORD"
    ],
-   "queuePosition": 39
+   "queuePosition": 41
   },
   {
    "id": "IG054-INGEST-RECORD",
@@ -1436,7 +1498,7 @@
     53,
     "IG054-INGEST-RECORD"
    ],
-   "queuePosition": 40
+   "queuePosition": 42
   },
   {
    "id": "IG056-INGEST-RECORD",
@@ -1465,7 +1527,7 @@
     55,
     "IG056-INGEST-RECORD"
    ],
-   "queuePosition": 41
+   "queuePosition": 43
   },
   {
    "id": "IG057-INGEST-RECORD",
@@ -1494,7 +1556,7 @@
     56,
     "IG057-INGEST-RECORD"
    ],
-   "queuePosition": 42
+   "queuePosition": 44
   },
   {
    "id": "IG059-INGEST-RECORD",
@@ -1523,7 +1585,7 @@
     58,
     "IG059-INGEST-RECORD"
    ],
-   "queuePosition": 43
+   "queuePosition": 45
   },
   {
    "id": "IG060-INGEST-RECORD",
@@ -1552,7 +1614,7 @@
     59,
     "IG060-INGEST-RECORD"
    ],
-   "queuePosition": 44
+   "queuePosition": 46
   },
   {
    "id": "IG066-INGEST-RECORD",
@@ -1583,7 +1645,7 @@
     65,
     "IG066-INGEST-RECORD"
    ],
-   "queuePosition": 45
+   "queuePosition": 47
   },
   {
    "id": "IG067-INGEST-RECORD",
@@ -1612,7 +1674,7 @@
     66,
     "IG067-INGEST-RECORD"
    ],
-   "queuePosition": 46
+   "queuePosition": 48
   },
   {
    "id": "IG068-INGEST-RECORD",
@@ -1641,7 +1703,7 @@
     67,
     "IG068-INGEST-RECORD"
    ],
-   "queuePosition": 47
+   "queuePosition": 49
   },
   {
    "id": "IG072-INGEST-RECORD",
@@ -1670,7 +1732,7 @@
     71,
     "IG072-INGEST-RECORD"
    ],
-   "queuePosition": 48
+   "queuePosition": 50
   },
   {
    "id": "IG073-INGEST-RECORD",
@@ -1699,7 +1761,7 @@
     72,
     "IG073-INGEST-RECORD"
    ],
-   "queuePosition": 49
+   "queuePosition": 51
   },
   {
    "id": "IG075-INGEST-RECORD",
@@ -1728,7 +1790,7 @@
     74,
     "IG075-INGEST-RECORD"
    ],
-   "queuePosition": 50
+   "queuePosition": 52
   },
   {
    "id": "IG077-INGEST-RECORD",
@@ -1757,7 +1819,7 @@
     76,
     "IG077-INGEST-RECORD"
    ],
-   "queuePosition": 51
+   "queuePosition": 53
   },
   {
    "id": "IG078-INGEST-RECORD",
@@ -1786,7 +1848,7 @@
     77,
     "IG078-INGEST-RECORD"
    ],
-   "queuePosition": 52
+   "queuePosition": 54
   },
   {
    "id": "IG079-INGEST-RECORD",
@@ -1815,7 +1877,7 @@
     78,
     "IG079-INGEST-RECORD"
    ],
-   "queuePosition": 53
+   "queuePosition": 55
   },
   {
    "id": "IG081-INGEST-RECORD",
@@ -1844,7 +1906,7 @@
     80,
     "IG081-INGEST-RECORD"
    ],
-   "queuePosition": 54
+   "queuePosition": 56
   },
   {
    "id": "IG082-INGEST-RECORD",
@@ -1873,7 +1935,7 @@
     81,
     "IG082-INGEST-RECORD"
    ],
-   "queuePosition": 55
+   "queuePosition": 57
   },
   {
    "id": "IG083-INGEST-RECORD",
@@ -1902,7 +1964,7 @@
     82,
     "IG083-INGEST-RECORD"
    ],
-   "queuePosition": 56
+   "queuePosition": 58
   },
   {
    "id": "IG085-INGEST-RECORD",
@@ -1931,7 +1993,7 @@
     84,
     "IG085-INGEST-RECORD"
    ],
-   "queuePosition": 57
+   "queuePosition": 59
   },
   {
    "id": "IG086-INGEST-RECORD",
@@ -1960,7 +2022,7 @@
     85,
     "IG086-INGEST-RECORD"
    ],
-   "queuePosition": 58
+   "queuePosition": 60
   },
   {
    "id": "IG087-INGEST-RECORD",
@@ -1989,7 +2051,7 @@
     86,
     "IG087-INGEST-RECORD"
    ],
-   "queuePosition": 59
+   "queuePosition": 61
   },
   {
    "id": "IG088-INGEST-RECORD",
@@ -2018,7 +2080,7 @@
     87,
     "IG088-INGEST-RECORD"
    ],
-   "queuePosition": 60
+   "queuePosition": 62
   },
   {
    "id": "IG089-INGEST-RECORD",
@@ -2047,7 +2109,7 @@
     88,
     "IG089-INGEST-RECORD"
    ],
-   "queuePosition": 61
+   "queuePosition": 63
   },
   {
    "id": "IG090-INGEST-RECORD",
@@ -2076,7 +2138,7 @@
     89,
     "IG090-INGEST-RECORD"
    ],
-   "queuePosition": 62
+   "queuePosition": 64
   },
   {
    "id": "IG091-INGEST-RECORD",
@@ -2105,7 +2167,7 @@
     90,
     "IG091-INGEST-RECORD"
    ],
-   "queuePosition": 63
+   "queuePosition": 65
   },
   {
    "id": "IG092-INGEST-RECORD",
@@ -2136,7 +2198,7 @@
     91,
     "IG092-INGEST-RECORD"
    ],
-   "queuePosition": 64
+   "queuePosition": 66
   },
   {
    "id": "IG094-INGEST-RECORD",
@@ -2165,7 +2227,7 @@
     93,
     "IG094-INGEST-RECORD"
    ],
-   "queuePosition": 65
+   "queuePosition": 67
   },
   {
    "id": "IG097-INGEST-RECORD",
@@ -2196,7 +2258,7 @@
     96,
     "IG097-INGEST-RECORD"
    ],
-   "queuePosition": 66
+   "queuePosition": 68
   },
   {
    "id": "IG098-INGEST-RECORD",
@@ -2225,7 +2287,7 @@
     97,
     "IG098-INGEST-RECORD"
    ],
-   "queuePosition": 67
+   "queuePosition": 69
   },
   {
    "id": "IG099-INGEST-RECORD",
@@ -2254,7 +2316,7 @@
     98,
     "IG099-INGEST-RECORD"
    ],
-   "queuePosition": 68
+   "queuePosition": 70
   },
   {
    "id": "IG100-INGEST-RECORD",
@@ -2283,7 +2345,7 @@
     99,
     "IG100-INGEST-RECORD"
    ],
-   "queuePosition": 69
+   "queuePosition": 71
   },
   {
    "id": "IG101-INGEST-RECORD",
@@ -2312,7 +2374,7 @@
     100,
     "IG101-INGEST-RECORD"
    ],
-   "queuePosition": 70
+   "queuePosition": 72
   },
   {
    "id": "IG102-INGEST-RECORD",
@@ -2341,7 +2403,7 @@
     101,
     "IG102-INGEST-RECORD"
    ],
-   "queuePosition": 71
+   "queuePosition": 73
   },
   {
    "id": "IG104-INGEST-RECORD",
@@ -2370,7 +2432,7 @@
     103,
     "IG104-INGEST-RECORD"
    ],
-   "queuePosition": 72
+   "queuePosition": 74
   },
   {
    "id": "IG105-INGEST-RECORD",
@@ -2399,7 +2461,7 @@
     104,
     "IG105-INGEST-RECORD"
    ],
-   "queuePosition": 73
+   "queuePosition": 75
   },
   {
    "id": "IG106-INGEST-RECORD",
@@ -2430,7 +2492,7 @@
     105,
     "IG106-INGEST-RECORD"
    ],
-   "queuePosition": 74
+   "queuePosition": 76
   },
   {
    "id": "IG108-INGEST-RECORD",
@@ -2459,7 +2521,7 @@
     107,
     "IG108-INGEST-RECORD"
    ],
-   "queuePosition": 75
+   "queuePosition": 77
   },
   {
    "id": "IG109-INGEST-RECORD",
@@ -2488,7 +2550,7 @@
     108,
     "IG109-INGEST-RECORD"
    ],
-   "queuePosition": 76
+   "queuePosition": 78
   },
   {
    "id": "IG110-INGEST-RECORD",
@@ -2517,7 +2579,7 @@
     109,
     "IG110-INGEST-RECORD"
    ],
-   "queuePosition": 77
+   "queuePosition": 79
   },
   {
    "id": "IG111-INGEST-RECORD",
@@ -2546,7 +2608,7 @@
     110,
     "IG111-INGEST-RECORD"
    ],
-   "queuePosition": 78
+   "queuePosition": 80
   },
   {
    "id": "IG112-INGEST-RECORD",
@@ -2575,7 +2637,7 @@
     111,
     "IG112-INGEST-RECORD"
    ],
-   "queuePosition": 79
+   "queuePosition": 81
   },
   {
    "id": "IG116-INGEST-RECORD",
@@ -2604,7 +2666,7 @@
     115,
     "IG116-INGEST-RECORD"
    ],
-   "queuePosition": 80
+   "queuePosition": 82
   },
   {
    "id": "IG117-INGEST-RECORD",
@@ -2633,7 +2695,7 @@
     116,
     "IG117-INGEST-RECORD"
    ],
-   "queuePosition": 81
+   "queuePosition": 83
   },
   {
    "id": "IG118-INGEST-RECORD",
@@ -2664,7 +2726,7 @@
     117,
     "IG118-INGEST-RECORD"
    ],
-   "queuePosition": 82
+   "queuePosition": 84
   },
   {
    "id": "IG119-INGEST-RECORD",
@@ -2693,7 +2755,7 @@
     118,
     "IG119-INGEST-RECORD"
    ],
-   "queuePosition": 83
+   "queuePosition": 85
   },
   {
    "id": "IG120-INGEST-RECORD",
@@ -2722,7 +2784,7 @@
     119,
     "IG120-INGEST-RECORD"
    ],
-   "queuePosition": 84
+   "queuePosition": 86
   },
   {
    "id": "IG122-INGEST-RECORD",
@@ -2753,7 +2815,7 @@
     121,
     "IG122-INGEST-RECORD"
    ],
-   "queuePosition": 85
+   "queuePosition": 87
   },
   {
    "id": "IG123-INGEST-RECORD",
@@ -2784,7 +2846,7 @@
     122,
     "IG123-INGEST-RECORD"
    ],
-   "queuePosition": 86
+   "queuePosition": 88
   },
   {
    "id": "IG125-INGEST-RECORD",
@@ -2813,7 +2875,7 @@
     124,
     "IG125-INGEST-RECORD"
    ],
-   "queuePosition": 87
+   "queuePosition": 89
   },
   {
    "id": "IG126-INGEST-RECORD",
@@ -2842,7 +2904,7 @@
     125,
     "IG126-INGEST-RECORD"
    ],
-   "queuePosition": 88
+   "queuePosition": 90
   },
   {
    "id": "IG127-INGEST-RECORD",
@@ -2871,7 +2933,7 @@
     126,
     "IG127-INGEST-RECORD"
    ],
-   "queuePosition": 89
+   "queuePosition": 91
   },
   {
    "id": "IG133-INGEST-RECORD",
@@ -2900,7 +2962,7 @@
     132,
     "IG133-INGEST-RECORD"
    ],
-   "queuePosition": 90
+   "queuePosition": 92
   },
   {
    "id": "IG136-INGEST-RECORD",
@@ -2929,7 +2991,7 @@
     135,
     "IG136-INGEST-RECORD"
    ],
-   "queuePosition": 91
+   "queuePosition": 93
   },
   {
    "id": "IG137-INGEST-RECORD",
@@ -2958,7 +3020,7 @@
     136,
     "IG137-INGEST-RECORD"
    ],
-   "queuePosition": 92
+   "queuePosition": 94
   },
   {
    "id": "IG140-INGEST-RECORD",
@@ -2987,7 +3049,7 @@
     139,
     "IG140-INGEST-RECORD"
    ],
-   "queuePosition": 93
+   "queuePosition": 95
   },
   {
    "id": "IG142-INGEST-RECORD",
@@ -3018,7 +3080,7 @@
     141,
     "IG142-INGEST-RECORD"
    ],
-   "queuePosition": 94
+   "queuePosition": 96
   },
   {
    "id": "IG145-INGEST-RECORD",
@@ -3047,7 +3109,7 @@
     144,
     "IG145-INGEST-RECORD"
    ],
-   "queuePosition": 95
+   "queuePosition": 97
   },
   {
    "id": "IG147-INGEST-RECORD",
@@ -3076,7 +3138,7 @@
     146,
     "IG147-INGEST-RECORD"
    ],
-   "queuePosition": 96
+   "queuePosition": 98
   },
   {
    "id": "IG148-INGEST-RECORD",
@@ -3105,7 +3167,7 @@
     147,
     "IG148-INGEST-RECORD"
    ],
-   "queuePosition": 97
+   "queuePosition": 99
   },
   {
    "id": "IG149-INGEST-RECORD",
@@ -3134,7 +3196,7 @@
     148,
     "IG149-INGEST-RECORD"
    ],
-   "queuePosition": 98
+   "queuePosition": 100
   },
   {
    "id": "IG150-INGEST-RECORD",
@@ -3165,7 +3227,7 @@
     149,
     "IG150-INGEST-RECORD"
    ],
-   "queuePosition": 99
+   "queuePosition": 101
   },
   {
    "id": "IG151-INGEST-RECORD",
@@ -3196,7 +3258,7 @@
     150,
     "IG151-INGEST-RECORD"
    ],
-   "queuePosition": 100
+   "queuePosition": 102
   },
   {
    "id": "IG153-INGEST-RECORD",
@@ -3227,7 +3289,7 @@
     152,
     "IG153-INGEST-RECORD"
    ],
-   "queuePosition": 101
+   "queuePosition": 103
   },
   {
    "id": "IG157-INGEST-RECORD",
@@ -3258,7 +3320,7 @@
     156,
     "IG157-INGEST-RECORD"
    ],
-   "queuePosition": 102
+   "queuePosition": 104
   },
   {
    "id": "IG158-INGEST-RECORD",
@@ -3289,7 +3351,7 @@
     157,
     "IG158-INGEST-RECORD"
    ],
-   "queuePosition": 103
+   "queuePosition": 105
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -3320,7 +3382,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 104
+   "queuePosition": 106
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -3351,7 +3413,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 105
+   "queuePosition": 107
   },
   {
    "id": "IG163-INGEST-RECORD",
@@ -3380,7 +3442,7 @@
     162,
     "IG163-INGEST-RECORD"
    ],
-   "queuePosition": 106
+   "queuePosition": 108
   },
   {
    "id": "IG165-INGEST-RECORD",
@@ -3409,7 +3471,7 @@
     164,
     "IG165-INGEST-RECORD"
    ],
-   "queuePosition": 107
+   "queuePosition": 109
   },
   {
    "id": "IG166-INGEST-RECORD",
@@ -3438,7 +3500,7 @@
     165,
     "IG166-INGEST-RECORD"
    ],
-   "queuePosition": 108
+   "queuePosition": 110
   },
   {
    "id": "IG168-INGEST-RECORD",
@@ -3467,7 +3529,7 @@
     167,
     "IG168-INGEST-RECORD"
    ],
-   "queuePosition": 109
+   "queuePosition": 111
   },
   {
    "id": "IG169-INGEST-RECORD",
@@ -3496,7 +3558,7 @@
     168,
     "IG169-INGEST-RECORD"
    ],
-   "queuePosition": 110
+   "queuePosition": 112
   },
   {
    "id": "IG170-INGEST-RECORD",
@@ -3525,7 +3587,7 @@
     169,
     "IG170-INGEST-RECORD"
    ],
-   "queuePosition": 111
+   "queuePosition": 113
   },
   {
    "id": "IG171-INGEST-RECORD",
@@ -3554,7 +3616,7 @@
     170,
     "IG171-INGEST-RECORD"
    ],
-   "queuePosition": 112
+   "queuePosition": 114
   },
   {
    "id": "IG172-INGEST-RECORD",
@@ -3583,7 +3645,7 @@
     171,
     "IG172-INGEST-RECORD"
    ],
-   "queuePosition": 113
+   "queuePosition": 115
   },
   {
    "id": "IG174-INGEST-RECORD",
@@ -3612,7 +3674,7 @@
     173,
     "IG174-INGEST-RECORD"
    ],
-   "queuePosition": 114
+   "queuePosition": 116
   },
   {
    "id": "IG175-INGEST-RECORD",
@@ -3641,7 +3703,7 @@
     174,
     "IG175-INGEST-RECORD"
    ],
-   "queuePosition": 115
+   "queuePosition": 117
   },
   {
    "id": "IG176-INGEST-RECORD",
@@ -3670,7 +3732,7 @@
     175,
     "IG176-INGEST-RECORD"
    ],
-   "queuePosition": 116
+   "queuePosition": 118
   },
   {
    "id": "IG177-INGEST-RECORD",
@@ -3699,7 +3761,7 @@
     176,
     "IG177-INGEST-RECORD"
    ],
-   "queuePosition": 117
+   "queuePosition": 119
   },
   {
    "id": "IG179-INGEST-RECORD",
@@ -3728,7 +3790,7 @@
     178,
     "IG179-INGEST-RECORD"
    ],
-   "queuePosition": 118
+   "queuePosition": 120
   },
   {
    "id": "IG180-INGEST-RECORD",
@@ -3757,7 +3819,7 @@
     179,
     "IG180-INGEST-RECORD"
    ],
-   "queuePosition": 119
+   "queuePosition": 121
   },
   {
    "id": "IG181-INGEST-RECORD",
@@ -3788,7 +3850,7 @@
     180,
     "IG181-INGEST-RECORD"
    ],
-   "queuePosition": 120
+   "queuePosition": 122
   },
   {
    "id": "IG184-INGEST-RECORD",
@@ -3819,7 +3881,7 @@
     183,
     "IG184-INGEST-RECORD"
    ],
-   "queuePosition": 121
+   "queuePosition": 123
   },
   {
    "id": "IG185-INGEST-RECORD",
@@ -3848,7 +3910,7 @@
     184,
     "IG185-INGEST-RECORD"
    ],
-   "queuePosition": 122
+   "queuePosition": 124
   },
   {
    "id": "IG186-INGEST-RECORD",
@@ -3879,7 +3941,7 @@
     185,
     "IG186-INGEST-RECORD"
    ],
-   "queuePosition": 123
+   "queuePosition": 125
   },
   {
    "id": "IG190-INGEST-RECORD",
@@ -3908,7 +3970,7 @@
     189,
     "IG190-INGEST-RECORD"
    ],
-   "queuePosition": 124
+   "queuePosition": 126
   },
   {
    "id": "IG192-INGEST-RECORD",
@@ -3939,7 +4001,7 @@
     191,
     "IG192-INGEST-RECORD"
    ],
-   "queuePosition": 125
+   "queuePosition": 127
   },
   {
    "id": "IG195-INGEST-RECORD",
@@ -3968,7 +4030,7 @@
     194,
     "IG195-INGEST-RECORD"
    ],
-   "queuePosition": 126
+   "queuePosition": 128
   },
   {
    "id": "IG199-INGEST-RECORD",
@@ -3997,7 +4059,7 @@
     198,
     "IG199-INGEST-RECORD"
    ],
-   "queuePosition": 127
+   "queuePosition": 129
   },
   {
    "id": "IG200-INGEST-RECORD",
@@ -4026,7 +4088,7 @@
     199,
     "IG200-INGEST-RECORD"
    ],
-   "queuePosition": 128
+   "queuePosition": 130
   },
   {
    "id": "IG203-INGEST-RECORD",
@@ -4055,7 +4117,7 @@
     202,
     "IG203-INGEST-RECORD"
    ],
-   "queuePosition": 129
+   "queuePosition": 131
   },
   {
    "id": "IG204-INGEST-RECORD",
@@ -4084,7 +4146,7 @@
     203,
     "IG204-INGEST-RECORD"
    ],
-   "queuePosition": 130
+   "queuePosition": 132
   },
   {
    "id": "IG205-INGEST-RECORD",
@@ -4115,7 +4177,7 @@
     204,
     "IG205-INGEST-RECORD"
    ],
-   "queuePosition": 131
+   "queuePosition": 133
   },
   {
    "id": "IG210-INGEST-RECORD",
@@ -4144,7 +4206,7 @@
     209,
     "IG210-INGEST-RECORD"
    ],
-   "queuePosition": 132
+   "queuePosition": 134
   },
   {
    "id": "IG212-INGEST-RECORD",
@@ -4173,7 +4235,7 @@
     211,
     "IG212-INGEST-RECORD"
    ],
-   "queuePosition": 133
+   "queuePosition": 135
   },
   {
    "id": "IG213-INGEST-RECORD",
@@ -4202,7 +4264,7 @@
     212,
     "IG213-INGEST-RECORD"
    ],
-   "queuePosition": 134
+   "queuePosition": 136
   },
   {
    "id": "IG221-INGEST-RECORD",
@@ -4231,7 +4293,7 @@
     220,
     "IG221-INGEST-RECORD"
    ],
-   "queuePosition": 135
+   "queuePosition": 137
   },
   {
    "id": "IG222-INGEST-RECORD",
@@ -4262,7 +4324,7 @@
     221,
     "IG222-INGEST-RECORD"
    ],
-   "queuePosition": 136
+   "queuePosition": 138
   },
   {
    "id": "IG223-INGEST-RECORD",
@@ -4291,7 +4353,7 @@
     222,
     "IG223-INGEST-RECORD"
    ],
-   "queuePosition": 137
+   "queuePosition": 139
   },
   {
    "id": "IG224-INGEST-RECORD",
@@ -4320,7 +4382,7 @@
     223,
     "IG224-INGEST-RECORD"
    ],
-   "queuePosition": 138
+   "queuePosition": 140
   },
   {
    "id": "IG228-INGEST-RECORD",
@@ -4351,7 +4413,7 @@
     227,
     "IG228-INGEST-RECORD"
    ],
-   "queuePosition": 139
+   "queuePosition": 141
   },
   {
    "id": "IG231-INGEST-RECORD",
@@ -4382,7 +4444,7 @@
     230,
     "IG231-INGEST-RECORD"
    ],
-   "queuePosition": 140
+   "queuePosition": 142
   },
   {
    "id": "IG232-INGEST-RECORD",
@@ -4411,7 +4473,7 @@
     231,
     "IG232-INGEST-RECORD"
    ],
-   "queuePosition": 141
+   "queuePosition": 143
   },
   {
    "id": "IG234-INGEST-RECORD",
@@ -4442,7 +4504,7 @@
     233,
     "IG234-INGEST-RECORD"
    ],
-   "queuePosition": 142
+   "queuePosition": 144
   },
   {
    "id": "IG235-INGEST-RECORD",
@@ -4473,7 +4535,7 @@
     234,
     "IG235-INGEST-RECORD"
    ],
-   "queuePosition": 143
+   "queuePosition": 145
   },
   {
    "id": "IG237-INGEST-RECORD",
@@ -4502,7 +4564,7 @@
     236,
     "IG237-INGEST-RECORD"
    ],
-   "queuePosition": 144
+   "queuePosition": 146
   },
   {
    "id": "IG238-INGEST-RECORD",
@@ -4531,7 +4593,7 @@
     237,
     "IG238-INGEST-RECORD"
    ],
-   "queuePosition": 145
+   "queuePosition": 147
   },
   {
    "id": "IG240-INGEST-RECORD",
@@ -4560,7 +4622,7 @@
     239,
     "IG240-INGEST-RECORD"
    ],
-   "queuePosition": 146
+   "queuePosition": 148
   },
   {
    "id": "IG241-INGEST-RECORD",
@@ -4591,7 +4653,7 @@
     240,
     "IG241-INGEST-RECORD"
    ],
-   "queuePosition": 147
+   "queuePosition": 149
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -4620,7 +4682,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 148
+   "queuePosition": 150
   },
   {
    "id": "IG245-INGEST-RECORD",
@@ -4649,7 +4711,7 @@
     244,
     "IG245-INGEST-RECORD"
    ],
-   "queuePosition": 149
+   "queuePosition": 151
   },
   {
    "id": "IG246-INGEST-RECORD",
@@ -4678,7 +4740,7 @@
     245,
     "IG246-INGEST-RECORD"
    ],
-   "queuePosition": 150
+   "queuePosition": 152
   },
   {
    "id": "IG247-INGEST-RECORD",
@@ -4707,7 +4769,7 @@
     246,
     "IG247-INGEST-RECORD"
    ],
-   "queuePosition": 151
+   "queuePosition": 153
   },
   {
    "id": "IG249-INGEST-RECORD",
@@ -4736,7 +4798,7 @@
     248,
     "IG249-INGEST-RECORD"
    ],
-   "queuePosition": 152
+   "queuePosition": 154
   },
   {
    "id": "IG250-INGEST-RECORD",
@@ -4767,7 +4829,7 @@
     249,
     "IG250-INGEST-RECORD"
    ],
-   "queuePosition": 153
+   "queuePosition": 155
   },
   {
    "id": "IG255-INGEST-RECORD",
@@ -4796,7 +4858,7 @@
     254,
     "IG255-INGEST-RECORD"
    ],
-   "queuePosition": 154
+   "queuePosition": 156
   },
   {
    "id": "IG256-INGEST-RECORD",
@@ -4827,7 +4889,7 @@
     255,
     "IG256-INGEST-RECORD"
    ],
-   "queuePosition": 155
+   "queuePosition": 157
   },
   {
    "id": "IG258-INGEST-RECORD",
@@ -4856,7 +4918,7 @@
     257,
     "IG258-INGEST-RECORD"
    ],
-   "queuePosition": 156
+   "queuePosition": 158
   },
   {
    "id": "IG259-INGEST-RECORD",
@@ -4885,7 +4947,7 @@
     258,
     "IG259-INGEST-RECORD"
    ],
-   "queuePosition": 157
+   "queuePosition": 159
   },
   {
    "id": "IG262-INGEST-RECORD",
@@ -4914,7 +4976,7 @@
     261,
     "IG262-INGEST-RECORD"
    ],
-   "queuePosition": 158
+   "queuePosition": 160
   },
   {
    "id": "IG263-INGEST-RECORD",
@@ -4943,7 +5005,7 @@
     262,
     "IG263-INGEST-RECORD"
    ],
-   "queuePosition": 159
+   "queuePosition": 161
   },
   {
    "id": "IG264-INGEST-RECORD",
@@ -4972,7 +5034,7 @@
     263,
     "IG264-INGEST-RECORD"
    ],
-   "queuePosition": 160
+   "queuePosition": 162
   },
   {
    "id": "IG265-INGEST-RECORD",
@@ -5001,7 +5063,7 @@
     264,
     "IG265-INGEST-RECORD"
    ],
-   "queuePosition": 161
+   "queuePosition": 163
   },
   {
    "id": "IG266-INGEST-RECORD",
@@ -5032,7 +5094,7 @@
     265,
     "IG266-INGEST-RECORD"
    ],
-   "queuePosition": 162
+   "queuePosition": 164
   },
   {
    "id": "IG267-INGEST-RECORD",
@@ -5061,7 +5123,7 @@
     266,
     "IG267-INGEST-RECORD"
    ],
-   "queuePosition": 163
+   "queuePosition": 165
   },
   {
    "id": "IG269-INGEST-RECORD",
@@ -5090,7 +5152,7 @@
     268,
     "IG269-INGEST-RECORD"
    ],
-   "queuePosition": 164
+   "queuePosition": 166
   },
   {
    "id": "IG272-INGEST-RECORD",
@@ -5119,7 +5181,7 @@
     271,
     "IG272-INGEST-RECORD"
    ],
-   "queuePosition": 165
+   "queuePosition": 167
   },
   {
    "id": "IG277-INGEST-RECORD",
@@ -5148,7 +5210,7 @@
     276,
     "IG277-INGEST-RECORD"
    ],
-   "queuePosition": 166
+   "queuePosition": 168
   },
   {
    "id": "IG279-INGEST-RECORD",
@@ -5177,7 +5239,7 @@
     278,
     "IG279-INGEST-RECORD"
    ],
-   "queuePosition": 167
+   "queuePosition": 169
   },
   {
    "id": "IG280-INGEST-RECORD",
@@ -5206,7 +5268,7 @@
     279,
     "IG280-INGEST-RECORD"
    ],
-   "queuePosition": 168
+   "queuePosition": 170
   },
   {
    "id": "IG281-INGEST-RECORD",
@@ -5237,7 +5299,7 @@
     280,
     "IG281-INGEST-RECORD"
    ],
-   "queuePosition": 169
+   "queuePosition": 171
   },
   {
    "id": "IG285-INGEST-RECORD",
@@ -5268,7 +5330,7 @@
     284,
     "IG285-INGEST-RECORD"
    ],
-   "queuePosition": 170
+   "queuePosition": 172
   },
   {
    "id": "IG289-INGEST-RECORD",
@@ -5297,7 +5359,7 @@
     288,
     "IG289-INGEST-RECORD"
    ],
-   "queuePosition": 171
+   "queuePosition": 173
   },
   {
    "id": "IG290-INGEST-RECORD",
@@ -5326,7 +5388,7 @@
     289,
     "IG290-INGEST-RECORD"
    ],
-   "queuePosition": 172
+   "queuePosition": 174
   },
   {
    "id": "IG292-INGEST-RECORD",
@@ -5355,7 +5417,7 @@
     291,
     "IG292-INGEST-RECORD"
    ],
-   "queuePosition": 173
+   "queuePosition": 175
   },
   {
    "id": "IG293-INGEST-RECORD",
@@ -5384,7 +5446,7 @@
     292,
     "IG293-INGEST-RECORD"
    ],
-   "queuePosition": 174
+   "queuePosition": 176
   },
   {
    "id": "IG294-INGEST-RECORD",
@@ -5413,7 +5475,7 @@
     293,
     "IG294-INGEST-RECORD"
    ],
-   "queuePosition": 175
+   "queuePosition": 177
   },
   {
    "id": "IG295-INGEST-RECORD",
@@ -5442,7 +5504,7 @@
     294,
     "IG295-INGEST-RECORD"
    ],
-   "queuePosition": 176
+   "queuePosition": 178
   },
   {
    "id": "IG300-INGEST-RECORD",
@@ -5471,7 +5533,7 @@
     299,
     "IG300-INGEST-RECORD"
    ],
-   "queuePosition": 177
+   "queuePosition": 179
   },
   {
    "id": "IG303-INGEST-RECORD",
@@ -5500,7 +5562,7 @@
     302,
     "IG303-INGEST-RECORD"
    ],
-   "queuePosition": 178
+   "queuePosition": 180
   },
   {
    "id": "IG306-INGEST-RECORD",
@@ -5529,7 +5591,7 @@
     305,
     "IG306-INGEST-RECORD"
    ],
-   "queuePosition": 179
+   "queuePosition": 181
   },
   {
    "id": "IG307-INGEST-RECORD",
@@ -5558,7 +5620,7 @@
     306,
     "IG307-INGEST-RECORD"
    ],
-   "queuePosition": 180
+   "queuePosition": 182
   },
   {
    "id": "IG308-INGEST-RECORD",
@@ -5587,7 +5649,7 @@
     307,
     "IG308-INGEST-RECORD"
    ],
-   "queuePosition": 181
+   "queuePosition": 183
   },
   {
    "id": "IG309-INGEST-RECORD",
@@ -5618,7 +5680,7 @@
     308,
     "IG309-INGEST-RECORD"
    ],
-   "queuePosition": 182
+   "queuePosition": 184
   },
   {
    "id": "IG310-INGEST-RECORD",
@@ -5647,7 +5709,7 @@
     309,
     "IG310-INGEST-RECORD"
    ],
-   "queuePosition": 183
+   "queuePosition": 185
   },
   {
    "id": "IG311-INGEST-RECORD",
@@ -5676,7 +5738,7 @@
     310,
     "IG311-INGEST-RECORD"
    ],
-   "queuePosition": 184
+   "queuePosition": 186
   },
   {
    "id": "IG312-INGEST-RECORD",
@@ -5707,7 +5769,7 @@
     311,
     "IG312-INGEST-RECORD"
    ],
-   "queuePosition": 185
+   "queuePosition": 187
   },
   {
    "id": "IG313-INGEST-RECORD",
@@ -5736,7 +5798,7 @@
     312,
     "IG313-INGEST-RECORD"
    ],
-   "queuePosition": 186
+   "queuePosition": 188
   },
   {
    "id": "IG314-INGEST-RECORD",
@@ -5767,7 +5829,7 @@
     313,
     "IG314-INGEST-RECORD"
    ],
-   "queuePosition": 187
+   "queuePosition": 189
   },
   {
    "id": "IG315-INGEST-RECORD",
@@ -5798,7 +5860,7 @@
     314,
     "IG315-INGEST-RECORD"
    ],
-   "queuePosition": 188
+   "queuePosition": 190
   },
   {
    "id": "IG316-INGEST-RECORD",
@@ -5827,7 +5889,7 @@
     315,
     "IG316-INGEST-RECORD"
    ],
-   "queuePosition": 189
+   "queuePosition": 191
   },
   {
    "id": "IG318-INGEST-RECORD",
@@ -5856,7 +5918,7 @@
     317,
     "IG318-INGEST-RECORD"
    ],
-   "queuePosition": 190
+   "queuePosition": 192
   },
   {
    "id": "IG319-INGEST-RECORD",
@@ -5887,7 +5949,7 @@
     318,
     "IG319-INGEST-RECORD"
    ],
-   "queuePosition": 191
+   "queuePosition": 193
   },
   {
    "id": "IG321-INGEST-RECORD",
@@ -5916,7 +5978,7 @@
     320,
     "IG321-INGEST-RECORD"
    ],
-   "queuePosition": 192
+   "queuePosition": 194
   },
   {
    "id": "IG323-INGEST-RECORD",
@@ -5947,7 +6009,7 @@
     322,
     "IG323-INGEST-RECORD"
    ],
-   "queuePosition": 193
+   "queuePosition": 195
   },
   {
    "id": "IG325-INGEST-RECORD",
@@ -5976,7 +6038,7 @@
     324,
     "IG325-INGEST-RECORD"
    ],
-   "queuePosition": 194
+   "queuePosition": 196
   },
   {
    "id": "IG327-INGEST-RECORD",
@@ -6007,7 +6069,7 @@
     326,
     "IG327-INGEST-RECORD"
    ],
-   "queuePosition": 195
+   "queuePosition": 197
   },
   {
    "id": "IG330-INGEST-RECORD",
@@ -6036,7 +6098,7 @@
     329,
     "IG330-INGEST-RECORD"
    ],
-   "queuePosition": 196
+   "queuePosition": 198
   },
   {
    "id": "IG333-INGEST-RECORD",
@@ -6065,7 +6127,7 @@
     332,
     "IG333-INGEST-RECORD"
    ],
-   "queuePosition": 197
+   "queuePosition": 199
   },
   {
    "id": "IG334-INGEST-RECORD",
@@ -6096,7 +6158,7 @@
     333,
     "IG334-INGEST-RECORD"
    ],
-   "queuePosition": 198
+   "queuePosition": 200
   },
   {
    "id": "IG335-INGEST-RECORD",
@@ -6125,7 +6187,7 @@
     334,
     "IG335-INGEST-RECORD"
    ],
-   "queuePosition": 199
+   "queuePosition": 201
   },
   {
    "id": "IG336-INGEST-RECORD",
@@ -6156,7 +6218,7 @@
     335,
     "IG336-INGEST-RECORD"
    ],
-   "queuePosition": 200
+   "queuePosition": 202
   },
   {
    "id": "IG338-INGEST-RECORD",
@@ -6185,7 +6247,7 @@
     337,
     "IG338-INGEST-RECORD"
    ],
-   "queuePosition": 201
+   "queuePosition": 203
   },
   {
    "id": "IG339-INGEST-RECORD",
@@ -6216,7 +6278,7 @@
     338,
     "IG339-INGEST-RECORD"
    ],
-   "queuePosition": 202
+   "queuePosition": 204
   },
   {
    "id": "IG341-INGEST-RECORD",
@@ -6245,7 +6307,7 @@
     340,
     "IG341-INGEST-RECORD"
    ],
-   "queuePosition": 203
+   "queuePosition": 205
   },
   {
    "id": "IG342-INGEST-RECORD",
@@ -6274,7 +6336,7 @@
     341,
     "IG342-INGEST-RECORD"
    ],
-   "queuePosition": 204
+   "queuePosition": 206
   },
   {
    "id": "IG344-INGEST-RECORD",
@@ -6303,7 +6365,7 @@
     343,
     "IG344-INGEST-RECORD"
    ],
-   "queuePosition": 205
+   "queuePosition": 207
   },
   {
    "id": "IG347-INGEST-RECORD",
@@ -6332,7 +6394,7 @@
     346,
     "IG347-INGEST-RECORD"
    ],
-   "queuePosition": 206
+   "queuePosition": 208
   },
   {
    "id": "IG348-INGEST-RECORD",
@@ -6363,7 +6425,7 @@
     347,
     "IG348-INGEST-RECORD"
    ],
-   "queuePosition": 207
+   "queuePosition": 209
   },
   {
    "id": "IG349-INGEST-RECORD",
@@ -6392,7 +6454,7 @@
     348,
     "IG349-INGEST-RECORD"
    ],
-   "queuePosition": 208
+   "queuePosition": 210
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -6423,7 +6485,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 209
+   "queuePosition": 211
   },
   {
    "id": "IG360-INGEST-RECORD",
@@ -6452,7 +6514,7 @@
     359,
     "IG360-INGEST-RECORD"
    ],
-   "queuePosition": 210
+   "queuePosition": 212
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -6483,71 +6545,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 211
-  },
-  {
-   "id": "G003-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G003",
-   "ids": [
-    "PW-DISC-a1ad39746c00bf20",
-    "PW-DISC-a34b5830cbd48c4b"
-   ],
-   "titles": [
-    "Vehicle sales consultant",
-    "Agricultural supplies salesperson"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G003-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    5,
-    "G003-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 212
-  },
-  {
-   "id": "IG003-INGEST-REVIEW-R1-REDO2",
-   "class": "ingest",
-   "kind": "ingest",
-   "role": "REVIEW",
-   "batch": "IG003",
-   "ids": [
-    "PW-DISC-01303d3beb16b992",
-    "PW-DISC-01578391e92ad110"
-   ],
-   "titles": [
-    "Butcher",
-    "Artificial insemination technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "IG003-INGEST"
-   ],
-   "why": "classification record on the branch, waiting for its one independent review (LC-D69g map review) (re-issued: IG003-INGEST-REVIEW-R1 was released --done by Claude-Gauss at 2026-12-28T05:16:39Z but its result is not on the branch, or is void under LC-D74; resume from its hand-off)",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "reissueOf": "IG003-INGEST-REVIEW-R1",
-   "rank": [
-    1,
-    4,
-    2,
-    "IG003-INGEST-REVIEW-R1-REDO2"
    ],
    "queuePosition": 213
   },
