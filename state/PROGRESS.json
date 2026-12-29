@@ -10817,7 +10817,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T15:33:05Z",
+  "asOf": "2026-12-29T15:39:33Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -11004,10 +11004,10 @@
    }
   },
   "leases": {
-   "open": 10,
+   "open": 7,
    "stale": 201,
-   "done": 1336,
-   "released": 0,
+   "done": 1338,
+   "released": 1,
    "takeovers": 6,
    "openUnits": [
     {
@@ -11025,25 +11025,11 @@
      "expiresUtc": "2026-12-29T18:02:51Z"
     },
     {
-     "unit": "G052-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:32:45Z"
-    },
-    {
      "unit": "G053-LEAN-AUTHOR",
      "worker": "Claude-Gauss",
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T18:53:11Z"
-    },
-    {
-     "unit": "G054-LEAN-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T17:32:46Z"
     },
     {
      "unit": "G056-LEAN-REVIEW-R1",
@@ -11072,13 +11058,6 @@
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T19:30:08Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 29,
-     "expiresUtc": "2026-12-29T17:32:39Z"
     }
    ],
    "staleUnits": [
