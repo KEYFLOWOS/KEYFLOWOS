@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-640c634f764bc396-G054r1.json",
+  "sha256": "ef76401bf5e2d5062916a22c57cb879d27d59f9768197c9fc7580a2230b5a660"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 11 partial, 1 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The eleven partials, weighed as asked: accepted. Each names a record that a v1 page keeps, contacts, notes, dates, costs or a drafted paper, and what is not kept. None keeps a programme, and productGapsNote says so. The total therefore looks better than the fit is: no participant list, target, grant or budget is held.",
+   "fix": "When the counts are used for priorities, read this dossier as a weak fit."
+  },
+  {
+   "severity": "note",
+   "text": "1133 is the thinnest. Its task is to research and analyse needs, and only the typed answers count, one value per person. L-22438 in G052, also analysis, is missing on the same custom field. The two can stand, because 1133 includes gathering the answers and the certified anchor rates it partial.",
+   "fix": "For a consistency pass: settle analysis rows that rest on a custom field together."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as International development programme officer (PW-DISC-dc23a7a4e96d7ca6, scope/ingest/IG273.json)? Not as read. They share the anchor and tasks 1127, 1128 and 1133, and the KEYFLOW rows would come out nearly alike. That record adds work with partners abroad, donors' agreements, field visits, risk and safety and foreign law, which this dossier does not hold. The owner decides.",
+   "fix": "If one dossier is to serve both, say so before the second is written; most rows could be reused."
+  },
+  {
+   "severity": "note",
+   "text": "1127 says correctly that no page calls the route that lists Gmail threads (commerce.controller.ts:1528) and does not count replies. The search for grant application, grant report, funder, donor, donation and beneficiary gives no record. Onboarding does accept Nonprofit as a kind of business (entity-type.helpers.ts:27-32), which bears on the open question whether nonprofits are in v1's audience.",
+   "fix": "Name the onboarding type in the owner question of L049 draft FU-ATLAS-DONATIONS."
+  },
+  {
+   "severity": "note",
+   "text": "No registration, data or tax rule for nonprofits in Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:11:58Z"
+}

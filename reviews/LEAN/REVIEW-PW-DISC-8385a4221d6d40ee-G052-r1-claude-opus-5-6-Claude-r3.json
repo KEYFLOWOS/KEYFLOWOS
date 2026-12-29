@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8385a4221d6d40ee-G052r1.json",
+  "sha256": "a9f3713e703d02dfc6a92fc4cb327d5c0d7239566d59451917629ffbf1068384"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 1 partial, 7 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as School inspector (PW-DISC-0e90395e0f4bd22a, scope/ingest/IG031.json)? Yes, on the evidence. That record describes someone who judges schools from outside against a standard and publishes the finding, which is this dossier's reading nearly word for word. It cites task 5222, rated here, and 5226, which this dossier leaves out because it says nearly the same as 6871. The owner decides.",
+   "fix": "Treat School inspector as covered by this dossier rather than writing a second one."
+  },
+  {
+   "severity": "note",
+   "text": "It is not the same job as Education quality assurance officer in this batch. One comes from outside, judges and leaves; the other belongs to the institution. Row 21461 is missing here and partial there for that reason: only there are the policies the business's own and kept in KEYFLOW. The difference is right.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21449: partial is accepted on the written report alone. The generator needs settings read and operations write, and the row says that the report has no link to the school and that its email goes to the member. The search for the nine terms of row L-6871 was repeated on the web app and the schema and gives no line.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Left to the owner and not decided: whether public bodies are in v1's audience. No inspecting body, power or standard of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:11:58Z"
+}

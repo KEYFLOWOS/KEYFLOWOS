@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-600edc8c0371d7bd-G054r1.json",
+  "sha256": "4fa7a65b5babd3f6c2e7072ac50cd911b8d95540ab8b6736cc7a08565b3f5e17"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 6 partial, 15 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The line between the rows is even: tests, wiring, settings, programs and backups are missing although the result can be typed in the booking's notes, and the rows whose task is to record (23572, 23563, L-21989) are partial on the same notes. This is the line of LC-D64 and of the Heat network technician dossier (G020).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The time log of row 23563 was traced: the booking panel shows it (booking-detail-drawer.tsx:850-857), and the route asks for revenue write (leverage.controller.ts:104-106), so the technician of the role table cannot save minutes, as the row says.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The search for BACnet, Modbus, LonWorks, building automation, thermostat, lighting control, points list, kWh, sub-meter and energy use was repeated on all apps and packages without tests and gives no line. No wiring, access control or panel rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:11:58Z"
+}

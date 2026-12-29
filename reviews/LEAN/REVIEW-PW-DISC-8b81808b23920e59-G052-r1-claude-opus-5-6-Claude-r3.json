@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-8b81808b23920e59-G052r1.json",
+  "sha256": "70a509b4f83006320497cdf4392d64f1bde3215b084f7a71947ec17d17040231"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 5 partial, 6 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as Academic quality assurance officer (PW-DISC-e19d8ccc40154cdf, scope/ingest/IG290.json)? Yes for the reading taken, a private college or training institute. That record names rules for approving and reviewing courses, students' views, evidence for the accrediting body, visits and following up findings, and the rows here cover the same work. Only outside examiners are not here. It would differ only if this label were read as schools or as an awarding body. The owner decides.",
+   "fix": "Treat the two as one, or fix a different setting for each before a second dossier is written."
+  },
+  {
+   "severity": "note",
+   "text": "21461: partial is accepted on the documented part. The Impacted flag was traced: seed.service.ts:259-286 makes one rule for each profile field a document type needs, and a profile change marks the documents of that type (identity.service.ts:885, 2610-2627). It shows that a profile field changed and not that a rule or standard did, and the row does not claim more.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Five rows rest on the document generator. L-18066 and L-22445 produce written text, which LC-D64(2) makes partial; 21449 and 21460 count their own paper only. None counts the same document twice.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Left to the owner and not decided: whether fee-charging colleges are in v1's audience. No registration or accreditation rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:11:58Z"
+}
