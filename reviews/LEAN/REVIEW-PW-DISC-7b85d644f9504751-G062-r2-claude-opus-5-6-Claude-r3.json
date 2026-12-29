@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7b85d644f9504751-G062r2.json",
+  "sha256": "474c3b7b8d344dd4ddde4dea58927789677be8006e4e22b18a026e4e8d1be48b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Re-check of my round 1 HOLD: both findings are answered. 11434 and 11435 are missing, each row says what stands around the act, and each names the difference from the certified 47-1011.00. The counts are 0 covered, 11 partial, 8 missing.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Compared field by field with revision 1. Changed: the rows named, productGapsNote and the revision and author fields. Every other row, status and cite is the same, so the checks of round 1 hold for them. The payload sha256 matches the hand-off. lean_check LEAN_OK and lane_check LANE_OK on this file.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The dossier is a public post. Its record should wait for the owner's ruling on public bodies (L033).",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:29:44Z"
+}

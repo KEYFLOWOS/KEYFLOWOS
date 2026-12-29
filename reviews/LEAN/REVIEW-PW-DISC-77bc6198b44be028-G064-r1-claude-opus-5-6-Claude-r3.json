@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-77bc6198b44be028-G064r1.json",
+  "sha256": "b57d4938eb959ca2df6db24ad1728ce7a9c3f10c609efeb6f57d0e408e58aa57"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "L-11745 (notify facility personnel of equipment shutdowns) is rated missing. The task is to tell people, and a page a v1 user reaches does that: an email opened from the visit's booking, sent from the business's Gmail (booking-detail-drawer.tsx:356; compose-modal.tsx:405; commerce.controller.ts:1591), with the hours as a calendar event. The email is the notice. The other dossiers rate the same act partial on the same email: L-21457 in Valuation officer (G058), where the officer has no email access either and the office sends; 21457 in G050 and G051; 21639 in G042; 23322 in G019; L-22649 in G062. The certified 49-2095.00 rates this statement partial, and the D66B pass read that row twice and left it, so it is not an open correction. L-12323, with which the row compares itself, is another act: regulating voltage and load with the control room by voice.",
+   "fix": "Rate L-11745 partial on the email and the calendar event, with what is not held (section, hours, who was told and who answered) and the note that the office sends it. Correct the counts to 0 covered, 4 partial, 15 missing. Or show why this notice differs from the rows named."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else holds. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-15809 and L-11756, weighed as asked: partial is accepted. Both tasks name records, and the stock count, its movements and the visit's notes keep part of them. 17763 is right for the same reason.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-15811 (manage warranty repair or replacement) is missing where the certified 11-9199.09 is partial. Accepted, and close: a note and a dated task on the maker's contact follow a claim up, much as 11436 in G062 is partial for arranging a repair. The row's reason, that neither is the claim's record, is given and fair.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Renewable energy operations technician (PW-DISC-8a56c37e4fb46e83) overlaps: the queue refused both as aliases for the same field maintenance work, and this is its solar case. Most rows could serve both. O*NET's Solar Site Technician and Solar Service Technician are under the anchor, but its tasks are about installing, so a dossier is right. The owner decides. No grid, switching or disposal rule of Trinidad and Tobago is stated as fact.",
+   "fix": "Settle the two labels before the second dossier is written."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:29:44Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7a8e46ee655b71a6-G064r1.json",
+  "sha256": "d26f89e5b012a195e93ae1712c228ab6163cfa73c3f90cc304e1e0ae41122183"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 4 partial, 14 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-11691, weighed as asked: partial is accepted. The D66B list leaves such rows open 'unless a record is the duty', and keeping a stock of parts does leave one, the count, which the Inventory page keeps with each movement. The row rests on that and not on the certified status.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-11691 says that a counter sale from Quick sale takes stock (quick-sale/page.tsx:351; new-entity-menu.tsx:77). True, but not for a new business: the menu entry and the page open only for a business that already has store orders or quick sales (new-entity-menu.tsx:40-43, 55-56, 77; quick-sale/page.tsx:114-115, 138-145), as Mobile phone repairer (G056) and Roti vendor (G058) say. The status does not rest on it.",
+   "fix": "Say that Quick sale is refused to a new v1 business."
+  },
+  {
+   "severity": "note",
+   "text": "L-23529 (talking over the fault and the work) is missing where the certified 49-3023.00 is partial. Accepted: the talk is rated like 13730, and the offer that comes of it is counted once, in 13729.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading as a small garage's electrician is sound. The dossier says itself that 49-3023.00 may be the closer code, since six of its label rows come from there; that is for the owner. No licence, inspection or battery disposal rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:29:44Z"
+}
