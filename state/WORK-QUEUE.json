@@ -34,8 +34,8 @@
   "doneBatches": 47,
   "byStatusRole": {
    "READY": {
-    "RECORD": 10,
-    "REVIEW": 5,
+    "RECORD": 14,
+    "REVIEW": 1,
     "REPAIR": 1,
     "AUTHOR": 371
    },
@@ -141,6 +141,130 @@
    "queuePosition": 3
   },
   {
+   "id": "G029-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G029",
+   "ids": [
+    "PW-DISC-6cf4903d2148f92a",
+    "PW-DISC-3b039cf4b923e458"
+   ],
+   "titles": [
+    "Inside sales representative",
+    "School admissions clerk"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G029-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    28,
+    "G029-LEAN-RECORD"
+   ],
+   "queuePosition": 4
+  },
+  {
+   "id": "G042-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G042",
+   "ids": [
+    "PW-DISC-7dc0a3a88be4b4e9",
+    "PW-DISC-617aeec3b378f60d"
+   ],
+   "titles": [
+    "Mortuary assistant",
+    "Mortgage adviser"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G042-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    41,
+    "G042-LEAN-RECORD"
+   ],
+   "queuePosition": 5
+  },
+  {
+   "id": "G043-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G043",
+   "ids": [
+    "PW-DISC-95e92b9f7ff40dd8",
+    "PW-DISC-562b5755a009d385"
+   ],
+   "titles": [
+    "Franchise operator",
+    "Community manager"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G043-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    42,
+    "G043-LEAN-RECORD"
+   ],
+   "queuePosition": 6
+  },
+  {
+   "id": "G045-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G045",
+   "ids": [
+    "PW-DISC-4c99b107c90af2e9",
+    "PW-DISC-479a8613186bd99f"
+   ],
+   "titles": [
+    "Dispensary assistant",
+    "Programme director"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G045-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    44,
+    "G045-LEAN-RECORD"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "G047-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -169,7 +293,7 @@
     46,
     "G047-LEAN-RECORD"
    ],
-   "queuePosition": 4
+   "queuePosition": 8
   },
   {
    "id": "G049-LEAN-RECORD",
@@ -200,7 +324,7 @@
     48,
     "G049-LEAN-RECORD"
    ],
-   "queuePosition": 5
+   "queuePosition": 9
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -229,7 +353,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 10
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -260,7 +384,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 11
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -291,7 +415,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 8
+   "queuePosition": 12
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -320,7 +444,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 9
+   "queuePosition": 13
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -351,7 +475,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 10
+   "queuePosition": 14
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -382,134 +506,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 11
-  },
-  {
-   "id": "G029-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G029",
-   "ids": [
-    "PW-DISC-6cf4903d2148f92a",
-    "PW-DISC-3b039cf4b923e458"
-   ],
-   "titles": [
-    "Inside sales representative",
-    "School admissions clerk"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G029-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    28,
-    "G029-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 12
-  },
-  {
-   "id": "G042-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G042",
-   "ids": [
-    "PW-DISC-7dc0a3a88be4b4e9",
-    "PW-DISC-617aeec3b378f60d"
-   ],
-   "titles": [
-    "Mortuary assistant",
-    "Mortgage adviser"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G042-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    41,
-    "G042-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 13
-  },
-  {
-   "id": "G043-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G043",
-   "ids": [
-    "PW-DISC-95e92b9f7ff40dd8",
-    "PW-DISC-562b5755a009d385"
-   ],
-   "titles": [
-    "Franchise operator",
-    "Community manager"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G043-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    42,
-    "G043-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G045-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G045",
-   "ids": [
-    "PW-DISC-4c99b107c90af2e9",
-    "PW-DISC-479a8613186bd99f"
-   ],
-   "titles": [
-    "Dispensary assistant",
-    "Programme director"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G045-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    44,
-    "G045-LEAN-REVIEW-R1"
    ],
    "queuePosition": 15
   },
