@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG214-INGEST",
  "ingestBatch": "IG214",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,10 +13,10 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG214",
- "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:17:55Z",
+ "authorWorker": "Claude-w1",
+ "authorSession": "w1-s1",
+ "authorModel": "claude-opus-5-5",
+ "timestampUtc": "2026-12-29T12:02:58Z",
  "labels": [
   {
    "id": "PW-DISC-c3d0c4a6a997fde1",
@@ -34,9 +34,17 @@
    "onetCode": "11-9013.00",
    "onetTitle": "Farmers, Ranchers, and Other Agricultural Managers",
    "semanticRelation": "narrower",
-   "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Livestock Farm Manager' (job_titles.csv:1062) under this code only; 'Livestock Farmer' (job_titles.csv:27288) is with the farm workers. Tasks read: Task 21374 'Determine how to allocate resources and to respond to unanticipated problems, such as insect infestation, drought, and fire' (task_statements.csv:592); Task 21378 'Prepare reports required by state and federal laws' (task_statements.csv:596). The queue gives no draft code. Narrower: pigs.",
-   "aliasRefused": "The titles are split between manager and worker codes, and none of the anchor's 30 task statements names pigs. Serving sows, farrowing, weaning and finishing, feed, vaccination and keeping disease out, slurry and selling by weight and grade are the label's own duties."
+   "proposedMethod": "ALIAS",
+   "evidence": "O*NET lists a pig title under this code: 'Sow Farm Manager' (job_titles.csv:1084; also under the supervisor code 45-1011.00, job_titles.csv:26616), beside 'Farmer' (job_titles.csv:1042) and 'Livestock Farm Manager' (job_titles.csv:1062); 'Livestock Farmer' (job_titles.csv:27288) is with the farm workers (45-2093.00). Tasks read (all 30 statements of 11-9013.00, task_statements.csv:588-617): Task 21382 'Direct the breeding or raising of stock, such as cattle, poultry, or honeybees, using recognized breeding practices to ensure stock improvement' (task_statements.csv:600); Task 21384 'Coordinate the selection and maintenance of brood stock' (task_statements.csv:602); Task 21391 'Conduct or supervise stock examinations to identify diseases or parasites' (task_statements.csv:609); Task 21397 'Monitor activities, such as irrigation, chemical application, harvesting, milking, breeding, and grading, to ensure adherence to safety regulations or standards' (task_statements.csv:615); Task 21398 'Monitor environments to ensure maintenance of optimum animal or plant life' (task_statements.csv:616); Task 21383 'Negotiate with buyers for the sale, storage, or shipment of crops or livestock' (task_statements.csv:601); Task 21380 'Maintain financial, operational, production, or employment records for farms or ranches' (task_statements.csv:598); Task 21378 'Prepare reports required by state and federal laws' (task_statements.csv:596). Breeding sows and choosing breeding stock, examining stock for disease, keeping the housing right, grading and selling, records and legal reports are stated for the person who runs the farm, so the label has no duties of its own. The queue gives no draft code. Narrower: pigs. Unlike Goat farmer (IG096 r2, NEEDS_DOSSIER: its only goat title is a worker, 'Goat Herder'), the pig title O*NET gives is a manager title under this code; the same case as Rabbit farmer (IG159), Dairy herd manager (IG158) and Rice farmer (IG160)."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG214-r1-claude-opus-5-6-Claude-r1.json",
+  "findings": [
+   "defect: Pig farmer NEEDS_DOSSIER while sister livestock labels on 11-9013.00 are ALIAS -> proposedMethod set to ALIAS (narrower kept, code 11-9013.00 kept), aliasRefused dropped, evidence now cites Tasks 21382, 21384, 21391, 21397, 21398, 21383, 21380, 21378 and the manager title 'Sow Farm Manager' (job_titles.csv:1084) under this code. Correction to the review's premise: Goat farmer (IG096) is NEEDS_DOSSIER since its revision 2 (PASS, Claude-r3); pigs differ from goats in that O*NET files a pig manager title under 11-9013.00 while its only goat title is a worker title.",
+   "note: Electric vehicle charging station technician agreed -> label left unchanged."
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG214",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
