@@ -1,17 +1,18 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "SEQ-CL",
- "state": "HELD",
- "worker": "Claude-w2",
- "session": "w2-s1",
- "model": "claude-sonnet-5-6",
+ "state": "RELEASED",
+ "worker": "Claude-w3",
+ "session": "w3-s1",
+ "model": "claude-opus-5-5",
  "role": "RECORD",
- "token": 36,
- "fencing": 36,
- "sinceUtc": "2026-12-29T19:34:04Z",
- "heartbeatUtc": "2026-12-29T19:34:04Z",
- "expiresUtc": "2026-12-29T21:04:04Z",
- "ttlMin": 90,
+ "token": 37,
+ "fencing": 37,
+ "sinceUtc": "2026-12-29T21:14:21Z",
+ "heartbeatUtc": "2026-12-29T21:14:21Z",
+ "expiresUtc": "2026-12-29T21:15:21Z",
+ "ttlMin": 1,
+ "releasedUtc": "2026-12-29T21:14:21Z",
  "handoff": {
   "branchPaths": [],
   "driveFiles": [],
@@ -402,9 +403,22 @@
    "endUtc": "2026-12-29T19:32:23Z",
    "end": "RELEASED",
    "note": ""
+  },
+  {
+   "worker": "Claude-w3",
+   "session": "w3-s1",
+   "model": "claude-opus-5-5",
+   "role": "RECORD",
+   "token": 37,
+   "sinceUtc": "2026-12-29T21:14:21Z",
+   "endUtc": "2026-12-29T21:14:21Z",
+   "end": "RESERVED",
+   "number": "A911",
+   "note": "LC-D76 reservation: the mutex was held only for this compare-and-swap push"
   }
  ],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
- "mirrorOf": "atlas-coordination:leases/SEQ-CL.json",
- "mirroredUtc": "2026-12-29T20:06:20Z"
+ "lastIssued": {
+  "CL": 911
+ },
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
 }
