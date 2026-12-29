@@ -1934,6 +1934,11 @@ export function KeyVoidLyricsOS({
             text: reply,
             tier: "code",
             latencyMs: 1,
+            portalLinks: [
+              { label: "Full Brand, Google & Socials Studio", href: "/app/brand-setup", tone: "amber" },
+              { label: "30-Day Content & Ads ROI", href: "/app/brand-setup?step=campaigns", tone: "teal" },
+              { label: "Phone Books, Runway & SaaS Savings", href: "/app/ceo-ops", tone: "amber" },
+            ],
             timestamp: Date.now(),
           },
         ]);

@@ -308,7 +308,9 @@ export function KeyOmnipresentCoBuilder() {
       className={
         open
           ? "fixed bottom-20 md:bottom-4 right-3 z-[var(--kf-z-popover)]"
-          : "fixed top-[58px] right-2 md:top-auto md:bottom-4 md:right-4 z-[var(--kf-z-popover)]"
+          : pathname.startsWith("/app/key")
+            ? "fixed top-[13px] left-[54px] md:top-auto md:left-auto md:bottom-4 md:right-4 z-[var(--kf-z-popover)]"
+            : "fixed top-[13px] left-[138px] md:top-auto md:left-auto md:bottom-4 md:right-4 z-[var(--kf-z-popover)]"
       }
     >
       {!open ? (
