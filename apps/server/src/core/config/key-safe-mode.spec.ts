@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import * as envConfig from './env';
 import {
   keySafeMode,
   keyCronsDisabled,
@@ -8,16 +9,6 @@ import {
 import { AiOversightService } from '../../modules/ai/ai-oversight.service';
 import { deriveControlRequirement } from '../../modules/key-autonomy/action-boundary/control-clearance';
 import { KeyCortexToolLoopService } from '../../modules/key-cortex/key-cortex-tool-loop.service';
-
-const ENV_KEYS = [
-  'KEY_SAFE_MODE',
-  'KEY_DISABLED',
-  'KEY_CRONS_DISABLED',
-  'DISABLE_SCHEDULERS',
-  'KF_DISABLE_SCHEDULERS',
-  'ENABLE_SCHEDULERS_IN_TEST',
-  'KEYFLOW_PROCESS_ROLE',
-] as const;
 
 function makeOversight() {
   const prisma = {
@@ -53,21 +44,7 @@ function makeOversight() {
 }
 
 describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () => {
-  const savedEnv: Partial<Record<(typeof ENV_KEYS)[number], string | undefined>> = {};
-
-  beforeEach(() => {
-    for (const k of ENV_KEYS) {
-      savedEnv[k] = process.env[k];
-      delete process.env[k];
-    }
-  });
-
   afterEach(() => {
-    for (const k of ENV_KEYS) {
-      const prev = savedEnv[k];
-      if (prev === undefined) delete process.env[k];
-      else process.env[k] = prev;
-    }
     vi.restoreAllMocks();
   });
 
@@ -92,27 +69,34 @@ describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () 
   });
 
   it('keyCronsDisabled() returns true when KEY_SAFE_MODE=1 even with ENABLE_SCHEDULERS_IN_TEST=1', () => {
-    process.env.ENABLE_SCHEDULERS_IN_TEST = '1';
-    expect(keyCronsDisabled()).toBe(false);
+    expect(keyCronsDisabled({ NODE_ENV: 'test', ENABLE_SCHEDULERS_IN_TEST: '1' })).toBe(false);
 
-    process.env.KEY_SAFE_MODE = '1';
-    expect(keyCronsDisabled()).toBe(true);
+    expect(
+      keyCronsDisabled({ NODE_ENV: 'test', ENABLE_SCHEDULERS_IN_TEST: '1', KEY_SAFE_MODE: '1' }),
+    ).toBe(true);
 
     // KEY_DISABLED still wins and keeps crons disabled
-    process.env.KEY_DISABLED = '1';
-    expect(keySafeMode()).toBe(false);
-    expect(keyCronsDisabled()).toBe(true);
+    const disabledEnv = {
+      NODE_ENV: 'test',
+      ENABLE_SCHEDULERS_IN_TEST: '1',
+      KEY_SAFE_MODE: '1',
+      KEY_DISABLED: '1',
+    };
+    expect(keySafeMode(disabledEnv)).toBe(false);
+    expect(keyCronsDisabled(disabledEnv)).toBe(true);
   });
 
   it('AiOversightService.evaluate blocks non-READ tools (crm_create_contact, crm_delete_contact, unknown) under KEY_SAFE_MODE=1 while allowing READ tools (fetch_business_summary, crm_search_contacts)', async () => {
     const oversight = makeOversight();
+    const realKeySafeMode = envConfig.keySafeMode;
+    const safeModeSpy = vi.spyOn(envConfig, 'keySafeMode').mockReturnValue(false);
 
     // Negative control: with flag off, crm_create_contact is allowed under approvedTools
     const offDecision = await oversight.evaluate('biz_1', 'crm_create_contact', 'pro_auto');
     expect(offDecision.allowed).toBe(true);
 
-    // Enable KEY_SAFE_MODE=1
-    process.env.KEY_SAFE_MODE = '1';
+    // Enable KEY_SAFE_MODE=1 (thread-local spy — zero global process.env mutation)
+    safeModeSpy.mockReturnValue(true);
 
     const writeDecision = await oversight.evaluate('biz_1', 'crm_create_contact', 'pro_auto');
     expect(writeDecision.allowed).toBe(false);
@@ -135,13 +119,14 @@ describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () 
     expect(searchDecision.allowed).toBe(true);
 
     // KEY_DISABLED wins over KEY_SAFE_MODE (safe mode is ignored when KEY_DISABLED=1)
-    process.env.KEY_DISABLED = '1';
-    expect(keySafeMode()).toBe(false);
+    safeModeSpy.mockImplementation(() => realKeySafeMode({ KEY_SAFE_MODE: '1', KEY_DISABLED: '1' }));
+    expect(envConfig.keySafeMode()).toBe(false);
     const keyDisabledWins = await oversight.evaluate('biz_1', 'crm_create_contact', 'pro_auto');
     expect(keyDisabledWins.reason).not.toBe(KEY_SAFE_MODE_REFUSAL);
   });
 
   it('deriveControlRequirement returns DENY code SAFE_MODE for every capability under KEY_SAFE_MODE=1', () => {
+    const safeModeSpy = vi.spyOn(envConfig, 'keySafeMode').mockReturnValue(false);
     const baseInput = {
       capability: { name: 'helpdesk_create_ticket', riskTier: 2 },
       surface: 'CHAT' as const,
@@ -166,7 +151,7 @@ describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () 
     expect(deriveControlRequirement(baseInput)).toEqual({ kind: 'NONE', reason: 'auto' });
 
     // Flag on: DENY SAFE_MODE even for Tier 1 and even if autonomy already denied
-    process.env.KEY_SAFE_MODE = '1';
+    safeModeSpy.mockReturnValue(true);
     expect(deriveControlRequirement(baseInput)).toEqual({
       kind: 'DENY',
       code: 'SAFE_MODE',
@@ -194,6 +179,7 @@ describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () 
   });
 
   it('KeyCortexToolLoopService.handleToolCalls refuses cortex.create_task before safety, autonomy, and execute under KEY_SAFE_MODE=1', async () => {
+    const safeModeSpy = vi.spyOn(envConfig, 'keySafeMode').mockReturnValue(true);
     const safety = { check: vi.fn().mockResolvedValue({ allowed: true }), recordExecution: vi.fn().mockResolvedValue(undefined) };
     const autonomyOrchestrator = { evaluate: vi.fn().mockResolvedValue({ allowed: true, requiresApproval: false }) };
     const toolRegistry = {
@@ -228,7 +214,6 @@ describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () 
       ],
     };
 
-    process.env.KEY_SAFE_MODE = '1';
     const safeRes = await loop.handleToolCalls(
       completion,
       [{ role: 'user', content: 'Create a task' }],
@@ -249,7 +234,7 @@ describe('RR-KEY-SAFE-MODE: operator-set partial safe mode (KEY_SAFE_MODE)', () 
     expect(toolMsg?.content).toContain(KEY_SAFE_MODE_REFUSAL);
 
     // Negative control: with flag off, the same call reaches safety, autonomy, and execute
-    delete process.env.KEY_SAFE_MODE;
+    safeModeSpy.mockReturnValue(false);
     await loop.handleToolCalls(
       completion,
       [{ role: 'user', content: 'Create a task' }],

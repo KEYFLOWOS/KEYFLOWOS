@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   resolveProcessRole,
   shouldRunHttpServer,
@@ -20,34 +20,6 @@ import {
  * - Nygard (2018), "Release It!" (Bulkhead Isolation)
  */
 describe('Twelve-Factor Process Bulkhead (KEYFLOW_PROCESS_ROLE, DM-02)', () => {
-  const originalEnv: Record<string, string | undefined> = {};
-  const TRACKED_KEYS = [
-    'KEYFLOW_PROCESS_ROLE',
-    'NODE_ENV',
-    'DISABLE_SCHEDULERS',
-    'KF_DISABLE_SCHEDULERS',
-    'ENABLE_SCHEDULERS_IN_TEST',
-    'KEY_DISABLED',
-    'KEY_CRONS_DISABLED',
-  ];
-
-  beforeEach(() => {
-    for (const key of TRACKED_KEYS) {
-      originalEnv[key] = process.env[key];
-      delete process.env[key];
-    }
-  });
-
-  afterEach(() => {
-    for (const key of TRACKED_KEYS) {
-      if (originalEnv[key] === undefined) {
-        delete process.env[key];
-      } else {
-        process.env[key] = originalEnv[key];
-      }
-    }
-  });
-
   it('defaults to "all" when unset or blank (100% backward compatible)', () => {
     expect(VALID_PROCESS_ROLES).toEqual(['all', 'api', 'worker']);
     expect(resolveProcessRole({})).toBe('all');
@@ -68,10 +40,9 @@ describe('Twelve-Factor Process Bulkhead (KEYFLOW_PROCESS_ROLE, DM-02)', () => {
     expect(shouldRunHttpServer(role)).toBe(true);
     expect(shouldRunSchedulers(role)).toBe(false);
 
-    process.env.NODE_ENV = 'production';
-    process.env.KEYFLOW_PROCESS_ROLE = 'api';
-    expect(schedulersDisabled()).toBe(true);
-    expect(keyCronsDisabled()).toBe(true);
+    const apiEnv = { NODE_ENV: 'production', KEYFLOW_PROCESS_ROLE: 'api' };
+    expect(schedulersDisabled(apiEnv)).toBe(true);
+    expect(keyCronsDisabled(apiEnv)).toBe(true);
   });
 
   it('enforces Worker bulkhead: disables public HTTP listener and permits schedulers in production', () => {
@@ -79,16 +50,13 @@ describe('Twelve-Factor Process Bulkhead (KEYFLOW_PROCESS_ROLE, DM-02)', () => {
     expect(shouldRunHttpServer(role)).toBe(false);
     expect(shouldRunSchedulers(role)).toBe(true);
 
-    process.env.NODE_ENV = 'production';
-    process.env.KEYFLOW_PROCESS_ROLE = 'worker';
-    expect(schedulersDisabled()).toBe(false);
-    expect(keyCronsDisabled()).toBe(false);
+    const workerEnv = { NODE_ENV: 'production', KEYFLOW_PROCESS_ROLE: 'worker' };
+    expect(schedulersDisabled(workerEnv)).toBe(false);
+    expect(keyCronsDisabled(workerEnv)).toBe(false);
   });
 
   it('preserves NODE_ENV=test scheduler suppression even when KEYFLOW_PROCESS_ROLE=worker', () => {
-    process.env.NODE_ENV = 'test';
-    process.env.KEYFLOW_PROCESS_ROLE = 'worker';
-    expect(schedulersDisabled()).toBe(true);
+    expect(schedulersDisabled({ NODE_ENV: 'test', KEYFLOW_PROCESS_ROLE: 'worker' })).toBe(true);
   });
 
   it('negative control: fails closed on unknown KEYFLOW_PROCESS_ROLE values in resolver and env validator', () => {

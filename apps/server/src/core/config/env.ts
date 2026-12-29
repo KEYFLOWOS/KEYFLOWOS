@@ -268,12 +268,12 @@ export function envFlagOn(value: string | undefined): boolean {
  * rows another suite is asserting on (crm-data-quality's
  * data_quality_last_run_at, the connector nightly sync's connector rows).
  */
-export function schedulersDisabled(): boolean {
+export function schedulersDisabled(env: Record<string, string | undefined> = process.env): boolean {
   return (
-    envFlagOn(process.env.DISABLE_SCHEDULERS) ||
-    envFlagOn(process.env.KF_DISABLE_SCHEDULERS) ||
-    !shouldRunSchedulers(resolveProcessRole(process.env)) ||
-    (process.env.NODE_ENV === 'test' && !schedulersOptedInForTest())
+    envFlagOn(env.DISABLE_SCHEDULERS) ||
+    envFlagOn(env.KF_DISABLE_SCHEDULERS) ||
+    !shouldRunSchedulers(resolveProcessRole(env)) ||
+    (env.NODE_ENV === 'test' && !schedulersOptedInForTest(env))
   );
 }
 
@@ -284,8 +284,8 @@ export function schedulersDisabled(): boolean {
  * win, and outside NODE_ENV=test it changes nothing. Never set it for an
  * integration app that shares the database with other suites.
  */
-export function schedulersOptedInForTest(): boolean {
-  return envFlagOn(process.env.ENABLE_SCHEDULERS_IN_TEST);
+export function schedulersOptedInForTest(env: Record<string, string | undefined> = process.env): boolean {
+  return envFlagOn(env.ENABLE_SCHEDULERS_IN_TEST);
 }
 
 /**
@@ -305,8 +305,8 @@ export function schedulersOptedInForTest(): boolean {
  * Distinct from AI_DISABLED, which only the storefront reads and which does not
  * stop KEY.
  */
-export function keyDisabled(): boolean {
-  return envFlagOn(process.env.KEY_DISABLED);
+export function keyDisabled(env: Record<string, string | undefined> = process.env): boolean {
+  return envFlagOn(env.KEY_DISABLED);
 }
 
 /**
@@ -385,8 +385,8 @@ export function keySafeModeActive(env: Record<string, string | undefined> = proc
  * against the shared database. V1-24b includes it; a spec that calls a handler
  * directly opts in with ENABLE_SCHEDULERS_IN_TEST.
  */
-export function keyCronsDisabled(): boolean {
-  return keyDisabled() || keySafeMode() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
+export function keyCronsDisabled(env: Record<string, string | undefined> = process.env): boolean {
+  return keyDisabled(env) || keySafeMode(env) || schedulersDisabled(env) || envFlagOn(env.KEY_CRONS_DISABLED);
 }
 
 /**
