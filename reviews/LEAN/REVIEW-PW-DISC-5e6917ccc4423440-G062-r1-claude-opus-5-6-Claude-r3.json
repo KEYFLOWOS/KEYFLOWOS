@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5e6917ccc4423440-G062r1.json",
+  "sha256": "05bf86cb41324ddb4ba533418b1289ebb5fb18570c3d2bdebd7d4aba418f286e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "L-7669 (evaluate programming to assess suitability and the need for changes, using surveys and feedback) is rated partial because a viewer's comment can be a contact note. The task is to evaluate, and the row says that judging the show is missing. What the note keeps is one input, tied to a person and not to the show, and not the evaluation. By LC-D64 the row is missing. 22523 in this dossier (review recordings or rehearsals) has the same kind of evidence, typed text around a judgement, and is missing; so are the evaluating rows of other dossiers (L-5522 in G040, L-5222 and L-22438 in G052). The certified partial of 27-2012.03 was looked at in the D66B pass only for another question (advice to customers).",
+   "fix": "Rate L-7669 missing and keep the contact note as 'around it only', or show where the evaluation itself is kept. Correct the counts to 0 covered, 6 partial, 12 missing."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else holds. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-23951, weighed as asked: partial is accepted. The task is to post and update content on the company's website and social media, and the banner with link and dates on the public page is that, for the producer's own page. The row says that it is one banner and suits a client's stream less.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-22649, weighed as asked: partial is accepted. The task names mail, email and telephone, and an email can go out from a page a v1 user reaches. The row says that the live chat and the replies are not held, and that no page calls the route that lists Gmail threads (commerce.controller.ts:1528).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "It is not the same job as Event producer (G049): one answers for the show in the room, the other for the show on the screen, and nine label rows cover feeds, signal, switching and the recording, which the other dossier does not have. The search for the eight streaming terms was repeated; outside the web app, server, schema and shared code only the compute engine names a call sheet (event_cashflow_planner.py:15), which nothing calls. No licence, music or consent rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:16:48Z"
+}

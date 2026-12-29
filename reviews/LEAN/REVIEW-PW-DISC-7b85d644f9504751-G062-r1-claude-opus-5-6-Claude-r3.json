@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7b85d644f9504751-G062r1.json",
+  "sha256": "a43d8eeaffea8731fc906c5bec75d1858c2015573da6c8f6ed2ed7462dd94ed1"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "11434 (train workers in construction methods, equipment, safety or policies) is rated partial on the date of a toolbox talk and a drafted text to teach from. LC-D64(1), the owner's rule, says a row is missing where the task names supervising, directing, training or evaluating staff only, and this task names training only. LC-D64(2) makes written teaching material partial where the task is to produce the material, which this one is not. The other handed-off dossiers follow the rule: 9708 (train or instruct employees in job duties or company policies, G031), L-3473 (G039), 20136 (G030) and L-11541 in this dossier are all missing. The certified 47-1011.00 is no precedent: scope/CL-CORRECTION-D66B-r2.json marks its row 11434 'staff-training partials in observedOutOfScope', so it is an open correction.",
+   "fix": "Rate 11434 missing and keep the calendar event and the drafted text as 'around it only'."
+  },
+  {
+   "severity": "major",
+   "text": "11435 (analyze worker or production problems and recommend solutions) is rated partial on a weekly count of bookings and on typing the problem and the fix into a calendar event. The row itself says that analysing is a judgement. In 20291 the same calendar text is 'around it only' and the row is missing; the two cannot both be right. A count of bookings is not output, delay or repeat failure, which the row says are not held. Analyses rated partial elsewhere rest on a page that shows the figures studied (7277 in Business analyst, G040); here no page does.",
+   "fix": "Rate 11435 missing, or show which page keeps the analysis or the figures it is made from. Correct the counts to 0 covered, 11 partial, 8 missing."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else holds. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "11426, 11432, L-11202 and L-7183, weighed as asked: partial is accepted for all four although one booking carries them. Each task names scheduling, assigning or organising schedules, and LC-D64(1) makes that partial because the booking keeps who does which job and when. The clash check on the same person was read (bookings.service.ts:1388-1397). That it holds one worker and no crew or truck is said in each row.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "11436 and L-15264 are thin: arranging a repair rests on a dated task and a bill, and accepting a contractor's bid on a request decided on the Approvals page. Both keep part of what the task leaves behind.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The search for the eight road and refuse terms was repeated on apps and packages without tests and gives no line. The dossier is a public post and says that the question of public bodies is open (L033); its record should wait for that ruling. No road, trench, tender or refuse rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:16:48Z"
+}
