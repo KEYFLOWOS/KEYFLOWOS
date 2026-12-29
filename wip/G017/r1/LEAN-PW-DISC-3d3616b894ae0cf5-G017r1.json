@@ -1,0 +1,381 @@
+{
+  "schema": "peopleworks.atlas.lean-dossier.v1",
+  "batch": "G017",
+  "revisionNo": "r1",
+  "authorSession": "w1-s1/author-G017",
+  "authorWorker": "Claude-w1",
+  "authorModel": "claude-opus-5-5",
+  "decision": "LC-D52a (authoring/LEAN_BRIEF.md); LC-D69a/LC-D69g global labels (scope/CL-GLOBAL-TITLES-D69-r5.json); LC-D64 split rule; LC-D72 work queue unit G017-LEAN-AUTHOR",
+  "occupationId": "PW-DISC-3d3616b894ae0cf5",
+  "title": "Credit union officer",
+  "globalLabel": {
+    "id": "PW-DISC-3d3616b894ae0cf5",
+    "title": "Credit union officer",
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:697 (sha256 d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa), method NEEDS_DOSSIER, sector Finance"
+  },
+  "anchorOnetCodes": [
+    "13-2072.00"
+  ],
+  "relevance": {
+    "tier": "A",
+    "score": 68.3,
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:697 (relevanceTier A, relevanceScore 68.3)"
+  },
+  "sources": {
+    "onet": "O*NET 31.0 pinned CSVs (task_statements.csv sha256 4568e14d8db6f055..., job_titles.csv 75a3b46d6edc5996...; the db_31_0_csv set used for G002/G010, checked by tools/lean_check.py --onet); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+    "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644, read only; every path:line below was opened on that commit"
+  },
+  "scopeStatement": "An officer of a credit union, a member-owned savings and credit cooperative, who serves members across lending and member accounts: takes and assesses loan applications within a limit, explains loan products, keeps credit files, handles member complaints, and opens member accounts and takes deposits. The anchor 13-2072.00 Loan Officers (occupation_data.csv:105) supplies the lending duties; two label-specific duties come verbatim from 43-4141.00 New Accounts Clerks for the member-services side the queue's aliasRefused names (author judgement of fit). Managing the credit union as a whole is out of scope.",
+  "coreDuties": [
+    {
+      "id": "3408",
+      "duty": "Meet with applicants to obtain information for loan applications and to answer questions about the process.",
+      "taskType": "Core",
+      "importance": 4.61,
+      "rows": [
+        "task_statements.csv:2096",
+        "task_ratings.csv:17739"
+      ],
+      "mechanism": "M01",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "3409",
+      "duty": "Analyze applicants' financial status, credit, and property evaluations to determine feasibility of granting loans.",
+      "taskType": "Core",
+      "importance": 4.57,
+      "rows": [
+        "task_statements.csv:2097",
+        "task_ratings.csv:17748"
+      ],
+      "mechanism": "M12",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "3407",
+      "duty": "Approve loans within specified limits, and refer loan applications outside those limits to management for approval.",
+      "taskType": "Core",
+      "importance": 4.4,
+      "rows": [
+        "task_statements.csv:2098",
+        "task_ratings.csv:17757"
+      ],
+      "mechanism": "M05",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "3410",
+      "duty": "Explain to customers the different types of loans and credit options that are available, as well as the terms of those services.",
+      "taskType": "Core",
+      "importance": 4.33,
+      "rows": [
+        "task_statements.csv:2099",
+        "task_ratings.csv:17766"
+      ],
+      "mechanism": "M12",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "3412",
+      "duty": "Review and update credit and loan files.",
+      "taskType": "Core",
+      "importance": 4.13,
+      "rows": [
+        "task_statements.csv:2102",
+        "task_ratings.csv:17793"
+      ],
+      "mechanism": "M01",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "3417",
+      "duty": "Handle customer complaints and take appropriate action to resolve them.",
+      "taskType": "Core",
+      "importance": 3.96,
+      "rows": [
+        "task_statements.csv:2105",
+        "task_ratings.csv:17820"
+      ],
+      "mechanism": "M12",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "3414",
+      "duty": "Compute payment schedules.",
+      "taskType": "Core",
+      "importance": 3.57,
+      "rows": [
+        "task_statements.csv:2109",
+        "task_ratings.csv:17856"
+      ],
+      "mechanism": "M02",
+      "anchor": "13-2072.00"
+    },
+    {
+      "id": "LS-4725",
+      "duty": "Interview customers to obtain information needed for opening accounts or renting safe-deposit boxes.",
+      "taskType": "Core",
+      "importance": 4.34,
+      "rows": [
+        "task_statements.csv:12857",
+        "task_ratings.csv:112536"
+      ],
+      "mechanism": "M01",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 43-4141.00 New Accounts Clerks, Task ID 4725 (task_statements.csv:12857, IM 4.34 task_ratings.csv:112536); fit to opening member accounts in a credit union is author judgement"
+    },
+    {
+      "id": "LS-4728",
+      "duty": "Collect and record customer deposits and fees and issue receipts, using computers.",
+      "taskType": "Core",
+      "importance": 4.55,
+      "rows": [
+        "task_statements.csv:12854",
+        "task_ratings.csv:112509"
+      ],
+      "mechanism": "M01",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 43-4141.00 New Accounts Clerks, Task ID 4728 (task_statements.csv:12854, IM 4.55 task_ratings.csv:112509); fit to member deposits is author judgement"
+    }
+  ],
+  "coreDutiesSelectionNote": "Seven anchor Core tasks covering member lending (applications, analysis, approval within a limit, explaining products, files, complaints, payment schedules) and two label-specific tasks from 43-4141.00 for opening member accounts and taking deposits. Statements copied byte for byte (lean_check --onet for the anchored ones; the label ones checked by script). Mechanisms are author judgement.",
+  "tools": [
+    {
+      "category": "Financial analysis software",
+      "example": "Loan origination software",
+      "row": "software_skills.csv:5883"
+    },
+    {
+      "category": "Financial analysis software",
+      "example": "Amortization loan software",
+      "row": "software_skills.csv:5828"
+    },
+    {
+      "category": "Spreadsheet software",
+      "example": "Microsoft Excel",
+      "row": "software_skills.csv:5886"
+    }
+  ],
+  "records": [
+    {
+      "name": "Member",
+      "fields": [
+        "name, phone, email, address",
+        "membership number",
+        "date joined",
+        "dated notes",
+        "follow-up tasks"
+      ],
+      "basis": "tasks LS-4725, 3417; a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562); membership number as a custom field (business-defined custom fields defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, packages/db/prisma/schema.prisma:2746)) is author judgement"
+    },
+    {
+      "name": "Member share or deposit account",
+      "fields": [
+        "member",
+        "account type",
+        "balance",
+        "deposits and withdrawals with receipt numbers",
+        "fees"
+      ],
+      "basis": "tasks LS-4725, LS-4728; not held in the product (author judgement of the fields)"
+    },
+    {
+      "name": "Loan application and credit file",
+      "fields": [
+        "member",
+        "amount and purpose",
+        "income and debts",
+        "credit history",
+        "collateral",
+        "officer",
+        "status",
+        "decision and limit"
+      ],
+      "basis": "tasks 3408, 3409, 3407, 3412; not held (fields as in the certified anchor LEAN-13-2072.00-L053c2, trade practice UNVERIFIED)"
+    },
+    {
+      "name": "Loan payment schedule",
+      "fields": [
+        "principal",
+        "rate",
+        "term",
+        "instalments (due date, principal, interest)"
+      ],
+      "basis": "task 3414; not held (author judgement of the fields)"
+    }
+  ],
+  "journey": [
+    {
+      "step": 1,
+      "duty": "LS-4725",
+      "text": "Interview the person and open the member account."
+    },
+    {
+      "step": 2,
+      "duty": "LS-4728",
+      "text": "Take the first deposit and issue a receipt."
+    },
+    {
+      "step": 3,
+      "duty": "3410",
+      "text": "Explain the loan products to a member who asks."
+    },
+    {
+      "step": 4,
+      "duty": "3408",
+      "text": "Meet the applicant and take the application."
+    },
+    {
+      "step": 5,
+      "duty": "3409",
+      "text": "Analyse the member's finances and credit."
+    },
+    {
+      "step": 6,
+      "duty": "3407",
+      "text": "Decide or refer the loan.",
+      "decision": {
+        "question": "Within the officer's limit?",
+        "branches": [
+          "yes: approve or decline",
+          "no: refer to the credit committee or management"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "duty": "3414",
+      "text": "Compute the repayment schedule for an approved loan."
+    },
+    {
+      "step": 8,
+      "duty": "3412",
+      "text": "Update the credit and loan file."
+    },
+    {
+      "step": 9,
+      "duty": "3417",
+      "text": "Resolve a member's complaint.",
+      "decision": {
+        "question": "Can the officer resolve it?",
+        "branches": [
+          "yes: act and record",
+          "no: escalate"
+        ]
+      }
+    }
+  ],
+  "journeyNote": "Order and decisions are author judgement, not O*NET facts; 'credit committee' is trade practice (UNVERIFIED).",
+  "ttNote": {
+    "status": "UNVERIFIED",
+    "text": "Trinidad and Tobago: which body registers and supervises credit unions, and any rules on officers' lending limits, were not checked against a primary instrument in this session; nothing is stated as fact."
+  },
+  "productGaps": [
+    {
+      "duty": "3408",
+      "status": "missing",
+      "product": "Meeting applicants is a spoken act, and no loan application record exists (no loan, rate, term, collateral, credit bureau or member share account record exists in the product (author search of packages/db/prisma/schema.prisma for loan, lending, collateral, amortization, credit bureau, share account and savings on this main: the only hits are the business's own cash containers of type LOAN or subtype savings, packages/db/prisma/schema.prisma:9873-9886, which hold the business's own accounts, not members' loans or deposits; the certified anchor LEAN-13-2072.00-L053c2 found no lending record either)); around it, not counted: the applicant can be a contact (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562)) and a meeting booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207). Same status as anchor row 3408 (L053c2).",
+      "followUp": "Referenced: L053c2 lending follow-ups (loan application record)."
+    },
+    {
+      "duty": "3409",
+      "status": "missing",
+      "product": "Nothing analyses an applicant: no loan, rate, term, collateral, credit bureau or member share account record exists in the product (author search of packages/db/prisma/schema.prisma for loan, lending, collateral, amortization, credit bureau, share account and savings on this main: the only hits are the business's own cash containers of type LOAN or subtype savings, packages/db/prisma/schema.prisma:9873-9886, which hold the business's own accounts, not members' loans or deposits; the certified anchor LEAN-13-2072.00-L053c2 found no lending record either); figures typed into business-defined custom fields defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, packages/db/prisma/schema.prisma:2746) are not computed into ratios, and there is no credit check. Same status as anchor row 3409 (L053c2).",
+      "followUp": "Referenced: L053c2 lending follow-ups."
+    },
+    {
+      "duty": "3407",
+      "status": "partial",
+      "product": "a decision can be asked for on the v1 Approvals page (Work > Approvals, apps/web/src/lib/nav-config.ts:339, gated on operations): the form sends a type, a title, a description and approvers typed as user IDs (apps/web/src/app/app/approvals/page.tsx:153-162; created at apps/server/src/modules/approvals/approval.controller.ts:49-54), decided at operations write (approval.controller.ts:134-135); the page sends no payload, so the request names no application and no amount (ApprovalRequest.payload, packages/db/prisma/schema.prisma:10671); no lending limit is held for an officer, so the referral above a limit is a person's judgement. Same status as anchor row 3407 (L053c2).",
+      "followUp": "Referenced: L053c2 lending follow-ups (credit decision tied to an application and limit)."
+    },
+    {
+      "duty": "3410",
+      "status": "missing",
+      "product": "No loan product, rate or term exists to show or explain (no loan, rate, term, collateral, credit bureau or member share account record exists in the product (author search of packages/db/prisma/schema.prisma for loan, lending, collateral, amortization, credit bureau, share account and savings on this main: the only hits are the business's own cash containers of type LOAN or subtype savings, packages/db/prisma/schema.prisma:9873-9886, which hold the business's own accounts, not members' loans or deposits; the certified anchor LEAN-13-2072.00-L053c2 found no lending record either)); the conversation can only go through an email sent through the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591). Same status as anchor row 3410 (L053c2).",
+      "followUp": "Referenced: L053c2 lending follow-ups (loan products)."
+    },
+    {
+      "duty": "3412",
+      "status": "partial",
+      "product": "The member's contact record can be updated, with dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056) and business-defined custom fields defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, packages/db/prisma/schema.prisma:2746); there is no credit or loan file (row 3409). Same status as anchor row 3412 (L053c2).",
+      "followUp": "Referenced: L053c2 lending follow-ups (credit file)."
+    },
+    {
+      "duty": "3417",
+      "status": "partial",
+      "product": "A complaint can be written as a contact note or task (dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056); contact tasks at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293) with a due date and a reminder time (ContactTask.dueDate, remindAt, packages/db/prisma/schema.prisma:3322, 3325)) and money returned as a refund at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2231-2233); Helpdesk, the product's ticket record, is hidden in v1 (packages/shared/src/v1-modules.ts:189-193), so there is no complaint record with status, action and resolution. Same status as anchor row 3417 (L053c2).",
+      "followUp": "None: Helpdesk is deferred to v1+ by ruling."
+    },
+    {
+      "duty": "3414",
+      "status": "missing",
+      "product": "Nothing computes a loan payment schedule with principal and interest: a recurring invoice of a fixed amount on a schedule at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:149-153; RecurringInvoice, packages/db/prisma/schema.prisma:5216-5230) is not tied to a principal or a rate. Same status as anchor row 3414 (L053c2).",
+      "followUp": "Referenced: L053c2 lending follow-ups (amortisation)."
+    },
+    {
+      "duty": "LS-4725",
+      "status": "missing",
+      "product": "Interviewing a person to open an account is a spoken act and no member account record exists (no loan, rate, term, collateral, credit bureau or member share account record exists in the product (author search of packages/db/prisma/schema.prisma for loan, lending, collateral, amortization, credit bureau, share account and savings on this main: the only hits are the business's own cash containers of type LOAN or subtype savings, packages/db/prisma/schema.prisma:9873-9886, which hold the business's own accounts, not members' loans or deposits; the certified anchor LEAN-13-2072.00-L053c2 found no lending record either)); around it, not counted: the person can be a contact (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562)) with a membership number in business-defined custom fields defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, packages/db/prisma/schema.prisma:2746). Same status as the certified row 4725 of LEAN-43-4141.00-L040 is not assumed: that row was rated before LC-D64.",
+      "followUp": "Draft FU-ATLAS-MEMBER-ACCOUNTS (G017 followups): member share and deposit accounts for cooperatives."
+    },
+    {
+      "duty": "LS-4728",
+      "status": "missing",
+      "product": "No deposit account or member ledger: the product records payments only against the business's own invoices (an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:915-922) to one contact (Invoice.contactId, packages/db/prisma/schema.prisma:3653), its payment recorded at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2027-2029), a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2310-2312) and, once paid, a receipt link (apps/server/src/modules/commerce/commerce.controller.ts:2336)), which is revenue, not a member's savings; money held for others is open owner question OQ-ALA-R9, client money (trust accounts), restrictive until ruled (docs/reconstruction/WORK-LEDGER.json:9536-9540).",
+      "followUp": "Draft FU-ATLAS-MEMBER-ACCOUNTS (G017 followups); waits on OQ-ALA-R9 for money held for others."
+    }
+  ],
+  "productGapsNote": "9 rows: 0 covered, 3 partial (3407, 3412, 3417), 6 missing. Rating rule LC-D64 (decisions/CL-OWNER-DECISION-20261217-D64-r1.json): a row is partial only where a reachable v1 page keeps the actual record or schedule the task produces; otherwise missing; 'covered' means a reachable v1 page does the whole duty; every row was checked against the v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES); a hidden or hide-advanced module never makes a row covered or partial.",
+  "roleAccess": [
+    {
+      "role": "Credit union officer",
+      "module": "crm",
+      "access": "write",
+      "why": "members, notes, tasks and custom fields (apps/server/src/modules/crm/crm.controller.ts:612-617, 1054-1056, 1291-1293; apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47)"
+    },
+    {
+      "role": "Credit union officer",
+      "module": "bookings",
+      "access": "write",
+      "why": "applicant meetings (apps/server/src/modules/bookings/bookings.controller.ts:204-207)"
+    },
+    {
+      "role": "Credit union officer",
+      "module": "operations",
+      "access": "write",
+      "why": "approval requests and decisions (apps/server/src/modules/approvals/approval.controller.ts:134-135); author judgement"
+    },
+    {
+      "role": "Credit union officer",
+      "module": "settings",
+      "access": "none",
+      "why": "author judgement"
+    }
+  ],
+  "roleAccessNote": "Modules are the canonical keys: apps/server/src/core/authority/module-vocabulary.ts:46-61 (canonical modules) and :72 (levels none|read|write|admin; this schema's 'approve' is not used). Access levels are author judgement.",
+  "approvals": [
+    {
+      "decision": "Approve a member loan within the officer's limit",
+      "approverRole": "Credit union officer",
+      "moneyLimit": null
+    },
+    {
+      "decision": "Approve a member loan above the officer's limit (referred)",
+      "approverRole": "Credit committee or management (trade practice, UNVERIFIED)",
+      "moneyLimit": null
+    }
+  ],
+  "approvalsNote": "Money limits are null: neither O*NET nor the product sets one; each credit union's policy does. a decision can be asked for on the v1 Approvals page (Work > Approvals, apps/web/src/lib/nav-config.ts:339, gated on operations): the form sends a type, a title, a description and approvers typed as user IDs (apps/web/src/app/app/approvals/page.tsx:153-162; created at apps/server/src/modules/approvals/approval.controller.ts:49-54), decided at operations write (approval.controller.ts:134-135); the page sends no payload, so the request names no application and no amount (ApprovalRequest.payload, packages/db/prisma/schema.prisma:10671).",
+  "ownedEvents": [],
+  "ownedEventsNote": "No prefix is claimed: the records used belong to crm, bookings, approvals and commerce, whose events those modules own.",
+  "licensing": {
+    "required": "unknown",
+    "body": null,
+    "status": "UNVERIFIED",
+    "note": "No primary T&T source checked in this session; none is stated."
+  },
+  "notes": {
+    "siblings": "Anchor 13-2072.00 certified as LEAN-13-2072.00-L053c2.json (ledgers/CL-LEAN-20261217-A266-r1.json; read from Drive 1MpPYBK2I4U3OhN1Y2_aKYCIetBmej2aE); its product cites were on an older main and are re-cited here on the current main (e.g. Approvals nav moved from nav-config.ts:335 to :339, crm routes from 600-602/1042-1045 to 612-617/1054-1056). 43-4141.00 as LEAN-43-4141.00-L040.json (ledgers/CL-LEAN-20261212-A055-r1.json)."
+  }
+}

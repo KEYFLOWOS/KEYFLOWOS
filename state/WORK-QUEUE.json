@@ -8,6 +8,7 @@
   "value": 16,
   "openBatches": [
    "G001",
+   "G017",
    "IG052",
    "IG159",
    "IG160",
@@ -26,15 +27,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
-    "REVIEW": 1,
+    "REVIEW": 2,
     "REPAIR": 1,
-    "AUTHOR": 380
+    "AUTHOR": 379
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 601,
+  "remainingLabels": 599,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -222,6 +223,38 @@
    "queuePosition": 6
   },
   {
+   "id": "G017-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G017",
+   "ids": [
+    "PW-DISC-63ed1047c84d70d4",
+    "PW-DISC-3d3616b894ae0cf5"
+   ],
+   "titles": [
+    "Insurance account executive",
+    "Credit union officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G017-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    16,
+    "G017-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "IG214-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -249,35 +282,6 @@
     4,
     213,
     "IG214-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G017-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G017",
-   "ids": [
-    "PW-DISC-63ed1047c84d70d4",
-    "PW-DISC-3d3616b894ae0cf5"
-   ],
-   "titles": [
-    "Insurance account executive",
-    "Credit union officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    16,
-    "G017-LEAN-AUTHOR"
    ],
    "queuePosition": 8
   },
