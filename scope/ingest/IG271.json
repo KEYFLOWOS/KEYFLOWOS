@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG271-INGEST",
  "ingestBatch": "IG271",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,10 +13,10 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG271",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:20:39Z",
+ "timestampUtc": "2026-12-29T01:34:17Z",
  "labels": [
   {
    "id": "PW-DISC-dbaa0e299ecdce83",
@@ -33,9 +33,18 @@
    "title": "Customs examining officer",
    "onetCode": "33-3051.04",
    "onetTitle": "Customs and Border Protection Officers",
-   "semanticRelation": "exact",
-   "proposedMethod": "ALIAS",
-   "evidence": "O*NET lists 'Customs Officer' (job_titles.csv:19358) under this code only, incumbent-reported; 'Customs Examiner' is under 13-2081.00, tax examiners (job_titles.csv:4078). Tasks read: Task 9454 'Inspect cargo, baggage, and personal articles entering or leaving U.S. for compliance with revenue laws and U.S. customs regulations' (task_statements.csv:10737); Task 9458 'Determine duty and taxes to be paid on goods' (task_statements.csv:10743); Task 9452 'Locate and seize contraband, undeclared merchandise, and vehicles, aircraft, or boats that contain such merchandise' (task_statements.csv:10738); Task 9459 'Collect samples of merchandise for examination, appraisal, or testing' (task_statements.csv:10744); Task 9453 'Interpret and explain laws and regulations to travelers, prospective immigrants, shippers, and manufacturers' (task_statements.csv:10739); Task 9455 'Record and report job-related activities, findings, transactions, violations, discrepancies, and decisions' (task_statements.csv:10742). The queue gives no draft code. 33-3051.04 is taken because it inspects the goods. Exact."
+   "semanticRelation": "narrower",
+   "proposedMethod": "NEEDS_DOSSIER",
+   "evidence": "O*NET lists 'Customs Officer' (job_titles.csv:19358) under this code only, incumbent-reported; 'Customs Examiner' is under 13-2081.00, tax examiners (job_titles.csv:4078). Tasks read: Task 9454 'Inspect cargo, baggage, and personal articles entering or leaving U.S. for compliance with revenue laws and U.S. customs regulations' (task_statements.csv:10737); Task 9458 'Determine duty and taxes to be paid on goods' (task_statements.csv:10743); Task 9452 'Locate and seize contraband, undeclared merchandise, and vehicles, aircraft, or boats that contain such merchandise' (task_statements.csv:10738); Task 9459 'Collect samples of merchandise for examination, appraisal, or testing' (task_statements.csv:10744); Task 9453 'Interpret and explain laws and regulations to travelers, prospective immigrants, shippers, and manufacturers' (task_statements.csv:10739); Task 9455 'Record and report job-related activities, findings, transactions, violations, discrepancies, and decisions' (task_statements.csv:10742). The queue gives no draft code. The head title 'Examining Officer' (job_titles.csv:3947) is under 13-2061.00 Financial Examiners only. 33-3051.04 is kept because it inspects the goods. Narrower: the officer who examines goods and papers, not the one who patrols or checks travellers.",
+   "aliasRefused": "Ambiguous: the head title 'Examining Officer' is under 13-2061.00 only and 'Customs Examiner' under 13-2081.00 only, neither under the anchor, the case LC-D69 refused (pattern HEAD_PHRASE). The dossier must settle whether the post inspects goods at the border (33-3051.04) or examines entries, values and duty on paper."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG271-r1-claude-opus-5-6-Claude-r3.json",
+  "findings": [
+   "Customs examining officer: checked in job_titles.csv; 'Examining Officer' is row 3947 (13-2061.00 only) and 'Customs Examiner' row 4078 (13-2081.00 only) -> method changed to NEEDS_DOSSIER with aliasRefused and relation to narrower (the anchor also covers travellers and patrol); code 33-3051.04 kept"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG271",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
