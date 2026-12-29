@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG182-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG182",
+ "record": {
+  "file": "scope/ingest/IG182.json",
+  "sha256": "1ca48ace4e67c934465c862a1bc6e0ce7ccc833b72108b601e0ee10a2682a4c8",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-b54cd284ac537734",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Building acoustics consultant -> 27-4014.00 (related, NEEDS_DOSSIER). Agree. 'Acoustical Consultant' and 'Acoustical Engineer' are listed under 27-4014.00, and no O*NET task in any engineering or architecture code states building acoustics design, so a related anchor with NEEDS_DOSSIER is right. Checked line by line: 2 of 2 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-b5920a3cc11a272e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Catastrophe modeller -> 15-2011.00 (related, NEEDS_DOSSIER). Agree. Task 3508 of 15-2011.00 covers probability tables for natural disasters and other events; model runs over a portfolio and exposure data cleaning are not stated. Related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Building acoustics consultant: the evidence says the work is 'nearer to 17-1011.00 and 17-2141.00' while anchoring elsewhere, without a reason. A word search finds no task on acoustics or noise in either code, which is the missing reason: the title listing is the only firm link.",
+   "fix": "None needed in the record."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
