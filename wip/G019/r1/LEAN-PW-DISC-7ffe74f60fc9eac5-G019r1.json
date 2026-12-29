@@ -1,0 +1,509 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G019r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G019",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7ffe74f60fc9eac5",
+ "title": "Renewable energy project developer",
+ "globalLabel": {
+  "id": "PW-DISC-7ffe74f60fc9eac5",
+  "title": "Renewable energy project developer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3142 (canonicalCandidate 13-1082.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1082.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 64.7,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1360"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 13-1082.00 (L066c3) and, for the label-specific duties, 11-9199.10 (L257), 11-9199.09 (L097c3) and 11-9199.11 (L183c2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. No O*NET title reads \"Renewable energy project developer\". The nearest are job titles of 11-9199.10 Wind Energy Development Managers: \"Renewable Energy Project Manager\" (job_titles.csv:2163) and \"Project Development Leader\" (job_titles.csv:2159).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "No public page was opened. curl to 8 job and energy hosts was refused by the session proxy, and WebFetch to www.energy.gov, careers.allianz.com, www.themuse.com and jobicy.com failed. Web search summaries were seen but are not used as a source for anything here."
+ },
+ "anchorNote": "The queued anchor 13-1082.00 is kept as the only anchor. Four of the five label-specific duties come from wind occupations, three of them from 11-9199.10 (Wind Energy Development Managers), which may be a closer anchor. That is a question for the queue owner; it is not decided here.",
+ "scopeStatement": "Rated for a developer in a small firm in Trinidad and Tobago that originates solar or wind projects: finds sites, secures land, permits, grid connection, finance and a buyer for the power, then hands over to construction or sells the project. This frame is author judgement (UNVERIFIED). Building and operating the plant are out of the row, and whether a business that will own and run a generating plant is in v1's audience: L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE, owner ruling first. Project development of this kind is outside the v1 launch wedge (D-263, docs/reconstruction/BUILD-MAP-001.md:1270).",
+ "coreDutiesSelectionNote": "Anchored: 8 of the 20 tasks of 13-1082.00, those a developer does before construction. Left out: the tasks about running a delivery team and its technical work (such as assigning duties, conferring with project personnel, and scheduling day-to-day activities), which start after handover, and tasks whose substance is already held by a chosen row. Label-specific: five tasks of 11-9199.09, 11-9199.10 and 11-9199.11 for relations with landowners and authorities, site studies, permits, land, grid and power agreements, and funding.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Microsoft Project",
+   "row": "software_skills.csv:3900"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3894"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:3899"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3907"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3898"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:3922"
+  },
+  {
+   "category": "Document management software",
+   "example": "Adobe Acrobat",
+   "row": "software_skills.csv:3848"
+  },
+  {
+   "category": "Geographic information system",
+   "example": "ESRI ArcGIS software",
+   "row": "software_skills.csv:2981"
+  }
+ ],
+ "toolsNote": "7 of the 90 rows of 13-1082.00 (software_skills.csv:3847-3936), and the mapping software of 11-9199.10 for site work, which the anchor does not list. Energy yield modelling tools have no row in either and are not named.",
+ "records": [
+  {
+   "name": "Site",
+   "fields": [
+    "location and area",
+    "landowner",
+    "resource (sun or wind)",
+    "distance to grid",
+    "constraints",
+    "status"
+   ],
+   "basis": "tasks 15826, 15819; fields are author judgement; not held in the product"
+  },
+  {
+   "name": "Land agreement (option or lease)",
+   "fields": [
+    "landowner",
+    "term and expiry",
+    "payment",
+    "conditions"
+   ],
+   "basis": "task 15827; the nearest product record is an Asset Registry Contract entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:39)"
+  },
+  {
+   "name": "Permit application",
+   "fields": [
+    "authority",
+    "reference",
+    "date sent",
+    "stage",
+    "conditions",
+    "expiry"
+   ],
+   "basis": "task 15837; a granted permit can be an Asset Registry License entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37); the application is not held"
+  },
+  {
+   "name": "Grid connection request and power sale agreement",
+   "fields": [
+    "utility or buyer",
+    "capacity",
+    "stage",
+    "price and term",
+    "signed on"
+   ],
+   "basis": "task 15827; fields are author judgement; not held in the product"
+  },
+  {
+   "name": "Funding application",
+   "fields": [
+    "funder",
+    "amount",
+    "date sent",
+    "outcome"
+   ],
+   "basis": "task 23901; the funder is a Contact (apps/server/src/modules/crm/crm.controller.ts:617); the application is not held"
+  },
+  {
+   "name": "Development cost",
+   "fields": [
+    "supplier",
+    "amount",
+    "date",
+    "what it was for"
+   ],
+   "basis": "task 21469; product Expense or bill (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "The developer finds a possible site and approaches the landowner",
+   "duty": "L-15819"
+  },
+  {
+   "step": "Consultants study the site, its resource and its environment",
+   "duty": "L-15826",
+   "decision": {
+    "question": "Is the site worth pursuing?",
+    "branches": [
+     "yes: negotiate land rights and apply for grid connection",
+     "more data needed: extend the studies",
+     "no: drop the site and record why"
+    ]
+   }
+  },
+  {
+   "step": "The developer negotiates the land agreement, the grid connection and the sale of power",
+   "duty": "L-15827"
+  },
+  {
+   "step": "Permit applications go to the authorities",
+   "duty": "L-15837",
+   "decision": {
+    "question": "What does the authority decide?",
+    "branches": [
+     "granted: record conditions and expiry",
+     "granted after changes: revise and resubmit",
+     "refused: appeal, redesign or stop"
+    ]
+   }
+  },
+  {
+   "step": "The developer applies for funding with the agreements and permits in hand",
+   "duty": "L-23901"
+  },
+  {
+   "step": "Costs and milestones are reported to the directors or investors until handover",
+   "duty": "21478"
+  }
+ ],
+ "journeyNote": "Author judgement; no source was opened for the sequence, and in practice these steps overlap.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: planning and environmental approvals, rules for generating and selling power, grid connection, land title and tax incentives were not checked against a primary source, so nothing is stated."
+ },
+ "roleAccess": [
+  {
+   "role": "Project developer (owner or member)",
+   "module": "crm",
+   "access": "write",
+   "why": "landowners, authorities, consultants and funders as contacts, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Project developer (owner or member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "milestones and site visits in the calendar (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Project developer (owner or member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "email from the business's Gmail (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Project developer (owner or member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "development costs (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Project developer (owner or member)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting documents and filing requests (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval-request.service.ts:34)"
+  },
+  {
+   "role": "Project developer (owner or member)",
+   "module": "content",
+   "access": "write",
+   "why": "agreements and permits in the Asset Registry (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Project developer (owner or member)",
+   "module": "settings",
+   "access": "read",
+   "why": "opening Settings, where Business profile sits (apps/web/src/lib/nav-config.ts:279)"
+  },
+  {
+   "role": "Director",
+   "module": "revenue",
+   "access": "read",
+   "why": "reading the Reports page (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Director",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Roles are author judgement; levels are what the pages need. The Staff role gives bookings write and read on most other modules (apps/server/src/core/authority/module-vocabulary.ts:133), so a member needs levels set by hand (WORK-LEDGER FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874).",
+ "approvals": [
+  {
+   "decision": "Commit money to a site (studies, option payment)",
+   "approverRole": "Director",
+   "moneyLimit": null,
+   "product": "a General request (apps/web/src/app/app/approvals/page.tsx:410) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it names no site or bill"
+  },
+  {
+   "decision": "Sign a land, grid or power agreement",
+   "approverRole": "Director",
+   "moneyLimit": null,
+   "product": "none for the agreement itself; Contracts is deferred by the v1 gate (packages/shared/src/v1-modules.ts:562)"
+  },
+  {
+   "decision": "Drop or sell a project",
+   "approverRole": "Director",
+   "moneyLimit": null,
+   "product": "a General request in words only (apps/web/src/app/app/approvals/page.tsx:410)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The product has no site, permit or agreement event that a v1 page shows; other events were not traced.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration of project developers or energy licences in Trinidad and Tobago; no body is named."
+ },
+ "coreDuties": [
+  {
+   "id": "21463",
+   "duty": "Communicate with key stakeholders to determine project requirements and objectives.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1613",
+    "task_ratings.csv:13896"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21467",
+   "duty": "Identify project needs such as resources, staff, or finances by reviewing project objectives and schedules.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:1614",
+    "task_ratings.csv:13905"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21466",
+   "duty": "Develop or update project plans including information such as objectives, technologies, schedules, funding, and staffing.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:1627",
+    "task_ratings.csv:14022"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21472",
+   "duty": "Negotiate with project stakeholders or suppliers to obtain resources or materials.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:1623",
+    "task_ratings.csv:13986"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21468",
+   "duty": "Identify, review, or select vendors or consultants to meet project needs.",
+   "taskType": "Core",
+   "importance": 3.62,
+   "rows": [
+    "task_statements.csv:1630",
+    "task_ratings.csv:14049"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21470",
+   "duty": "Monitor project milestones and deliverables.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:1619",
+    "task_ratings.csv:13950"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21469",
+   "duty": "Monitor costs incurred by project staff to identify budget issues.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:1624",
+    "task_ratings.csv:13995"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "21478",
+   "duty": "Report project status, such as budget, resources, technical issues, or customer satisfaction, to managers.",
+   "taskType": "Core",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:1628",
+    "task_ratings.csv:14031"
+   ],
+   "anchor": "13-1082.00"
+  },
+  {
+   "id": "L-15819",
+   "duty": "Develop relationships and communicate with customers, site managers, developers, land owners, authorities, utility representatives, or residents.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:1166",
+    "task_ratings.csv:9927"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.09 Wind Energy Operations Managers, task 15819, statement copied exactly (task_statements.csv:1166; importance and type are that occupation's). For this title it is winning over landowners, the utility, authorities and residents before anything is built. The statement is written for wind plants in operation; using it at the development stage is author judgement."
+  },
+  {
+   "id": "L-15826",
+   "duty": "Manage site assessments or environmental studies for wind fields.",
+   "taskType": "Core",
+   "importance": 3.52,
+   "rows": [
+    "task_statements.csv:1187",
+    "task_ratings.csv:10116"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.10 Wind Energy Development Managers, task 15826, statement copied exactly (task_statements.csv:1187; importance and type are that occupation's). The site and environmental studies that decide whether a site can be used. O*NET states it for wind; that it holds for solar and other sources is author judgement."
+  },
+  {
+   "id": "L-15837",
+   "duty": "Prepare or assist in the preparation of applications for environmental, building, or other required permits.",
+   "taskType": "Core",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:1185",
+    "task_ratings.csv:10098"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.10 Wind Energy Development Managers, task 15837, statement copied exactly (task_statements.csv:1185; importance and type are that occupation's). The permits a project needs before it can be built. The anchor states no permitting. O*NET states it for wind; its use for other sources is author judgement."
+  },
+  {
+   "id": "L-15827",
+   "duty": "Lead or support negotiations involving tax agreements or abatements, power purchase agreements, land use, or interconnection agreements.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:1179",
+    "task_ratings.csv:10044"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.10 Wind Energy Development Managers, task 15827, statement copied exactly (task_statements.csv:1179; importance and type are that occupation's). Land rights, grid connection and the sale of power in one statement: the core of origination, absent from the anchor."
+  },
+  {
+   "id": "L-23901",
+   "duty": "Identify and apply for project funding.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:1194",
+    "task_ratings.csv:10179"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.11 Brownfield Redevelopment Specialists and Site Managers, task 23901, statement copied exactly (task_statements.csv:1194; importance and type are that occupation's). Raising the money for a project. The anchor states no fund raising; the statement comes from brownfield redevelopment."
+  }
+ ],
+ "productGaps": [
+  {
+   "duty": "21463",
+   "status": "partial",
+   "product": "the landowner, buyer, investor or utility is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056), reached by email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Not held: agreed requirements as a record of the project; Projects and tasks are deferred to V1.2 by the v1 gate (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185) and not counted",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L026 draft FU-ATLAS-SOLUTION-QUOTE. Referenced."
+  },
+  {
+   "duty": "21467",
+   "status": "missing",
+   "product": "working out the people, consultants and money a project needs is planning; no page a v1 user reaches holds a project to plan for. Projects and tasks are deferred to V1.2 by the v1 gate (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185) and not counted",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT and L002 draft FU-ATLAS-ENGAGEMENT-RECORD (V1.2 return of Projects). Referenced."
+  },
+  {
+   "duty": "21466",
+   "status": "missing",
+   "product": "developing the project plan is planning, missing under the rating rule. Projects and tasks are deferred to V1.2 by the v1 gate (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185) and not counted. A written proposal draft (apps/server/src/modules/documents/document-taxonomy.ts:206) is around it, not counted",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT and L002 draft FU-ATLAS-ENGAGEMENT-RECORD (V1.2 return of Projects). Referenced."
+  },
+  {
+   "duty": "21472",
+   "status": "missing",
+   "product": "negotiating with suppliers and stakeholders is a negotiation. Contacts and notes are kept around it, not counted; Procurement is deferred by the v1 gate (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728), todo; referenced. The negotiation: not drafted."
+  },
+  {
+   "duty": "21468",
+   "status": "partial",
+   "product": "surveyors, environmental consultants and engineers are contacts typed Supplier or Contractor (packages/shared/src/contact-relationship.ts:6; packages/shared/src/contact-relationship.ts:9) with notes (apps/server/src/modules/crm/crm.controller.ts:1056), and a Vendor Evaluation Checklist can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:277) with the document generator (apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21) on Settings > Business profile (apps/web/src/lib/nav-config.ts:282). Not held: their quotations side by side and the choice made",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728), todo; referenced."
+  },
+  {
+   "duty": "21470",
+   "status": "partial",
+   "product": "a milestone such as a permit decision date is a dated contact task at crm write (apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3322) or a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450). Not held: the milestones of one project together, with slippage; Projects and tasks are deferred to V1.2 by the v1 gate (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185) and not counted",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "21469",
+   "status": "partial",
+   "product": "development costs (studies, fees, option payments) are expenses or bills at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30) that can name a contact (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:220). Not held: cost per project against a budget; Expense budgets are deferred by the v1 gate (packages/shared/src/v1-modules.ts:279)",
+   "followUp": "L006 draft FU-ATLAS-EXPENSE-CLAIM; L178 draft FU-ATLAS-OPERATING-BUDGET. Referenced."
+  },
+  {
+   "duty": "21478",
+   "status": "partial",
+   "product": "the business's own money figures are on the Reports page (apps/web/src/lib/nav-config.ts:250; apps/server/src/modules/reports/reports.controller.ts:237), an Investor Update can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:268) with the document generator (apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21) on Settings > Business profile (apps/web/src/lib/nav-config.ts:282), and a status note goes by email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Not held: the status of one project; Projects and tasks are deferred to V1.2 by the v1 gate (packages/shared/src/v1-modules.ts:515; D-178, docs/reconstruction/BUILD-MAP-001.md:1185) and not counted",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L058 draft FU-ATLAS-PROJECT-RISK-LOG. Referenced."
+  },
+  {
+   "duty": "L-15819",
+   "status": "partial",
+   "product": "landowners, the utility, authorities and residents are contacts at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with notes (apps/server/src/modules/crm/crm.controller.ts:1056) and dated follow-ups (apps/server/src/modules/crm/crm.controller.ts:1293), reached by email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Not held: a log of calls and meetings, an objection with its answer, or which site a person belongs to",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L004 draft FU-ATLAS-COMPLAINT-LOG. Referenced."
+  },
+  {
+   "duty": "L-15826",
+   "status": "missing",
+   "product": "managing site and environmental studies is directing consultants and judging results. The consultant's bill (apps/server/src/modules/expenses/bills.controller.ts:30) and the visit in the calendar (apps/server/src/modules/calendar/calendar.controller.ts:450) are around it, not counted",
+   "followUp": "The report filed against a record: L011 draft FU-ATLAS-RECORD-FILING; referenced. Managing the studies: not drafted."
+  },
+  {
+   "duty": "L-15837",
+   "status": "partial",
+   "product": "the covering letter can be an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), to the authority as a contact, with a dated task for the reply (apps/server/src/modules/crm/crm.controller.ts:1293); a permit once granted can be a License entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37) with an expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117) in the Asset Registry (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387) under Settings > Business profile (apps/web/src/lib/nav-config.ts:282), whose saving needs content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19) and which lists Upcoming expirations when opened (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:231). Not held: the application with its documents, reference, stage and conditions",
+   "followUp": "The L061 amendment (permits per job) of L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS. Referenced."
+  },
+  {
+   "duty": "L-15827",
+   "status": "missing",
+   "product": "negotiating land, grid connection and power sale agreements is a negotiation. 'landowner', 'land lease', 'easement', 'site acquisition', 'interconnection', 'grid connection', 'offtake' and 'power purchase' find nothing searched over apps and packages (.ts, .tsx, .prisma, tests excluded). Around it, not counted: a signed agreement can be a Contract entry with one expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:39; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117); the Contracts module is deferred by the v1 gate (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "Contracts return by release decision (D-152, docs/reconstruction/BUILD-MAP-001.md:1159), not drafted; whether a business that will own and run a generating plant is in v1's audience: L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE, owner ruling first; referenced. The negotiation: not drafted."
+  },
+  {
+   "duty": "L-23901",
+   "status": "partial",
+   "product": "preparing the application: a Proposal Template or Budget Template can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:206; apps/server/src/modules/documents/document-taxonomy.ts:201) with the document generator (apps/web/src/app/app/profile/components/documents-tab.tsx:291) at operations write (apps/server/src/modules/documents/documents.controller.ts:21) on Settings > Business profile (apps/web/src/lib/nav-config.ts:282); it belongs to the business only, with no link to a funder (packages/db/prisma/schema.prisma:7065). The funder is a contact, typed Investor if wanted (packages/shared/src/contact-relationship.ts:8), with a note (apps/server/src/modules/crm/crm.controller.ts:1056) and a dated task (apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the application with amount, date sent and outcome. Finding funders is research, missing within the row",
+   "followUp": "G003 draft FU-ATLAS-FINANCE-APPLICATION-TRACK (lender applications); L049 draft FU-ATLAS-DONATIONS point (4) as amended by L183 (funding applications). Referenced."
+  }
+ ],
+ "productGapsNote": "0 covered; 8 partial (21463, 21468, 21470, 21469, 21478, L-15819, L-15837, L-23901); 5 missing (21467, 21466, 21472, L-15826, L-15827). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; negotiating, planning, directing and judging acts are missing. Differences from the certified 13-1082.00 (L066c3): none in status on the 8 shared rows. L-15826, L-15837 and L-15827 have the status of 11-9199.10 (L257), L-15819 that of 11-9199.09 (L097c3) and L-23901 that of 11-9199.11 (L183c2). The product text is written for this title. No follow-up is drafted: each gap found is held by a draft, a plan item or a ruling named in its row.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:43:55Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

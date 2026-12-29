@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G016",
+   "G019",
    "IG011",
    "IG052",
    "IG070",
@@ -34,15 +35,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 8,
-    "REVIEW": 2,
+    "REVIEW": 3,
     "REPAIR": 5,
-    "AUTHOR": 393
+    "AUTHOR": 392
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 631,
+  "remainingLabels": 629,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -349,6 +350,38 @@
    "queuePosition": 10
   },
   {
+   "id": "G019-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G019",
+   "ids": [
+    "PW-DISC-798e29d9dde2282c",
+    "PW-DISC-7ffe74f60fc9eac5"
+   ],
+   "titles": [
+    "Reinsurance technician",
+    "Renewable energy project developer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G019-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    18,
+    "G019-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 11
+  },
+  {
    "id": "IG070-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -377,7 +410,7 @@
     69,
     "IG070-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG132-INGEST-REPAIR-R2",
@@ -408,7 +441,7 @@
     131,
     "IG132-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "IG141-INGEST-REPAIR-R2",
@@ -439,7 +472,7 @@
     140,
     "IG141-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "IG155-INGEST-REPAIR-R2",
@@ -470,7 +503,7 @@
     154,
     "IG155-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -501,7 +534,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -530,7 +563,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G018-LEAN-AUTHOR",
@@ -558,35 +591,6 @@
     1,
     17,
     "G018-LEAN-AUTHOR"
-   ],
-   "queuePosition": 17
-  },
-  {
-   "id": "G019-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G019",
-   "ids": [
-    "PW-DISC-798e29d9dde2282c",
-    "PW-DISC-7ffe74f60fc9eac5"
-   ],
-   "titles": [
-    "Reinsurance technician",
-    "Renewable energy project developer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    18,
-    "G019-LEAN-AUTHOR"
    ],
    "queuePosition": 18
   },

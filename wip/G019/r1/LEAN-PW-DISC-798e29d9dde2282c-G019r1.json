@@ -1,0 +1,459 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G019r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G019",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-798e29d9dde2282c",
+ "title": "Reinsurance technician",
+ "globalLabel": {
+  "id": "PW-DISC-798e29d9dde2282c",
+  "title": "Reinsurance technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2802 (canonicalCandidate 43-9041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-9041.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 65.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1323"
+ },
+ "derivedFrom": "New dossier. Compared with the certified 43-9041.00 (L062c1) and, for the label-specific duties, 43-3021.00 (L024) and 43-3031.00 (L001c1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. O*NET lists \"Reinsurance Clerk\" as a job title of 43-9041.00 (job_titles.csv:26031) and \"Reinsurance Claims Analyst\" under 13-1031.00 (job_titles.csv:2432); no title reads \"Reinsurance technician\".",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "No public page was opened. curl to 8 job and energy hosts was refused by the session proxy, and WebFetch to www.energy.gov, careers.allianz.com, www.themuse.com and jobicy.com failed. Web search summaries were seen but are not used as a source for anything here."
+ },
+ "scopeStatement": "Rated for a technician in the reinsurance or finance section of a small insurer, agency or broker in Trinidad and Tobago that passes part of its risk to reinsurers (outward reinsurance): recording cessions, preparing accounts, collecting recoveries. This frame is author judgement (UNVERIFIED). Placing the cover, pricing and accepting risk belong to underwriters and brokers. Insurance businesses are outside the v1 launch wedge (D-263, docs/reconstruction/BUILD-MAP-001.md:1270), and whether they are served at all is an open owner question held by L016 draft FU-ATLAS-POLICY-BOOK. No underwriting, cover-decision or claims-decision feature is proposed.",
+ "coreDutiesSelectionNote": "Anchored: 8 of the 25 tasks of 43-9041.00. 23336 has no rating in O*NET, so importance is null; it is included because premium and commission calculation is central here, and the certified anchor dossier covers it only in substance under other rows. Left out: tasks about individual policyholders and direct policies (such as applications, interviews with clients, paying small claims and deciding cover), done by the ceding office's policy and claims staff. Label-specific: four tasks of other occupations for broker contact on reinsured claims, technical accounts, reconciling statements and watching balances. O*NET has no task that mentions a treaty, cession or bordereau.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28295"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:28298"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:28301"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:28294"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Account management software",
+   "row": "software_skills.csv:28279"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Policy issuance system software",
+   "row": "software_skills.csv:28302"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Claim processing system software",
+   "row": "software_skills.csv:28283"
+  }
+ ],
+ "toolsNote": "7 of the 27 rows of 43-9041.00 (software_skills.csv:28279-28305). Medical coding, check processing and loss-estimating rows are left out. O*NET names no reinsurance administration system.",
+ "records": [
+  {
+   "name": "Reinsurance contract (treaty or facultative slip)",
+   "fields": [
+    "reinsurers and shares",
+    "broker",
+    "class of business",
+    "period",
+    "retention and limit",
+    "commission rate",
+    "accounting dates"
+   ],
+   "basis": "tasks 23319, 23336; fields are author judgement; not held in the product"
+  },
+  {
+   "name": "Cession",
+   "fields": [
+    "policy reference",
+    "contract it falls under",
+    "sum insured, retained and ceded",
+    "premium ceded",
+    "dates"
+   ],
+   "basis": "tasks 23319, 23326; fields are author judgement; not held in the product"
+  },
+  {
+   "name": "Technical account to a reinsurer",
+   "fields": [
+    "period",
+    "premium ceded",
+    "commission",
+    "claims recovered",
+    "balance",
+    "currency"
+   ],
+   "basis": "task 23240; the nearest product record is an Invoice (packages/db/prisma/schema.prisma:3653)"
+  },
+  {
+   "name": "Claim recovery",
+   "fields": [
+    "claim reference",
+    "loss date",
+    "gross paid and reserved",
+    "reinsurer's share",
+    "notified on",
+    "collected on"
+   ],
+   "basis": "tasks 23316, 21440; fields are author judgement; not held in the product"
+  },
+  {
+   "name": "Reinsurer or broker contact",
+   "fields": [
+    "company",
+    "people",
+    "email",
+    "notes",
+    "next follow-up"
+   ],
+   "basis": "tasks 23317, 21440; product Contact (apps/server/src/modules/crm/crm.controller.ts:617) and ContactTask (packages/db/prisma/schema.prisma:3322)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "A policy is issued above what the office keeps; the technician checks the contract terms and records the cession",
+   "duty": "23319",
+   "decision": {
+    "question": "Does the risk fall within the treaty?",
+    "branches": [
+     "yes: cede it under the treaty",
+     "no: pass it to the underwriter for separate (facultative) cover",
+     "unclear: ask the insured's agent or the underwriter for the missing details"
+    ]
+   }
+  },
+  {
+   "step": "The technician works out ceded premium and commission",
+   "duty": "23336"
+  },
+  {
+   "step": "At the period end the technician prepares the account for each reinsurer or broker",
+   "duty": "L-23240"
+  },
+  {
+   "step": "The statement that comes back is compared with the office's own figures",
+   "duty": "L-2496",
+   "decision": {
+    "question": "Do the two agree?",
+    "branches": [
+     "yes: settle or collect the balance",
+     "no: note the difference and query it with the broker"
+    ]
+   }
+  },
+  {
+   "step": "When a large claim arises the technician notifies the reinsurer through the broker and sends what is asked for",
+   "duty": "L-21440"
+  },
+  {
+   "step": "The technician watches recoveries and premium due until they are paid",
+   "duty": "L-2505"
+  }
+ ],
+ "journeyNote": "Author judgement; no source was opened for the sequence.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on reinsurance arrangements, approved reinsurers, returns to a supervisor, tax on premium paid abroad and foreign exchange were not checked against a primary source, so nothing is stated."
+ },
+ "roleAccess": [
+  {
+   "role": "Reinsurance technician (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "reinsurers and brokers as contacts, notes and chasing tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Reinsurance technician (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "journals, invoices, bank reconciliation and email (apps/server/src/modules/finance/finance.controller.ts:156; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/finance/finance.controller.ts:1128; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Reinsurance technician (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "premium owed to reinsurers as bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Reinsurance technician (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "filing a General request (apps/server/src/modules/approvals/approval-request.service.ts:34)"
+  },
+  {
+   "role": "Reinsurance or finance manager",
+   "module": "revenue",
+   "access": "read",
+   "why": "reading A/R aging and the reconciliation report (apps/server/src/modules/reports/reports.controller.ts:309; apps/server/src/modules/finance/finance.controller.ts:1184)"
+  },
+  {
+   "role": "Reinsurance or finance manager",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Roles are author judgement; levels are what the pages need. The Bookkeeper invitation choice (apps/web/src/app/app/settings/team/page.tsx:32) gives only the Staff levels for revenue and expenses (apps/web/src/app/app/settings/team/page.tsx:35), which are read (apps/server/src/core/authority/module-vocabulary.ts:133), so this member needs levels set by hand (WORK-LEDGER FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874).",
+ "approvals": [
+  {
+   "decision": "Pay a balance to a reinsurer or broker",
+   "approverRole": "Reinsurance or finance manager",
+   "moneyLimit": null,
+   "product": "a General request (apps/web/src/app/app/approvals/page.tsx:410) decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); it carries no linked bill"
+  },
+  {
+   "decision": "Accept a disputed difference or write off a recovery",
+   "approverRole": "Reinsurance or finance manager",
+   "moneyLimit": null,
+   "product": "a General request in words only (apps/web/src/app/app/approvals/page.tsx:410); the correction is a journal (apps/server/src/modules/finance/finance.controller.ts:156)"
+  },
+  {
+   "decision": "Cede outside the treaty",
+   "approverRole": "Underwriter",
+   "moneyLimit": null,
+   "product": "none; an underwriting decision, not proposed"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The product has no cession or recovery event, and events raised by invoices and journals were not traced.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on registration of insurance staff in Trinidad and Tobago; no body is named."
+ },
+ "coreDuties": [
+  {
+   "id": "23319",
+   "duty": "Process and record new insurance policies and claims.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:13292",
+    "task_ratings.csv:116451"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23336",
+   "duty": "Calculate premiums, refunds, commissions, adjustments, or new reserve requirements, using insurance rate standards.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:13307"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23315",
+   "duty": "Post or attach information to claim file.",
+   "taskType": "Core",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:13288",
+    "task_ratings.csv:116415"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23316",
+   "duty": "Transmit claims for payment or further investigation.",
+   "taskType": "Core",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:13289",
+    "task_ratings.csv:116424"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23317",
+   "duty": "Contact insured or other involved persons to obtain missing information.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:13290",
+    "task_ratings.csv:116433"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23322",
+   "duty": "Correspond with insured or agent to obtain information or to inform them of account status or changes.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:13295",
+    "task_ratings.csv:116478"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23320",
+   "duty": "Organize or work with detailed office or warehouse records, using computers to enter, access, search or retrieve data.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:13293",
+    "task_ratings.csv:116460"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "23326",
+   "duty": "Transcribe data to worksheets, and enter data into computer for use in preparing documents and adjusting accounts.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:13299",
+    "task_ratings.csv:116514"
+   ],
+   "anchor": "43-9041.00"
+  },
+  {
+   "id": "L-21440",
+   "duty": "Communicate with reinsurance brokers to obtain information necessary for processing claims.",
+   "taskType": "Supplemental",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:1296",
+    "task_ratings.csv:11097"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1031.00 Claims Adjusters, Examiners, and Investigators, task 21440, statement copied exactly (task_statements.csv:1296; importance and type are that occupation's). The one O*NET task that names reinsurance work with brokers: getting what is needed to collect or settle a reinsured claim."
+  },
+  {
+   "id": "L-23240",
+   "duty": "Prepare itemized statements, bills, or invoices and record amounts due for items purchased or services rendered.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:12507",
+    "task_ratings.csv:109431"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3021.00 Billing and Posting Clerks, task 23240, statement copied exactly (task_statements.csv:12507; importance and type are that occupation's). For this title the statement is the periodic technical account to a reinsurer: premium ceded, less commission and claims recovered, and the balance. That reading is author judgement; the statement comes from billing clerks."
+  },
+  {
+   "id": "L-2496",
+   "duty": "Reconcile or note and report discrepancies found in records.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12539",
+    "task_ratings.csv:109719"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2496, statement copied exactly (task_statements.csv:12539; importance and type are that occupation's). For this title the records compared are the office's own cession figures and the statement of the reinsurer or broker. That reading is author judgement; the statement comes from bookkeeping clerks."
+  },
+  {
+   "id": "L-2505",
+   "duty": "Monitor status of loans and accounts to ensure that payments are up to date.",
+   "taskType": "Supplemental",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12548",
+    "task_ratings.csv:109800"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2505, statement copied exactly (task_statements.csv:12548; importance and type are that occupation's). For this title the accounts are the balances reinsurers owe on recoveries and the premium owed to them. That reading is author judgement; the statement comes from bookkeeping clerks."
+  }
+ ],
+ "productGaps": [
+  {
+   "duty": "23319",
+   "status": "missing",
+   "product": "recording a new cession, treaty or reinsured claim: no treaty, cession, bordereau, policy, premium or claim record exists: 'reinsur', 'cession', 'cedant' and 'bordereau' are not used in this sense anywhere, searched over apps and packages (.ts, .tsx, .prisma, tests excluded), and the schema's insurance fields describe the business's own cover (packages/db/prisma/schema.prisma:6540). A free-text note on a reinsurer's contact has no layer, share, dates or status and is not that record",
+   "followUp": "L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23336",
+   "status": "missing",
+   "product": "working out ceded premium, ceding commission, adjustments and reserves: no treaty, cession, bordereau, policy, premium or claim record exists: 'reinsur', 'cession', 'cedant' and 'bordereau' are not used in this sense anywhere, searched over apps and packages (.ts, .tsx, .prisma, tests excluded), and the schema's insurance fields describe the business's own cover (packages/db/prisma/schema.prisma:6540). The Commission Split and Split-Payer Billing tabs (apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:130; apps/web/src/app/app/settings/compliance/capability-engines-workbench.tsx:131; shown at apps/web/src/app/app/settings/compliance/page.tsx:134) take typed amounts, apply a percentage and save nothing, so they are not counted. The journal that books a result is rated under 23326",
+   "followUp": "L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23315",
+   "status": "partial",
+   "product": "information can be posted only to the contact of the reinsurer, broker or insured, as a note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056) or a business-defined field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47), which keeps one value per contact (packages/db/prisma/schema.prisma:2746). Not held: a claim file, or a document filed on the contact from the contact page",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23316",
+   "status": "partial",
+   "product": "a claim can be sent to the reinsurer or broker as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), carrying recipient, subject and body only (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so no bordereau or slip can be attached; inside the office it can be passed on as a General request (apps/web/src/app/app/approvals/page.tsx:410) on the Approvals page (apps/web/src/lib/nav-config.ts:339) at operations write (apps/server/src/modules/approvals/approval-request.service.ts:34). Not held: the claim itself, or a record that the reinsurer was notified and when; the page sends no linked record with a request",
+   "followUp": "WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (docs/reconstruction/WORK-LEDGER.json:7949) on who decides a request. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23317",
+   "status": "partial",
+   "product": "the insured or the ceding office is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), reached by email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), carrying recipient, subject and body only (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so no bordereau or slip can be attached; the chase is a dated contact task (apps/server/src/modules/crm/crm.controller.ts:1293; packages/db/prisma/schema.prisma:3322) and the answer a note (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: what is still missing on which cession or claim",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23322",
+   "status": "partial",
+   "product": "letters to the agent or broker go as an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), carrying recipient, subject and body only (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so no bordereau or slip can be attached. Not held: the status of the cession to report, and the sent letter as a dated document on the contact",
+   "followUp": "L051 draft FU-ATLAS-BUSINESS-CORRESPONDENCE; L005 draft FU-ATLAS-INTERACTION-LOG. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23320",
+   "status": "partial",
+   "product": "contacts are entered (apps/server/src/modules/crm/crm.controller.ts:617), searched (apps/server/src/modules/crm/crm.controller.ts:524) and exported (apps/web/src/lib/contacts-export.ts:72). That covers the list of reinsurers and brokers; no treaty, cession, bordereau, policy, premium or claim record exists: 'reinsur', 'cession', 'cedant' and 'bordereau' are not used in this sense anywhere, searched over apps and packages (.ts, .tsx, .prisma, tests excluded), and the schema's insurance fields describe the business's own cover (packages/db/prisma/schema.prisma:6540)",
+   "followUp": "L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "23326",
+   "status": "partial",
+   "product": "the adjusting of accounts: ceded premium, commission and recoveries can be entered as a manual journal on the Journal entries page (apps/web/src/lib/nav-config.ts:257) at revenue write (apps/server/src/modules/finance/finance.controller.ts:156). Not held: a cession worksheet. A foreign-currency account needs Exchange rates, which v1 defers (packages/shared/src/v1-modules.ts:333)",
+   "followUp": "Exchange rates return by release decision (D-13), not drafted. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "L-21440",
+   "status": "partial",
+   "product": "the broker is a contact, typed Partner if the office likes (packages/shared/src/contact-relationship.ts:7), reached by email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591), opened from the contact page (apps/web/src/components/contacts/contact-insight-card.tsx:181), carrying recipient, subject and body only (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so no bordereau or slip can be attached, with a dated task to chase (apps/server/src/modules/crm/crm.controller.ts:1293) and the reply kept as a note (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: the claim the request is about, or the call",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "L-23240",
+   "status": "partial",
+   "product": "an amount due from a reinsurer can be an invoice with free-text lines to that contact at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; packages/db/prisma/schema.prisma:3696). It books as the business's own sale, which a recovery is not, so its accounting use here is for an accountant to judge. Not held: a statement netting ceded premium, commission and claims; the server's per-customer balance (apps/server/src/modules/finance/finance.controller.ts:397) is called by no web page (searched apps/web/src for its path)",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS (statement of account, as amended by L024). L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "L-2496",
+   "status": "partial",
+   "product": "the cash side: settlements in the bank are reconciled at revenue write (apps/server/src/modules/finance/finance.controller.ts:1128) on the Reconcile bank page (apps/web/src/lib/nav-config.ts:253), and the statement report downloads as CSV showing the matched lines and the difference between the statement balance and the books (apps/server/src/modules/finance/finance.controller.ts:1184). Not held: comparing the office's cessions with a reinsurer's or broker's statement; a difference there can only be written as a note (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "followUp": "WORK-LEDGER FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874): the Bookkeeper choice gives revenue read only. L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  },
+  {
+   "duty": "L-2505",
+   "status": "partial",
+   "product": "if recoveries are invoiced and ceded premium is entered as bills at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30), the A/R Aging and A/P Aging tabs (apps/web/src/app/app/reports/components/report-types.ts:22; apps/web/src/app/app/reports/components/report-types.ts:23) on Reports (apps/web/src/lib/nav-config.ts:250) show overdue balances by customer and vendor (apps/server/src/modules/reports/reports.controller.ts:309; apps/server/src/modules/reports/reports.controller.ts:325). Not held: balances by treaty or underwriting year, or a payment warranty date",
+   "followUp": "L016 draft FU-ATLAS-POLICY-BOOK: whether insurance businesses are in v1 at all is its owner question, and its L055 amendment proposes that an insurer's reinsurance stays out of scope whatever the ruling. Referenced, not amended."
+  }
+ ],
+ "productGapsNote": "0 covered; 10 partial (23315, 23316, 23317, 23322, 23320, 23326, L-21440, L-23240, L-2496, L-2505); 2 missing (23319, 23336). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; negotiating, planning, directing and judging acts are missing. Differences from the certified 43-9041.00 (L062c1): none in status on the 7 shared rows; 23336 is a row here and is not one there. L-23240 has the status of 43-3021.00 (L024), L-2496 and L-2505 that of 43-3031.00 (L001c1). L-21440 has no precedent: the certified 13-1031.00 does not rate it; it is rated like 23317, the same act towards a broker. New on main since the anchor: an Insurance Agency & Brokerage pack (packages/shared/src/capabilities/archetype-packs.ts:279), which changes wording and defaults and holds no policy or cession, and the Compliance page calculators, which save nothing; neither changes a rating (LC-D62). No follow-up is drafted: L055 already placed reinsurance with the L016 owner question.",
+ "timing": {
+  "builtUtc": "2026-12-29T03:43:55Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
