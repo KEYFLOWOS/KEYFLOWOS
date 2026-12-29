@@ -1,0 +1,585 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G020r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G020",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8b894c93c80d91bd",
+ "title": "Festival logistics coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-8b894c93c80d91bd",
+  "title": "Festival logistics coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3506 (canonicalCandidate 13-1121.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1121.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 62.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1400"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 13-1121.00 (L071c2) and, for the label-specific duties, 43-5032.00 (L030c1), 13-1081.00 (L074c3) and 11-3071.00 (L041c2). 43-5071.00 is certified in depth only, which carries no product rating, so L-20276 is rated here without a precedent. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:83. The 21 tasks of 13-1121.00 are task_statements.csv:1644-1664. No O*NET job title is Festival Logistics Coordinator, Festival Coordinator, Event Logistics Coordinator or Site Logistics Coordinator. Near titles: \"Logistics Coordinator\" (13-1081.00, job_titles.csv:2912), \"Logistics Coordinator\" (11-3071.00, job_titles.csv:819), \"Logistics Coordinator\" (43-5011.00, job_titles.csv:24954), \"Transportation Coordinator\" (13-1081.00, job_titles.csv:2931), \"Event Coordinator\" (13-1121.00, job_titles.csv:3058) and \"Special Events Coordinator\" (13-1121.00, job_titles.csv:3075).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page per title was tried once (a UK occupation standard for heat network maintenance and a festival position description); the network settings did not allow either, so no web page is a source. Search results showed that both jobs exist under close names; nothing in this file rests on them."
+ },
+ "scopeStatement": "Reading chosen: the person who gets people, vehicles, equipment and supplies onto a festival site, around it and off it again, working under a producer. The job runs from the site plan and hire orders, through the build and show days, to the clearing of the site. Setting: a small festival organiser or event production firm in Trinidad and Tobago. The programme, artists, ticket sales, sponsors and publicity belong to other people. In KEYFLOW the festival itself has no v1 record: Events are hidden by the v1 gate (packages/shared/src/v1-modules.ts:222). What a member can keep is suppliers as contacts, dated entries on the calendar, crew jobs as bookings, the firm's own stock by location, and bills. Onboarding has an Events, DJs & Rentals template (apps/server/src/modules/onboarding-concierge/industry-templates.ts:209), added since the certified anchor was written. Another label in the ingest queue, Festival operations manager (PW-DISC-ac42d4bc335c5137, scope/ingest/IG164.json), has the same anchor; its file gives it site planning, water, power, waste, police and medical teams, and building and clearing the site, so clearing the site is shared and the rest differs.",
+ "coreDuties": [
+  {
+   "id": "1214",
+   "duty": "Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1646",
+    "task_ratings.csv:14193"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1215",
+   "duty": "Arrange the availability of audio-visual equipment, transportation, displays, and other event needs.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:1647",
+    "task_ratings.csv:14202"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1211",
+   "duty": "Confer with staff at a chosen event site to coordinate details.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:1648",
+    "task_ratings.csv:14211"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1216",
+   "duty": "Inspect event facilities to ensure that they conform to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:1649",
+    "task_ratings.csv:14220"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1212",
+   "duty": "Review event bills for accuracy and approve payment.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1645",
+    "task_ratings.csv:14184"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1217",
+   "duty": "Maintain records of event aspects, including financial details.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:1650",
+    "task_ratings.csv:14229"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1210",
+   "duty": "Monitor event activities to ensure compliance with applicable regulations and laws, satisfaction of participants, and resolution of any problems that arise.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1651",
+    "task_ratings.csv:14238"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1219",
+   "duty": "Negotiate contracts with such service providers and suppliers as hotels, convention centers, and speakers.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:1652",
+    "task_ratings.csv:14247"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1222",
+   "duty": "Evaluate and select providers of services according to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:1653",
+    "task_ratings.csv:14256"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1226",
+   "duty": "Hire, train, and supervise volunteers and support staff required for events.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:1655",
+    "task_ratings.csv:14274"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "L-2727",
+   "duty": "Prepare daily work and run schedules.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:13032",
+    "task_ratings.csv:114111"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, task 2727, statement copied exactly (task_statements.csv:13032; importance and type are that occupation's). For this title: the timetable of the build, show and clearing days: which truck, crew and supplier is due where and when. The planner anchor has no task about vehicle or crew timetables."
+  },
+  {
+   "id": "L-2732",
+   "duty": "Determine types or amounts of equipment, vehicles, materials, or personnel required, according to work orders or specifications.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:13039",
+    "task_ratings.csv:114174"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, task 2732, statement copied exactly (task_statements.csv:13039; importance and type are that occupation's). For this title: working out how many trucks, forklifts, generators, cable ramps, fence panels and people each day needs, from the production, vendor and artist lists."
+  },
+  {
+   "id": "L-8934",
+   "duty": "Direct availability and allocation of materials, supplies, and finished products.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1535",
+    "task_ratings.csv:13194"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.00 Logisticians, task 8934, statement copied exactly (task_statements.csv:1535; importance and type are that occupation's). For this title: sending radios, fencing, tables, water and other stock from the store to each stage, gate and vendor area, and getting it back."
+  },
+  {
+   "id": "L-8939",
+   "duty": "Direct team activities, establishing task priorities, scheduling and tracking work assignments, providing guidance, and ensuring the availability of resources.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:1538",
+    "task_ratings.csv:13221"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1081.00 Logisticians, task 8939, statement copied exactly (task_statements.csv:1538; importance and type are that occupation's). For this title: setting the day's priorities for drivers, loaders and runners, giving each a job and place, and following it."
+  },
+  {
+   "id": "L-20276",
+   "duty": "Examine shipment contents and compare with records, such as manifests, invoices, or orders, to verify accuracy.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:13129",
+    "task_ratings.csv:114984"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5071.00 Shipping, Receiving, and Inventory Clerks, task 20276, statement copied exactly (task_statements.csv:13129; importance and type are that occupation's). For this title: checking what comes through the delivery gate against the order or hire list, before the driver leaves."
+  },
+  {
+   "id": "L-21346",
+   "duty": "Resolve problems concerning transportation, logistics systems, imports or exports, or customer issues.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:474",
+    "task_ratings.csv:3825"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3071.00 Transportation, Storage, and Distribution Managers, task 21346, statement copied exactly (task_statements.csv:474; importance and type are that occupation's). For this title: a late truck, a blocked access road, a wrong hire item or a supplier dispute while the site is running."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 10 of the 21 planner tasks. Left out: 1209 and 1213 (the client's brief, programme and whole budget: the producer), 1218 (review of the whole event), 1221 (office administration), 1220 (sponsors and committees), 1223 (keeping up with the trade), 1224 (registration), 1229 (topics and speakers), 1228 and 1225 (promotion), and 1227 (permits: the producer applies, and which permits apply was not checked). Label-specific: six tasks copied exactly from four other O*NET codes, for the timetable, quantities, stock, crew, gate check and transport problems. They are what makes this job different from an event planner's.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Event Management Software",
+   "row": "software_skills.csv:4163"
+  },
+  {
+   "category": "Project management software",
+   "example": "Events Operations Software",
+   "row": "software_skills.csv:4164"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Trimble SketchUp Pro",
+   "row": "software_skills.csv:4197"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Project",
+   "row": "software_skills.csv:4187"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:4169"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4183"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:4185"
+  }
+ ],
+ "toolsNote": "7 of the software rows O*NET lists for 13-1121.00. SketchUp stands for drawing a site layout. Radios, phones, passes and forklifts are not software and O*NET 31.0 has no row for them in the files used. Which programs a Trinidad and Tobago festival uses was not checked.",
+ "records": [
+  {
+   "name": "Delivery and vehicle timetable",
+   "fields": [
+    "date, arrival and leaving time",
+    "supplier, vehicle and driver phone",
+    "load",
+    "gate and unloading place",
+    "machine needed to unload",
+    "arrived, unloaded, left"
+   ],
+   "basis": "tasks 2727, 1215; product: a calendar entry with title, times and description, no vehicle or gate"
+  },
+  {
+   "name": "Hire and equipment list",
+   "fields": [
+    "item and quantity",
+    "owner or hire firm",
+    "hire start and return date",
+    "place on site",
+    "delivered and condition",
+    "returned and damage"
+   ],
+   "basis": "tasks 1215, 8934, 20276; product: own stock by location only; nothing for hired-in goods"
+  },
+  {
+   "name": "Crew call sheet",
+   "fields": [
+    "name and phone",
+    "job and place",
+    "start, end and breaks",
+    "who they report to",
+    "pass issued"
+   ],
+   "basis": "tasks 8939, 1226; product: a booking with one staff member, time, place and notes"
+  },
+  {
+   "name": "Site and access sheet",
+   "fields": [
+    "gates and opening times",
+    "routes and one-way system",
+    "weight and height limits",
+    "power and water points",
+    "contacts at the site",
+    "no-vehicle times"
+   ],
+   "basis": "tasks 1211, 1216; product: none"
+  },
+  {
+   "name": "Problem log",
+   "fields": [
+    "time and place",
+    "what happened",
+    "who dealt with it",
+    "what was done and the cost",
+    "closed"
+   ],
+   "basis": "tasks 1210, 21346; product: notes and dated tasks on a contact"
+  },
+  {
+   "name": "Logistics cost sheet",
+   "fields": [
+    "supplier",
+    "agreed price or rate",
+    "bill and date",
+    "difference and reason",
+    "paid"
+   ],
+   "basis": "tasks 1212, 1217, 1219; product: bills and expenses linked to a contact, without the agreed price"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Go over the site plan and the lists from production, artists and vendors, and work out what is needed each day",
+   "duty": "L-2732"
+  },
+  {
+   "step": "Walk the site and check access",
+   "duty": "1216",
+   "decision": {
+    "question": "Can the largest truck get in, turn and unload?",
+    "branches": [
+     "yes: use the planned gate",
+     "with ground cover or smaller vehicles: change the hire",
+     "no: agree another route with the site owner"
+    ]
+   }
+  },
+  {
+   "step": "Book transport, plant and equipment",
+   "duty": "1215"
+  },
+  {
+   "step": "Write the timetable for the build days and send it to suppliers and crew",
+   "duty": "L-2727"
+  },
+  {
+   "step": "Give drivers, loaders and runners their jobs",
+   "duty": "L-8939"
+  },
+  {
+   "step": "Check each load at the gate",
+   "duty": "L-20276",
+   "decision": {
+    "question": "Is it complete and undamaged?",
+    "branches": [
+     "yes: sign and send it to its place",
+     "short or damaged: note it and call the supplier",
+     "not on the list: hold it at the gate and ask production"
+    ]
+   }
+  },
+  {
+   "step": "Send goods to stages, gates and vendor areas",
+   "duty": "L-8934"
+  },
+  {
+   "step": "Deal with late trucks and blocked access while the site is open",
+   "duty": "L-21346",
+   "decision": {
+    "question": "Can it be solved within the agreed cost?",
+    "branches": [
+     "yes: act and write it down",
+     "no: ask the producer first"
+    ]
+   }
+  },
+  {
+   "step": "Count hired goods back, and check the bills against what came and went",
+   "duty": "1212"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on road closures, heavy vehicles, forklift and crane operators, temporary structures, working hours, public events and noise were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1214",
+   "status": "missing",
+   "product": "coordinating transport, crew rooms, signs, security and special needs for one festival is organising work. Around it only: a supplier is a contact marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343), and a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). Not held: the arrangements as a list on the festival, each with supplier, quantity, time and whether it is confirmed. Events and Projects, which could hold the festival, are hidden by the v1 gate (packages/shared/src/v1-modules.ts:222; packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L004 arrangements and L018 travel amendments; referenced."
+  },
+  {
+   "duty": "1215",
+   "status": "missing",
+   "product": "arranging that trucks, plant, sound equipment and displays are available on the day is the same organising act as 1214, on the hire side, and is rated the same way. Around it only: the hire charge can be a supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: a hire booking with item, quantity, delivery time, return time and confirmation",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L072 reuse for hired-in equipment; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "1211",
+   "status": "missing",
+   "product": "conferring with the landowner, the production team, the police or the venue's staff is spoken. Around it only: a note on their contact can record what was agreed, at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). A site contact, access times and the site plan have no place of their own. A search of the web, server, shared and schema code (tests left out) for site plan, load-in, load-out, bump-in, bump-out, gate pass, delivery slot, dock appointment, run sheet, forklift and haulage finds nothing",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L011 draft FU-ATLAS-RECORD-FILING for the plan as a filed paper. Referenced."
+  },
+  {
+   "duty": "1216",
+   "status": "missing",
+   "product": "walking the site to check gates, ground, turning space, power points and overhead lines is physical, and deciding whether a truck can use it is a judgement. No page holds a site check with items, results and photographs. What was seen can be typed as a note afterwards, which does no part of the inspection",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced."
+  },
+  {
+   "duty": "1212",
+   "status": "partial",
+   "product": "a haulier's or hire company's bill is entered at expenses write with vendor, amount and due date (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279), can name the festival client (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797; apps/server/src/modules/expenses/bills.controller.ts:45) and is marked paid (apps/server/src/modules/expenses/bills.controller.ts:55). Not held: the hire rate, hours or days agreed, or what arrived, so the bill is checked against paper. Paying a bill asks for no approval; a separate Expense or Purchase Order request can be made and decided on the Approvals page, which sits under the operations module (apps/web/src/lib/nav-config.ts:339; apps/server/src/modules/approvals/approval.controller.ts:134) and which this role does not hold",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL and L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced."
+  },
+  {
+   "duty": "1217",
+   "status": "partial",
+   "product": "the cost side of the logistics record: expenses and bills linked to the festival client (apps/server/src/modules/expenses/expenses.controller.ts:169; packages/db/prisma/schema.prisma:5007; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) with a receipt file on an expense (packages/db/prisma/schema.prisma:4985), and dated notes on the contact (apps/server/src/modules/crm/crm.controller.ts:1056). The owner can set this beside income per client on the Reports page (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Not held: one record per festival, so two festivals for one client share a total; vehicle lists, passes and delivery sheets",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L050 costs-per-client amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "1210",
+   "status": "partial",
+   "product": "writing down a problem and what was done: a dated note on the festival client's or supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Watching the site, the traffic and the rules is done in person. Not held: an event log with time, place, who dealt with it and whether it is closed. The owner can have an Incident Report Template drafted (apps/server/src/modules/documents/document-taxonomy.ts:282; apps/server/src/modules/documents/documents.controller.ts:72) by an AI model (apps/server/src/modules/documents/documents.service.ts:237) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), but it is a document of the business and not a log",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "1219",
+   "status": "partial",
+   "product": "keeping the offer and the terms: a supplier's price and conditions can be typed in notes on the supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; packages/shared/src/contact-relationship.ts:6). The owner can have a Vendor Agreement drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:274; apps/server/src/modules/documents/documents.controller.ts:72). Bargaining is spoken. Not held: the signed agreement, hire periods, cancellation dates and damage terms; Contracts and Suppliers are hidden by the v1 gate (packages/shared/src/v1-modules.ts:562; packages/shared/src/v1-modules.ts:679)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; the research draft FU-ATLAS-ESIGN; planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Contracts return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "1222",
+   "status": "missing",
+   "product": "comparing hauliers and hire firms and choosing one is a judgement. No page puts offers side by side or scores a supplier. The owner can have a Vendor Evaluation Checklist drafted (apps/server/src/modules/documents/document-taxonomy.ts:277), which is a blank form of the business and names no supplier",
+   "followUp": "Planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); referenced."
+  },
+  {
+   "duty": "1226",
+   "status": "partial",
+   "product": "the staffing record only: the owner or producer invites paid staff as members at team write (apps/server/src/modules/identity/identity.controller.ts:1337), and the coordinator can add a person as bookable staff (apps/server/src/modules/bookings/bookings.controller.ts:542) and give each a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3904). Training and supervising are not held, and neither is a volunteer beyond a contact. Hours worked are hidden with Time tracking (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; L004 draft FU-ATLAS-STAFF-FILE (training given); planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "L-2727",
+   "status": "partial",
+   "product": "the timetable itself can be kept on the calendar: each truck, drop or crew call is a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the timeline view lists the period's entries in time order within each group (apps/web/src/app/app/calendar/views/timeline-view.tsx:18) and an entry can be marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). Not held: a vehicle, driver, load, gate or unloading place as fields, a warning when two trucks are given the same gate and time, and a run sheet to print or send to drivers. A search of the web, server, shared and schema code (tests left out) for site plan, load-in, load-out, bump-in, bump-out, gate pass, delivery slot, dock appointment, run sheet, forklift and haulage finds nothing",
+   "followUp": "planned H1-E3-DISPATCH-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1820, todo), H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo) and H1-E3-DISPATCH-BOARD-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:2068, todo); L006 draft FU-ATLAS-ORDER-DELIVERY. Referenced."
+  },
+  {
+   "duty": "L-2732",
+   "status": "missing",
+   "product": "working out quantities is a judgement made from the production, vendor and artist lists, which are not held. No page turns a list of needs into trucks, machines and people. The answer can only be typed as text",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "L-8934",
+   "status": "partial",
+   "product": "for goods the business owns: stock is held per named location (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:157; apps/web/src/app/app/inventory/page.tsx:119; apps/web/src/app/app/inventory/page.tsx:219), so a stage or gate can be a location, and sending goods there is a transfer at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:636; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:198) that stays in the movement list (apps/server/src/modules/marketplace/marketplace.controller.ts:613). The Free plan allows one location and the next plan three (apps/server/src/modules/subscriptions/plans.ts:364; apps/server/src/modules/subscriptions/plans.ts:412). Not held: hired-in goods as someone else's property with a return date, who signed for an item, and radios or keys issued to a person",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L072 reuse for hired-in equipment; L059 draft FU-ATLAS-STOCK-COUNT-SHRINK; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo) (check-out and check-in). Referenced."
+  },
+  {
+   "duty": "L-8939",
+   "status": "partial",
+   "product": "assigning and scheduling: a crew job can be a booking with one named staff member, a time, a place and notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3918; apps/server/src/modules/bookings/bookings.controller.ts:172), and the Bookings page can be filtered to one person (apps/web/src/app/app/bookings/components/schedule-filters.tsx:159). The same person cannot be given two bookings at once (apps/server/src/modules/bookings/bookings.service.ts:1388). Not held: several people on one job (packages/db/prisma/schema.prisma:3904), priorities, and a job state other than the booking's own status. A booking also needs a contact and a service (packages/db/prisma/schema.prisma:3900; packages/db/prisma/schema.prisma:3902), and the Free plan allows one bookable staff member, the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). Directing the crew is spoken, by radio or in person",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; planned H1-E3-DISPATCH-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1820, todo), H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo) and H1-E3-DISPATCH-BOARD-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:2068, todo). Referenced."
+  },
+  {
+   "duty": "L-20276",
+   "status": "missing",
+   "product": "looking over a load and comparing it with the hire list is physical, and there is no order or hire list in v1 to compare with: purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661). Around it only: goods the business now owns can be entered as stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191), and a shortage typed as a note on the supplier's contact (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L072 reuse for hired-in equipment; L006 draft FU-ATLAS-ORDER-DELIVERY. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-21346",
+   "status": "partial",
+   "product": "keeping the problem in view: a dated note, and a follow-up task with a due date, on the haulier's or supplier's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Finding another truck or clearing the road is done by phone and on the ground. Not held: the problem as a case with cause, cost and outcome (Helpdesk is hidden by the v1 gate, packages/shared/src/v1-modules.ts:189), and the delivery it belongs to",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L006 draft FU-ATLAS-ORDER-DELIVERY. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Festival logistics coordinator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "timetable, crew jobs and bookable staff (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:542)"
+  },
+  {
+   "role": "Festival logistics coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "suppliers, notes and follow-up tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); the Staff preset gives crm read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Festival logistics coordinator (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "suppliers' bills and site purchases (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/expenses.controller.ts:169); the same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Festival logistics coordinator (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "moving the firm's own goods between locations (apps/server/src/modules/marketplace/marketplace.controller.ts:636); it also opens products and settings of the store, more than this job needs"
+  },
+  {
+   "role": "Festival logistics coordinator (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "quotes and invoices to clients are not this job; this also closes email sent from KEYFLOW to the coordinator"
+  },
+  {
+   "role": "Festival logistics coordinator (member)",
+   "module": "operations",
+   "access": "none",
+   "why": "documents and approval decisions stay with the producer"
+  },
+  {
+   "role": "Festival producer or owner (owner or admin)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting members (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Festival producer or owner (owner or admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafted documents (apps/server/src/modules/documents/documents.controller.ts:21) and approval decisions (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Festival producer or owner (owner or admin)",
+   "module": "revenue",
+   "access": "write",
+   "why": "client quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the coordinator's own access, except inviting members (1226), reading the Reports page (1217) and drafting documents (1210, 1219), which the row gives to the owner or producer. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Accept a haulage, plant or equipment hire price",
+   "approverRole": "Festival producer or owner",
+   "moneyLimit": null,
+   "product": "none on the hire itself; a Purchase Order request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Pay a supplier's bill",
+   "approverRole": "Festival producer or owner",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "decision": "Extra cost on the day",
+   "approverRole": "Festival producer or owner",
+   "moneyLimit": null,
+   "product": "none; a note or task on the supplier"
+  },
+  {
+   "decision": "Let a vehicle move while the public is on site",
+   "approverRole": "Whoever is in charge of site safety",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "bill."
+ ],
+ "ownedEventsNote": "Shared with whoever enters bills; ownership is author judgement. bill.created is emitted when a bill is entered (apps/server/src/modules/expenses/expenses.service.ts:708). booking. is not listed because every role that books shares it. The certified anchor also lists quote., which belongs to the producer here. No event for a delivery, vehicle or hire from a v1 page was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for this job in Trinidad and Tobago. Drivers and machine operators may need their own permits; that was not checked either."
+ },
+ "productGapsNote": "0 covered; 9 partial (1212, 1217, 1210, 1219, 1226, L-2727, L-8934, L-8939, L-21346); 7 missing (1214, 1215, 1211, 1216, 1222, L-2732, L-20276). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Against the certified 13-1121.00 (L071c2) every row it rates (1214, 1212, 1217, 1210, 1219, 1226) has the same status. Tasks 1215, 1211, 1216 and 1222 are folded and unrated there; here they are rated missing, as arranging, conferring, inspecting and judging. Three rows need the reviewer's eye. 1226: L071c2 was certified a few hours before LC-D64, whose item (1) makes training and supervising alone missing; this row stays partial because the task also names hiring and a page keeps members and their assigned jobs. 1210 stays partial on the written-down problem only. 1222: the certified 11-3071.00 rates a near task (21363, evaluate contractors) partial on notes and a blank checklist; here choosing a provider is held to be a judgement. L-2727, L-2732, L-8934, L-8939 and L-21346 have the same status as in their own certified dossiers. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T10:50:09Z",
+  "note": "time this file was built; one product survey served both G020 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

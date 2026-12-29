@@ -1,0 +1,614 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G020r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G020",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9b4fae926ee805f2",
+ "title": "Heat network technician",
+ "globalLabel": {
+  "id": "PW-DISC-9b4fae926ee805f2",
+  "title": "Heat network technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4052 (canonicalCandidate 49-9021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "49-9021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 61.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1459"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 49-9021.00 (L075c3) and, for the label-specific duties, 47-2152.00 (L161c3), 49-9012.00 (L223c1) and 51-8021.00 (L456). Task 17777 is not rated in 47-2152.04 (L064c3). The later depth certification of 49-9021.00 (CL-ONET-20261209-D002-r20, ledger A633) was opened: it has no product rating and cites no product file, so L075c3 stays the baseline. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:804. The 30 tasks of 49-9021.00 are task_statements.csv:15368-15397; none names a network, a substation, a heat meter or water treatment. No O*NET job title is Heat Network Technician, District Heating Technician, District Energy Technician or HIU Technician. Near titles: \"Heating Technician (Heating Tech)\" (49-9021.00, job_titles.csv:32651), \"Heating Technician\" (17-3029.00, job_titles.csv:7662), \"Heating Mechanic\" (47-2152.00, job_titles.csv:29463) and \"Steam Distribution Supervisor\" (47-1011.00, job_titles.csv:28204).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page per title was tried once (a UK occupation standard for heat network maintenance and a festival position description); the network settings did not allow either, so no web page is a source. Search results showed that both jobs exist under close names; nothing in this file rests on them."
+ },
+ "scopeStatement": "Reading chosen: the technician who looks after a network that carries hot water in pipes from one energy centre to many buildings. The work covers the pipes and valves, the substations where a building takes its heat, the heat interface units in homes, the heat meters, the pumps and the water in the network. The person visits customers, finds faults, repairs, services and hands over new connections. Setting: the technician of a small contractor that maintains such a network for its owner. Whether a business that runs a network itself is a v1 customer is the open question in L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (an owner question). Whether any heat network, or a cooling network of the same kind, runs in Trinidad and Tobago or elsewhere in the Caribbean was not checked against a source and is UNVERIFIED; the rows say how KEYFLOW would serve the job, not that the job is common there. In KEYFLOW the job is a booking with notes, a customer contact, expenses and an invoice. The network, its units, readings and shut-downs have no v1 record. A search of the web, server, shared and schema code (tests left out) for heat network, district heating or cooling, heat interface, heat exchanger, heat meter, substation, chilled water, meter reading, pump house and plant room finds nothing. Onboarding has a trades template whose keywords include hvac and technician (apps/server/src/modules/onboarding-concierge/industry-templates.ts:174), added since the certified anchor was written.",
+ "coreDuties": [
+  {
+   "id": "23554",
+   "duty": "Discuss heating or cooling system malfunctions with users to isolate problems or to verify that repairs corrected malfunctions.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:15368",
+    "task_ratings.csv:134901"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23552",
+   "duty": "Test electrical circuits or components for continuity, using electrical test equipment.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:15369",
+    "task_ratings.csv:134910"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23553",
+   "duty": "Repair or replace defective equipment, components, or wiring.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:15370",
+    "task_ratings.csv:134919"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23575",
+   "duty": "Schedule work with customers and initiate work orders, house requisitions, and orders from stock.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:15372",
+    "task_ratings.csv:134937"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23574",
+   "duty": "Estimate, order, pick up, deliver, and install materials and supplies needed to maintain equipment in good working condition.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:15373",
+    "task_ratings.csv:134946"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23557",
+   "duty": "Comply with all applicable standards, policies, or procedures, such as safety procedures or the maintenance of a clean work area.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:15375",
+    "task_ratings.csv:134964"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23581",
+   "duty": "Test pipes, lines, components, and connections for leaks.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:15377",
+    "task_ratings.csv:134982"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23568",
+   "duty": "Recommend, develop, or perform preventive or general maintenance procedures, such as cleaning, power-washing, or vacuuming equipment, oiling parts, or changing filters.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15379",
+    "task_ratings.csv:135000"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23572",
+   "duty": "Keep records of repairs and replacements made and causes of malfunctions.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15380",
+    "task_ratings.csv:135009"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23563",
+   "duty": "Record and report time, materials, faults, deficiencies, or other unusual occurrences on work orders.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:15381",
+    "task_ratings.csv:135018"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23565",
+   "duty": "Adjust system controls to settings recommended by manufacturer to balance system.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:15382",
+    "task_ratings.csv:135027"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "23562",
+   "duty": "Inspect and test systems to verify system compliance with plans and specifications or to detect and locate malfunctions.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:15385",
+    "task_ratings.csv:135054"
+   ],
+   "anchor": "49-9021.00"
+  },
+  {
+   "id": "L-23469",
+   "duty": "Shut off steam, water, or other gases or liquids from pipe sections, using valve keys or wrenches.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:14087",
+    "task_ratings.csv:123534"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2152.00 Plumbers, Pipefitters, and Steamfitters, task 23469, statement copied exactly (task_statements.csv:14087; importance and type are that occupation's). For this title: closing the right valves to take one length of the network or one substation out of service before work, and bringing it back slowly. A mistake cuts heat to many buildings, which is not so for one air conditioner."
+  },
+  {
+   "id": "L-11783",
+   "duty": "Test valves and regulators for leaks and accurate temperature and pressure settings, using precision testing equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.97,
+   "rows": [
+    "task_statements.csv:15341",
+    "task_ratings.csv:134658"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-9012.00 Control and Valve Installers and Repairers, Except Mechanical Door, task 11783, statement copied exactly (task_statements.csv:15341; importance and type are that occupation's). For this title: setting and checking the differential pressure, control and safety valves in a substation or heat interface unit."
+  },
+  {
+   "id": "L-11777",
+   "duty": "Record meter readings and installation data on meter cards, work orders, or field service orders, or enter data into hand-held computers.",
+   "taskType": "Supplemental",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:15342",
+    "task_ratings.csv:134667"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-9012.00 Control and Valve Installers and Repairers, Except Mechanical Door, task 11777, statement copied exactly (task_statements.csv:15342; importance and type are that occupation's). For this title: reading the heat meter at a building or home and writing down a new meter's number and first reading. The O*NET task is not limited to one kind of meter."
+  },
+  {
+   "id": "L-10470",
+   "duty": "Test boiler water quality or arrange for testing and take necessary corrective action, such as adding chemicals to prevent corrosion and harmful deposits.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:17129",
+    "task_ratings.csv:150669"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10470, statement copied exactly (task_statements.csv:17129; importance and type are that occupation's). For this title: sampling the network water and treating it, because poor water corrodes pipes and blocks the heat exchangers of every building. The O*NET task is about boiler water; the network's water is the same kind of duty."
+  },
+  {
+   "id": "L-10468",
+   "duty": "Operate or tend stationary engines, boilers, and auxiliary equipment, such as pumps, compressors, or air-conditioning equipment, to supply and maintain steam or heat for buildings, marine vessels, or pneumatic tools.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:17123",
+    "task_ratings.csv:150615"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10468, statement copied exactly (task_statements.csv:17123; importance and type are that occupation's). For this title: keeping the circulation pumps and heat source at the energy centre running so that the network has flow and temperature. In a large network other staff do this."
+  },
+  {
+   "id": "L-17777",
+   "duty": "Install heat exchangers and heat exchanger fluids according to installation manuals and schematics.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:14130",
+    "task_ratings.csv:123921"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2152.04 Solar Thermal Installers and Technicians, task 17777, statement copied exactly (task_statements.csv:14130; importance and type are that occupation's). For this title: fitting or changing the plate heat exchanger that passes heat from the network to a building. The O*NET task is written for solar systems; the part and the act are the same kind."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 12 of the 30 tasks of the anchor, all Core. Left out as refrigeration, air or ventilation work this job does not have: 23580, 23564, 23570, 23559, 23579, 23573 and 23567. Left out as steps of a kept repair, with no record of their own: 23561 (wiring), 23560 (brazing), 23566 (fitting valves), 23555 (connecting), 23577 (setting out), 23571 (cutting pipe), 23578 (lifting) and 23569 (drilling). Left out: 23556 (thermostats: the room control is part of 23565 and 23562 here), 23558 (studying drawings: part of 23562) and 23576 (supervising assistants: a senior's duty). Label-specific: six tasks copied exactly from four other O*NET codes, for shutting off a section, valves, heat meters, water quality, pumps and heat exchangers. Laying the buried mains (47-2152.00 task 23478, task_statements.csv:14088) is contractor's construction work and is not claimed.",
+ "tools": [
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system CMMS",
+   "row": "software_skills.csv:29779"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Building automation software",
+   "row": "software_skills.csv:29778"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Data logging software",
+   "row": "software_skills.csv:29782"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Autodesk AutoCAD",
+   "row": "software_skills.csv:29777"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29793"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:29796"
+  }
+ ],
+ "toolsNote": "6 of the software rows O*NET lists for 49-9021.00. The control system of the network and the meter-reading system stand outside KEYFLOW; O*NET has no row for either by name. Pressure gauges, flow meters, water test kits and valve keys are not software.",
+ "records": [
+  {
+   "name": "Unit at a building",
+   "fields": [
+    "address and customer",
+    "substation or heat interface unit",
+    "make, model and serial number",
+    "heat meter number",
+    "valve settings",
+    "date fitted and warranty"
+   ],
+   "basis": "tasks 23553, 17777, 11783; product: an owner-only entry with serial number, site, warranty and one next date"
+  },
+  {
+   "name": "Service or fault visit",
+   "fields": [
+    "customer and address",
+    "fault as reported",
+    "cause found",
+    "work done and parts used",
+    "flow and return temperature and pressure, before and after",
+    "time on site",
+    "heat back on and confirmed by"
+   ],
+   "basis": "tasks 23575, 23554, 23572, 23563; product: a booking with one notes field"
+  },
+  {
+   "name": "Section shut-down",
+   "fields": [
+    "length of network or substation",
+    "valves closed, by and when",
+    "buildings affected and when told",
+    "work done",
+    "refilled, vented and reopened"
+   ],
+   "basis": "task 23469; product: none"
+  },
+  {
+   "name": "Pressure test",
+   "fields": [
+    "section",
+    "test pressure",
+    "time held",
+    "reading at start and end",
+    "pass or fail",
+    "tested by"
+   ],
+   "basis": "tasks 23581, 23562; product: notes only"
+  },
+  {
+   "name": "Heat meter reading",
+   "fields": [
+    "meter number",
+    "date",
+    "reading and unit",
+    "read by",
+    "reason if estimated"
+   ],
+   "basis": "task 11777; product: typed text only"
+  },
+  {
+   "name": "Network water log",
+   "fields": [
+    "sampling point and date",
+    "values measured",
+    "limit for each",
+    "chemical and amount added",
+    "done by"
+   ],
+   "basis": "task 10470; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the call: no heat or hot water at an address",
+   "duty": "23575",
+   "decision": {
+    "question": "Is it one address or many?",
+    "branches": [
+     "one: book a visit",
+     "many: check the substation and the pumps first"
+    ]
+   }
+  },
+  {
+   "step": "Check that pumps, flow and temperature are right at the energy centre",
+   "duty": "L-10468"
+  },
+  {
+   "step": "Ask the customer what has happened and look at the unit",
+   "duty": "23554"
+  },
+  {
+   "step": "Test controls, valves and flow to find the cause",
+   "duty": "L-11783",
+   "decision": {
+    "question": "Where is the fault?",
+    "branches": [
+     "in the unit: repair or replace the part",
+     "in the exchanger: change it",
+     "in the network: shut off the section"
+    ]
+   }
+  },
+  {
+   "step": "Shut off the section and tell the buildings on it",
+   "duty": "L-23469"
+  },
+  {
+   "step": "Repair, or fit the new part or exchanger",
+   "duty": "23553"
+  },
+  {
+   "step": "Pressure test, refill and reopen",
+   "duty": "23581",
+   "decision": {
+    "question": "Does the pressure hold?",
+    "branches": [
+     "yes: bring it back into service slowly",
+     "no: find the leak and test again"
+    ]
+   }
+  },
+  {
+   "step": "Set the flow, read the heat meter and check with the customer that heat is back",
+   "duty": "L-11777"
+  },
+  {
+   "step": "Write up the cause, the work and the parts",
+   "duty": "23563"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether any heat or cooling network operates, and rules on pressure systems, work in confined spaces, water treatment chemicals, heat metering and technician certificates, were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "23554",
+   "status": "missing",
+   "product": "talking with a resident or building manager to find out why there is no heat, and checking with them that it is back, is spoken. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The public booking page can take a visit request (apps/server/src/modules/bookings/bookings.controller.ts:330). Not held: the fault as reported, how many homes are affected, and the customer's confirmation",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment; L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "23552",
+   "status": "missing",
+   "product": "testing pump motors, control panels and sensors with a meter is a physical test. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: readings as values per part with pass or fail",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L057 amendment (typed results per trade); referenced."
+  },
+  {
+   "duty": "23553",
+   "status": "missing",
+   "product": "changing a pump, valve, sensor or control board is physical. Around it only: the visit is a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) and parts charged can be invoice lines the office raises (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: the unit repaired with its serial number, and the warranty on the new part. The owner alone can save a unit with a serial number, site, warranty date and one next maintenance date under Settings > Compliance (apps/web/src/lib/nav-config.ts:292; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431); it keeps no repair history",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "23575",
+   "status": "partial",
+   "product": "scheduling: a visit is a booking with a customer, service, staff member, time and address at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3918), and it can be moved to another time (apps/server/src/modules/bookings/bookings.controller.ts:161). Not held: a work order with its own number and parts, one job for two technicians (packages/db/prisma/schema.prisma:3904), and a planned shut-down that names every building affected. A booking takes nothing out of stock",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L001 draft FU-ATLAS-SERVICE-CONSUMPTION; planned H1-E3-DISPATCH-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1820, todo). Referenced."
+  },
+  {
+   "duty": "23574",
+   "status": "partial",
+   "product": "the paper side of materials: a part bought for a job is an expense or bill at expenses write, linked to the customer (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797), and the office can price the work as a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Parts the firm keeps are counted on the Inventory page in whole units (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5900). Not held: an order to a supplier, because purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661), and a part reserved for a job. Collecting and fitting are physical",
+   "followUp": "L005 draft FU-ATLAS-SPECIAL-ORDER; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "23557",
+   "status": "missing",
+   "product": "working safely around hot water under pressure, in pits and in plant rooms, is conduct at the work. The owner can have a Health & Safety Policy or a procedure drafted (apps/server/src/modules/documents/document-taxonomy.ts:310; apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72), which is writing a rule and not following it. Not held: a check done for each job, a permit, and who gave it",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L097 draft FU-ATLAS-PERMIT-TO-WORK. Referenced."
+  },
+  {
+   "duty": "23581",
+   "status": "missing",
+   "product": "pressure testing pipework and finding a leak, often in a buried pipe, is a physical test. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the test pressure, how long it was held, pass or fail, and where on the network the leak was",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 and L057 amendments; referenced."
+  },
+  {
+   "duty": "23568",
+   "status": "partial",
+   "product": "the visits and their price: a maintenance visit is a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469), and a yearly service charge can be a recurring invoice that the office sets up at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:153; apps/web/src/app/app/commerce/recurring/recurring-panel.tsx:283), which books no visit. A finished booking raises a rebooking reminder after a fixed 42 days (apps/server/src/modules/bookings/bookings.service.ts:93), not the plan's interval. The owner can save one next maintenance date per unit under Settings > Compliance (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/web/src/lib/nav-config.ts:292; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431). Cleaning strainers and exchangers is physical. Not held: the plan with its tasks, and each visit ticked off against it",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L018 and L071 amendments; L036 draft FU-ATLAS-REBOOK-INTERVAL; planned H1-E2-AFTERCARE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1754, todo). Referenced."
+  },
+  {
+   "duty": "23572",
+   "status": "partial",
+   "product": "what was repaired and why can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or as a dated note on the customer's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: the history of one unit or one length of pipe, so a repeat fault is found only by reading old notes",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 (unit history) and L071 (fault log) amendments; referenced."
+  },
+  {
+   "duty": "23563",
+   "status": "partial",
+   "product": "faults, findings and materials used can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Parts bought are expenses at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797). Not held: hours on the job, because Time tracking is hidden by the v1 gate (packages/shared/src/v1-modules.ts:235), and materials as lines that leave stock",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (parts and hours); L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  },
+  {
+   "duty": "23565",
+   "status": "missing",
+   "product": "balancing flow and return temperatures between buildings is done at the valves and controls. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the setting left at each valve, dated, against the design value",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 (system of units, commissioning) and L071 (settings per device) amendments; referenced."
+  },
+  {
+   "duty": "23562",
+   "status": "missing",
+   "product": "inspecting and testing a substation or heat interface unit against its design is a physical test and a judgement. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The owner can have a Quality Control Checklist drafted (apps/server/src/modules/documents/document-taxonomy.ts:302), a blank form that names no unit. Not held: the handover record with flow, temperatures, pressures and who signed",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment; planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "L-23469",
+   "status": "missing",
+   "product": "closing and opening valves is physical. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: which valves were closed, by whom and when, the tag left on each, and the buildings without heat meanwhile. The office can send one email to several addresses typed in by hand, at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), but nothing says which customers are on a section, and campaigns are hidden with Marketing (packages/shared/src/v1-modules.ts:728)",
+   "followUp": "L097 draft FU-ATLAS-PERMIT-TO-WORK (isolations applied and removed); L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (an owner question) for a network's own shut-downs. Referenced."
+  },
+  {
+   "duty": "L-11783",
+   "status": "missing",
+   "product": "testing valves for leaks and for the right pressure and temperature is a physical test. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the valve with its set point, the value found and the value left",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L080 (make, model, serial, site) and L057 (typed results) amendments; referenced."
+  },
+  {
+   "duty": "L-11777",
+   "status": "partial",
+   "product": "writing the reading down: it can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or as a dated note on the customer's contact (apps/server/src/modules/crm/crm.controller.ts:1056). A custom field on the contact holds only the latest value (apps/web/src/components/contacts/contact-form.tsx:861; packages/db/prisma/schema.prisma:2746). Not held: a meter with its number and unit of measure, a list of dated readings, and use worked out for a bill. A search of the web, server, shared and schema code (tests left out) for heat network, district heating or cooling, heat interface, heat exchanger, heat meter, substation, chilled water, meter reading, pump house and plant room finds nothing",
+   "followUp": "L055 draft FU-ATLAS-METER-READINGS; referenced."
+  },
+  {
+   "duty": "L-10470",
+   "status": "missing",
+   "product": "sampling, testing and treating water is physical work and a judgement. Around it only: the result can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: results over time against a limit, and the chemicals added",
+   "followUp": "L055 draft FU-ATLAS-METER-READINGS (dated readings per point, a limit per point in its L139 amendment); L207 draft FU-ATLAS-HAZARDOUS-STOCK; L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (an owner question). Referenced."
+  },
+  {
+   "duty": "L-10468",
+   "status": "missing",
+   "product": "running pumps and the heat source is done at the plant and through its own control system. KEYFLOW has no link to such a system and none is proposed",
+   "followUp": "L200 draft FU-ATLAS-UTILITY-OPERATOR-SCOPE (an owner question); referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "L-17777",
+   "status": "missing",
+   "product": "fitting a heat exchanger is physical. Around it only: the visit is a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) and the part an expense (apps/server/src/modules/expenses/expenses.controller.ts:169). Not held: the unit fitted at the address with its make, size and serial number, except as an owner-only entry under Settings > Compliance (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Heat network technician (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits, new times, addresses and notes (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:161; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff preset gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Heat network technician (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "dated notes on the customer's contact (apps/server/src/modules/crm/crm.controller.ts:1056); the Staff preset gives crm read only, so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240); without it the booking notes still work"
+  },
+  {
+   "role": "Heat network technician (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "parts bought for a job (apps/server/src/modules/expenses/expenses.controller.ts:169); the same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Heat network technician (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "seeing parts in stock; stock changes are left to the office"
+  },
+  {
+   "role": "Heat network technician (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices and invoices are left to the office; this also closes email sent from KEYFLOW to the technician"
+  },
+  {
+   "role": "Heat network technician (member)",
+   "module": "operations",
+   "access": "none",
+   "why": "drafted procedures and approval decisions stay with the owner"
+  },
+  {
+   "role": "Office staff (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and recurring service charges (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/recurring-invoice.controller.ts:153)"
+  },
+  {
+   "role": "Office staff (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock of parts (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Owner or service manager (owner or admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafted documents (apps/server/src/modules/documents/documents.controller.ts:21) and approval decisions (apps/server/src/modules/approvals/approval.controller.ts:134); the unit entries under Settings > Compliance need the business owner (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Each partial row can be done with the technician's own access for the part it counts first; quotes and recurring invoices are given to the office and unit entries to the owner in the rows. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Shut off a section that serves many buildings",
+   "approverRole": "The network's owner or operator",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Extra work or parts beyond the agreed price",
+   "approverRole": "Customer, with the owner or service manager",
+   "moneyLimit": null,
+   "product": "a further quote the office sends (apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "decision": "Buy a costly part or pay a supplier's bill",
+   "approverRole": "Owner or service manager",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55). A Purchase Order request can be decided separately (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Bring a new or repaired section into service",
+   "approverRole": "The network's owner or operator, or the engineer it names",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "Shared with whoever books visits, as in the certified anchor; ownership is author judgement. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) and booking.completed (apps/server/src/modules/bookings/bookings.service.ts:728) are emitted and passed on by the flow bridge (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). No event for a fault, shut-down, meter reading or water test was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or certificate for heat network technicians in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (23575, 23574, 23568, 23572, 23563, L-11777); 12 missing (23554, 23552, 23553, 23557, 23581, 23565, 23562, L-23469, L-11783, L-10470, L-10468, L-17777). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. Against the certified 49-9021.00 (L075c3) all 12 shared rows have the same status; the setting differs (a network and many buildings, not one unit), and that changes what is not held, not the rating. L-23469, L-11783, L-11777, L-10470 and L-10468 have the same status as in their own certified dossiers. L-17777 has no precedent and is rated missing as fitting work, as 23553 is. Two things on main are newer than L075c3 and named in the rows: the trades template, and the owner-only unit entry under Settings > Compliance; neither changes a rating. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T10:50:10Z",
+  "note": "time this file was built; one product survey served both G020 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -8,6 +8,7 @@
   "value": 16,
   "openBatches": [
    "G001",
+   "G020",
    "G028",
    "G030",
    "G033",
@@ -32,15 +33,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 10,
-    "REVIEW": 2,
+    "REVIEW": 3,
     "REPAIR": 1,
-    "AUTHOR": 384
+    "AUTHOR": 383
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 609,
+  "remainingLabels": 607,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -381,6 +382,38 @@
    "queuePosition": 11
   },
   {
+   "id": "G020-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G020",
+   "ids": [
+    "PW-DISC-8b894c93c80d91bd",
+    "PW-DISC-9b4fae926ee805f2"
+   ],
+   "titles": [
+    "Festival logistics coordinator",
+    "Heat network technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G020-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    19,
+    "G020-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 12
+  },
+  {
    "id": "G036-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -410,7 +443,7 @@
     35,
     "G036-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -441,7 +474,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -469,35 +502,6 @@
     1,
     16,
     "G017-LEAN-AUTHOR"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G020-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G020",
-   "ids": [
-    "PW-DISC-8b894c93c80d91bd",
-    "PW-DISC-9b4fae926ee805f2"
-   ],
-   "titles": [
-    "Festival logistics coordinator",
-    "Heat network technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    19,
-    "G020-LEAN-AUTHOR"
    ],
    "queuePosition": 15
   },
