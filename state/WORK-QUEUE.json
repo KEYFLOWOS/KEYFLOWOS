@@ -32,8 +32,8 @@
   "doneBatches": 52,
   "byStatusRole": {
    "READY": {
-    "RECORD": 5,
-    "REVIEW": 9,
+    "RECORD": 7,
+    "REVIEW": 7,
     "AUTHOR": 363
    },
    "OWNER_BLOCKED": {
@@ -200,6 +200,68 @@
    "queuePosition": 5
   },
   {
+   "id": "G052-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G052",
+   "ids": [
+    "PW-DISC-8385a4221d6d40ee",
+    "PW-DISC-8b81808b23920e59"
+   ],
+   "titles": [
+    "Education inspector",
+    "Education quality assurance officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G052-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    51,
+    "G052-LEAN-RECORD"
+   ],
+   "queuePosition": 6
+  },
+  {
+   "id": "G054-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G054",
+   "ids": [
+    "PW-DISC-600edc8c0371d7bd",
+    "PW-DISC-640c634f764bc396"
+   ],
+   "titles": [
+    "Building automation technician",
+    "Nonprofit programme officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G054-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    53,
+    "G054-LEAN-RECORD"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -229,7 +291,7 @@
     0,
     "G001-LEAN-REVIEW-R2"
    ],
-   "queuePosition": 6
+   "queuePosition": 8
   },
   {
    "id": "G050-LEAN-REVIEW-R1",
@@ -260,70 +322,6 @@
     1,
     49,
     "G050-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G052-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G052",
-   "ids": [
-    "PW-DISC-8385a4221d6d40ee",
-    "PW-DISC-8b81808b23920e59"
-   ],
-   "titles": [
-    "Education inspector",
-    "Education quality assurance officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G052-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    51,
-    "G052-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G054-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G054",
-   "ids": [
-    "PW-DISC-600edc8c0371d7bd",
-    "PW-DISC-640c634f764bc396"
-   ],
-   "titles": [
-    "Building automation technician",
-    "Nonprofit programme officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G054-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    53,
-    "G054-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },
