@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G017",
+   "G021",
    "G023",
    "G029",
    "G042",
@@ -34,15 +35,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 5,
-    "REVIEW": 9,
+    "REVIEW": 10,
     "REPAIR": 1,
-    "AUTHOR": 372
+    "AUTHOR": 371
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 585,
+  "remainingLabels": 583,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -262,6 +263,38 @@
    "queuePosition": 7
   },
   {
+   "id": "G021-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G021",
+   "ids": [
+    "PW-DISC-4d6a00c1f2877ce0",
+    "PW-DISC-3fcfaaea6f6bf4e8"
+   ],
+   "titles": [
+    "Food bank coordinator",
+    "Trade finance officer"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G021-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    20,
+    "G021-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 8
+  },
+  {
    "id": "G023-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -291,7 +324,7 @@
     22,
     "G023-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G029-LEAN-REVIEW-R1",
@@ -323,7 +356,7 @@
     28,
     "G029-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G042-LEAN-REVIEW-R1",
@@ -355,7 +388,7 @@
     41,
     "G042-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G043-LEAN-REVIEW-R1",
@@ -387,7 +420,7 @@
     42,
     "G043-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G045-LEAN-REVIEW-R1",
@@ -419,7 +452,7 @@
     44,
     "G045-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G047-LEAN-REVIEW-R1",
@@ -451,7 +484,7 @@
     46,
     "G047-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G049-LEAN-REVIEW-R1",
@@ -483,7 +516,7 @@
     48,
     "G049-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -513,35 +546,6 @@
     4,
     213,
     "IG214-INGEST-REPAIR-R2"
-   ],
-   "queuePosition": 15
-  },
-  {
-   "id": "G021-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G021",
-   "ids": [
-    "PW-DISC-4d6a00c1f2877ce0",
-    "PW-DISC-3fcfaaea6f6bf4e8"
-   ],
-   "titles": [
-    "Food bank coordinator",
-    "Trade finance officer"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    20,
-    "G021-LEAN-AUTHOR"
    ],
    "queuePosition": 16
   },

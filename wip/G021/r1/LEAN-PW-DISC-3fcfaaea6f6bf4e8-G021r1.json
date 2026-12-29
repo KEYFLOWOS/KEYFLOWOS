@@ -1,0 +1,332 @@
+{
+  "schema": "peopleworks.atlas.lean-dossier.v1",
+  "batch": "G021",
+  "revisionNo": "r1",
+  "authorSession": "w1-s1/author-G021",
+  "authorWorker": "Claude-w1",
+  "authorModel": "claude-opus-5-5",
+  "decision": "LC-D52a (authoring/LEAN_BRIEF.md); LC-D69a/LC-D69g global labels (scope/CL-GLOBAL-TITLES-D69-r5.json); LC-D64 split rule; LC-D72 work queue unit G021-LEAN-AUTHOR",
+  "occupationId": "PW-DISC-3fcfaaea6f6bf4e8",
+  "title": "Trade finance officer",
+  "globalLabel": {
+    "id": "PW-DISC-3fcfaaea6f6bf4e8",
+    "title": "Trade finance officer",
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:897 (sha256 d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa), method NEEDS_DOSSIER, sector Finance"
+  },
+  "anchorOnetCodes": [
+    "13-2051.00"
+  ],
+  "relevance": {
+    "tier": "A",
+    "score": 60.0,
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:897 (relevanceTier A, relevanceScore 60.0)"
+  },
+  "sources": {
+    "onet": "O*NET 31.0 pinned CSVs (task_statements.csv sha256 4568e14d8db6f055..., job_titles.csv 75a3b46d6edc5996...; the db_31_0_csv set used for G002/G010, checked by tools/lean_check.py --onet); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+    "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644, read only; every path:line below was opened on that commit"
+  },
+  "scopeStatement": "A bank officer who arranges and runs trade finance for importers and exporters: assesses the client's need and credit, structures facilities such as letters of credit, documentary collections and guarantees, prepares the transaction papers, and checks shipping and customs documents against the terms before paying or accepting. The anchor 13-2051.00 Financial and Investment Analysts (occupation_data.csv:99) supplies structuring and deal-preparation duties; O*NET 31.0 rates none of its tasks (they are Analyst-sourced with no Task Type and no IM row, task_statements.csv:1972-1997), so importance is null for them. Label-specific duties come verbatim from 13-2072.00 Loan Officers (credit assessment, approval within limits, checking agreements) and 13-1041.08 Customs Brokers (trade documents). O*NET lists 'Letter of Credit Clerk' under 43-3031.00 (job_titles.csv:23892), a clerical title, not this officer role. Fit is author judgement.",
+  "coreDuties": [
+    {
+      "id": "21592",
+      "duty": "Evaluate capital needs of clients and assess market conditions to inform structuring of financial packages.",
+      "taskType": "",
+      "importance": null,
+      "rows": [
+        "task_statements.csv:1985"
+      ],
+      "mechanism": "M12",
+      "anchor": "13-2051.00"
+    },
+    {
+      "id": "21598",
+      "duty": "Prepare all materials for transactions or execution of deals.",
+      "taskType": "",
+      "importance": null,
+      "rows": [
+        "task_statements.csv:1991"
+      ],
+      "mechanism": "M01",
+      "anchor": "13-2051.00"
+    },
+    {
+      "id": "21588",
+      "duty": "Develop and maintain client relationships.",
+      "taskType": "",
+      "importance": null,
+      "rows": [
+        "task_statements.csv:1981"
+      ],
+      "mechanism": "M12",
+      "anchor": "13-2051.00"
+    },
+    {
+      "id": "LS-3409",
+      "duty": "Analyze applicants' financial status, credit, and property evaluations to determine feasibility of granting loans.",
+      "taskType": "Core",
+      "importance": 4.57,
+      "rows": [
+        "task_statements.csv:2097",
+        "task_ratings.csv:17748"
+      ],
+      "mechanism": "M12",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 13-2072.00 Loan Officers, Task ID 3409 (task_statements.csv:2097, IM 4.57 task_ratings.csv:17748); a trade facility is credit, fit is author judgement"
+    },
+    {
+      "id": "LS-3407",
+      "duty": "Approve loans within specified limits, and refer loan applications outside those limits to management for approval.",
+      "taskType": "Core",
+      "importance": 4.4,
+      "rows": [
+        "task_statements.csv:2098",
+        "task_ratings.csv:17757"
+      ],
+      "mechanism": "M05",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 13-2072.00 Loan Officers, Task ID 3407 (task_statements.csv:2098, IM 4.40 task_ratings.csv:17757); fit is author judgement"
+    },
+    {
+      "id": "LS-3413",
+      "duty": "Review loan agreements to ensure that they are complete and accurate according to policy.",
+      "taskType": "Core",
+      "importance": 4.14,
+      "rows": [
+        "task_statements.csv:2101",
+        "task_ratings.csv:17784"
+      ],
+      "mechanism": "M01",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 13-2072.00 Loan Officers, Task ID 3413 (task_statements.csv:2101, IM 4.14 task_ratings.csv:17784); fit to facility letters is author judgement"
+    },
+    {
+      "id": "LS-15932",
+      "duty": "Request or compile necessary import documentation, such as customs invoices, certificates of origin, and cargo-control documents.",
+      "taskType": "Core",
+      "importance": 4.45,
+      "rows": [
+        "task_statements.csv:1440",
+        "task_ratings.csv:12339"
+      ],
+      "mechanism": "M01",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 13-1041.08 Customs Brokers, Task ID 15932 (task_statements.csv:1440, IM 4.45 task_ratings.csv:12339); fit to presenting documents under a letter of credit is author judgement"
+    }
+  ],
+  "coreDutiesSelectionNote": "Three anchor tasks (structuring, transaction papers, client relationships; unrated in O*NET 31.0, importance null) and four label-specific tasks for the credit and document side that the queue's aliasRefused names ('letters of credit and documentation'). No O*NET 31.0 task names a letter of credit (author search of task_statements.csv). Statements copied byte for byte. Mechanisms are author judgement.",
+  "tools": [
+    {
+      "category": "Financial analysis software",
+      "example": "Bloomberg Professional",
+      "row": "software_skills.csv:5292"
+    },
+    {
+      "category": "Spreadsheet software",
+      "example": "Microsoft Excel",
+      "row": "software_skills.csv:5347"
+    },
+    {
+      "category": "Electronic mail software",
+      "example": "Microsoft Outlook",
+      "row": "software_skills.csv:5351"
+    }
+  ],
+  "records": [
+    {
+      "name": "Client and facility",
+      "fields": [
+        "client (importer or exporter)",
+        "facility type (letter of credit, collection, guarantee)",
+        "limit",
+        "expiry",
+        "officer"
+      ],
+      "basis": "tasks 21592, 21588, LS-3407; client as a contact (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562)); facility not held (author judgement of the fields)"
+    },
+    {
+      "name": "Letter of credit",
+      "fields": [
+        "applicant and beneficiary",
+        "amount and currency",
+        "expiry and latest shipment date",
+        "documents required",
+        "issuing and advising bank",
+        "status"
+      ],
+      "basis": "tasks 21598, LS-3413; not held (trade practice, UNVERIFIED)"
+    },
+    {
+      "name": "Document presentation check",
+      "fields": [
+        "presentation date",
+        "documents received (invoice, certificate of origin, transport document)",
+        "discrepancies",
+        "decision (pay, accept, refuse)"
+      ],
+      "basis": "task LS-15932; not held (trade practice, UNVERIFIED)"
+    },
+    {
+      "name": "Credit assessment and decision",
+      "fields": [
+        "client financials",
+        "credit analysis",
+        "decision",
+        "officer limit",
+        "referred to"
+      ],
+      "basis": "tasks LS-3409, LS-3407; a general approval request only (approval.controller.ts:49-54)"
+    }
+  ],
+  "journey": [
+    {
+      "step": 1,
+      "duty": "21588",
+      "text": "Keep in touch with the trading client."
+    },
+    {
+      "step": 2,
+      "duty": "21592",
+      "text": "Assess the client's trade need and shape the facility."
+    },
+    {
+      "step": 3,
+      "duty": "LS-3409",
+      "text": "Analyse the client's finances and credit."
+    },
+    {
+      "step": 4,
+      "duty": "LS-3407",
+      "text": "Approve the facility or refer it.",
+      "decision": {
+        "question": "Within the officer's limit?",
+        "branches": [
+          "yes: approve",
+          "no: refer to credit committee or management"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "duty": "21598",
+      "text": "Prepare the facility papers and issue the letter of credit."
+    },
+    {
+      "step": 6,
+      "duty": "LS-3413",
+      "text": "Check the facility papers are complete and to policy."
+    },
+    {
+      "step": 7,
+      "duty": "LS-15932",
+      "text": "Receive and check the shipping and customs documents.",
+      "decision": {
+        "question": "Do the documents comply?",
+        "branches": [
+          "yes: pay or accept",
+          "no: raise discrepancies"
+        ]
+      }
+    }
+  ],
+  "journeyNote": "Order and decisions are author judgement, not O*NET facts; letter-of-credit terms are trade practice (UNVERIFIED).",
+  "ttNote": {
+    "status": "UNVERIFIED",
+    "text": "Trinidad and Tobago: banking licences, foreign exchange rules for import payments and the rules applied to letters of credit were not checked against a primary instrument in this session; nothing is stated as fact."
+  },
+  "productGaps": [
+    {
+      "duty": "21592",
+      "status": "missing",
+      "product": "No facility, limit or financing structure exists to hold the result (no loan, rate, term, collateral, credit bureau or member share account record exists in the product (author search of packages/db/prisma/schema.prisma for loan, lending, collateral, amortization, credit bureau, share account and savings on this main: the only hits are the business's own cash containers of type LOAN or subtype savings, packages/db/prisma/schema.prisma:9873-9886, which hold the business's own accounts, not members' loans or deposits; the certified anchor LEAN-13-2072.00-L053c2 found no lending record either)); the analysis is the officer's own.",
+      "followUp": "Referenced: L053c2 lending follow-ups (credit facilities)."
+    },
+    {
+      "duty": "21598",
+      "status": "missing",
+      "product": "No letter of credit, guarantee or transaction file exists to prepare; the Contract record with expiry and renewal dates (packages/db/prisma/schema.prisma:878) is hidden with Contracts (packages/shared/src/v1-modules.ts:562-571); the document generator's only loan paper is an Equipment Loan Agreement for lending equipment to employees or contractors (apps/server/src/modules/documents/document-taxonomy.ts:298), not trade finance.",
+      "followUp": "Draft FU-ATLAS-TRADE-FINANCE (G021 followups)."
+    },
+    {
+      "duty": "21588",
+      "status": "partial",
+      "product": "Client relationships are kept in part: a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562); dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056); contact tasks at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293) with a due date and a reminder time (ContactTask.dueDate, remindAt, packages/db/prisma/schema.prisma:3322, 3325). the Deals board and Companies are hidden by default in v1 (advanced_crm, hide-advanced, packages/shared/src/v1-modules.ts:124-129) and do not count.",
+      "followUp": "None: contacts and notes keep the relationship."
+    },
+    {
+      "duty": "LS-3409",
+      "status": "missing",
+      "product": "Nothing analyses a client's credit: no loan, rate, term, collateral, credit bureau or member share account record exists in the product (author search of packages/db/prisma/schema.prisma for loan, lending, collateral, amortization, credit bureau, share account and savings on this main: the only hits are the business's own cash containers of type LOAN or subtype savings, packages/db/prisma/schema.prisma:9873-9886, which hold the business's own accounts, not members' loans or deposits; the certified anchor LEAN-13-2072.00-L053c2 found no lending record either); figures typed into business-defined custom fields defined at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47), one current value per field and contact (@@unique contactId, definitionId, packages/db/prisma/schema.prisma:2746) are not computed. Same status as row 3409 of the certified anchor LEAN-13-2072.00-L053c2.",
+      "followUp": "Referenced: L053c2 lending follow-ups."
+    },
+    {
+      "duty": "LS-3407",
+      "status": "partial",
+      "product": "a decision can be asked for on the v1 Approvals page (Work > Approvals, apps/web/src/lib/nav-config.ts:339, gated on operations): the form sends a type, a title, a description and approvers typed as user IDs (apps/web/src/app/app/approvals/page.tsx:153-162; created at apps/server/src/modules/approvals/approval.controller.ts:49-54), decided at operations write (approval.controller.ts:134-135); the page sends no payload, so the request names no application and no amount (ApprovalRequest.payload, packages/db/prisma/schema.prisma:10671); no officer limit is held. Same status as row 3407 of LEAN-13-2072.00-L053c2.",
+      "followUp": "Referenced: L053c2 lending follow-ups (credit decision tied to a facility and limit)."
+    },
+    {
+      "duty": "LS-3413",
+      "status": "missing",
+      "product": "No facility letter or agreement record to review: the Contract record with expiry and renewal dates (packages/db/prisma/schema.prisma:878) is hidden with Contracts (packages/shared/src/v1-modules.ts:562-571); no policy checklist is held. Same status as row 3413 of LEAN-13-2072.00-L053c2.",
+      "followUp": "Draft FU-ATLAS-TRADE-FINANCE (G021 followups)."
+    },
+    {
+      "duty": "LS-15932",
+      "status": "missing",
+      "product": "No trade document record (customs invoice, certificate of origin, transport document) and no presentation check exists; documents can only be exchanged as an email sent through the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), not filed against a transaction.",
+      "followUp": "Draft FU-ATLAS-TRADE-FINANCE (G021 followups)."
+    }
+  ],
+  "productGapsNote": "7 rows: 0 covered, 2 partial (21588, LS-3407), 5 missing. Rating rule LC-D64 (decisions/CL-OWNER-DECISION-20261217-D64-r1.json): a row is partial only where a reachable v1 page keeps the actual record or schedule the task produces; otherwise missing; 'covered' means a reachable v1 page does the whole duty; every row was checked against the v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES); a hidden or hide-advanced module never makes a row covered or partial.",
+  "roleAccess": [
+    {
+      "role": "Trade finance officer",
+      "module": "crm",
+      "access": "write",
+      "why": "trading clients, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:612-617, 1054-1056, 1291-1293)"
+    },
+    {
+      "role": "Trade finance officer",
+      "module": "operations",
+      "access": "write",
+      "why": "approval requests and decisions (apps/server/src/modules/approvals/approval.controller.ts:134-135); author judgement"
+    },
+    {
+      "role": "Trade finance officer",
+      "module": "revenue",
+      "access": "write",
+      "why": "Gmail correspondence needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591); author judgement"
+    },
+    {
+      "role": "Trade finance officer",
+      "module": "settings",
+      "access": "none",
+      "why": "author judgement"
+    }
+  ],
+  "roleAccessNote": "Modules are the canonical keys: apps/server/src/core/authority/module-vocabulary.ts:46-61 (canonical modules) and :72 (levels none|read|write|admin; this schema's 'approve' is not used). Access levels are author judgement.",
+  "approvals": [
+    {
+      "decision": "Approve a trade facility within the officer's limit",
+      "approverRole": "Trade finance officer",
+      "moneyLimit": null
+    },
+    {
+      "decision": "Approve a facility above the limit or pay against discrepant documents",
+      "approverRole": "Credit committee or head of trade (trade practice, UNVERIFIED)",
+      "moneyLimit": null
+    }
+  ],
+  "approvalsNote": "Money limits are null: neither O*NET nor the product sets one; the bank's credit policy does. a decision can be asked for on the v1 Approvals page (Work > Approvals, apps/web/src/lib/nav-config.ts:339, gated on operations): the form sends a type, a title, a description and approvers typed as user IDs (apps/web/src/app/app/approvals/page.tsx:153-162; created at apps/server/src/modules/approvals/approval.controller.ts:49-54), decided at operations write (approval.controller.ts:134-135); the page sends no payload, so the request names no application and no amount (ApprovalRequest.payload, packages/db/prisma/schema.prisma:10671).",
+  "ownedEvents": [],
+  "ownedEventsNote": "No prefix is claimed: the records used belong to crm, approvals and commerce, whose events those modules own.",
+  "licensing": {
+    "required": "unknown",
+    "body": null,
+    "status": "UNVERIFIED",
+    "note": "No primary T&T source checked in this session; none is stated."
+  },
+  "notes": {
+    "siblings": "Anchor 13-2051.00 is lean-certified (LEAN-13-2051.00-L082c2, ledgers/CL-LEAN-20261217-A266-r1.json); 13-2072.00 as LEAN-13-2072.00-L053c2 (same ledger); 13-1041.08 is lean-certified (state/ATLAS-STATE.json leanCertifiedIds)."
+  }
+}

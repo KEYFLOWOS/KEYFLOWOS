@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G021-LEAN-AUTHOR",
+ "batch": "G021",
+ "revision": "r1",
+ "role": "AUTHOR",
+ "worker": "Claude-w1",
+ "session": "w1-s1/author-G021",
+ "model": "claude-opus-5-5",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-4d6a00c1f2877ce0",
+   "file": "LEAN-PW-DISC-4d6a00c1f2877ce0-G021r1.json",
+   "sha256": "8a6d72cafbebbc0410e514b787b12a1820b328e8791c1b5644987e52053bd1cb",
+   "branchPath": "wip/G021/r1/LEAN-PW-DISC-4d6a00c1f2877ce0-G021r1.json",
+   "driveId": "1LWcPuq8klFqJ7TsQHmbAF7wPtfgL2fOx",
+   "receiptSha256": "c5bf1671f63b6b7333fda1eceef41c4d1d3bec5215578f0af3aa86948e178691",
+   "receiptFile": "wip/G021/r1/LEAN-PW-DISC-4d6a00c1f2877ce0-G021r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-3fcfaaea6f6bf4e8",
+   "file": "LEAN-PW-DISC-3fcfaaea6f6bf4e8-G021r1.json",
+   "sha256": "eae3f1f08dee83c0e2658c9e98c87b84dffaae40c95c18346d4e6520f45c61b4",
+   "branchPath": "wip/G021/r1/LEAN-PW-DISC-3fcfaaea6f6bf4e8-G021r1.json",
+   "driveId": "1tZBtaG_fYFzNYBbaSNQA0TH5jC6jnu07",
+   "receiptSha256": "4c0f0bbdc38f7a6df31b524ceb0acb50b83c2d2b1a239edcd2ecb89fd26de5d2",
+   "receiptFile": "wip/G021/r1/LEAN-PW-DISC-3fcfaaea6f6bf4e8-G021r1-receipt.json"
+  },
+  {
+   "id": "followups-G021",
+   "file": "followups-G021.json",
+   "sha256": "f619b5701c94894f0ff1f4d7d18aae66d1b1e1c18476bc1a6009e99f29dad639",
+   "branchPath": "wip/G021/r1/followups-G021.json",
+   "driveId": "1cIEP_hv_q4RKph7qaJ3OECV80fQ6-2D5",
+   "receiptSha256": "ce15723322ce32608ef8dc474be5c4f13649b2765e5a6454fdf88dde1483b259",
+   "receiptFile": "wip/G021/r1/followups-G021-receipt.json"
+  }
+ ],
+ "note": "2 lean dossiers LEAN_OK (lean_check --onet pinned O*NET 31.0) and LANE_OK; product cites opened on KEYFLOWOS main 9b154444a; Drive copies in Claude/w1/ with byte-exact readback receipts. Anchor 13-2051.00 tasks are unrated in O*NET 31.0 (importance null)."
+}

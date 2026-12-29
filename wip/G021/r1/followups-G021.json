@@ -1,0 +1,26 @@
+{
+  "schema": "peopleworks.atlas.lean-followups.v1",
+  "batch": "G021",
+  "authorSession": "w1-s1/author-G021",
+  "status": "DRAFT (filed on main only through the v1 docs-wave process)",
+  "rows": [
+    {
+      "id": "FU-ATLAS-VOLUNTEER-ROSTER",
+      "title": "Volunteer roster and shifts for non-profits",
+      "why": "Food bank coordinator rows 1129, 1135, 1128: volunteers without accounts cannot be given work; no shift or hours record.",
+      "evidence": [
+        "apps/server/src/modules/identity/identity.controller.ts:1335-1337",
+        "packages/shared/src/v1-modules.ts:235"
+      ]
+    },
+    {
+      "id": "FU-ATLAS-TRADE-FINANCE",
+      "title": "Letters of credit, guarantees and document checks (trade finance)",
+      "why": "Trade finance officer rows 21598, LS-3413, LS-15932: no facility, letter of credit or presentation check record.",
+      "evidence": [
+        "packages/shared/src/v1-modules.ts:562-571",
+        "apps/server/src/modules/documents/document-taxonomy.ts:298"
+      ]
+    }
+  ]
+}
