@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6e2216765f9915d2-G016r1.json",
+  "sha256": "88c05cfb4aed00ee451485f970ee5bc8c9719e1f238bc1658f3ad0ab3c259d49"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 14 duty rows and 6 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 14 statuses equal those in the certified 51-3092.00, 51-9012.00 and 19-4013.00, whose files I opened (sha256 as certified). The selection note accounts for all 25 anchor tasks. My own search finds no pasteuri, homogeni, butterfat, dairy or milk in apps/web/src or the schema; InventoryStock and StockMovement have no batch or expiry field; the lot tool in Compliance sends sample lots written into the page.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The journey goes from the pasteuriser to sampling without cooling the milk or putting it in cold storage. The nearest anchor task, 4939, is about slabs and water-cooled kettles, so leaving it unrated is fair, and the journey is marked as author judgement.",
+   "fix": "Add a cooling step to the journey if revised."
+  },
+  {
+   "severity": "note",
+   "text": "A second lot screen exists in the deferred Suppliers page (apps/web/src/app/app/procurement/suppliers/fefo-uom-panel.tsx) and is not named. It is hidden in v1 and changes no rating.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T03:46:38Z"
+}

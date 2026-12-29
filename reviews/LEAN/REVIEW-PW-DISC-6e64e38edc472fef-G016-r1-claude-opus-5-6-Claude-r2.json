@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6e64e38edc472fef-G016r1.json",
+  "sha256": "820774d9f42b9acee6076264e7393f873b2c6581b500dce4a1990dae35b2e452"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 12 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. All 12 statuses equal those in the certified 25-1011.00, 25-1194.00, 25-3011.00, 25-1042.00 and 25-1123.00, whose files I opened (sha256 as certified). The selection note accounts for all 25 anchor tasks. My own search finds no syllab, gradebook or attendance in apps/web/src or the schema, and no page that edits an event's description after it is created.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 5665, 5664 and L-6848 say a document can be downloaded as text. The same page also has Save to Drive and Email (apps/web/src/app/app/documents/[instanceId]/page.tsx:763 and 773); Email goes only to the member's own inbox. So students still cannot open it in KEYFLOW and partial is right.",
+   "fix": "Name both buttons if revised."
+  },
+  {
+   "severity": "note",
+   "text": "productGapsNote does not say that three partial rows of the anchor (5672, 5678 and 5684: textbooks, reading lists, grant proposals) are left unrated. The selection note does leave them out, as an author judgement that is reasonable for someone hired per class.",
+   "fix": "None needed; the dairy dossier of this batch names its two."
+  },
+  {
+   "severity": "note",
+   "text": "The deferred Events module holds attendees (packages/shared/src/v1-modules.ts, key events) and is the nearest thing in the code to a class register. It is hidden in v1, so row 5666 is right as rated.",
+   "fix": "Name it as deferred if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T03:46:38Z"
+}
