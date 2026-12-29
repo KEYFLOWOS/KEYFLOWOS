@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9d2884d68a5db49c-G107r1.json",
+  "sha256": "c25fb33bc7e916d3b661323fa19de462e6047cee78ddf7be4b827c4a55bf7e29"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 16 duty rows (statement, id, type and rating where O*NET has one; 29-1242.00 has none) and 6 tool rows to the pinned CSVs; every path:line cite opened on main 2003259600. Read closely: the note check in addNote (crm-timeline.service.ts:404), booking fields (one staff member, no room), consent types, D-381, D-395 and D-396. The certified dossiers named in productGapsNote were not opened.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Second anchor 29-1242.00: accepted. 29-1249.00 has no rows in task_statements.csv, the reviewed alias map names 29-1242.00 for it, and only the 11 tasks that fit any surgeon are used; the four musculoskeletal ones are left out. The queued anchor is kept.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 22753: the Purchase Order request on the Approvals page is a form with a title, a description, a type and typed approver ids (approvals/page.tsx:400-425); it is not linked to stock or an expense. The dossier does not say so. Partial still rests on bookings and stock.",
+   "fix": "Say the request is free text and unlinked if revised."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:54:09Z"
+}
