@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG352-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG352",
+ "record": {
+  "file": "scope/ingest/IG352.json",
+  "sha256": "255a6ac345cead67578161ebfccbde9ebc11b8fa50fe9785a8229db4a9b8c666",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fce89f77d74a5e88",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "45-2011.00 opened: 5 quoted task(s) match task_statements.csv word for word and 0 cited job_titles.csv row(s) were read. Revision 2 read in full. Task 14857 labels, seals and certifies, but no task of 45-2011.00 names seed; the laboratory test is Task 20535 of 19-4012.00."
+  },
+  {
+   "id": "PW-DISC-fd6e249d141d3697",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "51-9199.00 opened: 0 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. Revision 2 read in full. Both codes that list the title are residual and hold no tasks; NEEDS_REVIEW is the right method (the owner has since answered it in LC-D73a)."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
