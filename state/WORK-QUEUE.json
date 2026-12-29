@@ -16,6 +16,7 @@
    "G057",
    "G058",
    "G059",
+   "G061",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -29,14 +30,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 6,
-    "REVIEW": 4,
-    "AUTHOR": 363
+    "REVIEW": 5,
+    "AUTHOR": 362
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 567,
+  "remainingLabels": 565,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -323,6 +324,38 @@
    "queuePosition": 9
   },
   {
+   "id": "G061-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G061",
+   "ids": [
+    "PW-DISC-6760c40da06117a3",
+    "PW-DISC-9337be5c6ff79ab5"
+   ],
+   "titles": [
+    "Sales operations analyst",
+    "Aircraft maintenance planner"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G061-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    60,
+    "G061-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 10
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -352,7 +385,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -381,7 +414,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -410,7 +443,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -439,7 +472,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -468,7 +501,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -497,7 +530,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -526,7 +559,7 @@
     45,
     "G046-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G048-LEAN-AUTHOR",
@@ -555,7 +588,7 @@
     47,
     "G048-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -584,7 +617,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -613,7 +646,7 @@
     54,
     "G055-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G060-LEAN-AUTHOR",
@@ -641,35 +674,6 @@
     1,
     59,
     "G060-LEAN-AUTHOR"
-   ],
-   "queuePosition": 20
-  },
-  {
-   "id": "G061-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G061",
-   "ids": [
-    "PW-DISC-6760c40da06117a3",
-    "PW-DISC-9337be5c6ff79ab5"
-   ],
-   "titles": [
-    "Sales operations analyst",
-    "Aircraft maintenance planner"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    60,
-    "G061-LEAN-AUTHOR"
    ],
    "queuePosition": 21
   },

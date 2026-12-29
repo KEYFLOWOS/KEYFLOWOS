@@ -1,0 +1,462 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G061r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G061",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9337be5c6ff79ab5",
+ "title": "Aircraft maintenance planner",
+ "globalLabel": {
+  "id": "PW-DISC-9337be5c6ff79ab5",
+  "title": "Aircraft maintenance planner",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3680 (canonicalCandidate 49-3011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "49-3011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "55.0",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1419"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 49-3011.00 (AGL001r2, ledger AG-LEAN-20261213-A011-r1; the anchor is certified lean, not in depth only), 43-5061.00 (L046c1, CL-LEAN-20261217-A269-r1), 49-3042.00 (L092c3, CL-LEAN-20261222-A574-r1) and 53-6051.01 (L322r2, CL-LEAN-20261218-A378-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:788. The 38 tasks of 49-3011.00 are task_statements.csv:15020-15057; none is planning or scheduling. O*NET lists no title Aircraft Maintenance Planner, Aviation Maintenance Planner, Maintenance Control Planner or Aircraft Planner. Near titles: \"Maintenance Planner\" (49-1011.00, job_titles.csv:31192), \"Maintenance Scheduler\" (43-5061.00, job_titles.csv:25379), \"Maintenance Scheduler\" (43-5032.00, job_titles.csv:25140), \"Production Planner\" (43-5061.00, job_titles.csv:25431).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public careers site was tried once; the network settings did not allow it, so no web page is a source."
+ },
+ "scopeStatement": "KEYFLOW must not be the airworthiness record. The aircraft's official maintenance history, the signed release after work and the control of what falls due must stay in the operator's own approved system or paper records; what that system must be was not checked (UNVERIFIED). v1 can hold a working calendar, a count of ordinary stock, purchase requests and messages around the work, and no row here says more. Reading chosen: the office-based planner at a small charter or air-tour operator, or at a workshop that maintains other owners' aircraft. The planner works out which checks and part changes fall due, books the hangar time, prepares the work package, sees that parts are there, and closes the package afterwards. The planner does not repair or release aircraft. Large airlines are outside v1 by the owner's ruling LC-D55b (Q4), which keeps the anchor to charter and air-tour operators (scope decision AG-OWNER-DECISION-20261213-D55-r1). FLAG for the queue owner: the anchor describes different work, not a broader version of this work. O*NET files the title Maintenance Planner under \"Maintenance Planner\" (49-1011.00, job_titles.csv:31192) and Maintenance Scheduler under \"Maintenance Scheduler\" (43-5061.00, job_titles.csv:25379); both codes are certified lean, and 43-5061.00 is the closer match by duties. An earlier crosswalk revision also named 43-5061.00 (ledger CL-ADMIT-20261208-A009-r1). The queue's anchor is kept and four of the six label rows come from 43-5061.00. How it differs from near titles in scope: Turnaround planner (PW-DISC-bb223f223e74d1e0, IG193) also plans under 43-5061.00 but has no rows to compare yet, and a reviewer should check that it does not mean aircraft; Airworthiness engineer (PW-DISC-6c3a255ab5d47855) judges technical compliance; Aviation safety inspector (PW-DISC-8a901593d1c45f8e) checks operators from outside; Aviation dispatcher (PW-DISC-f55b6bf8b00dfdc9, IG331) plans flights; Aircraft avionics technician (PW-DISC-66018085ede426b9) does the repair. None is the same job.",
+ "coreDuties": [
+  {
+   "id": "9946",
+   "duty": "Read and interpret maintenance manuals, service bulletins, and other specifications to determine the feasibility and method of repairing or replacing malfunctioning or damaged components.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:15021",
+    "task_ratings.csv:131778"
+   ],
+   "anchor": "49-3011.00"
+  },
+  {
+   "id": "9948",
+   "duty": "Maintain repair logs, documenting all preventive and corrective aircraft maintenance.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:15022",
+    "task_ratings.csv:131787"
+   ],
+   "anchor": "49-3011.00"
+  },
+  {
+   "id": "9968",
+   "duty": "Inventory and requisition or order supplies, parts, materials, and equipment.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:15042",
+    "task_ratings.csv:131967"
+   ],
+   "anchor": "49-3011.00"
+  },
+  {
+   "id": "9972",
+   "duty": "Communicate with other workers to coordinate fitting and alignment of heavy parts, or to facilitate processing of repair parts.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:15041",
+    "task_ratings.csv:131958"
+   ],
+   "anchor": "49-3011.00"
+  },
+  {
+   "id": "L-10734",
+   "duty": "Examine maintenance records and flight logs to determine if service and maintenance checks and overhauls were performed at prescribed intervals.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:18558",
+    "task_ratings.csv:163251"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-6051.01 Aviation Inspectors, task 10734, statement copied exactly (task_statements.csv:18558; importance and type are that occupation's). For this title: comparing the hours, landings and dates flown with the interval of each check, part and overhaul, to find what falls due and when. The O*NET task is the inspector's, who looks back; the planner does the same comparison to look ahead"
+  },
+  {
+   "id": "L-3007",
+   "duty": "Schedule maintenance for industrial machines and equipment, and keep equipment service records.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:15184",
+    "task_ratings.csv:133245"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3042.00 Mobile Heavy Equipment Mechanics, Except Engines, task 3007, statement copied exactly (task_statements.csv:15184; importance and type are that occupation's). For this title: putting the checks on the calendar so that each is done before it falls due and the aircraft is out of service for as short a time as possible. The anchor carries out the work; this person decides when. The O*NET task is about heavy machines"
+  },
+  {
+   "id": "L-11363",
+   "duty": "Review documents, such as production schedules, work orders, or staffing tables, to determine personnel or materials requirements or material priorities.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:13114",
+    "task_ratings.csv:114849"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5061.00 Production, Planning, and Expediting Clerks, task 11363, statement copied exactly (task_statements.csv:13114; importance and type are that occupation's). For this title: working out from the check and its open defects how many people of which skill, which parts, which tools and how many hangar days are needed"
+  },
+  {
+   "id": "L-11370",
+   "duty": "Distribute production schedules or work orders to departments.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:13112",
+    "task_ratings.csv:114831"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5061.00 Production, Planning, and Expediting Clerks, task 11370, statement copied exactly (task_statements.csv:13112; importance and type are that occupation's). For this title: putting the work package together and giving it to the hangar, the stores and the workshops before the aircraft arrives"
+  },
+  {
+   "id": "L-11365",
+   "duty": "Revise production schedules when required due to design changes, labor or material shortages, backlogs, or other interruptions, collaborating with management, marketing, sales, production, or engineering.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:13113",
+    "task_ratings.csv:114840"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5061.00 Production, Planning, and Expediting Clerks, task 11365, statement copied exactly (task_statements.csv:13113; importance and type are that occupation's). For this title: changing the plan when a defect is found, a part is late or the aircraft is needed to fly"
+  },
+  {
+   "id": "L-11364",
+   "duty": "Confer with department supervisors or other personnel to assess progress and discuss needed changes.",
+   "taskType": "Core",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:13118",
+    "task_ratings.csv:114885"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5061.00 Production, Planning, and Expediting Clerks, task 11364, statement copied exactly (task_statements.csv:13118; importance and type are that occupation's). For this title: the daily talk with the hangar about what is done, what is open and when the aircraft can be released"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: four of the anchor's 38 tasks, those done with documents, records, parts and people: 9946, 9948, 9968 and 9972. Left out: the other 34, which are inspecting, testing, removing, repairing, cleaning or painting the aircraft, or certifying the finished work (9947, 9949), none of which the planner does. Label-specific: six tasks copied exactly from three other codes for what falls due, the calendar, the needs of a check, the work package, changes and progress. Left out of 43-5061.00 as said by kept rows: task_statements.csv:13117 (stock, in 9968) and task_statements.csv:13127 (keeping maintenance files, in 9948).",
+ "tools": [
+  {
+   "category": "Facilities management software",
+   "example": "Maintenance planning software",
+   "row": "software_skills.csv:29578"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Maintenance record software",
+   "row": "software_skills.csv:29579"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "Computerized aircraft log manager CALM",
+   "row": "software_skills.csv:29573"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "Tracware AeroTrac",
+   "row": "software_skills.csv:29593"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "Technical manual database software",
+   "row": "software_skills.csv:29592"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Supply system software",
+   "row": "software_skills.csv:29590"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29580"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:29582"
+  }
+ ],
+ "toolsNote": "Eight software rows of the anchor. O*NET lists these planning and record programs for mechanics, but the planner is their main user (author judgement). They, not KEYFLOW, hold the aircraft's record. Which are used in Trinidad and Tobago was not checked.",
+ "records": [
+  {
+   "name": "Forecast of work falling due",
+   "fields": [
+    "aircraft",
+    "check, part or inspection",
+    "interval in hours, landings or months",
+    "last done",
+    "next due",
+    "margin left"
+   ],
+   "basis": "task 10734; product: one typed date per item, saved by the owner only"
+  },
+  {
+   "name": "Work package",
+   "fields": [
+    "aircraft and check",
+    "job cards and their order",
+    "open defects to be done with it",
+    "parts and tools needed",
+    "planned start and end",
+    "cards returned and still open"
+   ],
+   "basis": "tasks 11370, 11363; product: none"
+  },
+  {
+   "name": "Hangar plan",
+   "fields": [
+    "aircraft",
+    "slot from and to",
+    "team",
+    "what it waits for",
+    "changed on, by and why"
+   ],
+   "basis": "tasks 3007, 11365; product: a calendar event without team or reason"
+  },
+  {
+   "name": "Parts request",
+   "fields": [
+    "part number and quantity",
+    "serial or batch number",
+    "needed by",
+    "ordered from and due",
+    "release certificate received",
+    "for which aircraft and card"
+   ],
+   "basis": "tasks 9968, 9972; product: a purchase approval request in free text"
+  },
+  {
+   "name": "Applicability list for bulletins and manuals",
+   "fields": [
+    "document and revision",
+    "applies to which aircraft",
+    "decision and by whom",
+    "done on"
+   ],
+   "basis": "task 9946; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take in the hours and landings flown and see what falls due",
+   "duty": "L-10734"
+  },
+  {
+   "step": "Read new bulletins and programme changes and see which aircraft they concern",
+   "duty": "9946"
+  },
+  {
+   "step": "Choose the date and hangar slot for the check",
+   "duty": "L-3007",
+   "decision": {
+    "question": "Can the aircraft be free before the check falls due?",
+    "branches": [
+     "yes: fix the slot",
+     "no: move flights or bring the check forward with the maintenance manager",
+     "the due date cannot be met: the aircraft does not fly, and the maintenance manager decides what happens next"
+    ]
+   }
+  },
+  {
+   "step": "Work out people, parts, tools and days",
+   "duty": "L-11363"
+  },
+  {
+   "step": "Request the parts and confirm when they arrive",
+   "duty": "9968",
+   "decision": {
+    "question": "Will every part be there on the day, with its certificate?",
+    "branches": [
+     "yes: release the package",
+     "late: change the date or the order of work",
+     "certificate missing: the part is not used until quality has decided"
+    ]
+   }
+  },
+  {
+   "step": "Give the work package to the hangar, stores and workshops",
+   "duty": "L-11370"
+  },
+  {
+   "step": "Follow progress with the hangar each day",
+   "duty": "L-11364"
+  },
+  {
+   "step": "Change the plan when defects are found",
+   "duty": "L-11365"
+  },
+  {
+   "step": "Collect the finished cards and update the maintenance record outside KEYFLOW",
+   "duty": "9948"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts or a rule of any authority.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which authority approves a maintenance programme, which records an operator must keep, for how long and in what form, who may release an aircraft, and whether a planner needs an approval were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "9946",
+   "status": "missing",
+   "product": "reading manuals, bulletins and the maintenance programme to see what applies to which aircraft is technical reading and judgement. No v1 page holds a manual or a bulletin, its revision, or a list of which aircraft it applies to. A search of the app pages and the Prisma schema for aircraft, airworthiness, hangar, flight hours, tail number, aviation, task card and life limited finds nothing",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L011 draft FU-ATLAS-RECORD-FILING; L072 draft FU-ATLAS-AIR-CARRIER-SCOPE. Referenced. The reading itself is not proposed."
+  },
+  {
+   "duty": "9948",
+   "status": "partial",
+   "product": "the business's own working copy only. a check or shop visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a title, a start, an end and a description, shown to the team when Team is chosen; it is Private otherwise (apps/web/src/app/app/calendar/create-event-dialog.tsx:270; apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and it can be marked complete (apps/web/src/app/app/calendar/event-drawer.tsx:272), which leaves a dated line that the check took place; a workshop that maintains a customer's aircraft can use a booking with notes instead (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550). KEYFLOW must not be the airworthiness record: v1 has no aircraft with its hours and landings, no signed entry per task, no link to the part fitted and no protected history. The certified anchor rests its partial on the asset list and the Maintenance Schedule document; both are plans, not logs, so they are only context here (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/server/src/modules/documents/document-taxonomy.ts:296)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L003 draft FU-ATLAS-EQUIPMENT-REGISTER; the research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 amendment (interval and next due date per unit) and its L092 amendment (engine hours); L072 draft FU-ATLAS-AIR-CARRIER-SCOPE. Referenced. Replacing the airworthiness record is not proposed."
+  },
+  {
+   "duty": "9968",
+   "status": "partial",
+   "product": "stock and requests. Parts and materials can be products with a quantity per store and a reorder level, corrected at storefront write (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/inventory/page.tsx:219; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:62; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176). A request to buy can be a Purchase Order approval request at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:153; apps/server/src/modules/approvals/approval.controller.ts:134), with a title and a description, the approver typed as a user id, and no amount or lines. Not held: the serial or batch number, the release certificate, the remaining life of a part and its shelf date; an order to the supplier, because Procurement is hidden (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L031 draft FU-ATLAS-PARTS-CATALOG; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo). Purchase orders return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "9972",
+   "status": "missing",
+   "product": "chasing a repair part through the workshop or an outside repairer is done by talking to people. Not held: a part sent out for repair, with where it is and when it is due back",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L012 draft FU-ATLAS-WORK-ASSIGNMENT. Referenced."
+  },
+  {
+   "duty": "L-10734",
+   "status": "missing",
+   "product": "comparing what was flown with each interval is examination of records. The owner alone can save one next maintenance date per item in the equipment list of Settings > Compliance (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431), typed as a date; nothing works it out from hours or landings and it takes one date for the whole item, while an aircraft has many checks and parts due at different times. The Asset Registry holds one expiry date per entry in the same way (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome-tab.tsx:387)",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 amendment (interval and next due date per unit) and its L092 amendment (engine hours); L055 draft FU-ATLAS-METER-READINGS with its amendments (running hours); L072 draft FU-ATLAS-AIR-CARRIER-SCOPE, whose L322 amendment covers a records review against intervals. Planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "L-3007",
+   "status": "partial",
+   "product": "putting the check on a calendar. a check or shop visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a title, a start, an end and a description, shown to the team when Team is chosen; it is Private otherwise (apps/web/src/app/app/calendar/create-event-dialog.tsx:270; apps/web/src/app/app/calendar/create-event-dialog.tsx:128). For a customer's aircraft it can be a booking with a service, a staff member and a place (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; apps/web/src/app/app/bookings/page.tsx:472; packages/db/prisma/schema.prisma:3918). A Maintenance Schedule can also be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389) (apps/server/src/modules/documents/document-taxonomy.ts:296); it is text, not dates that remind anyone. The owner alone can save one next maintenance date per item in the equipment list of Settings > Compliance (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:423; apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431). Not held: the check tied to the aircraft and to its interval, a warning before it falls due, and the history of each aircraft",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L087 amendment (interval and next due date per unit) and its L092 amendment (engine hours); L003 draft FU-ATLAS-EQUIPMENT-REGISTER. Planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "L-11363",
+   "status": "missing",
+   "product": "working out people, parts and hangar days from the work package is calculation and judgement. Around it only: stock on hand and what is below its reorder level are on Inventory (apps/web/src/lib/nav-config.ts:223; apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:62). Not held: the parts and hours that each check needs, and how many people of each skill are free",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER (list of materials); L004 draft FU-ATLAS-SHIFT-ROTA. Referenced."
+  },
+  {
+   "duty": "L-11370",
+   "status": "partial",
+   "product": "telling the team when the work is. a check or shop visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a title, a start, an end and a description, shown to the team when Team is chosen; it is Private otherwise (apps/web/src/app/app/calendar/create-event-dialog.tsx:270; apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The event names no person, department or place, so it is a notice and not an issued job. Not held: a work package with its job cards, who has it and which cards are back. Projects and tasks are hidden (packages/shared/src/v1-modules.ts:515), and the dispatch planner on Bookings > Setup starts from sample jobs and saves nothing, so it is not counted (apps/web/src/app/app/bookings/components/dispatch-scheduler-panel.tsx:26)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L012 draft FU-ATLAS-WORK-ASSIGNMENT; L046 draft FU-ATLAS-PRODUCTION-ORDER. Referenced."
+  },
+  {
+   "duty": "L-11365",
+   "status": "partial",
+   "product": "moving the date. An event can be dragged to a new time in the calendar at bookings write (apps/web/src/app/app/calendar/master-calendar.tsx:321; apps/server/src/modules/calendar/calendar.controller.ts:465), and a booking can be rescheduled (apps/server/src/modules/bookings/bookings.controller.ts:161; apps/web/src/app/app/bookings/page.tsx:587). Not held: the old date, the reason and who agreed, the effect on the next checks, and the text of an event, which no calendar page can change later",
+   "followUp": "L046 draft FU-ATLAS-PRODUCTION-ORDER; the research draft FU-ATLAS-WORK-ORDER. Referenced."
+  },
+  {
+   "duty": "L-11364",
+   "status": "missing",
+   "product": "conferring with the hangar about progress is spoken work. Around it only: the event can be marked complete (apps/web/src/app/app/calendar/event-drawer.tsx:272). Not held: how much of the check is done, open defects and the expected release time",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER; L046 draft FU-ATLAS-PRODUCTION-ORDER. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Aircraft maintenance planner (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "calendar events and bookings, rows 9948, L-3007, L-11370 and L-11365 (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/calendar/calendar.controller.ts:465; apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Aircraft maintenance planner (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock of parts, row 9968 (apps/server/src/modules/marketplace/marketplace.controller.ts:623); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). It also opens the public page and its listings, more than the job needs"
+  },
+  {
+   "role": "Aircraft maintenance planner (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Sales menu that leads to Inventory, row 9968 (apps/web/src/lib/nav-config.ts:223); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Aircraft maintenance planner (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "purchase requests, row 9968 (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:415), and the Maintenance Schedule document, row L-3007 (apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role"
+  },
+  {
+   "role": "Aircraft maintenance planner (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to the document generator, row L-3007 (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74); the Staff role has no settings access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so it is a separate grant"
+  },
+  {
+   "role": "Aircraft maintenance planner (member)",
+   "module": "crm",
+   "access": "read",
+   "why": "owners of aircraft as customers, for a workshop, row 9948; the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Maintenance manager or chief engineer",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding purchase requests, row 9968 (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Owner",
+   "module": "operations",
+   "access": "write",
+   "why": "the next maintenance date in the equipment list, context in rows L-10734 and L-3007; only the owner can save it (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The planner can do the counted part of the five partial rows with this access. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Release the aircraft after maintenance",
+   "approverRole": "The person authorised to certify the work, never the planner",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW, and none should be added: the signature belongs in the official record"
+  },
+  {
+   "decision": "Extend or move a check beyond its planned date",
+   "approverRole": "Maintenance manager or chief engineer",
+   "moneyLimit": null,
+   "product": "none; any member with bookings write can move an event (apps/server/src/modules/calendar/calendar.controller.ts:465). Whether an extension is allowed at all is UNVERIFIED"
+  },
+  {
+   "decision": "Buy or exchange a part",
+   "approverRole": "Maintenance manager or chief engineer",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be filed and decided (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134); it is separate from the bill, which needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "decision": "Use a part whose papers are incomplete",
+   "approverRole": "Quality manager",
+   "moneyLimit": null,
+   "product": "none; stock holds no certificate"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. The certified anchor names a limit of 1000 for a parts request without a source, so it is not carried over. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for a check falling due, a work package or a released aircraft.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on whether an aircraft maintenance planner in Trinidad and Tobago needs a licence or approval; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (9948, 9968, L-3007, L-11370, L-11365); 5 missing (9946, 9972, L-10734, L-11363, L-11364). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All four anchor rows have the same status as in the certified 49-3011.00, but 9948 rests on a different page, as the row says. All six label rows match their own certified codes. 49-1011.00 task 2912 (assigning work by priority and skill, partial there on a booking with a named staff member) is not a row here because it is the supervisor's part of the plan. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Whether v1 should serve aircraft maintenance at all beyond the working calendar is the open question of FU-ATLAS-AIR-CARRIER-SCOPE and is the owner's. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:35:51Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

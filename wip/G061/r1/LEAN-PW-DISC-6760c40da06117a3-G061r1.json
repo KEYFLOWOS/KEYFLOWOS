@@ -1,0 +1,457 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G061r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G061",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-6760c40da06117a3",
+ "title": "Sales operations analyst",
+ "globalLabel": {
+  "id": "PW-DISC-6760c40da06117a3",
+  "title": "Sales operations analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1922 (canonicalCandidate 13-1161.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1161.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "55.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1228"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 13-1161.00 (L094c2, ledger CL-LEAN-20261217-A308-r1), 15-2031.00 (L188r2, CL-LEAN-20261214-A203-r1), 15-2051.01 (L198c2, CL-LEAN-20261217-A308-r1) and 41-1012.00 (L012c2, CL-LEAN-20261222-A609-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:87. The 13 tasks of 13-1161.00 are task_statements.csv:1735-1747; none names a quota, a territory, a pipeline or a customer system. The exact title is filed elsewhere: \"Sales Operations Analyst (Sales Ops Analyst)\" (15-2031.00, job_titles.csv:5588). Near titles: \"Sales Operations Manager (Sales Ops Manager)\" (11-2022.00, job_titles.csv:305), \"E-Commerce Sales Analyst\" (13-1199.06, job_titles.csv:3503). O*NET lists no title Sales Analyst, Revenue Operations Analyst, CRM Analyst or Sales Planning Analyst.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public careers site was tried once; the network settings did not allow it, so no web page is a source."
+ },
+ "scopeStatement": "FLAG, alias question for the queue owner: O*NET lists this exact title under Operations Research Analysts, \"Sales Operations Analyst (Sales Ops Analyst)\" (15-2031.00, job_titles.csv:5588), and 15-2031.00 is certified lean, so the label may be an alias of that code. Against a plain alias: the 17 tasks of 15-2031.00 (task_statements.csv:2839-2855) are mostly mathematical modelling, and none names sales, a territory or a quota. The queue's anchor is kept and three of the six label rows come from 15-2031.00. Reading chosen: the person who supports a sales team with figures and order. The analyst keeps the customer data clean, follows the pipeline, reports results, prepares the split of territories and the quotas, and writes the sales process down. The analyst does not sell and does not lead the team. The setting is a business with several salespeople, such as a distributor, an insurance or telecoms seller, or a business-to-business service firm (author judgement); in a smaller firm the owner or sales manager does this. How it differs from near titles in scope: Data analyst (PW-DISC-22c009485a6d8f13, IG074) works on any subject; Business intelligence developer (PW-DISC-d5b7731d96a672a6, IG256) builds reporting systems; Business analyst (PW-DISC-628ad2c465688100, G040) studies needs and writes requirements; Demand planner (PW-DISC-65590b905935ab4e) forecasts to plan stock; Hotel revenue manager (PW-DISC-d0e8f113d93953d1, IG244) sets room prices; Revenue assurance analyst (PW-DISC-08007a27f15ca6e7, IG018) looks for income that was not billed. None is the same job.",
+ "coreDuties": [
+  {
+   "id": "5434",
+   "duty": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:1735",
+    "task_ratings.csv:14994"
+   ],
+   "anchor": "13-1161.00"
+  },
+  {
+   "id": "5433",
+   "duty": "Collect and analyze data on customer demographics, preferences, needs, and buying habits to identify potential markets and factors affecting product demand.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:1738",
+    "task_ratings.csv:15021"
+   ],
+   "anchor": "13-1161.00"
+  },
+  {
+   "id": "5436",
+   "duty": "Forecast and track marketing and sales trends, analyzing collected data.",
+   "taskType": "Core",
+   "importance": 3.12,
+   "rows": [
+    "task_statements.csv:1745",
+    "task_ratings.csv:15084"
+   ],
+   "anchor": "13-1161.00"
+  },
+  {
+   "id": "5440",
+   "duty": "Attend staff conferences to provide management with information and proposals concerning the promotion, distribution, design, and pricing of company products or services.",
+   "taskType": "Supplemental",
+   "importance": 3.45,
+   "rows": [
+    "task_statements.csv:1746",
+    "task_ratings.csv:15093"
+   ],
+   "anchor": "13-1161.00"
+  },
+  {
+   "id": "L-9671",
+   "duty": "Analyze details of sales territories to assess their growth potential and to set quotas.",
+   "taskType": "Supplemental",
+   "importance": 3.81,
+   "rows": [
+    "task_statements.csv:12038",
+    "task_ratings.csv:105246"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-1012.00 First-Line Supervisors of Non-Retail Sales Workers, task 9671, statement copied exactly (task_statements.csv:12038; importance and type are that occupation's). For this title: sharing out territories and setting quotas. This is the clearest difference from the anchor, which studies markets and customers, not the sales force. The O*NET task is a sales supervisor's; here the analyst does the figures and the head of sales decides"
+  },
+  {
+   "id": "L-7382",
+   "duty": "Define data requirements, and gather and validate information, applying judgment and statistical tests.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:2840",
+    "task_ratings.csv:24273"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2031.00 Operations Research Analysts, task 7382, statement copied exactly (task_statements.csv:2840; importance and type are that occupation's). For this title: keeping the customer and sales data fit to use: which fields are required, finding wrong, missing and double entries, and putting the sources together. This is O*NET's own code for the exact title"
+  },
+  {
+   "id": "L-16136",
+   "duty": "Identify or monitor current and potential customers, using business intelligence tools.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:2928",
+    "task_ratings.csv:25065"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.01 Business Intelligence Analysts, task 16136, statement copied exactly (task_statements.csv:2928; importance and type are that occupation's). For this title: following the pipeline: who is a lead, who is close to buying, who has gone quiet. The anchor studies buyers as a market; this looks at named prospects now"
+  },
+  {
+   "id": "L-7390",
+   "duty": "Develop business methods and procedures, including accounting systems, file systems, office systems, logistics systems, and production schedules.",
+   "taskType": "Core",
+   "importance": 3.56,
+   "rows": [
+    "task_statements.csv:2854",
+    "task_ratings.csv:24399"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2031.00 Operations Research Analysts, task 7390, statement copied exactly (task_statements.csv:2854; importance and type are that occupation's). For this title: writing down how the sales process runs: what each stage means, who takes a new lead, when a discount needs approval"
+  },
+  {
+   "id": "L-7383",
+   "duty": "Study and analyze information about alternative courses of action to determine which plan will offer the best outcomes.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:2847",
+    "task_ratings.csv:24336"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2031.00 Operations Research Analysts, task 7383, statement copied exactly (task_statements.csv:2847; importance and type are that occupation's). For this title: comparing plans before one is chosen: two ways to split the territories, two commission schemes, one more salesperson or none"
+  },
+  {
+   "id": "L-16139",
+   "duty": "Maintain or update business intelligence tools, databases, dashboards, systems, or methods.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:2917",
+    "task_ratings.csv:24966"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.01 Business Intelligence Analysts, task 16139, statement copied exactly (task_statements.csv:2917; importance and type are that occupation's). For this title: building and mending the sales dashboards and the settings of the customer system"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: four of the anchor's 13 tasks: reports, customer data, sales trends and proposals to management (5440 is Supplemental). Left out as market research: 5437, 5439, 5443, 5441, 5435, 5442, 5445, 5438 and 5444. Label-specific: six tasks copied exactly from three codes. task_statements.csv:2839 (presenting results) and task_statements.csv:2842 (management reports) are left out because 5434 and 5440 say them, and task_statements.csv:12391 (sales forecasting reports) because 5436 does. Working out commissions is often part of this job (author judgement), but no task was found that fits a sales operations analyst, so it has no row.",
+ "tools": [
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Salesforce software",
+   "row": "software_skills.csv:4551"
+  },
+  {
+   "category": "Sales and marketing software",
+   "example": "HubSpot software",
+   "row": "software_skills.csv:4496"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4519"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Tableau",
+   "row": "software_skills.csv:4566"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Structured query language SQL",
+   "row": "software_skills.csv:4564"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:4522"
+  },
+  {
+   "category": "Process mapping and design software",
+   "example": "Microsoft Visio",
+   "row": "software_skills.csv:4527"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Microsoft Power BI",
+   "row": "software_skills.csv:11696"
+  }
+ ],
+ "toolsNote": "Seven software rows of the anchor and one of 15-2031.00, the code that lists this title, chosen as those a sales operations analyst would use (author judgement). Which are used in Trinidad and Tobago was not checked.",
+ "records": [
+  {
+   "name": "Pipeline snapshot",
+   "fields": [
+    "date",
+    "stage",
+    "number of prospects and expected value",
+    "salesperson",
+    "how long in the stage",
+    "moved since last time"
+   ],
+   "basis": "task 16136; product: a contact status only"
+  },
+  {
+   "name": "Territory and quota sheet",
+   "fields": [
+    "territory and its borders or customer list",
+    "salesperson",
+    "last period sales",
+    "potential",
+    "quota and period",
+    "agreed by and date"
+   ],
+   "basis": "task 9671; product: the owner of a contact only"
+  },
+  {
+   "name": "Sales results report",
+   "fields": [
+    "period",
+    "sales by product, customer and salesperson",
+    "against quota",
+    "quotes sent and won",
+    "reasons for the change"
+   ],
+   "basis": "tasks 5434, 5436; product: Reports, without salesperson or quota"
+  },
+  {
+   "name": "Data correction list",
+   "fields": [
+    "record",
+    "what is wrong",
+    "corrected by and date",
+    "source of the right value"
+   ],
+   "basis": "task 7382; product: Data quality and Duplicates for contacts"
+  },
+  {
+   "name": "Sales process guide",
+   "fields": [
+    "stages and what each means",
+    "what must be filled in",
+    "who takes a new lead",
+    "discount rules",
+    "version and date"
+   ],
+   "basis": "task 7390; product: a generated document"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Put the period's customer and sales data together and correct it",
+   "duty": "L-7382",
+   "decision": {
+    "question": "Is the data good enough to report?",
+    "branches": [
+     "yes: go on",
+     "small errors: correct them and note it",
+     "a salesperson's records are missing: ask before reporting"
+    ]
+   }
+  },
+  {
+   "step": "Review the pipeline stage by stage",
+   "duty": "L-16136"
+  },
+  {
+   "step": "Compare sales with the last period and look ahead",
+   "duty": "5436"
+  },
+  {
+   "step": "Write the sales report",
+   "duty": "5434"
+  },
+  {
+   "step": "Check territories and quotas against the results",
+   "duty": "L-9671",
+   "decision": {
+    "question": "Is the split still fair and reachable?",
+    "branches": [
+     "yes: leave it",
+     "one area is overloaded: work out other splits",
+     "quota was set on wrong data: correct it and tell the head of sales"
+    ]
+   }
+  },
+  {
+   "step": "Compare the possible plans",
+   "duty": "L-7383"
+  },
+  {
+   "step": "Put the proposal to management",
+   "duty": "5440"
+  },
+  {
+   "step": "Update the sales process guide and the dashboards",
+   "duty": "L-7390"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In practice the first four steps repeat each week or month and the territory work once or twice a year.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which rules apply to keeping data about customers and to pay by commission were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "5434",
+   "status": "partial",
+   "product": "the business's own sales figures in a report. Money > Reports (apps/web/src/lib/nav-config.ts:250), which needs revenue read and analytics read, shows paid revenue by source, by contact and by service or product, and the share of quotes that were accepted, invoiced and paid (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:35; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:36; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:38; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). A page report exports as CSV (apps/web/src/app/app/reports/page.tsx:246). A written report can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389); the generator writes text without charts. Not held: a sales report by salesperson, area or stage, and a chart of the analyst's own table",
+   "followUp": "L198 draft FU-ATLAS-REPORT-DEFINITION-DELIVERY; L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION with its amendment for territory and quota per rep; L029 draft FU-ATLAS-REPORT-TABS-TRUTH. Referenced."
+  },
+  {
+   "duty": "5433",
+   "status": "partial",
+   "product": "collecting the data. A contact keeps city, country, industry, segment, source and tags, typed at crm write or imported from a file (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:503; apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363), with fields the business adds (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/web/src/components/contacts/contact-form.tsx:861). What customers buy shows as revenue by contact and by service or product on Reports (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:36; apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37). Not held: customers and revenue counted by segment, industry or area. Drawing the conclusion is the analyst's work",
+   "followUp": "L094 draft FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN; L091 draft FU-ATLAS-CONTACT-FIELD-FILTER. Referenced."
+  },
+  {
+   "duty": "5436",
+   "status": "partial",
+   "product": "tracking. Reports covers a chosen period, with a comparison to the period before on some tabs (apps/web/src/app/app/reports/components/report-types.ts:27; apps/web/src/app/app/reports/page.tsx:122), and paid revenue by service or product (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37). A Cash Flow Forecast tab projects cash, not sales (apps/web/src/app/app/reports/components/report-types.ts:13). The Growth panel in Business profile projects the whole business's revenue (apps/web/src/app/app/profile/page.tsx:494; apps/server/src/modules/analytics/analytics.controller.ts:73) on a plan with advanced analytics, which the Free plan lacks (apps/server/src/modules/analytics/analytics.controller.ts:75; apps/server/src/modules/subscriptions/plans.ts:374); it needs analytics write, which this role is not given. Not held: a sales forecast by salesperson, product or stage, and the same month a year before. The Deals board, with deal value, stages and a forecast, is hidden in v1 behind an owner switch and is not counted (packages/shared/src/v1-modules.ts:124)",
+   "followUp": "L094 draft FU-ATLAS-MARKETING-MEASURES, part (3); L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION with its amendment for territory and quota per rep. The Deals forecast returns by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "5440",
+   "status": "missing",
+   "product": "putting proposals on price and distribution to management in a meeting is advising. Around it only: the meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and the figures come from Reports (row 5434). The certified anchor does not rate this task",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+  },
+  {
+   "duty": "L-9671",
+   "status": "missing",
+   "product": "judging what an area can still sell and setting quotas is analysis and planning. Around it only: a contact has a city (apps/web/src/components/contacts/contact-form.tsx:746) and a member who owns it; the owner of many contacts can be changed at once at crm write (apps/server/src/modules/crm/crm.controller.ts:773; apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:833), and each member can list their own (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:113). So a list of customers per salesperson exists, but no territory with its borders, no quota and no result against a quota. A search of the customer, sales and report pages for sales quota, sales target, sales territory and territory plan finds nothing. Sales team, Goals and Team performance are hidden (packages/shared/src/v1-modules.ts:170; packages/shared/src/v1-modules.ts:627; packages/shared/src/v1-modules.ts:535)",
+   "followUp": "L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION with its amendment for territory and quota per rep; referenced."
+  },
+  {
+   "duty": "L-7382",
+   "status": "partial",
+   "product": "gathering and checking the customer data. Customers > Data quality lists wrong emails and phone numbers, missing required fields, old data and possible duplicates, after a scan, and applies a suggested correction (apps/web/src/lib/nav-config.ts:206; apps/web/src/app/app/crm/data-quality/page.tsx:38; apps/server/src/modules/crm/crm.controller.ts:979; apps/web/src/lib/client/payments-conversations-graph.ts:260; apps/server/src/modules/crm/crm.controller.ts:987); Customers > Duplicates merges two contacts (apps/web/src/lib/nav-config.ts:207; apps/server/src/modules/crm/crm.controller.ts:827; apps/web/src/app/app/crm/duplicates/page.tsx:120). Contacts export with a fixed list of columns (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:70; apps/web/src/lib/contacts-export.ts:5). Not held: the same check on quotes, invoices and products, the business's own fields in the export, and data from other sales systems, because connections other than Gmail are hidden (packages/shared/src/v1-modules.ts:491). Deciding what data is needed and statistical tests are the analyst's work",
+   "followUp": "L146 draft FU-ATLAS-DATA-EXPORT-GAPS; L094 draft FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN. Connections return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-16136",
+   "status": "partial",
+   "product": "keeping the list. The pipeline v1 holds is a contact's status (Lead, Prospect, Client or Lost, apps/web/src/lib/crm-constants.ts:1), which can be changed by moving the card on the Contacts board at crm write (apps/web/src/app/app/crm/pipeline/pipeline-toolbar.tsx:369; apps/web/src/app/app/crm/pipeline/pipeline-kanban.tsx:316; apps/server/src/modules/crm/crm.controller.ts:754), with static and smart lists (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/server/src/modules/crm/crm.controller.ts:1879) and the share of quotes accepted (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:38). Not held: the value and expected close date of a possible sale, how long a contact has been in a status, and totals per status and salesperson. Judging the pipeline is the analyst's work. The Deals board, with deal value, stages and a forecast, is hidden in v1 behind an owner switch and is not counted (packages/shared/src/v1-modules.ts:124)",
+   "followUp": "L094 draft FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN; L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION with its amendment for territory and quota per rep. Deals return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-7390",
+   "status": "partial",
+   "product": "the writing half. The sales process can be drafted with AI in the document generator under Settings > Business profile > Outputs (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), then edited by section (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) and downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389); the catalogue has a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224). Working out the process is the analyst's work. Not held: who has read the procedure, a review date, and stages that enforce it",
+   "followUp": "Planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Referenced."
+  },
+  {
+   "duty": "L-7383",
+   "status": "missing",
+   "product": "comparing plans to find the best one is analysis. No v1 page compares two territory splits or two pay schemes. A commission calculator on Settings > Team starts from sample figures and works in the browser only (apps/web/src/app/app/settings/team/components/credentials-commission-panel.tsx:69); it reads no sale and saves nothing, so it is not counted",
+   "followUp": "Planned design item R23-BUSINESS-LEARNING-REGISTERS-DESIGN (docs/reconstruction/PROGRAMME-PLAN-001.json:15959) for the record of the options and the choice; L006 draft FU-ATLAS-SALES-REP-ATTRIBUTION with its amendment for territory and quota per rep. The analysis is not proposed. Referenced."
+  },
+  {
+   "duty": "L-16139",
+   "status": "missing",
+   "product": "building and repairing dashboards and sales systems is technical work in the analyst's own tools. The report tabs and the Customer dashboard are fixed views. The nearest thing a member can change is a custom field on contacts at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/settings/custom-fields/page.tsx:179)",
+   "followUp": "L198 draft FU-ATLAS-REPORT-DEFINITION-DELIVERY, point (1); referenced. The technical work is not proposed."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Sales operations analyst (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "contacts, statuses, data quality and duplicates, rows 5433, L-7382 and L-16136 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:987; apps/server/src/modules/crm/crm.controller.ts:827); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Sales operations analyst (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "Reports, rows 5434, 5433, 5436 and L-16136 (apps/web/src/lib/nav-config.ts:250); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Sales operations analyst (member)",
+   "module": "analytics",
+   "access": "read",
+   "why": "Reports asks for it as well as revenue (apps/web/src/lib/nav-config.ts:250); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Sales operations analyst (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting the written report and the sales process, rows 5434 and L-7390 (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72); a grant above the Staff role"
+  },
+  {
+   "role": "Sales operations analyst (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings menu that leads to Business profile and its Outputs tab, rows 5434 and L-7390 (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74); the Staff role has no settings access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so it is a separate grant"
+  },
+  {
+   "role": "Sales operations analyst (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "calendar events, context in row 5440 (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Head of sales or owner",
+   "module": "crm",
+   "access": "write",
+   "why": "changing who owns which customers after a new split, context in row L-9671 (apps/server/src/modules/crm/crm.controller.ts:773)"
+  },
+  {
+   "role": "Head of sales or owner",
+   "module": "analytics",
+   "access": "write",
+   "why": "the revenue projection, context in row 5436 (apps/server/src/modules/analytics/analytics.controller.ts:73)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The analyst can do the counted part of the six partial rows with this access. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Set territories and quotas",
+   "approverRole": "Head of sales or owner",
+   "moneyLimit": null,
+   "product": "none for a quota; a General approval request can be filed and decided (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Move customers from one salesperson to another",
+   "approverRole": "Head of sales or owner",
+   "moneyLimit": null,
+   "product": "any member with crm write can do it (apps/server/src/modules/crm/crm.controller.ts:773); no approval is asked"
+  },
+  {
+   "decision": "Merge or correct many customer records",
+   "approverRole": "The analyst, after telling the salespeople concerned",
+   "moneyLimit": null,
+   "product": "done at crm write without approval (apps/server/src/modules/crm/crm.controller.ts:827; apps/server/src/modules/crm/crm.controller.ts:987)"
+  },
+  {
+   "decision": "Change the discount rules",
+   "approverRole": "Head of sales or owner",
+   "moneyLimit": null,
+   "product": "a Quote Discount request can be filed on Approvals (apps/web/src/app/app/approvals/page.tsx:411); it is separate from the quote"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Contact, quote and invoice events belong to the people who sell and bill; nothing was found that emits an event for a quota, a territory or a report.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or certificate for sales operations analysts in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (5434, 5433, 5436, L-7382, L-16136, L-7390); 4 missing (5440, L-9671, L-7383, L-16139). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The three anchor rows that 13-1161.00 rates (5434, 5433, 5436) have the same status here, and so do all six label rows against their own certified codes; 5440 is unrated there and missing as advising. The certified 41-9031.00 (L026c2, CL-LEAN-20261222-A587-r1) rates its task 9700, sales forecasting reports, partial on the Deals page; that page is hidden by default in v1, so it carries no row here. No new follow-up is drafted: every gap found is held by a draft, a plan item or a release decision named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:35:51Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
