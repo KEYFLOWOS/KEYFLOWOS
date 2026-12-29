@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG141-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG141",
+ "record": {
+  "file": "scope/ingest/IG141.json",
+  "sha256": "cade92e5e6df2c0a2b450bee9266e37a18d4f49e245d5d1d72b36e07f2971f17",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-9d94c21c226e28e7",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Hazardous waste technician -> 47-4041.00 (exact, ALIAS). Agree. The exact title is under 47-4041.00 and one other non-residual code (19-4042.00, sampling and testing), below the LC-D69 MULTI threshold. The packing, storing, sorting and recording tasks are the job. Lean-certified, no duty of its own. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-9db1f4db5f905ee6",
+   "method": "NEEDS_DOSSIER",
+   "agree": false,
+   "note": "E-waste dismantling technician -> 47-4041.00 (narrower, NEEDS_DOSSIER). DISAGREE on the code. O*NET 31.0 describes 53-7062.04 Recycling and Reclamation Workers as 'Prepare and sort materials or products for recycling. Identify and remove hazardous substances. Dismantle components of products such as appliances' (occupation_data.csv), which is this label's work in the code's own definition; it lists 'Computer Recycling Worker' and 'Auto Dismantler' and is lean-certified. The recorded 47-4041.00 has one e-waste task (19871) among 19 that are mainly asbestos, lead and contamination work, and LC-D69 refused Battery recycling technician on that same code as 'Plant dismantling and processing, not hazardous-materials remediation'. narrower and NEEDS_DOSSIER remain right in kind. Checked line by line: 0 of 0 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "defect",
+   "text": "E-waste dismantling technician is anchored on 47-4041.00 Hazardous Materials Removal Workers. The evidence never mentions 53-7062.04 Recycling and Reclamation Workers, whose O*NET description names dismantling product components and removing hazardous substances for recycling, and which lists 'Computer Recycling Worker'.",
+   "fix": "Set onetCode 53-7062.04 (onetTitle 'Recycling and Reclamation Workers'); keep the draft 53-7081.00 REJECTED; cite that code's tasks with Task IDs, mention Task 19871 of 47-4041.00 as the reason the other code was considered, and rewrite aliasRefused against the 14 tasks of 53-7062.04 (data wiping, safe removal of batteries and screens, sorting parts for reuse). Keep narrower / NEEDS_DOSSIER."
+  },
+  {
+   "severity": "note",
+   "text": "Hazardous waste technician is agreed as recorded; the repair needs to touch only the other label.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
