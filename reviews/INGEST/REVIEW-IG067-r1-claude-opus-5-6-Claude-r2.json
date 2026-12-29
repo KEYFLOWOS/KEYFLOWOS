@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG067-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG067",
+ "record": {
+  "file": "scope/ingest/IG067.json",
+  "sha256": "ca552d8d5bf1d7696d8ce016d9df28e70f8681a288645caa034bce78c2614f34",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1f87257fe9e6a43d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "13-2053.00 opened: 3 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. No product design, wording or launch in the seven tasks of 13-2053.00: checked."
+  },
+  {
+   "id": "PW-DISC-1fe8804c63071637",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "27-2023.00 opened: 5 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Referee is the code's own word; no other code lists it."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
