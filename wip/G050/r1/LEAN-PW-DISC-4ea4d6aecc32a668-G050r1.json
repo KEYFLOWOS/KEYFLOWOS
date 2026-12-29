@@ -1,0 +1,493 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G050r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G050",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-4ea4d6aecc32a668",
+ "title": "Research ethics coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-4ea4d6aecc32a668",
+  "title": "Research ethics coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:832 (canonicalCandidate 13-1041.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1041.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "62.8",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1109"
+ },
+ "derivedFrom": "New dossier. The anchor 13-1041.00 is certified by depth (batch CL-ONET-20261209-D106-r8, sha256 049070d4..., ledger AG-ADMIT-20261210-A009-r2.json), which carries no covered, partial or missing status, so there is no anchor rating to agree with. Anchor rows were compared by meaning with 13-1041.01 (L186c1, ledger CL-LEAN-20261216-A247-r1), 13-1041.04 (L172c2, ledger CL-LEAN-20261217-A296-r1) and the G051 and G052 dossiers under the same anchor. Label rows were compared by script with 43-6011.00 (L014, ledger CL-LEAN-20261212-A030-r1) and 43-6014.00 (L013c1, ledger CL-LEAN-20261217-A269-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:67. The 16 tasks of 13-1041.00 are task_statements.csv:1309-1324; O*NET gives tasks 21458 and 21461 no task type and no importance rating. No O*NET job title is Research Ethics Coordinator, Research Ethics Administrator, IRB Coordinator, IRB Administrator or Institutional Review Board Coordinator. Near titles: \"Research Compliance Specialist\" (13-1041.07, job_titles.csv:2663), \"Research Administrator\" (11-9121.00, job_titles.csv:1616), \"Clinical Research Administrator\" (11-9121.01, job_titles.csv:1633), \"Ethics Manager\" (11-9199.02, job_titles.csv:2097), \"Ethics Officer\" (13-1071.00, job_titles.csv:2774). The only O*NET task that names an institutional review board is 15595 of 11-9121.01 (task_statements.csv:881), and it is the applicant's side.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (en.wikipedia.org on institutional review boards and on banquets) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who runs the office of a research ethics committee: helps researchers apply, checks applications, prepares meetings, writes minutes and decision letters, keeps the register and files, and follows up approved studies (author judgement, UNVERIFIED). The committee decides; the coordinator does not. The queue's anchor is kept. A compliance officer under it enforces rules, issues licences and penalties; most of this job is committee administration, so four of the five label duties come from secretaries' codes (43-6011.00 and 43-6014.00) and one from 13-1041.07, which lists \"Research Compliance Specialist\" (13-1041.07, job_titles.csv:2663) and may be the closest single code. The queue owner may want to weigh that. It is not a clinical research coordinator (11-9121.01), who runs a study and sends papers to the committee. Same-job question for the reviewer: Research ethics administrator (PW-DISC-205d6bbf726339d5, scope/ingest/IG068.json, same anchor, no dossier yet) is very close: that record says 'running the committee's applications, agendas, decisions and follow-up is the label's whole job'. No source was found that separates the two titles. This file is written for Research ethics coordinator only and does not claim to cover that label. Setting: a small private research organisation or independent review committee in Trinidad and Tobago. Many committees sit in universities, hospitals or ministries; whether public bodies are in the v1 audience is an owner question held in L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), and no rating decides it. An application may describe patients: health data stays out of KEYFLOW by ruling (docs/reconstruction/BUILD-MAP-001.md:1400), so only the researcher, the study's title and dates belong in it.",
+ "coreDuties": [
+  {
+   "id": "21447",
+   "duty": "Evaluate applications, records, or documents to gather information about eligibility or liability issues.",
+   "taskType": "Core",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:1310",
+    "task_ratings.csv:11205"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21448",
+   "duty": "Advise licensees or other individuals or groups concerning licensing, permit, or passport regulations.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:1311",
+    "task_ratings.csv:11214"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21457",
+   "duty": "Prepare correspondence to inform concerned parties of licensing decisions or appeals processes.",
+   "taskType": "Supplemental",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:1320",
+    "task_ratings.csv:11295"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21449",
+   "duty": "Prepare reports of activities, evaluations, recommendations, or decisions.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:1312",
+    "task_ratings.csv:11223"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21458",
+   "duty": "Identify compliance issues that require follow-up or investigation.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1321"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "21461",
+   "duty": "Verify that all firm and regulatory policies and procedures have been documented, implemented, and communicated.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:1324"
+   ],
+   "anchor": "13-1041.00"
+  },
+  {
+   "id": "L-18575",
+   "duty": "Prepare agendas and make arrangements, such as coordinating catering for luncheons, for committee, board, and other meetings.",
+   "taskType": "Core",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:13166",
+    "task_ratings.csv:115317"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6011.00 Executive Secretaries and Executive Administrative Assistants, task 18575, statement copied exactly (task_statements.csv:13166; importance and type are that occupation's). For this title: fixing the committee's dates, building the agenda from the applications received and sending the papers to members in time. The anchor's tasks never mention a committee"
+  },
+  {
+   "id": "L-2782",
+   "duty": "Attend meetings to record minutes.",
+   "taskType": "Core",
+   "importance": 3.5,
+   "rows": [
+    "task_statements.csv:13172",
+    "task_ratings.csv:115371"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6011.00 Executive Secretaries and Executive Administrative Assistants, task 2782, statement copied exactly (task_statements.csv:13172; importance and type are that occupation's). For this title: recording who was present, who stepped out for a conflict of interest, what was asked and what was decided on each study"
+  },
+  {
+   "id": "L-20281",
+   "duty": "Create, maintain, and enter information into databases.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:13211",
+    "task_ratings.csv:115722"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6014.00 Secretaries and Administrative Assistants, Except Legal, Medical, and Executive, task 20281, statement copied exactly (task_statements.csv:13211; importance and type are that occupation's). For this title: keeping the register of studies: reference number, researcher, type of review, decision, conditions and the date approval runs out"
+  },
+  {
+   "id": "L-2774",
+   "duty": "File and retrieve corporate documents, records, and reports.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:13169",
+    "task_ratings.csv:115344"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6011.00 Executive Secretaries and Executive Administrative Assistants, task 2774, statement copied exactly (task_statements.csv:13169; importance and type are that occupation's). For this title: keeping the full file of each study: application, versions of the protocol and consent form, reviews, letters and reports, and finding it when asked"
+  },
+  {
+   "id": "L-18056",
+   "duty": "Develop or conduct employee regulatory training.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:1423",
+    "task_ratings.csv:12186"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1041.07 Regulatory Affairs Specialists, task 18056, statement copied exactly (task_statements.csv:1423; importance and type are that occupation's). For this title: teaching researchers, students and new committee members how to apply and what the committee looks for. O*NET writes the task for regulatory staff training employees"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 6 of the anchor's 16 tasks. 21448 is written for licences and permits; helping researchers with the committee's rules is the same act, and the fit is author judgement. Left out: 21446 and 21450 (warning violators and reporting breaches of law: the committee and the institution decide that), 21451 (interviews for licensing decisions), 21452, 21453, 21454, 21455 and 21456 (licences, fees, tests and visits), 21459 (keeping informed, not special to this title) and 21460 (helping auditors, an occasional duty). Label-specific: three tasks of 43-6011.00 and one each of 43-6014.00 and 13-1041.07. Task 15593 of 11-9121.01 (weighing a protocol's risks to subjects) is left out because the committee does it, and 2781 of 43-6011.00 (distributing minutes) because it repeats 2782.",
+ "tools": [
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:3278"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:3273"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:3275"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:3272"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:3268"
+  },
+  {
+   "category": "Optical character reader OCR or scanning software",
+   "example": "Document scanning software",
+   "row": "software_skills.csv:3270"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1041.00. The driver licence and traffic rows are left out. O*NET lists no ethics review program under this code; which systems committees use was not checked.",
+ "records": [
+  {
+   "name": "Ethics application",
+   "fields": [
+    "reference number",
+    "study title",
+    "researcher and supervisor",
+    "protocol and consent form versions",
+    "date received",
+    "what is missing",
+    "type of review"
+   ],
+   "basis": "task 21447; product: none; the researcher can be a contact"
+  },
+  {
+   "name": "Study register",
+   "fields": [
+    "reference number",
+    "decision and date",
+    "conditions",
+    "approval runs out on",
+    "progress report due",
+    "closed on"
+   ],
+   "basis": "task 20281; product: contact fields, one value for each person (packages/db/prisma/schema.prisma:2746)"
+  },
+  {
+   "name": "Meeting agenda and minutes",
+   "fields": [
+    "date",
+    "members present and apologies",
+    "conflicts of interest declared",
+    "studies discussed",
+    "decision and reasons",
+    "actions"
+   ],
+   "basis": "tasks 18575, 2782; product: free text in a calendar event (apps/web/src/app/app/calendar/create-event-dialog.tsx:166)"
+  },
+  {
+   "name": "Decision letter",
+   "fields": [
+    "study and version reviewed",
+    "decision",
+    "changes asked for",
+    "conditions",
+    "signed by",
+    "sent on"
+   ],
+   "basis": "task 21457; product: an email without a file (apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "name": "Follow-up log",
+   "fields": [
+    "study",
+    "change, late report or harm reported",
+    "date received",
+    "sent to",
+    "result"
+   ],
+   "basis": "task 21458; product: none"
+  },
+  {
+   "name": "Training record",
+   "fields": [
+    "person",
+    "session",
+    "date",
+    "valid until"
+   ],
+   "basis": "task 18056; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Help the researcher understand what to send",
+   "duty": "21448"
+  },
+  {
+   "step": "Check the application and decide which review it needs",
+   "duty": "21447",
+   "decision": {
+    "question": "Is the application complete?",
+    "branches": [
+     "yes: give it a number and choose the review",
+     "no: send it back with a list of what is missing",
+     "not sure it needs review: ask the chair"
+    ]
+   }
+  },
+  {
+   "step": "Enter the study in the register",
+   "duty": "L-20281"
+  },
+  {
+   "step": "Set the agenda, send the papers and confirm members",
+   "duty": "L-18575",
+   "decision": {
+    "question": "Will enough members attend to decide?",
+    "branches": [
+     "yes: hold the meeting",
+     "no: find a substitute or move the date"
+    ]
+   }
+  },
+  {
+   "step": "Write down who was present, conflicts of interest and each decision",
+   "duty": "L-2782"
+  },
+  {
+   "step": "Send the decision letter",
+   "duty": "21457",
+   "decision": {
+    "question": "What did the committee decide?",
+    "branches": [
+     "approved: send the letter with its conditions and end date",
+     "changes needed: list them and set who checks the reply",
+     "refused: give the reasons and say how to ask again"
+    ]
+   }
+  },
+  {
+   "step": "File the application, final versions and letter together",
+   "duty": "L-2774"
+  },
+  {
+   "step": "Chase progress reports, changes and approvals about to run out",
+   "duty": "21458",
+   "decision": {
+    "question": "Has harm to a participant been reported?",
+    "branches": [
+     "no: record the report and set the next date",
+     "yes: tell the chair the same day"
+    ]
+   }
+  },
+  {
+   "step": "Write the committee's yearly report",
+   "duty": "21449"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Types of review, the number of members needed and the time limits are set by each committee's own rules.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a research ethics committee must be registered, which studies need approval, who may sit on a committee, how long study files must be kept, and what the law says about research data were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21447",
+   "status": "missing",
+   "product": "checking that an application is complete and deciding which kind of review it needs is examination and judgement. No page takes in an application with its forms, a list of what must be there and what is missing. A search of apps/web/src and the Prisma schema for committee, quorum, review board, study protocol and ethics committee, review or approval finds nothing",
+   "followUp": "The files: L011 draft FU-ATLAS-RECORD-FILING; the form's answers: L019 draft FU-ATLAS-QUESTIONNAIRE. The judgement is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21448",
+   "status": "missing",
+   "product": "telling a researcher what the committee needs is advice given in person, by phone or by email. What was said can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), which records the talk and does not give the advice",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG for the talk; the advice is not drafted (rating rule). Referenced."
+  },
+  {
+   "duty": "21457",
+   "status": "partial",
+   "product": "writing to the researcher with the decision: an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. No file can go with it (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), so a signed approval letter is sent from the office's own mail program. Not held: a letter filled in from the decision and its conditions, and the sent letter kept with the study",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING with its L013 attach-to-email amendment. Referenced."
+  },
+  {
+   "duty": "21449",
+   "status": "partial",
+   "product": "writing and keeping the committee's yearly report. The document generator (Settings > Business profile > Outputs: apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) drafts it with AI (apps/server/src/modules/documents/documents.service.ts:237) from a title and typed notes. It needs settings read to open and operations write to use (apps/server/src/modules/documents/documents.controller.ts:21). The text can be corrected by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:942; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The nearest type is the Annual Review Report (apps/server/src/modules/documents/document-taxonomy.ts:235), which is about a business's year, so the headings must be rewritten. The counts (applications, decisions, days taken) must be worked out elsewhere, because no page holds them",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "21458",
+   "status": "missing",
+   "product": "seeing that a study has gone past its approval, changed without permission or reported harm is judgement. Around it only: a dated reminder can be raised from the researcher's contact at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), with a title that does not name the study. Not held: a finding with the study, what must be done, by when and the result",
+   "followUp": "MD-COMP-AUDIT-PROGRAMME-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17942, todo); L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS for dates that fall due. Referenced."
+  },
+  {
+   "duty": "21461",
+   "status": "partial",
+   "product": "the documented part only. The committee's procedures can be written as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) with the generator described in row 21449 (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72), at operations write, and are listed with each one's state (apps/web/src/app/app/profile/components/documents-tab.tsx:586), Draft, In Review, Approved or Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:570). Whether researchers and members follow them is checked in person. Not held: an owner, a review date and who has read it",
+   "followUp": "MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Referenced."
+  },
+  {
+   "duty": "L-18575",
+   "status": "partial",
+   "product": "holding the date and the agenda. The meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), with the agenda typed in the description. A Meeting Agenda Template (apps/server/src/modules/documents/document-taxonomy.ts:227) can also be drafted with the generator described in row 21449 (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72), at operations write. Not held: the members and who is coming, whether enough will attend to decide, and the papers for each study",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE with its L014 agenda, papers and minutes amendment. Referenced."
+  },
+  {
+   "duty": "L-2782",
+   "status": "partial",
+   "product": "keeping the text only. Typed minutes can be the description of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the calendar screens can move an entry (apps/web/src/app/app/calendar/master-calendar.tsx:320) but not change its text, so a correction means a new entry. Listening and taking notes in the meeting is done in person. Not held: who was present, who stepped out, the decision on each study, and approval at the next meeting. The meeting pages are planned",
+   "followUp": "S3-E11-MEETINGS-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:7988, todo); L013 draft FU-ATLAS-MEETING-SCHEDULE with its L014 agenda, papers and minutes amendment. Referenced."
+  },
+  {
+   "duty": "L-20281",
+   "status": "partial",
+   "product": "the register of researchers. Each is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), can be put in a list (apps/server/src/modules/crm/crm.controller.ts:1879; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774) and can carry the office's own fields, such as a reference number and an expiry date (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:5). A person has one value for each field (packages/db/prisma/schema.prisma:2746), so a researcher's second study writes over the first. Not held: the study as a record, with its versions, decision, conditions and expiry, and a list of approvals about to run out",
+   "followUp": "L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS for approvals that expire; the study itself: L068 draft FU-ATLAS-STUDY-ADMIN, written for the team that runs a study, would need a committee's side. Referenced."
+  },
+  {
+   "duty": "L-2774",
+   "status": "missing",
+   "product": "no page files a received application, consent form or signed letter against a researcher or study, or finds it again. The generator's list holds only documents made in KEYFLOW (apps/web/src/app/app/profile/components/documents-tab.tsx:291; packages/db/prisma/schema.prisma:7063)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-18056",
+   "status": "missing",
+   "product": "teaching is done in person. Around it only: the session can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). No page keeps who attended or when a member's training runs out, and KEYFLOW's own Learn courses are hidden in v1 (packages/shared/src/v1-modules.ts:772)",
+   "followUp": "S3-E6-CREDENTIAL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6587, todo), training with an expiry date; L004 draft FU-ATLAS-STAFF-FILE. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Research ethics coordinator",
+   "module": "crm",
+   "access": "write",
+   "why": "rows L-20281 and 21458: researchers as contacts with fields, notes and reminders (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Research ethics coordinator",
+   "module": "bookings",
+   "access": "write",
+   "why": "rows L-18575 and L-2782: meetings as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Research ethics coordinator",
+   "module": "operations",
+   "access": "write",
+   "why": "rows 21449, 21461 and L-18575: the document generator (apps/server/src/modules/documents/documents.controller.ts:21). It also lets the coordinator decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134), more than the job needs"
+  },
+  {
+   "role": "Research ethics coordinator",
+   "module": "settings",
+   "access": "read",
+   "why": "the same rows: the generator sits behind the Settings door (apps/web/src/lib/nav-config.ts:279); the Staff role has none by default, so it is a per-member change (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Research ethics coordinator",
+   "module": "revenue",
+   "access": "write",
+   "why": "row 21457: sending email (apps/server/src/modules/commerce/commerce.controller.ts:1591). It also opens invoices and refunds (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233), far more than the job needs; the office may prefer to send letters from its own mail program"
+  },
+  {
+   "role": "Research ethics coordinator",
+   "module": "ai",
+   "access": "none",
+   "why": "no row needs KEY; the generator is opened by operations write, not by this module; author judgement"
+  },
+  {
+   "role": "Committee chair or head of the research office",
+   "module": "operations",
+   "access": "write",
+   "why": "approving procedures and the yearly report (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Committee chair or head of the research office",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings door to the documents (apps/web/src/lib/nav-config.ts:279)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Custom fields are defined on a Settings page (apps/web/src/app/app/settings/custom-fields/page.tsx:179); the owner or an admin sets them up once. The pages that list and open documents call routes with a membership check and no module scope of their own (apps/server/src/modules/documents/documents.controller.ts:55; read, not run), so any member may be able to read a document kept there.",
+ "approvals": [
+  {
+   "decision": "Approve, refuse or ask for changes to a study",
+   "approverRole": "Research ethics committee",
+   "moneyLimit": null,
+   "product": "none: no v1 page holds a study or a committee decision"
+  },
+  {
+   "decision": "Decide that a study needs only a quick review or none",
+   "approverRole": "Committee chair",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Pause or end approval of a running study",
+   "approverRole": "Research ethics committee",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Approve the committee's own procedures",
+   "approverRole": "Committee chair or head of the research office",
+   "moneyLimit": null,
+   "product": "a document can be marked Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:523); any member with operations write can do it, the coordinator included"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. Nothing found emits an event for an application, a committee decision or an approval about to run out.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications or registration for research ethics staff or committees in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 6 partial (21457, 21449, 21461, L-18575, L-2782, L-20281); 5 missing (21447, 21448, 21458, L-2774, L-18056). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. By meaning: 21449 (partial) and 21458 (missing) agree with Municipal inspector (G051r1) and Education quality assurance officer (G052r1), as 21457 (partial) and 21448 (missing) do with Municipal inspector; 21447 agrees with 10830 (missing) in 13-1041.01; 21461 is partial as in Education quality assurance officer, because the procedures are the committee's own. L-18575 and L-2782 match the certified 43-6011.00 and L-20281 matches 43-6014.00. L-2774 differs: the certified 43-6011.00 rates it partial, for expense receipts and reports that can be run again; here the papers are researchers' applications, protocols and signed letters, which no page keeps. L-18056 is missing as in 15601 of the certified 11-9121.01 (training research staff); 13-1041.07 is certified by depth with no status. Rows 21449, 21461 and part of L-18575 rest on one page, the document generator; each counts only its own paper. The generator sends the typed notes to an AI model, so notes on a named researcher or on a committee's private discussion should not be typed there (author judgement). No new follow-up is drafted: filing, meetings, expiry dates and training are held by the drafts and plan items named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:13:19Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

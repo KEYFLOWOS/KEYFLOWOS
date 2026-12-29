@@ -1,0 +1,502 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G050r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G050",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-607116a89f4f8f34",
+ "title": "Banqueting coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-607116a89f4f8f34",
+  "title": "Banqueting coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1573 (canonicalCandidate 13-1121.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1121.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "62.9",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1190"
+ },
+ "derivedFrom": "New dossier. Rated against the certified 13-1121.00 (L071c2, ledger CL-LEAN-20261217-A266-r1). Label rows compared by script with 11-9051.00 (L025c2, ledger CL-LEAN-20261217-A310-r1), 35-1011.00 (L061c5, ledger CL-LEAN-20261222-A581-r1) and 35-1012.00 (L004c2, ledger CL-LEAN-20261222-A606-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:83. The 21 tasks of 13-1121.00 are task_statements.csv:1644-1664. No O*NET job title is Banqueting Coordinator, Banquet Coordinator, Banquets Coordinator or Function Coordinator. Near titles: \"Event Coordinator\" (13-1121.00, job_titles.csv:3058), \"Banquet Manager\" (11-9051.00, job_titles.csv:1325), \"Banquet Director\" (11-9051.00, job_titles.csv:1324), \"Banquet Captain\" (35-1012.00, job_titles.csv:19785), \"Banquet Supervisor\" (35-1012.00, job_titles.csv:19786), \"Banquet Chef\" (35-1011.00, job_titles.csv:19735).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (en.wikipedia.org on institutional review boards and on banquets) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person at a hotel, club, hall or caterer who takes a function from enquiry to the end of the evening: holds the room, agrees menu, guest count and price, writes the function sheet for kitchen and floor, and sees that the service follows it (author judgement, UNVERIFIED). Setting: a small hotel, hall or caterer in Trinidad and Tobago. The queue's anchor is kept. A planner under that anchor works for the client and hires venues and caterers; this person works for the venue and arranges its own rooms, kitchen and staff around a meal. O*NET puts the banquet titles in food service: \"Banquet Manager\" (11-9051.00, job_titles.csv:1325) runs the department, \"Banquet Captain\" (35-1012.00, job_titles.csv:19785) leads the waiters on the night and \"Banquet Chef\" (35-1011.00, job_titles.csv:19735) cooks. Those codes hold the menu and function duties, so the five label duties come from them, and the queue owner may find 11-9051.00 a closer anchor. Same-job question for the reviewer: Banquet coordinator (PW-DISC-d156dde120ef15db, scope/ingest/IG245.json, same anchor, no dossier yet) looks like the same job under another spelling, and the review reviews/INGEST/REVIEW-IG245-r1-claude-opus-5-6.json calls it 'the same job'. This file is written for Banqueting coordinator only and does not claim to cover that label. Different jobs: Event producer (PW-DISC-57bec1806e513767, wip/G049/r1) answers for the staging, sound, performers and running order of a show and leaves food and guests to others; Destination management specialist (PW-DISC-5bb7a2fcd0a46a86, wip/G049/r1) arranges hotels, transfers and tours for visiting groups and buys a dinner from someone like this coordinator.",
+ "coreDuties": [
+  {
+   "id": "1209",
+   "duty": "Consult with customers to determine objectives and requirements for events, such as meetings, conferences, and conventions.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:1644",
+    "task_ratings.csv:14175"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1214",
+   "duty": "Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1646",
+    "task_ratings.csv:14193"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1211",
+   "duty": "Confer with staff at a chosen event site to coordinate details.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:1648",
+    "task_ratings.csv:14211"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1216",
+   "duty": "Inspect event facilities to ensure that they conform to customer requirements.",
+   "taskType": "Core",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:1649",
+    "task_ratings.csv:14220"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1210",
+   "duty": "Monitor event activities to ensure compliance with applicable regulations and laws, satisfaction of participants, and resolution of any problems that arise.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1651",
+    "task_ratings.csv:14238"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1212",
+   "duty": "Review event bills for accuracy and approve payment.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1645",
+    "task_ratings.csv:14184"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "1217",
+   "duty": "Maintain records of event aspects, including financial details.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:1650",
+    "task_ratings.csv:14229"
+   ],
+   "anchor": "13-1121.00"
+  },
+  {
+   "id": "L-1103",
+   "duty": "Schedule use of facilities or catering services for events such as banquets or receptions, and negotiate details of arrangements with clients.",
+   "taskType": "Supplemental",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:782",
+    "task_ratings.csv:6471"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9051.00 Food Service Managers, task 1103, statement copied exactly (task_statements.csv:782; importance and type are that occupation's). For this title: taking the enquiry, holding the room and date, and settling the package, price, deposit and terms with the client. The anchor's planner hires a venue; this person sells and holds the venue's own rooms and kitchen"
+  },
+  {
+   "id": "L-11142",
+   "duty": "Meet with customers to discuss menus for special occasions, such as weddings, parties, or banquets.",
+   "taskType": "Core",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:10916",
+    "task_ratings.csv:95274"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1011.00 Chefs and Head Cooks, task 11142, statement copied exactly (task_statements.csv:10916; importance and type are that occupation's). For this title: agreeing the menu, the drinks and the guests' diets and allergies with the client, usually with the chef. None of the anchor's tasks names a menu"
+  },
+  {
+   "id": "L-2154",
+   "duty": "Specify food portions and courses, production and time sequences, and workstation and equipment arrangements.",
+   "taskType": "Core",
+   "importance": 3.96,
+   "rows": [
+    "task_statements.csv:10930",
+    "task_ratings.csv:95400"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1012.00 First-Line Supervisors of Food Preparation and Serving Workers, task 2154, statement copied exactly (task_statements.csv:10930; importance and type are that occupation's). For this title: writing the function sheet that kitchen, bar and floor work from: courses, portions, serving times, room layout and tables. O*NET writes the task for a food service supervisor; the coordinator writes the order and the captain runs it"
+  },
+  {
+   "id": "L-2158",
+   "duty": "Forecast staff, equipment, and supply requirements, based on a master menu.",
+   "taskType": "Supplemental",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:10938",
+    "task_ratings.csv:95472"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1012.00 First-Line Supervisors of Food Preparation and Serving Workers, task 2158, statement copied exactly (task_statements.csv:10938; importance and type are that occupation's). For this title: turning the menu and final guest count into the waiters, tables, linen, glassware and drinks the function needs"
+  },
+  {
+   "id": "L-18720",
+   "duty": "Conduct meetings and collaborate with other personnel for menu planning, serving arrangements, and related details.",
+   "taskType": "Supplemental",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:10947",
+    "task_ratings.csv:95553"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 35-1012.00 First-Line Supervisors of Food Preparation and Serving Workers, task 18720, statement copied exactly (task_statements.csv:10947; importance and type are that occupation's). For this title: the regular function meeting with the chef, bar, floor and housekeeping on the coming days' functions"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 7 of the anchor's 21 tasks. Left out: 1213 (programmes, agendas and budgets, which the client or planner sets), 1215 (audio-visual equipment, a small part of 1214 here), 1219 and 1222 (contracts with hotels and choosing suppliers: this person is the hotel's side), 1226 (hiring and supervising staff, the manager's and captain's work), 1218, 1220, 1221 and 1223 (evaluations, sponsors, administration and trade reading, shared with every planner), and 1224, 1225, 1227, 1228 and 1229 (registration, publicity, permits, trade shows and speakers). Label-specific: one task of 11-9051.00, one of 35-1011.00 and three of 35-1012.00. Task 2164 of 35-1012.00 (scheduling parties) and 1124 of 11-9081.00 (meeting clients to plan banquets) are not used because 1103 says the same. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Financial analysis software",
+   "example": "Delphi Technology",
+   "row": "software_skills.csv:4161"
+  },
+  {
+   "category": "Project management software",
+   "example": "Event Management Software",
+   "row": "software_skills.csv:4163"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "MeetingMatrix International",
+   "row": "software_skills.csv:4178"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4183"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:4185"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:4189"
+  }
+ ],
+ "toolsNote": "Six of the software rows O*NET lists for 13-1121.00. Which of them venues in Trinidad and Tobago use was not checked.",
+ "records": [
+  {
+   "name": "Function enquiry",
+   "fields": [
+    "client and contact person",
+    "occasion",
+    "date and second choice",
+    "expected guests",
+    "budget",
+    "hold until"
+   ],
+   "basis": "tasks 1209, 1103; product: a contact and a booking (packages/db/prisma/schema.prisma:3900); no guest count or hold date"
+  },
+  {
+   "name": "Function sheet",
+   "fields": [
+    "room and layout",
+    "guest count and by when it is final",
+    "menu, courses and serving times",
+    "diets and allergies",
+    "drinks",
+    "staff on duty",
+    "equipment and linen"
+   ],
+   "basis": "tasks 2154, 2158, 11142; product: only free text in the booking notes (packages/db/prisma/schema.prisma:3917)"
+  },
+  {
+   "name": "Quote and terms",
+   "fields": [
+    "package and price per guest",
+    "extras",
+    "deposit",
+    "cancellation terms",
+    "accepted on"
+   ],
+   "basis": "task 1103; product: a quote with lines (packages/db/prisma/schema.prisma:3612); cancellation terms only as text"
+  },
+  {
+   "name": "Table plan",
+   "fields": [
+    "tables and seats",
+    "head table",
+    "guests by table",
+    "special needs"
+   ],
+   "basis": "author judgement; product: none"
+  },
+  {
+   "name": "Function close-out",
+   "fields": [
+    "guests served",
+    "extras and breakages",
+    "problems and what was done",
+    "final bill",
+    "supplier bills"
+   ],
+   "basis": "tasks 1210, 1212, 1217; product: invoice, payments, bills and notes, not joined"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take the enquiry and ask about the occasion, guests, date and budget",
+   "duty": "1209"
+  },
+  {
+   "step": "Check the room and date, hold them and send a price",
+   "duty": "L-1103",
+   "decision": {
+    "question": "Is the room free on that date?",
+    "branches": [
+     "yes: hold it and send the quote",
+     "no: offer another room or date",
+     "held for someone else: ask them to confirm or let it go"
+    ]
+   }
+  },
+  {
+   "step": "Agree the menu, drinks, diets and allergies with the client and the chef",
+   "duty": "L-11142",
+   "decision": {
+    "question": "Can the kitchen serve every diet and allergy safely?",
+    "branches": [
+     "yes: note each one on the function sheet",
+     "no: change the dish or tell the client plainly",
+     "not sure: the chef decides before anything is promised"
+    ]
+   }
+  },
+  {
+   "step": "Take the final guest count and work out staff, tables, linen and drinks",
+   "duty": "L-2158"
+  },
+  {
+   "step": "Write the function sheet with courses, times and room layout",
+   "duty": "L-2154"
+  },
+  {
+   "step": "Go through the week's functions with chef, bar, floor and housekeeping",
+   "duty": "L-18720"
+  },
+  {
+   "step": "Check the room against the function sheet before guests arrive",
+   "duty": "1216"
+  },
+  {
+   "step": "Stay with the function and sort out problems",
+   "duty": "1210",
+   "decision": {
+    "question": "Have more guests come than were agreed?",
+    "branches": [
+     "no: carry on as planned",
+     "a few: use the spare settings and record the number",
+     "many: ask the chef what can be served and agree the extra charge with the client"
+    ]
+   }
+  },
+  {
+   "step": "Close the function: extras, final bill, supplier bills and notes",
+   "duty": "1217"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Hold periods, deposits and the date for final numbers are set by each venue.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: food handling and hygiene rules, serving alcohol, how many people a hall may hold, music rights, service charge and tax on functions, and working hours for casual staff were not checked against a primary source, so nothing is stated and no body or law is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1209",
+   "status": "missing",
+   "product": "finding out what the client wants, for how many and at what budget is a conversation. Around it only: the client is a contact with notes at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one value for each contact and field (packages/db/prisma/schema.prisma:2746), so a second function writes over the first",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L023 function-sheet amendment; L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "1214",
+   "status": "missing",
+   "product": "getting kitchen, bar, floor, linen, flowers and music ready for one function is organising work. No page lists the services of a function with who supplies each and whether it is confirmed. Around it only: an outside supplier can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L023 function-sheet amendment and its L004 arrangements amendment. Referenced."
+  },
+  {
+   "duty": "1211",
+   "status": "missing",
+   "product": "conferring with the chef, the captain and the client's own suppliers is spoken. Around it only: what was agreed can be typed in the booking's notes (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550) or on a contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L005 draft FU-ATLAS-INTERACTION-LOG. Referenced."
+  },
+  {
+   "duty": "1216",
+   "status": "missing",
+   "product": "checking the room, tables, settings and equipment against the order before guests arrive is physical and a judgement. No page holds a room check with items, results and photographs",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "1210",
+   "status": "partial",
+   "product": "writing down a problem and what was done, in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550) or as a dated note on the client's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Watching the service, the guests and the rules on the night is done in person. Not held: a function report with time, problem, who fixed it and whether it is closed",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; L004 draft FU-ATLAS-COMPLAINT-LOG. Referenced."
+  },
+  {
+   "duty": "1212",
+   "status": "partial",
+   "product": "entering an outside supplier's bill (flowers, music, hired chairs) with vendor, amount and due date at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279); it can name the client (apps/server/src/modules/expenses/bills.controller.ts:45; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797) and is marked paid by the manager (apps/server/src/modules/expenses/bills.controller.ts:55). Not held: the price agreed or what was delivered, so the bill is checked against paper. Paying asks for no approval; a separate request can be decided on the Approvals page at operations write (apps/web/src/lib/nav-config.ts:339; apps/server/src/modules/approvals/approval.controller.ts:134)",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL; L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL. Referenced."
+  },
+  {
+   "duty": "1217",
+   "status": "partial",
+   "product": "the date, place and notes are on the booking (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), and the money is on the client's quotes, invoices and payments at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029) and on bills that name the client (apps/server/src/modules/expenses/bills.controller.ts:45; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:797). The manager can read income by contact on the Reports page at revenue and analytics read (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Not held: one record for a function that joins these, so two functions for one client share a total; guest count, final menu and layout. Events and Projects are hidden in v1 (packages/shared/src/v1-modules.ts:222; packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L023 function-sheet amendment and its L050 costs-per-client amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-1103",
+   "status": "partial",
+   "product": "holding the date and the price. The function can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with the client, a date and time, a place and notes that can be changed later (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), for a service that asks for a deposit (apps/web/src/app/app/bookings/components/service-form-dialog.tsx:316; packages/db/prisma/schema.prisma:3827). The offer is a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669) with lines and notes (packages/db/prisma/schema.prisma:3612; packages/db/prisma/schema.prisma:3576), emailed with its link (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/web/src/lib/client/quotes-identity-services.ts:198) and accepted there by the client (apps/server/src/modules/commerce/commerce.controller.ts:1261). Bargaining is spoken. Not held: the room as something that can be booked. The booking form insists on a staff member (apps/web/src/app/app/bookings/page.tsx:461), and with one the server checks that person's time and not the service or room (apps/server/src/modules/bookings/bookings.service.ts:1388), so two functions with different staff can be put in the same room. Nor is there a guest count, a hold that lapses, or a second menu option in one quote",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY (the room as a resource, and guests); L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L023 function-sheet amendment; L064 draft FU-ATLAS-QUOTE-OPTIONS. Referenced."
+  },
+  {
+   "duty": "L-11142",
+   "status": "missing",
+   "product": "discussing the menu is a conversation. Around it only: the menu and price agreed can be written as quote lines (packages/db/prisma/schema.prisma:3612). Not held: which guest cannot eat what, and a check of that against the menu. A search of apps/web/src and the Prisma schema for banquet, allergy, dietary, seating plan, table plan, floor plan, guest count, function sheet, event order and number of guests finds nothing",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L023 function-sheet amendment; L050 draft FU-ATLAS-CLIENT-MENU-PLAN (diets checked against the menu). Referenced."
+  },
+  {
+   "duty": "L-2154",
+   "status": "missing",
+   "product": "setting courses, timings and layout is planning. No page holds a function sheet. A search of apps/web/src and the Prisma schema for banquet, allergy, dietary, seating plan, table plan, floor plan, guest count, function sheet, event order and number of guests finds nothing. Around it only: the whole sheet can be typed as one block of text in the booking's notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550), with no courses, times or tables that the kitchen or floor can work from",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L023 function-sheet amendment; L004 draft FU-ATLAS-RECIPE-STOCK for portions. Referenced."
+  },
+  {
+   "duty": "L-2158",
+   "status": "missing",
+   "product": "working out staff, equipment and supplies from a menu and a guest count is estimating. The Inventory page counts what is in stock (apps/web/src/lib/nav-config.ts:223; apps/server/src/modules/marketplace/marketplace.controller.ts:191) but not what is promised to a function on a date, and there is no guest count to work from",
+   "followUp": "L004 drafts FU-ATLAS-SHIFT-ROTA and FU-ATLAS-RECIPE-STOCK; L003 draft FU-ATLAS-EQUIPMENT-REGISTER for tables, linen and glassware out on a date. Referenced."
+  },
+  {
+   "duty": "L-18720",
+   "status": "missing",
+   "product": "the function meeting is conferring. Around it only: its time can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The entry has no list of who attended and no minutes",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Banqueting coordinator",
+   "module": "crm",
+   "access": "write",
+   "why": "clients and suppliers with notes, row 1210 (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Banqueting coordinator",
+   "module": "bookings",
+   "access": "write",
+   "why": "functions and their notes, rows 1210, 1217 and L-1103 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172)"
+  },
+  {
+   "role": "Banqueting coordinator",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, deposits and invoices, rows 1217 and L-1103 (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1624); it also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), which stay with the manager by house rule"
+  },
+  {
+   "role": "Banqueting coordinator",
+   "module": "expenses",
+   "access": "write",
+   "why": "entering supplier bills, row 1212 (apps/server/src/modules/expenses/bills.controller.ts:30); the same access can mark them paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Banqueting coordinator",
+   "module": "operations",
+   "access": "none",
+   "why": "no row needs it; approvals and drafted documents are the manager's"
+  },
+  {
+   "role": "Banqueting or food and beverage manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "paying supplier bills (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Banqueting or food and beverage manager",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Banqueting or food and beverage manager",
+   "module": "revenue",
+   "access": "write",
+   "why": "discounts and refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "role": "Banqueting or food and beverage manager",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page, with revenue (apps/web/src/lib/nav-config.ts:250)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept the menu, price and terms",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "the client accepts the quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "Give a discount or waive a deposit or cancellation charge",
+   "approverRole": "Banqueting or food and beverage manager",
+   "moneyLimit": null,
+   "product": "none: a quote carries a discount but asks for no approval"
+  },
+  {
+   "decision": "Promise a dish as safe for an allergy",
+   "approverRole": "Chef in charge",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Pay an outside supplier's bill",
+   "approverRole": "Banqueting or food and beverage manager",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking.",
+  "quote."
+ ],
+ "ownedEventsNote": "The product's booking events (apps/server/src/modules/bookings/bookings.service.ts:706) and quote events (apps/server/src/modules/commerce/commerce.service.ts:3468) fit a function's booking and offer; that this role should own them is author judgement. Nothing found emits an event for a function sheet or a guest count.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on food handler, liquor or venue permits for banqueting in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (1210, 1212, 1217, L-1103); 8 missing (1209, 1214, 1211, 1216, L-11142, L-2154, L-2158, L-18720). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All five anchor rows that the certified 13-1121.00 rates (1209, 1214, 1210, 1212, 1217) have the same status here. 1211 and 1216 are not rated there; both are missing here, as in the Festival logistics coordinator dossier (G020r1), and 1216 as in Destination management specialist (G049r1). L-1103, L-11142 and L-2154 match their certified dossiers. L-2158 is in the certified 35-1012.00 without a rating of its own; L-18720 likewise, and it is missing here as in School meal coordinator (G035r1). L-1103 counts the booking and the quote, not the room: the booking form cannot stop two functions in one room. No new follow-up is drafted: the room, the guest count and the function sheet are already held by the drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:13:19Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
