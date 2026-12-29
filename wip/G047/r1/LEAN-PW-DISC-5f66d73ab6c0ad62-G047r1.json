@@ -1,0 +1,494 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G047r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G047",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5f66d73ab6c0ad62",
+ "title": "Academic programme coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-5f66d73ab6c0ad62",
+  "title": "Academic programme coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1537 (canonicalCandidate 11-9033.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-9033.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "64.4",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1186"
+ },
+ "derivedFrom": "New dossier. Anchor rows were compared by script with the certified 11-9033.00 (L068c4, ledger CL-LEAN-20261217-A308-r1); rows L-6449 and L-6463 with the certified 25-1194.00 (L348, ledger CL-LEAN-20261218-A393-r1) and row L-18575 with the certified 43-6011.00 (L014, ledger CL-LEAN-20261212-A030-r1). Admissions officer (G033) and School admissions clerk (G029) were read for consistency; neither has a duty that keeps a timetable or services a board.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:34. The 27 tasks of 11-9033.00 are task_statements.csv:692-718. O*NET lists \"Academic Coordinator\" (11-9033.00, job_titles.csv:1180) under this same certified code. Near titles: \"Academic Coordinator\" (11-9033.00, job_titles.csv:1180), \"Education Program Coordinator\" (25-9031.00, job_titles.csv:13854), \"Education Coordinator\" (25-9031.00, job_titles.csv:13853), \"Education Coordinator\" (21-1012.00, job_titles.csv:10044), \"Program Coordinator\" (11-9151.00, job_titles.csv:1764), \"School Coordinator\" (11-9032.00, job_titles.csv:1167), \"Extension Course Coordinator\" (11-9039.00, job_titles.csv:1263).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on trust companies, prospects.ac.uk on higher education administrators) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Possible alias: O*NET lists Academic Coordinator under the anchor, 11-9033.00, which is certified, so this label may be a plain synonym of a title the anchor already covers. The level differs: the anchor directs a college or department, and this person runs the programme's calendar, records and meetings and decides little. That is for the queue owner; the dossier is written as queued. Reading chosen: one coordinator of a few programmes at a small private, fee-charging college or training institute in Trinidad and Tobago (author judgement, UNVERIFIED). The anchor is limited to postsecondary education and the title is not: it could also mean a school or a training provider, which this file does not rate. A public university is outside the frame. Whether fee-charging colleges are in the v1 audience is an open owner question named in the L068 draft FU-ATLAS-STUDENT-RECORD; no rating here depends on it.",
+ "coreDuties": [
+  {
+   "id": "21041",
+   "duty": "Design or use assessments to monitor student learning outcomes.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:692",
+    "task_ratings.csv:5661"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "18593",
+   "duty": "Advise students on issues such as course selection, progress toward graduation, and career decisions.",
+   "taskType": "Core",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:695",
+    "task_ratings.csv:5688"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "5239",
+   "duty": "Provide assistance to faculty and staff in duties such as teaching classes, conducting orientation programs, issuing transcripts, and scheduling events.",
+   "taskType": "Core",
+   "importance": 3.78,
+   "rows": [
+    "task_statements.csv:699",
+    "task_ratings.csv:5724"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "21042",
+   "duty": "Prepare reports on academic or institutional data.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:701",
+    "task_ratings.csv:5742"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "5238",
+   "duty": "Participate in faculty and college committee activities.",
+   "taskType": "Core",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:703",
+    "task_ratings.csv:5760"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "5249",
+   "duty": "Participate in student recruitment, selection, and admission, making admissions recommendations when required to do so.",
+   "taskType": "Supplemental",
+   "importance": 3.86,
+   "rows": [
+    "task_statements.csv:708",
+    "task_ratings.csv:5805"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "5245",
+   "duty": "Determine course schedules, and coordinate teaching assignments and room assignments to ensure optimum use of buildings and equipment.",
+   "taskType": "Supplemental",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:709",
+    "task_ratings.csv:5814"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "5254",
+   "duty": "Coordinate the production and dissemination of university publications, such as course catalogs and class schedules.",
+   "taskType": "Supplemental",
+   "importance": 3.12,
+   "rows": [
+    "task_statements.csv:716",
+    "task_ratings.csv:5877"
+   ],
+   "anchor": "11-9033.00"
+  },
+  {
+   "id": "L-6449",
+   "duty": "Prepare reports and maintain records, such as student grades, attendance rolls, and training activity details.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:6711",
+    "task_ratings.csv:58662"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1194.00 Career/Technical Education Teachers, Postsecondary, task 6449, statement copied exactly (task_statements.csv:6711; importance and type are that occupation's). For this title: keeping the programme's own register, marks and attendance up to date for the lecturers. The anchor reports on such data but has no task that keeps it"
+  },
+  {
+   "id": "L-6463",
+   "duty": "Arrange for lectures by experts in designated fields.",
+   "taskType": "Core",
+   "importance": 3.04,
+   "rows": [
+    "task_statements.csv:6724",
+    "task_ratings.csv:58779"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 25-1194.00 Career/Technical Education Teachers, Postsecondary, task 6463, statement copied exactly (task_statements.csv:6724; importance and type are that occupation's). For this title: finding a day, inviting the guest lecturer and seeing them through it. The anchor does not name guest lecturers"
+  },
+  {
+   "id": "L-18575",
+   "duty": "Prepare agendas and make arrangements, such as coordinating catering for luncheons, for committee, board, and other meetings.",
+   "taskType": "Core",
+   "importance": 3.9,
+   "rows": [
+    "task_statements.csv:13166",
+    "task_ratings.csv:115317"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6011.00 Executive Secretaries and Executive Administrative Assistants, task 18575, statement copied exactly (task_statements.csv:13166; importance and type are that occupation's). For this title: calling the programme board or exam meeting, sending the agenda and papers and booking the room. The anchor sits on committees; the coordinator services them"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 8 of the anchor's 27 tasks, those a coordinator does or supports for one programme. Left out as the director's: 5235, 18594, 5242 and 5243 (hiring, directing and judging staff and departments), 5236 (budgets), 18595 and 5240 (strategy and policy), 5237, 5246 and 18596 (speaking for the college outside it), 5250 (student misconduct), 5255 and 5241 (registration and admission policy), 5253, 5259 and 18597 (awards, fundraising and grants). Also left out: 5244 (developing curricula) and 5248 (teaching), done by the academic staff, and 5258 (social and sports events), done by student services. Label-specific: two tasks of 25-1194.00 and one of 43-6011.00.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Student information systems SIS software",
+   "row": "software_skills.csv:2069"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "CollegeNET Schedule 25",
+   "row": "software_skills.csv:2017"
+  },
+  {
+   "category": "Computer based training software",
+   "example": "Moodle",
+   "row": "software_skills.csv:2053"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:2043"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:2045"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:2051"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:2028"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Google Meet",
+   "row": "software_skills.csv:2029"
+  }
+ ],
+ "toolsNote": "Eight of the software rows O*NET lists for 11-9033.00. Which systems Trinidad and Tobago colleges use was not checked.",
+ "records": [
+  {
+   "name": "Programme calendar",
+   "fields": [
+    "programme and term",
+    "start and end",
+    "teaching weeks",
+    "exam and hand-in dates",
+    "board meetings",
+    "published on"
+   ],
+   "basis": "tasks 5254, 5239; product: single calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Class timetable",
+   "fields": [
+    "course",
+    "lecturer",
+    "day and time",
+    "room",
+    "seats",
+    "clash or not"
+   ],
+   "basis": "task 5245; product: bookings of a service with a teacher (apps/server/src/modules/bookings/bookings.controller.ts:207); no timetable"
+  },
+  {
+   "name": "Class register",
+   "fields": [
+    "course and date",
+    "student",
+    "present or absent",
+    "lecturer"
+   ],
+   "basis": "task 6449; no product record for a class"
+  },
+  {
+   "name": "Student progress record",
+   "fields": [
+    "student and programme",
+    "courses taken",
+    "marks",
+    "courses still to do",
+    "warnings",
+    "adviser and date of last talk"
+   ],
+   "basis": "tasks 6449, 18593; product: contact, custom fields and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Guest lecture",
+   "fields": [
+    "speaker and contact",
+    "course and topic",
+    "date and room",
+    "equipment",
+    "confirmed or not",
+    "fee agreed"
+   ],
+   "basis": "task 6463; product: contact and calendar event (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Programme board papers",
+   "fields": [
+    "date and members",
+    "agenda",
+    "papers sent on",
+    "decisions",
+    "action, owner and date"
+   ],
+   "basis": "tasks 18575, 5238; product: a calendar event with a description (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree the courses and dates for the term with the lecturers",
+   "duty": "5239"
+  },
+  {
+   "step": "Draw up the timetable",
+   "duty": "5245",
+   "decision": {
+    "question": "Is there a clash of lecturer, room or student group?",
+    "branches": [
+     "no: publish it",
+     "lecturer or room taken: move the class and tell those affected",
+     "no free room or lecturer: take it to the head of the college"
+    ]
+   }
+  },
+  {
+   "step": "Publish the course list and class times",
+   "duty": "5254"
+  },
+  {
+   "step": "Help enquirers and new students on to the programme",
+   "duty": "5249"
+  },
+  {
+   "step": "Arrange the guest lectures",
+   "duty": "L-6463"
+  },
+  {
+   "step": "Keep the registers and marks up to date",
+   "duty": "L-6449",
+   "decision": {
+    "question": "Is a student missing classes or failing?",
+    "branches": [
+     "no: carry on",
+     "yes: book a talk with the student and tell the lecturer",
+     "no change after the talk: refer to the head of the college"
+    ]
+   }
+  },
+  {
+   "step": "Meet the student and agree what to do",
+   "duty": "18593"
+  },
+  {
+   "step": "Call the programme board and send the agenda and papers",
+   "duty": "L-18575"
+  },
+  {
+   "step": "Report the numbers at the end of the term",
+   "duty": "21042"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. In some colleges a registrar keeps the marks and the timetable.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a private college or its programmes must be registered or accredited, what records of attendance and results it must keep and for how long, and which rules cover students' personal data (some may be minors) were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21041",
+   "status": "missing",
+   "product": "designing or running assessments of what students learn is teaching work, and no v1 page keeps a result per student and course. A contact custom field (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) keeps one current value for each person (packages/db/prisma/schema.prisma:2746), so a new mark replaces the last",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), results; L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "18593",
+   "status": "partial",
+   "product": "arranging the advice and keeping a note of it. The student is a contact (apps/server/src/modules/crm/crm.controller.ts:617); the talk can be booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/components/booking-form.tsx:245) or by the student on the public booking page (apps/server/src/modules/bookings/bookings.controller.ts:330); what was agreed can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), with a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). The advice is spoken. Not held: courses taken and what is left to finish",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience). Referenced."
+  },
+  {
+   "duty": "5239",
+   "status": "partial",
+   "product": "scheduling events for the staff. An orientation or a staff event can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). It carries no list of people invited. Not held: transcripts, as no results are held; and a booking holds one contact (packages/db/prisma/schema.prisma:3900), so an orientation booked as a service takes one student",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L002 draft FU-ATLAS-SLOT-CAPACITY; L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), transcripts. Referenced."
+  },
+  {
+   "duty": "21042",
+   "status": "partial",
+   "product": "counting. If the college tags its students by programme, a smart list shows how many contacts carry a tag (apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774; apps/web/src/app/app/crm/pipeline/contact-lists.tsx:712), and Reports shows revenue by service (apps/server/src/modules/commerce/revenue-reporting.controller.ts:32; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/web/src/app/app/reports/components/report-types.ts:12), which the director opens (roleAccess). Not held: enrolment by term, attendance, pass rates and completion. A search of the bookings, calendar and customer pages and the Prisma schema for semester, syllabus, timetable and academic finds nothing",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), counts per programme and term. Referenced."
+  },
+  {
+   "duty": "5238",
+   "status": "missing",
+   "product": "taking part in a committee is discussion. Around it only: the meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+  },
+  {
+   "duty": "5249",
+   "status": "partial",
+   "product": "keeping the enquirer. An enquiry is a contact with its source (apps/server/src/modules/crm/crm.controller.ts:617; apps/web/src/components/contacts/contact-form.tsx:503) and moves between Lead, Prospect, Client and Lost on the board (apps/web/src/app/app/crm/pipeline/pipeline-kanban.tsx:316; apps/web/src/lib/crm-constants.ts:1), and an interview can be booked (apps/server/src/modules/bookings/bookings.controller.ts:330). Judging and recommending are missing. Not held: the application, the recommendation and the decision",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (2), so admission is a recorded decision. Referenced."
+  },
+  {
+   "duty": "5245",
+   "status": "partial",
+   "product": "part of the timetable. A class can be a service booked with a named teacher at a set time (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3904), and a second booking of that teacher at that time is refused (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). The teacher's weekly hours are kept (apps/server/src/modules/bookings/bookings.controller.ts:597). A room is free text on the booking (packages/db/prisma/schema.prisma:3918; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:474). Not held: a term timetable, repeating classes, a check that the room is free, seats in a class (one contact for each booking, packages/db/prisma/schema.prisma:3900) and a list of rooms",
+   "followUp": "L002 draft FU-ATLAS-SLOT-CAPACITY with its L003 timetable and L020 two-resource amendments; L056 draft FU-ATLAS-SPACE-REGISTER; L004 draft FU-ATLAS-SHIFT-ROTA. Referenced."
+  },
+  {
+   "duty": "5254",
+   "status": "partial",
+   "product": "a simple course list. A course set up as a service in Schedule at storefront write (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/app/bookings/components/service-form-dialog.tsx:160) is listed with its name, length and price on the public booking page, with the open times (apps/server/src/modules/bookings/bookings.controller.ts:292). The Schedule form has no description box; a description shows (apps/web/src/app/book/[slug]/page.tsx:656) when the service is added on Your page from a catalogue item that has one (apps/web/src/app/app/store/hooks/use-store-data.ts:588). Not held: a prospectus or catalogue to print or send, course codes and credits, and a class schedule by term",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), part (1), programmes; L002 draft FU-ATLAS-SLOT-CAPACITY with its L003 timetable amendment. Referenced."
+  },
+  {
+   "duty": "L-6449",
+   "status": "partial",
+   "product": "part of the record keeping. The student is a contact (apps/server/src/modules/crm/crm.controller.ts:617); details can go in custom fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861) and events in a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97); a one-to-one session can be marked as a no-show (apps/web/src/app/app/calendar/event-drawer.tsx:198). Not held: a class register, marks for each course and term, and a report for each student. A custom field keeps one current value (packages/db/prisma/schema.prisma:2746)",
+   "followUp": "L068 draft FU-ATLAS-STUDENT-RECORD (it waits on an owner ruling whether fee-charging colleges are in the v1 audience), enrolment and results; L002 draft FU-ATLAS-SLOT-CAPACITY for attendance. Referenced."
+  },
+  {
+   "duty": "L-6463",
+   "status": "partial",
+   "product": "inviting the speaker and holding the date. The speaker is a contact (apps/server/src/modules/crm/crm.controller.ts:617); the lecture can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). To invite, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: the speaker's answer, and the students who will attend. Events with attendees is deferred by the v1 gate (packages/shared/src/v1-modules.ts:222)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; Events returns by release decision (D-152). Referenced."
+  },
+  {
+   "duty": "L-18575",
+   "status": "partial",
+   "product": "holding the date and the agenda. The meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), with the agenda typed in the description. Not held: who is invited and who is coming, the papers, and minutes with actions",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE with its L014 agenda and minutes amendment; referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Academic programme coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "students, enquirers and speakers as contacts, with custom fields, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Academic programme coordinator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "classes, advice sessions and calendar events (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A teacher's weekly hours are saved on the bookings side (apps/server/src/modules/bookings/bookings.controller.ts:597)"
+  },
+  {
+   "role": "Academic programme coordinator (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "courses set up as services in Schedule or on Your page, row 5254 (apps/server/src/modules/bookings/bookings.controller.ts:466; apps/web/src/app/app/bookings/components/service-form-dialog.tsx:160; apps/web/src/app/app/store/hooks/use-store-data.ts:588); a grant above the Staff role. If the director keeps the course list, none is enough"
+  },
+  {
+   "role": "Academic programme coordinator (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "only because email needs it, row L-6463 (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens invoices, payments and refunds (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the work needs. If the college emails outside KEYFLOW, none is enough"
+  },
+  {
+   "role": "Academic programme coordinator (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "marks and personal matters of students (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Lecturer (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "their own sessions (apps/server/src/modules/bookings/bookings.controller.ts:207); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Director or head of the college (owner)",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page, row 21042 (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Director or head of the college (owner)",
+   "module": "revenue",
+   "access": "read",
+   "why": "revenue by service on Reports, row 21042 (apps/server/src/modules/commerce/revenue-reporting.controller.ts:32)"
+  },
+  {
+   "role": "Director or head of the college (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Any member with crm read sees students' notes unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Publish the timetable for a term",
+   "approverRole": "Head of the college",
+   "moneyLimit": null,
+   "product": "none for a timetable; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Confirm marks and who passes",
+   "approverRole": "Programme board or head of the college",
+   "moneyLimit": null,
+   "product": "none; no result is held"
+  },
+  {
+   "decision": "Pay a guest lecturer a fee",
+   "approverRole": "Head of the college",
+   "moneyLimit": null,
+   "product": "an expense or bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30), which the coordinator does not hold"
+  },
+  {
+   "decision": "Open, change or close a course",
+   "approverRole": "Head of the college",
+   "moneyLimit": null,
+   "product": "none; a service can be added at storefront write with no approval (apps/server/src/modules/bookings/bookings.controller.ts:466)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists booking.; it is left out here because lecturers and the office share it. apps/server/src/modules/bookings/bookings.service.ts:1953 emits booking.created when a session is booked. Nothing found emits an event for a class, a result or a board meeting.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on qualifications or registration of programme coordinators in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 9 partial (18593, 5239, 21042, 5249, 5245, 5254, L-6449, L-6463, L-18575); 2 missing (21041, 5238). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The seven anchor rows rated in the certified 11-9033.00 have the same status here; the reasons were written again for a coordinator. 5254 is unrated there; here it is partial, because a course set up as a service is listed for the public with its name, length and price. 5249 also agrees with Admissions officer (G033), and the student record kept as a contact, fields and notes is partial there and in School admissions clerk (G029) too. L-6449 and L-6463 match the certified 25-1194.00, and L-18575 the certified 43-6011.00. One difference in access: the certified anchor gives its director team, expenses and operations; the coordinator gets none of them. No new follow-up is drafted. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:47:55Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,465 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G047r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G047",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-99d527ce71353e51",
+ "title": "Fiduciary administrator",
+ "globalLabel": {
+  "id": "PW-DISC-99d527ce71353e51",
+  "title": "Fiduciary administrator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3970 (canonicalCandidate 13-2052.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-2052.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": "64.5",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1450"
+ },
+ "derivedFrom": "New dossier. Anchor rows were compared by script with the certified 13-2052.00 (L067c3, ledger CL-LEAN-20261217-A266-r1); row L-21526 with the certified 13-2011.00 (L032c2, ledger CL-LEAN-20261217-A310-r1) and row L-1642 with the certified 23-2011.00 (L081c3, ledger CL-LEAN-20261217-A294-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:100. The 21 tasks of 13-2052.00 are task_statements.csv:1998-2018. O*NET has no title spelled Fiduciary Administrator. Near titles: \"Estate Trustee\" (13-2052.00, job_titles.csv:3811), \"Estate Administrator\" (13-2099.00, job_titles.csv:4166), \"Trust Officer\" (13-2051.00, job_titles.csv:3799), \"Trust Officer\" (11-3031.01, job_titles.csv:584), \"Trust Officer\" (41-3031.00, job_titles.csv:22712), \"Trust Officer\" (43-4041.00, job_titles.csv:24277). 13-2099.00 is an All Other code with no task statements.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on trust companies, prospects.ac.uk on higher education administrators) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who runs trusts and estates from day to day for a small law, accounting or trust firm in Trinidad and Tobago: keeps each trust's accounts, pays bills and beneficiaries as the deed or will allows, gets returns filed and reports to beneficiaries (author judgement, UNVERIFIED). They do not choose investments, give financial advice or appear in court. The ingest queue holds two close titles: Trust officer (PW-DISC-2f2e3786681c4660, scope/ingest/IG102.json, same anchor) and Probate administrator (PW-DISC-fa723dbf850ab701, scope/ingest/IG344.json, 23-2011.00). Trust officer is the closest and may be the same job; whether these stay separate is for the queue owner. KEYFLOW is rated as the firm's own business system. Whether v1 serves regulated financial firms, and whether it holds client money or trust accounts, are open owner questions; no rating here decides them.",
+ "coreDuties": [
+  {
+   "id": "20183",
+   "duty": "Review clients' accounts and plans regularly to determine whether life changes, economic changes, environmental concerns, or financial performance indicate a need for plan reassessment.",
+   "taskType": "Core",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:2001",
+    "task_ratings.csv:17154"
+   ],
+   "anchor": "13-2052.00"
+  },
+  {
+   "id": "12915",
+   "duty": "Contact clients periodically to determine any changes in their financial status.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:2006",
+    "task_ratings.csv:17199"
+   ],
+   "anchor": "13-2052.00"
+  },
+  {
+   "id": "12913",
+   "duty": "Prepare or interpret for clients information, such as investment performance reports, financial document summaries, or income projections.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:2007",
+    "task_ratings.csv:17208"
+   ],
+   "anchor": "13-2052.00"
+  },
+  {
+   "id": "12914",
+   "duty": "Guide clients in the gathering of information, such as bank account records, income tax returns, life and disability insurance records, pension plans, or wills.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:2010",
+    "task_ratings.csv:17235"
+   ],
+   "anchor": "13-2052.00"
+  },
+  {
+   "id": "12916",
+   "duty": "Meet with clients' other advisors, such as attorneys, accountants, trust officers, or investment bankers, to fully understand clients' financial goals and circumstances.",
+   "taskType": "Core",
+   "importance": 3.4,
+   "rows": [
+    "task_statements.csv:2013",
+    "task_ratings.csv:17262"
+   ],
+   "anchor": "13-2052.00"
+  },
+  {
+   "id": "12918",
+   "duty": "Open accounts for clients, and disburse funds from accounts to creditors as agent for clients.",
+   "taskType": "Supplemental",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:2015",
+    "task_ratings.csv:17280"
+   ],
+   "anchor": "13-2052.00"
+  },
+  {
+   "id": "L-3791",
+   "duty": "Act as agent, trustee, guardian, or executor for businesses or individuals.",
+   "taskType": "Supplemental",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:5761",
+    "task_ratings.csv:50112"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-1011.00 Lawyers, task 3791, statement copied exactly (task_statements.csv:5761; importance and type are that occupation's). For this title: carrying out the duties of the trustee or executor from day to day, under the trust deed or will. The named trustee, executor or firm holds the office and signs; the administrator does the work for them. The anchor advises a client and holds no such office"
+  },
+  {
+   "id": "L-2490",
+   "duty": "Classify, record, and summarize numerical and financial data to compile and keep financial records, using journals and ledgers or computers.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:12542",
+    "task_ratings.csv:109746"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3031.00 Bookkeeping, Accounting, and Auditing Clerks, task 2490, statement copied exactly (task_statements.csv:12542; importance and type are that occupation's). For this title: keeping a separate set of accounts for each trust or estate, with capital and income apart. The anchor keeps no books"
+  },
+  {
+   "id": "L-21526",
+   "duty": "Compute taxes owed and prepare tax returns, ensuring compliance with payment, reporting, or other tax requirements.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:1879",
+    "task_ratings.csv:16290"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-2011.00 Accountants and Auditors, task 21526, statement copied exactly (task_statements.csv:1879; importance and type are that occupation's). For this title: getting the tax returns of each trust or estate ready and filed on time, often with an outside accountant. The anchor only takes tax into account in its advice"
+  },
+  {
+   "id": "L-1642",
+   "duty": "Appraise and inventory real and personal property for estate planning.",
+   "taskType": "Supplemental",
+   "importance": 2.9,
+   "rows": [
+    "task_statements.csv:5846",
+    "task_ratings.csv:50877"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2011.00 Paralegals and Legal Assistants, task 1642, statement copied exactly (task_statements.csv:5846; importance and type are that occupation's). For this title: listing what the trust or estate owns and getting it valued at the start. The O*NET task speaks of estate planning, before death; here the list is made when the trust or estate is taken on"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 6 of the anchor's 21 tasks, those about reviewing accounts, keeping in touch, gathering papers, reporting and paying out. Left out: 12907, 12904, 12905, 20182, 20189, 12909, 20187, 20188, 12917, 19570 and 19571 (planning, advice and product choice), 20184 (managing portfolios, done by the trustee or an investment manager), 20186 (explaining an adviser's services), 20185 (finding clients) and 12919 (seminars). Label-specific: one task each of 23-1011.00, 43-3031.00, 13-2011.00 and 23-2011.00. Lawyers' task 3792 (probating wills, task_statements.csv:5759) is left to the lawyer. O*NET has no task that names paying beneficiaries; 12918 names creditors only, so distributions are in the records and journey as author judgement.",
+ "tools": [
+  {
+   "category": "Accounting software",
+   "example": "Fund accounting software",
+   "row": "software_skills.csv:5491"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Tax planning software",
+   "row": "software_skills.csv:5549"
+  },
+  {
+   "category": "Financial analysis software",
+   "example": "Portfolio management software",
+   "row": "software_skills.csv:5532"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:5509"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:5517"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:5512"
+  },
+  {
+   "category": "Document management software",
+   "example": "SunGard LockBox",
+   "row": "software_skills.csv:5545"
+  }
+ ],
+ "toolsNote": "Seven of the software rows O*NET lists for 13-2052.00. The advice and planning rows are left out. O*NET lists no trust accounting program under this code; which systems Trinidad and Tobago firms use was not checked.",
+ "records": [
+  {
+   "name": "Trust or estate file",
+   "fields": [
+    "name of the trust or estate",
+    "deed or will and its date",
+    "trustees or executors",
+    "beneficiaries and what each may receive",
+    "powers and limits",
+    "start date and end event"
+   ],
+   "basis": "task 3791; product: none; people can be contacts"
+  },
+  {
+   "name": "Inventory of assets",
+   "fields": [
+    "asset",
+    "where it is held",
+    "value and date valued",
+    "valued by",
+    "capital or income",
+    "sold or passed on"
+   ],
+   "basis": "task 1642; product: none"
+  },
+  {
+   "name": "Trust ledger",
+   "fields": [
+    "date",
+    "received from or paid to",
+    "amount",
+    "capital or income",
+    "bank account",
+    "supporting paper"
+   ],
+   "basis": "tasks 2490, 12918; product: none; the firm's own journals do not count"
+  },
+  {
+   "name": "Distribution record",
+   "fields": [
+    "beneficiary",
+    "amount or item",
+    "clause it is paid under",
+    "approved by",
+    "date paid",
+    "receipt"
+   ],
+   "basis": "task 12918 and author judgement; product: none"
+  },
+  {
+   "name": "Tax filing list",
+   "fields": [
+    "trust or estate",
+    "return due",
+    "due date",
+    "prepared by",
+    "filed on",
+    "tax paid"
+   ],
+   "basis": "task 21526; product: a dated task for the due date only (apps/web/src/components/contacts/contact-detail-info.tsx:237)"
+  },
+  {
+   "name": "Yearly account to beneficiaries",
+   "fields": [
+    "period",
+    "opening balance",
+    "income",
+    "costs and fees",
+    "distributions",
+    "closing balance",
+    "sent on"
+   ],
+   "basis": "tasks 12913, 20183; product: none"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take on the trust or estate: read the deed or will and open the file",
+   "duty": "L-3791"
+  },
+  {
+   "step": "Ask the family, banks and lawyers for the papers",
+   "duty": "12914"
+  },
+  {
+   "step": "List the assets and get them valued",
+   "duty": "L-1642"
+  },
+  {
+   "step": "Open the bank account and pay the debts and bills",
+   "duty": "12918"
+  },
+  {
+   "step": "Enter each receipt and payment, capital apart from income",
+   "duty": "L-2490"
+  },
+  {
+   "step": "Deal with a request for a payment to a beneficiary",
+   "duty": "12918",
+   "decision": {
+    "question": "Does the deed or will allow it, and is there money for it?",
+    "branches": [
+     "clearly allowed and funded: get the trustee to sign, then pay",
+     "at the trustee's discretion: put it to the trustee with the facts and record the decision",
+     "not clear: ask the lawyer before paying",
+     "not allowed: refuse in writing and give the reason"
+    ]
+   }
+  },
+  {
+   "step": "Get the tax return ready and filed",
+   "duty": "L-21526"
+  },
+  {
+   "step": "Send the beneficiaries the yearly account",
+   "duty": "12913"
+  },
+  {
+   "step": "Review the trust with the trustee",
+   "duty": "20183",
+   "decision": {
+    "question": "Has the trust or estate reached its end?",
+    "branches": [
+     "no: set the next review",
+     "yes: pay out what is left, get receipts and close the file"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. An estate ends when it is paid out; a trust can run for many years.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may act as a trustee or administer an estate for a fee, whether the firm must be licensed or registered and with whom, the court steps for an estate, which returns a trust or estate must file and when, how trust money must be banked, and what must be reported to beneficiaries were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20183",
+   "status": "partial",
+   "product": "remembering the review. It can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and what was found can be a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). The task does not repeat, so the next review is set by hand. Not held: the trust's assets and accounts to review, and a yearly review decision",
+   "followUp": "L006 draft FU-ATLAS-CALL-CYCLE for repeating reviews. Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. Referenced."
+  },
+  {
+   "duty": "12915",
+   "status": "partial",
+   "product": "keeping in touch with a beneficiary, or the person who set up the trust. Each can be a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617) with a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293) and a dated note at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). To write, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A phone call can be written only as a note",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG and L006 draft FU-ATLAS-CALL-CYCLE. Referenced."
+  },
+  {
+   "duty": "12913",
+   "status": "missing",
+   "product": "the yearly account and statements for beneficiaries are drawn from trust accounts, which no v1 page holds. KEYFLOW's journals, bank accounts and ledger are the business's own books (apps/web/src/lib/nav-config.ts:257; apps/server/src/modules/finance/finance.controller.ts:156; packages/db/prisma/schema.prisma:9876; apps/server/src/modules/finance/finance.controller.ts:255), and the statements on Reports (apps/web/src/lib/nav-config.ts:250) are the firm's. A search of apps/web/src and the Prisma schema for trustee, beneficiary, fiduciary, probate, deceased and trust account finds nothing",
+   "followUp": "WORK-LEDGER OQ-ALA-R9 (client money and trust accounts, open, docs/reconstruction/WORK-LEDGER.json:9537): no build before the owner rules. Whether KEYFLOW serves regulated financial firms is an owner question, held in the L009 draft FU-ATLAS-CLIENT-PORTFOLIO. Referenced."
+  },
+  {
+   "duty": "12914",
+   "status": "partial",
+   "product": "asking for the papers and chasing them. To ask, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. The window sends no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). A chase can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: a checklist of papers received; and no v1 page was found that files a will, deed or bank statement against a contact",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; L019 draft FU-ATLAS-QUESTIONNAIRE. Referenced."
+  },
+  {
+   "duty": "12916",
+   "status": "missing",
+   "product": "meeting the lawyer, accountant or investment manager is a spoken act. Around it only: each can be a contact (apps/server/src/modules/crm/crm.controller.ts:617), and the meeting can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced."
+  },
+  {
+   "duty": "12918",
+   "status": "missing",
+   "product": "opening an account for a trust and paying its creditors and beneficiaries is handling someone else's money. KEYFLOW's journals, bank accounts and ledger are the business's own books (apps/web/src/lib/nav-config.ts:257; apps/server/src/modules/finance/finance.controller.ts:156; packages/db/prisma/schema.prisma:9876; apps/server/src/modules/finance/finance.controller.ts:255). An expense or bill recorded there (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30) is a cost of the firm, so a payment made for a trust does not belong in it",
+   "followUp": "WORK-LEDGER OQ-ALA-R9 (client money and trust accounts, open, docs/reconstruction/WORK-LEDGER.json:9537): no build before the owner rules. Referenced."
+  },
+  {
+   "duty": "L-3791",
+   "status": "missing",
+   "product": "acting for a trust or estate is a legal office and a matter of judgement. No v1 page holds a trust, its deed, its trustees, its beneficiaries or what each may receive. A search of apps/web/src and the Prisma schema for trustee, beneficiary, fiduciary, probate, deceased and trust account finds nothing. A contact with notes and custom fields (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47) can name the people only",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE, item (11), estates, with its L081 amendment (estate inventory). WORK-LEDGER OQ-ALA-R9 (client money and trust accounts, open, docs/reconstruction/WORK-LEDGER.json:9537): no build before the owner rules. Referenced."
+  },
+  {
+   "duty": "L-2490",
+   "status": "missing",
+   "product": "trust accounts are not held. KEYFLOW's journals, bank accounts and ledger are the business's own books (apps/web/src/lib/nav-config.ts:257; apps/server/src/modules/finance/finance.controller.ts:156; packages/db/prisma/schema.prisma:9876; apps/server/src/modules/finance/finance.controller.ts:255), with no field that ties an entry to a client's trust (apps/server/src/modules/finance/dto/finance.dto.ts:40). Putting a trust's money through them would mix it with the firm's own",
+   "followUp": "WORK-LEDGER OQ-ALA-R9 (client money and trust accounts, open, docs/reconstruction/WORK-LEDGER.json:9537): no build before the owner rules. Referenced."
+  },
+  {
+   "duty": "L-21526",
+   "status": "missing",
+   "product": "no v1 page prepares a return for a client's trust or estate. The tax page (apps/web/src/lib/nav-config.ts:254; apps/web/src/app/app/finance/tax/page.tsx:147) works on the business's own taxes. The filing date can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), which reminds but does not prepare",
+   "followUp": "L025 draft FU-ATLAS-TAX-PRACTICE-SCOPE; referenced."
+  },
+  {
+   "duty": "L-1642",
+   "status": "missing",
+   "product": "no v1 page holds a list of a client's property with values. The generator's Asset Register (apps/server/src/modules/documents/document-taxonomy.ts:295) is a list of the business's own assets. A list typed as a note (apps/server/src/modules/crm/crm.controller.ts:1056) is free text with no values to add up. Valuing is a valuer's work",
+   "followUp": "L037 draft FU-ATLAS-LEGAL-PRACTICE-SCOPE, item (11), estates, with its L081 amendment (estate inventory); L057 draft FU-ATLAS-ITEM-VALUATION. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Fiduciary administrator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "the people of each trust as contacts, with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Fiduciary administrator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "meetings as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Fiduciary administrator (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "only because email needs it (apps/server/src/modules/commerce/commerce.controller.ts:1591); it also opens the firm's invoices, refunds and books (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:156), more than the work needs. If the firm emails outside KEYFLOW, none is enough, and rows 12915 and 12914 keep only contacts, notes and tasks"
+  },
+  {
+   "role": "Fiduciary administrator (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "payments for a trust are not costs of the firm and should not be entered there"
+  },
+  {
+   "role": "Fiduciary administrator (member)",
+   "module": "ai",
+   "access": "none",
+   "why": "family and money details of beneficiaries (author judgement); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Trustee or firm principal (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/nav-config.ts:339)"
+  },
+  {
+   "role": "Trustee or firm principal (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "the firm's own fee invoices and books (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. Any member with crm read sees the notes unless limited to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284).",
+ "approvals": [
+  {
+   "decision": "Pay a beneficiary",
+   "approverRole": "Trustee or executor",
+   "moneyLimit": null,
+   "product": "none for trust payments; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410) and decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134), but it is tied to no payment"
+  },
+  {
+   "decision": "Sell or pass on an asset of the trust or estate",
+   "approverRole": "Trustee or executor",
+   "moneyLimit": null,
+   "product": "none; a General request can be filed (apps/web/src/app/app/approvals/page.tsx:410)"
+  },
+  {
+   "decision": "Sign a tax return for the trust or estate",
+   "approverRole": "Trustee or executor",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Charge the firm's fee to the trust",
+   "approverRole": "Trustee, or as the deed says",
+   "moneyLimit": null,
+   "product": "the firm's fee can be an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922); no approval step"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one, and the deed or will may set its own. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists contact., booking. and invoice.; they are left out here because other roles share them. Nothing found emits an event for a trust, a distribution or a trust filing.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of trust administrators or trust firms in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (20183, 12915, 12914); 7 missing (12913, 12916, 12918, L-3791, L-2490, L-21526, L-1642). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The five anchor rows rated in the certified 13-2052.00 have the same status here. 12918 is unrated there and held under the client money question; here it is listed, because paying out from the account is the centre of the job. L-1642 matches the certified 23-2011.00. L-21526 is partial in the certified 13-2011.00 because the business's own taxes are worked out on a v1 page; here the taxpayer is a trust or estate, which that page does not serve, so it is missing. L-3791 and L-2490 have no certified rating to compare. No row counts the firm's own books as trust accounts. No new follow-up is drafted: the gaps are held by the owner questions and drafts named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T12:47:55Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
