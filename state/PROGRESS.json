@@ -10971,7 +10971,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T18:39:13Z",
+  "asOf": "2026-12-29T18:43:35Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -11158,10 +11158,10 @@
    }
   },
   "leases": {
-   "open": 11,
+   "open": 10,
    "stale": 201,
    "done": 1383,
-   "released": 0,
+   "released": 1,
    "takeovers": 6,
    "openUnits": [
     {
@@ -11233,13 +11233,6 @@
      "role": "AUTHOR",
      "token": 1,
      "expiresUtc": "2026-12-29T22:22:47Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-w3",
-     "role": "RECORD",
-     "token": 34,
-     "expiresUtc": "2026-12-29T19:39:13Z"
     }
    ],
    "staleUnits": [
