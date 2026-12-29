@@ -33,8 +33,8 @@
   "doneBatches": 40,
   "byStatusRole": {
    "READY": {
-    "RECORD": 12,
-    "REVIEW": 2,
+    "RECORD": 13,
+    "REVIEW": 1,
     "REPAIR": 1,
     "AUTHOR": 380
    },
@@ -233,6 +233,37 @@
    "queuePosition": 6
   },
   {
+   "id": "G040-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G040",
+   "ids": [
+    "PW-DISC-4b990150dd3ff49d",
+    "PW-DISC-628ad2c465688100"
+   ],
+   "titles": [
+    "Public sector monitoring and evaluation officer",
+    "Business analyst"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G040-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    39,
+    "G040-LEAN-RECORD"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "IG011-INGEST-RECORD",
    "class": "ingest",
    "kind": "ingest",
@@ -259,7 +290,7 @@
     10,
     "IG011-INGEST-RECORD"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "IG052-INGEST-RECORD",
@@ -288,7 +319,7 @@
     51,
     "IG052-INGEST-RECORD"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "IG159-INGEST-RECORD",
@@ -319,7 +350,7 @@
     158,
     "IG159-INGEST-RECORD"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "IG160-INGEST-RECORD",
@@ -350,7 +381,7 @@
     159,
     "IG160-INGEST-RECORD"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "IG242-INGEST-RECORD",
@@ -379,7 +410,7 @@
     241,
     "IG242-INGEST-RECORD"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG353-INGEST-RECORD",
@@ -410,7 +441,7 @@
     352,
     "IG353-INGEST-RECORD"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -441,38 +472,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 13
-  },
-  {
-   "id": "G040-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G040",
-   "ids": [
-    "PW-DISC-4b990150dd3ff49d",
-    "PW-DISC-628ad2c465688100"
-   ],
-   "titles": [
-    "Public sector monitoring and evaluation officer",
-    "Business analyst"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G040-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    39,
-    "G040-LEAN-REVIEW-R1"
    ],
    "queuePosition": 14
   },
