@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G063-LEAN-AUTHOR",
+ "batch": "G063",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G063",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-9554f19c85028e41",
+   "file": "LEAN-PW-DISC-9554f19c85028e41-G063r1.json",
+   "sha256": "e5d12a8cc5f72ce1eccc87ea3e43df8fbbc75ca9c05b6d5a28993048fcbe42c1",
+   "branchPath": "wip/G063/r1/LEAN-PW-DISC-9554f19c85028e41-G063r1.json",
+   "driveId": "1m7hMMxbvUv2bow_5x-8LsivrjVqvKR5S",
+   "receiptSha256": "fdba6eda95f1f46c0bdf6417772639e216740e2ee6a1ff82f25b4517b5bce89b",
+   "receiptFile": "wip/G063/r1/LEAN-PW-DISC-9554f19c85028e41-G063r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-9cde7dd490c4fc16",
+   "file": "LEAN-PW-DISC-9cde7dd490c4fc16-G063r1.json",
+   "sha256": "d7b4dd8578f09739ac419f26479e444852d46e32b0388a38851896edf5575a99",
+   "branchPath": "wip/G063/r1/LEAN-PW-DISC-9cde7dd490c4fc16-G063r1.json",
+   "driveId": "1641rP0ARpZ_ILUImVWoH3tEAepT19bK5",
+   "receiptSha256": "f079a569374438be0ade055cbfbe337c97a1859f17bdc973f94bc91aca00dbdb",
+   "receiptFile": "wip/G063/r1/LEAN-PW-DISC-9cde7dd490c4fc16-G063r1-receipt.json"
+  },
+  {
+   "id": "followups-G063",
+   "file": "followups-G063.json",
+   "sha256": "bc1c73d7551c8ad861137b8798dc66d3b6ca0f00513a5052e1015f330dcd1a4c",
+   "branchPath": "wip/G063/r1/followups-G063.json",
+   "driveId": "1avL_CsxBlbhoTU1oofOTib1oC26wEgj1",
+   "receiptSha256": "d78097cc9e843ec391073fe679b05f9ec143eb34d8c6dc8444540a39f1491797",
+   "receiptFile": "wip/G063/r1/followups-G063-receipt.json"
+  }
+ ],
+ "note": "Festival producer 0/10/6; DJ 2/7/8. LEAN_OK, LANE_OK, Drive readback. Reviewer please weigh: L-1225, L-1227 and 20890 (partial, my judgement), both follow-ups, the two covered DJ rows, whether DJ is an alias of certified 27-2091.00 (O*NET lists the title there), and Festival producer against Event producer (G049; the split is open with the owner)."
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G063",
+ "rows": [
+  {
+   "id": "FU-ATLAS-EVENING-BOOKING-TIMES",
+   "title": "Evening jobs cannot be booked in the app: the booking form (apps/web/src/app/app/bookings/components/booking-form.tsx:72) and the move-a-booking form (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:103) offer start times from 7:00 AM to 8:00 PM only, whatever the business hours. Onboarding's Events, DJs & Rentals template sets a food shop's hours, which close at 10 PM on Friday and Saturday and earlier on other days (apps/server/src/modules/onboarding-concierge/industry-templates.ts:218; apps/server/src/modules/onboarding-concierge/industry-templates.ts:59; apps/web/src/components/key/chat/key-onboarding-card.tsx:774), so a DJ's gig that ends at midnight is refused as outside business hours (apps/server/src/modules/bookings/bookings.service.ts:1655)",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "source": "G063 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G063 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-9cde7dd490c4fc16 (DJ) row L-22605; PW-DISC-9554f19c85028e41 (Festival producer) rows 22532 and 22518",
+   "note": "Read in the code, not run. (1) Build the start times from the day's own hours, past midnight where they run so (apps/server/src/modules/bookings/business-hours.util.ts:107), and offer every half hour when no hours are set. (2) Give the events template its own hours, for example noon to 2 AM. Test: a 9 PM start on a Saturday that ends at 1 AM is booked and moved from the app. Bars, security, taxis and clubs meet the same limit. A staff member's own hours past midnight stay with L029 draft FU-ATLAS-STAFF-HOURS-OVERNIGHT. Searched WORK-LEDGER.json, BUILD-MAP-001.md, PROGRAMME-PLAN-001.json and the atlas drafts for the start-time list and the template's hours: none holds it",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-NOTES-DRAWER-TABS",
+   "title": "The notes drawer's Contact, Project and Business tabs show and save the notes of the page it was opened from: the tab only changes the highlighted label (apps/web/src/components/keyflow/keyflow-notes-drawer.tsx:126; apps/web/src/components/keyflow/notes-context.tsx:69) and the note's target comes from the page (apps/web/src/components/keyflow/keyflow-notes-drawer.tsx:87; apps/web/src/components/keyflow/keyflow-notes-drawer.tsx:489), so a business note typed on Customers is filed under Customers and is not seen from another page",
+   "lane": "web",
+   "size": "S",
+   "priority": "P3",
+   "source": "G063 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G063 (Claude-Gauss, claude-opus-5-6), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-9cde7dd490c4fc16 (DJ) row 20890, where the certified 27-2091.00 (L029) row 22621 relied on the Business tab",
+   "note": "Read in the code, not run. Choose the target from the tab: the business for Business, the open contact or project for the other two, and hide a tab with nothing to show. No draft or WORK-LEDGER row on the notes drawer was found",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

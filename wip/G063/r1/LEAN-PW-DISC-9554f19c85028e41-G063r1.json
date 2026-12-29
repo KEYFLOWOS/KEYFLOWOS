@@ -1,0 +1,646 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G063r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G063",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9554f19c85028e41",
+ "title": "Festival producer",
+ "globalLabel": {
+  "id": "PW-DISC-9554f19c85028e41",
+  "title": "Festival producer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3785 (canonicalCandidate 27-2012.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "27-2012.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 54.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1430"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 27-2012.00 (L177c3) and 13-1121.00 (L071c2), and read beside Event producer (wip/G049/r1, not yet certified) and Festival logistics coordinator (G020r1). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:382 and occupation_data.csv:83. The 30 tasks of 27-2012.00 are task_statements.csv:7730-7759; the 21 of 13-1121.00 are task_statements.csv:1644-1664. A search of the title and alternate-title columns finds no Festival Producer, Festival Director, Festival Manager, Festival Organizer, Event Producer or Fair Manager. Near titles: \"Producer\" (27-2012.00, job_titles.csv:14651), \"Line Producer\" (27-2012.00, job_titles.csv:14634), \"Special Events Director\" (13-1121.00, job_titles.csv:3076), \"Conference Producer\" (13-1121.00, job_titles.csv:3045) and \"Event Promoter\" (27-3031.00, job_titles.csv:15375).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (a national careers page on the DJ job and en.wikipedia.org on festivals); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who answers for a whole festival: its theme and acts, its money from sponsors, stalls and visitors, its site, permits, suppliers, volunteers and publicity, usually for the same festival each year. The queue describes it so (programme, budget, vendors, logistics) and says it is not producing or directing stage, television, radio, film or video productions. Its anchor, 27-2012.00, is about such productions, so only six of the 30 tasks are used and ten duties come from 13-1121.00 Meeting, Convention, and Event Planners, which fits better; the queued anchor is kept, as the queue owner decides. Difference from Event producer (PW-DISC-57bec1806e513767, G049, awaiting review): as read here, that person makes one show for a client, from the bid through staging, crew and running order to calling the cues, while this one runs a public festival of many acts and stalls over days, carries its money risk, and leaves the staging of each show to stage and sound contractors. In a small firm one person may do both. Whether these are two jobs or one is still open with the owner; this file does not settle it. The planner tasks 1210, 1212, 1218, 1219 and 1226 are rated in both files. Festival logistics coordinator (PW-DISC-8b894c93c80d91bd) moves people and equipment and works under this person. Festival operations manager (PW-DISC-ac42d4bc335c5137, scope/ingest/IG164.json, queued only) builds and runs the site: water, power, waste, police and medical teams. Carnival titles in the queue are about a costumed band and not a festival: Mas band leader (PW-DISC-f678b6d215c96528, IG333), Carnival band administrator (PW-DISC-c9c0fbb97cbfe9f7, IG227), Carnival costume production supervisor (PW-DISC-dd1df687a2068237, IG275) and Carnival costume assembler (IG048). Setting: a small festival company or committee in Trinidad and Tobago (author judgement, UNVERIFIED). KEYFLOW v1 has no record of a festival: Events and Projects are hidden by the v1 gate (packages/shared/src/v1-modules.ts:222; packages/shared/src/v1-modules.ts:515). The Events page is gated (apps/web/src/app/app/events/layout.tsx:6) and shows 'is coming soon' to a business that never used it (apps/web/src/components/dormant-feature-gate.tsx:45); it is counted in no row. Onboarding has an Events, DJs & Rentals template (apps/server/src/modules/onboarding-concierge/industry-templates.ts:209).",
+ "coreDuties": [
+  {
+   "id": "22532",
+   "duty": "Perform management activities, such as budgeting, scheduling, planning, and marketing.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:7738",
+    "task_ratings.csv:67752"
+   ],
+   "anchor": "27-2012.00"
+  },
+  {
+   "id": "22518",
+   "duty": "Coordinate the activities of writers, directors, managers, and other personnel throughout the production process.",
+   "taskType": "Core",
+   "importance": 3.53,
+   "rows": [
+    "task_statements.csv:7745",
+    "task_ratings.csv:67815"
+   ],
+   "anchor": "27-2012.00"
+  },
+  {
+   "id": "22526",
+   "duty": "Establish pace of programs and sequences of scenes according to time requirements and cast and set accessibility.",
+   "taskType": "Core",
+   "importance": 3.85,
+   "rows": [
+    "task_statements.csv:7741",
+    "task_ratings.csv:67779"
+   ],
+   "anchor": "27-2012.00"
+  },
+  {
+   "id": "22531",
+   "duty": "Arrange financing for productions.",
+   "taskType": "Supplemental",
+   "importance": 2.93,
+   "rows": [
+    "task_statements.csv:7756",
+    "task_ratings.csv:67914"
+   ],
+   "anchor": "27-2012.00"
+  },
+  {
+   "id": "22543",
+   "duty": "Select plays, scripts, books, news content, or ideas to be produced.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7759"
+   ],
+   "anchor": "27-2012.00"
+  },
+  {
+   "id": "22542",
+   "duty": "Hold auditions for parts or negotiate contracts with actors determined suitable for specific roles.",
+   "taskType": null,
+   "importance": null,
+   "rows": [
+    "task_statements.csv:7758"
+   ],
+   "anchor": "27-2012.00"
+  },
+  {
+   "id": "L-1220",
+   "duty": "Meet with sponsors and organizing committees to plan scope and format of events, to establish and monitor budgets, or to review administrative procedures and event progress.",
+   "taskType": "Core",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:1658",
+    "task_ratings.csv:14301"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1220, statement copied exactly (task_statements.csv:1658; importance and type are that occupation's). For this title: agreeing the size, dates and budget with sponsors, a committee or a public funder. The anchor's nearest task, 22531, is about raising the money only."
+  },
+  {
+   "id": "L-1225",
+   "duty": "Design and implement efforts to publicize events and promote sponsorships.",
+   "taskType": "Supplemental",
+   "importance": 3.06,
+   "rows": [
+    "task_statements.csv:1663",
+    "task_ratings.csv:14346"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1225, statement copied exactly (task_statements.csv:1663; importance and type are that occupation's). For this title: selling the festival to the public and to sponsors. The anchor's 22540 is about a finished film or recording."
+  },
+  {
+   "id": "L-1224",
+   "duty": "Organize registration of event participants.",
+   "taskType": "Supplemental",
+   "importance": 3.8,
+   "rows": [
+    "task_statements.csv:1660",
+    "task_ratings.csv:14319"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1224, statement copied exactly (task_statements.csv:1660; importance and type are that occupation's). For this title: signing up stallholders, food vendors and taking part groups. No anchor task has people who pay to take part."
+  },
+  {
+   "id": "L-1214",
+   "duty": "Coordinate services for events, such as accommodation and transportation for participants, facilities, catering, signage, displays, special needs requirements, printing and event security.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:1646",
+    "task_ratings.csv:14193"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1214, statement copied exactly (task_statements.csv:1646; importance and type are that occupation's). For this title: getting transport, food, signs, security and toilets onto one site for several days. The anchor's tasks stop at the production."
+  },
+  {
+   "id": "L-1219",
+   "duty": "Negotiate contracts with such service providers and suppliers as hotels, convention centers, and speakers.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:1652",
+    "task_ratings.csv:14247"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1219, statement copied exactly (task_statements.csv:1652; importance and type are that occupation's). For this title: contracts with the site owner, hire firms and vendors."
+  },
+  {
+   "id": "L-1212",
+   "duty": "Review event bills for accuracy and approve payment.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1645",
+    "task_ratings.csv:14184"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1212, statement copied exactly (task_statements.csv:1645; importance and type are that occupation's). For this title: checking and approving the bills of dozens of suppliers and artists in a few weeks."
+  },
+  {
+   "id": "L-1227",
+   "duty": "Obtain permits from fire and health departments to erect displays and exhibits and serve food at events.",
+   "taskType": "Supplemental",
+   "importance": 3.02,
+   "rows": [
+    "task_statements.csv:1664",
+    "task_ratings.csv:14355"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1227, statement copied exactly (task_statements.csv:1664; importance and type are that occupation's). For this title: permits for a public gathering. The task names United States departments; who gives permits in Trinidad and Tobago was not checked."
+  },
+  {
+   "id": "L-1210",
+   "duty": "Monitor event activities to ensure compliance with applicable regulations and laws, satisfaction of participants, and resolution of any problems that arise.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:1651",
+    "task_ratings.csv:14238"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1210, statement copied exactly (task_statements.csv:1651; importance and type are that occupation's). For this title: watching the whole site on festival days and settling what goes wrong."
+  },
+  {
+   "id": "L-1226",
+   "duty": "Hire, train, and supervise volunteers and support staff required for events.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:1655",
+    "task_ratings.csv:14274"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1226, statement copied exactly (task_statements.csv:1655; importance and type are that occupation's). For this title: finding and leading volunteers and casual staff."
+  },
+  {
+   "id": "L-1218",
+   "duty": "Conduct post-event evaluations to determine how future events could be improved.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:1656",
+    "task_ratings.csv:14283"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1121.00 Meeting, Convention, and Event Planners, task 1218, statement copied exactly (task_statements.csv:1656; importance and type are that occupation's). For this title: counting what worked and what did not before next year's festival."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 27-2012.00: 6 of 30 tasks. Left out: directing, scripts, cameras, editing, news and film review (22515, 22516, 22517, 22522, 22523, 22519, 22524, 22528, 22533, 22535, 22514, 22536, 22537, 22534), because the queue says this is not that work; 22520, 22521 and 22525 (crew, production meetings, scenery and lights), which the stage contractors or an event producer do; 22527 and 22530 (staff meetings and disputes), true of any lead and with no record; 22529 and 22539 (call sheets and bids), rated in Event producer; 22538 (rights), 22540 (marketing a finished product) and 22541 (hiring cast and crew, near 1226). 22542 and 22543 carry no importance rating in O*NET. Label-specific: ten tasks of 13-1121.00, copied exactly. Not used from it: 1209 (a client's wishes; there is usually no client), 1213 and 1217 (budget and records, already in 22532 and 1212), 1215, 1211, 1216 and 1222 (equipment, site staff, site inspection, choosing suppliers), which the logistics and operations titles hold, 1221, 1223, 1228 and 1229. The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Project management software",
+   "example": "Event Management Software",
+   "row": "software_skills.csv:4163"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4183"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Google Drive",
+   "row": "software_skills.csv:4169"
+  },
+  {
+   "category": "Project management software",
+   "example": "Microsoft Project",
+   "row": "software_skills.csv:21349"
+  },
+  {
+   "category": "Graphics or photo imaging software",
+   "example": "Canva",
+   "row": "software_skills.csv:21319"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook",
+   "row": "software_skills.csv:21327"
+  }
+ ],
+ "toolsNote": "Three software rows of 13-1121.00 and three of 27-2012.00. Radios, site maps on paper and cash tills are not software. Which programs a Trinidad and Tobago festival uses was not checked.",
+ "records": [
+  {
+   "name": "Festival budget",
+   "fields": [
+    "heading (artists, site, sound, security, publicity)",
+    "estimate",
+    "agreed",
+    "paid",
+    "income from sponsors, stalls and tickets",
+    "spare money"
+   ],
+   "basis": "tasks 22532, 22531; product: bills and invoices one by one (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/commerce/commerce.controller.ts:922), no budget"
+  },
+  {
+   "name": "Programme by stage",
+   "fields": [
+    "day and stage",
+    "act",
+    "start and end",
+    "change-over time",
+    "contact for the act",
+    "confirmed"
+   ],
+   "basis": "tasks 22526, 22543; product: none"
+  },
+  {
+   "name": "Artist agreement",
+   "fields": [
+    "artist and agent",
+    "fee, deposit and balance",
+    "date and length of set",
+    "travel and stay",
+    "what they need on stage",
+    "signed copy"
+   ],
+   "basis": "task 22542; product: a contact with notes (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Sponsor list",
+   "fields": [
+    "sponsor and contact person",
+    "money or goods promised",
+    "what they get in return",
+    "received",
+    "done"
+   ],
+   "basis": "tasks 1220, 1225; product: a contact, a quote and an invoice (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "name": "Stall and vendor list",
+   "fields": [
+    "trader and goods",
+    "stall number",
+    "fee and payment",
+    "power and water needed",
+    "food papers seen"
+   ],
+   "basis": "task 1224; product: a contact with custom fields and an invoice (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "name": "Permit file",
+   "fields": [
+    "permit",
+    "authority",
+    "date asked for",
+    "date given and number",
+    "conditions",
+    "ends on"
+   ],
+   "basis": "task 1227; product: an Asset Registry entry for a permit already given (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37)"
+  },
+  {
+   "name": "Festival day log",
+   "fields": [
+    "time and place",
+    "what happened",
+    "who dealt with it",
+    "supplier or act concerned",
+    "closed"
+   ],
+   "basis": "task 1210; product: notes on a contact (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Choose the theme, the dates and the acts to aim for",
+   "duty": "22543"
+  },
+  {
+   "step": "Agree the size and the budget with sponsors and the committee",
+   "duty": "L-1220",
+   "decision": {
+    "question": "Is enough money promised to go ahead?",
+    "branches": [
+     "yes: book the site and the main acts",
+     "partly: cut days, stages or acts and count again",
+     "no: move the date or stop before contracts are signed"
+    ]
+   }
+  },
+  {
+   "step": "Apply for the permits",
+   "duty": "L-1227",
+   "decision": {
+    "question": "Are the permits given in time?",
+    "branches": [
+     "yes: go on sale and announce",
+     "with conditions: change the site, hours or numbers",
+     "no: change the place or the date"
+    ]
+   }
+  },
+  {
+   "step": "Agree terms with the artists",
+   "duty": "22542"
+  },
+  {
+   "step": "Sign the site, hire firms and vendors",
+   "duty": "L-1219"
+  },
+  {
+   "step": "Set the programme by day and stage",
+   "duty": "22526"
+  },
+  {
+   "step": "Announce the festival and sign up stalls",
+   "duty": "L-1224"
+  },
+  {
+   "step": "Find and brief volunteers and casual staff",
+   "duty": "L-1226"
+  },
+  {
+   "step": "Watch the site on festival days and settle problems",
+   "duty": "L-1210",
+   "decision": {
+    "question": "Is it safe to carry on?",
+    "branches": [
+     "yes: carry on",
+     "a delay or bad weather: move or shorten sets and tell the crowd",
+     "no: stop and clear the area with whoever is in charge of safety"
+    ]
+   }
+  },
+  {
+   "step": "Check and pay the bills",
+   "duty": "L-1212"
+  },
+  {
+   "step": "Review the festival and note what to change next year",
+   "duty": "L-1218"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on public gatherings, police and fire approval, liquor, food stalls, music rights, noise, foreign performers, ticket taxes and public grants were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "22532",
+   "status": "partial",
+   "product": "the scheduling half only: a meeting, build day or performance can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and a paid person's day can be a booking with a time and a place at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3918). The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72). Not held: the festival budget by heading with estimate, agreed and actual cost, because Budgets is hidden (packages/shared/src/v1-modules.ts:279), and a plan of the work before the festival, because Events and Projects are hidden by the v1 gate (packages/shared/src/v1-modules.ts:222; packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L071 event budget amendment; Projects returns in V1.2 (D-178, docs/reconstruction/BUILD-MAP-001.md:1185). Referenced."
+  },
+  {
+   "duty": "22518",
+   "status": "partial",
+   "product": "the schedule of paid people only: each can be named on a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; packages/db/prisma/schema.prisma:3904), and the same person cannot be given two overlapping bookings (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72), so an evening shift after that cannot be entered there. Not held: a team list for one festival, who answers for which stage or area, and freelancers not added as staff; the Free plan allows one staff member and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401)",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; L012 draft FU-ATLAS-WORK-ASSIGNMENT; G063 draft FU-ATLAS-EVENING-BOOKING-TIMES (followups-G063.json). Referenced."
+  },
+  {
+   "duty": "22526",
+   "status": "missing",
+   "product": "setting which act plays where, when and for how long, with time to change over, is planning and judgement, and its result has no record: several stages side by side, each with its acts and times. A whole-word search of the web, shared and schema code (tests left out) for lineup, set time, running order, sponsorship, stallholder and exhibitor finds nothing, and festival stands only in an example name on the hidden event form (apps/web/src/app/app/events/components/event-form.tsx:151). Around it only: one act could be typed as a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128); the calendar can move an entry (apps/web/src/app/app/calendar/master-calendar.tsx:320) but has no way to change its text",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment, which would need a stage beside the time. Referenced."
+  },
+  {
+   "duty": "22531",
+   "status": "missing",
+   "product": "finding the money from sponsors, grants, a bank or partners is negotiation. Around it only: a funder is a contact with notes at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056), and money agreed can be billed as an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922). Not held: money asked for, promised and received for each funder, and what each wants in return",
+   "followUp": "Not drafted: raising money has no record of its own in the certified anchor row (author judgement); the sums would sit in the event budget of L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "22543",
+   "status": "missing",
+   "product": "choosing the theme and the acts is creative and commercial judgement. Around it only: an artist or an agent can be a contact with a tag or a note (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056). Not held: a list of acts under consideration with fee, date and answer",
+   "followUp": "Not drafted: choosing has no record of its own (author judgement)."
+  },
+  {
+   "duty": "22542",
+   "status": "missing",
+   "product": "hearing performers and agreeing terms with them is judging and negotiating. Around it only: what was agreed can be typed as a note on the artist's contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and the owner can have an Independent Contractor Agreement drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:247; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291). Not held: offers, holds on a date, what the artist needs on stage, and the signed contract; Contracts is hidden (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "L091 draft FU-ATLAS-CASTING-BREAKDOWN; the research draft FU-ATLAS-ESIGN. Referenced."
+  },
+  {
+   "duty": "L-1220",
+   "status": "missing",
+   "product": "meeting sponsors and a committee to agree the plan and the budget is conferring. Around it only: the meeting's time can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) with a start, an end and a description. It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). The entry has no list of people and no minutes",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L071 event budget amendment. Referenced."
+  },
+  {
+   "duty": "L-1225",
+   "status": "partial",
+   "product": "publicity: a dated banner on the public page, set under Merchandising on Your page at storefront write (apps/web/src/lib/nav-config.ts:269; apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/app/store/components/merchandising-panel.tsx:896; apps/server/src/modules/site/site.controller.ts:226; apps/web/src/app/book/[slug]/page.tsx:1573), and an email at revenue write from the business's Gmail, one message per recipient (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405). For sponsors, a Sales One-Pager can be drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:220; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) and a package priced as a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). Campaigns, Social and page building are hidden (packages/shared/src/v1-modules.ts:728; packages/shared/src/v1-modules.ts:756; packages/shared/src/v1-modules.ts:378). Not held: a page for the festival with its dates and acts, sponsors with what each was promised and whether it was done, and which publicity worked",
+   "followUp": "Events return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159); planned KP2-EVENTS-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:14411, todo). A sponsor's promised logo places and tickets have no draft of their own; L027 draft FU-ATLAS-AD-INSERTION-ORDER is the nearest. Referenced."
+  },
+  {
+   "duty": "L-1224",
+   "status": "partial",
+   "product": "those who pay to take part: a stallholder or food vendor is a contact (apps/server/src/modules/crm/crm.controller.ts:617), the stall fee is an invoice with a payment link at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2312), and custom fields can hold a stall number or a food badge at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), one value per contact and field (packages/db/prisma/schema.prisma:2746), so next year's answer writes over this year's. Not held: an application form, the number of stalls left, a map, and visitors' tickets and check-in, which are in the hidden Events module (packages/shared/src/v1-modules.ts:222; packages/db/prisma/schema.prisma:811)",
+   "followUp": "Events return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159); planned KP2-EVENTS-DECISION (docs/reconstruction/PROGRAMME-PLAN-001.json:14411, todo), with KP2-EVENTS-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:14512, todo); L002 draft FU-ATLAS-SLOT-CAPACITY. Referenced."
+  },
+  {
+   "duty": "L-1214",
+   "status": "missing",
+   "product": "bringing transport, food, signs, toilets and security together on one site is organising work. Around it only: each supplier is a contact marked Supplier (packages/shared/src/contact-relationship.ts:6; apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343), and its charge can be a bill (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: what each supplier brings, where on the site, when it arrives and leaves, and whether it is confirmed",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L072 reuse for hired-in equipment; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "L-1219",
+   "status": "partial",
+   "product": "keeping the offer and the terms: what a site owner, hire firm or vendor asks can be typed as a note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and a Vendor Agreement can be drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:274; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291). Bargaining is spoken. Not held: the signed agreement, deposits due by date, and cancellation terms; Contracts and Suppliers are hidden (packages/shared/src/v1-modules.ts:562; packages/shared/src/v1-modules.ts:679)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; the research draft FU-ATLAS-ESIGN; planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo). Referenced."
+  },
+  {
+   "duty": "L-1212",
+   "status": "partial",
+   "product": "a supplier's or artist's bill is entered at expenses write with vendor, amount and due date (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279) and marked paid (apps/server/src/modules/expenses/bills.controller.ts:55). Not held: the agreed price to check it against, and a total for one festival. Paying a bill asks for no approval; a separate Expense or Purchase Order request can be decided on the Approvals page at operations write (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL and L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; referenced."
+  },
+  {
+   "duty": "L-1227",
+   "status": "partial",
+   "product": "the record of a permit once it is given: a License entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37) in the Asset Registry in the Business profile, with fields that include a name, provider, number and end date, at content write (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19), and the panel shows what ends soon when it is opened (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:231). A License & Permit Register can be drafted as text at operations write (apps/server/src/modules/documents/document-taxonomy.ts:194; apps/server/src/modules/documents/documents.controller.ts:72). Obtaining the permit is done with the authority. Not held: the application, its date and state, the paper itself, and which festival it is for",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD (documents checklist with status) and L084 draft FU-ATLAS-COMPLIANCE-OBLIGATIONS part (1); referenced."
+  },
+  {
+   "duty": "L-1210",
+   "status": "partial",
+   "product": "writing down a problem and what was done, as a dated note on the supplier's, vendor's or artist's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Watching the crowd, the stages and the rules is done in person. Not held: an incident log for the festival with time, place on site, who dealt with it and whether it is closed. An Incident Report Template can be drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:282; apps/server/src/modules/documents/documents.controller.ts:72), which is a document and not a log",
+   "followUp": "L003 draft FU-ATLAS-INCIDENT; planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "L-1226",
+   "status": "partial",
+   "product": "the staffing record only: paid staff are invited as members at team write (apps/server/src/modules/identity/identity.controller.ts:1337) or added as bookable staff (apps/server/src/modules/bookings/bookings.controller.ts:542), and each can be given a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3904). A volunteer can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) and no more. Training and supervising are not held. Hours worked are hidden with Time tracking (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "G021 draft FU-ATLAS-VOLUNTEER-ROSTER (written for non-profits); L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "L-1218",
+   "status": "partial",
+   "product": "the producer's own review as dated notes on the contacts it concerns (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and income by contact on the Reports page at revenue and analytics read (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/revenue-finance-cockpit.ts:393; apps/server/src/modules/commerce/revenue-reporting.controller.ts:32). Not held: answers from visitors, vendors or artists, how many came, a profit or loss for one festival, and lessons kept for next year",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE, L006 draft FU-ATLAS-VISIT-FEEDBACK and L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "revenue",
+   "access": "write",
+   "why": "sponsor and stall invoices, quotes and email (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "crm",
+   "access": "write",
+   "why": "artists, sponsors, vendors and volunteers with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier and artist bills (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the calendar and work days (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:542)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "storefront",
+   "access": "write",
+   "why": "the public page and its banner (apps/server/src/modules/site/site.controller.ts:226)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "content",
+   "access": "write",
+   "why": "permit entries in the Asset Registry (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafted documents (apps/server/src/modules/documents/documents.controller.ts:21) and approval decisions (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "analytics",
+   "access": "read",
+   "why": "the Reports page, with revenue (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "settings",
+   "access": "read",
+   "why": "opens Business profile, where documents and permits are kept (apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74)"
+  },
+  {
+   "role": "Festival producer (owner or lead)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting members (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Festival coordinator (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "stallholders, volunteers and notes; the Staff preset gives crm read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Festival coordinator (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the calendar and work days (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "Festival coordinator (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "sees which stall fees are paid; the producer raises the invoices"
+  },
+  {
+   "role": "Festival coordinator (member)",
+   "module": "expenses",
+   "access": "read",
+   "why": "sees bills; entering one also lets a member mark it paid, so that stays with the producer"
+  },
+  {
+   "role": "Festival coordinator (member)",
+   "module": "settings",
+   "access": "none",
+   "why": "Staff has no settings, team or AI access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so the producer drafts documents and enters permits"
+  },
+  {
+   "role": "Casual staff or stage hand (member)",
+   "module": "bookings",
+   "access": "read",
+   "why": "sees own work days; a volunteer without a sign-in gets them by phone or email"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Every partial row can be done with the producer's own access. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Approve the festival plan and budget",
+   "approverRole": "Festival committee, owner or main funder",
+   "moneyLimit": null,
+   "product": "none for a plan; a general request can be decided on the Approvals page at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Confirm an artist, site or hire firm",
+   "approverRole": "Festival producer",
+   "moneyLimit": null,
+   "product": "a Purchase Order request can be decided at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134); it is not tied to an agreement"
+  },
+  {
+   "decision": "Pay a supplier's or artist's bill",
+   "approverRole": "Festival producer, with the treasurer where there is a committee",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "decision": "Delay, stop or clear the festival for safety",
+   "approverRole": "Festival producer with whoever is in charge of site safety",
+   "moneyLimit": null,
+   "product": "none"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "bill."
+ ],
+ "ownedEventsNote": "bill.created (apps/server/src/modules/expenses/expenses.service.ts:708) is emitted when a bill is entered; ownership is author judgement. quote., invoice. and booking. are not listed because other roles share them. No festival or ticket event is reachable in v1.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for festival producers in Trinidad and Tobago, or on which permits a festival needs."
+ },
+ "productGapsNote": "0 covered; 10 partial (22532, 22518, L-1225, L-1224, L-1219, L-1212, L-1227, L-1210, L-1226, L-1218); 6 missing (22526, 22531, 22543, 22542, L-1220, L-1214). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All six anchored rows have the same status as in the certified 27-2012.00 (L177c3). The seven rows that 13-1121.00 (L071c2) also rates (1224, 1214, 1219, 1212, 1210, 1226, 1218) have the same status as there. 1220, 1225 and 1227 are folded and unrated there: 1220 is missing as conferring; 1225 is partial on the dated banner on the public page; 1227 is partial on the record of a permit given, as the Founder dossier (G039r1) rates its permit row. The five planner rows shared with Event producer (G049r1) have the same status. If Events counted, 1224 would gain tickets and check-in; the stages and acts, sponsors, stalls and the budget would still be missing. One new follow-up touches this file, FU-ATLAS-EVENING-BOOKING-TIMES (followups-G063.json). Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:55:16Z",
+  "note": "time this file was built; one product survey served both G063 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

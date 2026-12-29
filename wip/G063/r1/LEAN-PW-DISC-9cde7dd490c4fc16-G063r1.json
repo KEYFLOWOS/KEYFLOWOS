@@ -1,0 +1,594 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G063r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G063",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-9cde7dd490c4fc16",
+ "title": "DJ",
+ "globalLabel": {
+  "id": "PW-DISC-9cde7dd490c4fc16",
+  "title": "DJ",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:4173 (canonicalCandidate 27-3011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "27-3011.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 52.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1472"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 27-3011.00 (L181c1) and 27-2091.00 (L029). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation descriptions: occupation_data.csv:395 and occupation_data.csv:393. The 24 tasks of 27-3011.00 are task_statements.csv:7972-7995; the 19 of 27-2091.00 are task_statements.csv:7953-7971. O*NET lists the title under both codes: \"DJ (Disc Jockey)\" (27-2091.00, job_titles.csv:15136) and \"DJ (Disc Jockey)\" (27-3011.00, job_titles.csv:15225). Other titles under 27-2091.00: \"Club DJ (Club Disc Jockey)\" (27-2091.00, job_titles.csv:15135), \"Event DJ (Event Disc Jockey)\" (27-2091.00, job_titles.csv:15140), \"Mobile Disc Jockey (Mobile DJ)\" (27-2091.00, job_titles.csv:15146), \"Wedding Disc Jockey (Wedding DJ)\" (27-2091.00, job_titles.csv:15147) and \"MC (Master of Ceremonies)\" (27-2091.00, job_titles.csv:15145). Workers report DJ (Disk Jockey) under 27-2091.00 too (sample_of_reported_titles.csv:3163).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages were tried once (a national careers page on the DJ job and en.wikipedia.org on festivals); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: a DJ who plays recorded music to people in the room, at weddings, parties and clubs, usually self-employed and booked job by job. The queue describes the title so. Its anchor, 27-3011.00, is broadcast announcers and radio DJs, so only four of its 24 tasks are used and the rest come from 27-2091.00 Disc Jockeys, Except Radio, which fits better. The queued anchor is kept, as the queue owner decides. For the owner: 27-2091.00 is certified already (L029) and lists DJ among its own titles, so this label may be a plain synonym of that certified job and not a new one; this file does not settle it. Difference from the certified 27-3011.00: that file is about an announcer who may hold a shift at a station and rates news, scripts and interviews, none of which is here. Radio presenter is queued as another name of 27-3011.00 and is not this person. No other DJ, sound system or entertainer title was found in the queue or the ingest files. Near titles there: Calypso performer (PW-DISC-ec901aa5b4b9f0b5, scope/ingest/IG310.json), who sings own verses; Music producer (IG023) and Audio mastering engineer (IG149), who make recordings; Lighting technician (IG075). An Event producer (G049) may hire a DJ. Someone who mainly rents out a sound system would be another job and has no title in the queue. Setting: one person with own equipment in Trinidad and Tobago (author judgement, UNVERIFIED). Onboarding has an Events, DJs & Rentals template (apps/server/src/modules/onboarding-concierge/industry-templates.ts:209). KEYFLOW v1 does the money side well; the playing itself is outside it. Events is hidden by the v1 gate (packages/shared/src/v1-modules.ts:222).",
+ "coreDuties": [
+  {
+   "id": "3935",
+   "duty": "Announce musical selections, station breaks, commercials, or public service information, and accept requests from listening audience.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:7973",
+    "task_ratings.csv:69822"
+   ],
+   "anchor": "27-3011.00"
+  },
+  {
+   "id": "3934",
+   "duty": "Operate control consoles.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:7974",
+    "task_ratings.csv:69831"
+   ],
+   "anchor": "27-3011.00"
+  },
+  {
+   "id": "3929",
+   "duty": "Comment on music and other matters, such as weather or traffic conditions.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:7984",
+    "task_ratings.csv:69921"
+   ],
+   "anchor": "27-3011.00"
+  },
+  {
+   "id": "20890",
+   "duty": "Maintain organization of the music library.",
+   "taskType": "Supplemental",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:7991",
+    "task_ratings.csv:69984"
+   ],
+   "anchor": "27-3011.00"
+  },
+  {
+   "id": "L-22609",
+   "duty": "Communicate with clients or venue owners to determine event information, such as music preferences, scheduling, and anticipated attendance.",
+   "taskType": "Core",
+   "importance": 4.91,
+   "rows": [
+    "task_statements.csv:7954",
+    "task_ratings.csv:69651"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22609, statement copied exactly (task_statements.csv:7954; importance and type are that occupation's). For this title: agreeing with a couple, a party host or a club owner what is wanted, when and for how many. A radio announcer has a station, not a client for each job."
+  },
+  {
+   "id": "L-22613",
+   "duty": "Develop written contracts for bookings.",
+   "taskType": "Core",
+   "importance": 4.86,
+   "rows": [
+    "task_statements.csv:7957",
+    "task_ratings.csv:69678"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22613, statement copied exactly (task_statements.csv:7957; importance and type are that occupation's). For this title: a contract for each gig: fee, hours, deposit, overtime, cancelling."
+  },
+  {
+   "id": "L-22608",
+   "duty": "Collect payments from customers.",
+   "taskType": "Core",
+   "importance": 4.86,
+   "rows": [
+    "task_statements.csv:7956",
+    "task_ratings.csv:69669"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22608, statement copied exactly (task_statements.csv:7956; importance and type are that occupation's). For this title: getting the deposit and the balance paid."
+  },
+  {
+   "id": "L-22611",
+   "duty": "Create itemized invoices to record amounts due for services rendered.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:7964",
+    "task_ratings.csv:69741"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22611, statement copied exactly (task_statements.csv:7964; importance and type are that occupation's). For this title: billing for hours, sound, lights and travel."
+  },
+  {
+   "id": "L-22612",
+   "duty": "Create tailored playlists by aligning music with event functions.",
+   "taskType": "Core",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:7961",
+    "task_ratings.csv:69714"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22612, statement copied exactly (task_statements.csv:7961; importance and type are that occupation's). For this title: building the music for this party from what the client likes and hates."
+  },
+  {
+   "id": "L-22605",
+   "duty": "Adhere to schedules to keep events running on time.",
+   "taskType": "Core",
+   "importance": 4.86,
+   "rows": [
+    "task_statements.csv:7955",
+    "task_ratings.csv:69660"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22605, statement copied exactly (task_statements.csv:7955; importance and type are that occupation's). For this title: playing the entrance, first dance, speeches and last song on time."
+  },
+  {
+   "id": "L-22607",
+   "duty": "Assemble audio and video equipment.",
+   "taskType": "Core",
+   "importance": 4.81,
+   "rows": [
+    "task_statements.csv:7958",
+    "task_ratings.csv:69687"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22607, statement copied exactly (task_statements.csv:7958; importance and type are that occupation's). For this title: carrying in and setting up speakers, mixer and lights."
+  },
+  {
+   "id": "L-22610",
+   "duty": "Conduct sound checks to ensure equipment is working and appropriate for the venue.",
+   "taskType": "Core",
+   "importance": 4.73,
+   "rows": [
+    "task_statements.csv:7960",
+    "task_ratings.csv:69705"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22610, statement copied exactly (task_statements.csv:7960; importance and type are that occupation's). For this title: testing the sound in the room before guests arrive."
+  },
+  {
+   "id": "L-22622",
+   "duty": "Select and play music incorporating crowd preferences and mood.",
+   "taskType": "Core",
+   "importance": 4.77,
+   "rows": [
+    "task_statements.csv:7959",
+    "task_ratings.csv:69696"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22622, statement copied exactly (task_statements.csv:7959; importance and type are that occupation's). For this title: reading the floor and choosing the next song. This is the centre of the job and no broadcast task has a crowd in the room."
+  },
+  {
+   "id": "L-22618",
+   "duty": "Mix, cut, or sample recorded music using DJ controllers, CDJs, or DJ mixers.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:7966",
+    "task_ratings.csv:69759"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22618, statement copied exactly (task_statements.csv:7966; importance and type are that occupation's). For this title: mixing and cutting between records live."
+  },
+  {
+   "id": "L-22614",
+   "duty": "Encourage guests to dance using group dances, competitions, or other party games.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:7967",
+    "task_ratings.csv:69768"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22614, statement copied exactly (task_statements.csv:7967; importance and type are that occupation's). For this title: getting guests up to dance."
+  },
+  {
+   "id": "L-22606",
+   "duty": "Advertise services using media such as internet advertising and brochures.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:7969",
+    "task_ratings.csv:69786"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22606, statement copied exactly (task_statements.csv:7969; importance and type are that occupation's). For this title: finding the next gigs."
+  },
+  {
+   "id": "L-22617",
+   "duty": "Maintain up-to-date knowledge of music releases and trends.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:7965",
+    "task_ratings.csv:69750"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-2091.00 Disc Jockeys, Except Radio, task 22617, statement copied exactly (task_statements.csv:7965; importance and type are that occupation's). For this title: keeping up with new releases and what people ask for."
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept from 27-3011.00: 4 of 24 tasks: 3935 (announcing songs and taking requests), 3934 (working the console), 3929 (talking between songs) and 20890 (the music library). Left out: news, scripts, interviews, station breaks, sport, talk shows, broadcast logs, on-air contests, commercials and network cues, which belong to broadcasting; and 3933 (appearing for an employer), because this DJ is self-employed. Label-specific: 13 of the 19 tasks of 27-2091.00, copied exactly. Not used from it, because a kept row holds them: 22619 (DJ controller, in 3934), 22604 (guests' requests, in 3935) and 22621 (library, in 20890). Also left out: 22616 (listening before the event, near 22612), 22620 (lights and fog, near 22607) and 22615 (party games, near 22614). The choice is author judgement.",
+ "tools": [
+  {
+   "category": "Music or sound editing software",
+   "example": "Adobe Audition",
+   "row": "software_skills.csv:21649"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:21652"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:21654"
+  },
+  {
+   "category": "Internet browser software",
+   "example": "Web browser software",
+   "row": "software_skills.csv:21670"
+  }
+ ],
+ "toolsNote": "Three software rows of 27-2091.00 and one of 27-3011.00. The controller, mixer, speakers, microphones and lights are equipment and not software, and DJ mixing programs are not named in the files used. What Trinidad and Tobago DJs use was not checked.",
+ "records": [
+  {
+   "name": "Gig sheet",
+   "fields": [
+    "client and venue contact",
+    "kind of event and number of guests",
+    "place, date, start and finish",
+    "set-up time and way in",
+    "power and space",
+    "dress"
+   ],
+   "basis": "task 22609; product: a booking with place and notes (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "name": "Agreement",
+   "fields": [
+    "fee and hours",
+    "overtime rate",
+    "deposit and when it is lost",
+    "what the client provides",
+    "cancelling",
+    "accepted on"
+   ],
+   "basis": "task 22613; product: a quote accepted at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "name": "Invoice and payments",
+   "fields": [
+    "line for each item",
+    "deposit",
+    "balance and due date",
+    "method",
+    "receipt"
+   ],
+   "basis": "tasks 22611, 22608; product: an invoice with payments (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029)"
+  },
+  {
+   "name": "Music plan",
+   "fields": [
+    "part of the party",
+    "song or style",
+    "must play",
+    "do not play",
+    "who gives the cue"
+   ],
+   "basis": "tasks 22612, 22605; product: free text in booking notes (packages/db/prisma/schema.prisma:3917)"
+  },
+  {
+   "name": "Equipment list",
+   "fields": [
+    "item and serial number",
+    "owned or hired",
+    "packed",
+    "working",
+    "last repaired"
+   ],
+   "basis": "task 22607; product: Asset Registry entries with name, provider and number (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Ask the client about the event, place, hours, guests and music",
+   "duty": "L-22609",
+   "decision": {
+    "question": "Is the date free?",
+    "branches": [
+     "yes: send a price and terms",
+     "no: offer another date or name another DJ"
+    ]
+   }
+  },
+  {
+   "step": "Send the terms and get them accepted",
+   "duty": "L-22613"
+  },
+  {
+   "step": "Take the deposit",
+   "duty": "L-22608",
+   "decision": {
+    "question": "Has the deposit come in by the agreed day?",
+    "branches": [
+     "yes: hold the date",
+     "no: remind once, then let the date go"
+    ]
+   }
+  },
+  {
+   "step": "Plan the music with the client",
+   "duty": "L-22612"
+  },
+  {
+   "step": "Load, carry in and set up",
+   "duty": "L-22607"
+  },
+  {
+   "step": "Test the sound in the room",
+   "duty": "L-22610",
+   "decision": {
+    "question": "Does it sound right?",
+    "branches": [
+     "yes: be ready for the first guests",
+     "no: move speakers, change a cable or use the spare"
+    ]
+   }
+  },
+  {
+   "step": "Play to the crowd",
+   "duty": "L-22622"
+  },
+  {
+   "step": "Take requests and announce what comes next",
+   "duty": "3935"
+  },
+  {
+   "step": "Keep the party to its times",
+   "duty": "L-22605",
+   "decision": {
+    "question": "Does the client want more time at the end?",
+    "branches": [
+     "yes: agree the overtime price first, then play on",
+     "no: last song and pack up"
+    ]
+   }
+  },
+  {
+   "step": "Send the final invoice with any overtime",
+   "duty": "L-22611"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: rules on playing recorded music in public, noise and closing hours, work in licensed premises, and tax on self-employed people were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "3935",
+   "status": "partial",
+   "product": "taking the request down only: a song a guest or the client asks for can be typed into the notes of the gig's booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), during the party or before it. Announcing songs and guests is spoken. Not held: a way for a guest to send a request, and which were played. A whole-word search of the web pages and components, shared and schema code (tests left out) for playlist, song request, must play, do not play, mixtape and crowd finds nothing",
+   "followUp": "Not drafted: live requests belong to the DJ's own software. What the client asks for in advance: L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment. Referenced."
+  },
+  {
+   "duty": "3934",
+   "status": "missing",
+   "product": "working the mixer, decks and microphone is a skilled act. Around it only: a piece of equipment can be an Equipment entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38) in the Asset Registry in the Business profile, with fields that include a name, provider, number and end date, at content write (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19)",
+   "followUp": "Not drafted: operating equipment is not proposed."
+  },
+  {
+   "duty": "3929",
+   "status": "missing",
+   "product": "talking between songs is performing and has no record.",
+   "followUp": "Not drafted: speaking to an audience is not proposed."
+  },
+  {
+   "duty": "20890",
+   "status": "partial",
+   "product": "what the library costs and allows, not the music: a music service, record pool or licence can be a Software or License entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:41; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37) in the Asset Registry in the Business profile, with fields that include a name, provider, number and end date, at content write (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19), and the panel shows what ends soon when it is opened (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:231). Not held: songs, artists, styles, speed or folders",
+   "followUp": "Not drafted: the library itself stays in the DJ's own software."
+  },
+  {
+   "duty": "L-22609",
+   "status": "partial",
+   "product": "keeping what was agreed: the client is a contact with notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056) and custom fields at crm write (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), and the gig is a booking with date, start time, place and notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469; packages/db/prisma/schema.prisma:3918; packages/db/prisma/schema.prisma:3917). The talk itself is by phone, message or in person; an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: number of guests, kind of event and the venue's own contact on the gig; a custom field keeps one value per contact (packages/db/prisma/schema.prisma:2746), so a client's second party writes over the first; no form the client can fill in",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Referenced."
+  },
+  {
+   "duty": "L-22613",
+   "status": "partial",
+   "product": "the terms the client accepts can be a quote at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669) with lines of description, quantity, unit price and total (packages/db/prisma/schema.prisma:3612) and notes for date, place, hours, overtime and cancelling (packages/db/prisma/schema.prisma:3576), emailed with its link (apps/server/src/modules/commerce/commerce.controller.ts:1624; apps/web/src/lib/client/quotes-identity-services.ts:198) and accepted there (apps/server/src/modules/commerce/commerce.controller.ts:1261; apps/web/src/lib/client/quotes-identity-services.ts:252). A Service Agreement can be drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:207; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291). Not held: a contract for each gig made from a pattern, a signature, and a link between the quote and the booking; Contracts is hidden (packages/shared/src/v1-modules.ts:562)",
+   "followUp": "the research draft FU-ATLAS-ESIGN; L002 draft FU-ATLAS-ENGAGEMENT-RECORD. Contracts return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-22608",
+   "status": "covered",
+   "product": "money taken in cash, by bank transfer or another way is recorded on the invoice with amount, method and reference at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/web/src/app/app/finance/components/payment-record-modal.tsx:30); a part payment leaves the invoice partly paid (packages/db/prisma/schema.prisma:19); the client can pay online from a payment link (apps/server/src/modules/commerce/commerce.controller.ts:2312; apps/server/src/modules/payments/payments.controller.ts:66) once the DJ has entered a payment provider on Getting paid (apps/web/src/lib/nav-config.ts:284); a receipt can be sent again (apps/server/src/modules/commerce/commerce.controller.ts:1862; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:618). A service can ask for a deposit (apps/web/src/app/app/bookings/components/service-form-dialog.tsx:316), which is billed when the client books on the public page (apps/server/src/modules/bookings/bookings.service.ts:2558) and is marked forfeited if the client cancels after paying (apps/server/src/modules/bookings/bookings.service.ts:170). For a gig agreed on a quote, the deposit is a part payment on the invoice made from the quote (apps/server/src/modules/commerce/commerce.controller.ts:1362)",
+   "followUp": "None needed for this duty. A deposit invoice made straight from an accepted quote is planned: H1-E1-DEPOSIT-INVOICE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1206, todo)."
+  },
+  {
+   "duty": "L-22611",
+   "status": "covered",
+   "product": "an invoice is made at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) with a line for each item: hours, sound, lights, travel (packages/db/prisma/schema.prisma:3694), with a discount if agreed (apps/server/src/modules/commerce/dto/create-invoice.dto.ts:65), or made from the accepted quote (apps/server/src/modules/commerce/commerce.controller.ts:1362) or from the booking (apps/server/src/modules/bookings/bookings.controller.ts:151), and emailed (apps/server/src/modules/commerce/commerce.controller.ts:1783). The Free plan allows five invoices a month (apps/server/src/modules/subscriptions/plans.ts:345)",
+   "followUp": "None needed for this duty."
+  },
+  {
+   "duty": "L-22612",
+   "status": "partial",
+   "product": "the list as plain text only: songs to play, songs not to play and the music for each part of the party can be typed into the notes of the gig's booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or on the client's contact (apps/server/src/modules/crm/crm.controller.ts:1056). Choosing the music is done by ear. Not held: each part of the party with its song and time. A whole-word search of the web pages and components, shared and schema code (tests left out) for playlist, song request, must play, do not play, mixtape and crowd finds nothing",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment; the playlist itself stays in the DJ's own software. Referenced."
+  },
+  {
+   "duty": "L-22605",
+   "status": "partial",
+   "product": "the times of the gig: a booking has a start, and an end worked out from the length of its service (apps/web/src/app/app/bookings/page.tsx:467), and shows on the calendar; the client can get one reminder by email from the business's own Gmail when that is connected (apps/server/src/modules/bookings/bookings.service.ts:408; apps/web/src/app/app/bookings/components/catalog-capacity/service-policy-editors.tsx:370). Not held: the order of the party (guests arrive, entrance, first dance, speeches, cake, last song), except as text in the booking's notes. Evening gigs do not fit well. The in-app form offers start times from 7:00 AM to 8:00 PM only (apps/web/src/app/app/bookings/components/booking-form.tsx:72), and so does moving one (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:103). Onboarding's Events, DJs & Rentals template sets hours that close at 10 PM on Friday and Saturday and earlier on other days (apps/server/src/modules/onboarding-concierge/industry-templates.ts:218; apps/server/src/modules/onboarding-concierge/industry-templates.ts:59; apps/web/src/components/key/chat/key-onboarding-card.tsx:774), and a gig that ends later is refused (apps/server/src/modules/bookings/bookings.service.ts:1655) until the DJ changes the hours; business hours may run past midnight (apps/server/src/modules/bookings/business-hours.util.ts:107), but a staff member's own hours may not (apps/server/src/modules/bookings/bookings.service.ts:1610; apps/server/src/modules/bookings/bookings.service.ts:1612). A calendar entry takes any time (apps/web/src/app/app/calendar/create-event-dialog.tsx:245; apps/server/src/modules/calendar/calendar.controller.ts:450) but names no client",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD with its L029 run-of-show amendment; L029 draft FU-ATLAS-STAFF-HOURS-OVERNIGHT; new draft FU-ATLAS-EVENING-BOOKING-TIMES (followups-G063.json)."
+  },
+  {
+   "duty": "L-22607",
+   "status": "missing",
+   "product": "carrying and connecting equipment is physical. Around it only: each piece can be an Equipment entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38) in the Asset Registry in the Business profile, with fields that include a name, provider, number and end date, at content write (apps/web/src/app/app/profile/components/business-genome-tab.tsx:387; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19). No page has a packing list for a gig or what is out on hire",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER; referenced."
+  },
+  {
+   "duty": "L-22610",
+   "status": "missing",
+   "product": "testing the sound is a skilled act done by ear. No page has a set-up check for a gig.",
+   "followUp": "Not drafted: listening and adjusting are not proposed."
+  },
+  {
+   "duty": "L-22622",
+   "status": "missing",
+   "product": "reading the floor and choosing the next song is performing and judgement. A whole-word search of the web pages and components, shared and schema code (tests left out) for playlist, song request, must play, do not play, mixtape and crowd finds nothing",
+   "followUp": "Not drafted: performing is not proposed."
+  },
+  {
+   "duty": "L-22618",
+   "status": "missing",
+   "product": "mixing and cutting music is a skilled act with the DJ's own equipment.",
+   "followUp": "Not drafted: performing is not proposed."
+  },
+  {
+   "duty": "L-22614",
+   "status": "missing",
+   "product": "getting people to dance is performing.",
+   "followUp": "Not drafted: performing is not proposed."
+  },
+  {
+   "duty": "L-22606",
+   "status": "partial",
+   "product": "the DJ's packages show on the public booking page with their description (apps/web/src/app/book/[slug]/page.tsx:656), with a dated banner on the public page, set under Merchandising on Your page at storefront write (apps/web/src/lib/nav-config.ts:269; apps/web/src/app/app/store/components/merchandising-panel.tsx:775; apps/web/src/app/app/store/components/merchandising-panel.tsx:896; apps/server/src/modules/site/site.controller.ts:226; apps/web/src/app/book/[slug]/page.tsx:1573). An email can go at revenue write from the business's Gmail, one message per recipient (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405). A Sales One-Pager can be drafted at operations write (apps/server/src/modules/documents/document-taxonomy.ts:220; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291). Social, Campaigns and page building are hidden (packages/shared/src/v1-modules.ts:756; packages/shared/src/v1-modules.ts:728; packages/shared/src/v1-modules.ts:378). Not held: sample mixes, a list of coming club nights, and which advert brought which gig beyond the source typed on a contact (apps/web/src/components/contacts/contact-form.tsx:503)",
+   "followUp": "Not drafted: Campaigns and Social return by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159)."
+  },
+  {
+   "duty": "L-22617",
+   "status": "missing",
+   "product": "listening to new releases is the DJ's own study and has no record.",
+   "followUp": "Not drafted: keeping up with the trade has no record of its own."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, payments and email (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "bookings",
+   "access": "write",
+   "why": "gigs, their notes and the calendar (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients with notes and custom fields (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "packages on the public page and the banner (apps/server/src/modules/site/site.controller.ts:226)"
+  },
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafted documents (apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "content",
+   "access": "write",
+   "why": "Asset Registry entries for equipment and music services (apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "DJ (self-employed owner)",
+   "module": "settings",
+   "access": "write",
+   "why": "Getting paid and the Business profile (apps/web/src/lib/nav-config.ts:284; apps/web/src/lib/nav-config.ts:282; apps/web/src/app/app/profile/page.tsx:74)"
+  },
+  {
+   "role": "Second DJ or assistant (member)",
+   "module": "bookings",
+   "access": "read",
+   "why": "sees own gigs and the notes; the Staff preset gives bookings write (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so read only is set per member (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Second DJ or assistant (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "prices and payments stay with the owner; the Staff preset gives read, so this too is set per member"
+  },
+  {
+   "role": "Second DJ or assistant (member)",
+   "module": "settings",
+   "access": "none",
+   "why": "Staff has no settings, team or AI access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). One person usually holds the owner role, which has every module; every partial and covered row can be done with it. The split for a second DJ is author judgement, not an O*NET or product fact.",
+ "approvals": [
+  {
+   "decision": "Accept the price and terms of a gig",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "the client accepts the quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "Play past the agreed finish at the overtime price",
+   "approverRole": "Client, on the night",
+   "moneyLimit": null,
+   "product": "none; it is added as an invoice line afterwards (packages/db/prisma/schema.prisma:3694)"
+  },
+  {
+   "decision": "Give back or keep a deposit when a gig is cancelled",
+   "approverRole": "DJ (owner)",
+   "moneyLimit": null,
+   "product": "a refund needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233); a deposit is marked forfeited only when the customer cancelled (apps/server/src/modules/bookings/bookings.service.ts:170)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking.",
+  "quote.",
+  "invoice."
+ ],
+ "ownedEventsNote": "The same three as the certified 27-2091.00, because one person does everything; ownership is author judgement. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953), quote.created (apps/server/src/modules/commerce/commerce.service.ts:3468) and invoice.created (apps/server/src/modules/commerce/commerce.service.ts:1214) are emitted.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence for DJs, or for playing recorded music in public, in Trinidad and Tobago."
+ },
+ "productGapsNote": "2 covered; 7 partial (3935, 20890, L-22609, L-22613, L-22612, L-22605, L-22606); 8 missing (3934, 3929, L-22607, L-22610, L-22622, L-22618, L-22614, L-22617). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The four anchored rows have the same status as in the certified 27-3011.00 (L181c1). The seven rows that 27-2091.00 (L029) rates (22609, 22613, 22608, 22611, 22612, 22605, 22606) have the same status as there. The other six are listed there as outside the product and carry no status; they are missing here because they are physical, performing or listening acts (LC-D64). Two facts differ from L029: documents can now be drafted at operations write, where it says the writes are hidden, and 20890 rests on the Asset Registry as in L181c1 and not on a business note as in L029, because the Business tab of the notes drawer saves to the page it was opened from (apps/web/src/components/keyflow/keyflow-notes-drawer.tsx:87). Two new follow-ups are drafted in followups-G063.json: FU-ATLAS-EVENING-BOOKING-TIMES and FU-ATLAS-NOTES-DRAWER-TABS. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:55:14Z",
+  "note": "time this file was built; one product survey served both G063 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
