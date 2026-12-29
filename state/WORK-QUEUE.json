@@ -29,8 +29,8 @@
   "doneBatches": 72,
   "byStatusRole": {
    "READY": {
-    "RECORD": 1,
-    "REVIEW": 10,
+    "RECORD": 2,
+    "REVIEW": 9,
     "AUTHOR": 346
    },
    "OWNER_BLOCKED": {
@@ -41,6 +41,37 @@
   "globalsNotOnBranch": 0
  },
  "units": [
+  {
+   "id": "G001-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G001",
+   "ids": [
+    "PW-DISC-a85191a9620a015f",
+    "PW-DISC-a3812d9ec69a1aa4"
+   ],
+   "titles": [
+    "Residential care manager",
+    "Pharmacy counter assistant"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G001-LEAN-REVIEW-R2"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    0,
+    "G001-LEAN-RECORD"
+   ],
+   "queuePosition": 1
+  },
   {
    "id": "G068-LEAN-RECORD",
    "class": "lean-global",
@@ -69,38 +100,6 @@
     1,
     67,
     "G068-LEAN-RECORD"
-   ],
-   "queuePosition": 1
-  },
-  {
-   "id": "G001-LEAN-REVIEW-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G001",
-   "ids": [
-    "PW-DISC-a85191a9620a015f",
-    "PW-DISC-a3812d9ec69a1aa4"
-   ],
-   "titles": [
-    "Residential care manager",
-    "Pharmacy counter assistant"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G001-LEAN-REPAIR-R2"
-   ],
-   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
-   "eligibility": {
-    "requiredSession": "w1-s1/review-G001",
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    0,
-    "G001-LEAN-REVIEW-R2"
    ],
    "queuePosition": 2
   },

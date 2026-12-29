@@ -12708,8 +12708,8 @@
    "wipCap": 16,
    "openBatches": 11,
    "next": [
+    "G001-LEAN-RECORD",
     "G068-LEAN-RECORD",
-    "G001-LEAN-REVIEW-R2",
     "G022-LEAN-REVIEW-R2",
     "G032-LEAN-REVIEW-R1",
     "G038-LEAN-REVIEW-R1"
