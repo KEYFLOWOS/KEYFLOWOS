@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG135-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG135",
+ "record": {
+  "file": "scope/ingest/IG135.json",
+  "sha256": "985f0470439b2b56db1ed29fc3a461ccc20413a7e4f469744d7774ae032b3445",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-83f48f27389ae280",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Flight instructor -> 25-1194.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under 25-1194.00 and 25-3021.00; vocational licence training fits 25-1194.00 better. None of its 20 tasks names flying, so the duties of its own are real and an alias would be wrong. Checked line by line: 2 of 2 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-8bff0998294231ad",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Customs and excise supervisor -> 33-3051.04 (related, NEEDS_DOSSIER). Agree. None of the 11 tasks of 33-3051.04 names supervising officers, and they are the nearest customs enforcement tasks, so related and NEEDS_DOSSIER are right (a supervisor title on a non-supervisor code, LEVEL_DOWN in LC-D69). Rejecting 33-3021.00 is honest. Checked line by line: 0 of 0 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
