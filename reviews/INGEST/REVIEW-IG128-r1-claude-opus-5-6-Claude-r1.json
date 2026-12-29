@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG128-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG128",
+ "record": {
+  "file": "scope/ingest/IG128.json",
+  "sha256": "df5ab943d103b8aacaad4c3ba13ab9f34bf11ca412b0d475eddf47bc1565b09b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3f809d79de783f30",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "University lecturer -> 25-1011.00 (broader, NEEDS_DOSSIER). Agree. 'Lecturer' is listed under almost every postsecondary subject code, so no single subject code contains the label; broader and NEEDS_DOSSIER follow, as for Adjunct lecturer in LC-D69. Draft 25-1199.00 is residual without tasks; its rejection is honest. Checked line by line: 3 of 3 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-48271388865ea681",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Surgeon -> 29-1242.00 (broader, NEEDS_DOSSIER). Agree. The bare title is listed under four specialty codes, so any one of them is narrower than the label; broader and NEEDS_DOSSIER follow. Draft 29-1249.00 does not list the bare title and has no tasks; its rejection is honest. Checked line by line: 4 of 4 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
