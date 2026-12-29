@@ -1,0 +1,503 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G018r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G018",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-5317df9c3b7c9e85",
+ "title": "Data centre facilities engineer",
+ "globalLabel": {
+  "id": "PW-DISC-5317df9c3b7c9e85",
+  "title": "Data centre facilities engineer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1027 (canonicalCandidate 11-3013.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-3013.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 67.4,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1130"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 11-3013.00 (L056c1) and, for the label-specific duties, 51-8021.00 (L456), 47-2111.00 (L206c1), 49-9021.00 (L075c3) and 17-2141.00 (L284). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:12. The 11 tasks of 11-3013.00 are task_statements.csv:219-229. No O*NET title is data center facilities engineer, data center engineer or critical facilities engineer. Nearest titles: \"Facilities Engineer\" (11-3013.00, job_titles.csv:384); \"Facilities Engineer\" (17-2051.00, job_titles.csv:6064); \"Facilities Engineer\" (17-2112.00, job_titles.csv:6454); \"Data Center Manager\" (11-3021.00, job_titles.csv:456); \"Data Center Technician\" (15-1299.00, job_titles.csv:5217); \"Data Center Operator\" (15-1299.00, job_titles.csv:5216).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page was tried for each dossier (en.wikipedia.org, Data center; nationalcareers.service.gov.uk, IT service manager); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "Rated for an engineer, often on shifts, who keeps the power and cooling of a small data centre in Trinidad and Tobago running: mains supply, UPS and batteries, generators and fuel, switchgear, chillers and computer-room cooling, and the controls that watch them. The engineer works on or beside this equipment and does not manage the building, its leases, its budget or its staff, which stay with a facilities manager. The servers and networks belong to other people. KEYFLOW is the operator's office system; it is not connected to the plant or its alarms. A contractor who looks after a client's data centre would have the same duties, with the client as a contact. This frame is author judgement (UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "21276",
+   "duty": "Monitor the facility to ensure that it remains safe, secure, and well-maintained.",
+   "taskType": "Core",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:219",
+    "task_ratings.csv:1602"
+   ],
+   "anchor": "11-3013.00"
+  },
+  {
+   "id": "21278",
+   "duty": "Oversee the maintenance and repair of machinery, equipment, and electrical and mechanical systems.",
+   "taskType": "Core",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:220",
+    "task_ratings.csv:1611"
+   ],
+   "anchor": "11-3013.00"
+  },
+  {
+   "id": "21281",
+   "duty": "Prepare and review operational reports and schedules to ensure accuracy and efficiency.",
+   "taskType": "Core",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:226",
+    "task_ratings.csv:1665"
+   ],
+   "anchor": "11-3013.00"
+  },
+  {
+   "id": "21272",
+   "duty": "Acquire, distribute and store supplies.",
+   "taskType": "Core",
+   "importance": 3.47,
+   "rows": [
+    "task_statements.csv:227",
+    "task_ratings.csv:1674"
+   ],
+   "anchor": "11-3013.00"
+  },
+  {
+   "id": "L-10474",
+   "duty": "Monitor and inspect equipment, computer terminals, switches, valves, gauges, alarms, safety devices, and meters to detect leaks or malfunctions and to ensure that equipment is operating efficiently and safely.",
+   "taskType": "Core",
+   "importance": 4.17,
+   "rows": [
+    "task_statements.csv:17130",
+    "task_ratings.csv:150678"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10474, statement copied exactly (task_statements.csv:17130; importance and type are that occupation's). For this title: reading the building management system, the alarms and the panels of the uninterruptible power supplies (UPS), generators, switchgear and chillers on each round; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-10475",
+   "duty": "Analyze problems and take appropriate action to ensure continuous and reliable operation of equipment and systems.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:17126",
+    "task_ratings.csv:150642"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10475, statement copied exactly (task_statements.csv:17126; importance and type are that occupation's). For this title: keeping power and cooling to the computer rooms without a break, including the first response when the mains or a chiller fails. The O*NET task is about boiler and engine plant; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-10478",
+   "duty": "Switch from automatic to manual controls and isolate equipment mechanically and electrically to allow for safe inspection and repair work.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:17131",
+    "task_ratings.csv:150687"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10478, statement copied exactly (task_statements.csv:17131; importance and type are that occupation's). For this title: changing over to a bypass or a standby unit and isolating equipment so that it can be worked on while the computers stay on; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-10476",
+   "duty": "Maintain daily logs of operation, maintenance, and safety activities, including test results, instrument readings, and details of equipment malfunctions and maintenance work.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:17128",
+    "task_ratings.csv:150660"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10476, statement copied exactly (task_statements.csv:17128; importance and type are that occupation's). For this title: the shift log of readings, alarms, tests and work done; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-10483",
+   "duty": "Develop operation, safety, and maintenance procedures or assist in their development.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:17135",
+    "task_ratings.csv:150723"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8021.00 Stationary Engineers and Boiler Operators, task 10483, statement copied exactly (task_statements.csv:17135; importance and type are that occupation's). For this title: writing the step-by-step methods for planned work and the emergency steps for a power or cooling failure; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-2878",
+   "duty": "Test electrical systems or continuity of circuits in electrical wiring, equipment, or fixtures, using testing devices, such as ohmmeters, voltmeters, or oscilloscopes, to ensure compatibility and safety of system.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:13979",
+    "task_ratings.csv:122562"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2111.00 Electricians, task 2878, statement copied exactly (task_statements.csv:13979; importance and type are that occupation's). For this title: testing power supplies, batteries and distribution boards. The task does not name them; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-23580",
+   "duty": "Repair or service heating, ventilating, and air conditioning (HVAC) systems to improve efficiency, such as by changing filters, cleaning ducts, and refilling non-toxic refrigerants.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:15376",
+    "task_ratings.csv:134973"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-9021.00 Heating, Air Conditioning, and Refrigeration Mechanics and Installers, task 23580, statement copied exactly (task_statements.csv:15376; importance and type are that occupation's). For this title: keeping the computer-room cooling in good order. Another task of the same code, task_statements.csv:15395, names computer rooms as spaces that need cool, dry air; applying it to a data centre is author judgement."
+  },
+  {
+   "id": "L-20734",
+   "duty": "Investigate equipment failures or difficulties to diagnose faulty operation and recommend remedial actions.",
+   "taskType": "Core",
+   "importance": 3.76,
+   "rows": [
+    "task_statements.csv:3510",
+    "task_ratings.csv:30285"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2141.00 Mechanical Engineers, task 20734, statement copied exactly (task_statements.csv:3510; importance and type are that occupation's). For this title: finding why a unit failed or tripped and recommending what to change; applying it to a data centre is author judgement."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 4 of the 11 tasks of 11-3013.00, those an engineer at the equipment really does. Left out as the manager's work: 21280 (budgets), 21279 (planning and space), 21282 (department goals), 21273 (classes for staff), 21275 (leasing) and 21274 (disposing of property). 21277 (overseeing construction and renovation) is left out because this engineer supports such projects and does not run them (author judgement). Label-specific: eight tasks from four O*NET codes, chosen because the anchor oversees maintenance and none of its tasks names running, isolating, testing or repairing the equipment. No O*NET task was found that names a UPS, a data centre or a generator changeover; the reading of each task is in its source note.",
+ "tools": [
+  {
+   "category": "Industrial control software",
+   "example": "Supervisory control and data acquisition SCADA software",
+   "row": "software_skills.csv:799"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Building management system software",
+   "row": "software_skills.csv:30709"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system CMMS",
+   "row": "software_skills.csv:30710"
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "IBM Maximo Asset Management",
+   "row": "software_skills.csv:770"
+  },
+  {
+   "category": "Computer aided design CAD software",
+   "example": "Autodesk AutoCAD",
+   "row": "software_skills.csv:758"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Failure mode and effects analysis FMEA software",
+   "row": "software_skills.csv:13875"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:778"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:781"
+  }
+ ],
+ "toolsNote": "Rows of 11-3013.00, 51-8021.00 and 17-2141.00, chosen by author judgement for the work: control and alarm systems, maintenance records, drawings and failure analysis. Category names are as O*NET files them. All are used outside KEYFLOW. Test meters, thermal cameras and locks are also used; they are not cited to O*NET here (author judgement).",
+ "records": [
+  {
+   "name": "Shift log",
+   "fields": [
+    "date, shift and engineer",
+    "readings per unit (load, voltage, temperature, fuel level)",
+    "alarms and what was done",
+    "tests and work done",
+    "units on bypass or out of service",
+    "passed to the next shift"
+   ],
+   "basis": "tasks 10476, 10474; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327) or booking notes (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/lib/client/crm-custom-fields-bookings.ts:344)"
+  },
+  {
+   "name": "Critical equipment register",
+   "fields": [
+    "unit (UPS, generator, switchgear, chiller, cooling unit)",
+    "make, model and serial number",
+    "room and what it feeds",
+    "which unit backs it up",
+    "warranty and service contract",
+    "last and next service"
+   ],
+   "basis": "tasks 21278, 20734; product: Asset Registry entry with name, provider, identifier, owner and expiry only (packages/db/prisma/schema.prisma:852)"
+  },
+  {
+   "name": "Planned work approval",
+   "fields": [
+    "work and the unit",
+    "date and time window",
+    "risk to the computers and the way back",
+    "step-by-step method",
+    "isolations and who holds each lock",
+    "approved by",
+    "result and unit returned to service"
+   ],
+   "basis": "tasks 10478, 10483, 21278; product: a general approval request (apps/web/src/app/app/approvals/page.tsx:410) names no unit or window"
+  },
+  {
+   "name": "Incident report",
+   "fields": [
+    "start and end",
+    "what failed and what was affected",
+    "time on battery or generator",
+    "action taken",
+    "cause",
+    "change recommended and owner"
+   ],
+   "basis": "tasks 10475, 20734; product: a generated document only (apps/server/src/modules/documents/document-taxonomy.ts:282)"
+  },
+  {
+   "name": "Spares and fuel stock",
+   "fields": [
+    "item",
+    "unit it fits",
+    "quantity and place",
+    "reorder level",
+    "last delivery",
+    "used on (unit and date)"
+   ],
+   "basis": "task 21272; product: stock and reorder level (packages/db/prisma/schema.prisma:5900; packages/db/prisma/schema.prisma:5902)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Take over the shift: read the log, the alarms still open and the work planned",
+   "duty": "L-10476"
+  },
+  {
+   "step": "Walk the round and read the UPS, generators, switchgear and cooling",
+   "duty": "L-10474",
+   "decision": {
+    "question": "Is every reading within its limits?",
+    "branches": [
+     "yes: log the readings",
+     "no, but the backup is holding: raise the fault and plan the repair",
+     "no, and power or cooling is at risk: respond at once and call for help"
+    ]
+   }
+  },
+  {
+   "step": "Respond to a fault: bring in the standby unit and make sure the computer rooms are safe",
+   "duty": "L-10475"
+  },
+  {
+   "step": "Prepare planned work: the method, the time window and the approval",
+   "duty": "L-10483",
+   "decision": {
+    "question": "Can the unit be taken out while its backup carries the load?",
+    "branches": [
+     "yes: get approval and set the window",
+     "no: postpone it until the backup is ready",
+     "urgent and no backup: the manager decides, with the customers told"
+    ]
+   }
+  },
+  {
+   "step": "Change over, isolate the unit and lock it off",
+   "duty": "L-10478"
+  },
+  {
+   "step": "Service or repair the unit, or oversee the contractor who does",
+   "duty": "21278"
+  },
+  {
+   "step": "Test it, return it to service and check the readings",
+   "duty": "L-2878"
+  },
+  {
+   "step": "Write up the work and the spares used, and find the cause if it failed",
+   "duty": "L-20734"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may do electrical work, what inspections electrical, generator, fuel storage or refrigeration equipment needs, any limits on generator noise or emissions, and the rules on shift work and lone working were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "21276",
+   "status": "partial",
+   "product": "the schedule of rounds only; the monitoring itself is missing. A round or inspection can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327) under Schedule (apps/web/src/lib/nav-config.ts:229), with up to 5,000 characters of Notes (apps/web/src/app/app/calendar/create-event-dialog.tsx:167; apps/server/src/modules/calendar/dto/calendar.dto.ts:28), marked done afterwards (apps/server/src/modules/calendar/calendar.controller.ts:465; apps/web/src/lib/client/calendar-presence.ts:345). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and colleagues then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:46); the calendar screens later change only its status or times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a correction is a new event. Each round is entered on its own, since an event has no repeat field (packages/db/prisma/schema.prisma:3049). Not held: a checklist with a result for each point, a photo, the alarm or the action raised. Evidence and Automations are deferred by the v1 gate (packages/shared/src/v1-modules.ts:588; packages/shared/src/v1-modules.ts:820)",
+   "followUp": "L003 drafts FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-INCIDENT; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo) and S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo). Referenced."
+  },
+  {
+   "duty": "21278",
+   "status": "partial",
+   "product": "the list of equipment and the maintenance visits; overseeing the work is missing. A unit can be an Equipment entry in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome-tab.tsx:387), with a name, provider, identifier, owner and expiry date (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:111), at content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19; apps/server/src/modules/business-assets/business-assets.controller.ts:37; apps/web/src/lib/api/business-assets.ts:74); a service contract can be a Contract entry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:39). A contractor's visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/lib/client/crm-custom-fields-bookings.ts:239) that names one staff member (packages/db/prisma/schema.prisma:3904) and one contact, the contractor (packages/db/prisma/schema.prisma:3900), marked Completed afterwards (apps/server/src/modules/bookings/bookings.controller.ts:140; apps/web/src/lib/client/social-playbooks-schedule.ts:567). Not held: the unit a visit was for, its service interval, hours run, next due date and repair history. Settings > Compliance (apps/web/src/lib/nav-config.ts:292) has a form for a unit with serial number, site, warranty and next maintenance date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:125; apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx:127), but only the business owner can save it (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431), so it is not counted for this engineer",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER (the job) and the research draft FU-ATLAS-MAINTENANCE-PLAN (planned work); L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L056 amendment (building systems); planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "21281",
+   "status": "partial",
+   "product": "the written report and the dates of planned work. A monthly report can be drafted from typed figures with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft from the context typed in (apps/server/src/modules/documents/documents.service.ts:237; apps/web/src/app/app/profile/components/documents-tab.tsx:294); a section can be edited by hand (apps/server/src/modules/documents/documents.controller.ts:102; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document marked Approved (apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296; apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389); planned work can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327) under Schedule (apps/web/src/lib/nav-config.ts:229), with up to 5,000 characters of Notes (apps/web/src/app/app/calendar/create-event-dialog.tsx:167; apps/server/src/modules/calendar/dto/calendar.dto.ts:28). Not held: the figures. Uptime, energy used, alarms and overdue maintenance are not recorded, so nothing fills the report or checks it",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment (availability and capacity readings per system); L055 draft FU-ATLAS-METER-READINGS (energy and fuel). Referenced."
+  },
+  {
+   "duty": "21272",
+   "status": "partial",
+   "product": "the store of spares. Filters, belts, fuses and batteries can be products with stock and a reorder level (packages/db/prisma/schema.prisma:5902) on Inventory (apps/web/src/lib/nav-config.ts:223), adjusted at storefront write with a reason (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:645). Not held: a reason for parts used on a job (a manual adjustment needs a note, apps/server/src/modules/marketplace/marketplace.controller.ts:630), and which unit took the part. Stock is counted in whole units (packages/db/prisma/schema.prisma:5900), so fuel or coolant cannot be kept to a part of a litre. Purchase orders wait on Procurement, deferred by the v1 gate (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-CONSUMPTION with its L042 amendment (items the business uses itself); Procurement returns by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "L-10474",
+   "status": "missing",
+   "product": "watching and inspecting live plant is done in the plant rooms and on the building management system, outside KEYFLOW, and the task names no record. A search of the Prisma schema for chiller, switchgear, uninterruptible, genset and standby generator finds nothing. The log is rated under L-10476",
+   "followUp": "Readings per system: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment; referenced. The monitoring: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-10475",
+   "status": "missing",
+   "product": "working out a power or cooling problem and acting on it is judgement and hands-on work, and names no record. What was done is rated under L-10476",
+   "followUp": "The event from alarm to close: L003 draft FU-ATLAS-INCIDENT and planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo); referenced. The act: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-10478",
+   "status": "missing",
+   "product": "switching and isolating equipment is a physical, safety-critical act done at the equipment, and names no record. A search of the web app and the Prisma schema for permit to work and lockout tagout finds nothing",
+   "followUp": "Isolations per job, with who applied and removed each lock: L097 draft FU-ATLAS-PERMIT-TO-WORK, point (2); referenced. The act: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-10476",
+   "status": "partial",
+   "product": "the log, in part and as free text. Readings, alarms, tests and work done can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327) under Schedule (apps/web/src/lib/nav-config.ts:229), with up to 5,000 characters of Notes (apps/web/src/app/app/calendar/create-event-dialog.tsx:167; apps/server/src/modules/calendar/dto/calendar.dto.ts:28). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and colleagues then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:46); the calendar screens later change only its status or times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a correction is a new event. Work done on a contractor's visit can be typed into the booking's notes (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/lib/client/crm-custom-fields-bookings.ts:344; packages/db/prisma/schema.prisma:3917). The Staff role allows both (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Not held: readings as numbers per unit and time, limits that flag a bad reading, a fault linked to its unit, and a handover to the next shift",
+   "followUp": "L055 draft FU-ATLAS-METER-READINGS; the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (1) (event log per system); the research draft FU-ATLAS-WORK-ORDER, L080 amendment (history per unit). Referenced. No draft that this session saw named covers a shift handover (text search of the ledgers and drafts for SHIFT-HANDOVER)."
+  },
+  {
+   "duty": "L-10483",
+   "status": "missing",
+   "product": "working out a safe method is planning and judgement, and the task names no document, so the row follows the certified 51-8021.00. Around it only: once the method is decided it can be typed up as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft from the context typed in (apps/server/src/modules/documents/documents.service.ts:237; apps/web/src/app/app/profile/components/documents-tab.tsx:294); a section can be edited by hand (apps/server/src/modules/documents/documents.controller.ts:102; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document marked Approved (apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296; apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The SOPs page is deferred by the v1 gate (packages/shared/src/v1-modules.ts:552)",
+   "followUp": "Procedures with owner, review date and staff acknowledgement: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo); referenced. The method itself: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-2878",
+   "status": "missing",
+   "product": "testing electrical systems with instruments is hands-on work, and the task names no record. A test result can be typed into the log, rated under L-10476",
+   "followUp": "Periodic tests with their results and next due date: the research draft FU-ATLAS-MAINTENANCE-PLAN, L071 amendment; referenced. The testing: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-23580",
+   "status": "missing",
+   "product": "repairing and servicing cooling equipment is hands-on work, and names no record. The visit and the work done are rated under 21278 and L-10476",
+   "followUp": "Refrigerant added per unit and leak tests: the research draft FU-ATLAS-REFRIGERANT-LOG; the research draft FU-ATLAS-MAINTENANCE-PLAN. Referenced. The servicing: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-20734",
+   "status": "missing",
+   "product": "investigating a failure and recommending a remedy is diagnosis and judgement, and the task names no written report. Around it only: findings can be typed into the Incident Report Template (apps/server/src/modules/documents/document-taxonomy.ts:282) in the document generator, which is described as for workplace incidents, injuries or property damage",
+   "followUp": "Failure, cause and corrective action: planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo); the research draft FU-ATLAS-WORK-ORDER. Referenced. The investigation: not drafted (rating rule)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "bookings",
+   "access": "write",
+   "why": "rounds, the log and maintenance visits (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327; apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/lib/client/crm-custom-fields-bookings.ts:239); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "crm",
+   "access": "read",
+   "why": "finding the contractor; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "content",
+   "access": "write",
+   "why": "Asset Registry entries (apps/server/src/modules/business-assets/business-assets.controller.ts:19); more than the Staff role's read, so the owner grants it in Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "settings",
+   "access": "read",
+   "why": "opening Business profile, which holds the Asset Registry and Outputs (apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282); the Staff role gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "operations",
+   "access": "write",
+   "why": "reports and procedures (apps/server/src/modules/documents/documents.controller.ts:21); it also lets the engineer decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/api/approvals.ts:82; apps/web/src/app/app/approvals/[id]/page.tsx:127), so the owner may prefer to leave documents to the manager (author judgement)"
+  },
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "storefront",
+   "access": "write",
+   "why": "adjusting spares (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176); the Staff role gives read"
+  },
+  {
+   "role": "Data centre facilities engineer (employee, shifts)",
+   "module": "revenue",
+   "access": "none",
+   "why": "sales are not needed for this work; the Staff role gives read, which the owner can lower (author judgement)"
+  },
+  {
+   "role": "Facilities or operations manager",
+   "module": "operations",
+   "access": "write",
+   "why": "approving planned work and reports (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/api/approvals.ts:82; apps/web/src/app/app/approvals/[id]/page.tsx:127; apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296)"
+  },
+  {
+   "role": "Facilities or operations manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "contractor and fuel bills, which this engineer does not enter (author judgement)"
+  },
+  {
+   "role": "Business owner",
+   "module": "settings",
+   "access": "write",
+   "why": "product level admin, written as write because this schema has no admin; the equipment form on Settings > Compliance saves for the owner only (apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:431)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). No invite preset fits: Staff lacks content, storefront and operations write and any settings access; narrower presets are WORK-LEDGER FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874). Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Take a power or cooling unit out of service for planned work",
+   "approverRole": "Facilities or operations manager",
+   "moneyLimit": null,
+   "product": "a General request on Approvals (apps/web/src/lib/nav-config.ts:339; apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:49; apps/web/src/lib/api/approvals.ts:71), decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/api/approvals.ts:82; apps/web/src/app/app/approvals/[id]/page.tsx:127). It names no unit or time window, and nothing waits for it"
+  },
+  {
+   "decision": "Accept a repair or parts cost",
+   "approverRole": "Facilities or operations manager, or the owner",
+   "moneyLimit": null,
+   "product": "a Purchase Order or Expense request on the same page (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:412); it does not hold the bill"
+  },
+  {
+   "decision": "Return a unit to service after a failure",
+   "approverRole": "Facilities or operations manager",
+   "moneyLimit": null,
+   "product": "no record; the engineer can note it in the log (L-10476)"
+  }
+ ],
+ "approvalsNote": "No source sets a money limit. An approval can be completed by KEY or a threshold instead of the named person: WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (docs/reconstruction/WORK-LEDGER.json:7949). Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. A search of apps/server/src for an emitted event starting with maintenance., facility. or incident. finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing of engineers or electricians, or on certification for refrigerants, high voltage or generators, in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (21276, 21278, 21281, 21272, L-10476); 7 missing (L-10474, L-10475, L-10478, L-10483, L-2878, L-23580, L-20734). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps its own record or schedule; physical, monitoring, advising, supervising and judging acts are missing. All 12 rows have the same status as the certified dossier they come from; the four anchored rows are partial, as in 11-3013.00. What the partial rests on differs: 21281 rests on the written report and the planned dates, not on the profit and loss, which this engineer does not open; 21272 is spares for the plant, not supplies for a building. 21276 and L-10474 are close but rated apart: 21276 counts the schedule of rounds, as the anchor does, and L-10474 is the act of reading the equipment. New on main since the anchor was certified: the owner-only equipment form on Settings > Compliance, named in 21278 and not counted. No new follow-up is drafted. No follow-up draft file was opened in this session: each FU-ATLAS-* draft is named as the certified dossiers name it.",
+ "timing": {
+  "builtUtc": "2026-12-29T05:04:00Z",
+  "note": "time this file was built; one product survey served both G018 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -1,0 +1,527 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G018r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G018",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-46d7600bd78ff9a0",
+ "title": "IT service desk manager",
+ "globalLabel": {
+  "id": "PW-DISC-46d7600bd78ff9a0",
+  "title": "IT service desk manager",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:503 (canonicalCandidate 11-3021.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "11-3021.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 67.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1073"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 11-3021.00 (L057c2) and, for the label-specific duties, 15-1231.00 (L427r2), 15-1232.00 (L196c2) and 43-1011.00 (L012c2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:14. The 17 tasks of 11-3021.00 are task_statements.csv:258-274. No O*NET title is service desk manager or help desk manager. Nearest titles: \"Desktop Support Manager\" (15-1232.00, job_titles.csv:4571); \"Help Desk Coordinator\" (15-1232.00, job_titles.csv:4578); \"Service Desk Analyst\" (15-1232.00, job_titles.csv:4613); \"Network Support Manager\" (15-1244.00, job_titles.csv:4844); \"Support Manager\" (43-1011.00, job_titles.csv:23521); \"Product Support Manager\" (11-3021.00, job_titles.csv:488). The first of them is filed with the support specialists and not with the managers.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "One public page was tried for each dossier (en.wikipedia.org, Data center; nationalcareers.service.gov.uk, IT service manager); the network settings did not allow either, so no web page is a source."
+ },
+ "scopeStatement": "LEVEL NOT SETTLED BY A SOURCE. The queue places this title under 11-3021.00 (Computer and Information Systems Managers). This dossier reads it as the first-line manager of a team of support technicians at a small IT support company in Trinidad and Tobago that serves the staff of client businesses: this person runs the desk's queue, shifts, escalations, guides and reports, still takes hard calls, and answers to the owner or an IT manager. The other reading is an IT systems manager who also runs the desk. That would add from the same code 971 (security, data control and disaster recovery), 976 (goals and policies), 974 (budget), 981 (buying equipment), 973, 967 and 978 (needs, recommendations and projects), would give this person expenses write and Team access, and would make 966 a duty about backup and security as well. A third possibility is that the title belongs under a different code: O*NET files \"Desktop Support Manager\" under 15-1232.00, and the supervising duties here come from 43-1011.00. The placement is for the owner of the title queue to decide; nothing here decides it. An in-house desk would have the same duties, with colleagues in place of clients. This frame is author judgement (UNVERIFIED).",
+ "coreDuties": [
+  {
+   "id": "968",
+   "duty": "Direct daily operations of department, analyzing workflow, establishing priorities, developing standards and setting deadlines.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:258",
+    "task_ratings.csv:1953"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "969",
+   "duty": "Assign and review the work of systems analysts, programmers, and other computer-related workers.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:261",
+    "task_ratings.csv:1980"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "975",
+   "duty": "Meet with department heads, managers, supervisors, vendors, and others, to solicit cooperation and resolve problems.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:259",
+    "task_ratings.csv:1962"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "977",
+   "duty": "Recruit, hire, train and supervise staff, or participate in staffing decisions.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:264",
+    "task_ratings.csv:2007"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "980",
+   "duty": "Prepare and review operational reports or project progress reports.",
+   "taskType": "Core",
+   "importance": 3.63,
+   "rows": [
+    "task_statements.csv:270",
+    "task_ratings.csv:2061"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "15198",
+   "duty": "Provide users with technical support for computer problems.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:262",
+    "task_ratings.csv:1989"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "966",
+   "duty": "Manage backup, security and user help systems.",
+   "taskType": "Supplemental",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:274",
+    "task_ratings.csv:2097"
+   ],
+   "anchor": "11-3021.00"
+  },
+  {
+   "id": "L-19007",
+   "duty": "Document help desk requests and resolutions.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2290",
+    "task_ratings.csv:19368"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19007, statement copied exactly (task_statements.csv:2290; importance and type are that occupation's). For this title: the ticket record behind everything the desk reports."
+  },
+  {
+   "id": "L-19005",
+   "duty": "Create or revise user instructions, procedures, or manuals.",
+   "taskType": "Core",
+   "importance": 3.29,
+   "rows": [
+    "task_statements.csv:2292",
+    "task_ratings.csv:19386"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19005, statement copied exactly (task_statements.csv:2292; importance and type are that occupation's). For this title: the guides, answers and knowledge articles that technicians and users work from."
+  },
+  {
+   "id": "L-1291",
+   "duty": "Refer major hardware or software problems or defective products to vendors or technicians for service.",
+   "taskType": "Core",
+   "importance": 3.4,
+   "rows": [
+    "task_statements.csv:2302",
+    "task_ratings.csv:19476"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1232.00 Computer User Support Specialists, task 1291, statement copied exactly (task_statements.csv:2302; importance and type are that occupation's). For this title: sending a fault on to the vendor, the carrier or a repair firm, and chasing it."
+  },
+  {
+   "id": "L-9705",
+   "duty": "Provide employees with guidance in handling difficult or complex problems or in resolving escalated complaints or disputes.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:12432",
+    "task_ratings.csv:108756"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-1011.00 First-Line Supervisors of Office and Administrative Support Workers, task 9705, statement copied exactly (task_statements.csv:12432; importance and type are that occupation's). For this title: taking the calls and complaints that a technician could not settle. That code covers office staff; applying it to a service desk is author judgement."
+  },
+  {
+   "id": "L-9713",
+   "duty": "Prepare and issue work schedules, deadlines, and duty assignments for office or administrative staff.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:12435",
+    "task_ratings.csv:108783"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-1011.00 First-Line Supervisors of Office and Administrative Support Workers, task 9713, statement copied exactly (task_statements.csv:12435; importance and type are that occupation's). For this title: the shift list, so that the desk is staffed at the hours promised. The task names office or administrative staff; applying it to technicians is author judgement."
+  },
+  {
+   "id": "L-9709",
+   "duty": "Evaluate employees' job performance and conformance to regulations and recommend appropriate personnel action.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:12438",
+    "task_ratings.csv:108810"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-1011.00 First-Line Supervisors of Office and Administrative Support Workers, task 9709, statement copied exactly (task_statements.csv:12438; importance and type are that occupation's). For this title: judging how each technician handles calls and tickets; applying this office task to technicians is author judgement."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 7 of the 17 tasks of 11-3021.00 that a first-line manager of a service desk really does. Left out under the reading in scopeStatement: 971, 976, 974, 981, 973, 967 and 978 (IT manager's work), 972 and 979 (approving systems and judging proposals, not desk work), and 970 (keeping up with technology, common to all IT work). In 969 the workers are support technicians, not analysts or programmers; this is author judgement. Label-specific: six tasks from three O*NET codes, because no task of the anchor names tickets, user guides, escalation or shifts. 9719 (procedures and standards) of 43-1011.00 was left out because 968 already covers setting standards.",
+ "tools": [
+  {
+   "category": "Helpdesk or call center software",
+   "example": "Help desk software",
+   "row": "software_skills.csv:882"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "ServiceNow",
+   "row": "software_skills.csv:6942"
+  },
+  {
+   "category": "Helpdesk or call center software",
+   "example": "BMC Software Remedy IT Service Management Suite",
+   "row": "software_skills.csv:6838"
+  },
+  {
+   "category": "Content workflow software",
+   "example": "Atlassian JIRA",
+   "row": "software_skills.csv:854"
+  },
+  {
+   "category": "Desktop communications software",
+   "example": "Remote control software",
+   "row": "software_skills.csv:7174"
+  },
+  {
+   "category": "Internet directory services software",
+   "example": "Microsoft Active Directory",
+   "row": "software_skills.csv:7095"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:26746"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:917"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:925"
+  }
+ ],
+ "toolsNote": "Rows of 11-3021.00, 15-1231.00, 15-1232.00 and 43-1011.00, chosen by author judgement for the work: tickets, remote help, user accounts, shifts, reports and guides. Category names are as O*NET files them. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Support request (ticket)",
+   "fields": [
+    "number, date and time opened",
+    "client and user",
+    "device or service",
+    "problem and category",
+    "priority",
+    "technician and state",
+    "what was done",
+    "time answered, resolved and closed"
+   ],
+   "basis": "tasks 19007, 15198; product: contact task and note (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/lib/client/crm-contacts.ts:662; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650) or a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327), free text"
+  },
+  {
+   "name": "Desk rota",
+   "fields": [
+    "date and shift hours",
+    "technicians on shift and on call",
+    "leave and cover",
+    "changes"
+   ],
+   "basis": "task 9713; product: one booking for each shift (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/lib/client/crm-custom-fields-bookings.ts:239)"
+  },
+  {
+   "name": "Escalation",
+   "fields": [
+    "request",
+    "why it was escalated and by whom",
+    "passed to (manager, vendor, repair firm)",
+    "vendor case number",
+    "next update due",
+    "outcome"
+   ],
+   "basis": "tasks 9705, 1291; product: a General approval request (apps/web/src/app/app/approvals/page.tsx:410) or an email (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405)"
+  },
+  {
+   "name": "Support guide",
+   "fields": [
+    "title and problem it solves",
+    "steps",
+    "for users or technicians",
+    "owner",
+    "last reviewed"
+   ],
+   "basis": "task 19005; product: a generated document (packages/db/prisma/schema.prisma:7063)"
+  },
+  {
+   "name": "Desk performance report",
+   "fields": [
+    "period",
+    "requests opened, closed and waiting",
+    "time to answer and to resolve",
+    "missed targets and why",
+    "repeat faults",
+    "actions agreed"
+   ],
+   "basis": "tasks 980, 968; product: a generated document from typed figures (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Check the shift is covered and rearrange it if someone is out",
+   "duty": "L-9713"
+  },
+  {
+   "step": "Look over the waiting requests and set the order of work",
+   "duty": "968",
+   "decision": {
+    "question": "How many people does the problem stop from working?",
+    "branches": [
+     "a whole client or site: treat it as a major fault and tell the client",
+     "one user, work stopped: next in line",
+     "one user, can still work: normal queue"
+    ]
+   }
+  },
+  {
+   "step": "Give site visits and booked jobs to technicians",
+   "duty": "969"
+  },
+  {
+   "step": "Take the hard cases and complaints that a technician passes up",
+   "duty": "L-9705",
+   "decision": {
+    "question": "Can the desk solve it?",
+    "branches": [
+     "yes: guide the technician or take the case",
+     "no, it is a vendor or hardware fault: refer it",
+     "no, it needs money or a change to the service: ask the owner"
+    ]
+   }
+  },
+  {
+   "step": "Refer the fault to the vendor or repair firm and chase it",
+   "duty": "L-1291"
+  },
+  {
+   "step": "Check that requests are written up properly before they are closed",
+   "duty": "L-19007"
+  },
+  {
+   "step": "Turn repeat faults into a guide for users or technicians",
+   "duty": "L-19005"
+  },
+  {
+   "step": "Report on the desk and agree what to change",
+   "duty": "980"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: the rules on personal data seen during support, on recording calls and remote sessions, and on shift work, overtime and on-call pay were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "968",
+   "status": "partial",
+   "product": "the deadlines and the written standards only; directing the desk's day, analysing its workflow and setting priorities are missing. A deadline can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327) under Schedule (apps/web/src/lib/nav-config.ts:229), with up to 5,000 characters of Notes (apps/web/src/app/app/calendar/create-event-dialog.tsx:167; apps/server/src/modules/calendar/dto/calendar.dto.ts:28). A standard can be written as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft from the context typed in (apps/server/src/modules/documents/documents.service.ts:237; apps/web/src/app/app/profile/components/documents-tab.tsx:294); a section can be edited by hand (apps/server/src/modules/documents/documents.controller.ts:102; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document marked Approved (apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296; apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: a live queue with priority and time left on each request. Helpdesk and Projects are deferred by the v1 gate (packages/shared/src/v1-modules.ts:189; packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; ticket response and resolution times: planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo). Referenced."
+  },
+  {
+   "duty": "969",
+   "status": "partial",
+   "product": "giving a scheduled job to a named technician; reviewing the work is missing. A site visit or booked job can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/lib/client/crm-custom-fields-bookings.ts:239) that must name a staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:245; packages/db/prisma/schema.prisma:3904) and a contact, the client (apps/server/src/modules/bookings/bookings.controller.ts:214), with notes on the work (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/lib/client/crm-custom-fields-bookings.ts:344) and a Completed status (apps/server/src/modules/bookings/bookings.controller.ts:140; apps/web/src/lib/client/social-playbooks-schedule.ts:567). It takes a time slot, so it suits a visit and not a queue of tickets. Not held: a review, rework or sign-off, and the time spent; Time tracking and Performance are deferred by the v1 gate (packages/shared/src/v1-modules.ts:235; packages/shared/src/v1-modules.ts:535)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L004 draft FU-ATLAS-STAFF-FILE. Referenced."
+  },
+  {
+   "duty": "975",
+   "status": "missing",
+   "product": "meeting people to win cooperation and settle a problem is spoken work and judgement, so the row follows the anchor. Around it only: the meeting can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327), and a vendor can be a contact marked Supplier (packages/shared/src/contact-relationship.ts:6) with dated notes (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE with its L014 amendment (agenda and minutes); referenced. The act: not drafted (rating rule)."
+  },
+  {
+   "duty": "977",
+   "status": "partial",
+   "product": "adding the new technician only; interviewing, training and supervising are missing. A technician can be added as a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/lib/client/social-playbooks-schedule.ts:107), so that bookings can name them. A job description can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:241) with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291); it names no person. The sign-in invite needs team write (apps/server/src/modules/identity/identity.controller.ts:1337), which this manager is not given here; the owner sends it. Not held: applicants, training given and certificates. A panel on Settings > Team checks certificate dates typed in, starting from sample rows (apps/web/src/app/app/settings/team/components/credentials-commission-panel.tsx:21), and saves nothing, so it is not counted",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE, with its later amendments; planned MD-HR-RECRUIT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17425, todo) and MD-HR-REVIEWS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17485, todo). Referenced."
+  },
+  {
+   "duty": "980",
+   "status": "partial",
+   "product": "the written report only. A weekly or monthly desk report can be drafted from typed figures with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft from the context typed in (apps/server/src/modules/documents/documents.service.ts:237; apps/web/src/app/app/profile/components/documents-tab.tsx:294); a section can be edited by hand (apps/server/src/modules/documents/documents.controller.ts:102; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document marked Approved (apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296; apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: the figures. No reachable page counts requests opened and closed, time to answer or resolve, repeat faults or user ratings, so nothing fills the report or checks it",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments (request counts and time to resolve); L074 draft FU-ATLAS-SERVICE-LEVEL-REVIEW (named in atlas ledger A089). Referenced."
+  },
+  {
+   "duty": "15198",
+   "status": "missing",
+   "product": "helping a user with a computer problem is technical work done by phone, remote tool or visit, and the task names no record; the record is rated under L-19007. Helpdesk is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189), and its ticket holds a contact and an assignee (packages/db/prisma/schema.prisma:4639; packages/db/prisma/schema.prisma:4653). An event name starting with 'it.' would be routed to an IT support role (apps/server/src/modules/flow-signal/flow-router.service.ts:74), but a search of apps/server/src finds nothing that emits one",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. The support itself: not drafted (rating rule)."
+  },
+  {
+   "duty": "966",
+   "status": "missing",
+   "product": "for this title the duty is running the user help system, and KEYFLOW's own, Helpdesk, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189). Backup and security of clients' systems are other people's work, done in other tools. The anchor counted member invites and permissions; this manager is not given team access here, and those pages control access to KEYFLOW, not to the help system",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. Helpdesk returns by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "L-19007",
+   "status": "partial",
+   "product": "the record, in part and as free text. A request can be a task on the client's contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/lib/client/crm-contacts.ts:662; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64), completed when done (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:85), with the resolution as a dated note (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650); the Tasks page sends a title only, and a date can be set with Next Scheduled Interaction on the contact (apps/web/src/components/contacts/contact-detail-info.tsx:237). It can also be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:327) under Schedule (apps/web/src/lib/nav-config.ts:229), with up to 5,000 characters of Notes (apps/web/src/app/app/calendar/create-event-dialog.tsx:167; apps/server/src/modules/calendar/dto/calendar.dto.ts:28). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and colleagues then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:46); the calendar screens later change only its status or times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a correction is a new event. Not held: a ticket number, category, priority chosen by the desk, the technician working it, a state between open and done, and the times needed to measure a service level",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo). Referenced."
+  },
+  {
+   "duty": "L-19005",
+   "status": "partial",
+   "product": "the guide or answer sheet itself. It can be drafted as an FAQ Document (apps/server/src/modules/documents/document-taxonomy.ts:221) or a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft from the context typed in (apps/server/src/modules/documents/documents.service.ts:237; apps/web/src/app/app/profile/components/documents-tab.tsx:294); a section can be edited by hand (apps/server/src/modules/documents/documents.controller.ts:102; apps/web/src/app/app/documents/[instanceId]/page.tsx:260), and the document marked Approved (apps/server/src/modules/documents/documents.controller.ts:163; apps/web/src/app/app/documents/[instanceId]/page.tsx:296; apps/web/src/app/app/documents/[instanceId]/page.tsx:575) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: a searchable set of articles for users or technicians, a link from an article to the requests it answers, a review date per article and a record of who has read it",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION (versions); procedures with owner, review date and acknowledgement: planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Referenced."
+  },
+  {
+   "duty": "L-1291",
+   "status": "partial",
+   "product": "sending the problem on, in part. The vendor or repair firm can be a contact marked Supplier or Contractor (packages/shared/src/contact-relationship.ts:6; packages/shared/src/contact-relationship.ts:9), and the referral an email from the business's Gmail, written in the composer that opens from the contact's second email address (apps/web/src/components/contacts/contact-detail-info.tsx:314; apps/web/src/components/contacts/contact-form.tsx:688) and sent at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1590; apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405). The contact's main email button leads to the Inbox (apps/web/src/components/contacts/contact-detail-header.tsx:89), which the v1 gate hides (packages/shared/src/v1-modules.ts:201), so a second address has to be saved before the composer opens from there. Not held: the vendor's case number as a field, the device sent away and when it is due back, a chaser if nobody answers, and a link to the user's request",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments, L196 amendment; escalation steps: planned MD-AUTO-ESCALATION-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18186, todo). Referenced."
+  },
+  {
+   "duty": "L-9705",
+   "status": "partial",
+   "product": "the escalated case and its decision; guiding the technician is missing. A technician given operations write can raise a hard case as a General request that names this manager as approver (apps/web/src/app/app/approvals/page.tsx:410; apps/web/src/app/app/approvals/page.tsx:154; apps/server/src/modules/approvals/approval.controller.ts:49; apps/web/src/lib/api/approvals.ts:71; apps/server/src/modules/approvals/approval-request.service.ts:34) on Approvals (apps/web/src/lib/nav-config.ts:339), and the manager's decision is kept on it (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/api/approvals.ts:82; apps/web/src/app/app/approvals/[id]/page.tsx:127). The Staff role has operations read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so by default the manager raises it or the case comes by phone. Not held: a link to the client or the request, and a complaint with its outcome and date answered",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG with its L005 amendment; WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (docs/reconstruction/WORK-LEDGER.json:7949). Referenced."
+  },
+  {
+   "duty": "L-9713",
+   "status": "partial",
+   "product": "a shift only when it is entered as a booking. The manager can make a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/lib/client/crm-custom-fields-bookings.ts:239) for the hours of a shift that names the technician (packages/db/prisma/schema.prisma:3904); it also has to name a service and a contact (apps/web/src/app/app/bookings/components/booking-form.tsx:245; apps/server/src/modules/bookings/bookings.controller.ts:214), so an inside shift needs the business itself as a stand-in contact. Not held: a rota for the week on one page, cover for each hour the desk is open, swaps, leave, an on-call list, and issuing the rota to staff",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "L-9709",
+   "status": "missing",
+   "product": "evaluating a technician is judgement, and no reachable page holds an evaluation: a staff member has a name, weekly hours, an hourly rate and skills (packages/db/prisma/schema.prisma:3792). Performance is deferred by the v1 gate (packages/shared/src/v1-modules.ts:535)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; planned MD-HR-REVIEWS-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17485, todo). Referenced. The judging: not drafted (rating rule)."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "bookings",
+   "access": "write",
+   "why": "shifts, visits and the staff list (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/lib/client/crm-custom-fields-bookings.ts:239; apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/lib/client/social-playbooks-schedule.ts:107)"
+  },
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients, requests as tasks, and notes (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/lib/client/crm-contacts.ts:662; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650)"
+  },
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "operations",
+   "access": "write",
+   "why": "reports, guides and escalated requests (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/api/approvals.ts:82; apps/web/src/app/app/approvals/[id]/page.tsx:127)"
+  },
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "revenue",
+   "access": "write",
+   "why": "needed to send an email to a vendor (apps/server/src/modules/commerce/commerce.controller.ts:1590); it also opens invoices and payments, so the owner may prefer to leave this out"
+  },
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "settings",
+   "access": "read",
+   "why": "opening Business profile, which holds Outputs (apps/web/src/lib/nav-config.ts:279; apps/web/src/lib/nav-config.ts:282)"
+  },
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "team",
+   "access": "none",
+   "why": "the owner or operations manager invites and removes members under this reading (author judgement)"
+  },
+  {
+   "role": "IT service desk manager (first-line manager)",
+   "module": "expenses",
+   "access": "none",
+   "why": "buying and budgets belong to the other reading (author judgement)"
+  },
+  {
+   "role": "Support technician",
+   "module": "bookings",
+   "access": "write",
+   "why": "own visits and notes; the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Support technician",
+   "module": "crm",
+   "access": "write",
+   "why": "writing up requests; more than the Staff role's read, granted in Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Business owner or operations manager",
+   "module": "team",
+   "access": "write",
+   "why": "product level admin, written as write because this schema has no admin; invites need team write (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Business owner or operations manager",
+   "module": "expenses",
+   "access": "write",
+   "why": "vendor and equipment bills (author judgement)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The preset roles are broader or narrower than this; narrower presets are WORK-LEDGER FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874). Roles and their split are author judgement and follow the reading in scopeStatement.",
+ "approvals": [
+  {
+   "decision": "Close or settle an escalated complaint",
+   "approverRole": "IT service desk manager",
+   "moneyLimit": null,
+   "product": "a General request (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:49; apps/web/src/lib/api/approvals.ts:71), decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134; apps/web/src/lib/api/approvals.ts:82; apps/web/src/app/app/approvals/[id]/page.tsx:127); it has no link to the client or the request"
+  },
+  {
+   "decision": "Pay a vendor or repair firm, or replace a device",
+   "approverRole": "Business owner or operations manager",
+   "moneyLimit": null,
+   "product": "an Expense or Purchase Order request on the same page (apps/web/src/app/app/approvals/page.tsx:412; apps/web/src/app/app/approvals/page.tsx:415), decided by someone with the access"
+  },
+  {
+   "decision": "Hire a technician or change their access",
+   "approverRole": "Business owner or operations manager",
+   "moneyLimit": null,
+   "product": "no approval step; the invite is sent at team write (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  }
+ ],
+ "approvalsNote": "No source sets a money limit. An approval can be completed by KEY or a threshold instead of the named person: WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (docs/reconstruction/WORK-LEDGER.json:7949). Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router has a rule for event names starting with 'it.' (apps/server/src/modules/flow-signal/flow-router.service.ts:74), but a search of apps/server/src for an emitted event name starting with 'it.' or 'ticket.' finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of IT support managers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 9 partial (968, 969, 977, 980, L-19007, L-19005, L-1291, L-9705, L-9713); 4 missing (975, 15198, 966, L-9709). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps its own record or schedule; physical, monitoring, advising, supervising and judging acts are missing. Differences from the certified dossiers: (1) 966 is missing here and partial in 11-3021.00, because the anchor counted member administration in KEYFLOW, which this first-line manager is not given. (2) L-9713 is partial here and missing in 43-1011.00, because that role held no bookings access, while this manager holds bookings write and can make a booking that names the technician. (3) 980 has the anchor's status on another basis: the written desk report, not the financial reports. (4) 977 has the anchor's status on the staff profile and job description, not the sign-in invite. All other rows match. No new follow-up is drafted. If the other reading is chosen, the duty list, 966 and the role access must be redone. No follow-up draft file was opened in this session: each FU-ATLAS-* draft is named as the certified dossiers name it.",
+ "timing": {
+  "builtUtc": "2026-12-29T05:04:02Z",
+  "note": "time this file was built; one product survey served both G018 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
