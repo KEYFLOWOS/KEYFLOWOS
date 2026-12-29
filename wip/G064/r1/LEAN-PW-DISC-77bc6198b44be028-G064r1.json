@@ -1,0 +1,637 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G064r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G064",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-77bc6198b44be028",
+ "title": "Solar farm operations technician",
+ "globalLabel": {
+  "id": "PW-DISC-77bc6198b44be028",
+  "title": "Solar farm operations technician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2691 (canonicalCandidate 47-2231.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "47-2231.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 51.0,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1311"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 47-2231.00 (L190c2, ledger CL-LEAN-20261217-A304-r1), 49-2095.00 (L126c2, CL-LEAN-20261217-A305-r1), 11-9199.09 (L097c3, CL-LEAN-20261217-A310-r1), 51-8013.00 (L494, CL-LEAN-20261221-A541-r1) and 37-3011.00 (L349, CL-LEAN-20261218-A394-r1). 49-9081.00 (L303r2, CL-LEAN-20261218-A354-r1), the wind technician, was read as the nearest sister job.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:743. The 26 tasks of 47-2231.00 are task_statements.csv:14226-14251; most are about building a system, and tasks 17758, 17743 and 17763 are about running it. O*NET lists no title spelled Solar Farm Operations Technician, Solar Farm Technician or Solar Operations Technician. Near titles: \"Solar Field Service Technician (Solar Field Service Tech)\" (47-2231.00, job_titles.csv:29768), \"Solar Service Technician (Solar Service Tech)\" (47-2231.00, job_titles.csv:29775), \"Solar Site Technician (Solar Site Tech)\" (47-2231.00, job_titles.csv:29776), \"Utility Photovoltaic and Energy Storage Technician\" (47-2231.00, job_titles.csv:29779), \"Solar Maintenance Technician\" (47-2152.04, job_titles.csv:29528), \"Renewable Energy Technician\" (49-9081.00, job_titles.csv:33537). For wind, O*NET has a code of its own for this kind of work (occupation_data.csv:818); for solar farms none was found by title.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on auto electricians and on solar power stations) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the technician who keeps a built, ground-mounted solar farm running, for the farm's owner or for a maintenance contractor. The work is watching output, finding faults, switching, repairs, cleaning, spare parts, guarantee claims and records. Not this job: designing or building the farm, selling systems, and house roofs. Nearest other labels: Renewable energy operations technician (PW-DISC-8a56c37e4fb46e83, same queue, 51-8013.00, no finished dossier found) runs plants of any renewable kind, such as wind, water, landfill gas and solar; this label is its solar case, and the two may share rows. Solar installer (PW-DISC-06f44577921c91ba, ingest IG015, 47-2231.00) builds systems. Solar photovoltaic designer (PW-DISC-886e4a40895d94c5, 17-2071.00) designs them. Wind farm site manager (PW-DISC-c431f125aedd40c7, IG215, 11-9199.09) manages a wind site. Four near titles under the anchor (service, field service, site, and utility photovoltaic technicians) are close to this one; whether that makes it an alias is the queue owner's question. The dossier is written as queued because the anchor has no task for alarms, switching, shutdown notices, downtime, claims, spares or grass. In KEYFLOW the job is a booking per visit with notes, a contact for the farm's owner and for each maker, stock counts, and expenses. The plant's monitoring system stands outside KEYFLOW.",
+ "coreDuties": [
+  {
+   "id": "17746",
+   "duty": "Check electrical installation for proper wiring, polarity, grounding, or integrity of terminations.",
+   "taskType": "Core",
+   "importance": 4.57,
+   "rows": [
+    "task_statements.csv:14227",
+    "task_ratings.csv:124794"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17753",
+   "duty": "Identify electrical, environmental, and safety hazards associated with photovoltaic (PV) installations.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:14228",
+    "task_ratings.csv:124803"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17761",
+   "duty": "Test operating voltages to ensure operation within acceptable limits for power conditioning equipment, such as inverters and controllers.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:14236",
+    "task_ratings.csv:124875"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17744",
+   "duty": "Activate photovoltaic (PV) systems to verify system functionality and conformity to performance expectations.",
+   "taskType": "Core",
+   "importance": 4.27,
+   "rows": [
+    "task_statements.csv:14238",
+    "task_ratings.csv:124893"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17752",
+   "duty": "Identify and resolve any deficiencies in photovoltaic (PV) system installation or materials.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:14239",
+    "task_ratings.csv:124902"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17762",
+   "duty": "Visually inspect and test photovoltaic (PV) modules or systems.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:14240",
+    "task_ratings.csv:124911"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17758",
+   "duty": "Measure and analyze system performance and operating parameters to assess operating condition of systems or equipment.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:14244",
+    "task_ratings.csv:124947"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17759",
+   "duty": "Program, adjust, or configure inverters and controls for desired set points and operating modes.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:14245",
+    "task_ratings.csv:124956"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17743",
+   "duty": "Perform routine photovoltaic (PV) system maintenance on modules, arrays, batteries, power conditioning equipment, safety systems, structural systems, weather sealing, or balance of systems equipment.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:14249",
+    "task_ratings.csv:124992"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "17763",
+   "duty": "Compile or maintain records of system operation, performance, and maintenance.",
+   "taskType": "Core",
+   "importance": 3.77,
+   "rows": [
+    "task_statements.csv:14250",
+    "task_ratings.csv:125001"
+   ],
+   "anchor": "47-2231.00"
+  },
+  {
+   "id": "L-12314",
+   "duty": "Monitor power plant equipment and indicators to detect evidence of operating problems.",
+   "taskType": "Core",
+   "importance": 4.53,
+   "rows": [
+    "task_statements.csv:17058",
+    "task_ratings.csv:150102"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8013.00 Power Plant Operators, task 12314, statement copied exactly (task_statements.csv:17058; importance and type are that occupation's). For this title: watching the farm's monitoring screens for alarms, inverters that have stopped and strings that give less than their neighbours. The O*NET task is a power station operator's; the farm has no boilers or turbines"
+  },
+  {
+   "id": "L-11743",
+   "duty": "Inspect and test equipment and circuits to identify malfunctions or defects, using wiring diagrams and testing devices such as ohmmeters, voltmeters, or ammeters.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:14966",
+    "task_ratings.csv:131283"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2095.00 Electrical and Electronics Repairers, Powerhouse, Substation, and Relay, task 11743, statement copied exactly (task_statements.csv:14966; importance and type are that occupation's). For this title: testing the farm's combiner boxes, inverters, transformers and switchgear to find where a fault is. The anchor tests a new installation"
+  },
+  {
+   "id": "L-11750",
+   "duty": "Repair, replace, and clean equipment and components such as circuit breakers, brushes, and commutators.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:14972",
+    "task_ratings.csv:131337"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2095.00 Electrical and Electronics Repairers, Powerhouse, Substation, and Relay, task 11750, statement copied exactly (task_statements.csv:14972; importance and type are that occupation's). For this title: changing failed fuses, breakers, fans, inverter parts and connectors. Brushes and commutators are not found on a solar farm"
+  },
+  {
+   "id": "L-12323",
+   "duty": "Communicate with systems operators to regulate and coordinate line voltages and transmission loads and frequencies.",
+   "taskType": "Supplemental",
+   "importance": 4.31,
+   "rows": [
+    "task_statements.csv:17070",
+    "task_ratings.csv:150210"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 51-8013.00 Power Plant Operators, task 12323, statement copied exactly (task_statements.csv:17070; importance and type are that occupation's). For this title: speaking with the electricity company's control room before the farm is cut back, switched off or put back on"
+  },
+  {
+   "id": "L-11745",
+   "duty": "Notify facility personnel of equipment shutdowns.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:14971",
+    "task_ratings.csv:131328"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2095.00 Electrical and Electronics Repairers, Powerhouse, Substation, and Relay, task 11745, statement copied exactly (task_statements.csv:14971; importance and type are that occupation's). For this title: telling the farm's owner and site staff when part of it will be shut down"
+  },
+  {
+   "id": "L-15809",
+   "duty": "Track and maintain records for wind operations, such as site performance, downtime events, parts usage, or substation events.",
+   "taskType": "Core",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:1163",
+    "task_ratings.csv:9900"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.09 Wind Energy Operations Managers, task 15809, statement copied exactly (task_statements.csv:1163; importance and type are that occupation's). For this title: keeping the farm's record of output, each stop with its cause and length, and the parts used. The O*NET task is a wind farm manager's and names wind; the technician on a solar farm writes the same record"
+  },
+  {
+   "id": "L-15811",
+   "duty": "Manage warranty repair or replacement services.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:1175",
+    "task_ratings.csv:10008"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-9199.09 Wind Energy Operations Managers, task 15811, statement copied exactly (task_statements.csv:1175; importance and type are that occupation's). For this title: finding failed panels and inverters still under the maker's guarantee, sending the proof and following the claim. The O*NET task is a wind farm manager's; the technician does the evidence and follow-up"
+  },
+  {
+   "id": "L-11756",
+   "duty": "Maintain inventories of spare parts for all equipment, requisitioning parts as necessary.",
+   "taskType": "Core",
+   "importance": 3.46,
+   "rows": [
+    "task_statements.csv:14974",
+    "task_ratings.csv:131355"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2095.00 Electrical and Electronics Repairers, Powerhouse, Substation, and Relay, task 11756, statement copied exactly (task_statements.csv:14974; importance and type are that occupation's). For this title: keeping the list and count of spare fuses, connectors, fans, inverter boards and panels, and asking for more"
+  },
+  {
+   "id": "L-9589",
+   "duty": "Mow or edge lawns, using power mowers or edgers.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:11331",
+    "task_ratings.csv:99009"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 37-3011.00 Landscaping and Groundskeeping Workers, task 9589, statement copied exactly (task_statements.csv:11331; importance and type are that occupation's). For this title: cutting the grass between and under the rows so that it does not shade the panels or burn. On a large farm a grounds contractor may do it. The O*NET task names lawns"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: ten of the anchor's 26 tasks. Left out as building or design work: 17742, 17754, 17740, 17745, 17756, 17757, 17750, 17765, 17747, 17751, 17755, 17748, 17749, 17760 and 17741. Left out: 17764 (showing a customer how the system works), done at handover by the builder. Label-specific: nine tasks copied exactly from four other O*NET codes. One of them names wind and one names lawns; each source line says what changes on a solar farm. Tasks 17815 and 17814 of 49-9081.00 say much the same as L-11756 and L-15809 and are not repeated.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29027"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:29029"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:29032"
+  },
+  {
+   "category": "Industrial control software",
+   "example": "Supervisory control and data acquisition SCADA software",
+   "row": "software_skills.csv:29963"
+  },
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system CMMS",
+   "row": "software_skills.csv:29950"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "Computerized diagnostic software",
+   "row": "software_skills.csv:29949"
+  }
+ ],
+ "toolsNote": "Three software rows O*NET lists for 47-2231.00 and three for 49-9081.00, the wind technician; O*NET lists no monitoring or maintenance program for solar installers. Which systems are used in Trinidad and Tobago was not checked. Clamp meters, insulation testers, thermal cameras and curve tracers are equipment, not software.",
+ "records": [
+  {
+   "name": "Plant list",
+   "fields": [
+    "inverter, combiner box or row",
+    "make, model and serial number",
+    "place on the site",
+    "size",
+    "date put in service",
+    "guarantee ends on"
+   ],
+   "basis": "tasks 17743, 15811; product: none"
+  },
+  {
+   "name": "Daily output log",
+   "fields": [
+    "date",
+    "energy produced",
+    "sunlight measured",
+    "expected energy",
+    "share of plant available",
+    "remark"
+   ],
+   "basis": "tasks 17758, 15809; product: none"
+  },
+  {
+   "name": "Fault and downtime record",
+   "fields": [
+    "unit",
+    "alarm and time",
+    "cause found",
+    "time off and time on",
+    "energy lost",
+    "work done and parts used"
+   ],
+   "basis": "tasks 12314, 15809; product: booking notes, as text"
+  },
+  {
+   "name": "Inspection and test sheet",
+   "fields": [
+    "row, string or box",
+    "voltage and current",
+    "insulation reading",
+    "hot spots or damage seen",
+    "pass or fail",
+    "instrument and technician"
+   ],
+   "basis": "tasks 17762, 17761, 11743; product: booking notes only"
+  },
+  {
+   "name": "Switching and isolation record",
+   "fields": [
+    "section",
+    "asked for by",
+    "isolated by and at",
+    "locks fitted",
+    "tested dead by",
+    "put back on at"
+   ],
+   "basis": "tasks 12323, 11745; product: none"
+  },
+  {
+   "name": "Guarantee claim",
+   "fields": [
+    "maker and claim number",
+    "unit and serial number",
+    "fault and proof sent",
+    "date sent",
+    "answer",
+    "replacement received"
+   ],
+   "basis": "task 15811; product: none; notes and a dated task on the maker's contact stand around it"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Look at overnight alarms and yesterday's output",
+   "duty": "L-12314",
+   "decision": {
+    "question": "Is any inverter or string down or low?",
+    "branches": [
+     "no: carry on with planned maintenance",
+     "low but running: compare with sunlight and neighbours",
+     "stopped: plan a visit to the unit today"
+    ]
+   }
+  },
+  {
+   "step": "Compare output with sunlight",
+   "duty": "17758"
+  },
+  {
+   "step": "Check the dangers at the unit and agree the isolation",
+   "duty": "17753"
+  },
+  {
+   "step": "Tell the owner and site staff what will be off",
+   "duty": "L-11745"
+  },
+  {
+   "step": "Speak with the grid control room when output will change",
+   "duty": "L-12323"
+  },
+  {
+   "step": "Isolate and test to find the fault",
+   "duty": "L-11743",
+   "decision": {
+    "question": "Can it be mended with parts on site?",
+    "branches": [
+     "yes: repair it now",
+     "no, part needed: make it safe and order the part",
+     "under guarantee: keep the proof and claim on the maker"
+    ]
+   }
+  },
+  {
+   "step": "Change the failed part",
+   "duty": "L-11750"
+  },
+  {
+   "step": "Switch on again and check output",
+   "duty": "17744"
+  },
+  {
+   "step": "Write up the stop, the repair and the parts",
+   "duty": "L-15809"
+  },
+  {
+   "step": "Clean panels, tighten joints and service inverters as planned",
+   "duty": "17743"
+  },
+  {
+   "step": "Count spares and ask for what is short",
+   "duty": "L-11756"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. On a large farm the watching may be done from a control room far away, and high-voltage switching by a person specially authorised for it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who may work on or switch high-voltage equipment, what licence or registration an electrician or a solar farm needs, what the electricity company must be told and when, how output must be metered and reported, and how broken panels and batteries must be disposed of were not checked against a primary source. Nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "17746",
+   "status": "missing",
+   "product": "checking terminations, polarity and grounding on installed equipment is a physical check. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a result for each string or combiner box",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results); referenced."
+  },
+  {
+   "duty": "17753",
+   "status": "missing",
+   "product": "seeing the danger of live direct current, arc flash, heat, storms and fire in dry grass is a judgement on the site. The owner can have a Health & Safety Policy drafted (apps/server/src/modules/documents/document-taxonomy.ts:310; apps/server/src/modules/documents/documents.controller.ts:72), which is a general rule. Not held: the hazards and controls for one job",
+   "followUp": "L097 draft FU-ATLAS-PERMIT-TO-WORK; L003 draft FU-ATLAS-INCIDENT with its L035 amendment. Referenced."
+  },
+  {
+   "duty": "17761",
+   "status": "missing",
+   "product": "measuring voltages at inverters and strings is a physical test. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results); L055 draft FU-ATLAS-METER-READINGS with its L072 (solar production, string readings, expected output) and L097 (hours available and stopped, each downtime event) amendments. Referenced."
+  },
+  {
+   "duty": "17744",
+   "status": "missing",
+   "product": "switching a section on again after a repair and checking that it performs is an act on the plant. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the time it was off and on",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results); L055 draft FU-ATLAS-METER-READINGS with its L072 (solar production, string readings, expected output) and L097 (hours available and stopped, each downtime event) amendments. Referenced."
+  },
+  {
+   "duty": "17752",
+   "status": "missing",
+   "product": "finding and putting right faults left by the builder or in the materials is judgement and repair. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a list of defects with owner, date and state",
+   "followUp": "point (4) of L061 draft FU-ATLAS-SITE-DIARY (snag list); the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results). Referenced."
+  },
+  {
+   "duty": "17762",
+   "status": "missing",
+   "product": "walking the rows, looking for cracked panels and hot spots and testing them is an inspection. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a finding tied to a row and panel, with its picture",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results); L003 draft FU-ATLAS-ROUTINE-CHECKLIST. Referenced."
+  },
+  {
+   "duty": "17758",
+   "status": "missing",
+   "product": "comparing output with what the sun should have given is measuring and analysis, done in the monitoring system. v1 has no place for dated readings. A search of the web app, the shared code, the schema and the bookings, customer and sales server code for solar, photovoltaic, inverter, irradiance, kWh, SCADA, performance ratio, switching log, lock-out and downtime finds nothing",
+   "followUp": "L055 draft FU-ATLAS-METER-READINGS with its L072 (solar production, string readings, expected output) and L097 (hours available and stopped, each downtime event) amendments; referenced."
+  },
+  {
+   "duty": "17759",
+   "status": "missing",
+   "product": "changing inverter settings or a limit on output is done at the equipment or in the control system. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the setting before and after, with who asked for it",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L071 amendment (settings per device, each change dated); referenced."
+  },
+  {
+   "duty": "17743",
+   "status": "missing",
+   "product": "cleaning panels, tightening joints and servicing inverters, trackers and batteries is physical. Around it only: the visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with a customer, a service, one staff member (apps/web/src/app/app/bookings/page.tsx:472), a time and a place (packages/db/prisma/schema.prisma:3918), and a Maintenance Schedule can be drafted as a document (apps/server/src/modules/documents/document-taxonomy.ts:296; apps/server/src/modules/documents/documents.controller.ts:72), which reminds nobody. Not held: the plan per inverter or row with its next due date",
+   "followUp": "the research draft FU-ATLAS-MAINTENANCE-PLAN with its L018 and L087 amendments; the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results). Referenced."
+  },
+  {
+   "duty": "17763",
+   "status": "partial",
+   "product": "keeping records is the duty itself, and a page keeps them as free text: the work done and the readings taken are typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), and the customer's Bookings tab lists past visits with those notes (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). A dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) can hold more. The booking alone records the visit, not the work. Not held: a record per inverter, string or panel, readings that can be added up, and a photo or test report filed with the visit; no v1 page was found that files a document against a contact or a booking",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results); L055 draft FU-ATLAS-METER-READINGS with its L072 (solar production, string readings, expected output) and L097 (hours available and stopped, each downtime event) amendments; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-12314",
+   "status": "missing",
+   "product": "watching the plant is done on its monitoring system, outside KEYFLOW. No v1 page takes in an alarm or a reading. A search of the web app, the shared code, the schema and the bookings, customer and sales server code for solar, photovoltaic, inverter, irradiance, kWh, SCADA, performance ratio, switching log, lock-out and downtime finds nothing",
+   "followUp": "No follow-up is drafted for the watching itself, as in the certified 51-8013.00. The readings are L055 draft FU-ATLAS-METER-READINGS with its L072 (solar production, string readings, expected output) and L097 (hours available and stopped, each downtime event) amendments. Referenced."
+  },
+  {
+   "duty": "L-11743",
+   "status": "missing",
+   "product": "testing circuits and switchgear is physical and dangerous work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: readings per unit, with the instrument used",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results) and its L057 and L087 amendments; referenced."
+  },
+  {
+   "duty": "L-11750",
+   "status": "missing",
+   "product": "changing fuses, breakers and inverter parts is hand work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the unit taken out and the one put in, with serial numbers",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L064 amendment (a system of several units at one site, typed results); L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L097 amendment (components as units); planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "L-12323",
+   "status": "missing",
+   "product": "agreeing with the grid's control room by telephone or its own system is a conversation, and the switching is an act on the plant. Around it only: the call can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a switching log with time, instruction and name",
+   "followUp": "No follow-up is drafted for the call itself, as in the certified 51-8013.00. Isolations are L097 draft FU-ATLAS-PERMIT-TO-WORK. Referenced."
+  },
+  {
+   "duty": "L-11745",
+   "status": "missing",
+   "product": "telling people that part of the farm will be off is a message, as row L-12323 is, and the two are rated alike. The certified 49-2095.00 rates this task partial on an email and a calendar event; here it is missing, because no page keeps the shutdown notice, with the section, the hours, who was told and who answered, and the technician cannot send the email. Around it only: the time can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times and text (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and the calendar pages have no way to change the text later. The office can send an email, one message per recipient, from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), opened from the booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356). The booking's WhatsApp button opens a chat outside KEYFLOW (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:350)",
+   "followUp": "L097 draft FU-ATLAS-PERMIT-TO-WORK (a planned shutdown is in its amendments); referenced."
+  },
+  {
+   "duty": "L-15809",
+   "status": "partial",
+   "product": "keeping records is the duty itself; parts used are held, and stops only as text. A part used is taken off the count with a reason and a note at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176), and the movement is kept (apps/server/src/modules/marketplace/marketplace.controller.ts:613). A stop with its cause can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: output, hours stopped and energy lost per inverter, so nothing can be added up by cause or month. A search of the web app, the shared code, the schema and the bookings, customer and sales server code for solar, photovoltaic, inverter, irradiance, kWh, SCADA, performance ratio, switching log, lock-out and downtime finds nothing. A booking takes nothing out of stock",
+   "followUp": "L055 draft FU-ATLAS-METER-READINGS with its L072 (solar production, string readings, expected output) and L097 (hours available and stopped, each downtime event) amendments; L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  },
+  {
+   "duty": "L-15811",
+   "status": "missing",
+   "product": "managing a claim on a maker is proof, judgement and follow-up. The certified 11-9199.09 rates this task partial on an equipment entry and a dated task; here it is missing, because neither is the claim's own record, and the farm's equipment often belongs to the contractor's customer. Around it only: the maker can be a contact (apps/server/src/modules/crm/crm.controller.ts:617) marked as a supplier (apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:343; packages/shared/src/contact-relationship.ts:6), with a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) and a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: which panel or inverter is under which guarantee and until when, the proof sent, and the claim's state. The server's warranty records are hidden in v1 (packages/shared/src/v1-modules.ts:342)",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L097 amendment (maker's warranty and claims); planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "L-11756",
+   "status": "partial",
+   "product": "the inventory record only. The certified row for this task is on the list of physical-act partials left open in scope/CL-CORRECTION-D66B-r2.json (observedOutOfScope), so it is not used as a precedent; the row is rated on LC-D64 itself. An inventory of spares is a record, and a page keeps it. Parts can be stock products counted in whole units on the Inventory page (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5900; apps/web/src/app/app/inventory/page.tsx:163), and a count is changed by an adjustment with a reason at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176), which is kept as a stock movement (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Not held: which inverter model a part fits, the place in the container, a request for parts, and an order to a supplier, because purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661). A reorder level can only be set by spreadsheet import (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:281)",
+   "followUp": "L031 draft FU-ATLAS-PARTS-CATALOG; L005 draft FU-ATLAS-SPECIAL-ORDER; L001 draft FU-ATLAS-SERVICE-CONSUMPTION; G057 draft FU-ATLAS-REORDER-LEVEL-FORM. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  },
+  {
+   "duty": "L-9589",
+   "status": "missing",
+   "product": "cutting grass is physical. Around it only: a contractor's visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with a customer, a service, one staff member (apps/web/src/app/app/bookings/page.tsx:472), a time and a place (packages/db/prisma/schema.prisma:3918), and the bill can be kept at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30). Not held: which rows were cut and when the next cut is due",
+   "followUp": "the L086 amendment of the research draft FU-ATLAS-SERVICE-RECORD (a checklist per visit); L036 draft FU-ATLAS-REBOOK-INTERVAL. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Solar farm operations technician (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "visits and their notes, rows 17763 and L-15809 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:172); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Solar farm operations technician (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "notes on the farm's owner, row 17763 (apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). Without it the booking notes still work"
+  },
+  {
+   "role": "Solar farm operations technician (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "taking used spares off the count, rows L-15809 and L-11756 (apps/server/src/modules/marketplace/marketplace.controller.ts:623); a grant above the Staff role. The same access also changes products and the public page"
+  },
+  {
+   "role": "Solar farm operations technician (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "opening the Sales menu, where Inventory is (apps/web/src/lib/nav-config.ts:219); the Staff role gives read. Email needs write and stays with the office"
+  },
+  {
+   "role": "Solar farm operations technician (member)",
+   "module": "expenses",
+   "access": "read",
+   "why": "seeing what a part cost; the Staff role gives read"
+  },
+  {
+   "role": "Operations manager or business owner (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "email to the farm's owner and invoices for the contract; context only (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Operations manager or business owner (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "bills for parts and grass cutting; context only (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Operations manager or business owner (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "drafting safety rules and maintenance documents (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72); context only"
+  },
+  {
+   "role": "Operations manager or business owner (owner)",
+   "module": "settings",
+   "access": "read",
+   "why": "the way to Business profile, where documents are drafted (apps/web/src/lib/nav-config.ts:282); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The technician can do the held part of every partial row with this access. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Switch off part of the farm for work",
+   "approverRole": "Operations manager or business owner",
+   "moneyLimit": null,
+   "product": "none; the time can be a calendar event"
+  },
+  {
+   "decision": "Change output or reconnect to the grid",
+   "approverRole": "The electricity company's control room",
+   "moneyLimit": null,
+   "product": "none; what the rules require is UNVERIFIED"
+  },
+  {
+   "decision": "Start work on isolated equipment",
+   "approverRole": "The person in charge of isolations on the site",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Buy a costly part or call in a contractor",
+   "approverRole": "Operations manager or business owner",
+   "moneyLimit": null,
+   "product": "expenses write only; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:55). A Purchase Order request can be filed and decided separately (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: bookings, notes and stock are shared with other roles. A search of the web app, the shared code, the schema and the bookings, customer and sales server code for solar, photovoltaic, inverter, irradiance, kWh, SCADA, performance ratio, switching log, lock-out and downtime finds nothing, so no event for an alarm, a stop or a low output was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or authorisation for solar farm or high-voltage work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (17763, L-15809, L-11756); 16 missing (17746, 17753, 17761, 17744, 17752, 17762, 17758, 17759, 17743, L-12314, L-11743, L-11750, L-12323, L-11745, L-15811, L-9589). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All ten anchor rows have the same status as in the certified 47-2231.00. Seven of the nine label rows match the certified dossiers of their own codes. Two differ: L-11745 is partial in the certified 49-2095.00 and L-15811 is partial in the certified 11-9199.09; both are missing here, for the reasons in the rows. For the reviewer's eye: L-15809 rests on parts taken from stock and typed notes, and L-11756 on the stock count alone. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:10:40Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

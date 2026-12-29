@@ -1,0 +1,639 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G064r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G064",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7a8e46ee655b71a6",
+ "title": "Automotive electrician",
+ "globalLabel": {
+  "id": "PW-DISC-7a8e46ee655b71a6",
+  "title": "Automotive electrician",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2878 (canonicalCandidate 49-2096.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "49-2096.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 51.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1331"
+ },
+ "derivedFrom": "New dossier. Compared by script with the newest certified lean dossiers: 49-2096.00 (L188c1), 49-3023.00 (L114c2) and 49-2092.00 (L241c1), all in ledger CL-LEAN-20261217-A305-r1. 53-6031.00 (L060c1, CL-LEAN-20261217-A307-r1) was read for its battery task, which it does not rate.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:785. The 12 tasks of 49-2096.00 are task_statements.csv:14981-14992; they are about added sound, navigation, communication and security equipment. O*NET lists no title spelled Automotive Electrician, Auto Electrician, Vehicle Electrician or Car Electrician. Near titles: \"Automotive Electrician Helper (Auto Electrician Helper)\" (47-3013.00, job_titles.csv:29831), \"Automotive Electrical Helper\" (49-9098.00, job_titles.csv:33747), \"Automotive Starter Repairer\" (49-2092.00, job_titles.csv:31533), \"Car Electronics Installer\" (49-2096.00, job_titles.csv:31758). The electrical tasks of the trade are in 49-3023.00 (task_statements.csv:15124; task_statements.csv:15116).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on auto electricians and on solar power stations) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the auto electrician of a small garage, often self-employed, who finds and mends electrical faults in cars, vans and light trucks: wiring, lights, battery, starter, alternator, sensors and control units. The person also fits alarms and radios. Not this job: engine, brake and gearbox repair, refrigerant work, body work, and wiring in buildings. Fit of the anchor: 49-2096.00 covers added electronic equipment only; the trade's own electrical work is in 49-3023.00, so 49-3023.00 may be the closer code. The queue's anchor is kept and the choice is the queue owner's. Other labels in scope: Vehicle mechanic (PW-DISC-2db514e34456cf59, ingest IG098, 49-3023.00) repairs the whole vehicle; Electric vehicle technician (PW-DISC-f142e6154133ab07, IG322, 49-3023.00) works on high-voltage drive systems, which are left out here; Electric vehicle charging station technician (PW-DISC-c3d0c4a6a997fde1, IG214, 49-2092.00) works on chargers fixed to buildings. A Roadside mechanic label is in IG063. None is the same job. In KEYFLOW the job is a booking with notes, a customer contact, a quote, an invoice, a payment, stock counts and supplier bills. KEYFLOW has no record for a vehicle.",
+ "coreDuties": [
+  {
+   "id": "13729",
+   "duty": "Estimate costs of repairs, based on parts and labor charges.",
+   "taskType": "Core",
+   "importance": 4.39,
+   "rows": [
+    "task_statements.csv:14981",
+    "task_ratings.csv:131418"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13728",
+   "duty": "Install equipment and accessories, such as stereos, navigation equipment, communication equipment, and security systems.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:14982",
+    "task_ratings.csv:131427"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13727",
+   "duty": "Inspect and test electrical or electronic systems to locate and diagnose malfunctions, using visual inspections and testing instruments, such as oscilloscopes and voltmeters.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:14983",
+    "task_ratings.csv:131436"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13726",
+   "duty": "Diagnose or repair problems with electronic equipment, such as sound, navigation, communication, and security equipment, in motor vehicles.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:14984",
+    "task_ratings.csv:131445"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13730",
+   "duty": "Confer with customers to determine the nature of malfunctions.",
+   "taskType": "Core",
+   "importance": 3.92,
+   "rows": [
+    "task_statements.csv:14985",
+    "task_ratings.csv:131454"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13735",
+   "duty": "Record results of diagnostic tests.",
+   "taskType": "Core",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:14986",
+    "task_ratings.csv:131463"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13725",
+   "duty": "Splice wires with knives or cutting pliers, and solder connections to fixtures and equipment.",
+   "taskType": "Core",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:14987",
+    "task_ratings.csv:131472"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13731",
+   "duty": "Run new speaker and electrical cables.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:14988",
+    "task_ratings.csv:131481"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "13733",
+   "duty": "Replace and clean electrical or electronic components.",
+   "taskType": "Core",
+   "importance": 3.75,
+   "rows": [
+    "task_statements.csv:14990",
+    "task_ratings.csv:131499"
+   ],
+   "anchor": "49-2096.00"
+  },
+  {
+   "id": "L-23545",
+   "duty": "Rewire ignition systems, lights, and instrument panels.",
+   "taskType": "Core",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:15124",
+    "task_ratings.csv:132705"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3023.00 Automotive Service Technicians and Mechanics, task 23545, statement copied exactly (task_statements.csv:15124; importance and type are that occupation's). For this title: making good the vehicle's own wiring: burnt or corroded looms, lamps and instrument panels. This is the centre of the trade. The anchor runs cables for added equipment"
+  },
+  {
+   "id": "L-23543",
+   "duty": "Overhaul or replace carburetors, blowers, generators, distributors, starters, and pumps.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:15116",
+    "task_ratings.csv:132633"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3023.00 Automotive Service Technicians and Mechanics, task 23543, statement copied exactly (task_statements.csv:15116; importance and type are that occupation's). For this title: taking off, rebuilding or changing the starter motor and the alternator. The other parts the task names (carburettors, blowers, distributors, pumps) are a mechanic's work"
+  },
+  {
+   "id": "L-11721",
+   "duty": "Test battery charges, and replace or recharge batteries as necessary.",
+   "taskType": "Supplemental",
+   "importance": 2.86,
+   "rows": [
+    "task_statements.csv:14930",
+    "task_ratings.csv:130959"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2092.00 Electric Motor, Power Tool, and Related Repairers, task 11721, statement copied exactly (task_statements.csv:14930; importance and type are that occupation's). For this title: testing the battery and what drains or charges it, then charging or changing it. The O*NET task is a motor and tool repairer's; here it is the vehicle battery"
+  },
+  {
+   "id": "L-23528",
+   "duty": "Troubleshoot fuel, ignition, and emissions control systems, using electronic testing equipment.",
+   "taskType": "Core",
+   "importance": 4.28,
+   "rows": [
+    "task_statements.csv:15111",
+    "task_ratings.csv:132588"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3023.00 Automotive Service Technicians and Mechanics, task 23528, statement copied exactly (task_statements.csv:15111; importance and type are that occupation's). For this title: finding ignition faults, and reading the fault codes the vehicle has stored. Fuel and emissions faults beyond their sensors and wiring go to the mechanic"
+  },
+  {
+   "id": "L-23531",
+   "duty": "Test electronic computer components in automobiles to ensure proper operation.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:15114",
+    "task_ratings.csv:132615"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3023.00 Automotive Service Technicians and Mechanics, task 23531, statement copied exactly (task_statements.csv:15114; importance and type are that occupation's). For this title: testing the control units and sensors that run the engine, brakes, lights and locks"
+  },
+  {
+   "id": "L-23540",
+   "duty": "Repair and service air conditioning, heating, engine cooling, and electrical systems.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:15109",
+    "task_ratings.csv:132570"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3023.00 Automotive Service Technicians and Mechanics, task 23540, statement copied exactly (task_statements.csv:15109; importance and type are that occupation's). For this title: the electrical part only: cooling fans, blower motors, switches and relays. Refrigerant and pipe work is left to an air-conditioning mechanic (author judgement)"
+  },
+  {
+   "id": "L-23529",
+   "duty": "Confer with customers to obtain descriptions of vehicle problems and to discuss work to be performed and future repair requirements.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:15113",
+    "task_ratings.csv:132606"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-3023.00 Automotive Service Technicians and Mechanics, task 23529, statement copied exactly (task_statements.csv:15113; importance and type are that occupation's). For this title: agreeing with the driver what will be done, when the vehicle comes in and what should be looked at later. Anchor row 13730 covers only finding out the fault"
+  },
+  {
+   "id": "L-11689",
+   "duty": "Record repairs required, parts used, and labor time.",
+   "taskType": "Core",
+   "importance": 4.16,
+   "rows": [
+    "task_statements.csv:14905",
+    "task_ratings.csv:130734"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2092.00 Electric Motor, Power Tool, and Related Repairers, task 11689, statement copied exactly (task_statements.csv:14905; importance and type are that occupation's). For this title: the job card: what was repaired, the parts used and the hours"
+  },
+  {
+   "id": "L-11691",
+   "duty": "Maintain stocks of parts.",
+   "taskType": "Supplemental",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:14918",
+    "task_ratings.csv:130851"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-2092.00 Electric Motor, Power Tool, and Related Repairers, task 11691, statement copied exactly (task_statements.csv:14918; importance and type are that occupation's). For this title: knowing how many fuses, bulbs, relays, terminals, brushes and batteries are on the shelf, and buying what is short. No anchor task names stock"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: nine of the anchor's 12 tasks. Left out as car-audio work: 13734 (sound-absorbing material) and 13736 (speaker enclosures). Left out as a step with no record of its own: 13732 (cutting and drilling). Label-specific: nine tasks copied exactly, six from 49-3023.00 and three from 49-2092.00. Left out of 49-3023.00: 23526 (estimates), the same duty as 13729; 23523 (damage inspection) and 23527 (work orders), which overlap 13735 and L-11689; 23542 (batteries in hybrids), left to the electric vehicle technician.",
+ "tools": [
+  {
+   "category": "Data base user interface and query software",
+   "example": "Installalogy Access Client",
+   "row": "software_skills.csv:29546"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:29548"
+  },
+  {
+   "category": "Information retrieval or search software",
+   "example": "Online service manual database software",
+   "row": "software_skills.csv:29637"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "AutoZone ALLDATA",
+   "row": "software_skills.csv:29618"
+  },
+  {
+   "category": "Project management software",
+   "example": "Estimating software",
+   "row": "software_skills.csv:29622"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Work order management software",
+   "row": "software_skills.csv:29646"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:29640"
+  },
+  {
+   "category": "Billing and invoicing software",
+   "example": "Mitchell Manager Invoicing System",
+   "row": "software_skills.csv:29633"
+  }
+ ],
+ "toolsNote": "Two software rows O*NET lists for 49-2096.00 and six for 49-3023.00. The named products are examples; which are used in Trinidad and Tobago was not checked. Multimeters, test lamps, scan tools, battery testers, chargers and soldering irons are equipment, not software.",
+ "records": [
+  {
+   "name": "Vehicle card",
+   "fields": [
+    "owner",
+    "number plate",
+    "make, model and year",
+    "engine and battery type",
+    "distance on the clock at each visit",
+    "added equipment and alarms"
+   ],
+   "basis": "tasks 13728, 23529; product: none as a record; a custom field or note on the customer"
+  },
+  {
+   "name": "Job card",
+   "fields": [
+    "vehicle and date in",
+    "complaint in the driver's words",
+    "fault found",
+    "work done",
+    "parts used",
+    "hours and electrician"
+   ],
+   "basis": "task 11689; product: a booking with one notes field"
+  },
+  {
+   "name": "Test results",
+   "fields": [
+    "circuit or part tested",
+    "reading and unit",
+    "fault codes read",
+    "reading after repair",
+    "tested by"
+   ],
+   "basis": "task 13735; product: booking notes only"
+  },
+  {
+   "name": "Estimate",
+   "fields": [
+    "vehicle and fault",
+    "parts lines",
+    "labour line",
+    "total",
+    "accepted on",
+    "valid until"
+   ],
+   "basis": "task 13729; product: a quote"
+  },
+  {
+   "name": "Guarantee",
+   "fields": [
+    "part or repair",
+    "vehicle",
+    "fitted on",
+    "ends on",
+    "supplier and its invoice number"
+   ],
+   "basis": "tasks 23543, 11721; product: none"
+  },
+  {
+   "name": "Parts stock",
+   "fields": [
+    "part and size",
+    "vehicles it fits",
+    "count",
+    "lowest count wanted",
+    "cost and selling price",
+    "supplier"
+   ],
+   "basis": "task 11691; product: stock products with a count"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Hear the complaint and take the vehicle in",
+   "duty": "13730"
+  },
+  {
+   "step": "Agree a time, and how much may be spent on finding the fault",
+   "duty": "L-23529"
+  },
+  {
+   "step": "Test the battery and charging first",
+   "duty": "L-11721",
+   "decision": {
+    "question": "Do battery and alternator test good?",
+    "branches": [
+     "yes: go on to the circuit in the complaint",
+     "battery weak: charge or replace it, then test again",
+     "alternator not charging: price a rebuild or a new one"
+    ]
+   }
+  },
+  {
+   "step": "Read stored codes and trace the circuit",
+   "duty": "13727"
+  },
+  {
+   "step": "Write down the results",
+   "duty": "13735"
+  },
+  {
+   "step": "Price the repair",
+   "duty": "13729",
+   "decision": {
+    "question": "Does the customer accept the price?",
+    "branches": [
+     "yes: start the repair",
+     "part only: do the safe part and note the rest",
+     "no: charge for the fault finding and return the vehicle"
+    ]
+   }
+  },
+  {
+   "step": "Rewire the circuit or change the failed part",
+   "duty": "L-23545"
+  },
+  {
+   "step": "Test again before the vehicle leaves",
+   "duty": "13727",
+   "decision": {
+    "question": "Is the fault gone?",
+    "branches": [
+     "yes: finish the job card",
+     "no: go back to tracing the circuit"
+    ]
+   }
+  },
+  {
+   "step": "Write up parts and hours, and raise the bill",
+   "duty": "L-11689"
+  },
+  {
+   "step": "Correct the stock count and buy what is short",
+   "duty": "L-11691"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. Payment is taken when the vehicle is collected and is recorded on the invoice (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336; apps/server/src/modules/commerce/commerce.controller.ts:2029).",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an auto electrician or a garage needs a licence or registration, which rules apply to added lights, alarms and altered equipment at vehicle inspection, how old batteries must be disposed of, and what guarantee a customer is owed on parts and repairs were not checked against a primary source. Nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "13729",
+   "status": "partial",
+   "product": "the estimate is the record this task produces, and a page keeps it: a quote at revenue write with priced lines, so parts and labour can be separate lines (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:669). The customer can accept it at its public link (apps/server/src/modules/commerce/commerce.controller.ts:1261; apps/web/src/lib/client/quotes-identity-services.ts:252), and it can be turned into an invoice (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:957). Not held: a labour rate times the hours a repair should take, the price of a part by the vehicle it fits, and the estimate set against what the job cost. Working out the price is a judgement",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (estimate against actual cost); L031 draft FU-ATLAS-PARTS-CATALOG; L026 draft FU-ATLAS-SOLUTION-QUOTE. Referenced."
+  },
+  {
+   "duty": "13728",
+   "status": "missing",
+   "product": "fitting alarms, radios, trackers, spotlights and other added equipment is physical work on the vehicle. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: what was fitted to which vehicle, with its serial number and guarantee",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "13727",
+   "status": "missing",
+   "product": "testing circuits with a meter, test lamp or oscilloscope is physical work and judgement. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: a typed reading for each circuit",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "13726",
+   "status": "missing",
+   "product": "finding and mending faults in radios, alarms, cameras and trackers is physical work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "13730",
+   "status": "missing",
+   "product": "asking the driver what happens and when is a conversation. Around it only: the answer can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or the driver can ask for a visit on the public booking page (apps/server/src/modules/bookings/bookings.controller.ts:330)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (received and diagnosed as stages). The conversation itself is not proposed. Referenced."
+  },
+  {
+   "duty": "13735",
+   "status": "partial",
+   "product": "recording is the duty itself, and a page keeps the record as free text: in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), or as a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97). Not held: typed readings and fault codes for one vehicle, before and after the repair. A search of the web app, the shared code, the schema and the bookings, customer and sales server code for VIN, odometer, number plate, alternator, fault code, wiring diagram, immobiliser and battery test finds nothing",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "13725",
+   "status": "missing",
+   "product": "splicing and soldering is hand work with no record of its own",
+   "followUp": "Not drafted: hands-on work with no record of its own (author judgement)."
+  },
+  {
+   "duty": "13731",
+   "status": "missing",
+   "product": "running new cable through a vehicle is hand work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "13733",
+   "status": "missing",
+   "product": "changing or cleaning fuses, relays, lamps, switches and motors is hand work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The part used is rated in row L-11689",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); L001 draft FU-ATLAS-SERVICE-CONSUMPTION. Referenced."
+  },
+  {
+   "duty": "L-23545",
+   "status": "missing",
+   "product": "rewiring is hand work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: which circuit was rewired in which vehicle",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "L-23543",
+   "status": "missing",
+   "product": "rebuilding or changing a starter or alternator is hand work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Not held: the unit fitted, whether new or rebuilt, and its guarantee",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo). Referenced."
+  },
+  {
+   "duty": "L-11721",
+   "status": "missing",
+   "product": "testing, charging and changing a battery is physical. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). The certified 49-2092.00 does not rate this task, nor does the certified 53-6031.00 rate its task 10726 (Test and charge batteries); it is rated here as the other test and repair rows are",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); planned H1-E2-SERIAL-SCHEMA (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, todo) for the battery's guarantee. Referenced."
+  },
+  {
+   "duty": "L-23528",
+   "status": "missing",
+   "product": "finding an ignition fault with a tester is physical work and judgement. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917). Fault codes as a record are rated in row 13735",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "L-23531",
+   "status": "missing",
+   "product": "testing control units and sensors is done with the maker's or a scan tool, outside KEYFLOW. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "L-23540",
+   "status": "missing",
+   "product": "repairing fans, blowers and their circuits is hand work. Around it only: what was found or done can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917)",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 amendment (the vehicle as its own record, typed readings and fault codes); referenced."
+  },
+  {
+   "duty": "L-23529",
+   "status": "missing",
+   "product": "talking over the fault, the work and later repairs is a conversation, as row 13730 is, and the two are rated alike. The certified 49-3023.00 rates this task partial on notes and a quote; here it is missing, because under LC-D64 the task produces no record of its own, and the priced offer is already counted in row 13729. Around it only: the visit can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with a customer, a service, one staff member (apps/web/src/app/app/bookings/page.tsx:472), a time and a place (packages/db/prisma/schema.prisma:3918), which can be moved (apps/server/src/modules/bookings/bookings.controller.ts:161) and which cannot overlap another for the same person (apps/server/src/modules/bookings/bookings.service.ts:1388). Later work can be a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). A custom field on the customer can hold a number plate typed by the garage (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861), but it keeps one value per customer (packages/db/prisma/schema.prisma:2746), so a driver with two cars needs two fields. Not held: the vehicle as a record, and advised work the customer turned down",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L082 (vehicle) and L114 (recommended work with the customer's answer) amendments; referenced."
+  },
+  {
+   "duty": "L-11689",
+   "status": "partial",
+   "product": "recording is the duty itself. The repair and the parts can be typed in the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550; packages/db/prisma/schema.prisma:3917), and the customer's Bookings tab then lists the notes visit by visit (apps/web/src/app/app/crm/contacts/[contactId]/bookings/page.tsx:137). Minutes can be entered in the booking's time log (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:851; apps/web/src/app/app/commerce/components/time-log-widget.tsx:103), but the server asks for revenue write (apps/server/src/modules/commerce/leverage.controller.ts:106), and the Time tracking page is hidden (packages/shared/src/v1-modules.ts:235). The bill can be raised from the booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:151; apps/web/src/app/app/bookings/page.tsx:632); the booking and the bill alone are no record of the repair. Not held: parts as lines on the job, hours per electrician, and a history per vehicle. The sign-off button in the booking shows the customer's signature but saves only a dated line in the notes (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:603; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:207; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:614), so the picture is gone when the booking is closed",
+   "followUp": "the research draft FU-ATLAS-WORK-ORDER with its L024 amendment (parts and labour); L001 draft FU-ATLAS-SERVICE-CONSUMPTION; the research draft FU-ATLAS-ESIGN for the signature. Referenced."
+  },
+  {
+   "duty": "L-11691",
+   "status": "partial",
+   "product": "the stock count only. The certified row for this task is on the list of physical-act partials left open in scope/CL-CORRECTION-D66B-r2.json (observedOutOfScope), so it is not used as a precedent; the row is rated on LC-D64 itself. The count of parts on hand is the record that keeping a stock produces, and a page keeps it. Parts can be stock products counted in whole units on the Inventory page (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5900; apps/web/src/app/app/inventory/page.tsx:163), and a count is changed by an adjustment with a reason at storefront write (apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176), which is kept as a stock movement (apps/server/src/modules/marketplace/marketplace.controller.ts:613). Putting parts on the shelf is physical and buying them is not held as an order. A counter sale from Quick sale takes stock (apps/web/src/app/app/commerce/quick-sale/page.tsx:351; apps/web/src/components/layout/new-entity-menu.tsx:77). A part put on an invoice or used on a booking does not: no code in the sales or bookings modules changes a stock count, so each part used needs an adjustment by hand. Not held: cable by the metre, because counts are whole numbers; the vehicles a part fits; and an order to a supplier, because purchase orders are hidden with Procurement (packages/shared/src/v1-modules.ts:661). A reorder level can only be set by spreadsheet import (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:281)",
+   "followUp": "L001 draft FU-ATLAS-SERVICE-CONSUMPTION; L031 draft FU-ATLAS-PARTS-CATALOG; G057 draft FU-ATLAS-REORDER-LEVEL-FORM; L060 draft FU-ATLAS-FUEL-FORECOURT for decimal quantities. Purchase orders return with Procurement by release decision D-152 (docs/reconstruction/BUILD-MAP-001.md:1159). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Automotive electrician (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "jobs, new times, job notes and raising the bill from a booking: rows 13735 and L-11689 (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:161; apps/server/src/modules/bookings/bookings.controller.ts:172; apps/server/src/modules/bookings/bookings.controller.ts:151); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Automotive electrician (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "dated notes on the customer, row 13735 (apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240). Without it the booking notes still work"
+  },
+  {
+   "role": "Automotive electrician (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "seeing the accepted quote and opening the Sales menu, where Inventory is (apps/web/src/lib/nav-config.ts:219); the Staff role gives read"
+  },
+  {
+   "role": "Automotive electrician (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "seeing which parts are in stock; the Staff role gives read"
+  },
+  {
+   "role": "Automotive electrician (member)",
+   "module": "expenses",
+   "access": "read",
+   "why": "seeing what parts cost; the owner enters the bills. The Staff role gives read"
+  },
+  {
+   "role": "Garage owner (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices, payments and minutes on a job, rows 13729 and L-11689 (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029; apps/server/src/modules/commerce/leverage.controller.ts:106)"
+  },
+  {
+   "role": "Garage owner (owner)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock counts and the spreadsheet import, row L-11691 (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623)"
+  },
+  {
+   "role": "Garage owner (owner)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills for parts; context only, no partial row rests on it (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Garage owner (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "customers and the custom fields kept on them; context only (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47)"
+  },
+  {
+   "role": "Garage owner (owner)",
+   "module": "settings",
+   "access": "write",
+   "why": "the Settings page where a custom field is set up; context only (apps/web/src/app/app/settings/custom-fields/page.tsx:179)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). A self-employed auto electrician is the owner and holds both sets of rows. Under an owner, the member can do part of rows 13735 and L-11689; rows 13729 and L-11691 are the owner's. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Accept the price before the repair starts",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "the customer accepts the quote at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261; apps/web/src/lib/client/quotes-identity-services.ts:252)"
+  },
+  {
+   "decision": "Go beyond the agreed price when more faults are found",
+   "approverRole": "Customer",
+   "moneyLimit": null,
+   "product": "a further quote (apps/server/src/modules/commerce/commerce.controller.ts:1298); a spoken yes can only be typed as a note"
+  },
+  {
+   "decision": "Give a discount or redo work under guarantee",
+   "approverRole": "Garage owner",
+   "moneyLimit": null,
+   "product": "revenue write only; no approval is asked (apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "decision": "Buy parts on credit",
+   "approverRole": "Garage owner",
+   "moneyLimit": null,
+   "product": "expenses write saves and pays the bill; no approval is asked (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "Shared with whoever books the garage's work; ownership is author judgement. booking.created is emitted when a job is booked (apps/server/src/modules/bookings/bookings.service.ts:1953). Nothing found emits an event for a vehicle ready to collect, a fault code or a part used on a job.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence or certificate for auto electricians in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 4 partial (13729, 13735, L-11689, L-11691); 14 missing (13728, 13727, 13726, 13730, 13725, 13731, 13733, L-23545, L-23543, L-11721, L-23528, L-23531, L-23540, L-23529). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All nine anchor rows have the same status as in the certified 49-2096.00. The label rows L-23545, L-23543, L-23528, L-23531 and L-23540 match the certified 49-3023.00, and L-11689 and L-11691 match the certified 49-2092.00. One row differs: L-23529 is partial in the certified 49-3023.00 and missing here, for the reason in the row. L-11721 is unrated in the certified 49-2092.00. For the reviewer's eye: L-11691 rests on the stock count alone. No new follow-up is drafted: every gap found is held by a draft or plan item named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T16:10:39Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

@@ -18,6 +18,7 @@
    "G061",
    "G062",
    "G063",
+   "G064",
    "IG214"
   ],
   "rule": "no new AUTHOR unit is offered while open batches >= 2 x active Claude workers (min 2, LC-D21 never idle)"
@@ -31,14 +32,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 9,
-    "REVIEW": 3,
-    "AUTHOR": 359
+    "REVIEW": 4,
+    "AUTHOR": 358
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 559,
+  "remainingLabels": 557,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -386,6 +387,38 @@
    "queuePosition": 11
   },
   {
+   "id": "G064-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G064",
+   "ids": [
+    "PW-DISC-7a8e46ee655b71a6",
+    "PW-DISC-77bc6198b44be028"
+   ],
+   "titles": [
+    "Automotive electrician",
+    "Solar farm operations technician"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G064-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    63,
+    "G064-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 12
+  },
+  {
    "id": "IG214-INGEST-REVIEW-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -415,7 +448,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -444,7 +477,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -473,7 +506,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -502,7 +535,7 @@
     37,
     "G038-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G041-LEAN-AUTHOR",
@@ -531,7 +564,7 @@
     40,
     "G041-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G044-LEAN-AUTHOR",
@@ -560,7 +593,7 @@
     43,
     "G044-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G046-LEAN-AUTHOR",
@@ -589,7 +622,7 @@
     45,
     "G046-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G048-LEAN-AUTHOR",
@@ -618,7 +651,7 @@
     47,
     "G048-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G053-LEAN-AUTHOR",
@@ -647,7 +680,7 @@
     52,
     "G053-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G055-LEAN-AUTHOR",
@@ -675,35 +708,6 @@
     1,
     54,
     "G055-LEAN-AUTHOR"
-   ],
-   "queuePosition": 21
-  },
-  {
-   "id": "G064-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G064",
-   "ids": [
-    "PW-DISC-7a8e46ee655b71a6",
-    "PW-DISC-77bc6198b44be028"
-   ],
-   "titles": [
-    "Automotive electrician",
-    "Solar farm operations technician"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    63,
-    "G064-LEAN-AUTHOR"
    ],
    "queuePosition": 22
   },
