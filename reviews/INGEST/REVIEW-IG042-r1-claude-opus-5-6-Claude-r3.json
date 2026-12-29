@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG042-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG042",
+ "record": {
+  "file": "scope/ingest/IG042.json",
+  "sha256": "9281c52298a7ff549b74fcb21958f5183728c0b041608481da6dd828f1291897",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-13b1837b1668e9f1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET's protection titles are about children, security, plant or environment. None of the 19 tasks of 21-1093.00 covers monitoring abuse or raising it with authorities. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-13fb4a67b44325e4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 43-4071.00, 43-9021.00 and 25-4011.00: the MULTI case. File Clerks is the right anchor. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

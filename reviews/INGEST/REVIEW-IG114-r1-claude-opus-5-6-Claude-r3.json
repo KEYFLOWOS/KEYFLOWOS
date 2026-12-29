@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG114-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG114",
+ "record": {
+  "file": "scope/ingest/IG114.json",
+  "sha256": "0646ce9a9191f29458eaf77fcf455a1906783fc4d002e31f881d13e560a8bb3a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-35165e5523fce9e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 30 tasks of 11-3071.00 names vessels, berths or navigation, although O*NET keeps its harbour titles there. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-35230690c92231de",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Power Generation Engineer' is under 17-2071.00 only. None of the 22 tasks names generating sets or plant outages. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG029-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG029",
+ "record": {
+  "file": "scope/ingest/IG029.json",
+  "sha256": "fffc679092b4bbc3b1169a138c2159049f7c4565d11eb15d4de9664981425628",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0dcde23e702ff6d2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Exam Proctor' is under 25-9044.00 and 25-9042.00 and 'Examination Proctor' under 43-9061.00. Only Task 10960 of 20 is invigilation. Ambiguous, own duties: NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0e726d663218d515",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Task 2582 has the anchor pass unresolved complaints on, and the description limits it to routine, general complaints. Deciding the case and redress is the label's own. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

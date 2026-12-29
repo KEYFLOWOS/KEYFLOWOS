@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG033-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG033",
+ "record": {
+  "file": "scope/ingest/IG033.json",
+  "sha256": "7929bdd9b210276b56fadf989bb94e8ba939e77a0ad8a76a18e64223adf31232",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0eb16ff8603e11cd",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Scaffold Builder', 'Scaffolding Operator' and 'Scaffold Erector' are spread over 47-2031.00, 47-2061.00 and 47-2221.00, and only Task 23440 names scaffolding. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0ec270d6f0161447",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Letter Sorting Machine Operator (LSM Operator)' is under 43-5053.00 only, and Tasks 8219, 8221 and 8213 are running the sorter. 'Postal' excludes the 51-9061.00 sorting machine title. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

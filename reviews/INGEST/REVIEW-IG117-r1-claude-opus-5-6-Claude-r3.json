@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG117-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG117",
+ "record": {
+  "file": "scope/ingest/IG117.json",
+  "sha256": "5e523aa69bc611cec30da590c8319c7452e6e6b4b43fb5c75af7f6f7f48804ce",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3654780a158f0b00",
+   "method": "NEEDS_REVIEW",
+   "agree": true,
+   "note": "Listed only under three residual codes. 29-1229.00 has no tasks and is only LC-D66a alias-covered, so NEEDS_REVIEW is required; the draft 29-1216.00 does not list it. The owner's answer (LC-D73a) gives it a dossier."
+  },
+  {
+   "id": "PW-DISC-36de6c601707f75a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 53-2022.00; the one other listing (13-1041.04) inspects aviation. Airfield inspection, safety and coordination are the cited tasks. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

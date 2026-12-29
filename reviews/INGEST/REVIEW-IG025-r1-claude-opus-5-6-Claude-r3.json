@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG025-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG025",
+ "record": {
+  "file": "scope/ingest/IG025.json",
+  "sha256": "cb16df92539ea6010299743d8a94e04fef93619b205fbe4b101267921212ba4b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0c314db425ad6531",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No port operations supervisor title. Manager (11-3071.00) or first-line supervisor (53-1042.00, 53-1043.00) is open, and none of the 30 tasks names a berth or vessel. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0c7af70c2752f0bc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Grants Administrator' is under 43-4061.00 and two residual codes, 'Research Administrator' under 11-9121.00. The 16 tasks manage science, not funders' rules. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

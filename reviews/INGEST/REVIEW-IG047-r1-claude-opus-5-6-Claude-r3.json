@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG047-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG047",
+ "record": {
+  "file": "scope/ingest/IG047.json",
+  "sha256": "b2f1d2b4cfdf4ecc2444c42b18498b6d391b2fb66775f7a6077a02e112c0eed7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-17390066c50e120b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Telecommunications Field Technician (Telecom Field Tech)' is under 49-2022.00 only, and installing, testing and repairing on site are Tasks 11649, 11660, 11668 and 11664. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-17687e595e5db4fd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Animal Shelter Worker' is under 39-2021.00 only, its description names animal shelters, and Task 5086 is rehoming. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

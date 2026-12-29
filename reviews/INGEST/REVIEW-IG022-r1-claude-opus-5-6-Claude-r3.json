@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG022-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG022",
+ "record": {
+  "file": "scope/ingest/IG022.json",
+  "sha256": "39f13d4584b1e37510cdc1afbe7c6e5842e51aedda93856bc553bfd727191e09",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0a10dd64f368bc7c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No IT asset title exists; the 17 tasks of 11-3021.00 run a department and none keeps an equipment or licence register. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0acbf5a96ba9c79c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The 14 tasks of 51-8012.00 control electricity or steam. Telling customers and tracking restoration are not named, and 'utility' may be water or gas. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

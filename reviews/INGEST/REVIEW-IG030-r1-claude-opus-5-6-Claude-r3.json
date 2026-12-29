@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG030-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG030",
+ "record": {
+  "file": "scope/ingest/IG030.json",
+  "sha256": "135a482f1becd6200eae816e8328dd4a865c0dd10d7b1d10857a1fef634c7f42",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0e797c57d7b54ebe",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Educational Technologist', 'Instructional Technology Specialist' and 'Technology Integration Specialist' are all under 25-9031.00 only, and Tasks 22452, 22453, 22439 and 22449 are this job. ALIAS."
+  },
+  {
+   "id": "PW-DISC-0e79d60feaa578e3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The 12 tasks of 45-4023.00 grade logs and pulpwood; grading sawn boards is not named, and timber can mean either. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

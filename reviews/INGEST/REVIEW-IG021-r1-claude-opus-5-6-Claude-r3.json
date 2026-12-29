@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG021-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG021",
+ "record": {
+  "file": "scope/ingest/IG021.json",
+  "sha256": "f939af9fbbe132603270862c42aa4b4b6f0b08751be3c1579330f54a92511dc9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-09db8e07a77f3167",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 13-2041.00 (incumbent-reported) and 43-4041.00; no credit officer title under 13-2072.00, so the draft is rightly rejected. Analyst, clerk or lender is open: NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-09f926d906f58cac",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Order Picker' and 'Picker' are under 53-7065.00, and reading orders, taking goods from shelves, packing and handing over are Tasks 23873, 23872, 23874 and 23886. The other 'Picker' codes are farm, forestry or textile work. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

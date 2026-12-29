@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG037-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG037",
+ "record": {
+  "file": "scope/ingest/IG037.json",
+  "sha256": "67488f05130876f87e6fdd1d4153d63fd14533b8ef244a6c242e311287b67dd8",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-10dc1025daac9be8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "29-2036.00 is Medical Dosimetrists, with 'Dosimetrist' incumbent-reported; planning and calculating dose are Tasks 22838, 22833 and 22834. Therapists (29-1124.00) only assist in dosimetry by their own description. Draft rightly rejected; exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-10ddc5e26ec066f4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Ramp Agent' is under two codes and 'Baggage Handler' under a third; none of the 13 tasks of 53-7062.00 names an aircraft. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Dosimetrist: the title is incumbent-reported under 29-1124.00 as well, which the evidence does not say (it only says the title is listed there).",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Airport ground handler: the description of 53-7062.00 does name luggage, although no task statement does.",
+   "fix": "The dossier should credit it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

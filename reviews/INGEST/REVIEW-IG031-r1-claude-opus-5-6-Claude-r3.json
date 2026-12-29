@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG031-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG031",
+ "record": {
+  "file": "scope/ingest/IG031.json",
+  "sha256": "aa4b19ace2049c634e0ddd8dfce46e97aae93f43b737bb1f49211d690b0ea0c6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0e7ed5d01f74b662",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title; the educator titles sit under 25-1071.00, 21-1091.00 and others. None of the 22 tasks names a patient or bedside teaching. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0e90395e0f4bd22a",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title. The 32 tasks of 11-9032.00 run schools from inside; outside inspection with a published finding is not named. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

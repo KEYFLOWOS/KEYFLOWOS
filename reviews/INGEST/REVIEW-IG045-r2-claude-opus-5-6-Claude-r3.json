@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG045-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG045",
+ "record": {
+  "file": "scope/ingest/IG045.json",
+  "sha256": "34f945a254afd45afbfbd6ec84d65b14cb6200028aefdbff34cff8080b71361c",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-159b1c6927fa9e1b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The definition of 49-3031.00 names marine diesel engines and lists 'Marine Engine Mechanic' and 'Diesel Engine Fitter'; 49-3051.00 is motorboats. None of the 26 tasks names shaft alignment or sea trials. Narrower, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-15d73f5b58690130",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Museum Attendant' (39-7011.00) is the nearest title; guarding the works on show is not in the 23 tasks of 39-3031.00. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Marine engine fitter: 'Marine Engine Mechanic' is also listed under 53-5031.00 Ship Engineers, which the evidence does not say. It adds to the case for a dossier.",
+   "fix": "The dossier should compare 53-5031.00."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

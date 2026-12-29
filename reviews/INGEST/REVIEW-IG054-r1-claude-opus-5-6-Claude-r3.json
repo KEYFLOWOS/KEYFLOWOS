@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG054-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG054",
+ "record": {
+  "file": "scope/ingest/IG054.json",
+  "sha256": "3978ab41dd167967d04735e36c7c28c0d9c802635b6d6a77cb1067a5793f4259",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1a8af39810e76511",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title, listed under 15-2031.00 only. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-1b1ac888e1b969d1",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No payments engineer title. The 17 tasks are general software development; scheme certification and card-data rules are not named. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

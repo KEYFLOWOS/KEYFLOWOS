@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG018-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG018",
+ "record": {
+  "file": "scope/ingest/IG018.json",
+  "sha256": "85ca42a7f0aac6c5e1e03d9b5626478239945515f5f7271666aba804e2b1859e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-08007a27f15ca6e7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title. The 30 tasks of 13-2011.00 audit accounts; none compares usage with billing. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-08b83904e6f952dc",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Safety Officer' is listed under the anchor and only one other code (19-5012.00, technicians), and 'Industrial Safety and Health Specialist' is under 19-5011.00 only. The five cited tasks read as quoted and cover the job. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

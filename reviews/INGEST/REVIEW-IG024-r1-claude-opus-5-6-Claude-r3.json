@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG024-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG024",
+ "record": {
+  "file": "scope/ingest/IG024.json",
+  "sha256": "73de4bcb5d7e1c848a44a6aba9cd5d9bce4399f1b2d54f66c047140c6e281f48",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0bc8922118333750",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 49-9021.00, 51-9193.00 and 49-9031.00, so ambiguous under the LC-D69 MULTI rule. 49-9021.00 is the right anchor for the trades sector. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0c1d1295ea1d731e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Quality Engineer' is under several engineering codes; the 21 tasks of 17-2112.02 centre on validation, not complaints or risk files. 17-2031.00 has only 'Supplier Quality Engineer (SQE)'. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

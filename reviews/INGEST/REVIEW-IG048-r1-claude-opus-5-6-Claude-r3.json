@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG048-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG048",
+ "record": {
+  "file": "scope/ingest/IG048.json",
+  "sha256": "a4cc0a5d0ef7256015be16c81883da1b354ee0b7e51443d8043bc441ad088d18",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-17951214f777c002",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-17e47f15945c8f6d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Costume titles sit under 39-3092.00 and 27-1022.00, which tend or design costumes. The 16 tasks of 27-1012.00 cover making by hand but name no costume or fitting. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

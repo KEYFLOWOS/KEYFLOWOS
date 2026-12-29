@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG040-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG040",
+ "record": {
+  "file": "scope/ingest/IG040.json",
+  "sha256": "0a69656819f6376f4a9819225f20f086ca3e33cf660e14f76b01888861455313",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1227867e7388c175",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Floral Arranger' and 'Floral Artist' are under 27-1023.00 only; Tasks 1725, 1720, 1722 and 1721 are the hand work. ALIAS."
+  },
+  {
+   "id": "PW-DISC-129e9e47938e232c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title is Penetration Testers, so 15-1212.00 is rightly rejected. Exact ALIAS; the code is certified."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

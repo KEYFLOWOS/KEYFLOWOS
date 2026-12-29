@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG115-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG115",
+ "record": {
+  "file": "scope/ingest/IG115.json",
+  "sha256": "7472e9652a0167d99a045171623ead671814de20343c78d760aac039c8a5d683",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3523c25f06643a30",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "O*NET's board and corporation secretaries are governance officers under a residual code; none of the 22 tasks of 43-6011.00 names governance, registers or quorum. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-35378798300f57ba",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "19-4042.00 lists 'Environmental Health Officer (EHO)' and 'Sanitarian', and Tasks 1555, 20869 and 1558 fit; 13-1041.00 names no health duty. Ships and travellers are not in the 25 tasks. Related, NEEDS_DOSSIER. The repair is sound."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

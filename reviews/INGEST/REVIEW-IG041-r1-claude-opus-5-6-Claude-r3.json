@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG041-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG041",
+ "record": {
+  "file": "scope/ingest/IG041.json",
+  "sha256": "99f234daf32a632f121aec1348a5c833cdf57b935a657e21075305bc5ace28ac",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1347e28a24e2ac05",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "No such title. The 26 tasks of 13-2051.00 price securities; none sets prices for rooms or seats. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-137a482da12c08f4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Curriculum Writer' is under 13-1151.00 and 27-3043.00 and not the anchor, the LC-D69 case for refusing an alias. The writing tasks (22444, 22447, 22448) make 25-9031.00 a sound anchor. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Revenue management analyst: 'Revenue Research Analyst' (incumbent-reported, 19-3011.00 Economists) is not mentioned among the near titles. It is forecasting work, not pricing, so the anchor stands.",
+   "fix": "The dossier can weigh it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

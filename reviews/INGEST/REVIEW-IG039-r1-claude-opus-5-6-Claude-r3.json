@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG039-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG039",
+ "record": {
+  "file": "scope/ingest/IG039.json",
+  "sha256": "0a47902261875ba26a00f093587b53b3b75a1f831b71149170007d2bc11ce51e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-11ebbffcd181ffbe",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Personnel Officer', the older name, is incumbent-reported under 13-1071.00, and the tasks cited cover the generalist HR post. The clerical 43-4161.00 does not advise on policy or employee relations. ALIAS."
+  },
+  {
+   "id": "PW-DISC-11f62e9edbac395c",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Cane Cutter' is under 45-2092.00 and harvesting by hand or with self-propelled machinery is Tasks 23370 and 23371. One crop, no own duties: ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Sugarcane harvester: a full-time harvester driver would be 45-2091.00, as the evidence says. Since Task 23371 already covers self-propelled harvesting machinery, this does not add a duty to the label.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

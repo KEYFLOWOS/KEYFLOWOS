@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG055-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG055",
+ "record": {
+  "file": "scope/ingest/IG055.json",
+  "sha256": "b40f88a243e58e7c88e5661259ed54bf88134a4b1301de6bd5bb94e7d967cb7e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1b84fecd639ed243",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 43-3021.00, 29-2072.00 and 43-6013.00: the MULTI case. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-1bab4d459a302161",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Research Instrumentation Technician' is under 17-3023.00 only, while bare 'Instrument Technician' is spread over several codes. Helping researchers run experiments is not among the 28 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

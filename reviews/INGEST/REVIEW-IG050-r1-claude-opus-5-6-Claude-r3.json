@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG050-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG050",
+ "record": {
+  "file": "scope/ingest/IG050.json",
+  "sha256": "a529bba3b9365a97ca16a77562a84d378399d786ccb91f28e8ab65076106bdeb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1915092091ef610f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The title is under four other codes and not the anchor. Weighing and mixing to a formula are the anchor's tasks; drying stone and firing the burner are not. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-198f48d21b2f6e96",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Treasury Analyst' is under two codes, and none of the 26 tasks names cash or liquidity. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Asphalt plant operator: 'the codes that carry the title lay paving or run power plants' leaves out 51-8099.00 Plant and System Operators, All Other, a residual code with no tasks that also lists it. The evidence does name that code earlier.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG058-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG058",
+ "record": {
+  "file": "scope/ingest/IG058.json",
+  "sha256": "751e7f27731c54a8e14b8ceb967f1a10d83870058026ed0a40185f370cb4f308",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1c4bd604d6fadec7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Fruit and vegetable packer titles are spread over 53-7064.00, 45-2041.00 and 45-2092.00, and grading and lot tracing are not in the anchor's 12 tasks. NEEDS_DOSSIER is defensible under 'when in doubt'. See the note."
+  },
+  {
+   "id": "PW-DISC-1c5935be784e816f",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "The bare title is under seven codes and names no kind of plant. Broader, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Produce packer: the evidence leaves out the closest title, 'Agricultural Produce Packer', which O*NET lists under 53-7064.00 only, and aliasRefused says 'the title is under two other codes' when that is true of 'Fruit Packer' and 'Vegetable Packer', not of the label. The anchor is confirmed by it; the method still holds because O*NET splits the same job over three codes.",
+   "fix": "The dossier should cite 'Agricultural Produce Packer' and correct the sentence."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

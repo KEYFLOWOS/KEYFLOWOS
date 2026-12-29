@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG034-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG034",
+ "record": {
+  "file": "scope/ingest/IG034.json",
+  "sha256": "41d097c3fc1299a87905901b5daf04ec148197a92d8e1ccdf0e90e2fd0c8b4e6",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0eeab3d346bb192b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "British name for the rebar worker; 'Rebar Tier' and 'Rebar Worker' are under 47-2171.00 only and Tasks 13567, 13568, 13571 and 13573 are steel fixing. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-0f0c169dba069a1a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The label sells to trade customers, which is 41-4012.00 by title and description; Tasks 8117, 8116, 20268 and 8115 cover keeping, quoting and negotiating with accounts. Narrower, no own duties: ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wholesale account manager: the evidence does not mention 'Wholesale Account Executive', which O*NET lists under 41-3031.00 (securities and financial services sales, a different sense of wholesale). The anchor remains the ordinary reading.",
+   "fix": "None needed; a later revision could name it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG027-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG027",
+ "record": {
+  "file": "scope/ingest/IG027.json",
+  "sha256": "1fdb9dd30cb11a7c0fa17e02b6daed35ce236ab6655cac81a18f20f212a97b9a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0cf5dc895d54c754",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 29-1229.02 and 29-1214.00, none under 29-1216.00. None of the 14 hospitalist tasks names life support. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0d007bf0734d4d2a",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "The code's own title; the only other listing is 'Community Health Worker (CHW)' under 21-1091.00. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Intensivist: the description of 29-1229.02 (occupation_data.csv) names intensive care units, which supports the anchor. The two 'Critical Care Intensivist' titles are under 29-1214.00 only.",
+   "fix": "The dossier should weigh both."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

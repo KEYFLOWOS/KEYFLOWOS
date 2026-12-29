@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG052-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG052",
+ "record": {
+  "file": "scope/ingest/IG052.json",
+  "sha256": "c4e54f23ee01240124408b9cf1c2878b9560120976e3608580a15249c82e3c8c",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-19fe26d1ae13dce2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Policy Change Clerk' and 'Insurance Policy Issue Clerk' are under 43-9041.00 only, and changing, reinstating and cancelling policies are Tasks 23338, 23325, 23324 and 23327. ALIAS."
+  },
+  {
+   "id": "PW-DISC-1a02ae0333e75e9b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Statistical Analyst' (15-2041.00) and 'Statistical Clerk' (43-9111.00) show two levels, and 'officer' settles neither. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

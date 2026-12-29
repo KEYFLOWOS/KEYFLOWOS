@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG035-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG035",
+ "record": {
+  "file": "scope/ingest/IG035.json",
+  "sha256": "c9e1595923db2d7a595e2c448ec55f30ccc38f0b3af782b593fcf5acd03e8deb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0f9467276fe97da3",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Produce Broker' is under 13-1021.00 only, incumbent-reported, and Tasks 12879, 12880, 12881 and 12884 cover dealing, resale, transport and grading. ALIAS."
+  },
+  {
+   "id": "PW-DISC-0fd9c7390d958685",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under both 25-9031.00 and 13-1151.00; school or workplace curriculum is open. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Agricultural produce broker: 'Agricultural Produce Commission Agent' is under 41-4012.00 and is not named in the evidence. A commission agent sells for the grower; the label's own word, broker, matches 'Produce Broker'.",
+   "fix": "None needed."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

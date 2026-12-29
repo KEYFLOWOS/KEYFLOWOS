@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG119-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG119",
+ "record": {
+  "file": "scope/ingest/IG119.json",
+  "sha256": "799d2a072b95a75cc2816587cd3e329afc4d62140ac192cfa8d2c0944029cdc1",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-372c74ea8827080c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "None of the 14 tasks of 19-3094.00 names representing a state, negotiating or consular help; 11-1021.00 runs a business. Related, NEEDS_DOSSIER. The repair is sound."
+  },
+  {
+   "id": "PW-DISC-3733f7562a293e8b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Incumbent-reported under 45-2011.00; the one other listing is grading and sorting. Sampling and official grade certificates are Tasks 14849 and 14857. Exact ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

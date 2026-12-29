@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG046-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG046",
+ "record": {
+  "file": "scope/ingest/IG046.json",
+  "sha256": "7cd22deeb5c99ead8c9fb550b79cfd42060c72abc1a482d4548b572d4e478a3b",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-162094c4d87101ff",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Broader is right: the bare title covers brick, block and stone. NEEDS_DOSSIER is then the only method."
+  },
+  {
+   "id": "PW-DISC-166d0f5dc6fbf133",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 25-3021.00 and 27-2022.00, and 'Swim Instructor' under 39-9031.00. Water safety is in none of the 30 tasks. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Mason: O*NET also lists the bare title, incumbent-reported, under 47-2051.00 Cement Masons and Concrete Finishers. The evidence names only 47-2021.00 and 47-2022.00. This makes the label wider still, so relation and method hold.",
+   "fix": "The dossier must cover concrete work too, or say why not."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

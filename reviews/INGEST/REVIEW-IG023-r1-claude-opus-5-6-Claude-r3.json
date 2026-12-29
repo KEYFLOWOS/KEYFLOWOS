@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG023-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG023",
+ "record": {
+  "file": "scope/ingest/IG023.json",
+  "sha256": "e11c27186a3087d97b8d2e9a2d41cbeb77a9c8806893e5ca6ee97d0b01c535bf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-0b951e44410958ac",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Disability Services Coordinator' under 21-1012.00 is the nearest title and Task 5634 supports it. 11-9033.00 names no disability support in its 27 tasks. Exam arrangements are not in the anchor's 35 tasks. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0bbe68d4884f4266",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word and incumbent-reported under both 27-4014.00 and 27-2041.00; the title joins both. 27-2012.00 lists only 'Music Video Producer', so the rejection is right. Broader, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Music producer: the evidence says 27-2012.00 'lists no music title', but it lists 'Music Video Producer' (and 'Record Producer' is under the neighbouring 27-2012.05). Neither is the label.",
+   "fix": "The dossier should state this correctly."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

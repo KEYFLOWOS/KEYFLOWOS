@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG028-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG028",
+ "record": {
+  "file": "scope/ingest/IG028.json",
+  "sha256": "c87bc152176253e9d07f27907834d28a31c8727620f68af9767a25a23af6c841",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "HOLD",
+ "labels": [
+  {
+   "id": "PW-DISC-0d15148f3d642378",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word and incumbent-reported under both 31-1121.00 and 31-1122.00; whether health tasks belong is open. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-0d58cdce3039b4d5",
+   "method": "ALIAS",
+   "agree": false,
+   "note": "Not agreed: the label is an officer title, and 'Licensing Officer' is listed only under 13-1041.00 Compliance Officers, not under the anchor. The record cites the clerk title and does not mention this. See finding 1."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Vehicle licensing officer: wrong method. O*NET 31.0 lists the head phrase 'Licensing Officer' in job_titles.csv only under 13-1041.00 (with 'Licensing Inspector', 'Licensing Representative' and 'Driver License Examiner'), not under the anchor 43-4031.00, which has 'Motor Vehicle Licensing Clerk' and 'Licensing Clerk'. This is the HEAD_PHRASE case that LC-D69 moved from ALIAS to NEEDS_DOSSIER (Cargo tally clerk, Branch operations officer). The 13-1041.00 tasks fit the label as well: evaluate applications (21447), issue licenses (21452), collect license fees (21453) and give road tests (21454). The title therefore does not settle counter clerk or licensing officer, and the evidence does not say so.",
+   "fix": "Keep 43-4031.00 as the nearest anchor if the author still prefers it, change proposedMethod to NEEDS_DOSSIER, and give aliasRefused naming 'Licensing Officer' under 13-1041.00."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

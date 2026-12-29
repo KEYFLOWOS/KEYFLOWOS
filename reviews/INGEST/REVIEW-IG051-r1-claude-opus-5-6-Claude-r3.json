@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG051-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG051",
+ "record": {
+  "file": "scope/ingest/IG051.json",
+  "sha256": "0ac0116f31efb48da448ebb571a993788ef368ed6bc765daa0114fad6788e8de",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-19db7131117e5a70",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Distribution System Dispatcher (DSD)' is under 51-8012.00 only, incumbent-reported; switching, load and fault tasks read as quoted. ALIAS."
+  },
+  {
+   "id": "PW-DISC-19ee26822fe967cb",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 11-1021.00, 11-3071.00 and 27-2012.05: the MULTI case. Level and kind of operations are open. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

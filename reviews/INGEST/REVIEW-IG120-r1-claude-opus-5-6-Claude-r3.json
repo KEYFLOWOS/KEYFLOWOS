@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG120-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG120",
+ "record": {
+  "file": "scope/ingest/IG120.json",
+  "sha256": "bd6bc9e8ff4344b5318050346604b434398528c8409272560b8d1a5c7a20caf2",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-3782135a0a73059b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Listed under 15-1212.00 only, so the code is certain. None of its 11 tasks names alerts, triage or incident handling, which is the whole of this job. Own duties: NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-379bc81045e7780e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 47-2073.00 and one other code (47-5041.00, mining machines). Task 9859 names bulldozers. Exact ALIAS."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Security operations centre analyst: the description of 15-1212.00, unlike its tasks, does say 'May respond to computer security breaches'. It is a 'may', so the refusal still holds.",
+   "fix": "The dossier should quote it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

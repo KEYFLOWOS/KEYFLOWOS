@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG056-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG056",
+ "record": {
+  "file": "scope/ingest/IG056.json",
+  "sha256": "8a3ef33a6c5b9b292a898bcbe764d03af01998f6492a9e38f0893ff85a2ce24d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1bad865c9d2dc8cd",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Stock Broker' and 'Floor Broker' are under 41-3031.00 only, and buying and selling for clients are Tasks 23196, 23192 and 23194. Exact ALIAS."
+  },
+  {
+   "id": "PW-DISC-1bcd0807df86fff9",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Protection Engineer' is under 17-2071.00 only, so the anchor is right. None of its 22 tasks names relays or fault studies. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

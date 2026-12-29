@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG043-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG043",
+ "record": {
+  "file": "scope/ingest/IG043.json",
+  "sha256": "d8ce253767678e9332e0308bbbfde80fc123dcc45726b59fa0d69dd149c82fff",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-147d9fd15cd3f6a2",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Data Governance Analyst' (15-1243.00) is the nearest title. None of the 11 general tasks of 13-1111.00 names AI, bias or a risk register. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-14897e80d9614800",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Of the 19 tasks only 725 and 729 are placing a risk; negotiating with several underwriters is not named. NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

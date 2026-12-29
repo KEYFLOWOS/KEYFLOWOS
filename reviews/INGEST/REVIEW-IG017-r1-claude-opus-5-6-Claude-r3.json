@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG017-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG017",
+ "record": {
+  "file": "scope/ingest/IG017.json",
+  "sha256": "3c74458e723e9e8269caef69629fffc6275df352a4fd976e396d1c73f8140dba",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-07c8008835d8fb1d",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "'Credit Card Specialist' (43-4041.00 and 13-2071.00) is the nearest title. The 16 tasks authorise and check credit; blocking cards, scheme settlement and disputes are not named. Related, NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-07e636222559ff07",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Listed under 29-1216.00 and otherwise only the residual 29-1229.00. Tasks 7786, 7785, 7787 and 7789 cover diagnosis and non-surgical treatment of complex illness. One specialty, no own duties: ALIAS, as LC-D69 did for Oncologist."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

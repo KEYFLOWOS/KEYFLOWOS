@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG044-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG044",
+ "record": {
+  "file": "scope/ingest/IG044.json",
+  "sha256": "5e08cfcc9f8d5995be169f51e6ed5d8ec40ca6c02bc032342b7e6a932f93c0b9",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-14d266b97339c42f",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Radio Rigger' is under 49-2021.00 only, and climbing, lifting with rigging tools and fitting antennas are Tasks 19411, 19405 and 19402. 49-9052.00 lists no rigger title. ALIAS."
+  },
+  {
+   "id": "PW-DISC-14d7fe391eaa4479",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Ticket titles are split between 41-2011.00, 39-3031.00 and 43-4181.00. Setting up allocations, online sales and reports is not in the 28 tasks. Related, NEEDS_DOSSIER."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Telecommunications rigger: the evidence does not mention 49-9096.00 Riggers, where the bare title 'Rigger' is listed. Its general hoisting work does not install antennas, and 'Radio Rigger' settles the telecommunications sense, so the anchor stands.",
+   "fix": "A later revision should name 49-9096.00 and say why it is rejected."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}

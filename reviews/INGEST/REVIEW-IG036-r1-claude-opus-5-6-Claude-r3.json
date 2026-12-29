@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG036-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG036",
+ "record": {
+  "file": "scope/ingest/IG036.json",
+  "sha256": "f26534c27b67ff4ff94cf209bbe09f4ced1985fac972ee56dc275487a931acdf",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r3",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-10545ec646a03af4",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Word for word under 51-1011.00, 27-2012.00 and 27-2012.05: the LC-D69 MULTI case. The factory code is the incumbent-reported one and the right anchor. NEEDS_DOSSIER."
+  },
+  {
+   "id": "PW-DISC-10c0de00b507b43b",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "'Construction Insulation Installer' is under 47-2131.00 only; the other 'Insulation Installer' code is pipes and ducts. The five cited tasks cover the job. ALIAS."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:44:50Z"
+}
