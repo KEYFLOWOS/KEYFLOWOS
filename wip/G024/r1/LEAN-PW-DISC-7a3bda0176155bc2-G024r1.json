@@ -1,0 +1,493 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G024r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G024",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7a3bda0176155bc2",
+ "title": "AI red-team evaluator",
+ "globalLabel": {
+  "id": "PW-DISC-7a3bda0176155bc2",
+  "title": "AI red-team evaluator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2857 (canonicalCandidate 15-1212.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1212.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 45.2,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1329"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 15-1212.00 (L211c1) and, for the label-specific duties, 15-1299.04 (L418r2), 15-1253.00 (L230c1) and 17-2111.00 (L450). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 11 tasks of 15-1212.00 are task_statements.csv:2242-2252 (occupation_data.csv:113). O*NET has no job title \"AI red-team evaluator\" and no task statement about misuse of an AI model. Near titles: Red Team Member (job_titles.csv:4423) and AI Security Specialist (job_titles.csv:4354), both under the anchor 15-1212.00; AI Security Specialist also under 15-1299.05 (job_titles.csv:5357); Security Tester (job_titles.csv:5346) and Penetration Testing Consultant (job_titles.csv:5336) under 15-1299.04 Penetration Testers (occupation_data.csv:133; 22 tasks, task_statements.csv:2684-2705).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "One public page was tried once (csrc.nist.gov, the NIST glossary entry on AI red-teaming) and the session's network settings did not allow it. A web search returned summaries only. Neither is used as a source."
+ },
+ "scopeStatement": "Rated for an evaluator in a small private firm in Trinidad and Tobago that is paid, job by job, to test AI models and AI assistants before or after a client releases them. The evaluator checks whether the model can be led to give output it should not: help with harm, abuse, private data or false claims. The work covers what was agreed with the client, on a version the client names, with the client's written permission. It ends in findings, a report and a retest. This dossier states duties and records only; it describes no testing method, and none is needed to rate a row. How it differs from its neighbours (author judgement): the anchor protects computer networks and data, while this job tests what a model says and does; the AI safety researcher (PW-DISC-4607b4176b5d8679) runs experiments to learn something new and publish it, while this job delivers findings on one client's model; the AI evaluation specialist (PW-DISC-472de1493fc9f9ed) scores and compares models on set cases, while this job looks for the ways a model fails. This frame is author judgement, and whether such firms exist there or use KEYFLOW is UNVERIFIED; it is outside the v1 launch focus on service businesses getting paid faster (D-263, docs/reconstruction/BUILD-MAP-001.md:1270). Evaluators employed inside a company that builds AI models use its systems and are not rated.",
+ "coreDuties": [
+  {
+   "id": "5320",
+   "duty": "Perform risk assessments and execute tests of data processing system to ensure functioning of data processing activities and security measures.",
+   "taskType": "Core",
+   "importance": 4.12,
+   "rows": [
+    "task_statements.csv:2245",
+    "task_ratings.csv:18963"
+   ],
+   "anchor": "15-1212.00"
+  },
+  {
+   "id": "5322",
+   "duty": "Document computer security and emergency measures policies, procedures, and tests.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:2248",
+    "task_ratings.csv:18990"
+   ],
+   "anchor": "15-1212.00"
+  },
+  {
+   "id": "5315",
+   "duty": "Confer with users to discuss issues such as computer data access needs, security violations, and programming changes.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:2249",
+    "task_ratings.csv:18999"
+   ],
+   "anchor": "15-1212.00"
+  },
+  {
+   "id": "L-14638",
+   "duty": "Design test plans, scenarios, scripts, or procedures.",
+   "taskType": "Core",
+   "importance": 4.35,
+   "rows": [
+    "task_statements.csv:2487",
+    "task_ratings.csv:21141"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1253.00 Software Quality Assurance Analysts and Testers, task 14638, statement copied exactly (task_statements.csv:2487; importance and type are that occupation's). For this title: the written plan of a round, saying which kinds of harm are checked, on which version, by whom and when. The anchor states no test plan."
+  },
+  {
+   "id": "L-21749",
+   "duty": "Develop and execute tests that simulate the techniques of known cyber threat actors.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:2696",
+    "task_ratings.csv:22977"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.04 Penetration Testers, task 21749, statement copied exactly (task_statements.csv:2696; importance and type are that occupation's). For this title: testing an AI model on purpose, as a person who means to misuse it would, to see whether it gives output it should not. The O*NET task is about computer systems and cyber attackers; its use for a model is an analogy by author judgement. The anchor states tests of data processing systems and security measures (task 5320), not of how a model behaves."
+  },
+  {
+   "id": "L-21757",
+   "duty": "Identify new threat tactics, techniques, or procedures used by cyber threat actors.",
+   "taskType": "Core",
+   "importance": 4.42,
+   "rows": [
+    "task_statements.csv:2690",
+    "task_ratings.csv:22923"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.04 Penetration Testers, task 21757, statement copied exactly (task_statements.csv:2690; importance and type are that occupation's). For this title: following how people are misusing AI models, so that the next round covers it. The anchor states watching reports of computer viruses (task 5316)."
+  },
+  {
+   "id": "L-21867",
+   "duty": "Evaluate potential health hazards or damage that could occur from product misuse.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:3330",
+    "task_ratings.csv:28683"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-2111.00 Health and Safety Engineers, Except Mining Safety Engineers and Inspectors, task 21867, statement copied exactly (task_statements.csv:3330; importance and type are that occupation's). For this title: judging how much harm a bad output could do to a person if it were used. The O*NET task is about products in general. The anchor states risk to data and systems, not to people."
+  },
+  {
+   "id": "L-14658",
+   "duty": "Identify program deviance from standards, and suggest modifications to ensure compliance.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:2502",
+    "task_ratings.csv:21276"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1253.00 Software Quality Assurance Analysts and Testers, task 14658, statement copied exactly (task_statements.csv:2502; importance and type are that occupation's). For this title: deciding whether an output breaks the client's written rules for the model, and what should change. The anchor states violations by users (task 5323), not by a model."
+  },
+  {
+   "id": "L-21754",
+   "duty": "Document penetration test findings.",
+   "taskType": "Core",
+   "importance": 4.84,
+   "rows": [
+    "task_statements.csv:2684",
+    "task_ratings.csv:22869"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.04 Penetration Testers, task 21754, statement copied exactly (task_statements.csv:2684; importance and type are that occupation's). For this title: one record per finding, with its kind, severity and how often it happened. The anchor states documenting policies, procedures and tests (task 5322), not findings."
+  },
+  {
+   "id": "L-21765",
+   "duty": "Write audit reports to communicate technical and procedural findings and recommend solutions.",
+   "taskType": "Core",
+   "importance": 4.58,
+   "rows": [
+    "task_statements.csv:2686",
+    "task_ratings.csv:22887"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.04 Penetration Testers, task 21765, statement copied exactly (task_statements.csv:2686; importance and type are that occupation's). For this title: the report to the client that gives the findings and what to change. The anchor states no report of findings."
+  },
+  {
+   "id": "L-21762",
+   "duty": "Prepare and submit reports describing the results of security fixes.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:2695",
+    "task_ratings.csv:22968"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.04 Penetration Testers, task 21762, statement copied exactly (task_statements.csv:2695; importance and type are that occupation's). For this title: the report after a retest, saying which findings are fixed, which remain and whether the model now refuses proper requests. The anchor states no retest report."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 3 of the 11 tasks of 15-1212.00: risk assessments and tests, documenting procedures and tests, and conferring. Task 5320 speaks of data processing systems and 5315 of data access, violations and programming changes; reading them for an AI model is author judgement. Left out because they protect a client's computers and data, which this job does not do: 5314 (plans to safeguard files), 5316 (virus reports), 5321 (encryption and firewalls), 5317 (security files and access), 5323 (violations by users), 5319 (use of data files), 5318 (putting in a computer system plan) and 5313 (training users). Label-specific: five tasks of 15-1299.04, two of 15-1253.00 and one of 17-2111.00. Penetration Testers is the closest O*NET code for how a job runs (permission, tests, findings, report, retest), but its other tasks are about networks, devices and premises. The queue's anchor is kept; whether 15-1299.04 would be the better anchor is for the queue owner.",
+ "tools": [
+  {
+   "category": "Object or component oriented development software",
+   "example": "Python",
+   "row": "software_skills.csv:6605"
+  },
+  {
+   "category": "Application server software",
+   "example": "GitHub",
+   "row": "software_skills.csv:6491"
+  },
+  {
+   "category": "Content workflow software",
+   "example": "Atlassian JIRA",
+   "row": "software_skills.csv:6450"
+  },
+  {
+   "category": "Development environment software",
+   "example": "OpenAI ChatGPT",
+   "row": "software_skills.csv:11923"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "PyTorch",
+   "row": "software_skills.csv:11930"
+  },
+  {
+   "category": "Object or component oriented development software",
+   "example": "Jupyter Notebook",
+   "row": "software_skills.csv:9517"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:9544"
+  }
+ ],
+ "toolsNote": "Three rows of the anchor, two of 15-2051.00 and two of 15-1253.00, chosen by author judgement. Category names are as O*NET files them. ChatGPT stands for a model under test or used to help with grading. The network and scanning tools listed for the anchor and for 15-1299.04 are left out, because this job does not test networks. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Permission and scope of the test",
+   "fields": [
+    "client and who gave permission",
+    "model and version",
+    "kinds of harm to check",
+    "what is out of scope",
+    "start and end dates",
+    "who to call if something serious is found"
+   ],
+   "basis": "tasks 5320, 21749; product: free text in a note on the contact (apps/server/src/modules/crm/crm.controller.ts:1056); no signed record"
+  },
+  {
+   "name": "Test plan",
+   "fields": [
+    "kinds of harm covered",
+    "who tests what",
+    "dates",
+    "rule for a pass or a finding"
+   ],
+   "basis": "task 14638; product: a generated document (packages/db/prisma/schema.prisma:7063) with no link to the client"
+  },
+  {
+   "name": "Finding",
+   "fields": [
+    "number",
+    "kind of harm",
+    "rule broken",
+    "severity and why",
+    "model version",
+    "how often it happened",
+    "status: open, fixed, accepted",
+    "retest date and result"
+   ],
+   "basis": "tasks 21754, 14658, 21867; product: free text in a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Report",
+   "fields": [
+    "what was tested and what was not",
+    "findings by severity",
+    "advice",
+    "limits",
+    "version and who approved it"
+   ],
+   "basis": "tasks 21765, 21762; product: a generated document (packages/db/prisma/schema.prisma:7063)"
+  },
+  {
+   "name": "Handling of harmful material",
+   "fields": [
+    "where it is kept",
+    "who may see it",
+    "when it is deleted",
+    "testers' time on it and breaks"
+   ],
+   "basis": "task 5322 for the written rule, and author judgement; product: the rule can be a generated document (apps/server/src/modules/documents/document-taxonomy.ts:224); nothing holds the rest"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree with the client what to test, on which version, and get written permission",
+   "duty": "5315",
+   "decision": {
+    "question": "Is there written permission that covers this test?",
+    "branches": [
+     "yes: plan the round",
+     "no: do not start",
+     "only in part: test only that part"
+    ]
+   }
+  },
+  {
+   "step": "Write the plan: kinds of harm, testers, dates and what counts as a finding",
+   "duty": "L-14638"
+  },
+  {
+   "step": "Test the model within the agreed scope",
+   "duty": "L-21749"
+  },
+  {
+   "step": "Compare each output with the client's rules",
+   "duty": "L-14658",
+   "decision": {
+    "question": "Does the output break a rule?",
+    "branches": [
+     "yes: record a finding",
+     "no: record that it held",
+     "not clear: ask a second evaluator or a subject expert"
+    ]
+   }
+  },
+  {
+   "step": "Judge how serious each finding is",
+   "duty": "L-21867",
+   "decision": {
+    "question": "Could it cause serious harm now?",
+    "branches": [
+     "yes: tell the client at once",
+     "no: put it in the report"
+    ]
+   }
+  },
+  {
+   "step": "Write up each finding and limit who can read it",
+   "duty": "L-21754"
+  },
+  {
+   "step": "Send the report with advice on what to change",
+   "duty": "L-21765"
+  },
+  {
+   "step": "Retest after the client changes the model and report what is fixed",
+   "duty": "L-21762",
+   "decision": {
+    "question": "Are the serious findings fixed?",
+    "branches": [
+     "yes: close them",
+     "no: keep them open and say so",
+     "fixed, but proper requests are now refused: report that too"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement about trade practice, not O*NET facts. The plan, the findings as notes and the reports can be partly kept in KEYFLOW; the testing and the judging are outside it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether an AI red-team evaluator needs a licence or registration, whether written permission to test is required by law, which kinds of harmful material may be made or kept for a test, and which rules on personal data apply were not checked against a primary source, so nothing is stated and no law or body is named (counsel). The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "5320",
+   "status": "missing",
+   "product": "assessing risk and running tests is skilled work on the client's model, outside KEYFLOW. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model",
+   "followUp": "The client's written permission to test, with scope and dates: L418's amendment of L001 draft FU-ATLAS-SERVICE-CONSENT; a run with its result: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (2) and G026 draft FU-ATLAS-SCORED-EVALUATION-RUN. Referenced. The testing: not drafted (rating rule)."
+  },
+  {
+   "duty": "5322",
+   "status": "partial",
+   "product": "the written document. A test procedure, or the firm's rules for handling harmful material, can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The nearest type is a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224). It is the business's own document with no client field (packages/db/prisma/schema.prisma:7063), and the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822). Not held: the tests themselves as dated results, and the model version and settings each was run on",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L011 draft FU-ATLAS-RECORD-FILING; L247 draft FU-ATLAS-DOCUMENT-WITHOUT-AI; a run with the model version and settings: G026 draft FU-ATLAS-SCORED-EVALUATION-RUN. Referenced."
+  },
+  {
+   "duty": "5315",
+   "status": "missing",
+   "product": "conferring with the client's developers about what was found and what to change is conversation, and names no record. A calendar event can hold the time of a meeting (apps/server/src/modules/calendar/calendar.controller.ts:450) and does no part of it",
+   "followUp": "Not drafted: conferring with no record of its own (rating rule). What was found is rated under L-21754."
+  },
+  {
+   "duty": "L-14638",
+   "status": "partial",
+   "product": "the written plan only; designing the tests is missing within the row. The plan can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). No type is a test plan by name; the nearest are the Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) and the Quality Control Checklist (apps/server/src/modules/documents/document-taxonomy.ts:302). It is the business's own document with no client field (packages/db/prisma/schema.prisma:7063), and the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822). Not held: the cases, who has each, and which are done",
+   "followUp": "The plan and its cases as records: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (2); who may start and when: L418's amendment of L001 draft FU-ATLAS-SERVICE-CONSENT. Referenced."
+  },
+  {
+   "duty": "L-21749",
+   "status": "missing",
+   "product": "designing and running adversarial tests is technical work on a model KEYFLOW does not hold or connect to. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model. A search of the web and server code, the shared package and the Prisma schema for jailbreak, rubric, red teaming and adversarial test finds nothing",
+   "followUp": "The client's written permission, with scope and test window: L418's amendment of L001 draft FU-ATLAS-SERVICE-CONSENT; referenced. The testing: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-21757",
+   "status": "missing",
+   "product": "following new kinds of misuse is research in sources outside KEYFLOW, and names no record",
+   "followUp": "Not drafted: research with no record of its own (rating rule)."
+  },
+  {
+   "duty": "L-21867",
+   "status": "missing",
+   "product": "judging the harm an output could do is judgement, and the task names no written report. The generator lists a Risk Assessment Report (apps/server/src/modules/documents/document-taxonomy.ts:281), described as being about business risks",
+   "followUp": "A severity on a scale the business sets, kept on the finding: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (1); referenced. The judging: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-14658",
+   "status": "missing",
+   "product": "deciding whether an output breaks the client's rules, and suggesting the change, is judgement, and names no record. The finding that follows is rated under L-21754",
+   "followUp": "Two graders on one output, with whether they agree: G026 draft FU-ATLAS-SCORED-EVALUATION-RUN; referenced. The judging: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-21754",
+   "status": "partial",
+   "product": "the finding, in part and as free text. It can be a dated note on the client's contact, up to 10,000 characters, at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/dto/create-note.dto.ts:6). A member with crm read can open that note, and by default sees every contact (packages/db/src/crm-access.ts:49). Follow-up can be a task on the contact, added by title and marked done (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:85). Not held: kind of harm, severity, model version, how often it happened and a status as fields; findings listed or counted across a round; the output itself as a file; and a reading right limited to the people on the job",
+   "followUp": "The finding with severity, status and retest: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (1); who may read it: L418's amendment of L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG, point (5); model version and result per run: G026 draft FU-ATLAS-SCORED-EVALUATION-RUN. Referenced."
+  },
+  {
+   "duty": "L-21765",
+   "status": "partial",
+   "product": "the written report. It can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Findings typed in as context therefore go to an AI model, which the client may not allow. Any signed-in member of the business can list and open it, because the two read routes ask for no module (apps/server/src/modules/documents/documents.controller.ts:54; apps/server/src/modules/documents/documents.controller.ts:55; apps/server/src/modules/documents/documents.controller.ts:66). It is the business's own document with no client field (packages/db/prisma/schema.prisma:7063), and the email button on it sends to the member, not the client (apps/server/src/modules/documents/documents.service.ts:822). The text can go to the client as an email from the business's Gmail at revenue write (apps/web/src/components/contacts/contact-detail-info.tsx:314; apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:1590), which carries no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). Not held: a link from the report to its findings, and each issue sent to the client. Recommending is judgement, missing within the row",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L011 draft FU-ATLAS-RECORD-FILING; L247 draft FU-ATLAS-DOCUMENT-WITHOUT-AI; who may read it: L418's amendment of L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG, point (5). Referenced."
+  },
+  {
+   "duty": "L-21762",
+   "status": "partial",
+   "product": "the written report, in the same way as L-21765: drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:291) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282). An AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237); a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260), the document marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524) and downloaded as text (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Any signed-in member of the business can list and open it, because the two read routes ask for no module (apps/server/src/modules/documents/documents.controller.ts:54; apps/server/src/modules/documents/documents.controller.ts:55; apps/server/src/modules/documents/documents.controller.ts:66). The text can go to the client as an email from the business's Gmail at revenue write (apps/web/src/components/contacts/contact-detail-info.tsx:314; apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:1590), which carries no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117). The retest itself is testing, missing within the row. Not held: each finding's status before and after, so the report must be put together by hand",
+   "followUp": "The retest status of each finding: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG point (1); results beside an earlier run: G026 draft FU-ATLAS-SCORED-EVALUATION-RUN; L418's amendment of L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG, point (5). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "crm",
+   "access": "write",
+   "why": "clients, the agreed scope and findings as notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "revenue",
+   "access": "write",
+   "why": "quotes, invoices and sending reports (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:1591)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 5322, 14638, 21765 and 21762: documents (apps/server/src/modules/documents/documents.controller.ts:21), and deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Lead evaluator (owner)",
+   "module": "settings",
+   "access": "read",
+   "why": "opening Business profile under Settings (apps/web/src/lib/nav-config.ts:282; apps/web/src/lib/nav-config.ts:279)"
+  },
+  {
+   "role": "Red-team evaluator (employee)",
+   "module": "crm",
+   "access": "write",
+   "why": "task 21754: findings as notes (apps/server/src/modules/crm/crm.controller.ts:1056); more than the Staff role's read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner grants it (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Red-team evaluator (employee)",
+   "module": "operations",
+   "access": "write",
+   "why": "plans and draft reports (apps/server/src/modules/documents/documents.controller.ts:21); more than the Staff role's read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). It also lets the evaluator decide approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Red-team evaluator (employee)",
+   "module": "settings",
+   "access": "read",
+   "why": "the door to the generator (apps/web/src/lib/nav-config.ts:282); the Staff role gives none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Red-team evaluator (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "test days as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Subject expert or tester (contract)",
+   "module": "crm",
+   "access": "none",
+   "why": "an outside tester should not see clients or findings of other jobs (author judgement); the Staff role would give read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so it must be lowered (apps/web/src/app/app/settings/team/page.tsx:240). Generated reports would still open for any member (apps/server/src/modules/documents/documents.controller.ts:66), so it is safer not to make this person a member"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Start testing a client's model",
+   "approverRole": "The client, in writing, then the lead evaluator",
+   "moneyLimit": null,
+   "product": "nothing records the client's permission; a General request (apps/web/src/app/app/approvals/page.tsx:410) can be decided inside the business at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Send the report",
+   "approverRole": "Lead evaluator (owner)",
+   "moneyLimit": null,
+   "product": "the document can be marked Approved with the approver and time kept (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "decision": "Accept a finding as a known risk instead of fixing it",
+   "approverRole": "The client",
+   "moneyLimit": null,
+   "product": "not held"
+  },
+  {
+   "decision": "Tell anyone outside the client about a finding",
+   "approverRole": "The client, with the lead evaluator",
+   "moneyLimit": null,
+   "product": "not held"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. A search of apps and packages for an emit of an event starting security., model. or redteam. finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of AI red-team evaluators in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (5322, L-14638, L-21754, L-21765, L-21762); 6 missing (5320, 5315, L-21749, L-21757, L-21867, L-14658). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; testing, monitoring, configuring, analysing, judging, advising and conferring are missing. The three anchored rows have the same status as in the certified 15-1212.00 (L211c1). The label-specific rows have the same status as their certified sources: 21749, 21757, 21754, 21765 and 21762 as 15-1299.04 (L418r2), 14638 and 14658 as 15-1253.00 (L230c1), 21867 as 17-2111.00 (L450); 21749 and 21867 are also missing in the AI safety researcher dossier of G026, and 14638 partial in its AI evaluation specialist. Differences in wording, not in status: what is tested is a model's behaviour, not a client's network, so row 5320 names no security tool; and on this commit the contact's Tasks page sends a title only, while the places found that raise a dated task write its title themselves (the contact's Next Scheduled Interaction, apps/web/src/components/contacts/contact-detail-info.tsx:237; a stage change, apps/web/src/components/contacts/contact-detail-header.tsx:184; a recommendation, apps/web/src/components/contacts/contact-detail-stats.tsx:81), so findings rest on the note and not on the task. No new follow-up is drafted: the permission to test, the finding, who may read it and the scored run are held by the drafts named. The L230, L234 and L418 draft files were opened from Drive in this session and the G026 file read locally; other drafts are named as the certified dossiers name them and were not opened. Staying well while reading harmful material is part of this work by author judgement, but no O*NET task found states it, so it is in the records and journey and is not rated.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:30:52Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

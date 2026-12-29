@@ -1,0 +1,502 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G024r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G024",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-60ecc50303e7391a",
+ "title": "AI operations specialist",
+ "globalLabel": {
+  "id": "PW-DISC-60ecc50303e7391a",
+  "title": "AI operations specialist",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1582 (canonicalCandidate 15-1244.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "15-1244.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": 43.5,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1191"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 15-1244.00 (L216c1) and, for the label-specific duties, 15-2051.00 (L481), 15-1253.00 (L230c1), 15-1299.08 (L205c1), 15-1231.00 (L427r2) and 15-1232.00 (L196c2). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header. The 20 tasks of 15-1244.00 are task_statements.csv:2430-2449 (occupation_data.csv:122). O*NET has no job title \"AI operations specialist\" and no title naming machine learning operations. Near titles: Machine Learning Engineer (job_titles.csv:5461, under 15-1299.08, and job_titles.csv:5662, under 15-2051.00); Site Reliability Engineer (job_titles.csv:4967) and DevOps Engineer (job_titles.csv:4937), both under 15-1252.00; Artificial Intelligence Specialist (job_titles.csv:4443, under 15-1221.00). A search of the job titles for operations with AI finds no other.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built.",
+  "web": "One public page was tried once (csrc.nist.gov, the NIST glossary entry on AI red-teaming) and the session's network settings did not allow it. A web search returned summaries only. Neither is used as a source."
+ },
+ "scopeStatement": "READING CHOSEN: the title is ambiguous. It can mean (a) running machine-learning models that are live, or (b) running AI tools inside an ordinary business, such as setting up assistants and automations for staff. This dossier is written for reading (a), because the queue anchors the title on 15-1244.00, whose work is keeping live systems running. The title alone does not settle it, and the choice is the owner's to confirm. WHAT THE OTHER READING WOULD CHANGE: the anchor would no longer fit well. The work would be nearer 15-1211.00 (Computer Systems Analysts), with duties such as fitting ready-made software to its users (task_statements.csv:2214) and improving work flow (task_statements.csv:2212), and 15-1232.00, with training users and writing guides (task_statements.csv:2304). The duties on live model quality, releases and data (L-21837, L-14639, L-21826) would mostly go, the records would be a list of tools with their owners, a guide for staff and a rule on what may be typed into them, and the person would work in the business KEYFLOW serves, so more of the work could touch KEYFLOW's own AI. FRAME: a specialist at a small company in Trinidad and Tobago that runs AI assistants and models for client businesses under monthly contracts, on hosted services. How it differs from its neighbours (author judgement): the AI infrastructure engineer (PW-DISC-748eb7782fdd31cf) designs and builds the machines and platform, while this job looks after the models running on them; the AI evaluation specialist (PW-DISC-472de1493fc9f9ed) compares models for a client's choice, while this job checks that a model already in use still works and acts when it does not. The frame is author judgement (UNVERIFIED), and it is outside the v1 launch focus on service businesses getting paid faster (D-263, docs/reconstruction/BUILD-MAP-001.md:1270).",
+ "coreDuties": [
+  {
+   "id": "1319",
+   "duty": "Plan, coordinate, and implement network security measures to protect data, software, and hardware.",
+   "taskType": "Core",
+   "importance": 4.56,
+   "rows": [
+    "task_statements.csv:2430",
+    "task_ratings.csv:20628"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1318",
+   "duty": "Maintain and administer computer networks and related computing environments, including computer hardware, systems software, applications software, and all configurations.",
+   "taskType": "Core",
+   "importance": 4.08,
+   "rows": [
+    "task_statements.csv:2433",
+    "task_ratings.csv:20655"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1324",
+   "duty": "Confer with network users about solutions to existing system problems.",
+   "taskType": "Core",
+   "importance": 3.79,
+   "rows": [
+    "task_statements.csv:2435",
+    "task_ratings.csv:20673"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1330",
+   "duty": "Maintain logs related to network functions, as well as maintenance and repair records.",
+   "taskType": "Core",
+   "importance": 3.65,
+   "rows": [
+    "task_statements.csv:2437",
+    "task_ratings.csv:20691"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1325",
+   "duty": "Monitor network performance to determine whether adjustments are needed and where changes will be needed in the future.",
+   "taskType": "Core",
+   "importance": 3.57,
+   "rows": [
+    "task_statements.csv:2438",
+    "task_ratings.csv:20700"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "1323",
+   "duty": "Recommend changes to improve systems and network configurations, and determine hardware or software requirements related to such changes.",
+   "taskType": "Core",
+   "importance": 3.32,
+   "rows": [
+    "task_statements.csv:2442",
+    "task_ratings.csv:20736"
+   ],
+   "anchor": "15-1244.00"
+  },
+  {
+   "id": "L-21837",
+   "duty": "Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest.",
+   "taskType": "Core",
+   "importance": 4.25,
+   "rows": [
+    "task_statements.csv:2902",
+    "task_ratings.csv:24831"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.00 Data Scientists, task 21837, statement copied exactly (task_statements.csv:2902; importance and type are that occupation's). For this title: checking a live model against recent real cases, and having it retrained or its instructions changed when its answers get worse. The anchor states monitoring of network performance (task 1325), not the quality of answers."
+  },
+  {
+   "id": "L-14639",
+   "duty": "Test system modifications to prepare for implementation.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:2491",
+    "task_ratings.csv:21177"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1253.00 Software Quality Assurance Analysts and Testers, task 14639, statement copied exactly (task_statements.csv:2491; importance and type are that occupation's). For this title: trying a new model version or changed instructions before clients get it. The anchor states no test before a change."
+  },
+  {
+   "id": "L-14684",
+   "duty": "Establish functional or system standards to address operational requirements, quality requirements, and design constraints.",
+   "taskType": "Core",
+   "importance": 3.61,
+   "rows": [
+    "task_statements.csv:2781",
+    "task_ratings.csv:23742"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1299.08 Computer Systems Engineers/Architects, task 14684, statement copied exactly (task_statements.csv:2781; importance and type are that occupation's). For this title: setting what the service must meet, such as answer quality, speed, availability and cost, and when an alert is raised. The anchor states no standards."
+  },
+  {
+   "id": "L-21826",
+   "duty": "Clean and manipulate raw data using statistical software.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:2907",
+    "task_ratings.csv:24876"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.00 Data Scientists, task 21826, statement copied exactly (task_statements.csv:2907; importance and type are that occupation's). For this title: keeping the data a live model relies on clean and up to date. The anchor states nothing about data preparation."
+  },
+  {
+   "id": "L-19007",
+   "duty": "Document help desk requests and resolutions.",
+   "taskType": "Core",
+   "importance": 3.43,
+   "rows": [
+    "task_statements.csv:2290",
+    "task_ratings.csv:19368"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1231.00 Computer Network Support Specialists, task 19007, statement copied exactly (task_statements.csv:2290; importance and type are that occupation's). For this title: the record of a wrong answer or outage that a client reports and how it was settled. The anchor states network logs and repair records (task 1330), not requests and their resolution."
+  },
+  {
+   "id": "L-1291",
+   "duty": "Refer major hardware or software problems or defective products to vendors or technicians for service.",
+   "taskType": "Core",
+   "importance": 3.4,
+   "rows": [
+    "task_statements.csv:2302",
+    "task_ratings.csv:19476"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1232.00 Computer User Support Specialists, task 1291, statement copied exactly (task_statements.csv:2302; importance and type are that occupation's). For this title: sending a fault to the company that supplies the model or the hosting. The anchor states no referral."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 6 of the 20 tasks of 15-1244.00: security, administration, conferring with users, logs, performance and recommendations. The tasks speak of networks; reading them for a hosted AI service is author judgement. Left out because hosted services leave them to the hosting company or they concern equipment: 15205 (replacing components), 1322 (hardware and system software design, the infrastructure engineer's), 1321 (startup and shutdown), 1327 (tapes and paper), 1329 (equipment records), 1332 (parts) and 1320 (consoles; see 1325). Left out as office or user support that another person does: 15206 (email and virus protection), 15208 (voice services), 1326 (training users) and 1333 (purchases). Left out as covered by a closer task or not distinctive: 1317 (backups), 1328 (customer needs; see L-14684) and 15207 (following new technology). Label-specific: two tasks of 15-2051.00 and one each of 15-1253.00, 15-1299.08, 15-1231.00 and 15-1232.00. The first four of these duties (live quality, release tests, service standards and data) are what sets the title apart from systems administration.",
+ "tools": [
+  {
+   "category": "Analytical or scientific software",
+   "example": "Mlflow",
+   "row": "software_skills.csv:11918"
+  },
+  {
+   "category": "Object or component oriented development software",
+   "example": "Python",
+   "row": "software_skills.csv:11929"
+  },
+  {
+   "category": "Development environment software",
+   "example": "OpenAI ChatGPT",
+   "row": "software_skills.csv:11923"
+  },
+  {
+   "category": "Application server software",
+   "example": "Docker",
+   "row": "software_skills.csv:8383"
+  },
+  {
+   "category": "Application server software",
+   "example": "GitHub",
+   "row": "software_skills.csv:8403"
+  },
+  {
+   "category": "Cloud-based management software",
+   "example": "Splunk Enterprise",
+   "row": "software_skills.csv:8559"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Amazon Elastic Compute Cloud EC2",
+   "row": "software_skills.csv:8333"
+  },
+  {
+   "category": "Graphical user interface development software",
+   "example": "Grafana Labs Grafana Cloud",
+   "row": "software_skills.csv:10996"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "ServiceNow",
+   "row": "software_skills.csv:8553"
+  }
+ ],
+ "toolsNote": "Three rows of 15-2051.00, five of the anchor and one of 15-1299.08, chosen by author judgement. Category names are as O*NET files them. All are used outside KEYFLOW.",
+ "records": [
+  {
+   "name": "Service record",
+   "fields": [
+    "client and what the service is for",
+    "model and version in use",
+    "instructions and settings",
+    "data it relies on and when last refreshed",
+    "version to go back to",
+    "owner"
+   ],
+   "basis": "tasks 1318, 21826; no product record"
+  },
+  {
+   "name": "Change and event log",
+   "fields": [
+    "date and time",
+    "service",
+    "change, release or outage",
+    "cause",
+    "who acted",
+    "result"
+   ],
+   "basis": "task 1330; product: free text in a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) or a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "name": "Quality check",
+   "fields": [
+    "date",
+    "model version",
+    "recent cases checked",
+    "share answered correctly",
+    "earlier result",
+    "action taken"
+   ],
+   "basis": "tasks 21837, 14639; no product record"
+  },
+  {
+   "name": "Problem report",
+   "fields": [
+    "client and who reported it",
+    "question asked and answer given",
+    "severity",
+    "what was done",
+    "supplier case number",
+    "time closed and client told"
+   ],
+   "basis": "tasks 19007, 1291; product: a task on the contact (apps/server/src/modules/crm/crm.controller.ts:1293) with a note (apps/server/src/modules/crm/crm.controller.ts:1056); the ticket record is in the deferred Helpdesk (packages/shared/src/v1-modules.ts:189)"
+  },
+  {
+   "name": "Usage and cost",
+   "fields": [
+    "month",
+    "client",
+    "requests handled",
+    "supplier charge",
+    "limit agreed"
+   ],
+   "basis": "task 1325; product: the supplier's charge can be an expense at expenses write that names the client (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:277); the usage is not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree what the service must meet: quality, speed, availability and cost",
+   "duty": "L-14684"
+  },
+  {
+   "step": "Test a new model version or changed instructions",
+   "duty": "L-14639",
+   "decision": {
+    "question": "Is it at least as good as the version in use?",
+    "branches": [
+     "yes: ask for approval to release",
+     "no: keep the version in use and report why",
+     "better on some cases only: release to a few users first"
+    ]
+   }
+  },
+  {
+   "step": "Release it and record the change and the version to go back to",
+   "duty": "1330"
+  },
+  {
+   "step": "Watch errors, speed, use and cost",
+   "duty": "1325",
+   "decision": {
+    "question": "Is something out of range?",
+    "branches": [
+     "service down or slow: find out whether it is ours or the supplier's",
+     "cost too high: recommend a change",
+     "nothing: carry on"
+    ]
+   }
+  },
+  {
+   "step": "Check a sample of recent answers",
+   "duty": "L-21837",
+   "decision": {
+    "question": "Are the answers getting worse?",
+    "branches": [
+     "yes, the data is old: refresh the data",
+     "yes, since the last release: go back to the earlier version",
+     "yes, cause not known: have the model checked and corrected",
+     "no: record the result"
+    ]
+   }
+  },
+  {
+   "step": "Record a problem a client reports",
+   "duty": "L-19007"
+  },
+  {
+   "step": "Send a supplier fault to the supplier",
+   "duty": "L-1291"
+  },
+  {
+   "step": "Tell the client what happened and what was done",
+   "duty": "1324"
+  }
+ ],
+ "journeyNote": "Author judgement about trade practice, not O*NET facts. The log, the problem report and the supplier email can be partly kept in KEYFLOW; every other step is done outside it.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether this specialist or a company that runs AI services for others needs a licence or registration, which data-protection rules apply when client data is sent to a model hosted abroad, and whether an outage or a leak must be reported were not checked against a primary source, so nothing is stated and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "1319",
+   "status": "missing",
+   "product": "planning and putting in place protection for the service, such as who holds the access keys and what client data the model may see, is technical work outside KEYFLOW, and names no record",
+   "followUp": "A security event with who was told: planned S3-E6-INCIDENT-CAPA-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6519, todo); referenced. The security work: not drafted (rating rule)."
+  },
+  {
+   "duty": "1318",
+   "status": "missing",
+   "product": "running and administering the deployed models and their settings is technical upkeep outside KEYFLOW, and the task names no record. A search of apps/web/src and the Prisma schema for model registry and model monitoring finds nothing. KEYFLOW's own AI credit count (apps/web/src/app/app/settings/business/billing-tab.tsx:563) is about the business's use of KEYFLOW, not about models it runs for clients",
+   "followUp": "Each client's system with its version, environment and upgrade history: the research draft FU-ATLAS-MAINTENANCE-PLAN, L202 amendment, points (1) and (2), as L234's amendment of L230 describes it; referenced. A model version would be recorded there. The administering: not drafted (rating rule)."
+  },
+  {
+   "duty": "1324",
+   "status": "missing",
+   "product": "conferring with a client's users about a problem is conversation, and names no record. What was reported and settled is rated under L-19007",
+   "followUp": "The request the conversation is about, with its status: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; referenced. The conferring: not drafted (rating rule)."
+  },
+  {
+   "duty": "1330",
+   "status": "partial",
+   "product": "the log, in part and as free text. A release, change or outage can be typed into the Notes of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), with its start and end; the Staff role allows this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). A new event is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and other staff then do not see it (apps/server/src/modules/calendar/calendar-permission.service.ts:49). Afterwards the calendar screens show the text (apps/web/src/app/app/calendar/event-drawer.tsx:412) but change only the status or the times (apps/web/src/app/app/calendar/event-drawer.tsx:272; apps/web/src/app/app/calendar/master-calendar.tsx:281; apps/web/src/app/app/calendar/master-calendar.tsx:320), so a later entry is a new event. For one client, an entry can instead be a dated note on the client's contact, up to 10,000 characters, at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97; apps/server/src/modules/crm/dto/create-note.dto.ts:6), which the Staff role does not have (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). Not held: entries by client service, with model version, cause and who made the change as fields, and logs written by the service itself",
+   "followUp": "An event log per client system with its changes: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (1); version history: the research draft FU-ATLAS-MAINTENANCE-PLAN, L202 amendment, point (1). Referenced."
+  },
+  {
+   "duty": "1325",
+   "status": "missing",
+   "product": "watching speed, errors, use and cost and deciding what to adjust is monitoring, done in tools outside KEYFLOW. The product's 'Local GPU' label (apps/web/src/components/key/key-tier-badge.tsx:23) says where KEY's AI ran, not how a client's model performs",
+   "followUp": "Readings per client system with a flag when out of range: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (3); referenced. The monitoring: not drafted (rating rule)."
+  },
+  {
+   "duty": "1323",
+   "status": "missing",
+   "product": "recommending a change, such as another model, more capacity or a cheaper setting, is judgement; the task names no written report",
+   "followUp": "The readings behind a recommendation: the research draft FU-ATLAS-MAINTENANCE-PLAN, L216 amendment, point (3); referenced. The recommending: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-21837",
+   "status": "missing",
+   "product": "testing and correcting a live model is done in the specialist's own tools. The product tests its own assistant, KEY, through an internal route (apps/server/src/modules/key-cortex/key-cortex-audit.controller.ts:170) that no page in apps/web/src calls; it does not take a client's model. A search of apps/web/src and the Prisma schema for model drift finds nothing",
+   "followUp": "A run with its scores set beside an earlier run: G026 draft FU-ATLAS-SCORED-EVALUATION-RUN; referenced. The testing: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-14639",
+   "status": "missing",
+   "product": "testing a new version before release is technical work on the service, and names no record. The release, once made, is rated under 1330",
+   "followUp": "Test runs and release criteria: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG, points (2) and (3); referenced. The testing: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-14684",
+   "status": "missing",
+   "product": "deciding the standards the service must meet is judgement, and the task names no written document. An agreed standard could be typed into a quote or a generated document, which does no part of setting it",
+   "followUp": "Release criteria per client: L230 draft FU-ATLAS-SOFTWARE-DEFECT-LOG, point (3); a contract response target: L074 draft FU-ATLAS-SERVICE-LEVEL-REVIEW. Referenced. The setting: not drafted (rating rule)."
+  },
+  {
+   "duty": "L-21826",
+   "status": "missing",
+   "product": "cleaning and preparing data is done in the specialist's own tools on data kept outside KEYFLOW, and names no record",
+   "followUp": "Not drafted: a skilled act with no record of its own (rating rule)."
+  },
+  {
+   "duty": "L-19007",
+   "status": "partial",
+   "product": "the record, in part and as free text. A report and how it was settled can be typed into the Notes of a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), up to 5,000 characters (apps/server/src/modules/calendar/dto/calendar.dto.ts:28), with its start and end; the Staff role allows this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103). At crm write, which the Staff role does not have (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), it can be a task on the client's contact, opened and completed (apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:85), with the resolution as a note (apps/server/src/modules/crm/crm.controller.ts:1056). Helpdesk, the product's ticket record, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189) and not counted. Not held: a number, a severity, a state between open and done, the question and the wrong answer as fields, and counts per client and month",
+   "followUp": "L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments; planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo), which holds cases with a service target. Referenced."
+  },
+  {
+   "duty": "L-1291",
+   "status": "partial",
+   "product": "sending the fault on, in part. The model or hosting company can be a contact marked Supplier (apps/server/src/modules/crm/crm.controller.ts:617; packages/shared/src/contact-relationship.ts:6), and the referral an email from the business's Gmail, opened from the contact (apps/web/src/components/contacts/contact-detail-info.tsx:314) and sent at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:1590). The Staff role has revenue read only (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner sends it or grants more in Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240). Not held: the supplier's case number as a field, a link to the fault, and the reply, which is not kept on the fault",
+   "followUp": "The referral with its case number: L057 draft FU-ATLAS-IT-SUPPORT-REQUEST with its L182 and L196 amendments (L196 point (1)); referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "AI operations specialist (employee)",
+   "module": "bookings",
+   "access": "write",
+   "why": "the change and event log as calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "AI operations specialist (employee)",
+   "module": "crm",
+   "access": "write",
+   "why": "problem reports as tasks and notes on the client (apps/server/src/modules/crm/crm.controller.ts:1293; apps/server/src/modules/crm/crm.controller.ts:1056); more than the Staff role's read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner grants it (apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "AI operations specialist (employee)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); sending email to a supplier needs write (apps/server/src/modules/commerce/commerce.controller.ts:1590)"
+  },
+  {
+   "role": "AI operations specialist (employee)",
+   "module": "expenses",
+   "access": "read",
+   "why": "the Staff role gives this (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); entering supplier charges is left to the owner"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "revenue",
+   "access": "write",
+   "why": "supplier emails (apps/server/src/modules/commerce/commerce.controller.ts:1591), quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922)"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "expenses",
+   "access": "write",
+   "why": "the supplier's charges (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Owner or technical lead",
+   "module": "crm",
+   "access": "write",
+   "why": "clients and suppliers as contacts (apps/server/src/modules/crm/crm.controller.ts:617)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Release a new model version to clients",
+   "approverRole": "Owner or technical lead",
+   "moneyLimit": null,
+   "product": "no approval type is made for it; a General request (apps/web/src/app/app/approvals/page.tsx:410) could ask for it, decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Raise the monthly spending limit with a supplier",
+   "approverRole": "Owner or technical lead",
+   "moneyLimit": null,
+   "product": "a Purchase Order or Expense request on the Approvals page (apps/web/src/app/app/approvals/page.tsx:415; apps/web/src/app/app/approvals/page.tsx:412; apps/web/src/lib/nav-config.ts:339), which can be made at expenses write (apps/server/src/modules/approvals/approval-request.service.ts:27) and is decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); an expense can be entered without one (apps/server/src/modules/expenses/expenses.controller.ts:169)"
+  },
+  {
+   "decision": "Let a model use a new set of the client's data",
+   "approverRole": "The client",
+   "moneyLimit": null,
+   "product": "not held as an approval; the client's answer can be typed into a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The flow router sends it. events to an IT support technician (apps/server/src/modules/flow-signal/flow-router.service.ts:74); a search of apps and packages for an emit of an event starting it., incident., server. or model. finds none.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on licensing or registration of this work in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 3 partial (1330, L-19007, L-1291); 9 missing (1319, 1318, 1324, 1325, 1323, L-21837, L-14639, L-14684, L-21826). Rating rule (LC-D64): partial only where a page a user can reach does part of the duty or keeps its own record; testing, monitoring, configuring, analysing, judging, advising and conferring are missing. The six anchored rows have the same status as in the certified 15-1244.00 (L216c1) and in the AI infrastructure engineer dossier of G025. The label-specific rows have the same status as their certified sources: 21837 and 21826 as 15-2051.00 (L481), 14639 as 15-1253.00 (L230c1), 14684 as 15-1299.08 (L205c1), 19007 as 15-1231.00 (L427r2) and 1291 as 15-1232.00 (L196c2); 19007 and 1291 are also partial in the NOC technician dossier of G025. Differences in wording, not in status: the systems are models on hosted services, not a client's network, so row 1318 names versions and settings rather than devices, and logs are held first as calendar events, as in G025, rather than as visit bookings; calendar text cannot be corrected on the calendar screens afterwards. No new follow-up is drafted: the version of a client's system and its upgrades are in the L202 amendment as L234's draft file describes it. The L080, L216, L230 and L234 draft files were opened from Drive in this session and the G026 file read locally; other drafts are named as the certified dossiers name them and were not opened.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:30:54Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}

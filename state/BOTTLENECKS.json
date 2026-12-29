@@ -1637,10 +1637,10 @@
    "ready": 402,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 621,
+   "remainingLabels": 619,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 15,
    "next": [
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
