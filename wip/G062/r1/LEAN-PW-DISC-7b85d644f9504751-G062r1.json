@@ -1,0 +1,659 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G062r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G062",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-7b85d644f9504751",
+ "title": "Public works supervisor",
+ "globalLabel": {
+  "id": "PW-DISC-7b85d644f9504751",
+  "title": "Public works supervisor",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2905 (canonicalCandidate 47-1011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "47-1011.00"
+ ],
+ "relevance": {
+  "tier": "B",
+  "score": "54.6",
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1334"
+ },
+ "derivedFrom": "New dossier. Anchor baseline: certified 47-1011.00 (LEAN-47-1011.00-L111c4.json, ledgers/CL-LEAN-20261222-A588-r1.json). Label rows were compared by script with the newest certified lean dossiers of their own codes: 37-1012.00 (L069c4, CL-LEAN-20261222-A583-r1), 53-7081.00 (L351, CL-LEAN-20261218-A396-r1), 47-4051.00 (L165c2, CL-LEAN-20261217-A304-r1), 53-6041.00 (L175c2, CL-LEAN-20261217-A307-r1), 47-2151.00 (L269, CL-LEAN-20261218-A316-r1) and 49-1011.00 (L024c2, CL-LEAN-20261222-A573-r1).",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:711. The 15 tasks of 47-1011.00 are task_statements.csv:13630-13644. O*NET lists no title spelled Public Works Supervisor, Foreman or Superintendent. Near titles: \"Highway Maintenance Supervisor\" (47-1011.00, job_titles.csv:28131), \"Road Supervisor\" (47-1011.00, job_titles.csv:28187), \"Street Supervisor\" (47-1011.00, job_titles.csv:28210), \"Sewer Maintenance Supervisor\" (47-1011.00, job_titles.csv:28194), \"Water Systems Supervisor\" (47-1011.00, job_titles.csv:28236), \"Utilities and Maintenance Supervisor\" (47-1011.00, job_titles.csv:28233), \"Public Works Director\" (11-1021.00, job_titles.csv:153), \"Public Works Inspector\" (47-4011.00, job_titles.csv:30033), \"Public Works Technician\" (47-4071.00, job_titles.csv:30245), \"Sanitation Supervisor\" (37-1011.00, job_titles.csv:20391), \"Grounds Maintenance Supervisor\" (37-1012.00, job_titles.csv:20405), \"Refuse Collector Supervisor\" (53-1042.00, job_titles.csv:50018), \"Garbage Collection Supervisor\" (53-1043.00, job_titles.csv:50092).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on public works and on live streaming) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the person who runs the day-to-day crews that keep a district's roads, drains, water pipes, parks and refuse rounds going, between the works manager or engineer and the crew leaders. They take in reports, put jobs in order, send crews and trucks, call in contractors, and answer for finished work. OPEN OWNER QUESTION: this is usually a post in a public body. v1 launches for a Trinidad and Tobago service business (docs/reconstruction/BUILD-MAP-001.md:1270); whether KEYFLOW serves public bodies at all is not settled (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)) and is not decided here. The rows are rated on what any v1 business could do, for example a private firm that does road, drain and grounds work under contract; they do not say a public body should use KEYFLOW. Which body in Trinidad and Tobago is responsible for which roads, drains, water pipes or refuse is UNVERIFIED; where water or refuse is run by someone else, rows L-11541 and L-7183 fall away. It differs from the anchor in spreading one crew pool over several unlike services, in work that starts from the public's reports, and in work on roads that stay open. Nearest labels: Materials recovery facility supervisor (PW-DISC-78e46446099219c9, G057r1) runs one sorting plant and its bales; Municipal inspector (PW-DISC-56bcd10a27de1e45, G051r1) enforces rules and leads no crew; Municipal administrator (PW-DISC-9c6a1f47bf0fd27b, 11-3012.00) runs offices and services; Drainage worker (PW-DISC-3a5aa3f9b83aff20, 47-2151.00) and Sports grounds manager (PW-DISC-55a684f61a72a1df, an alias of 37-1012.00) each cover one part. None is the same job. O*NET lists supervisors of single parts (roads, sewers, water systems) under the anchor and of refuse and parks under other codes; none joins them.",
+ "coreDuties": [
+  {
+   "id": "20291",
+   "duty": "Inspect work progress, equipment, or construction sites to verify safety or to ensure that specifications are met.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:13630",
+    "task_ratings.csv:119421"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11426",
+   "duty": "Supervise, coordinate, or schedule the activities of construction or extractive workers.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:13632",
+    "task_ratings.csv:119439"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11432",
+   "duty": "Assign work to employees, based on material or worker requirements of specific jobs.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:13633",
+    "task_ratings.csv:119448"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11425",
+   "duty": "Estimate material or worker requirements to complete jobs.",
+   "taskType": "Core",
+   "importance": 4.14,
+   "rows": [
+    "task_statements.csv:13635",
+    "task_ratings.csv:119466"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11435",
+   "duty": "Analyze worker or production problems and recommend solutions, such as improving production methods or implementing motivational plans.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:13636",
+    "task_ratings.csv:119475"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11429",
+   "duty": "Order or requisition materials or supplies.",
+   "taskType": "Core",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:13637",
+    "task_ratings.csv:119484"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11434",
+   "duty": "Train workers in construction methods, operation of equipment, safety procedures, or company policies.",
+   "taskType": "Core",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:13638",
+    "task_ratings.csv:119493"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11427",
+   "duty": "Confer with managerial or technical personnel, other departments, or contractors to resolve problems or to coordinate activities.",
+   "taskType": "Core",
+   "importance": 3.91,
+   "rows": [
+    "task_statements.csv:13640",
+    "task_ratings.csv:119511"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11436",
+   "duty": "Arrange for repairs of equipment or machinery.",
+   "taskType": "Core",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:13641",
+    "task_ratings.csv:119520"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "11431",
+   "duty": "Record information, such as personnel, production, or operational data on specified forms or reports.",
+   "taskType": "Core",
+   "importance": 3.64,
+   "rows": [
+    "task_statements.csv:13643",
+    "task_ratings.csv:119538"
+   ],
+   "anchor": "47-1011.00"
+  },
+  {
+   "id": "L-11202",
+   "duty": "Schedule work for crews, depending on work priorities, crew or equipment availability, or weather conditions.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:11249",
+    "task_ratings.csv:98271"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 37-1012.00 First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers, task 11202, statement copied exactly (task_statements.csv:11249; importance and type are that occupation's). For this title: deciding which crew goes where when a blocked drain, a broken road, uncut verges and a missed refuse round all wait, and changing it when rain comes. The statement is a grounds supervisor's; the anchor schedules crews without naming priorities, equipment or weather"
+  },
+  {
+   "id": "L-8634",
+   "duty": "Prepare work orders for repair, maintenance, or changes in traffic systems.",
+   "taskType": "Core",
+   "importance": 3.94,
+   "rows": [
+    "task_statements.csv:18520",
+    "task_ratings.csv:162936"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-6041.00 Traffic Technicians, task 8634, statement copied exactly (task_statements.csv:18520; importance and type are that occupation's). For this title: turning a report into a written job for the crew: place, defect, work wanted, materials. The statement is about traffic systems; here it covers roads, drains, parks and buildings"
+  },
+  {
+   "id": "L-11216",
+   "duty": "Investigate work-related complaints to verify problems and to determine responses.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:11264",
+    "task_ratings.csv:98406"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 37-1012.00 First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers, task 11216, statement copied exactly (task_statements.csv:11264; importance and type are that occupation's). For this title: going to see what a resident reported and deciding what will be done. The anchor names no complaint from the public. The statement is a grounds supervisor's and may also mean complaints from staff"
+  },
+  {
+   "id": "L-4876",
+   "duty": "Inspect, clean, and repair drainage systems, bridges, tunnels, and other structures.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:14462",
+    "task_ratings.csv:126909"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-4051.00 Highway Maintenance Workers, task 4876, statement copied exactly (task_statements.csv:14462; importance and type are that occupation's). For this title: seeing that drains, culverts and small bridges are checked, cleared and mended, above all before heavy rain. The statement is a highway worker's; the supervisor inspects and sends the crew"
+  },
+  {
+   "id": "L-8646",
+   "duty": "Establish procedures for street closures or for repair or construction projects.",
+   "taskType": "Supplemental",
+   "importance": 3.52,
+   "rows": [
+    "task_statements.csv:18535",
+    "task_ratings.csv:163071"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-6041.00 Traffic Technicians, task 8646, statement copied exactly (task_statements.csv:18535; importance and type are that occupation's). For this title: writing how a road will be closed or narrowed for a job, with signs, a way round and who is told. The statement is a traffic technician's"
+  },
+  {
+   "id": "L-11541",
+   "duty": "Train or supervise others in laying pipe.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:14085",
+    "task_ratings.csv:123516"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 47-2151.00 Pipelayers, task 11541, statement copied exactly (task_statements.csv:14085; importance and type are that occupation's). For this title: leading the gang that lays or mends water and drain pipes, where that is part of the works department. The statement is a pipelayer's"
+  },
+  {
+   "id": "L-11225",
+   "duty": "Tour grounds, such as parks, botanical gardens, cemeteries, or golf courses, to inspect conditions of plants and soil.",
+   "taskType": "Core",
+   "importance": 4.21,
+   "rows": [
+    "task_statements.csv:11250",
+    "task_ratings.csv:98280"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 37-1012.00 First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers, task 11225, statement copied exactly (task_statements.csv:11250; importance and type are that occupation's). For this title: walking parks, playing fields and cemeteries to see what needs cutting, planting or repair"
+  },
+  {
+   "id": "L-7183",
+   "duty": "Organize schedules for refuse collection.",
+   "taskType": "Supplemental",
+   "importance": 3.29,
+   "rows": [
+    "task_statements.csv:18820",
+    "task_ratings.csv:165609"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 53-7081.00 Refuse and Recyclable Material Collectors, task 7183, statement copied exactly (task_statements.csv:18820; importance and type are that occupation's). For this title: setting the days, trucks and crews for refuse rounds, where refuse is part of the works department. The statement is a collector's"
+  },
+  {
+   "id": "L-15264",
+   "duty": "Review, evaluate, accept, and coordinate completion of work bid from contractors.",
+   "taskType": "Supplemental",
+   "importance": 3.6,
+   "rows": [
+    "task_statements.csv:14788",
+    "task_ratings.csv:129789"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 49-1011.00 First-Line Supervisors of Mechanics, Installers, and Repairers, task 15264, statement copied exactly (task_statements.csv:14788; importance and type are that occupation's). For this title: choosing a contractor for work the crew cannot do and checking it is finished before it is paid. The statement is a repair supervisor's"
+  }
+ ],
+ "coreDutiesSelectionNote": "Kept: 10 of the anchor's 15 tasks. Left out: 11424 (reading blueprints) and 11430 (setting out), the engineer's or contractor's part of larger works; 11428 (fitting in with other construction activities), covered by 11427 and L-11202; 11433 (working alongside the crew), left to crew leaders; 11437 (personnel actions), usually the works manager's (author judgement). Label-specific: nine tasks copied exactly from six other codes: mixed-crew priorities, work orders, residents' complaints, drains and bridges, road closures, pipe gangs, park walks, refuse rounds and contractors. Four of the statements (4876, 8646, 11541, 7183) are a worker's or technician's own task; each source line says how the supervisor's part differs. Left out on purpose: 47-4051.00 task 4872 (setting out signs and cones), the crew's act.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28624"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:28627"
+  },
+  {
+   "category": "Inventory management software",
+   "example": "Inventory tracking software",
+   "row": "software_skills.csv:28622"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:28638"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Mi-Co Mi-Forms",
+   "row": "software_skills.csv:28623"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Work order software",
+   "row": "software_skills.csv:25348"
+  },
+  {
+   "category": "Materials requirements planning logistics and supply chain software",
+   "example": "Fleet management software",
+   "row": "software_skills.csv:31809"
+  },
+  {
+   "category": "Map creation software",
+   "example": "Routeware software",
+   "row": "software_skills.csv:31813"
+  }
+ ],
+ "toolsNote": "Five software rows O*NET lists for 47-1011.00, one for 37-1012.00 (work orders) and two for 53-7081.00 (fleet and refuse routes). Which systems a works department or contractor in Trinidad and Tobago uses was not checked. Trucks, rollers, mowers, pumps, signs and radios are equipment, not software.",
+ "records": [
+  {
+   "name": "Service request",
+   "fields": [
+    "date and how it came in",
+    "street or place",
+    "what is wrong",
+    "who reported it",
+    "urgency",
+    "job it led to",
+    "answer given and date"
+   ],
+   "basis": "task 11216; product: a contact note and a dated task"
+  },
+  {
+   "name": "Work order",
+   "fields": [
+    "number",
+    "place and defect",
+    "work wanted",
+    "crew and machine",
+    "materials used",
+    "finished and checked by"
+   ],
+   "basis": "tasks 8634, 11432, 11429; product: a booking with notes"
+  },
+  {
+   "name": "Daily works report",
+   "fields": [
+    "date and weather",
+    "crew present and hours",
+    "jobs done with quantity",
+    "machines used and faults",
+    "near misses or injuries"
+   ],
+   "basis": "task 11431; product: free text in a calendar event"
+  },
+  {
+   "name": "Drain, bridge and park check",
+   "fields": [
+    "place",
+    "last checked",
+    "condition",
+    "photograph",
+    "action and by when"
+   ],
+   "basis": "tasks 4876, 11225, 20291; product: free text in a calendar event"
+  },
+  {
+   "name": "Road closure sheet",
+   "fields": [
+    "street and section",
+    "from and to",
+    "signs and way round",
+    "who was told",
+    "permission reference"
+   ],
+   "basis": "task 8646; product: a drafted document"
+  },
+  {
+   "name": "Refuse round sheet",
+   "fields": [
+    "round and day",
+    "truck and crew",
+    "streets",
+    "missed or refused and why",
+    "load taken where"
+   ],
+   "basis": "task 7183; product: a booking per round"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Read the new reports from residents and the notes from yesterday's crews",
+   "duty": "L-11216"
+  },
+  {
+   "step": "Go and look at what is not clear",
+   "duty": "20291",
+   "decision": {
+    "question": "Is it a danger to the public now?",
+    "branches": [
+     "yes: make it safe today and send a crew",
+     "no: put it in order with the other jobs",
+     "not ours: pass it to whoever is responsible and tell the resident"
+    ]
+   }
+  },
+  {
+   "step": "Put the day's jobs in order and match crews and trucks",
+   "duty": "L-11202",
+   "decision": {
+    "question": "Does the weather allow road work today?",
+    "branches": [
+     "yes: keep the plan",
+     "no: move paving and send the crews to drains or indoor work"
+    ]
+   }
+  },
+  {
+   "step": "Write the job for each crew",
+   "duty": "L-8634"
+  },
+  {
+   "step": "Settle signs and the way round where the road stays open or closes",
+   "duty": "L-8646"
+  },
+  {
+   "step": "Check that material is in the yard and ask for what is short",
+   "duty": "11429"
+  },
+  {
+   "step": "See that the refuse rounds went out and cover a truck that is down",
+   "duty": "L-7183",
+   "decision": {
+    "question": "Can the round be finished today?",
+    "branches": [
+     "yes: move a crew or truck to it",
+     "no: set a new day and tell the streets missed"
+    ]
+   }
+  },
+  {
+   "step": "Call a contractor for work the crew cannot do",
+   "duty": "L-15264"
+  },
+  {
+   "step": "Write up the day: jobs done, hours, material and faults",
+   "duty": "11431"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which public body is responsible for which roads, drains, bridges, water pipes, parks and refuse, who may close a road and with what notice, what safety and first-aid rules apply to road and trench work, how public tenders and purchases must be made, and how public workers are hired and disciplined were not checked against a primary source. Nothing is stated, and no law or body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "20291",
+   "status": "missing",
+   "product": "looking at a patched road or a cleared drain to see that it is safe and right is inspecting. Around it only: findings can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: an inspection with place, photograph, defect, owner and closing date",
+   "followUp": "L061 draft FU-ATLAS-SITE-DIARY; L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L059 scored-audit amendment; planned S3-E6-HSSE-IPC-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:6725, todo). Referenced."
+  },
+  {
+   "duty": "11426",
+   "status": "partial",
+   "product": "the schedule. A worker's day on a job can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with one staff member (apps/web/src/app/app/bookings/page.tsx:472), a place (packages/db/prisma/schema.prisma:3918) and notes (packages/db/prisma/schema.prisma:3917); the same person cannot be given two overlapping bookings (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397), and it can be moved to a new time (apps/server/src/modules/bookings/bookings.controller.ts:161; apps/web/src/app/app/bookings/page.tsx:587). A service has to exist first, because the form asks for one (apps/web/src/app/app/bookings/components/booking-form.tsx:245). Not held: a crew booked as one, a truck or digger tied to the same job, and progress on a job that takes several days. Supervising is missing",
+   "followUp": "L004 draft FU-ATLAS-SHIFT-ROTA with its L029 crew amendment; research draft FU-ATLAS-WORK-ORDER with its L064 and L069 amendments (crew and machines); planned H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo). Referenced."
+  },
+  {
+   "duty": "11432",
+   "status": "partial",
+   "product": "giving a named worker a job: a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with one staff member (apps/web/src/app/app/bookings/page.tsx:472), a place (packages/db/prisma/schema.prisma:3918) and notes (packages/db/prisma/schema.prisma:3917). A worker can be a staff member at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:542; apps/web/src/app/app/bookings/page.tsx:661), with weekly bookable hours (apps/server/src/modules/bookings/bookings.controller.ts:597; apps/web/src/app/app/bookings/components/catalog-capacity/availability-editors.tsx:280); the Free plan allows one and the next plan five (apps/server/src/modules/subscriptions/plans.ts:347; apps/server/src/modules/subscriptions/plans.ts:401). Not held: matching the job to who is trained or licensed for the machine, and a job followed to done by the worker given it",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L006 draft FU-ATLAS-BOOKING-REASSIGN; planned H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo). Referenced."
+  },
+  {
+   "duty": "11425",
+   "status": "missing",
+   "product": "working out the asphalt, pipe, hours and people for a job is calculating. Around it only: stock on hand can be read on the Inventory page (apps/web/src/lib/nav-config.ts:223). Not held: quantities estimated per job and compared with what was used",
+   "followUp": "L110 draft FU-ATLAS-ESTIMATE-BUILDUP; L004 draft FU-ATLAS-SHIFT-ROTA. Referenced."
+  },
+  {
+   "duty": "11435",
+   "status": "partial",
+   "product": "one figure to start from and a place to write the answer. Bookings > Performance counts each worker's bookings for the week (apps/web/src/app/app/bookings/page.tsx:81; apps/web/src/app/app/bookings/components/performance-view.tsx:124; apps/web/src/app/app/bookings/components/performance-view.tsx:324), and a problem and the fix proposed can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: output, delays and repeat failures by street or crew. Analysing is a judgement",
+   "followUp": "L061 draft FU-ATLAS-SITE-DIARY with its L111 amendment (quantities per activity and crew); L004 draft FU-ATLAS-STAFF-FILE with its L012 amendment. Referenced."
+  },
+  {
+   "duty": "11429",
+   "status": "partial",
+   "product": "knowing what is in the yard, asking, and recording what was bought. Asphalt, pipe and paint can be stock per location with a reorder level, and the list can be filtered to what is at or below it (apps/web/src/lib/nav-config.ts:223; packages/db/prisma/schema.prisma:5902; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:158); the level comes in only with a spreadsheet import (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:281), because the add-stock step asks for a quantity and no level (apps/web/src/app/app/inventory/page.tsx:163). A Purchase Order request can be filed on the Approvals page at operations write (apps/web/src/app/app/approvals/page.tsx:415); the form asks for the approver's user ID (apps/web/src/app/app/approvals/page.tsx:423). What was bought is an expense or a supplier bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279). Not held: an order with items sent to a supplier; Procurement is hidden (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); L023 draft FU-ATLAS-SUPPLIER-BILL-DETAIL; G057 draft FU-ATLAS-REORDER-LEVEL-FORM. Referenced."
+  },
+  {
+   "duty": "11434",
+   "status": "partial",
+   "product": "the date and the material. A toolbox talk can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times and text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later. A Standard Operating Procedure or a Health & Safety Policy to teach from can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:310). Not held: who was trained, on which machine, and when it must be repeated. The teaching is missing",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE with its L020 credential amendment; L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "11427",
+   "status": "missing",
+   "product": "talking a problem through with engineers, the water or electricity company, contractors and the manager is conferring. Around it only: a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97) can keep what was agreed with an outside party. Not held: an issue with its owner and closing date",
+   "followUp": "L058 draft FU-ATLAS-PROJECT-RISK-LOG (issue log); L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "11436",
+   "status": "partial",
+   "product": "arranging it. The repair firm is a contact, followed up by a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293), and the cost is an expense or a supplier bill at expenses write (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30). The truck, mower or roller can be an Equipment entry with one expiry date in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:38; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:117), which the manager adds at content write (apps/server/src/modules/business-assets/business-assets.controller.ts:19). Not held: a fault report by the driver, a machine marked out of use, and its repair history",
+   "followUp": "L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L017 fault-log and L041 vehicle amendments; G013 draft FU-ATLAS-EQUIPMENT-MAINT-LOG; planned MD-INV-EQUIPMENT-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17668, todo). Referenced."
+  },
+  {
+   "duty": "11431",
+   "status": "partial",
+   "product": "free text. Who worked, what was done and which machine was used can be typed into a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), with its times and text typed in the Notes box (apps/web/src/app/app/calendar/create-event-dialog.tsx:277), read back in the event (apps/web/src/app/app/calendar/event-drawer.tsx:412) and marked done (apps/web/src/app/app/calendar/event-drawer.tsx:327). It is Private unless Team is chosen (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), names no person, and the calendar pages have no way to change the text later; a job's own details fit the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550). An Incident Report Template can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:282). Not held: a daily works report with quantities and hours that add up by street, job or month. Time tracking is hidden (packages/shared/src/v1-modules.ts:235)",
+   "followUp": "L061 draft FU-ATLAS-SITE-DIARY with its L111 amendment; L003 draft FU-ATLAS-INCIDENT. Referenced."
+  },
+  {
+   "duty": "L-11202",
+   "status": "partial",
+   "product": "the schedule itself. Each job is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with one staff member (apps/web/src/app/app/bookings/page.tsx:472), a place (packages/db/prisma/schema.prisma:3918) and notes (packages/db/prisma/schema.prisma:3917), moved one at a time when rain comes (apps/server/src/modules/bookings/bookings.controller.ts:161; apps/web/src/app/app/bookings/page.tsx:587). Not held: a waiting list of jobs in order of urgency, a crew and a truck on one job, moving a whole day at once, and any weather input",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L069 amendment (crew, machines, a weather move); L004 draft FU-ATLAS-SHIFT-ROTA; planned H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo). Referenced."
+  },
+  {
+   "duty": "L-8634",
+   "status": "partial",
+   "product": "writing the instruction. The job can be typed into the booking's notes at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:172; apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:550) on a booking that names the worker, place and time (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469). For a contractor, a Contractor SOW can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:248). Not held: a numbered work order with defect, photograph, materials, sign-off and cost, listed as open or closed. A search of the web app, server, schema and shared code for pothole, culvert, catch basin, street light, refuse collection, traffic management, road closure and public works finds nothing",
+   "followUp": "research draft FU-ATLAS-WORK-ORDER with its L057 and L064 amendments; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-11216",
+   "status": "partial",
+   "product": "keeping the complaint. The person is a contact (apps/server/src/modules/crm/crm.controller.ts:617), the complaint and the answer are a dated note on the contact at crm write (apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/app/app/crm/contacts/[contactId]/notes/page.tsx:97), and a promised date is a dated task raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Going to look and deciding are missing. Not held: a complaint with a number, a street, a status and the job it led to, or two complaints about one defect joined; Helpdesk is hidden (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-4876",
+   "status": "missing",
+   "product": "checking, clearing and mending drains and bridges is done on site. Around it only: the visit can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: a list of drains and structures with the last check, condition and next date",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; L050 draft FU-ATLAS-REPEAT-BOOKING (rounds); L011 draft FU-ATLAS-RECORD-FILING (photographs). The work itself is not proposed. Referenced."
+  },
+  {
+   "duty": "L-8646",
+   "status": "partial",
+   "product": "writing it down. A Standard Operating Procedure, a Health & Safety Policy or a Communication Plan for telling residents can be drafted with the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72) at operations write (apps/server/src/modules/documents/documents.controller.ts:21), whose sections can then be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260) (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:310; apps/server/src/modules/documents/document-taxonomy.ts:229); they start as general texts and hold no plan of the road. Not held: a closure with its street, dates, diversion and permission. Who may close a road is UNVERIFIED",
+   "followUp": "L097 draft FU-ATLAS-PERMIT-TO-WORK with point (4) of its L111 amendment (work in a public road); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-11541",
+   "status": "missing",
+   "product": "training or supervising a pipe gang is done at the trench. Around it only: a worker's day on the job can be a booking (apps/server/src/modules/bookings/bookings.controller.ts:207; row 11426). The certified 47-2151.00 rates it the same way",
+   "followUp": "Not proposed: supervising has no record of its own (rating rule). Training given: L004 draft FU-ATLAS-STAFF-FILE, referenced."
+  },
+  {
+   "duty": "L-11225",
+   "status": "missing",
+   "product": "walking the parks to see their condition is inspecting. Around it only: the walk and what was seen can be a calendar event at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:277). Not held: a condition per park with photographs and what changed since the last walk",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST with its L042 rounds amendment; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-7183",
+   "status": "partial",
+   "product": "a round as a dated entry. It can be a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/web/src/app/app/bookings/page.tsx:469) with one staff member (apps/web/src/app/app/bookings/page.tsx:472), a place (packages/db/prisma/schema.prisma:3918) and notes (packages/db/prisma/schema.prisma:3917), so a driver is named and the same person cannot be given two overlapping bookings (apps/server/src/modules/bookings/bookings.service.ts:1388; apps/server/src/modules/bookings/bookings.service.ts:1397). Not held: a round that repeats each week (no repeat setting was found on the booking or calendar pages), its streets in order, the truck, and which streets were missed",
+   "followUp": "L050 draft FU-ATLAS-REPEAT-BOOKING with its L225 collection-series amendment; L055 draft FU-ATLAS-METER-READINGS with its L190 amendment (stops in order); planned H1-E3-DISPATCH-BOARD-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1855, todo); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first). Referenced."
+  },
+  {
+   "duty": "L-15264",
+   "status": "partial",
+   "product": "the request and the bill. The price can be put up as a Purchase Order request and decided on the Approvals page at operations write (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134); the form asks for the approver's user ID (apps/web/src/app/app/approvals/page.tsx:423). The contractor's bill is entered at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:279) and marked paid (apps/server/src/modules/expenses/bills.controller.ts:55). Not held: bids side by side, the reason for the choice, and a sign-off of the finished work before payment. Judging bids and work is missing",
+   "followUp": "planned MD-PROC-SUPPLIER-QUOTES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17728, todo); L001 draft FU-ATLAS-BILL-PAY-APPROVAL; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first) for a public body's tender rules. Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Public works supervisor (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "jobs, rounds and staff members, the calendar and the Performance tab (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:542; apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/bookings/page.tsx:81)"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "residents, contractors and repair firms with notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293)"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "materials, repairs and contractor bills (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30); the same access can also mark a bill paid (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "procedures, contractor scopes and requests (apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); the same access also decides approval requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "settings",
+   "access": "read",
+   "why": "the way to Business profile, where documents are (apps/web/src/lib/nav-config.ts:282); the Staff role has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91)"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "storefront",
+   "access": "read",
+   "why": "reads stock in the yard (apps/web/src/lib/nav-config.ts:223); rows 11425 and 11429"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "revenue",
+   "access": "read",
+   "why": "the Inventory page sits in the Sales area (apps/web/src/lib/nav-config.ts:223)"
+  },
+  {
+   "role": "Public works supervisor (member)",
+   "module": "content",
+   "access": "none",
+   "why": "the manager adds machines to the Asset Registry (apps/server/src/modules/business-assets/business-assets.controller.ts:19); row 11436 also rests on crm and expenses, which this role can write"
+  },
+  {
+   "role": "Works manager or business owner",
+   "module": "operations",
+   "access": "write",
+   "why": "decides purchase and contractor requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Works manager or business owner",
+   "module": "content",
+   "access": "write",
+   "why": "trucks and machines in the Asset Registry (apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:110; apps/server/src/modules/business-assets/business-assets.controller.ts:19)"
+  },
+  {
+   "role": "Storekeeper or yard clerk",
+   "module": "storefront",
+   "access": "write",
+   "why": "stock in the yard (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623; apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:176)"
+  },
+  {
+   "role": "Crew leader (member)",
+   "module": "bookings",
+   "access": "read",
+   "why": "sees the jobs given; the Staff preset gives bookings write, so read is set per member"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The Staff preset gives write only on bookings, read on most others and no settings, team or AI access (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:91), so this role's access is set per member (apps/web/src/app/app/settings/team/page.tsx:240). Every partial row can be done in part with the supervisor's own access. The rows show how access would map if a works department or contractor used KEYFLOW, not that it should. Roles and their split are author judgement.",
+ "approvals": [
+  {
+   "decision": "Make a danger safe and stop unsafe work",
+   "approverRole": "Supervisor, at once",
+   "moneyLimit": null,
+   "product": "none, and none is needed"
+  },
+  {
+   "decision": "Close or narrow a road for a job",
+   "approverRole": "Works manager or the authority in charge of the road (UNVERIFIED)",
+   "moneyLimit": null,
+   "product": "none; a General request can be filed and decided at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134), which is not a legal permission"
+  },
+  {
+   "decision": "Buy material or take on a contractor",
+   "approverRole": "Works manager or business owner",
+   "moneyLimit": null,
+   "product": "a Purchase Order request (apps/web/src/app/app/approvals/page.tsx:415; apps/server/src/modules/approvals/approval.controller.ts:134); expenses write also saves a bill without approval (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "decision": "Accept a contractor's finished work before payment",
+   "approverRole": "Supervisor, then the works manager",
+   "moneyLimit": null,
+   "product": "none; a bill can be marked paid without it (apps/server/src/modules/expenses/bills.controller.ts:55)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. A public body has its own spending rules, which were not checked. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed: bookings, notes, expenses and documents are shared with other roles. A search of the web app, server, schema and shared code for pothole, culvert, catch basin, street light, refuse collection, traffic management, road closure and public works finds nothing, so no event for a report, a work order or a closure exists.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on a licence, certificate or safety training for this job, for drivers and machine operators, or for work in a public road in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 13 partial (11426, 11432, 11435, 11429, 11434, 11436, 11431, L-11202, L-8634, L-11216, L-8646, L-7183, L-15264); 6 missing (20291, 11425, 11427, L-4876, L-11541, L-11225). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All ten anchor rows have the same status as in the certified 47-1011.00, and all nine label rows the same status as in the certified dossiers of their own codes. For the reviewer's eye: 11426, 11432, L-11202 and L-7183 rest on the same thing, one booking for one worker; they are kept apart because the anchor and the two other codes are certified that way. L-8634 differs in its evidence, not its status: the certified 53-6041.00 counts a drafted document, and this file adds the booking's notes. 11429 counts the Purchase Order request as well as the bill. No new follow-up is drafted: every gap is held by a draft, a plan item or the open owner question named in the rows. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them and were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T15:54:19Z",
+  "note": "time this file was built"
+ },
+ "workerName": "Claude-Gauss"
+}
