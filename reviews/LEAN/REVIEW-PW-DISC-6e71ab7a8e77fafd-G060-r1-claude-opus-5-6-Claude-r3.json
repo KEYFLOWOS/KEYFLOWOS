@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6e71ab7a8e77fafd-G060r1.json",
+  "sha256": "541699e0ab7243aa1ac23ceaed038a2e1d62750ecbb17224a257ddf066697a33"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 4 partial, 10 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-697: the status is right and one cite is not. The row takes the recording of a payment from payment-record-modal.tsx:286, 29 and 30. That window is used only by FinancePipeline (finance-pipeline.tsx:519), and no page of the web app uses FinancePipeline. Line 286 is also a different act: it reads a payment from an uploaded proof. The payment form a v1 user reaches is on the invoice page (commerce/invoices/[id]/page.tsx:336, methods at :870) and posts to the same route the row names (commerce.controller.ts:2029). Partial therefore stands.",
+   "fix": "Cite the invoice page in place of the window."
+  },
+  {
+   "severity": "note",
+   "text": "The three partials on measurements, tags and quantities (12190, 12182, L-12155) are right under LC-D64: each task names a record, and a v1 page keeps it as fields or text. The hand and machine work is missing throughout.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Is Home-based seamstress (PW-DISC-ed07402fa1791ce1, scope/ingest/IG311.json) the same job? The same trade in another place. What its record names as its own, finding customers, prices and deposits, and piece work, is already partly here (12191, L-697, L-12155), so most rows would repeat. The exact title is under three certified codes and no single one holds the whole job, so a dossier is right for this label. The owner decides on the second one.",
+   "fix": "Consider covering Home-based seamstress by this dossier."
+  },
+  {
+   "severity": "note",
+   "text": "The whole-word search for garment, claim tag, claim ticket, ready for pickup and ready for collection was repeated on the web app and the schema and gives no line. The limits on stock were traced: the add-stock step asks for product, place and quantity only (inventory/page.tsx:143-166), and no web form sets the level at which to buy again, which comes only by spreadsheet. No registration, piece pay or uncollected goods rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:05:29Z"
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-73315111f415025c-G060r1.json",
+  "sha256": "66fbb4ddd006a297357f3ce370aeeeee09ed1b714f0883aee874873249a76b30"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "9265 (change or rotate displays or signage) is rated partial because the store visit can be a booking with notes. The task is a physical act and produces no record or schedule. LC-D64: partial only where a v1 page keeps the actual record or schedule the task produces, otherwise missing. LC-D64(1) makes a booking count where the task names coordinating, scheduling or assigning staff work, and this one does not. The dossier applies that rule to the same booking in L-23880 (fill shelves): there it is 'around it only' and the row is missing. 20754 (set up displays) is missing too. The certified 27-1026.00 does rate 9265 partial, but scope/CL-CORRECTION-D66B-r1.json lists that very row under observedOutOfScope as 'Physical arranging ... not changed', so it is an open correction and not a precedent.",
+   "fix": "Rate 9265 missing and keep the booking as 'around it only', or show which record the task itself produces."
+  },
+  {
+   "severity": "major",
+   "text": "9264 (place prices or descriptive signs) is rated partial on 'the price behind the sign'. The task is to place the sign, which the row itself calls physical. The product's price is what goes on the sign and is not a record of the task; the row says that no ticket, sign or list of signs to change is held. By LC-D64 this is missing, as the author has ruled for other physical acts against a certified partial (11637 in G056, 1945 in G045, 20597 in G042).",
+   "fix": "Rate 9264 missing and keep the price list as 'around it only', or show which record the task itself produces. Correct productGapsNote and the counts to 0 covered, 3 partial, 8 missing."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else holds. Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-23891, weighed as asked: partial is accepted, and thin. Disposing of goods or sending them back leaves a stock write-off or return with a reason, and a credit note, and v1 pages keep both. 20756 names inventory records, so partial is right. L-8127 names checking and reordering stock and is partial as in the certified 41-4012.00.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading as a field merchandiser fits the titles under the anchor (Grocery, Traveling Retail and Retail Service Merchandiser). The visual display reading would be an alias of 27-1026.00, as the dossier says. The owner should confirm it, and whether distributors and merchandising agencies are in v1's audience.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up FU-ATLAS-SHELF-CHECK is sound: a whole-word search for planogram, shelf, shelves, facings, store visit and merchandiser on the web app and the schema gives no line. If 9264 is changed, its place in the follow-up's source can stay. No price display, shelf date or store pass rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:05:29Z"
+}
