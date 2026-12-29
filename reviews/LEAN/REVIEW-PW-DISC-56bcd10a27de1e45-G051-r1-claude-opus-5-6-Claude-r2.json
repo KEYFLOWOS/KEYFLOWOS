@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-56bcd10a27de1e45-G051r1.json",
+  "sha256": "6e68ca25a95dc897351a4678fde85194df53fd5ba7e16f04d6e0be960bbe2243"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 14 duty rows and 9 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 13-1041.01, 13-1041.04, 11-9199.02, 43-4031.00, 47-4011.00, 33-2021.00 and 19-5011.00 (sha256 as certified): all seven label rows are equal, and each anchor row has the status of the certified row the dossier names for it (the anchor itself is certified in depth only). The selection note accounts for all 16 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src; GET gmail/threads has none, and the dossier says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21450 (partial here, missing for the Anti-money laundering analyst of this batch) weighed as the author asked. Partial is right: a council's report to another agency is ordinary correspondence, the certified 11-9199.02 row 15645 is partial on the same note, task and email, and roleAccess says the head of the unit or a clerk sends the email because the inspector has no revenue access.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The title is ambiguous and the dossier says so first, naming the O*NET code for each kind of inspection. That is the queue's own reason for a dossier (CL-GLOBAL-TITLES-D69-r5.json, R2_AUTHOR_RECHECK). The general reading is reasonable. The dossier claims no permit system or notice register, names no law or power of entry, and leaves to the owner whether KEYFLOW serves public bodies (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE).",
+   "fix": "None; keep the statements."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:11:31Z"
+}

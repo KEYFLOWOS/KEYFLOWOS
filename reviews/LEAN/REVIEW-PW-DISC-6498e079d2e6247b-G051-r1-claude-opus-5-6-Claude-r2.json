@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-6498e079d2e6247b-G051r1.json",
+  "sha256": "aeda4648ef97964fc428835489da324a2fc16fd35c6e5a1b950dc2fc0b17f9a4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 14 duty rows and 9 tool rows to the pinned CSVs (importance is null for 21458, 21460 and 21461 because O*NET gives none); every path:line cite resolves on main 9b154444. I opened the certified 13-2099.04 (L215c1), 11-9199.02 (L084c3), 13-1041.04 (L172c2) and 43-4031.00 (L033c1) (sha256 as certified): all eight label rows are equal. The selection note accounts for all 16 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src, and the role holds the modules those rows need.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21458 (missing; the certified 11-9199.02 row 15650 is partial) weighed as the author asked. Missing is right. The certified row finds issues in the firm's own activity log; here the issues are in customers' transactions, which KEYFLOW does not hold, and the closer row, 16045 of 13-2099.04, is missing.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21450 (missing; the certified 11-9199.02 row 15645 is partial) weighed as the author asked. Missing is acceptable. A report of suspicion about a named person cannot be kept where every member with crm read, or any member of the business, can open it, and I confirmed both (packages/db/src/crm-access.ts:48; apps/server/src/modules/documents/documents.controller.ts:67). It is the same treatment as reports of harm in Safeguarding officer (G023, L-19042). The added reason, that the analyst has no email access, is weaker, because that access is the dossier's own choice.",
+   "fix": "None needed; the first reason is enough."
+  },
+  {
+   "severity": "note",
+   "text": "Anchor and alias question. I confirm that O*NET lists AML Analyst only under 13-2099.04 (job_titles.csv:4212) and that no task of 13-1041.00 names laundering. All eight label rows, the centre of the job, come from 13-2099.04, which is certified. In my judgement 13-2099.04 is the better anchor, and the label is close to a plain alias of it. The queue kept the present anchor and refused an alias to it (CL-GLOBAL-TITLES-D69-r5.json, ALT_CROSS). Which applies is the queue owner's decision. A recorded ledger is not edited, so it is best settled before this dossier is recorded.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "No row says a suspicion about a named person may be kept in KEYFLOW, no law or body is named, and the text the policy generator is told to cite is marked as not checked. That is the right treatment.",
+   "fix": "None; keep it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:11:31Z"
+}
