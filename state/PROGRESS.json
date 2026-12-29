@@ -9750,7 +9750,7 @@
  },
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T02:58:34Z",
+  "asOf": "2026-12-29T03:11:53Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -9937,19 +9937,12 @@
    }
   },
   "leases": {
-   "open": 324,
+   "open": 201,
    "stale": 0,
-   "done": 1035,
-   "released": 2,
+   "done": 1157,
+   "released": 3,
    "takeovers": 6,
    "openUnits": [
-    {
-     "unit": "IG003-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:47Z"
-    },
     {
      "unit": "IG004-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
@@ -9970,13 +9963,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:29:13Z"
-    },
-    {
-     "unit": "IG008-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:47Z"
     },
     {
      "unit": "IG008-INGEST-REVIEW-R1-REDO2",
@@ -10005,13 +9991,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:30:20Z"
-    },
-    {
-     "unit": "IG012-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:47Z"
     },
     {
      "unit": "IG012-INGEST-REVIEW-R1-REDO2",
@@ -10049,25 +10028,11 @@
      "expiresUtc": "2026-12-29T05:30:55Z"
     },
     {
-     "unit": "IG017-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:47Z"
-    },
-    {
      "unit": "IG017-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:33:28Z"
-    },
-    {
-     "unit": "IG018-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:48Z"
     },
     {
      "unit": "IG018-INGEST-REVIEW-R1-REDO2",
@@ -10084,25 +10049,11 @@
      "expiresUtc": "2026-12-29T05:33:41Z"
     },
     {
-     "unit": "IG020-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:48Z"
-    },
-    {
      "unit": "IG020-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:33:47Z"
-    },
-    {
-     "unit": "IG021-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:48Z"
     },
     {
      "unit": "IG021-INGEST-REVIEW-R1-REDO2",
@@ -10140,25 +10091,11 @@
      "expiresUtc": "2026-12-29T05:34:17Z"
     },
     {
-     "unit": "IG026-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:49Z"
-    },
-    {
      "unit": "IG026-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:34:23Z"
-    },
-    {
-     "unit": "IG027-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:49Z"
     },
     {
      "unit": "IG027-INGEST-REVIEW-R1-REDO2",
@@ -10173,13 +10110,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:36:18Z"
-    },
-    {
-     "unit": "IG030-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:49Z"
     },
     {
      "unit": "IG030-INGEST-REVIEW-R1-REDO2",
@@ -10203,25 +10133,11 @@
      "expiresUtc": "2026-12-29T05:36:38Z"
     },
     {
-     "unit": "IG033-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:50Z"
-    },
-    {
      "unit": "IG033-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:36:44Z"
-    },
-    {
-     "unit": "IG034-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:50Z"
     },
     {
      "unit": "IG034-INGEST-REVIEW-R1-REDO2",
@@ -10231,25 +10147,11 @@
      "expiresUtc": "2026-12-29T05:36:50Z"
     },
     {
-     "unit": "IG035-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:50Z"
-    },
-    {
      "unit": "IG035-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:36:56Z"
-    },
-    {
-     "unit": "IG036-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:51Z"
     },
     {
      "unit": "IG036-INGEST-REVIEW-R1-REDO2",
@@ -10259,25 +10161,11 @@
      "expiresUtc": "2026-12-29T05:37:02Z"
     },
     {
-     "unit": "IG037-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:51Z"
-    },
-    {
      "unit": "IG037-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:37:08Z"
-    },
-    {
-     "unit": "IG038-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:51Z"
     },
     {
      "unit": "IG038-INGEST-REVIEW-R1-REDO2",
@@ -10287,25 +10175,11 @@
      "expiresUtc": "2026-12-29T05:37:14Z"
     },
     {
-     "unit": "IG039-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:52Z"
-    },
-    {
      "unit": "IG039-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:37:20Z"
-    },
-    {
-     "unit": "IG040-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:52Z"
     },
     {
      "unit": "IG040-INGEST-REVIEW-R1-REDO2",
@@ -10336,13 +10210,6 @@
      "expiresUtc": "2026-12-29T05:38:50Z"
     },
     {
-     "unit": "IG044-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:52Z"
-    },
-    {
      "unit": "IG044-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10364,13 +10231,6 @@
      "expiresUtc": "2026-12-29T05:39:11Z"
     },
     {
-     "unit": "IG047-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:52Z"
-    },
-    {
      "unit": "IG047-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10378,25 +10238,11 @@
      "expiresUtc": "2026-12-29T05:39:18Z"
     },
     {
-     "unit": "IG048-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:53Z"
-    },
-    {
      "unit": "IG048-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:39:24Z"
-    },
-    {
-     "unit": "IG049-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:53Z"
     },
     {
      "unit": "IG049-INGEST-REVIEW-R1-REDO2",
@@ -10413,13 +10259,6 @@
      "expiresUtc": "2026-12-29T05:39:36Z"
     },
     {
-     "unit": "IG051-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:53Z"
-    },
-    {
      "unit": "IG051-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10434,25 +10273,11 @@
      "expiresUtc": "2026-12-29T05:39:48Z"
     },
     {
-     "unit": "IG053-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:54Z"
-    },
-    {
      "unit": "IG053-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:39:54Z"
-    },
-    {
-     "unit": "IG054-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:54Z"
     },
     {
      "unit": "IG054-INGEST-REVIEW-R1-REDO2",
@@ -10469,25 +10294,11 @@
      "expiresUtc": "2026-12-29T05:40:06Z"
     },
     {
-     "unit": "IG056-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:54Z"
-    },
-    {
      "unit": "IG056-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:40:12Z"
-    },
-    {
-     "unit": "IG057-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:55Z"
     },
     {
      "unit": "IG057-INGEST-REVIEW-R1-REDO2",
@@ -10504,13 +10315,6 @@
      "expiresUtc": "2026-12-29T05:40:25Z"
     },
     {
-     "unit": "IG059-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:55Z"
-    },
-    {
      "unit": "IG059-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10525,13 +10329,6 @@
      "expiresUtc": "2026-12-29T05:49:07Z"
     },
     {
-     "unit": "IG072-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:55Z"
-    },
-    {
      "unit": "IG072-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10539,25 +10336,11 @@
      "expiresUtc": "2026-12-29T05:49:01Z"
     },
     {
-     "unit": "IG073-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:56Z"
-    },
-    {
      "unit": "IG074-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:48:49Z"
-    },
-    {
-     "unit": "IG075-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:56Z"
     },
     {
      "unit": "IG075-INGEST-REVIEW-R1-REDO2",
@@ -10574,13 +10357,6 @@
      "expiresUtc": "2026-12-29T05:48:37Z"
     },
     {
-     "unit": "IG077-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:56Z"
-    },
-    {
      "unit": "IG077-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10588,25 +10364,11 @@
      "expiresUtc": "2026-12-29T05:48:31Z"
     },
     {
-     "unit": "IG078-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:57Z"
-    },
-    {
      "unit": "IG078-INGEST-REVIEW-R2-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:48:25Z"
-    },
-    {
-     "unit": "IG079-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:57Z"
     },
     {
      "unit": "IG079-INGEST-REVIEW-R1-REDO2",
@@ -10623,13 +10385,6 @@
      "expiresUtc": "2026-12-29T05:48:13Z"
     },
     {
-     "unit": "IG081-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:57Z"
-    },
-    {
      "unit": "IG081-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10637,25 +10392,11 @@
      "expiresUtc": "2026-12-29T05:48:06Z"
     },
     {
-     "unit": "IG082-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:57Z"
-    },
-    {
      "unit": "IG082-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:48:00Z"
-    },
-    {
-     "unit": "IG083-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:58Z"
     },
     {
      "unit": "IG083-INGEST-REVIEW-R1-REDO2",
@@ -10672,25 +10413,11 @@
      "expiresUtc": "2026-12-29T05:47:48Z"
     },
     {
-     "unit": "IG085-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:58Z"
-    },
-    {
      "unit": "IG085-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:47:42Z"
-    },
-    {
-     "unit": "IG086-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:59Z"
     },
     {
      "unit": "IG086-INGEST-REVIEW-R1-REDO2",
@@ -10700,25 +10427,11 @@
      "expiresUtc": "2026-12-29T05:47:35Z"
     },
     {
-     "unit": "IG087-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:59Z"
-    },
-    {
      "unit": "IG087-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:47:29Z"
-    },
-    {
-     "unit": "IG088-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:27:59Z"
     },
     {
      "unit": "IG088-INGEST-REVIEW-R1-REDO2",
@@ -10728,25 +10441,11 @@
      "expiresUtc": "2026-12-29T05:47:23Z"
     },
     {
-     "unit": "IG089-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:00Z"
-    },
-    {
      "unit": "IG089-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:47:16Z"
-    },
-    {
-     "unit": "IG090-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:00Z"
     },
     {
      "unit": "IG090-INGEST-REVIEW-R1-REDO2",
@@ -10756,25 +10455,11 @@
      "expiresUtc": "2026-12-29T05:47:10Z"
     },
     {
-     "unit": "IG091-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:00Z"
-    },
-    {
      "unit": "IG091-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:47:04Z"
-    },
-    {
-     "unit": "IG092-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:01Z"
     },
     {
      "unit": "IG092-INGEST-REVIEW-R1-REDO2",
@@ -10791,13 +10476,6 @@
      "expiresUtc": "2026-12-29T05:46:51Z"
     },
     {
-     "unit": "IG094-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:01Z"
-    },
-    {
      "unit": "IG094-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10812,25 +10490,11 @@
      "expiresUtc": "2026-12-29T05:46:38Z"
     },
     {
-     "unit": "IG097-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:01Z"
-    },
-    {
      "unit": "IG097-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:46:26Z"
-    },
-    {
-     "unit": "IG098-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:02Z"
     },
     {
      "unit": "IG098-INGEST-REVIEW-R1-REDO2",
@@ -10840,20 +10504,6 @@
      "expiresUtc": "2026-12-29T05:46:20Z"
     },
     {
-     "unit": "IG099-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:02Z"
-    },
-    {
-     "unit": "IG100-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:02Z"
-    },
-    {
      "unit": "IG100-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -10861,25 +10511,11 @@
      "expiresUtc": "2026-12-29T05:46:07Z"
     },
     {
-     "unit": "IG101-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:02Z"
-    },
-    {
      "unit": "IG101-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:46:00Z"
-    },
-    {
-     "unit": "IG102-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:03Z"
     },
     {
      "unit": "IG102-INGEST-REVIEW-R1-REDO2",
@@ -10896,25 +10532,11 @@
      "expiresUtc": "2026-12-29T05:45:48Z"
     },
     {
-     "unit": "IG104-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:03Z"
-    },
-    {
      "unit": "IG104-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:45:41Z"
-    },
-    {
-     "unit": "IG105-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:03Z"
     },
     {
      "unit": "IG105-INGEST-REVIEW-R1-REDO2",
@@ -10924,25 +10546,11 @@
      "expiresUtc": "2026-12-29T05:45:35Z"
     },
     {
-     "unit": "IG106-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:04Z"
-    },
-    {
      "unit": "IG106-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:45:29Z"
-    },
-    {
-     "unit": "IG108-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:04Z"
     },
     {
      "unit": "IG108-INGEST-REVIEW-R1-REDO2",
@@ -10952,25 +10560,11 @@
      "expiresUtc": "2026-12-29T05:45:16Z"
     },
     {
-     "unit": "IG109-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:04Z"
-    },
-    {
      "unit": "IG109-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:45:10Z"
-    },
-    {
-     "unit": "IG110-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:05Z"
     },
     {
      "unit": "IG110-INGEST-REVIEW-R1-REDO2",
@@ -10980,25 +10574,11 @@
      "expiresUtc": "2026-12-29T05:45:04Z"
     },
     {
-     "unit": "IG111-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:05Z"
-    },
-    {
      "unit": "IG111-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:44:58Z"
-    },
-    {
-     "unit": "IG112-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:05Z"
     },
     {
      "unit": "IG112-INGEST-REVIEW-R1-REDO2",
@@ -11029,25 +10609,11 @@
      "expiresUtc": "2026-12-29T05:44:33Z"
     },
     {
-     "unit": "IG116-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:06Z"
-    },
-    {
      "unit": "IG116-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:44:27Z"
-    },
-    {
-     "unit": "IG117-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:06Z"
     },
     {
      "unit": "IG117-INGEST-REVIEW-R1-REDO2",
@@ -11057,25 +10623,11 @@
      "expiresUtc": "2026-12-29T05:44:21Z"
     },
     {
-     "unit": "IG118-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:06Z"
-    },
-    {
      "unit": "IG118-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:44:15Z"
-    },
-    {
-     "unit": "IG119-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:07Z"
     },
     {
      "unit": "IG119-INGEST-REVIEW-R2-REDO2",
@@ -11085,13 +10637,6 @@
      "expiresUtc": "2026-12-29T05:44:09Z"
     },
     {
-     "unit": "IG120-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:07Z"
-    },
-    {
      "unit": "IG120-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11099,25 +10644,11 @@
      "expiresUtc": "2026-12-29T05:44:03Z"
     },
     {
-     "unit": "IG237-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:07Z"
-    },
-    {
      "unit": "IG237-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:03:00Z"
-    },
-    {
-     "unit": "IG238-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:07Z"
     },
     {
      "unit": "IG238-INGEST-REVIEW-R1-REDO2",
@@ -11134,25 +10665,11 @@
      "expiresUtc": "2026-12-29T06:02:49Z"
     },
     {
-     "unit": "IG240-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:08Z"
-    },
-    {
      "unit": "IG240-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:02:43Z"
-    },
-    {
-     "unit": "IG241-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:08Z"
     },
     {
      "unit": "IG241-INGEST-REVIEW-R1-REDO2",
@@ -11183,13 +10700,6 @@
      "expiresUtc": "2026-12-29T06:02:20Z"
     },
     {
-     "unit": "IG245-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:08Z"
-    },
-    {
      "unit": "IG245-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11197,25 +10707,11 @@
      "expiresUtc": "2026-12-29T06:02:14Z"
     },
     {
-     "unit": "IG246-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:09Z"
-    },
-    {
      "unit": "IG246-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:02:08Z"
-    },
-    {
-     "unit": "IG247-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:09Z"
     },
     {
      "unit": "IG247-INGEST-REVIEW-R1-REDO2",
@@ -11232,25 +10728,11 @@
      "expiresUtc": "2026-12-29T06:01:56Z"
     },
     {
-     "unit": "IG249-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:09Z"
-    },
-    {
      "unit": "IG249-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:01:50Z"
-    },
-    {
-     "unit": "IG250-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:10Z"
     },
     {
      "unit": "IG250-INGEST-REVIEW-R2-REDO2",
@@ -11288,25 +10770,11 @@
      "expiresUtc": "2026-12-29T06:01:21Z"
     },
     {
-     "unit": "IG255-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:10Z"
-    },
-    {
      "unit": "IG255-INGEST-REVIEW-R2-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:01:15Z"
-    },
-    {
-     "unit": "IG256-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:10Z"
     },
     {
      "unit": "IG256-INGEST-REVIEW-R1-REDO2",
@@ -11323,25 +10791,11 @@
      "expiresUtc": "2026-12-29T06:01:03Z"
     },
     {
-     "unit": "IG258-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:11Z"
-    },
-    {
      "unit": "IG258-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:00:57Z"
-    },
-    {
-     "unit": "IG259-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:11Z"
     },
     {
      "unit": "IG259-INGEST-REVIEW-R1-REDO2",
@@ -11365,25 +10819,11 @@
      "expiresUtc": "2026-12-29T06:00:40Z"
     },
     {
-     "unit": "IG262-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:11Z"
-    },
-    {
      "unit": "IG262-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:00:34Z"
-    },
-    {
-     "unit": "IG263-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:12Z"
     },
     {
      "unit": "IG263-INGEST-REVIEW-R1-REDO2",
@@ -11393,25 +10833,11 @@
      "expiresUtc": "2026-12-29T06:00:28Z"
     },
     {
-     "unit": "IG264-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:12Z"
-    },
-    {
      "unit": "IG264-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:00:22Z"
-    },
-    {
-     "unit": "IG265-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:12Z"
     },
     {
      "unit": "IG265-INGEST-REVIEW-R1-REDO2",
@@ -11421,25 +10847,11 @@
      "expiresUtc": "2026-12-29T06:00:17Z"
     },
     {
-     "unit": "IG266-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:13Z"
-    },
-    {
      "unit": "IG266-INGEST-REVIEW-R2-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:00:11Z"
-    },
-    {
-     "unit": "IG267-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:13Z"
     },
     {
      "unit": "IG267-INGEST-REVIEW-R1-REDO2",
@@ -11456,13 +10868,6 @@
      "expiresUtc": "2026-12-29T05:59:59Z"
     },
     {
-     "unit": "IG269-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:13Z"
-    },
-    {
      "unit": "IG269-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11475,13 +10880,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:59:47Z"
-    },
-    {
-     "unit": "IG272-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:13Z"
     },
     {
      "unit": "IG272-INGEST-REVIEW-R1-REDO2",
@@ -11519,13 +10917,6 @@
      "expiresUtc": "2026-12-29T05:59:12Z"
     },
     {
-     "unit": "IG277-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:14Z"
-    },
-    {
      "unit": "IG277-INGEST-REVIEW-R2-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11540,13 +10931,6 @@
      "expiresUtc": "2026-12-29T05:59:01Z"
     },
     {
-     "unit": "IG279-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:14Z"
-    },
-    {
      "unit": "IG279-INGEST-REVIEW-R2-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11554,25 +10938,11 @@
      "expiresUtc": "2026-12-29T05:58:55Z"
     },
     {
-     "unit": "IG280-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:14Z"
-    },
-    {
      "unit": "IG280-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:58:49Z"
-    },
-    {
-     "unit": "IG281-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:15Z"
     },
     {
      "unit": "IG281-INGEST-REVIEW-R1-REDO2",
@@ -11594,13 +10964,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:58:25Z"
-    },
-    {
-     "unit": "IG285-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:15Z"
     },
     {
      "unit": "IG285-INGEST-REVIEW-R2-REDO2",
@@ -11631,25 +10994,11 @@
      "expiresUtc": "2026-12-29T05:58:00Z"
     },
     {
-     "unit": "IG289-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:15Z"
-    },
-    {
      "unit": "IG289-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:57:54Z"
-    },
-    {
-     "unit": "IG290-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:16Z"
     },
     {
      "unit": "IG290-INGEST-REVIEW-R1-REDO2",
@@ -11666,25 +11015,11 @@
      "expiresUtc": "2026-12-29T05:57:42Z"
     },
     {
-     "unit": "IG292-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:16Z"
-    },
-    {
      "unit": "IG292-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:57:36Z"
-    },
-    {
-     "unit": "IG293-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:16Z"
     },
     {
      "unit": "IG293-INGEST-REVIEW-R1-REDO2",
@@ -11694,25 +11029,11 @@
      "expiresUtc": "2026-12-29T05:57:30Z"
     },
     {
-     "unit": "IG294-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:17Z"
-    },
-    {
      "unit": "IG294-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:57:25Z"
-    },
-    {
-     "unit": "IG295-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:17Z"
     },
     {
      "unit": "IG295-INGEST-REVIEW-R1-REDO2",
@@ -11750,13 +11071,6 @@
      "expiresUtc": "2026-12-29T05:56:55Z"
     },
     {
-     "unit": "IG300-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:17Z"
-    },
-    {
      "unit": "IG300-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11776,13 +11090,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:56:37Z"
-    },
-    {
-     "unit": "IG303-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:18Z"
     },
     {
      "unit": "IG303-INGEST-REVIEW-R1-REDO2",
@@ -11806,25 +11113,11 @@
      "expiresUtc": "2026-12-29T05:56:19Z"
     },
     {
-     "unit": "IG306-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:18Z"
-    },
-    {
      "unit": "IG306-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:56:12Z"
-    },
-    {
-     "unit": "IG307-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:18Z"
     },
     {
      "unit": "IG307-INGEST-REVIEW-R1-REDO2",
@@ -11834,25 +11127,11 @@
      "expiresUtc": "2026-12-29T05:56:06Z"
     },
     {
-     "unit": "IG308-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:19Z"
-    },
-    {
      "unit": "IG308-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:56:00Z"
-    },
-    {
-     "unit": "IG309-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:19Z"
     },
     {
      "unit": "IG309-INGEST-REVIEW-R1-REDO2",
@@ -11862,25 +11141,11 @@
      "expiresUtc": "2026-12-29T05:55:54Z"
     },
     {
-     "unit": "IG310-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:19Z"
-    },
-    {
      "unit": "IG310-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:55:48Z"
-    },
-    {
-     "unit": "IG311-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:19Z"
     },
     {
      "unit": "IG311-INGEST-REVIEW-R1-REDO2",
@@ -11890,25 +11155,11 @@
      "expiresUtc": "2026-12-29T05:55:42Z"
     },
     {
-     "unit": "IG312-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:20Z"
-    },
-    {
      "unit": "IG312-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:55:36Z"
-    },
-    {
-     "unit": "IG313-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:20Z"
     },
     {
      "unit": "IG313-INGEST-REVIEW-R1-REDO2",
@@ -11918,13 +11169,6 @@
      "expiresUtc": "2026-12-29T05:55:31Z"
     },
     {
-     "unit": "IG314-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:20Z"
-    },
-    {
      "unit": "IG314-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -11932,25 +11176,11 @@
      "expiresUtc": "2026-12-29T05:55:25Z"
     },
     {
-     "unit": "IG315-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:21Z"
-    },
-    {
      "unit": "IG315-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:55:19Z"
-    },
-    {
-     "unit": "IG316-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:21Z"
     },
     {
      "unit": "IG316-INGEST-REVIEW-R1-REDO2",
@@ -11967,25 +11197,11 @@
      "expiresUtc": "2026-12-29T05:55:07Z"
     },
     {
-     "unit": "IG318-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:21Z"
-    },
-    {
      "unit": "IG318-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:55:01Z"
-    },
-    {
-     "unit": "IG319-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:22Z"
     },
     {
      "unit": "IG319-INGEST-REVIEW-R1-REDO2",
@@ -12002,13 +11218,6 @@
      "expiresUtc": "2026-12-29T05:54:49Z"
     },
     {
-     "unit": "IG321-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:22Z"
-    },
-    {
      "unit": "IG321-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -12021,13 +11230,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:54:37Z"
-    },
-    {
-     "unit": "IG323-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:22Z"
     },
     {
      "unit": "IG323-INGEST-REVIEW-R1-REDO2",
@@ -12044,13 +11246,6 @@
      "expiresUtc": "2026-12-29T05:54:25Z"
     },
     {
-     "unit": "IG325-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:23Z"
-    },
-    {
      "unit": "IG325-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -12063,13 +11258,6 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:54:13Z"
-    },
-    {
-     "unit": "IG327-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:23Z"
     },
     {
      "unit": "IG327-INGEST-REVIEW-R1-REDO2",
@@ -12093,13 +11281,6 @@
      "expiresUtc": "2026-12-29T05:53:55Z"
     },
     {
-     "unit": "IG330-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:23Z"
-    },
-    {
      "unit": "IG330-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
@@ -12121,25 +11302,11 @@
      "expiresUtc": "2026-12-29T06:09:18Z"
     },
     {
-     "unit": "IG333-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:24Z"
-    },
-    {
      "unit": "IG333-INGEST-REVIEW-R2-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:09:12Z"
-    },
-    {
-     "unit": "IG334-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:24Z"
     },
     {
      "unit": "IG334-INGEST-REVIEW-R1-REDO2",
@@ -12149,25 +11316,11 @@
      "expiresUtc": "2026-12-29T06:09:06Z"
     },
     {
-     "unit": "IG335-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:24Z"
-    },
-    {
      "unit": "IG335-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:09:00Z"
-    },
-    {
-     "unit": "IG342-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:25Z"
     },
     {
      "unit": "IG342-INGEST-REVIEW-R1-REDO2",
@@ -12191,25 +11344,11 @@
      "expiresUtc": "2026-12-29T06:09:31Z"
     },
     {
-     "unit": "IG360-INGEST-RECORD",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 1,
-     "expiresUtc": "2026-12-29T08:28:25Z"
-    },
-    {
      "unit": "IG360-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T06:09:25Z"
-    },
-    {
-     "unit": "SEQ-CL",
-     "worker": "Claude-r1",
-     "role": "RECORD",
-     "token": 10,
-     "expiresUtc": "2026-12-29T08:27:34Z"
     }
    ],
    "staleUnits": []
