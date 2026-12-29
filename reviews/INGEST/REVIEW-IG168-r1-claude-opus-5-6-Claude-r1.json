@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG168-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG168",
+ "record": {
+  "file": "scope/ingest/IG168.json",
+  "sha256": "45a40ce9d0663774a88b8de7d1b5dec598a6d4e00b5310d9a9be02a8b59c862a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-adabaad0450c8e98",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Marine insurance underwriter -> 13-2053.00 (exact, ALIAS). Agree. 'Marine Underwriter' is listed only under 13-2053.00, so the LC-D69 FINANCE pattern does not apply; assessing risk, declining it and authorising reinsurance are its tasks. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-adc0db26c3787c58",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Policy renewal adviser -> 41-3021.00 (narrower, NEEDS_DOSSIER). Agree. Renewals appear only inside Task 728 of 41-3021.00; retention calls, price explanation and suitability records are not among its 19 tasks. The 'Policy Advisor' titles in O*NET are public-policy posts, not insurance. NEEDS_DOSSIER is right. Checked line by line: 0 of 0 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
