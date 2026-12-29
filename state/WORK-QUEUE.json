@@ -30,8 +30,8 @@
   "doneBatches": 56,
   "byStatusRole": {
    "READY": {
-    "RECORD": 6,
-    "REVIEW": 6,
+    "RECORD": 8,
+    "REVIEW": 4,
     "AUTHOR": 361
    },
    "OWNER_BLOCKED": {
@@ -198,6 +198,37 @@
    "queuePosition": 5
   },
   {
+   "id": "G057-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G057",
+   "ids": [
+    "PW-DISC-7775ffb38c19627b",
+    "PW-DISC-78e46446099219c9"
+   ],
+   "titles": [
+    "Offshore installation manager",
+    "Materials recovery facility supervisor"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G057-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    56,
+    "G057-LEAN-RECORD"
+   ],
+   "queuePosition": 6
+  },
+  {
    "id": "G058-LEAN-RECORD",
    "class": "lean-global",
    "kind": "lean",
@@ -226,7 +257,38 @@
     57,
     "G058-LEAN-RECORD"
    ],
-   "queuePosition": 6
+   "queuePosition": 7
+  },
+  {
+   "id": "G059-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G059",
+   "ids": [
+    "PW-DISC-483b6b6354b3da50",
+    "PW-DISC-6484d8a183774d61"
+   ],
+   "titles": [
+    "Product manager",
+    "Costume maker"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G059-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    58,
+    "G059-LEAN-RECORD"
+   ],
+   "queuePosition": 8
   },
   {
    "id": "G001-LEAN-REVIEW-R2",
@@ -257,70 +319,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 7
-  },
-  {
-   "id": "G057-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G057",
-   "ids": [
-    "PW-DISC-7775ffb38c19627b",
-    "PW-DISC-78e46446099219c9"
-   ],
-   "titles": [
-    "Offshore installation manager",
-    "Materials recovery facility supervisor"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G057-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    56,
-    "G057-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
-   "id": "G059-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G059",
-   "ids": [
-    "PW-DISC-483b6b6354b3da50",
-    "PW-DISC-6484d8a183774d61"
-   ],
-   "titles": [
-    "Product manager",
-    "Costume maker"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G059-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    58,
-    "G059-LEAN-REVIEW-R1"
    ],
    "queuePosition": 9
   },
