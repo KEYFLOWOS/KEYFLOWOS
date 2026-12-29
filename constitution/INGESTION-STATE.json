@@ -1,18 +1,18 @@
 {
  "schema": "peopleworks.lc.ingestion-state.v1",
- "updatedUtc": "2026-12-29T01:13:10Z",
+ "updatedUtc": "2026-12-29T01:15:26Z",
  "ownerDecision": "LC-D33",
  "watermarks": {
   "latestOwnerDecision": "LC-D75",
   "ownerDecisionCountPostD16": 63,
-  "atlasStateSha256": "1873ff73c28977a9b293ea460a35e1647ca8ca5b44405cf01c9039aa89e6e900",
+  "atlasStateSha256": "8f7a934205dca45c592075fcde5748d0589dad00d61cc075792feaf3eba167f3",
   "ledgerSha256": "722cc4d602309c74467300eb9afed30d9567d5e4e37194fa850f5feba3d863fd",
   "deltaQueueCount": 175,
   "deltaQueuePending": 0
  },
  "managedBlocks": {
   "C02:OWNER-DECISIONS": "7c0604f3e276ade8d8114777b3a2c91e08e1440fd06ddd62fbb10e09724e3dbe",
-  "C07:ATLAS-STATE": "6adcf2185e5eb85d086edbe72b3b92cfca9c9df67994ec9a37c49bb3d4ffbc80",
+  "C07:ATLAS-STATE": "d45d9547634b015f4b7a7e8b9711778cd468093466ca8c0c7af97cc093731168",
   "C00:CURRENCY-TELEMETRY": "5e0d053b9ce9481258de5bd630bd00b4963f3a121373a86644b26b59c404eeff"
  }
 }
