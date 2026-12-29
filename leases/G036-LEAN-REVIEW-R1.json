@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.atlas.lease.v1",
  "unit": "G036-LEAN-REVIEW-R1",
- "state": "HELD",
+ "state": "DONE",
  "worker": "Claude-r3",
  "session": "session_017o9EBgStoToVMAA9n5ZDvA",
  "model": "claude-opus-5-6",
@@ -18,6 +18,19 @@
   "note": "",
   "atUtc": null
  },
- "history": [],
- "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
+ "history": [
+  {
+   "worker": "Claude-r3",
+   "session": "session_017o9EBgStoToVMAA9n5ZDvA",
+   "model": "claude-opus-5-6",
+   "role": "REVIEW",
+   "token": 1,
+   "sinceUtc": "2026-12-29T10:55:00Z",
+   "endUtc": "2026-12-29T11:00:53Z",
+   "end": "DONE",
+   "note": "PASS: reviews/LEAN/REVIEW-PW-DISC-69171a41ee83eb56-G036-r1-claude-opus-5-6-Claude-r3.json 98cc0ee12f42c48922970d4175f2e609728aacea4a1876f5f20da70d24770e22 reviews/LEAN/REVIEW-PW-DISC-8cda6bf40a9bd237-G036-r1-claude-opus-5-6-Claude-r3.json 9a53f1264e990ac2288e11f9668b60d1bf05240eab9744cf93ee165b61e97742"
+  }
+ ],
+ "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again.",
+ "releasedUtc": "2026-12-29T11:00:53Z"
 }
