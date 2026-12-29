@@ -15,6 +15,7 @@
    "G036",
    "G037",
    "G039",
+   "G040",
    "IG011",
    "IG052",
    "IG159",
@@ -34,15 +35,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 12,
-    "REVIEW": 2,
+    "REVIEW": 3,
     "REPAIR": 1,
-    "AUTHOR": 381
+    "AUTHOR": 380
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 603,
+  "remainingLabels": 601,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -477,6 +478,38 @@
    "queuePosition": 14
   },
   {
+   "id": "G040-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G040",
+   "ids": [
+    "PW-DISC-4b990150dd3ff49d",
+    "PW-DISC-628ad2c465688100"
+   ],
+   "titles": [
+    "Public sector monitoring and evaluation officer",
+    "Business analyst"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G040-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    39,
+    "G040-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 15
+  },
+  {
    "id": "IG214-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -505,7 +538,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -534,7 +567,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -563,7 +596,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -592,7 +625,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G023-LEAN-AUTHOR",
@@ -621,7 +654,7 @@
     22,
     "G023-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G029-LEAN-AUTHOR",
@@ -650,7 +683,7 @@
     28,
     "G029-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -679,7 +712,7 @@
     31,
     "G032-LEAN-AUTHOR"
    ],
-   "queuePosition": 21
+   "queuePosition": 22
   },
   {
    "id": "G038-LEAN-AUTHOR",
@@ -707,35 +740,6 @@
     1,
     37,
     "G038-LEAN-AUTHOR"
-   ],
-   "queuePosition": 22
-  },
-  {
-   "id": "G040-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G040",
-   "ids": [
-    "PW-DISC-4b990150dd3ff49d",
-    "PW-DISC-628ad2c465688100"
-   ],
-   "titles": [
-    "Public sector monitoring and evaluation officer",
-    "Business analyst"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    39,
-    "G040-LEAN-AUTHOR"
    ],
    "queuePosition": 23
   },

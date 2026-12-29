@@ -1,0 +1,435 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G040r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G040",
+ "workerName": "Claude-Gauss",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-4b990150dd3ff49d",
+ "title": "Public sector monitoring and evaluation officer",
+ "globalLabel": {
+  "id": "PW-DISC-4b990150dd3ff49d",
+  "title": "Public sector monitoring and evaluation officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:665 (canonicalCandidate 13-1111.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1111.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 69.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1091"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; every O*NET fact was copied by script",
+  "product": "KEYFLOWOS main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1111.00 (L048c3), and for the label duties with 19-3041.00 (L271r2), 19-3022.00 (L314), 19-4061.00 (L414r3), 13-1082.00 (L066c3) and 19-3094.00 (L477).",
+ "scopeStatement": "Checks whether a public programme is doing what it was set up to do. The officer turns the programme's objectives into things to measure, sets up how data are collected, collects and checks them, follows progress against the plan, judges results and reports to those who run or fund the programme. The anchor studies how an organisation works and recommends better procedures; here the subject is a programme and its results. FLAG 1, near-duplicate: the queue also holds Monitoring and evaluation specialist (PW-DISC-961511b4a1e39e51, same anchor, needs a dossier). Apart from the words public sector nothing separates the two titles, so one may be an alias of the other; this is for the owner. FLAG 2, titles: O*NET lists no monitoring and evaluation title. Program Evaluator is a title of the anchor (job_titles.csv:3030) and of 19-3041.00 Sociologists (job_titles.csv:8934), which also lists Evaluation Specialist (job_titles.csv:8927); Evaluation Analyst is under 19-3022.00 Survey Researchers (job_titles.csv:8742); Program Analyst is under the anchor (job_titles.csv:3028). The anchor is the queue owner's choice and is kept. FLAG 3, open owner question: whether public bodies are in v1's audience, as a business or as a client, is not ruled (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE, owner ruling first), and nothing here decides it. The rows say what a small evaluation firm or consultant working on a public programme could do in its own KEYFLOW workspace; an officer inside a ministry would meet the same pages only if public bodies are admitted. That setting is author judgement. Data rule used here: names and contact details of the people interviewed may be contacts, but results about identifiable programme beneficiaries stay in the evaluator's own data tool; for a health programme patient data are out by ruling (D-395, docs/reconstruction/BUILD-MAP-001.md:1400; D-396, docs/reconstruction/BUILD-MAP-001.md:1401).",
+ "coreDuties": [
+  {
+   "id": "7285",
+   "duty": "Plan study of work problems and procedures, such as organizational change, communications, information flow, integrated production methods, inventory control, or cost analysis.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1637",
+    "task_ratings.csv:14112"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7276",
+   "duty": "Gather and organize information on problems or procedures.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:1633",
+    "task_ratings.csv:14076"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7281",
+   "duty": "Interview personnel and conduct on-site observation to ascertain unit functions, work performed, and methods, equipment, and personnel used.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1638",
+    "task_ratings.csv:14121"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7277",
+   "duty": "Analyze data gathered and develop solutions or alternative methods of proceeding.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:1635",
+    "task_ratings.csv:14094"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7282",
+   "duty": "Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:1636",
+    "task_ratings.csv:14103"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "L-5468",
+   "duty": "Develop, implement, and evaluate methods of data collection, such as questionnaires or interviews.",
+   "taskType": "Core",
+   "importance": 4.26,
+   "rows": [
+    "task_statements.csv:4946",
+    "task_ratings.csv:43074"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-3041.00 Sociologists, task 5468, statement copied exactly (task_statements.csv:4946; importance and type are that occupation's). For this title: choosing and setting up how programme data will be collected; this code also lists the title Program Evaluator"
+  },
+  {
+   "id": "L-7550",
+   "duty": "Conduct surveys and collect data, using methods such as interviews, questionnaires, focus groups, market analysis surveys, public opinion polls, literature reviews, and file reviews.",
+   "taskType": "Core",
+   "importance": 4.77,
+   "rows": [
+    "task_statements.csv:4822",
+    "task_ratings.csv:41958"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-3022.00 Survey Researchers, task 7550, statement copied exactly (task_statements.csv:4822; importance and type are that occupation's). For this title: collecting the data from beneficiaries, staff and files; this code lists the title Evaluation Analyst"
+  },
+  {
+   "id": "L-12956",
+   "duty": "Verify the accuracy and validity of data entered in databases, correcting any errors.",
+   "taskType": "Core",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:5289",
+    "task_ratings.csv:45891"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-4061.00 Social Science Research Assistants, task 12956, statement copied exactly (task_statements.csv:5289; importance and type are that occupation's). For this title: checking the data that programme offices and field staff send in before they are used"
+  },
+  {
+   "id": "L-21470",
+   "duty": "Monitor project milestones and deliverables.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:1619",
+    "task_ratings.csv:13950"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1082.00 Project Management Specialists, task 21470, statement copied exactly (task_statements.csv:1619; importance and type are that occupation's). For this title: the monitoring half of the title: following the programme against its planned milestones and outputs"
+  },
+  {
+   "id": "L-5522",
+   "duty": "Evaluate programs and policies, and make related recommendations to institutions and organizations.",
+   "taskType": "Supplemental",
+   "importance": 2.71,
+   "rows": [
+    "task_statements.csv:5058",
+    "task_ratings.csv:44028"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 19-3094.00 Political Scientists, task 5522, statement copied exactly (task_statements.csv:5058; importance and type are that occupation's). For this title: the evaluation half of the title: judging the programme and recommending what to change"
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: five of the ten Core tasks, the ones an evaluation follows from plan to report. Left out: 7278, 7283, 7280, 7284 and 7279 (seeing new procedures in, training staff on them, forms and records management) are organisational management work, not evaluation; Supplemental 7286 (storage equipment) likewise. Label-specific: five tasks copied exactly from certified codes. O*NET has no general task for programme indicators; the nearest, 15980 of 13-1199.05 (task_statements.csv:1806), is about sustainability indicators only and is not used, so indicators appear in records and in the follow-up draft. The advising tasks of 19-3041.00 (5471) and the survey summary task of 19-3022.00 (7545) repeat 5522 and 7282 and are not counted twice.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4054"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "IBM SPSS Statistics",
+   "row": "software_skills.csv:4022"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Microsoft Power BI",
+   "row": "software_skills.csv:4059"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:4076"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:4060"
+  },
+  {
+   "category": "Analytical or scientific software",
+   "example": "REDCap Research Electronic Data Capture",
+   "row": "software_skills.csv:17151"
+  },
+  {
+   "category": "Project management software",
+   "example": "Qualtrics Insight",
+   "row": "software_skills.csv:17145"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "QSR International NVivo",
+   "row": "software_skills.csv:17361"
+  }
+ ],
+ "toolsNote": "Five from the anchor's rows and three from the survey and social research codes the label duties come from. Which of them a public programme uses varies; author selection.",
+ "records": [
+  {
+   "name": "Indicator table",
+   "fields": [
+    "objective or output it measures",
+    "indicator and unit",
+    "how and how often it is measured",
+    "baseline and date",
+    "target and date",
+    "value per period",
+    "source of each value"
+   ],
+   "basis": "tasks 7285, 21470; no product record"
+  },
+  {
+   "name": "Evaluation plan",
+   "fields": [
+    "questions to answer",
+    "method and sample",
+    "data sources",
+    "who collects what and when",
+    "who receives the report"
+   ],
+   "basis": "tasks 7285, 5468; product: a generated document at most"
+  },
+  {
+   "name": "Data collection return",
+   "fields": [
+    "site or group",
+    "date",
+    "collected by",
+    "questions and answers",
+    "checked by",
+    "errors found and corrected"
+   ],
+   "basis": "tasks 7550, 12956, 7281; product: contact notes and fields only"
+  },
+  {
+   "name": "Evaluation report",
+   "fields": [
+    "findings against each question",
+    "evidence used and its limits",
+    "recommendations",
+    "response of the programme managers",
+    "version and date"
+   ],
+   "basis": "tasks 7282, 5522; product: a generated document (packages/db/prisma/schema.prisma:7063) with no field for a client or programme"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree the questions, the indicators and the report dates with the programme's managers",
+   "duty": "7285"
+  },
+  {
+   "step": "Choose the methods and prepare the questions to be asked",
+   "duty": "L-5468",
+   "decision": {
+    "question": "Do existing programme records answer the question?",
+    "branches": [
+     "yes: use them and check their quality",
+     "in part: add interviews or a small survey",
+     "no: plan new data collection"
+    ]
+   }
+  },
+  {
+   "step": "Collect the data",
+   "duty": "L-7550"
+  },
+  {
+   "step": "Interview staff and visit sites",
+   "duty": "7281"
+  },
+  {
+   "step": "Check the returns and have errors corrected",
+   "duty": "L-12956",
+   "decision": {
+    "question": "Are the figures complete and believable?",
+    "branches": [
+     "yes: use them",
+     "no: send them back with the query",
+     "cannot be fixed: leave them out and say so in the report"
+    ]
+   }
+  },
+  {
+   "step": "Compare progress with the planned milestones",
+   "duty": "L-21470"
+  },
+  {
+   "step": "Analyse the results and judge the programme",
+   "duty": "L-5522"
+  },
+  {
+   "step": "Write the findings and recommendations and issue the report",
+   "duty": "7282"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which public bodies must evaluate their programmes, to whom reports go, and what the law says on access to such reports and on personal data collected for them were not checked against a primary source, so nothing is stated and no body or law is named. The product's own checklist for a business only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "7285",
+   "status": "partial",
+   "product": "what will be done, for how much, can be set out by the firm owner, not the officer, as a quote with lines and notes at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/lib/client/quotes-identity-services.ts:78; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:677) that the client accepts by link (apps/server/src/modules/commerce/commerce.controller.ts:1261), and the plan can be written as a document: the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/lib/nav-config.ts:282) drafts a catalogue type with AI from a title and typed context at operations write (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); sections can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459), an AI change is kept as a new version with its instruction (apps/server/src/modules/documents/documents.service.ts:447), the status can be set to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), and the text downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no evaluation plan type; the nearest is the Proposal Template (apps/server/src/modules/documents/document-taxonomy.ts:206). Not held: phases, sites, data requests and who does each. Projects and tasks are hidden in v1 (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; the V1.2 return of Projects (D-178). Referenced."
+  },
+  {
+   "duty": "7276",
+   "status": "partial",
+   "product": "what people say about the programme can be kept on a contact with dated notes of up to 10,000 characters at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650; apps/server/src/modules/crm/dto/create-note.dto.ts:6), and lists of people can be imported from a file (apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/lib/client/crm-deals-accounts.ts:771). Not held: anything grouped by programme rather than by person, and the papers received, for which no contact or document upload was found",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "7281",
+   "status": "partial",
+   "product": "an interview or site visit can be put in the diary as a calendar event with title, description, type and times at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:306; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), Private unless changed (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and each interview written up on a contact with dated notes of up to 10,000 characters at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650; apps/server/src/modules/crm/dto/create-note.dto.ts:6). Observing is the officer's own act and is missing. Not held: an interview guide with its answers, attendees, and photos from a site",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L011 draft FU-ATLAS-RECORD-FILING; L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "7277",
+   "status": "missing",
+   "product": "analysing programme data is done in the officer's own tools. The Reports page (apps/web/src/lib/nav-config.ts:250; apps/web/src/app/app/reports/components/report-types.ts:8) shows only the workspace's own money, clients and bookings, and nothing in the web or server report code reads contact custom fields. This differs from the certified anchor (partial): there an analyst studies the business whose books are in KEYFLOW, here the programme's data are not",
+   "followUp": "Not drafted: analysis stays in the tools listed. A tally of coded answers is part of L019 draft FU-ATLAS-QUESTIONNAIRE, referenced."
+  },
+  {
+   "duty": "7282",
+   "status": "partial",
+   "product": "the report can be drafted and kept as a document: the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/lib/nav-config.ts:282) drafts a catalogue type with AI from a title and typed context at operations write (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); sections can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459), an AI change is kept as a new version with its instruction (apps/server/src/modules/documents/documents.service.ts:447), the status can be set to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), and the text downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no evaluation report type; the nearest is the Annual Review Report (apps/server/src/modules/documents/document-taxonomy.ts:235), which is about the business itself. Not held: a link from the report to the client or programme (packages/db/prisma/schema.prisma:7063), and sending it to the client: the document's own email goes to the member (apps/server/src/modules/documents/documents.service.ts:822)",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "L-5468",
+   "status": "partial",
+   "product": "the questions can be set up as business-defined contact fields of nine types (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3), set up on Settings > Custom Fields (apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/lib/client/crm-custom-fields-bookings.ts:45) and filled in on the contact form (apps/web/src/components/contacts/contact-form.tsx:859), one value per contact and field (packages/db/prisma/schema.prisma:2746). Choosing and testing the method is judgement and is missing. Not held: a questionnaire as a thing of its own with versions; a search of the web app and the schema for survey and questionnaire finds none. Google Forms is a connection v1 hides (apps/web/src/app/app/key-connect/components/core-channels-section.tsx:39; apps/web/src/app/app/key-connect/page.tsx:68; packages/shared/src/v1-modules.ts:491)",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE, referenced."
+  },
+  {
+   "duty": "L-7550",
+   "status": "partial",
+   "product": "answers can be typed in as business-defined contact fields of nine types (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3), set up on Settings > Custom Fields (apps/web/src/app/app/settings/layout.tsx:28; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/lib/client/crm-custom-fields-bookings.ts:45) and filled in on the contact form (apps/web/src/components/contacts/contact-form.tsx:859), one value per contact and field (packages/db/prisma/schema.prisma:2746), or on a contact with dated notes of up to 10,000 characters at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650; apps/server/src/modules/crm/dto/create-note.dto.ts:6). Asking the questions is the fieldwork itself and is missing. Not held: a second round, because a new answer replaces the last; which survey an answer belongs to; anonymous answers; response rates. A contact per respondent fits staff and partners, not beneficiaries whose identity must be protected",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE, referenced."
+  },
+  {
+   "duty": "L-12956",
+   "status": "partial",
+   "product": "only for people kept as contacts: the Data quality page (apps/web/src/lib/nav-config.ts:206) scans at crm write (apps/server/src/modules/crm/crm.controller.ts:979; apps/web/src/lib/client/payments-conversations-graph.ts:260) and lists wrong emails and phones, missing required details and old records (apps/web/src/app/app/crm/data-quality/page.tsx:38), and possible duplicates (apps/web/src/app/app/crm/data-quality/page.tsx:42), to be corrected. Not held: checks on answers, ranges or programme figures, which are most of this duty here",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE, referenced."
+  },
+  {
+   "duty": "L-21470",
+   "status": "partial",
+   "product": "a milestone date can be kept as a calendar event with title, description, type and times at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:306; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), Private unless changed (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). A dated reminder on a contact is possible too: the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-form.tsx:628) raises a task (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293; apps/web/src/lib/client/crm-contacts.ts:662), shown when due on the Customer dashboard (apps/web/src/app/app/crm/dashboard/page.tsx:193), but its title is always Follow up with the contact. Not held: planned against actual, slippage, outputs delivered, or an indicator with a baseline, target and value per period. Projects and tasks are hidden in v1 (packages/shared/src/v1-modules.ts:515) and so are Goals (packages/shared/src/v1-modules.ts:627)",
+   "followUp": "New draft FU-ATLAS-PROGRAMME-INDICATOR-TABLE (followups-G040.json); L185 draft FU-ATLAS-SUSTAINABILITY-INDICATORS; the V1.2 return of Projects (D-178). Referenced."
+  },
+  {
+   "duty": "L-5522",
+   "status": "missing",
+   "product": "judging a programme and recommending what to do is an evaluating and advising act, done outside KEYFLOW. The written report is row 7282",
+   "followUp": "Not drafted: a judgement with no record of its own beyond the report."
+  }
+ ],
+ "productGapsNote": "0 covered; 8 partial (7285, 7276, 7281, 7282, L-5468, L-7550, L-12956, L-21470); 2 missing (7277, L-5522). Rating rule LC-D64: partial only where a page a user can reach does part of the duty itself or keeps its own record. Agrees with the certified anchor (L048c3) on 7285, 7276, 7281 and 7282. Differs on 7277, partial there and missing here, because the data analysed are not the workspace's own. Label rows agree with the certified rows they come from: 5468 (L271r2, partial), 7550 (L314, partial), 12956 (L414r3, partial), 21470 (L066c3, partial) and 5522 (L477, missing). The partial rows are weak: they keep notes, dates and papers, not an evaluation's data.",
+ "roleAccess": [
+  {
+   "role": "Monitoring and evaluation officer",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 7276, 7281, 5468, 7550, 12956, 21470: contacts, notes, custom fields, the data quality scan and contact tasks"
+  },
+  {
+   "role": "Monitoring and evaluation officer",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 7281, 21470: calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Monitoring and evaluation officer",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 7285, 7282: plan and report documents (apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Monitoring and evaluation officer",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings door (apps/web/src/lib/nav-config.ts:279) to Custom Fields and Business profile; the Staff default is none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/server/src/core/authority/module-vocabulary.ts:114)"
+  },
+  {
+   "role": "Monitoring and evaluation officer",
+   "module": "revenue",
+   "access": "none",
+   "why": "the quote in 7285 is made by the firm owner; author judgement"
+  },
+  {
+   "role": "Evaluation firm owner",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 7285: the quote for the evaluation"
+  },
+  {
+   "role": "Evaluation firm owner",
+   "module": "operations",
+   "access": "write",
+   "why": "task 7282: approves the report before it goes out"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Accept the scope and fee of the evaluation",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "the client accepts the quote by link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "Issue the evaluation report",
+   "approverRole": "Evaluation firm owner",
+   "moneyLimit": null,
+   "product": "any member with operations write can set a document to Approved, which records who and when (apps/server/src/modules/documents/documents.service.ts:524)"
+  },
+  {
+   "decision": "Act on a recommendation",
+   "approverRole": "Programme's managers or funder",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "contact_task."
+ ],
+ "ownedEventsNote": "contact_task.created is emitted when a follow-up is raised on a contact (apps/server/src/modules/crm/delegates/crm-timeline-tasks-autopilot.delegate.ts:135); ownership is author judgement and shared with every role that uses contacts. Nothing was found that emits an event for a finding, an indicator or a report.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any registration or certification of evaluators in Trinidad and Tobago; no body is named."
+ },
+ "timing": {
+  "builtUtc": "2026-12-29T11:20:29Z",
+  "note": "one shared product reading for both G040 dossiers; not split per dossier"
+ }
+}

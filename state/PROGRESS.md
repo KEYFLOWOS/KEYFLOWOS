@@ -340,6 +340,6 @@ Leases: 2 open, 201 stale (expired, free to take over), 1278 done, 2 released, 6
 - STALE IG358-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:37Z)
 - STALE IG359-INGEST-REVIEW-R2-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:31Z)
 - STALE IG360-INGEST-REVIEW-R1-REDO2 (last holder Claude-r3, expired 2026-12-29T06:09:25Z)
-Queue depth: 397 units (396 ready, 0 waiting, 1 owner-blocked); 603 global labels still to author; 0 global labels not on the branch; WIP cap 16 (15 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, G035-LEAN-RECORD, G036-LEAN-RECORD.
+Queue depth: 397 units (396 ready, 0 waiting, 1 owner-blocked); 601 global labels still to author; 0 global labels not on the branch; WIP cap 16 (16 open batches). Next: G028-LEAN-RECORD, G030-LEAN-RECORD, G033-LEAN-RECORD, G035-LEAN-RECORD, G036-LEAN-RECORD.
 
 Checks: OK

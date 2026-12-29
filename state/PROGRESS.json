@@ -12187,10 +12187,10 @@
    "ready": 396,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 603,
+   "remainingLabels": 601,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 15,
+   "openBatches": 16,
    "next": [
     "G028-LEAN-RECORD",
     "G030-LEAN-RECORD",

@@ -1,0 +1,500 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G040r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G040",
+ "workerName": "Claude-Gauss",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-628ad2c465688100",
+ "title": "Business analyst",
+ "globalLabel": {
+  "id": "PW-DISC-628ad2c465688100",
+  "title": "Business analyst",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1687 (canonicalCandidate 13-1111.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "13-1111.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 69.8,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1202"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv; every O*NET fact was copied by script",
+  "product": "KEYFLOWOS main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern and printed for reading when this file was built"
+ },
+ "derivedFrom": "New dossier. Compared row by row with the certified 13-1111.00 (L048c3), and for the label duties with 13-1082.00 (L066c3), 15-2051.01 (L198c2) and 15-1211.00 (L182c1).",
+ "scopeStatement": "Reading taken: requirements and process analysis for a change or IT project. The analyst finds out from users and managers what is needed, describes how the work runs now and how it should run, writes the requirements down, weighs the options, and helps test and bring in the new system or process. FLAG 1, ambiguous title: O*NET lists the exact title Business Analyst under three codes, all certified: 13-1111.00 Management Analysts (job_titles.csv:2996), 15-2031.00 Operations Research Analysts (job_titles.csv:5555) and 15-2051.01 Business Intelligence Analysts (job_titles.csv:5674). What the others would change: read as 15-2031.00 (occupation_data.csv:141) the work is mathematical models and optimisation, and the requirements, process and testing duties fall away; read as 15-2051.01 (occupation_data.csv:145) it is reports, dashboards and market data, and the Reports page would matter more. FLAG 2, closer code: 15-1211.00 Computer Systems Analysts lists IT Business Analyst (job_titles.csv:4280), and both it and the anchor list Business Systems Analyst (job_titles.csv:4241; job_titles.csv:3004) and Technical Business Analyst (job_titles.csv:4296; job_titles.csv:3036). Because the anchor lists the exact title, the owner may prefer an alias of 13-1111.00, as the queue already does for Business process analyst (PW-DISC-444d3daa895f6e90). The anchor is the queue owner's choice and is kept. Setting (author judgement): an analyst inside a small business that keeps its books in KEYFLOW, or a small consultancy doing the same for a client; the onboarding template for the second is Consulting & Professional Services (apps/server/src/modules/onboarding-concierge/industry-templates.ts:120).",
+ "coreDuties": [
+  {
+   "id": "7276",
+   "duty": "Gather and organize information on problems or procedures.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:1633",
+    "task_ratings.csv:14076"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7278",
+   "duty": "Confer with personnel concerned to ensure successful functioning of newly implemented systems or procedures.",
+   "taskType": "Core",
+   "importance": 4.48,
+   "rows": [
+    "task_statements.csv:1634",
+    "task_ratings.csv:14085"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7277",
+   "duty": "Analyze data gathered and develop solutions or alternative methods of proceeding.",
+   "taskType": "Core",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:1635",
+    "task_ratings.csv:14094"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7282",
+   "duty": "Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:1636",
+    "task_ratings.csv:14103"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7285",
+   "duty": "Plan study of work problems and procedures, such as organizational change, communications, information flow, integrated production methods, inventory control, or cost analysis.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1637",
+    "task_ratings.csv:14112"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7281",
+   "duty": "Interview personnel and conduct on-site observation to ascertain unit functions, work performed, and methods, equipment, and personnel used.",
+   "taskType": "Core",
+   "importance": 4.1,
+   "rows": [
+    "task_statements.csv:1638",
+    "task_ratings.csv:14121"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7283",
+   "duty": "Prepare manuals and train workers in use of new forms, reports, procedures or equipment, according to organizational policy.",
+   "taskType": "Core",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:1639",
+    "task_ratings.csv:14130"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "7280",
+   "duty": "Review forms and reports and confer with management and users about format, distribution, and purpose, identifying problems and improvements.",
+   "taskType": "Core",
+   "importance": 3.74,
+   "rows": [
+    "task_statements.csv:1640",
+    "task_ratings.csv:14139"
+   ],
+   "anchor": "13-1111.00"
+  },
+  {
+   "id": "L-21463",
+   "duty": "Communicate with key stakeholders to determine project requirements and objectives.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:1613",
+    "task_ratings.csv:13896"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 13-1082.00 Project Management Specialists, task 21463, statement copied exactly (task_statements.csv:1613; importance and type are that occupation's). For this title: eliciting requirements, the centre of this reading; the anchor gathers information on problems but names no requirements"
+  },
+  {
+   "id": "L-3476",
+   "duty": "Define the goals of the system and devise flow charts and diagrams describing logical operational steps of programs.",
+   "taskType": "Core",
+   "importance": 3.08,
+   "rows": [
+    "task_statements.csv:2219",
+    "task_ratings.csv:18729"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3476, statement copied exactly (task_statements.csv:2219; importance and type are that occupation's). For this title: describing how the work and the new system should run, as goals and flow charts"
+  },
+  {
+   "id": "L-16142",
+   "duty": "Document specifications for business intelligence or information technology reports, dashboards, or other outputs.",
+   "taskType": "Core",
+   "importance": 3.73,
+   "rows": [
+    "task_statements.csv:2921",
+    "task_ratings.csv:25002"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-2051.01 Business Intelligence Analysts, task 16142, statement copied exactly (task_statements.csv:2921; importance and type are that occupation's). For this title: writing the specification the builders work from; this code also lists the title Business Analyst"
+  },
+  {
+   "id": "L-3483",
+   "duty": "Prepare cost-benefit and return-on-investment analyses to aid in decisions on system implementation.",
+   "taskType": "Supplemental",
+   "importance": 2.78,
+   "rows": [
+    "task_statements.csv:2224",
+    "task_ratings.csv:18774"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3483, statement copied exactly (task_statements.csv:2224; importance and type are that occupation's). For this title: the business case for the change"
+  },
+  {
+   "id": "L-3477",
+   "duty": "Develop, document, and revise system design procedures, test procedures, and quality standards.",
+   "taskType": "Core",
+   "importance": 3.21,
+   "rows": [
+    "task_statements.csv:2217",
+    "task_ratings.csv:18711"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 15-1211.00 Computer Systems Analysts, task 3477, statement copied exactly (task_statements.csv:2217; importance and type are that occupation's). For this title: the test procedures users follow before they accept the new system"
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: eight of the ten Core tasks. Left out: 7279 (records management programme) is not this title's work, and 7284 (designing and approving forms) is a small part of the specification here; the certified anchor rates both. Supplemental 7286 (storage equipment) is left out. Label-specific: five tasks copied exactly from certified codes. Tasks 3467 and 3471 of 15-1211.00 (conferring with clients, interviewing workers) repeat 21463 and 7281 and are not counted twice; its programming and maintenance tasks belong to developers and systems analysts. Fitting each label task to this title is author judgement.",
+ "tools": [
+  {
+   "category": "Process mapping and design software",
+   "example": "Microsoft Visio",
+   "row": "software_skills.csv:4070"
+  },
+  {
+   "category": "Content workflow software",
+   "example": "Atlassian JIRA",
+   "row": "software_skills.csv:3968"
+  },
+  {
+   "category": "Project management software",
+   "example": "Atlassian Confluence",
+   "row": "software_skills.csv:3967"
+  },
+  {
+   "category": "Requirements analysis and system architecture software",
+   "example": "Unified modeling language UML",
+   "row": "software_skills.csv:4146"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Structured query language SQL",
+   "row": "software_skills.csv:4136"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:4054"
+  },
+  {
+   "category": "Business intelligence and data analysis software",
+   "example": "Microsoft Power BI",
+   "row": "software_skills.csv:4059"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:4064"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:4060"
+  }
+ ],
+ "toolsNote": "Nine of the anchor's rows, chosen for requirements and process work; author selection.",
+ "records": [
+  {
+   "name": "Requirements list",
+   "fields": [
+    "number",
+    "requirement in one sentence",
+    "who asked for it",
+    "why it is needed",
+    "priority",
+    "status (proposed, agreed, built, tested, dropped)",
+    "agreed by and date"
+   ],
+   "basis": "tasks 21463, 16142; no product record"
+  },
+  {
+   "name": "Process description",
+   "fields": [
+    "process and its owner",
+    "steps now, who does each",
+    "problems found",
+    "steps proposed",
+    "systems and forms used"
+   ],
+   "basis": "tasks 3476, 7281; product: free text in notes or a document"
+  },
+  {
+   "name": "Options and business case",
+   "fields": [
+    "options compared",
+    "cost of each, once and yearly",
+    "benefit and how it was estimated",
+    "risks",
+    "recommendation",
+    "decision and date"
+   ],
+   "basis": "tasks 3483, 7282; product: free text in a document at most"
+  },
+  {
+   "name": "Acceptance test sheet",
+   "fields": [
+    "test step",
+    "requirement it proves",
+    "expected result",
+    "actual result",
+    "tester and date",
+    "passed or failed"
+   ],
+   "basis": "task 3477; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Set the scope of the study with the sponsor",
+   "duty": "7285"
+  },
+  {
+   "step": "Interview users and watch the work being done",
+   "duty": "7281"
+  },
+  {
+   "step": "Agree what the change must achieve",
+   "duty": "L-21463",
+   "decision": {
+    "question": "Do the people asked agree on what is needed?",
+    "branches": [
+     "yes: write the requirements down",
+     "no: bring the difference to the sponsor to settle",
+     "not needed for this change: list it for later"
+    ]
+   }
+  },
+  {
+   "step": "Draw the process now and as proposed",
+   "duty": "L-3476"
+  },
+  {
+   "step": "Compare the options, with cost and benefit",
+   "duty": "L-3483",
+   "decision": {
+    "question": "Is a new system worth its cost?",
+    "branches": [
+     "yes: recommend it",
+     "a change of procedure is enough: recommend that",
+     "no: recommend leaving things as they are"
+    ]
+   }
+  },
+  {
+   "step": "Write the recommendation for the sponsor",
+   "duty": "7282"
+  },
+  {
+   "step": "Write the specification for the builders or supplier",
+   "duty": "L-16142"
+  },
+  {
+   "step": "Prepare the tests and record the results with users",
+   "duty": "L-3477"
+  },
+  {
+   "step": "Train the staff who will use it",
+   "duty": "7283"
+  },
+  {
+   "step": "Check with users that it works in daily use",
+   "duty": "7278"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a business analyst needs any registration, and what the law says on personal data seen during a study, were not checked against a primary source, so nothing is stated. The product's own checklist for a business only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "7276",
+   "status": "partial",
+   "product": "what users and managers say can be kept on a contact with dated notes of up to 10,000 characters at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650; apps/server/src/modules/crm/dto/create-note.dto.ts:6). Not held: anything grouped by project rather than by person, and the papers and screenshots received, for which no contact or document upload was found",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "7278",
+   "status": "missing",
+   "product": "conferring with staff after a change goes live is spoken work. Around it, not counted: a calendar event with title, description, type and times at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:306; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), Private unless changed (apps/web/src/app/app/calendar/create-event-dialog.tsx:128). No page keeps the problems users report after go-live; Helpdesk is hidden in v1 (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE, referenced."
+  },
+  {
+   "duty": "7277",
+   "status": "partial",
+   "product": "for an analyst inside the business, its own figures are on the Reports page at revenue and analytics read (apps/web/src/lib/nav-config.ts:250; apps/web/src/lib/client/ai-memory-strategy-reports.ts:448; apps/server/src/modules/reports/reports.controller.ts:223), in 15 fixed tabs (apps/web/src/app/app/reports/components/report-types.ts:8) with PDF and CSV export (apps/web/src/app/app/reports/page.tsx:181; apps/web/src/app/app/reports/page.tsx:246). Developing the solution is the analyst's own thinking and is missing. Not held: how long a step takes, error counts or any other process data, and a client's figures when the analyst is a consultant",
+   "followUp": "Not drafted: the analysis stays in the tools listed. L025 draft FU-ATLAS-TAX-PRACTICE-SCOPE item (1), read access a client grants, referenced."
+  },
+  {
+   "duty": "7282",
+   "status": "partial",
+   "product": "the recommendation can be drafted and kept as a document: the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/lib/nav-config.ts:282) drafts a catalogue type with AI from a title and typed context at operations write (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); sections can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459), an AI change is kept as a new version with its instruction (apps/server/src/modules/documents/documents.service.ts:447), the status can be set to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), and the text downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). The catalogue has no business case or requirements type; the nearest are the Proposal Template (apps/server/src/modules/documents/document-taxonomy.ts:206) and the Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224). Not held: a link from the document to a client or project (packages/db/prisma/schema.prisma:7063), and sending it to a client: the document's own email goes to the member (apps/server/src/modules/documents/documents.service.ts:822)",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "7285",
+   "status": "partial",
+   "product": "a consultant can set out scope and fee as a quote with lines and notes at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/web/src/lib/client/quotes-identity-services.ts:78; apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:677) that the client accepts by link (apps/server/src/modules/commerce/commerce.controller.ts:1261). For an analyst inside the business the plan can only be a document or dates in the calendar (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166). Not held: phases, interviews, dates and who does each. Projects and tasks are hidden in v1 (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L002 draft FU-ATLAS-ENGAGEMENT-RECORD; the V1.2 return of Projects (D-178). Referenced."
+  },
+  {
+   "duty": "7281",
+   "status": "partial",
+   "product": "an interview or a visit can be put in the diary as a calendar event with title, description, type and times at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/lib/client/calendar-presence.ts:306; apps/web/src/app/app/calendar/create-event-dialog.tsx:166), Private unless changed (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), and written up on a contact with dated notes of up to 10,000 characters at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650; apps/server/src/modules/crm/dto/create-note.dto.ts:6). Watching the work is the analyst's own act and is missing. Not held: an interview guide with its answers, attendees, and photos or papers from the visit",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE; L011 draft FU-ATLAS-RECORD-FILING; L013 draft FU-ATLAS-MEETING-SCHEDULE. Referenced."
+  },
+  {
+   "duty": "7283",
+   "status": "partial",
+   "product": "the manual can be drafted and kept as a Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224): the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/lib/nav-config.ts:282) drafts a catalogue type with AI from a title and typed context at operations write (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); sections can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459), an AI change is kept as a new version with its instruction (apps/server/src/modules/documents/documents.service.ts:447), the status can be set to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), and the text downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Training people is spoken work and is missing. Not held: who was trained on which version, and when",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE (training given). Referenced."
+  },
+  {
+   "duty": "7280",
+   "status": "missing",
+   "product": "reviewing forms and reports and conferring about them is judgement and spoken work. The report tabs are fixed (apps/web/src/app/app/reports/components/report-types.ts:8) and are what is reviewed; no page keeps a reviewer's comments on them",
+   "followUp": "Not drafted: no record of its own beyond the recommendation in row 7282."
+  },
+  {
+   "duty": "L-21463",
+   "status": "partial",
+   "product": "a stakeholder is a contact with dated notes of up to 10,000 characters at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/web/src/lib/client/crm-contacts.ts:650; apps/server/src/modules/crm/dto/create-note.dto.ts:6), and part of the talking can be an email from the business's Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one recipient, subject and body with no attachment (apps/server/src/modules/commerce/dto/commerce-actions.dto.ts:117), opened from a contact's second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315) or from the insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:181). Meeting and deciding what is needed is spoken work and is missing. Not held: a requirement as a line of its own with who asked, its priority, status and sign-off. Projects and tasks are hidden in v1 (packages/shared/src/v1-modules.ts:515); the requirements task in the project templates is behind the same gate",
+   "followUp": "New draft FU-ATLAS-REQUIREMENTS-LIST (followups-G040.json); L026 draft FU-ATLAS-SOLUTION-QUOTE. Referenced."
+  },
+  {
+   "duty": "L-3476",
+   "status": "missing",
+   "product": "defining the goals of a system and drawing its flow charts is design work. A search of the web app and the schema for flow chart and process map finds none, and no page takes a drawing for a contact or a document",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING (a drawing filed on a record), referenced. Drawing itself is not proposed."
+  },
+  {
+   "duty": "L-16142",
+   "status": "partial",
+   "product": "the writing half: a specification can be drafted, edited, versioned on AI changes and approved as a document: the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/lib/nav-config.ts:282) drafts a catalogue type with AI from a title and typed context at operations write (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); sections can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459), an AI change is kept as a new version with its instruction (apps/server/src/modules/documents/documents.service.ts:447), the status can be set to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), and the text downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Deciding what it says is design work and is missing. The catalogue has no specification type; a hand edit is logged but makes no new version (apps/server/src/modules/documents/documents.service.ts:459). Not held: a link to the project, or to each requirement",
+   "followUp": "New draft FU-ATLAS-REQUIREMENTS-LIST (followups-G040.json); L036 draft FU-ATLAS-DELIVERABLE-REVISION. Referenced."
+  },
+  {
+   "duty": "L-3483",
+   "status": "missing",
+   "product": "working out cost against benefit is analysis, and a search of the web app and the schema for cost-benefit finds nothing. Around it, not counted: the costs already paid are on the Reports page (apps/web/src/app/app/reports/components/report-types.ts:8), and a price offered is a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298)",
+   "followUp": "Not drafted: the analysis stays in a spreadsheet."
+  },
+  {
+   "duty": "L-3477",
+   "status": "partial",
+   "product": "the writing half: a test procedure can be drafted and kept as a document, the nearest types being the Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:224) and the Quality Control Checklist (apps/server/src/modules/documents/document-taxonomy.ts:302): the document generator under Settings > Business profile > Outputs (apps/web/src/app/app/profile/page.tsx:74; apps/web/src/lib/nav-config.ts:282) drafts a catalogue type with AI from a title and typed context at operations write (apps/web/src/app/app/profile/components/documents-tab.tsx:291; apps/server/src/modules/documents/documents.controller.ts:72; apps/server/src/modules/documents/documents.controller.ts:21); sections can be edited (apps/web/src/app/app/documents/[instanceId]/page.tsx:260; apps/server/src/modules/documents/documents.service.ts:459), an AI change is kept as a new version with its instruction (apps/server/src/modules/documents/documents.service.ts:447), the status can be set to Approved with who and when (apps/web/src/app/app/documents/[instanceId]/page.tsx:575; apps/server/src/modules/documents/documents.service.ts:524), and the text downloaded (apps/web/src/app/app/documents/[instanceId]/page.tsx:389). Not held: the test run itself, with a result, tester and date for each step",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; New draft FU-ATLAS-REQUIREMENTS-LIST (followups-G040.json), tests per requirement. Referenced."
+  }
+ ],
+ "productGapsNote": "0 covered; 9 partial (7276, 7277, 7282, 7285, 7281, 7283, L-21463, L-16142, L-3477); 4 missing (7278, 7280, L-3476, L-3483). Rating rule LC-D64: partial only where a page a user can reach does part of the duty itself or keeps its own record. All eight anchored rows have the same status as the certified anchor (L048c3). Label rows agree with the certified rows they come from: 21463 (L066c3, partial), 16142 (L198c2, partial), 3476 and 3483 (L182c1, missing) and 3477 (L182c1, partial). One tension is named: 15-1211.00 rates conferring with clients about their needs (3467) missing; 21463 is partial because the certified row is, and because an email sent from KEYFLOW is part of the communicating. The partial rows rest mostly on one page, the document generator, and on contact notes.",
+ "roleAccess": [
+  {
+   "role": "Business analyst",
+   "module": "crm",
+   "access": "write",
+   "why": "tasks 7276, 7281, 21463: contacts and notes"
+  },
+  {
+   "role": "Business analyst",
+   "module": "bookings",
+   "access": "write",
+   "why": "tasks 7281, 7285: calendar events (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Business analyst",
+   "module": "operations",
+   "access": "write",
+   "why": "tasks 7282, 7283, 7285, 16142, 3477: documents (apps/server/src/modules/documents/documents.controller.ts:21)"
+  },
+  {
+   "role": "Business analyst",
+   "module": "settings",
+   "access": "read",
+   "why": "the Settings door (apps/web/src/lib/nav-config.ts:279) to the document generator; the Staff default is none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/server/src/core/authority/module-vocabulary.ts:114)"
+  },
+  {
+   "role": "Business analyst",
+   "module": "analytics",
+   "access": "read",
+   "why": "task 7277: Reports needs revenue and analytics (apps/web/src/lib/nav-config.ts:250)"
+  },
+  {
+   "role": "Business analyst",
+   "module": "revenue",
+   "access": "write",
+   "why": "task 21463: sending email needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591); task 7285: the quote, for a consultant; task 7277: Reports. An analyst inside a business who sends no email from KEYFLOW needs read only"
+  },
+  {
+   "role": "Project sponsor (business owner)",
+   "module": "operations",
+   "access": "write",
+   "why": "task 7282: approves the recommendation and the specification"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Agree the requirements",
+   "approverRole": "Project sponsor",
+   "moneyLimit": null,
+   "product": "only as a whole document set to Approved, which records who and when (apps/server/src/modules/documents/documents.service.ts:524); any member with operations write can do it"
+  },
+  {
+   "decision": "Go ahead with the recommended option and its cost",
+   "approverRole": "Business owner",
+   "moneyLimit": null,
+   "product": "the same document status (apps/web/src/app/app/documents/[instanceId]/page.tsx:575); for a consultant, the client accepts the quote by link (apps/server/src/modules/commerce/commerce.controller.ts:1261)"
+  },
+  {
+   "decision": "Accept the new system or process after testing",
+   "approverRole": "Project sponsor",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "quote."
+ ],
+ "ownedEventsNote": "quote.accepted (apps/server/src/modules/commerce/commerce.service.ts:2496) matters to a consultant only; ownership is author judgement and shared with every role that quotes. Nothing was found that emits an event for a requirement, a specification or a test.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any registration or certification of business analysts in Trinidad and Tobago; no body is named."
+ },
+ "timing": {
+  "builtUtc": "2026-12-29T11:20:29Z",
+  "note": "one shared product reading for both G040 dossiers; not split per dossier"
+ }
+}

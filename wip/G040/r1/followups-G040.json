@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G040",
+ "rows": [
+  {
+   "id": "FU-ATLAS-PROGRAMME-INDICATOR-TABLE",
+   "title": "A table of indicators for one programme or project: no v1 page keeps a measure with its unit, baseline, target and a value for each period; a contact field keeps one value and a new one replaces it (packages/db/prisma/schema.prisma:2746), and Goals and Projects are hidden (packages/shared/src/v1-modules.ts:627; packages/shared/src/v1-modules.ts:515)",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G040 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G040 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-4b990150dd3ff49d (Public sector monitoring and evaluation officer) row L-21470",
+   "note": "owner ruling first: L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (whether public bodies are in v1's audience) decides if this is wanted at all. Overlaps L185 draft FU-ATLAS-SUSTAINABILITY-INDICATORS (a business's own sustainability indicators): one general indicator table should serve both, so merge rather than build twice. No personal data in the table",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-REQUIREMENTS-LIST",
+   "title": "A numbered list of requirements for a change or project, each with who asked, priority, status, sign-off and the test that proves it: today it can only be free text in a generated document (packages/db/prisma/schema.prisma:7063) or a contact note (apps/server/src/modules/crm/crm.controller.ts:1056)",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G040 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G040 (Claude-Gauss); draft only, not in WORK-LEDGER; PW-DISC-628ad2c465688100 (Business analyst) rows L-21463, L-16142, L-3477",
+   "note": "belongs with Projects when they return in V1.2 (D-178), not before. Overlaps L026 draft FU-ATLAS-SOLUTION-QUOTE (requirements per opportunity) and L002 draft FU-ATLAS-ENGAGEMENT-RECORD; their full text was not opened here, only the summaries in certified dossiers, so check them first",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
