@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG147-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG147",
+ "record": {
+  "file": "scope/ingest/IG147.json",
+  "sha256": "c50fbf479c78ca30ab5b0a66d9fcb1bf4a7015bd221e61ea22109bd509bf9738",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a0bc28efaa5a6f2e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Coastal zone planner -> 19-3051.00 (narrower, NEEDS_DOSSIER). Agree. No coastal planner title exists; the planning tasks of 19-3051.00 fit and none of the 25 names the coast, erosion or sea level, so narrower with duties of its own is right. Checked line by line: 0 of 0 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a10dc79bbde46f4e",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Pharmacy technician -> 29-2052.00 (exact, ALIAS). Agree. The label is the singular of the occupation title 29-2052.00 itself and is listed nowhere else. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:22:36Z"
+}
