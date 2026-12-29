@@ -2284,20 +2284,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 461,
-   "ready": 461,
+   "units": 561,
+   "ready": 560,
    "waiting": 0,
-   "ownerBlocked": 0,
-   "remainingLabels": 185,
+   "ownerBlocked": 1,
+   "remainingLabels": 427,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 368,
+   "openBatches": 296,
    "next": [
     "G013-LEAN-RECORD",
     "G004-LEAN-RECORD",
     "G008-LEAN-RECORD",
     "G010-LEAN-RECORD",
-    "IG006-INGEST-RECORD"
+    "IG004-INGEST-RECORD"
    ]
   }
  },

@@ -134,9 +134,9 @@
     "definition": "distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias"
    },
    "needsDossierUncovered": {
-    "value": 10,
+    "value": 252,
     "denominator": 1195,
-    "percent": 0.8368,
+    "percent": 21.0879,
     "definition": "labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth)"
    },
    "needsReview": {
@@ -146,9 +146,9 @@
     "definition": "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)"
    },
    "otherOnBranchUncovered": {
-    "value": 715,
+    "value": 473,
     "denominator": 1195,
-    "percent": 59.8326,
+    "percent": 39.5816,
     "definition": "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)"
    },
    "notYetOnBranch": {
@@ -10394,20 +10394,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 461,
-   "ready": 461,
+   "units": 561,
+   "ready": 560,
    "waiting": 0,
-   "ownerBlocked": 0,
-   "remainingLabels": 185,
+   "ownerBlocked": 1,
+   "remainingLabels": 427,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 368,
+   "openBatches": 296,
    "next": [
     "G013-LEAN-RECORD",
     "G004-LEAN-RECORD",
     "G008-LEAN-RECORD",
     "G010-LEAN-RECORD",
-    "IG006-INGEST-RECORD"
+    "IG004-INGEST-RECORD"
    ]
   }
  },
