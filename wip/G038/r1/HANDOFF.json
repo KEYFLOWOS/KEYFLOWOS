@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G038-LEAN-AUTHOR",
+ "batch": "G038",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-w2",
+ "session": "w2-s1",
+ "model": "claude-sonnet-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-3fc0c04eaeaf19bb",
+   "file": "LEAN-PW-DISC-3fc0c04eaeaf19bb-G038r1.json",
+   "sha256": "494e064e5ef2a3e2bf1b22ea16a954a94679ff2d028d4b92a46c9fe6164dec4e",
+   "branchPath": "wip/G038/r1/LEAN-PW-DISC-3fc0c04eaeaf19bb-G038r1.json",
+   "driveId": "1nitWWgtO73Yylmi-JVbORvxRUn9Nv9jL",
+   "receiptSha256": "d64285d0c8cf902ab641473c8b8517b318cd7541b62ecb48e02d43d12a60c760",
+   "receiptFile": "wip/G038/r1/LEAN-PW-DISC-3fc0c04eaeaf19bb-G038r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-79decd37ad766e4a",
+   "file": "LEAN-PW-DISC-79decd37ad766e4a-G038r1.json",
+   "sha256": "02dcfe23c5552743c2cffe517f405f3217b7ef329f6a743a420714ffb95b530e",
+   "branchPath": "wip/G038/r1/LEAN-PW-DISC-79decd37ad766e4a-G038r1.json",
+   "driveId": "1evi8nlNbR7EvVNSQexuJH1OhxyXcEaDd",
+   "receiptSha256": "708052ab77103bb6f1bbf7c968d4bf89b9de0b17d55f148e4cb47e4f49b5b8f5",
+   "receiptFile": "wip/G038/r1/LEAN-PW-DISC-79decd37ad766e4a-G038r1-receipt.json"
+  }
+ ],
+ "note": "Reviewer: judge the readings (MD read as hands-on company chief; coordinator takes only coordinator-level anchor tasks plus dispatch duties). L-2725/L-2730 missing: check no v1 driver messaging or vehicle tracking exists (I did not search exhaustively)."
+}

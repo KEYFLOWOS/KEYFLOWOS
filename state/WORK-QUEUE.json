@@ -9,6 +9,7 @@
   "openBatches": [
    "G001",
    "G022",
+   "G038",
    "G042",
    "G045",
    "G048",
@@ -27,14 +28,14 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 4,
-    "REVIEW": 4,
-    "AUTHOR": 352
+    "REVIEW": 5,
+    "AUTHOR": 351
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 545,
+  "remainingLabels": 543,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -227,6 +228,38 @@
    "queuePosition": 6
   },
   {
+   "id": "G038-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G038",
+   "ids": [
+    "PW-DISC-79decd37ad766e4a",
+    "PW-DISC-3fc0c04eaeaf19bb"
+   ],
+   "titles": [
+    "School transport coordinator",
+    "Managing director"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G038-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    37,
+    "G038-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 7
+  },
+  {
    "id": "G048-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -256,7 +289,7 @@
     47,
     "G048-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 7
+   "queuePosition": 8
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -288,7 +321,7 @@
     213,
     "IG214-INGEST-REVIEW-R2"
    ],
-   "queuePosition": 8
+   "queuePosition": 9
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -316,35 +349,6 @@
     1,
     31,
     "G032-LEAN-AUTHOR"
-   ],
-   "queuePosition": 9
-  },
-  {
-   "id": "G038-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G038",
-   "ids": [
-    "PW-DISC-79decd37ad766e4a",
-    "PW-DISC-3fc0c04eaeaf19bb"
-   ],
-   "titles": [
-    "School transport coordinator",
-    "Managing director"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    37,
-    "G038-LEAN-AUTHOR"
    ],
    "queuePosition": 10
   },

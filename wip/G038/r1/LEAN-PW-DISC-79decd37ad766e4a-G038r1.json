@@ -1,0 +1,389 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G038r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G038",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-79decd37ad766e4a",
+ "title": "School transport coordinator",
+ "globalLabel": {
+  "id": "PW-DISC-79decd37ad766e4a",
+  "title": "School transport coordinator",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1325"
+ },
+ "anchorOnetCodes": [
+  "11-3071.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 72.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1325"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "Coordinator of the school run at a school or a small bus contractor: routes and run sheets, drivers and monitors, vehicles, parents' changes and incidents. The queue refused an alias because a coordinator-level title is mapped to a manager anchor. The dossier therefore takes only the anchor tasks a coordinator does and adds dispatch duties. Children's safeguarding duties have no O*NET task here and are only named in the UNVERIFIED note. Author judgement.",
+ "coreDuties": [
+  {
+   "id": "21342",
+   "duty": "Inspect physical conditions of warehouses, vehicle fleets, or equipment and order testing, maintenance, repairs, or replacements.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:470",
+    "task_ratings.csv:3789"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "21343",
+   "duty": "Plan, organize, or manage the work of subordinate staff to ensure that the work is accomplished in a manner consistent with organizational requirements.",
+   "taskType": "Core",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:471",
+    "task_ratings.csv:3798"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "21346",
+   "duty": "Resolve problems concerning transportation, logistics systems, imports or exports, or customer issues.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:474",
+    "task_ratings.csv:3825"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "21347",
+   "duty": "Develop and document standard and emergency operating procedures for receiving, handling, storing, shipping, or salvaging products or materials.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:475",
+    "task_ratings.csv:3834"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "21348",
+   "duty": "Monitor operations to ensure that staff members comply with administrative policies and procedures, safety rules, union contracts, environmental policies, or government regulations.",
+   "taskType": "Core",
+   "importance": 4.05,
+   "rows": [
+    "task_statements.csv:476",
+    "task_ratings.csv:3843"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "21360",
+   "duty": "Maintain metrics, reports, process documentation, customer service logs, or training or safety records.",
+   "taskType": "Core",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:488",
+    "task_ratings.csv:3951"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "21362",
+   "duty": "Plan or implement energy saving changes to transportation services, such as reducing routes, optimizing capacities, employing alternate modes of transportation, or minimizing idling.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:490",
+    "task_ratings.csv:3969"
+   ],
+   "anchor": "11-3071.00"
+  },
+  {
+   "id": "L-2727",
+   "duty": "Prepare daily work and run schedules.",
+   "taskType": "Core",
+   "importance": 4.66,
+   "rows": [
+    "task_statements.csv:13032",
+    "task_ratings.csv:114111"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, task 2727, statement copied exactly (task_statements.csv:13032). For this title: preparing each day's runs"
+  },
+  {
+   "id": "L-2723",
+   "duty": "Schedule or dispatch workers, work crews, equipment, or service vehicles to appropriate locations, according to customer requests, specifications, or needs, using radios or telephones.",
+   "taskType": "Core",
+   "importance": 4.79,
+   "rows": [
+    "task_statements.csv:13031",
+    "task_ratings.csv:114102"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, task 2723, statement copied exactly (task_statements.csv:13031). For this title: assigning drivers and vehicles to runs"
+  },
+  {
+   "id": "L-2725",
+   "duty": "Relay work orders, messages, or information to or from work crews, supervisors, or field inspectors, using telephones or two-way radios.",
+   "taskType": "Core",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:13034",
+    "task_ratings.csv:114129"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, task 2725, statement copied exactly (task_statements.csv:13034). For this title: passing changes and messages to drivers on the road"
+  },
+  {
+   "id": "L-2730",
+   "duty": "Monitor personnel or equipment locations and utilization to coordinate service and schedules.",
+   "taskType": "Core",
+   "importance": 4.37,
+   "rows": [
+    "task_statements.csv:13038",
+    "task_ratings.csv:114165"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, task 2730, statement copied exactly (task_statements.csv:13038). For this title: knowing where vehicles are and whether runs are on time"
+  }
+ ],
+ "coreDutiesSelectionNote": "Seven anchor tasks at coordinator level; warehouse, tariff and capital tasks are left out. Four label duties copied exactly from 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance. Author judgement.",
+ "tools": [
+  {
+   "category": "Helpdesk or call center software",
+   "example": "Computer aided dispatch software",
+   "row": "software_skills.csv:27591"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27604"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27606"
+  },
+  {
+   "category": "Mobile location based services software",
+   "example": "Transportation management system TMS software",
+   "row": "software_skills.csv:1437"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Scheduling software",
+   "row": "software_skills.csv:1427"
+  }
+ ],
+ "records": [
+  {
+   "name": "Route and run sheet",
+   "fields": [
+    "route",
+    "stops",
+    "pupils",
+    "driver",
+    "vehicle",
+    "times"
+   ],
+   "basis": "task 2727; no route record in the product"
+  },
+  {
+   "name": "Pupil and parent contact",
+   "fields": [
+    "pupil",
+    "parent",
+    "phone",
+    "pick-up point",
+    "notes"
+   ],
+   "basis": "task 21346; product: contacts and notes (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056); no pupil-to-parent link"
+  },
+  {
+   "name": "Vehicle record",
+   "fields": [
+    "registration",
+    "capacity",
+    "inspection date",
+    "insurance expiry",
+    "defects"
+   ],
+   "basis": "task 21342; product: an asset registry list (apps/web/src/app/app/profile/components/business-genome-tab.tsx:160)"
+  },
+  {
+   "name": "Incident and complaint log",
+   "fields": [
+    "date",
+    "route",
+    "what happened",
+    "parents told",
+    "action"
+   ],
+   "basis": "tasks 21346, 21360"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Set the term's routes and runs",
+   "duty": "L-2727"
+  },
+  {
+   "step": "Assign drivers and vehicles",
+   "duty": "L-2723",
+   "decision": {
+    "question": "Is a driver or vehicle unavailable?",
+    "branches": [
+     "Yes: assign cover and tell affected parents",
+     "No: issue the run sheet"
+    ]
+   }
+  },
+  {
+   "step": "Check vehicles and book maintenance",
+   "duty": "21342",
+   "decision": {
+    "question": "Is a defect a safety risk?",
+    "branches": [
+     "Yes: take the vehicle off the road",
+     "No: schedule the repair"
+    ]
+   }
+  },
+  {
+   "step": "Send changes to drivers",
+   "duty": "L-2725"
+  },
+  {
+   "step": "Follow progress of morning and afternoon runs",
+   "duty": "L-2730"
+  },
+  {
+   "step": "Resolve parent complaints and incidents",
+   "duty": "21346"
+  },
+  {
+   "step": "Keep safety, training and service records",
+   "duty": "21360"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: licensing of school transport operators and drivers, vehicle inspection, child safeguarding checks and required escorts were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "21342",
+   "status": "partial",
+   "product": "a vehicle can be listed in the Asset Registry (apps/web/src/app/app/profile/components/business-genome-tab.tsx:160) and an inspection or repair put in the calendar (apps/web/src/app/app/calendar/create-event-dialog.tsx:165). Inspecting is physical. Not held: inspection checklist, defect record or document expiry reminders",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  },
+  {
+   "duty": "21343",
+   "status": "partial",
+   "product": "a driver can be a bookable staff member (apps/server/src/modules/bookings/bookings.controller.ts:542) with weekly availability (apps/server/src/modules/bookings/bookings.controller.ts:597) and follow-ups as contact tasks (apps/server/src/modules/crm/crm.controller.ts:1293). Managing the work is supervision. Not held: a dated roster of drivers to runs",
+   "followUp": "Draft FU-ATLAS-RUN-ROSTER: recurring runs with driver, vehicle and stops"
+  },
+  {
+   "duty": "21346",
+   "status": "partial",
+   "product": "a problem can be a note or task on the parent's contact (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293), answered by email (apps/server/src/modules/commerce/commerce.controller.ts:1591). Not held: a case with a state tied to a route",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; referenced"
+  },
+  {
+   "duty": "21347",
+   "status": "partial",
+   "product": "operating and emergency procedures can be drafted (Standard Operating Procedure type, apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Not held: driver acknowledgement or review date",
+   "followUp": "Draft FU-ATLAS-POLICY-REGISTER; referenced"
+  },
+  {
+   "duty": "21348",
+   "status": "missing",
+   "product": "monitoring that drivers comply with rules is supervision (rating rule)",
+   "followUp": "L003 draft FU-ATLAS-ROUTINE-CHECKLIST; referenced"
+  },
+  {
+   "duty": "21360",
+   "status": "partial",
+   "product": "service notes and incidents can be typed on contacts (apps/server/src/modules/crm/crm.controller.ts:1056) and procedures drafted (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Not held: metrics on runs, training records or an incident register",
+   "followUp": "Draft FU-ATLAS-RUN-ROSTER (incident and run history)"
+  },
+  {
+   "duty": "21362",
+   "status": "missing",
+   "product": "planning route reductions and capacity optimisation is analysis (rating rule)",
+   "followUp": "Not drafted: route optimisation is the coordinator's own work"
+  },
+  {
+   "duty": "L-2727",
+   "status": "partial",
+   "product": "a day's run can be entered as calendar events (apps/web/src/app/app/calendar/create-event-dialog.tsx:165; apps/server/src/modules/calendar/calendar.controller.ts:450) or bookings (apps/server/src/modules/bookings/bookings.controller.ts:207). Not held: stops, passengers or a printed run sheet",
+   "followUp": "Draft FU-ATLAS-RUN-ROSTER"
+  },
+  {
+   "duty": "L-2723",
+   "status": "partial",
+   "product": "a booking can name one staff member (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/bookings/bookings.controller.ts:542). Not held: the vehicle as a bookable resource with capacity, or a driver and monitor together",
+   "followUp": "Draft FU-ATLAS-RUN-ROSTER"
+  },
+  {
+   "duty": "L-2725",
+   "status": "missing",
+   "product": "relaying messages to crews by telephone or radio is a spoken act; no driver messaging on a v1 page was found",
+   "followUp": "Not drafted: relaying is not proposed"
+  },
+  {
+   "duty": "L-2730",
+   "status": "missing",
+   "product": "no vehicle location or run progress record was found on a v1 page",
+   "followUp": "Not drafted: vehicle tracking is outside the business system (owner question)"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "School transport coordinator",
+   "module": "bookings",
+   "access": "write",
+   "why": "runs and events (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  },
+  {
+   "role": "School transport coordinator",
+   "module": "crm",
+   "access": "write",
+   "why": "parents and drivers (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056)"
+  },
+  {
+   "role": "School transport coordinator",
+   "module": "operations",
+   "access": "write",
+   "why": "procedures (apps/server/src/modules/documents/documents.controller.ts:72)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Author judgement.",
+ "approvals": [
+  {
+   "decision": "Take a vehicle out of service or hire a replacement",
+   "approverRole": "Transport or school manager",
+   "moneyLimit": null,
+   "product": "an approval request can be decided (apps/server/src/modules/approvals/approval.controller.ts:134); nothing found makes a bill wait for one"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on operator or coordinator licences."
+ },
+ "productGapsNote": "0 covered; 7 partial; 4 missing (21348, 21362, L-2725, L-2730). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces. Anchor rows were judged against the certified 11-3071.00 (L041c2), narrowed to school runs. New follow-up draft named: FU-ATLAS-RUN-ROSTER.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:36:55Z"
+ }
+}

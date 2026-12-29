@@ -1,0 +1,395 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G038r1",
+ "authorSession": "w2-s1",
+ "authorBatch": "G038",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-3fc0c04eaeaf19bb",
+ "title": "Managing director",
+ "globalLabel": {
+  "id": "PW-DISC-3fc0c04eaeaf19bb",
+  "title": "Managing director",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json (method NEEDS_DOSSIER); research/RP-DOSSIER-PURPOSE/relevance.csv:1044"
+ },
+ "anchorOnetCodes": [
+  "11-1011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 70.9,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1044"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit. The product was read, not run."
+ },
+ "workerName": "Claude-w2",
+ "scopeStatement": "Managing director of a small or medium private company: the top executive who also runs the business day to day. The queue found the title ambiguous between a company chief executive and a seniority grade (for example in investment banking); the grade reading is not rated here. Author judgement.",
+ "coreDuties": [
+  {
+   "id": "8823",
+   "duty": "Direct or coordinate an organization's financial or budget activities to fund operations, maximize investments, or increase efficiency.",
+   "taskType": "Core",
+   "importance": 4.52,
+   "rows": [
+    "task_statements.csv:2",
+    "task_ratings.csv:9"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8826",
+   "duty": "Direct, plan, or implement policies, objectives, or activities of organizations or businesses to ensure continuing operations, to maximize returns on investments, or to increase productivity.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:5",
+    "task_ratings.csv:36"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8825",
+   "duty": "Analyze operations to evaluate performance of a company or its staff in meeting objectives or to determine areas of potential cost reduction, program improvement, or policy change.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:8",
+    "task_ratings.csv:63"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8824",
+   "duty": "Confer with board members, organization officials, or staff members to discuss issues, coordinate activities, or resolve problems.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:3",
+    "task_ratings.csv:18"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8831",
+   "duty": "Appoint department heads or managers and assign or delegate responsibilities to them.",
+   "taskType": "Core",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:11",
+    "task_ratings.csv:90"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8829",
+   "duty": "Negotiate or approve contracts or agreements with suppliers, distributors, federal or state agencies, or other organizational entities.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:14",
+    "task_ratings.csv:117"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8830",
+   "duty": "Review reports submitted by staff members to recommend approval or to suggest changes.",
+   "taskType": "Core",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:13",
+    "task_ratings.csv:108"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "8827",
+   "duty": "Prepare budgets for approval, including those for funding or implementation of programs.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:4",
+    "task_ratings.csv:27"
+   ],
+   "anchor": "11-1011.00"
+  },
+  {
+   "id": "L-20707",
+   "duty": "Set prices or credit terms for goods or services, based on forecasts of customer demand.",
+   "taskType": "Supplemental",
+   "importance": 4.01,
+   "rows": [
+    "task_statements.csv:61",
+    "task_ratings.csv:540"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20707, statement copied exactly (task_statements.csv:61). For this title: setting the company's prices and credit terms"
+  },
+  {
+   "id": "L-20702",
+   "duty": "Monitor suppliers to ensure that they efficiently and effectively provide needed goods or services within budgetary limits.",
+   "taskType": "Core",
+   "importance": 3.44,
+   "rows": [
+    "task_statements.csv:59",
+    "task_ratings.csv:522"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20702, statement copied exactly (task_statements.csv:59). For this title: watching supplier performance and spending"
+  },
+  {
+   "id": "L-20699",
+   "duty": "Review financial statements, sales or activity reports, or other performance data to measure productivity or goal achievement or to identify areas needing cost reduction or program improvement.",
+   "taskType": "Core",
+   "importance": 4.18,
+   "rows": [
+    "task_statements.csv:51",
+    "task_ratings.csv:450"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-1021.00 General and Operations Managers, task 20699, statement copied exactly (task_statements.csv:51). For this title: reading sales and financial reports to see where to cut cost or improve"
+  }
+ ],
+ "coreDutiesSelectionNote": "Eight tasks of 11-1011.00 that fit a private company; public-office tasks are left out. Three label duties copied exactly from 11-1021.00, for the hands-on running that this title adds in a small firm. Author judgement.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:28"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:31"
+  },
+  {
+   "category": "Presentation software",
+   "example": "Microsoft PowerPoint",
+   "row": "software_skills.csv:32"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:20"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:35"
+  }
+ ],
+ "records": [
+  {
+   "name": "Financial reports",
+   "fields": [
+    "period",
+    "revenue",
+    "cost",
+    "profit",
+    "cash"
+   ],
+   "basis": "tasks 8823, 20699; product: P&L report (apps/server/src/modules/reports/reports.controller.ts:237)"
+  },
+  {
+   "name": "Budget",
+   "fields": [
+    "period",
+    "line",
+    "planned",
+    "actual",
+    "approved by"
+   ],
+   "basis": "task 8827; not held: budgets are hidden in v1 (packages/shared/src/v1-modules.ts:279)"
+  },
+  {
+   "name": "Contract register",
+   "fields": [
+    "party",
+    "subject",
+    "value",
+    "start",
+    "end",
+    "notice"
+   ],
+   "basis": "task 8829; not held: contracts are hidden in v1 (packages/shared/src/v1-modules.ts:562)"
+  },
+  {
+   "name": "Delegation and responsibility list",
+   "fields": [
+    "person",
+    "area",
+    "authority limit",
+    "date"
+   ],
+   "basis": "task 8831; product: module levels only (apps/web/src/app/app/settings/team/page.tsx:439)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Review the period's results",
+   "duty": "L-20699"
+  },
+  {
+   "step": "Compare performance with objectives",
+   "duty": "8825",
+   "decision": {
+    "question": "Is an area off plan?",
+    "branches": [
+     "Yes: agree a correction and an owner",
+     "No: keep the plan"
+    ]
+   }
+  },
+  {
+   "step": "Set or revise objectives and budget",
+   "duty": "8827"
+  },
+  {
+   "step": "Delegate to managers",
+   "duty": "8831"
+  },
+  {
+   "step": "Set prices and credit terms",
+   "duty": "L-20707"
+  },
+  {
+   "step": "Approve contracts and spending",
+   "duty": "8829",
+   "decision": {
+    "question": "Is it within the company's budget and authority?",
+    "branches": [
+     "Yes: approve",
+     "No: renegotiate or refer to the board"
+    ]
+   }
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: directors' duties, annual returns and tax filings and who may bind a company were not checked against a primary source, so nothing is stated and no body or law is named."
+ },
+ "productGaps": [
+  {
+   "duty": "8823",
+   "status": "partial",
+   "product": "cash and safe-to-spend are shown on Money > Overview (apps/web/src/app/app/financial-flow/page.tsx:232) and profit and loss on Reports (apps/server/src/modules/reports/reports.controller.ts:237). Directing funding and investment is judgement",
+   "followUp": "Not drafted: the direction is the director's own"
+  },
+  {
+   "duty": "8826",
+   "status": "partial",
+   "product": "a written policy can be drafted with the document generator (apps/server/src/modules/documents/documents.controller.ts:72; apps/web/src/app/app/profile/components/documents-tab.tsx:686). Directing and implementing it is leadership. Not held: objectives with owners and progress (performance module hidden, packages/shared/src/v1-modules.ts:535)",
+   "followUp": "Performance returns after v1; not drafted"
+  },
+  {
+   "duty": "8825",
+   "status": "partial",
+   "product": "sales, cost and profit reports are readable (apps/server/src/modules/reports/reports.controller.ts:237, 340; apps/web/src/app/app/financial-flow/page.tsx:232). Not held: targets or staff performance records",
+   "followUp": "Draft FU-ATLAS-TARGETS: an objective with a figure, owner and date against actuals"
+  },
+  {
+   "duty": "8824",
+   "status": "missing",
+   "product": "conferring with board members and staff is a spoken act (rating rule)",
+   "followUp": "Not drafted: conferring is not proposed"
+  },
+  {
+   "duty": "8831",
+   "status": "partial",
+   "product": "a manager can be given levels per module (apps/web/src/app/app/settings/team/page.tsx:439; apps/server/src/modules/identity/identity.controller.ts:1364). Not held: departments, titles or money limits on the delegation (org structure hidden, packages/shared/src/v1-modules.ts:472)",
+   "followUp": "Draft FU-ATLAS-DELEGATION: written authority limits per person"
+  },
+  {
+   "duty": "8829",
+   "status": "partial",
+   "product": "an approval request can be raised and decided (apps/server/src/modules/approvals/approval.controller.ts:49, 134). Negotiating is spoken. Not held: a contract register with dates and renewal (contracts hidden, packages/shared/src/v1-modules.ts:562)",
+   "followUp": "Contracts return after v1; not drafted"
+  },
+  {
+   "duty": "8830",
+   "status": "partial",
+   "product": "staff requests can be approved or rejected (apps/server/src/modules/approvals/approval.controller.ts:134, 153) and reports read. Not held: a submitted report with comments and suggested changes",
+   "followUp": "L036 draft FU-ATLAS-DELIVERABLE-REVISION; referenced"
+  },
+  {
+   "duty": "8827",
+   "status": "missing",
+   "product": "no budget a v1 business can keep: expense budgets are hidden (packages/shared/src/v1-modules.ts:279); a budget document can only be generated as text",
+   "followUp": "Budgets return with V1.2"
+  },
+  {
+   "duty": "L-20707",
+   "status": "partial",
+   "product": "prices are set on products (apps/server/src/modules/catalog/catalog.controller.ts:52) and lines on quotes (apps/server/src/modules/commerce/commerce.controller.ts:1298). Not held: credit terms per customer or demand forecasts",
+   "followUp": "Draft FU-ATLAS-CREDIT-TERMS: terms and limit per customer"
+  },
+  {
+   "duty": "L-20702",
+   "status": "partial",
+   "product": "supplier bills and payments show spending (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55), and suppliers can be contacts (apps/server/src/modules/crm/crm.controller.ts:617). Not held: delivery quality or a budget limit per supplier",
+   "followUp": "Draft FU-ATLAS-SUPPLIER-SCORE; referenced"
+  },
+  {
+   "duty": "L-20699",
+   "status": "partial",
+   "product": "P&L and revenue-by reports (apps/server/src/modules/reports/reports.controller.ts:237, 340) and an accountant pack download on Reports (apps/web/src/app/app/reports/page.tsx:292). Judging productivity and goals is not held",
+   "followUp": "Draft FU-ATLAS-TARGETS"
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Managing director",
+   "module": "revenue",
+   "access": "write",
+   "why": "prices and quotes (apps/server/src/modules/catalog/catalog.controller.ts:52; apps/server/src/modules/commerce/commerce.controller.ts:1298)"
+  },
+  {
+   "role": "Managing director",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplier bills (apps/server/src/modules/expenses/bills.controller.ts:30)"
+  },
+  {
+   "role": "Managing director",
+   "module": "operations",
+   "access": "approve",
+   "why": "deciding requests (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Managing director",
+   "module": "team",
+   "access": "write",
+   "why": "staff access (apps/web/src/app/app/settings/team/page.tsx:439)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). An owner-director holds all; a hired director's split is author judgement.",
+ "approvals": [
+  {
+   "decision": "Approve the budget",
+   "approverRole": "Board or owner",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Approve a major contract",
+   "approverRole": "Managing director, board above a company-set limit",
+   "moneyLimit": null,
+   "product": "approval request (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "approvalsNote": "Money limits are null: each company sets its own. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on director eligibility or registration."
+ },
+ "productGapsNote": "0 covered; 9 partial; 2 missing (8824, 8827). Rating rule (LC-D64) as above. No certified 11-1011.00 dossier exists, so these rows were judged on their own. New follow-up drafts named: FU-ATLAS-TARGETS, FU-ATLAS-DELEGATION, FU-ATLAS-CREDIT-TERMS.",
+ "timing": {
+  "builtUtc": "2026-12-29T18:36:55Z"
+ }
+}
