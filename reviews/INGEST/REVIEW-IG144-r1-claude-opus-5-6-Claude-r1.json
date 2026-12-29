@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG144-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG144",
+ "record": {
+  "file": "scope/ingest/IG144.json",
+  "sha256": "7b02413f91a761904890369ebbc5b49c95f9917c1c28c89c4bc24fb851467726",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-9e3049006a0d8462",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Film production coordinator -> 27-2012.00 (related, NEEDS_DOSSIER). Agree. No film production-coordinator title exists; 'Production Coordinator' is listed under industry codes. Of the 30 tasks of 27-2012.00 only Task 22529 is production-office work, so related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-9f4cdbdf1e285d18",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Park ranger -> 19-1031.03 (exact, NEEDS_DOSSIER). Agree. The exact title is under 19-1031.03, 33-9092.00 and a residual code; guide or guard is open, and patrols and rule enforcement are not among the 20 tasks of 19-1031.03, so refusing the alias is right. Rejecting 33-3031.00 (title not listed there) is honest. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Park ranger: aliasRefused is a little too wide. 19-1031.03 does have a task on emergency duties to protect human life and one on routine maintenance of park structures, so rescue and upkeep are partly stated by the anchor. Patrol, enforcement and fire fighting are not, and they carry the refusal.",
+   "fix": "None in the record; the lean dossier author should not present emergency duty or maintenance as absent from the anchor."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:54Z"
+}
