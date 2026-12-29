@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG227-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG227",
+ "record": {
+  "file": "scope/ingest/IG227.json",
+  "sha256": "74b084c7ee5bd12cddc0d79bb71c2754cb76a8facbd395618526b54b52b09cb7",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-c900e68840effc20",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Street performer -> 27-2042.00 (related, NEEDS_DOSSIER). Agree. 'Performer' is under two non-residual codes and a residual one; none of the 26 tasks of 27-2042.00 names the street, a pitch or a permit, so related and NEEDS_DOSSIER are right. Checked line by line: 3 of 3 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c9c0fbb97cbfe9f7",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Carnival band administrator -> 13-1121.00 (related, NEEDS_DOSSIER). Agree. O*NET's carnival and band titles are other jobs; none of the 21 tasks of 13-1121.00 names costumes or a parade, so related and NEEDS_DOSSIER are right. Checked line by line: 2 of 2 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
