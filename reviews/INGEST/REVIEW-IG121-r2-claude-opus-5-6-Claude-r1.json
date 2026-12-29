@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG121-INGEST-REVIEW-R2-REDO2",
+ "ingestBatch": "IG121",
+ "record": {
+  "file": "scope/ingest/IG121.json",
+  "sha256": "295ffd3c8add9d4f88337ed4f465a6a9dbf502c3211e0211c85e188e1fe38be2",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-380738a21c3d8984",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Safeguarding lead -> 21-1021.00 (related, NEEDS_DOSSIER). Agree. None of the 21 task statements of 21-1021.00 names adults at risk or training of staff, while Task 243 and Task 250 do cover abuse and liaison with protective services, so related (not narrower) is right and only NEEDS_DOSSIER is open. Rejecting draft 11-9032.00 is honest. Anchor agrees with the LC-D69 treatment of Safeguarding officer. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-389bf0ec04903032",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Digital accessibility specialist -> 15-1255.00 (related, NEEDS_DOSSIER). Agree. The anchor has 30 task statements; accessibility is not the subject of any beyond Task 21703. O*NET has no digital-accessibility title under any other code (word search of all job titles), so 15-1255.00 is the nearest and related / NEEDS_DOSSIER follows. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
