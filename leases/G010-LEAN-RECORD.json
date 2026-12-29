@@ -14,9 +14,18 @@
  "ttlMin": 120,
  "handoff": {
   "branchPaths": [],
-  "driveFiles": [],
-  "note": "",
-  "atUtc": null
+  "driveFiles": [
+   {
+    "name": "CL-LEAN-20261228-A650-r1.json",
+    "driveId": "1L4BNW3y6YzwMusVlVIGbF7ajw1IXVMDK",
+    "receiptSha256": "5f73ea601f2f9649cfc13b89f0b02ad39b4f8da37d75d5e7947a25b4d53a7364"
+   }
+  ],
+  "driveFolder": "Claude/w1/",
+  "note": "Ledger A650 (sha256 7bbb8ecb) built and verified (LEAN_OK, LANE_OK, Drive payloads byte-exact, review copies + receipts in Claude/w1) and on Drive with receipt, NOT pushed: sync_push lost every race (full prepush ~25 min/round). Next recorder: new number under SEQ-CL, rebuild, push.",
+  "atUtc": "2026-12-29T02:34:29Z",
+  "by": "Claude-w1",
+  "token": 1
  },
  "history": [],
  "rule": "LC-D72c: one lease file per unit; git push is the compare-and-swap (a lost race is undone and re-read, never force-pushed); TTL <= 360 min with heartbeat; an expired lease may be taken over by any eligible worker, keeping the hand-off; each new hold gets a higher fencing token; a DONE unit is never claimed again."
