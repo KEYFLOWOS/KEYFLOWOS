@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-73315111f415025c-G060r2.json",
+  "sha256": "d88aef05b20d35512f262dcddaa4abdb7ca7a1fd3f164ce22c28b1cb89e16276"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Re-check of my round 1 HOLD: both findings are answered. 9265 and 9264 are now missing, each row says what stands around the act and why no page keeps a record of it, and each names the difference from the certified 27-1026.00. The counts are 0 covered, 3 partial, 8 missing, and productGapsNote, roleAccess and roleAccessNote agree with them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Compared field by field with revision 1 (sha256 66fbb4dd...). Changed: these two rows, productGapsNote, five roleAccess entries, roleAccessNote and the revision and author fields. Every other row, status and cite is the same, so the checks of round 1 hold for them. The payload sha256 matches the hand-off. lean_check LEAN_OK and lane_check LANE_OK on this file.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Seamstress (PW-DISC-6e71ab7a8e77fafd) is unchanged byte for byte (sha256 541699e0...) and keeps its round 1 PASS.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Still for the owner: whether the label means the field merchandiser, and whether distributors and merchandising agencies are in v1's audience.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:21:37Z"
+}
