@@ -4293,6 +4293,286 @@
    "file": "CL-GALIAS-20261229-A797-r1.json",
    "sha256": "046c31d72f4e392f2a63757a17498bd69b10473fcd2d3bb73a113f5024d919e6",
    "driveId": "1-AKzUmrhtRkf5vslv4Ng2QqLPOvSt7RN"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A798-r1.json",
+   "sha256": "0288b4641887c160ed80bba1e9bf4f0198c9ca684ac1cb21bacf01b525943473",
+   "driveId": "1dVdhFUD_OPcrJeRWzEAGry1IZQIqHQzj"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A799-r1.json",
+   "sha256": "5693940c7c3494eb8340a78a252f5709563ed7f1404b2a0a8852a88e93498881",
+   "driveId": "1q31Vz3v7Gnquo6bnrVQKVvaNnQ26fyEp"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A800-r1.json",
+   "sha256": "f807a58f574a1d1e49f6de283b1408540c7bc694dcb56256e242351a7c078876",
+   "driveId": "1HfYFKQPm5Uw1reL76n1iH9oU9yo7DLxB"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A801-r1.json",
+   "sha256": "a8bb2c342748cc4f1b18ee5f5e8b3a26b341b033891f5a8d7f59334ebf841064",
+   "driveId": "1QnkVamq15Hz2flFCzLxETLU4AGuKO884"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A802-r1.json",
+   "sha256": "64373bccce42b9b5ab0a6badd9f767c3aa71c326f588f723d2f07e91854670c5",
+   "driveId": "1BIHKgPUuFm22b-YMJC4fwFaYhnQ_D8rR"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A803-r1.json",
+   "sha256": "8db9037f984f1f6d9ab43599933376cccfef51d3187524a57b2127dcb004edd7",
+   "driveId": "1fp8LaY5E9U09AC01nvl5PMn6t96XjX_b"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A804-r1.json",
+   "sha256": "bfc4384ce2e65110c61de05720d1e16fb9982f8dd5d137a5dc64e6a0166c20ec",
+   "driveId": "1514AFoCJOqkXNqIdn_nyS_7GxKxG_qak"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A805-r1.json",
+   "sha256": "4ef78fbea78302b1b6b83f6ffb3f064285b3c53e820878de61ebb577efbb6140",
+   "driveId": "1_uIguyVnfemFEEZbxSNkVSRC3W9V5Akb"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A806-r1.json",
+   "sha256": "2738a4d707b50ba53a76673d44985870a1359016e5e3de0c22d864daab610ec2",
+   "driveId": "1LwFW6g5pFSPo1YoayMM8tv5YHmSZ-t8T"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A807-r1.json",
+   "sha256": "16ab17689a3be9213ba3c462f7e0a19fcd0457935c66cbce004b4980340714e2",
+   "driveId": "1mg4r9CFDA8aWA7UE95SnWWuL0cg5YJi3"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A808-r1.json",
+   "sha256": "812b65201f156bc990437a2ec3c0d3c2daa6f4603f9eb64ff4d4c74acf9ecf45",
+   "driveId": "177WhI87Obi9iSt939bH7Bhf2hmTkpGdR"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A809-r1.json",
+   "sha256": "dd414fdac0725f74f371f3d2e1eca127e039c307f50a53eb7cc334464112ec39",
+   "driveId": "1hdF7CqdkyVSs6yTQqfoLP3JWt50V5cbe"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A810-r1.json",
+   "sha256": "0a9b35569ef7e8379ec4c21243a677a13e531fcec95c85aad30e536586b52d8c",
+   "driveId": "1tR5lSAwKnU8TN-24MxFygSyM_b6SBMCv"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A811-r1.json",
+   "sha256": "44862a6b56daced2ae902058090b614fc3730c478d153c84dddf8d1d4275c3be",
+   "driveId": "1e3P74Df9NUQ6z9_eFUGdTBZrVW2VGDvc"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A812-r1.json",
+   "sha256": "9653b603cdaf99407787fd67cdd48b572d426640433f04ba7e7ea2e93aa753e1",
+   "driveId": "1rq-2KypWphWNOJZjd04tDKdbCAiL-nqf"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A813-r1.json",
+   "sha256": "8c759e9474e9aa515b825b0d9a35b17f6c890ee5e66314c44500ac9684b95d0f",
+   "driveId": "1iRjuea20hwksv2Oi1MK4JluqUep-XlDE"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A814-r1.json",
+   "sha256": "866c40340cd0c6fbbcf8373d0f6adff44632f6936b0083c6a8d50dacdc9bc437",
+   "driveId": "1PKjM0DbNm0R3Tf8bB2CR5f-pvAfOWjjr"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A815-r1.json",
+   "sha256": "1742d31984f5fcf03397f34f2ab35b4448cdd0175f94810aee0f9771b6c9ed2c",
+   "driveId": "1MYdpy4EV3_80j4XJhX6dz1Zm2G21llXK"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A816-r1.json",
+   "sha256": "eced2c911458bea1cb9e79d06f7300fc804cec7bf874462c743f8fbd3946e8cd",
+   "driveId": "1bikhjIZiuX260B0ZBrFrlPs3p9zCOz2u"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A817-r1.json",
+   "sha256": "86d0b7bd8ec195c1379145305b16ee276a960cdc8607bc089be86c18846abf11",
+   "driveId": "1KF8tT2NTYyjGx9-H3J_xff7xV1Dgvso9"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A818-r1.json",
+   "sha256": "d7acd59c997c6009e49a2c9eae1258deb4706a8038da5b4e4d75e9b99c416b64",
+   "driveId": "1YOdA9JBm_xpuBbsWkG2OlRu7m1dWA5jy"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A819-r1.json",
+   "sha256": "94472f6b1d61bb8844b5ed8e25daa8fe80c269ff17d50e0fc27bf9fa91940750",
+   "driveId": "1GVKBUFwzel-_9-WQ-moPWxTnMXK41DRO"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A820-r1.json",
+   "sha256": "c7191e519280bba271a3dcd80b2d0a0ddd98832764bdc1f5aac2469638e80ceb",
+   "driveId": "1XPZQMYtKyDHuIrsk9Sz0qhrwbNr2xge2"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A821-r1.json",
+   "sha256": "b4851763e3f3349459cd211fbb903239a088a65361df173ab5b600c5ccab392b",
+   "driveId": "1jzzkS0ZDc0g2UWgBe4d13lBHGE-iyn0z"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A822-r1.json",
+   "sha256": "f7462b5826511d2470ab271bbb5197627c0f76b5394f3019ae8f8f8d962f12a4",
+   "driveId": "1DL0xe29wMgon6iMm0Z4SwamSCbirshoT"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A823-r1.json",
+   "sha256": "a572cce0485285f4e0654b9e70e8a0f2391236252eb979e57026ebeaf2f13ddd",
+   "driveId": "1-NPQdkMAHm9ahhxuRvnBnBCRtGeyjGoJ"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A824-r1.json",
+   "sha256": "40cf82ea184bc6c17dc7c4139b8c197ca2fdb1efe5d3b884fc2ded97738c90b0",
+   "driveId": "1c15QSTphJ4jT74FQCIwL5ylHcVNpngOF"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A825-r1.json",
+   "sha256": "e0394451225cf1230d1faec8a55947d46631fb7aeb95b3684f46186a479188a9",
+   "driveId": "1N_xHwJ-WqOwFWd8sibCyrlCADtpHKT7s"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A826-r1.json",
+   "sha256": "59cce83f1328af986475e933b5903a84febc2b17b227c736ae9a98336fef818d",
+   "driveId": "1oiwkKFJ3274MEcKoODQCFmwfSza_FcQ-"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A827-r1.json",
+   "sha256": "82d879df1e63d9ab4b11ad255220274bd1759bfd691673315ba9d5deae5cc6cf",
+   "driveId": "16SfoEcvwdFUoaSS-lGzLfyDfrSj3mcg6"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A828-r1.json",
+   "sha256": "3e85317fdaf218e81fb4c3ddc417cee25fc96f51e50da0cbb615d3adcc3f0fda",
+   "driveId": "1GK4pc87gCrd9RvoqXhiJJ5RdWXfCgmjW"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A829-r1.json",
+   "sha256": "b1ff73c0c52a7fbbc56fe7cc9ad34d38d9813d3b49e7f3b16dc5d8ea4ae46e0e",
+   "driveId": "1104mASCMh3YhM9calAtgUeH8N4DujNKi"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A830-r1.json",
+   "sha256": "fee36399ecbc722e9b90173e2ad97870560c0704b8cdde0d1dc3481058dfd456",
+   "driveId": "1VoO7fXJALLfnxJiXbm4D6GCWXLcfBNmX"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A831-r1.json",
+   "sha256": "8b3562f25d43941d1c16245f0e7594e038960cae9499de197a882ce6654a7cd7",
+   "driveId": "144QZworlyzaBhDig9MVL0HwlXbfYfZLH"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A832-r1.json",
+   "sha256": "9402338799717c2cc0d557e989f96354d6501ea5487de81608e2e0d408a01a14",
+   "driveId": "1vNXWekZmvDiluI6QloAfW4fV_m7nxo13"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A833-r1.json",
+   "sha256": "ee88b3cb6a906f0b117ed27a07a514959897dabe7ef3e4c53cf3c0e959ab396f",
+   "driveId": "1VCtmbacI2D00R5H9eE5A-F-SG0RI91rF"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A834-r1.json",
+   "sha256": "9e7189f3e88fc77a2bc37dff8c5e0859791c9c377708d2d6f91e7a400e33f871",
+   "driveId": "1neJjAaztLAyqXAoCArJ8n54AV8xvZkic"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A835-r1.json",
+   "sha256": "69dca6b3e5c64529220a74757a67fcc43219d8d77e3fe2ab797de412603fd00c",
+   "driveId": "15u3Ubk55oLdhoVo55wq7tCXUramF4iHa"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A836-r1.json",
+   "sha256": "72644c84da1df7d2ae9fdd09f96bf987976cf91223bb4b389863fe3961252f2e",
+   "driveId": "1Ip35dLEaNC_gNQ9zqXZTwdaiTuvWsYwe"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A837-r1.json",
+   "sha256": "2101fb0d1c13e8b377452a32c4a2a6b051bb7a0debed35f6bf3964c92a1c1866",
+   "driveId": "1bZqK3m9d0SbIz169bUo4hesvfrkqkNhU"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A838-r1.json",
+   "sha256": "6babb19fd9753c2bd84de3c5ca39322bef4b29b7ad8a55a1b8bbb11c99017cb4",
+   "driveId": "1O9dZvzOTEUo0OwvUMpd3_CzV2yjVqpzP"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A839-r1.json",
+   "sha256": "9b694ba276a3a2e7c7d9fdef0278ead18335734461962ea8690863ddddbac7ad",
+   "driveId": "1JObaWj_9L9_49ZD481Cg6VoOSCvcvRtv"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A840-r1.json",
+   "sha256": "dabcf7ad555c9fb259400e7c6ac75678f992792d693d64e77f078be1c27a5613",
+   "driveId": "1Rov7pNOOLqRxJQb6UIsTkX7OFQvhIutE"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A841-r1.json",
+   "sha256": "ff544b5f33992fc13b5a14e24f14dbc4701e039a26bc3c1327dc2b06f07d0c4d",
+   "driveId": "1puaBGUcaHuR3OZr2Yck-f5kEHfVp1sQh"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A842-r1.json",
+   "sha256": "a54481ff6a3809dca61a6547efaef2647bcfe8bbacc40806319ad3439807cc6d",
+   "driveId": "1_WQZFJ3oBWBkIkK31VStAXIKx1I9-QJf"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A843-r1.json",
+   "sha256": "0fcb7f214cc9a44a850b00bb882096cbe46de37e07e917572c71e140188264ac",
+   "driveId": "1aFfgqB1yVczWzTDpZq0-pyD1muiiopHo"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A844-r1.json",
+   "sha256": "bfa03ae72bf6ccb97a02d00d746f920f0b374291e92d87456e21aa7a9aa70bea",
+   "driveId": "1RRlIPnCgBwQs4iPNg8y7DKlg28qr50wi"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A845-r1.json",
+   "sha256": "57c1800ba0b988cd733fcade0629999d43e98472e14b65caabb82e1a1236173a",
+   "driveId": "1MbyebZRx9RIKKUhQft1Mjdrl7a8F6adg"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A846-r1.json",
+   "sha256": "1d83634a2419da66c07a83951d8e81f4dd584c9cce5e0ee4393dfa42b5b2da5c",
+   "driveId": "11VMUdd4yl5lkw-NZhP-vB_-ndV72hdU4"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A847-r1.json",
+   "sha256": "cfbaa070723eba38921ba804820c1479dac1791673e7342d84de666484c8d193",
+   "driveId": "1gOVaj2PN1gGQK9xSt-wyail5NiPIDf6y"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A848-r1.json",
+   "sha256": "35d217058d3cd69c5874b2c1159e654a8e2e39bbcaa865694b081748a66a3c9a",
+   "driveId": "1HByL7aEubn02Zl5JqWpqfkktKTn0JtET"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A849-r1.json",
+   "sha256": "849acc9c0b2d85c7f7f5b511e4878b681c724331896ad2acf8d953daf341b348",
+   "driveId": "1vO4i3xxgJTRNiSKOf71OSNqnXmF2Mzp6"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A850-r1.json",
+   "sha256": "709ee73b130d0b3d4a85944ab65957c94595e0d9f956bc1156d58abfddb890b3",
+   "driveId": "14l5KfC-mOwgLbbpa4nGNEMZLCIccTRAD"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A851-r1.json",
+   "sha256": "c69e977243cbbb5dde20b2b6b6468ba254b72ced33ad43b503f4360b593c35c7",
+   "driveId": "1SA5iQdi-UcPh6wNRJSztmf4woaT6CF7H"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A852-r1.json",
+   "sha256": "6aab957939ac077ede678d0052b18b9e928330fd3b7db4059b98fa0cf29a395f",
+   "driveId": "1F23OwuTI5-dsu_CbcI-2JPLwNmego7mm"
+  },
+  {
+   "file": "CL-GALIAS-20261229-A853-r1.json",
+   "sha256": "85ef5eb4e9a7d265ecef30383eeed4d499528e2730664146ad1174d09b40138d",
+   "driveId": "1XwCtF15uZccGqsRse-FSmqQkVFB5ZE4O"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
