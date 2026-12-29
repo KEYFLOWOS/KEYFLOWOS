@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerWorker": "Claude-w3",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-3fc0c04eaeaf19bb-G038r1.json",
+  "sha256": "494e064e5ef2a3e2bf1b22ea16a954a94679ff2d028d4b92a46c9fe6164dec4e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Reading judged, as the author asked: a hands-on chief of a small or medium private company is a fair reading of Managing director in a Trinidad and Tobago small business; eight 11-1011.00 tasks without the public-office ones, plus three 11-1021.00 tasks copied exactly for the day-to-day running, fit it. The investment-banking grade reading is openly left out.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "productGapsNote says 'No certified 11-1011.00 dossier exists'. That is not right: 11-1011.00 Chief Executives is depth-certified (ledgers/AG-ADMIT-20261210-A010-r1.json, depthCertified, author batch CL-ONET-20261209-D107-r7, payload on Drive 1_A8oaBFRwi6yQnibo5XZaM_S4S-mDLty) and is in state/ATLAS-STATE.json depthCertifiedIds. It is an older depth-format dossier on an older product commit, not an LC-D64 lean rating, so the rows here can still stand on their own, but the sentence should say so. Also for the record: this global label itself was admitted for breadth in ledgers/CL-ADMIT-20261208-A007-r1.json (canonical candidate 11-1011.00, narrower); a lean dossier does not change the breadth count, so this is not a double count, only context.",
+   "fix": "At the next revision (or by the recorder's batch note): replace the sentence with 'The depth-certified 11-1011.00 dossier (AG-ADMIT A010, CL-ONET D107-r7) predates the LC-D64 rating rule; the rows here were rated on their own.'"
+  },
+  {
+   "severity": "note",
+   "text": "8827 missing (budgets hidden in v1, packages/shared/src/v1-modules.ts:279; only a Budget Template text document, document-taxonomy.ts:201) agrees with the certified precedent L041c2 row 21352 (11-3071.00: a Budget Template holds no figures tracked against spend, missing). 8826 partial on a policy drafted with the document generator is consistent with earlier policy rows. I checked that structure (472), performance (535) and contracts (562) are HIDE (D-152) in v1-modules.ts on main as stated.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess 'approve' on operations: lean_check accepts approve, but the product's own access levels are none/read/write/admin (module-vocabulary.ts ACCESS_LEVELS) and deciding an approval is not a module level. Plausible as a job fact, not as a product setting.",
+   "fix": "None needed; optionally say in roleAccessNote that 'approve' is the job's authority, not a product access level."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 equals wip/G038/r1/HANDOFF.json (receipt file sha256 equals receiptSha256); tools/lean_check.py --onet (pinned O*NET 31.0 CSVs) LEAN_OK and tools/lane_check.py LANE_OK, rerun by this reviewer; a script matched every duty row (statement, task id, task type, IM importance) to the pinned CSVs with no mismatch; every path:line cite resolves on main 9b154444a4136a1b30f1c20f1bed5f254b569644 to the line described.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T18:47:28Z"
+}

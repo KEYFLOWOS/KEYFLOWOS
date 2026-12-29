@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "w3-s1",
+ "reviewerWorker": "Claude-w3",
+ "reviewerModel": "claude-opus-5-5",
+ "payload": {
+  "file": "LEAN-PW-DISC-79decd37ad766e4a-G038r1.json",
+  "sha256": "02dcfe23c5552743c2cffe517f405f3217b7ef329f6a743a420714ffb95b530e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Reading judged, as the author asked: coordinator-level anchor tasks of 11-3071.00 (warehouse, tariff and capital tasks left out) plus four 43-5032.00 dispatcher tasks copied exactly is a sound fit for a school-run coordinator; safeguarding is rightly only named in the UNVERIFIED note and not invented.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-2725 and L-2730 missing, checked as the author asked. On main the WhatsApp module and the inbox are HIDE (packages/shared/src/v1-modules.ts, keys whatsapp and inbox, D-152/D-153), and I found no vehicle location, GPS or run-progress record on a v1 page (dispatch hits on that commit are model-dispatch code only). L-2725 names telephones or two-way radios, so missing on the spoken-act rule is right. L-2730 is defensible as missing for locations; note only that the bookings calendar per staff member (bookings.controller.ts:207, 542, 597) shows some personnel utilisation, so partial would also be arguable. Not a wrong status in my judgement.",
+   "fix": "Optional: add to the L-2730 row that per-driver bookings show who is booked when, but no location or progress."
+  },
+  {
+   "severity": "note",
+   "text": "Three tool rows (software_skills.csv:27591, 27604, 27606) are 43-5032.00 rows, the code of the label duties, not the anchor 11-3071.00; the facts match the CSV (examples and categories exact) and lean_check accepts them, but toolsNote is None.",
+   "fix": "Next revision: toolsNote naming 43-5032.00 for those three rows."
+  },
+  {
+   "severity": "note",
+   "text": "21342 partial on the Asset Registry tab (business-genome-tab.tsx:160; asset types include EQUIPMENT, asset-registry-panel.tsx) follows the certified precedents that treat that tab as reachable (A095 r2 review: linked from genome-quick-launcher), though the /app/assets library module is HIDE. Consistent with L041c2 for 11-3071.00.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 equals wip/G038/r1/HANDOFF.json (receipt file sha256 equals receiptSha256); tools/lean_check.py --onet (pinned O*NET 31.0 CSVs) LEAN_OK and tools/lane_check.py LANE_OK, rerun by this reviewer; a script matched every duty row (statement, task id, task type, IM importance) to the pinned CSVs with no mismatch; every path:line cite resolves on main 9b154444a4136a1b30f1c20f1bed5f254b569644 to the line described.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T18:47:28Z"
+}
