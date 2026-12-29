@@ -1,0 +1,359 @@
+{
+  "schema": "peopleworks.atlas.lean-dossier.v1",
+  "batch": "G017",
+  "revisionNo": "r1",
+  "authorSession": "w1-s1/author-G017",
+  "authorWorker": "Claude-w1",
+  "authorModel": "claude-opus-5-5",
+  "decision": "LC-D52a (authoring/LEAN_BRIEF.md); LC-D69a/LC-D69g global labels (scope/CL-GLOBAL-TITLES-D69-r5.json); LC-D64 split rule; LC-D72 work queue unit G017-LEAN-AUTHOR",
+  "occupationId": "PW-DISC-63ed1047c84d70d4",
+  "title": "Insurance account executive",
+  "globalLabel": {
+    "id": "PW-DISC-63ed1047c84d70d4",
+    "title": "Insurance account executive",
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:672 (sha256 d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa), method NEEDS_DOSSIER, sector Finance"
+  },
+  "anchorOnetCodes": [
+    "41-3021.00"
+  ],
+  "relevance": {
+    "tier": "A",
+    "score": 82.9,
+    "source": "scope/CL-GLOBAL-TITLES-D69-r5.json:672 (relevanceTier A, relevanceScore 82.9)"
+  },
+  "sources": {
+    "onet": "O*NET 31.0 pinned CSVs (task_statements.csv sha256 4568e14d8db6f055..., job_titles.csv 75a3b46d6edc5996...; the db_31_0_csv set used for G002/G010, checked by tools/lean_check.py --onet); row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv",
+    "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644, read only; every path:line below was opened on that commit"
+  },
+  "scopeStatement": "An insurance agency or brokerage staff member who looks after a book of client accounts, mostly business clients: reviews each client's insurance programme, places and renews cover with insurers, obtains binders, and is the client's contact on claims and account changes. The anchor 41-3021.00 Insurance Sales Agents (occupation_data.csv:627) supplies the account duties; one label-specific duty comes verbatim from 43-9041.00 Insurance Claims and Policy Processing Clerks for corresponding on account status and changes (author judgement of fit). The title's head phrase 'account executive' is filed by O*NET under other codes (aliasRefused HEAD_PHRASE), so the work is stated here.",
+  "coreDuties": [
+    {
+      "id": "720",
+      "duty": "Customize insurance programs to suit individual customers, often covering a variety of risks.",
+      "taskType": "Core",
+      "importance": 4.43,
+      "rows": [
+        "task_statements.csv:12162",
+        "task_ratings.csv:106362"
+      ],
+      "mechanism": "M12",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "728",
+      "duty": "Perform administrative tasks, such as maintaining records and handling policy renewals.",
+      "taskType": "Core",
+      "importance": 4.19,
+      "rows": [
+        "task_statements.csv:12165",
+        "task_ratings.csv:106389"
+      ],
+      "mechanism": "M01",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "718",
+      "duty": "Call on policyholders to deliver and explain policy, to analyze insurance program and suggest additions or changes, or to change beneficiaries.",
+      "taskType": "Core",
+      "importance": 4.13,
+      "rows": [
+        "task_statements.csv:12167",
+        "task_ratings.csv:106407"
+      ],
+      "mechanism": "M12",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "727",
+      "duty": "Confer with clients to obtain and provide information when claims are made on a policy.",
+      "taskType": "Core",
+      "importance": 4.08,
+      "rows": [
+        "task_statements.csv:12168",
+        "task_ratings.csv:106416"
+      ],
+      "mechanism": "M12",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "725",
+      "duty": "Contact underwriter and submit forms to obtain binder coverage.",
+      "taskType": "Core",
+      "importance": 4.05,
+      "rows": [
+        "task_statements.csv:12170",
+        "task_ratings.csv:106434"
+      ],
+      "mechanism": "M01",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "729",
+      "duty": "Select company that offers type of coverage requested by client to underwrite policy.",
+      "taskType": "Core",
+      "importance": 4.0,
+      "rows": [
+        "task_statements.csv:12171",
+        "task_ratings.csv:106443"
+      ],
+      "mechanism": "M12",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "719",
+      "duty": "Calculate premiums and establish payment method.",
+      "taskType": "Core",
+      "importance": 3.85,
+      "rows": [
+        "task_statements.csv:12174",
+        "task_ratings.csv:106470"
+      ],
+      "mechanism": "M02",
+      "anchor": "41-3021.00"
+    },
+    {
+      "id": "LS-23322",
+      "duty": "Correspond with insured or agent to obtain information or to inform them of account status or changes.",
+      "taskType": "Core",
+      "importance": 4.29,
+      "rows": [
+        "task_statements.csv:13295",
+        "task_ratings.csv:116478"
+      ],
+      "mechanism": "M01",
+      "labelSpecific": true,
+      "source": "O*NET 31.0 43-9041.00 Insurance Claims and Policy Processing Clerks, Task ID 23322 (task_statements.csv:13295, IM 4.29 task_ratings.csv:116478); fit to an account executive is author judgement"
+    }
+  ],
+  "coreDutiesSelectionNote": "Seven anchor Core tasks that make up account work (programme design, records and renewals, policy reviews with the client, claims contact, binders, choosing the insurer, premiums); prospecting and selling new business (723, 721) are left to the sales agent. One label-specific task from 43-9041.00 for account correspondence. Statements copied byte for byte (lean_check --onet for the anchored ones; the label one checked by script). Mechanisms are author judgement.",
+  "tools": [
+    {
+      "category": "Enterprise resource planning ERP software",
+      "example": "Agency management software",
+      "row": "software_skills.csv:26003"
+    },
+    {
+      "category": "Spreadsheet software",
+      "example": "Microsoft Excel",
+      "row": "software_skills.csv:26042"
+    },
+    {
+      "category": "Electronic mail software",
+      "example": "Microsoft Outlook",
+      "row": "software_skills.csv:26044"
+    }
+  ],
+  "records": [
+    {
+      "name": "Client account",
+      "fields": [
+        "client (business) and contacts",
+        "account executive",
+        "lines of cover held",
+        "renewal dates",
+        "dated notes",
+        "follow-up tasks"
+      ],
+      "basis": "tasks 728, 718, LS-23322; a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562); dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056)"
+    },
+    {
+      "name": "Policy and schedule of cover",
+      "fields": [
+        "insurer",
+        "policy number",
+        "class",
+        "limits and deductibles",
+        "start and expiry",
+        "premium and payment method",
+        "status"
+      ],
+      "basis": "tasks 720, 729, 719; not held in the product (author judgement of the fields)"
+    },
+    {
+      "name": "Binder request",
+      "fields": [
+        "client",
+        "insurer and underwriter",
+        "cover requested",
+        "forms submitted",
+        "date bound",
+        "binder expiry"
+      ],
+      "basis": "task 725; not held (author judgement of the fields)"
+    },
+    {
+      "name": "Claim contact log",
+      "fields": [
+        "policy",
+        "date of loss",
+        "information given and requested",
+        "insurer claim reference",
+        "status"
+      ],
+      "basis": "task 727; not held (author judgement of the fields)"
+    }
+  ],
+  "journey": [
+    {
+      "step": 1,
+      "duty": "718",
+      "text": "Review the client's programme with them before renewal."
+    },
+    {
+      "step": 2,
+      "duty": "720",
+      "text": "Shape the cover for the risks found."
+    },
+    {
+      "step": 3,
+      "duty": "729",
+      "text": "Choose the insurer to approach.",
+      "decision": {
+        "question": "Stay with the current insurer?",
+        "branches": [
+          "yes: renewal terms",
+          "no: market the risk to other insurers"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "duty": "725",
+      "text": "Submit forms to the underwriter and obtain the binder."
+    },
+    {
+      "step": 5,
+      "duty": "719",
+      "text": "Agree the premium and how it is paid."
+    },
+    {
+      "step": 6,
+      "duty": "728",
+      "text": "Update the account records and diary the next renewal."
+    },
+    {
+      "step": 7,
+      "duty": "LS-23322",
+      "text": "Write to the client about the account change."
+    },
+    {
+      "step": 8,
+      "duty": "727",
+      "text": "Act as the client's contact when a claim is made.",
+      "decision": {
+        "question": "Is the loss covered?",
+        "branches": [
+          "yes: help the claim through",
+          "no: explain and record"
+        ]
+      }
+    }
+  ],
+  "journeyNote": "Order and decisions are author judgement, not O*NET facts.",
+  "ttNote": {
+    "status": "UNVERIFIED",
+    "text": "Trinidad and Tobago: whether an insurance agent or broker's staff must be registered, and with which regulator, was not checked against a primary instrument in this session; nothing is stated as fact."
+  },
+  "productGaps": [
+    {
+      "duty": "720",
+      "status": "missing",
+      "product": "No record of a client's risks, a coverage or a limit: no policy, premium, insurer or claim model was found in packages/db/prisma/schema.prisma (author search of insur, polic, premium, claim on this main); the 'Insurance Policy Register' document type is for the business's own policies (apps/server/src/modules/documents/document-taxonomy.ts:280). Same status as the certified anchor row 720 (LEAN-41-3021.00-L016) and G002 row 720.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK."
+    },
+    {
+      "duty": "728",
+      "status": "partial",
+      "product": "Account records are kept in part: a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562); dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056); contact tasks at crm write (apps/server/src/modules/crm/crm.controller.ts:1291-1293) with a due date and a reminder time (ContactTask.dueDate, remindAt, packages/db/prisma/schema.prisma:3322, 3325), so a renewal can be a hand-typed task with a reminder. Not held: a policy with an expiry that drives a renewal list; the Contract record with expiry and renewal dates (packages/db/prisma/schema.prisma:878) is hidden with Contracts (packages/shared/src/v1-modules.ts:562-571). Same status as anchor row 728 (L016) and G002 row 728.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK (renewals)."
+    },
+    {
+      "duty": "718",
+      "status": "missing",
+      "product": "Reviewing a client's programme and suggesting changes is an advising act on a policy the product does not hold (row 720); around it, not counted: a meeting booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:204-207) and dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056) keep that a meeting happened, not the programme or the changes advised.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK (schedule of cover)."
+    },
+    {
+      "duty": "727",
+      "status": "missing",
+      "product": "Conferring on a claim is an advising act and no claim record exists: the v1 payment 'claim' is a customer's claim to have paid an invoice, not an insurance claim (author search); a conversation can only be a note (dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056)), which does not keep the claim. Same status as anchor row 727 (L016) and G002 row 727.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK (claims on a policy)."
+    },
+    {
+      "duty": "725",
+      "status": "missing",
+      "product": "No submission or binder record: forms can be sent to an underwriter as an email sent through the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591), but nothing holds the cover requested, the date bound or the binder's expiry, and the email is not filed against a policy (none exists, row 720).",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK (binders)."
+    },
+    {
+      "duty": "729",
+      "status": "missing",
+      "product": "No insurer, market or appetite record to choose from: an insurer can only be a contact (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562)); the Deals board and Companies are hidden by default in v1 (advanced_crm, hide-advanced, packages/shared/src/v1-modules.ts:124-129) and do not count; nothing records which insurer was approached, quoted or chosen.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK (insurer on the policy)."
+    },
+    {
+      "duty": "719",
+      "status": "missing",
+      "product": "No premium calculation and no premium or payment method held against a policy; a recurring invoice of a fixed amount on a schedule at revenue write (apps/server/src/modules/commerce/recurring-invoice.controller.ts:149-153; RecurringInvoice, packages/db/prisma/schema.prisma:5216-5230) bills the agency's own fixed amount, not an insurer's premium; money held for others is open owner question OQ-ALA-R9, client money (trust accounts), restrictive until ruled (docs/reconstruction/WORK-LEDGER.json:9536-9540). Same status as anchor row 719 (L016) and G002 row 719.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK; premium collection waits on OQ-ALA-R9."
+    },
+    {
+      "duty": "LS-23322",
+      "status": "partial",
+      "product": "Correspondence on account changes is done in part: the message can be an email sent through the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591) to the client contact (a client can be a contact created at crm write (apps/server/src/modules/crm/crm.controller.ts:612-617) or imported from a file at crm write (crm.controller.ts:1502-1506), with a status defaulting to LEAD, a source and source detail (packages/db/prisma/schema.prisma:2535-2536, 2562)), and dated contact notes at crm write (apps/server/src/modules/crm/crm.controller.ts:1054-1056) keep a dated record of what was said. Not held: the account status or change itself (no policy record, row 720), so the letter refers to nothing the product keeps.",
+      "followUp": "Referenced: L016 draft FU-ATLAS-POLICY-BOOK (policy changes)."
+    }
+  ],
+  "productGapsNote": "8 rows: 0 covered, 2 partial (728, LS-23322), 6 missing. Rating rule LC-D64 (decisions/CL-OWNER-DECISION-20261217-D64-r1.json): a row is partial only where a reachable v1 page keeps the actual record or schedule the task produces; otherwise missing; 'covered' means a reachable v1 page does the whole duty; every row was checked against the v1 gate (packages/shared/src/v1-modules.ts V1_HIDDEN_MODULES); a hidden or hide-advanced module never makes a row covered or partial. No new follow-up is drafted: the policy book is the existing L016 draft FU-ATLAS-POLICY-BOOK.",
+  "roleAccess": [
+    {
+      "role": "Insurance account executive (staff)",
+      "module": "crm",
+      "access": "write",
+      "why": "client accounts, notes, renewal tasks (apps/server/src/modules/crm/crm.controller.ts:612-617, 1054-1056, 1291-1293)"
+    },
+    {
+      "role": "Insurance account executive (staff)",
+      "module": "bookings",
+      "access": "write",
+      "why": "policy review meetings (apps/server/src/modules/bookings/bookings.controller.ts:204-207); author judgement"
+    },
+    {
+      "role": "Insurance account executive (staff)",
+      "module": "revenue",
+      "access": "write",
+      "why": "Gmail correspondence needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1589-1591); the same level opens invoices (apps/server/src/modules/commerce/commerce.controller.ts:915-922); author judgement"
+    },
+    {
+      "role": "Insurance account executive (staff)",
+      "module": "settings",
+      "access": "none",
+      "why": "author judgement"
+    }
+  ],
+  "roleAccessNote": "Modules are the canonical keys: apps/server/src/core/authority/module-vocabulary.ts:46-61 (canonical modules) and :72 (levels none|read|write|admin; this schema's 'approve' is not used). Access levels are author judgement.",
+  "approvals": [
+    {
+      "decision": "Bind cover or accept a risk outside the agency's binding authority",
+      "approverRole": "Insurer's underwriter (author judgement)",
+      "moneyLimit": null
+    },
+    {
+      "decision": "Agree a premium instalment plan or a premium refund for a client",
+      "approverRole": "Agency principal or account manager (author judgement)",
+      "moneyLimit": null
+    }
+  ],
+  "approvalsNote": "Money limits are null: neither O*NET nor the product sets one; the agency and the insurer do. The product's refund route is at revenue write with no approval step of its own (apps/server/src/modules/commerce/commerce.controller.ts:2231-2233).",
+  "ownedEvents": [],
+  "ownedEventsNote": "No prefix is claimed: the records used belong to crm, bookings and commerce, whose events those modules own (e.g. invoice.created, apps/server/src/modules/commerce/commerce.service.ts:1214).",
+  "licensing": {
+    "required": "unknown",
+    "body": null,
+    "status": "UNVERIFIED",
+    "note": "No primary T&T source checked in this session; none is stated."
+  },
+  "notes": {
+    "siblings": "Anchor 41-3021.00 certified as LEAN-41-3021.00-L016.json (ledgers/CL-LEAN-20261212-A031-r1.json); sister label General insurance agent (G002, PW-DISC-a1dc033551e335b8, lean-certified) shares rows 720, 728, 727 and 719 with the same status; 43-9041.00 as LEAN-43-9041.00-L062c1.json (ledgers/CL-LEAN-20261216-A258-r1.json)."
+  }
+}

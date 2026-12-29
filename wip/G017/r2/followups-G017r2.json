@@ -1,0 +1,20 @@
+{
+  "schema": "peopleworks.atlas.lean-followups.v1",
+  "batch": "G017",
+  "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/repair-G017",
+  "status": "DRAFT (filed on main only through the v1 docs-wave process)",
+  "rows": [
+    {
+      "id": "FU-ATLAS-MEMBER-ACCOUNTS",
+      "title": "Member share and deposit accounts for cooperatives (credit unions)",
+      "why": "Credit union officer rows LS-4725 and LS-4728 (deposits only; member fees can be invoiced, paid and receipted in v1): no member account, balance, deposit or withdrawal record; payments exist only against the business's own invoices.",
+      "dependsOn": [
+        "OQ-ALA-R9 (money held for others)"
+      ],
+      "evidence": [
+        "apps/server/src/modules/commerce/commerce.controller.ts:2027-2029",
+        "docs/reconstruction/WORK-LEDGER.json:9536-9540"
+      ]
+    }
+  ]
+}

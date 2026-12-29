@@ -35,8 +35,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 7,
-    "REVIEW": 7,
-    "REPAIR": 2,
+    "REVIEW": 8,
+    "REPAIR": 1,
     "AUTHOR": 371
    },
    "OWNER_BLOCKED": {
@@ -293,6 +293,38 @@
    "queuePosition": 8
   },
   {
+   "id": "G017-LEAN-REVIEW-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G017",
+   "ids": [
+    "PW-DISC-63ed1047c84d70d4",
+    "PW-DISC-3d3616b894ae0cf5"
+   ],
+   "titles": [
+    "Insurance account executive",
+    "Credit union officer"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G017-LEAN-REPAIR-R2"
+   ],
+   "why": "READY hand-off waiting for its independent review (same reviewer as round 1)",
+   "eligibility": {
+    "requiredSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    16,
+    "G017-LEAN-REVIEW-R2"
+   ],
+   "queuePosition": 9
+  },
+  {
    "id": "G021-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -322,7 +354,7 @@
     20,
     "G021-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 10
   },
   {
    "id": "G029-LEAN-REVIEW-R1",
@@ -354,7 +386,7 @@
     28,
     "G029-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 11
   },
   {
    "id": "G042-LEAN-REVIEW-R1",
@@ -386,7 +418,7 @@
     41,
     "G042-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "G043-LEAN-REVIEW-R1",
@@ -418,7 +450,7 @@
     42,
     "G043-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G045-LEAN-REVIEW-R1",
@@ -450,7 +482,7 @@
     44,
     "G045-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G049-LEAN-REVIEW-R1",
@@ -481,37 +513,6 @@
     1,
     48,
     "G049-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 14
-  },
-  {
-   "id": "G017-LEAN-REPAIR-R2",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REPAIR",
-   "batch": "G017",
-   "ids": [
-    "PW-DISC-63ed1047c84d70d4",
-    "PW-DISC-3d3616b894ae0cf5"
-   ],
-   "titles": [
-    "Insurance account executive",
-    "Credit union officer"
-   ],
-   "revision": 2,
-   "status": "READY",
-   "dependsOn": [
-    "G017-LEAN-REVIEW-R1"
-   ],
-   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    2,
-    1,
-    16,
-    "G017-LEAN-REPAIR-R2"
    ],
    "queuePosition": 15
   },
