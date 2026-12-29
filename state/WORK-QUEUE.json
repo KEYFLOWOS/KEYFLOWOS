@@ -30,7 +30,8 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 3,
-    "REVIEW": 8,
+    "REVIEW": 7,
+    "REPAIR": 1,
     "AUTHOR": 346
    },
    "OWNER_BLOCKED": {
@@ -263,38 +264,6 @@
    "queuePosition": 7
   },
   {
-   "id": "G048-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G048",
-   "ids": [
-    "PW-DISC-8bd5743c36a96c64",
-    "PW-DISC-72f597141fe5a629"
-   ],
-   "titles": [
-    "Community garden coordinator",
-    "Greenhouse grower"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G048-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    47,
-    "G048-LEAN-REVIEW-R1"
-   ],
-   "queuePosition": 8
-  },
-  {
    "id": "G069-LEAN-REVIEW-R1",
    "class": "lean-global",
    "kind": "lean",
@@ -324,7 +293,7 @@
     68,
     "G069-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 9
+   "queuePosition": 8
   },
   {
    "id": "G070-LEAN-REVIEW-R1",
@@ -356,7 +325,7 @@
     69,
     "G070-LEAN-REVIEW-R1"
    ],
-   "queuePosition": 10
+   "queuePosition": 9
   },
   {
    "id": "IG214-INGEST-REVIEW-R2",
@@ -387,6 +356,37 @@
     4,
     213,
     "IG214-INGEST-REVIEW-R2"
+   ],
+   "queuePosition": 10
+  },
+  {
+   "id": "G048-LEAN-REPAIR-R2",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REPAIR",
+   "batch": "G048",
+   "ids": [
+    "PW-DISC-8bd5743c36a96c64",
+    "PW-DISC-72f597141fe5a629"
+   ],
+   "titles": [
+    "Community garden coordinator",
+    "Greenhouse grower"
+   ],
+   "revision": 2,
+   "status": "READY",
+   "dependsOn": [
+    "G048-LEAN-REVIEW-R1"
+   ],
+   "why": "reviewer HOLD: one repair, then the same reviewer re-checks",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    2,
+    1,
+    47,
+    "G048-LEAN-REPAIR-R2"
    ],
    "queuePosition": 11
   },
