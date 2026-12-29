@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG165-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG165",
+ "record": {
+  "file": "scope/ingest/IG165.json",
+  "sha256": "b52e2b928622814ba03316ab17b566cd44d75096ec32065ff0fbd4033c63007f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-ac54734b496e1342",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Medical claims reviewer -> 13-1031.00 (exact, ALIAS). Agree. 'Medical Claims Examiner' is listed only under 13-1031.00, whose description opens with reviewing settled claims, and medical records and bill reviews are among its tasks. Lean-certified, no duty of its own. Checked line by line: 4 of 4 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-ac77cde5b6dcca59",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Demographer -> 19-3041.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under 19-3041.00, 15-2041.00 and a residual code. Only one other code is non-residual, so MULTI alone would not refuse it, but none of the 15 tasks of 19-3041.00 names population, and population estimates and projections are the label's own work. NEEDS_DOSSIER is right. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
