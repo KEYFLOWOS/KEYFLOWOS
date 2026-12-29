@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG061-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG061",
+ "record": {
+  "file": "scope/ingest/IG061.json",
+  "sha256": "4f541737843e30d306243391780b72b21fb62b0406969813d3038f4f17a93d45",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-1db4dd8e53a49663",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "15-1232.00 opened: 4 quoted task(s) match task_statements.csv word for word and 3 cited job_titles.csv row(s) were read. Word-for-word title under 15-1232.00, 15-1253.00 and 17-2072.01: two other non-residual codes, so MULTI applies."
+  },
+  {
+   "id": "PW-DISC-1dc4542fcc63367e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "17-3028.00 opened: 5 quoted task(s) match task_statements.csv word for word and 4 cited job_titles.csv row(s) were read. Metrology titles are under 17-3024.00, 17-3028.00, 49-2093.00 and 49-2094.00; also Metrologist under 17-2112.00, not named. Code and method stand."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
