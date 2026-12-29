@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T21:29:15Z",
+  "asOf": "2026-12-29T21:29:23Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -141,24 +141,24 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 108,
+     "recordsAuthored": 114,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 112
+     "last7d": 118
     },
     "Claude-r1": {
-     "ledgersRecorded": 150,
+     "ledgersRecorded": 151,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 64,
-     "last7d": 214
+     "last7d": 215
     },
     "Claude-r2": {
      "ledgersRecorded": 69,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 59,
-     "last7d": 128
+     "reviews": 65,
+     "last7d": 134
     },
     "Claude-r3": {
      "ledgersRecorded": 18,
@@ -1644,20 +1644,20 @@
    ]
   },
   "queue": {
-   "units": 358,
-   "ready": 357,
+   "units": 355,
+   "ready": 354,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 527,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 14,
+   "openBatches": 11,
    "next": [
     "G001-LEAN-RECORD",
     "G032-LEAN-RECORD",
     "G038-LEAN-RECORD",
-    "G046-LEAN-RECORD",
-    "G068-LEAN-RECORD"
+    "G068-LEAN-RECORD",
+    "G022-LEAN-REVIEW-R2"
    ]
   }
  },
@@ -3429,7 +3429,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 16.43,
+    "measured": 17.29,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3469,7 +3469,7 @@
     "direction": "max",
     "bound": 3,
     "target": 0,
-    "measured": 1.58,
+    "measured": 1.57,
     "ownerWave": "W4: hermetic prepush (TIER_2, owner)",
     "enforcement": "REPORT_ONLY"
    }
@@ -3520,8 +3520,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 14.787,
-    "measured": 16.43,
+    "suggested": 15.561,
+    "measured": 17.29,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -3548,8 +3548,8 @@
    {
     "metric": "test_hermeticity_fixes_per_week",
     "current": 3,
-    "suggested": 1.738,
-    "measured": 1.58,
+    "suggested": 1.727,
+    "measured": 1.57,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    }
   ],
@@ -4902,7 +4902,7 @@
    "review",
    "record"
   ],
-  "certificates": 1937,
+  "certificates": 1943,
   "supersedingRevisions": 921,
   "reviews": 2606,
   "holdReviews": 359,
@@ -4919,7 +4919,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 103
+   "2026-12-29": 109
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1389,

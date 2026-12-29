@@ -936,7 +936,8 @@
   "CL-LEAN-20261229-A907-r1.json",
   "CL-LEAN-20261229-A908-r1.json",
   "CL-LEAN-20261229-A909-r1.json",
-  "CL-LEAN-20261229-A910-r1.json"
+  "CL-LEAN-20261229-A910-r1.json",
+  "CL-LEAN-20261229-A913-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1128,11 +1129,11 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 1016,
+  "covered": 1022,
   "denominator": 2211,
-  "percent": 45.9521,
+  "percent": 46.2234,
   "onet": 901,
-  "global": 115,
+  "global": 121,
   "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"
  },
  "v1_scopeExclusions": {
@@ -9122,6 +9123,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A913-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -11604,6 +11613,7 @@
   "PW-DISC-4ea4d6aecc32a668",
   "PW-DISC-4fd1c176fd2f8763",
   "PW-DISC-5317df9c3b7c9e85",
+  "PW-DISC-556d4b6db58b86b7",
   "PW-DISC-55874adc561dbc71",
   "PW-DISC-562b5755a009d385",
   "PW-DISC-56bcd10a27de1e45",
@@ -11611,6 +11621,7 @@
   "PW-DISC-57bec1806e513767",
   "PW-DISC-59458508a0827cff",
   "PW-DISC-5a8cd4e2daa52e61",
+  "PW-DISC-5b8e37d748fcd10b",
   "PW-DISC-5bb7a2fcd0a46a86",
   "PW-DISC-5df5a972128e915d",
   "PW-DISC-5dffe5ae92d3f92e",
@@ -11629,6 +11640,7 @@
   "PW-DISC-6484d8a183774d61",
   "PW-DISC-6498e079d2e6247b",
   "PW-DISC-64e760672d1d9a84",
+  "PW-DISC-64e9b3cf4e74eac8",
   "PW-DISC-66b2d3cde2c0aeef",
   "PW-DISC-6760c40da06117a3",
   "PW-DISC-689823f1d9f1ade5",
@@ -11640,6 +11652,7 @@
   "PW-DISC-6cf4903d2148f92a",
   "PW-DISC-6dbd0f28d0d97656",
   "PW-DISC-6e2216765f9915d2",
+  "PW-DISC-6e2714cc9e924301",
   "PW-DISC-6e64e38edc472fef",
   "PW-DISC-6e71ab7a8e77fafd",
   "PW-DISC-72423d45601fcb79",
@@ -11658,6 +11671,7 @@
   "PW-DISC-798e29d9dde2282c",
   "PW-DISC-7a3bda0176155bc2",
   "PW-DISC-7a8e46ee655b71a6",
+  "PW-DISC-7b708002edd2bec9",
   "PW-DISC-7b85d644f9504751",
   "PW-DISC-7db4e1328285db9b",
   "PW-DISC-7dc0a3a88be4b4e9",
@@ -11679,6 +11693,7 @@
   "PW-DISC-94ed5efba77f84fb",
   "PW-DISC-9554f19c85028e41",
   "PW-DISC-95e92b9f7ff40dd8",
+  "PW-DISC-99b3db3fe7537707",
   "PW-DISC-99d527ce71353e51",
   "PW-DISC-9a587e90ec052133",
   "PW-DISC-9a5ddf451d364207",
