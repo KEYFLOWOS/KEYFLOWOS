@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG156-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG156",
+ "record": {
+  "file": "scope/ingest/IG156.json",
+  "sha256": "3443aac808226354e43f7322160e7e65e3d8f77d1f25fc13b80802095a487ffb",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-a6a9186a627c131e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Vessel traffic service operator -> 53-5021.00 (related, NEEDS_DOSSIER). Agree. O*NET has no vessel traffic title and no task on shore-based ship traffic control; 53-5021.00 at least has radio, harbour rules and preventing ships under navigational control from unsafe operations (Tasks 23818, 23803). Related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-a6d012682cdc00fc",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Environmental permitting officer -> 13-1041.01 (narrower, NEEDS_DOSSIER). Agree on narrower and NEEDS_DOSSIER. 13-1041.01 is defensible for an officer of the permitting authority: it lists 'Permit Specialist' and 'Air Permitting and Enforcement Inspector', and Tasks 10848 and 10830 review permit applications and permits. Rejecting the general code 13-1041.00 is honest. Checked line by line: 4 of 4 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Environmental permitting officer: the evidence names 'Environmental Permitting Specialist' under 19-2041.00 but does not say that Task 15221 of that code is 'Process and review environmental permits, licenses, or related materials' (a core task), nor why 13-1041.01 is preferred. Both codes are lean-certified and lead to the same method, so this is not a wrong code.",
+   "fix": "None needed in the record; the lean dossier author should read Task 15221 of 19-2041.00."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:02:55Z"
+}
