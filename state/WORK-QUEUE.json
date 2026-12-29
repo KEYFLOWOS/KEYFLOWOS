@@ -27,8 +27,8 @@
   "doneBatches": 52,
   "byStatusRole": {
    "READY": {
-    "RECORD": 4,
-    "REVIEW": 5,
+    "RECORD": 5,
+    "REVIEW": 4,
     "AUTHOR": 368
    },
    "OWNER_BLOCKED": {
@@ -164,6 +164,37 @@
    "queuePosition": 4
   },
   {
+   "id": "G051-LEAN-RECORD",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "RECORD",
+   "batch": "G051",
+   "ids": [
+    "PW-DISC-56bcd10a27de1e45",
+    "PW-DISC-6498e079d2e6247b"
+   ],
+   "titles": [
+    "Municipal inspector",
+    "Anti-money laundering analyst"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G051-LEAN-REVIEW-R1"
+   ],
+   "why": "every label PASS on the current payload (LC-D52a one independent review)",
+   "eligibility": {
+    "claudeOnly": true
+   },
+   "rank": [
+    0,
+    1,
+    50,
+    "G051-LEAN-RECORD"
+   ],
+   "queuePosition": 5
+  },
+  {
    "id": "G001-LEAN-REVIEW-R2",
    "class": "lean-global",
    "kind": "lean",
@@ -192,38 +223,6 @@
     1,
     0,
     "G001-LEAN-REVIEW-R2"
-   ],
-   "queuePosition": 5
-  },
-  {
-   "id": "G051-LEAN-REVIEW-R1",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "REVIEW",
-   "batch": "G051",
-   "ids": [
-    "PW-DISC-56bcd10a27de1e45",
-    "PW-DISC-6498e079d2e6247b"
-   ],
-   "titles": [
-    "Municipal inspector",
-    "Anti-money laundering analyst"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [
-    "G051-LEAN-AUTHOR"
-   ],
-   "why": "READY hand-off waiting for its independent review",
-   "eligibility": {
-    "requiredSession": null,
-    "claudeOnly": true
-   },
-   "rank": [
-    1,
-    1,
-    50,
-    "G051-LEAN-REVIEW-R1"
    ],
    "queuePosition": 6
   },
