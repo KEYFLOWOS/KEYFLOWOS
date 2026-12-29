@@ -879,7 +879,9 @@
   "CL-GALIAS-20261229-A850-r1.json",
   "CL-GALIAS-20261229-A851-r1.json",
   "CL-GALIAS-20261229-A852-r1.json",
-  "CL-GALIAS-20261229-A853-r1.json"
+  "CL-GALIAS-20261229-A853-r1.json",
+  "CL-LEAN-20261229-A854-r1.json",
+  "CL-LEAN-20261229-A855-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1071,11 +1073,11 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 926,
+  "covered": 930,
   "denominator": 2211,
-  "percent": 41.8815,
+  "percent": 42.0624,
   "onet": 901,
-  "global": 25,
+  "global": 29,
   "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"
  },
  "v1_scopeExclusions": {
@@ -1197,10 +1199,10 @@
   "standard": "LC-D72j: global labels brought onto the branch by tools/ingest.py classification records against the pinned ingest queue (scope/CL-GLOBAL-INGEST-D72-r1.json); classification and review count nothing: an ALIAS counts in v1_globalAliasCovered once recorded, a NEEDS_DOSSIER label in v1_leanCertified once its lean dossier is recorded",
   "queueLabels": 719,
   "classified": 719,
-  "reviewed": 703,
+  "reviewed": 707,
   "reviewedByMethod": {
-   "ALIAS": 253,
-   "NEEDS_DOSSIER": 450,
+   "ALIAS": 255,
+   "NEEDS_DOSSIER": 452,
    "NEEDS_REVIEW": 0
   },
   "aliasRecorded": 244,
@@ -1567,10 +1569,7 @@
    "IG359",
    "IG360"
   ],
-  "awaitingReview": [
-   "IG187",
-   "IG215"
-  ],
+  "awaitingReview": [],
   "held": [
    "IG070",
    "IG132",
@@ -8615,6 +8614,22 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A854-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A855-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -11088,12 +11103,15 @@
   "PW-DISC-6b0061928be01e88",
   "PW-DISC-6ce7b172203a3a5b",
   "PW-DISC-8297b366a057da26",
+  "PW-DISC-8b133a3868993176",
   "PW-DISC-9088251ae18e3fc5",
   "PW-DISC-9364b087b54be753",
   "PW-DISC-9a5ddf451d364207",
   "PW-DISC-9c0dbd8d86f7b386",
   "PW-DISC-9d2884d68a5db49c",
+  "PW-DISC-a1ad39746c00bf20",
   "PW-DISC-a1dc033551e335b8",
+  "PW-DISC-a34b5830cbd48c4b",
   "PW-DISC-a3f2351b42edd9aa",
   "PW-DISC-a45d49f7c9f64065",
   "PW-DISC-a4829ae04fe7b2c7",
@@ -11103,6 +11121,7 @@
   "PW-DISC-a772fe2de30f615e",
   "PW-DISC-a8507566c58cb8ad",
   "PW-DISC-a86e31a4ebc00a74",
+  "PW-DISC-a87b5062a10415e3",
   "PW-DISC-a96d82f392b1c037",
   "PW-DISC-a9b92097dfe568d6"
  ],

@@ -4763,9 +4763,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG187-INGEST-REVIEW-R2"
+    "IG187-INGEST-RECORD",
+    "IL187-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -5487,9 +5488,10 @@
      "why": "SAME_SESSION_ROOT session_017o9ebfcdqyjsyu383it3ka"
     }
    ],
-   "stateNow": "CLASSIFIED",
+   "stateNow": "REVIEWED",
    "unitsNow": [
-    "IG215-INGEST-REVIEW-R2"
+    "IG215-INGEST-RECORD",
+    "IL215-LEAN-AUTHOR"
    ],
    "action": "re-review of another worker's repair (revision 2) by a worker independent of both authors (LC-D74b); the record stays authored"
   },
@@ -9243,9 +9245,7 @@
   {
    "batch": "G003",
    "status": "independent",
-   "unitsNow": [
-    "G003-LEAN-RECORD"
-   ],
+   "unitsNow": [],
    "voidReviews": [],
    "voidLeaseHolds": []
   },
@@ -9294,9 +9294,7 @@
   {
    "batch": "G010",
    "status": "independent",
-   "unitsNow": [
-    "G010-LEAN-RECORD"
-   ],
+   "unitsNow": [],
    "voidReviews": [],
    "voidLeaseHolds": []
   },

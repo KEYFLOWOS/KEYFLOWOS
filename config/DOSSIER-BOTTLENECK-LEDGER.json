@@ -238,7 +238,7 @@
   "recorder_stops_per_batch": 0.14,
   "test_hermeticity_fixes_per_week": 1.64,
   "agents_lost_to_restarts": null,
-  "lean_dossiers_per_day": 3.57,
+  "lean_dossiers_per_day": 4.14,
   "depth_batches_per_day": 2.0
  }
 }

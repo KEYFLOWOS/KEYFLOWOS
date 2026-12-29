@@ -1,7 +1,7 @@
 {
  "workforce": {
   "rule": "LC-D72g: per-worker throughput (sessions attributed by tools/worker.py whois), open and stale leases at asOf (the newest branch event, never the wall clock) and queue depth (tools/work_queue.py)",
-  "asOf": "2026-12-29T03:27:14Z",
+  "asOf": "2026-12-29T03:27:42Z",
   "workers": [
    {
     "name": "Antigravity",
@@ -131,17 +131,17 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 20,
+     "recordsAuthored": 24,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 24
+     "last7d": 28
     },
     "Claude-r1": {
-     "ledgersRecorded": 122,
+     "ledgersRecorded": 124,
      "recordsAuthored": 0,
      "attacks": 0,
      "reviews": 57,
-     "last7d": 179
+     "last7d": 181
     },
     "Claude-r2": {
      "ledgersRecorded": 66,
@@ -154,8 +154,8 @@
      "ledgersRecorded": 16,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 127,
-     "last7d": 143
+     "reviews": 129,
+     "last7d": 145
     },
     "Claude-w1": {
      "ledgersRecorded": 2,
@@ -168,8 +168,8 @@
      "ledgersRecorded": 3,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 6,
-     "last7d": 9
+     "reviews": 8,
+     "last7d": 11
     },
     "Claude-w3": {
      "ledgersRecorded": 1,
@@ -188,12 +188,26 @@
    }
   },
   "leases": {
-   "open": 202,
+   "open": 206,
    "stale": 0,
    "done": 1215,
-   "released": 2,
+   "released": 1,
    "takeovers": 6,
    "openUnits": [
+    {
+     "unit": "G003-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:27:21Z"
+    },
+    {
+     "unit": "G010-LEAN-RECORD",
+     "worker": "Claude-r1",
+     "role": "RECORD",
+     "token": 2,
+     "expiresUtc": "2026-12-29T05:27:22Z"
+    },
     {
      "unit": "IG004-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r3",
@@ -893,6 +907,20 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T05:44:03Z"
+    },
+    {
+     "unit": "IG187-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:27:39Z"
+    },
+    {
+     "unit": "IG215-INGEST-REVIEW-R2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T05:27:39Z"
     },
     {
      "unit": "IG237-INGEST-REVIEW-R1-REDO2",
@@ -1616,16 +1644,16 @@
    "ready": 408,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 631,
+   "remainingLabels": 633,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 16,
+   "openBatches": 14,
    "next": [
-    "G003-LEAN-RECORD",
-    "G010-LEAN-RECORD",
     "IG011-INGEST-RECORD",
     "IG052-INGEST-RECORD",
-    "IG159-INGEST-RECORD"
+    "IG159-INGEST-RECORD",
+    "IG160-INGEST-RECORD",
+    "IG187-INGEST-RECORD"
    ]
   }
  },
@@ -3397,7 +3425,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 3.57,
+    "measured": 4.14,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3488,8 +3516,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 3.213,
-    "measured": 3.57,
+    "suggested": 3.726,
+    "measured": 4.14,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -4867,12 +4895,12 @@
    "review",
    "record"
   ],
-  "certificates": 1847,
+  "certificates": 1851,
   "supersedingRevisions": 921,
   "reviews": 2486,
   "holdReviews": 345,
   "passReviews": 2126,
-  "holdsPerCertificate": 0.187,
+  "holdsPerCertificate": 0.186,
   "certificatesPerDay": {
    "2026-12-12": 306,
    "2026-12-13": 45,
@@ -4884,7 +4912,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 13
+   "2026-12-29": 17
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1328,
