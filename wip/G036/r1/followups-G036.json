@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G036",
+ "rows": [
+  {
+   "id": "FU-ATLAS-AGING-BUCKETS-TRUTH",
+   "title": "One true aged-debt figure: the Outstanding Aging Buckets report (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:40) does not agree with A/R Aging (apps/web/src/app/app/reports/components/report-types.ts:22). It counts draft invoices as owed (apps/server/src/modules/commerce/revenue-reporting.service.ts:865), takes each invoice at its full total with payments and credits not taken off (apps/server/src/modules/commerce/revenue-reporting.service.ts:886), and adds invoices not yet due to the total but to no bucket (apps/server/src/modules/commerce/revenue-reporting.service.ts:871). On the same tab, Expected in Collected vs. Expected counts every invoice of the period whatever its status, drafts and void ones included (apps/server/src/modules/commerce/revenue-reporting.service.ts:912)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "G036 lean global-label dossiers (LC-D69), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G036 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-69171a41ee83eb56 (Collections specialist) rows 2473, L-2492",
+   "note": "(1) build the buckets from the same balance the A/R Aging report uses (apps/server/src/modules/finance/receivables.service.ts:368), leave drafts and void invoices out, and add a Not yet due bucket; (2) leave drafts and void invoices out of Expected, or say on the page what it counts; (3) a test that the two reports agree on a book with a draft, a part payment, a credit and an invoice not yet due. The contact page's own balance is L024 FU-ATLAS-CONTACT-OWED-TRUTH, not asked for here. BUILD-MAP-001 names this service in V1-36 (docs/reconstruction/BUILD-MAP-001.md:196), the shared balance rule; its text does not mention this report. Not found by a text search of docs for the report's name, nor in the G034 follow-up file; not every draft was read. As read in the code, not run.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}

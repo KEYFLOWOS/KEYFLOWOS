@@ -1652,10 +1652,10 @@
    "ready": 397,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 611,
+   "remainingLabels": 609,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 12,
+   "openBatches": 13,
    "next": [
     "G028-LEAN-RECORD",
     "G030-LEAN-RECORD",

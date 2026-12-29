@@ -12,6 +12,7 @@
    "G030",
    "G033",
    "G035",
+   "G036",
    "IG011",
    "IG052",
    "IG159",
@@ -31,15 +32,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 10,
-    "REVIEW": 1,
+    "REVIEW": 2,
     "REPAIR": 1,
-    "AUTHOR": 385
+    "AUTHOR": 384
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 611,
+  "remainingLabels": 609,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -380,6 +381,38 @@
    "queuePosition": 11
   },
   {
+   "id": "G036-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G036",
+   "ids": [
+    "PW-DISC-8cda6bf40a9bd237",
+    "PW-DISC-69171a41ee83eb56"
+   ],
+   "titles": [
+    "Land registry officer",
+    "Collections specialist"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G036-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    35,
+    "G036-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 12
+  },
+  {
    "id": "IG214-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -408,7 +441,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -437,7 +470,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "G020-LEAN-AUTHOR",
@@ -466,7 +499,7 @@
     19,
     "G020-LEAN-AUTHOR"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -495,7 +528,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -524,7 +557,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G023-LEAN-AUTHOR",
@@ -553,7 +586,7 @@
     22,
     "G023-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G029-LEAN-AUTHOR",
@@ -582,7 +615,7 @@
     28,
     "G029-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G032-LEAN-AUTHOR",
@@ -610,35 +643,6 @@
     1,
     31,
     "G032-LEAN-AUTHOR"
-   ],
-   "queuePosition": 19
-  },
-  {
-   "id": "G036-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G036",
-   "ids": [
-    "PW-DISC-8cda6bf40a9bd237",
-    "PW-DISC-69171a41ee83eb56"
-   ],
-   "titles": [
-    "Land registry officer",
-    "Collections specialist"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    35,
-    "G036-LEAN-AUTHOR"
    ],
    "queuePosition": 20
   },

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.wip-handoff.v1",
+ "unit": "G036-LEAN-AUTHOR",
+ "batch": "G036",
+ "revision": 1,
+ "role": "AUTHOR",
+ "worker": "Claude-Gauss",
+ "session": "session_017o9EBfcDqyJSyU383iT3Ka/author-G036",
+ "model": "claude-opus-5-6",
+ "status": "READY",
+ "payloads": [
+  {
+   "id": "PW-DISC-8cda6bf40a9bd237",
+   "file": "LEAN-PW-DISC-8cda6bf40a9bd237-G036r1.json",
+   "sha256": "e3b32b22e41c5b7c21e770ec66ce19afdf2e653231e81df4c5acbc016618871e",
+   "branchPath": "wip/G036/r1/LEAN-PW-DISC-8cda6bf40a9bd237-G036r1.json",
+   "driveId": "1GG-RhydE39nQuwM8cDTnEIbFWK2BZnOO",
+   "receiptSha256": "bfeed3fd66e4f0c41faaf3f7cc41459ff4dec6ddabc04ce5a0fbc2aa001a3edb",
+   "receiptFile": "wip/G036/r1/LEAN-PW-DISC-8cda6bf40a9bd237-G036r1-receipt.json"
+  },
+  {
+   "id": "PW-DISC-69171a41ee83eb56",
+   "file": "LEAN-PW-DISC-69171a41ee83eb56-G036r1.json",
+   "sha256": "ad85fda152ea1f1441d9714be2b335a4126b3d1e112ded227f600f2a8e26f23f",
+   "branchPath": "wip/G036/r1/LEAN-PW-DISC-69171a41ee83eb56-G036r1.json",
+   "driveId": "1uSQ-LcbzRG16oITMySJumXntNkfHNExZ",
+   "receiptSha256": "2e10aa08976c668fd104c4dad504fc94890af31d6981c173c6e6d2db751ef4e3",
+   "receiptFile": "wip/G036/r1/LEAN-PW-DISC-69171a41ee83eb56-G036r1-receipt.json"
+  },
+  {
+   "id": "followups-G036",
+   "file": "followups-G036.json",
+   "sha256": "41199def8934dd494a7fc7c6525f2cf23b06c6c42b4ad41e0a3f10003d5ecdb4",
+   "branchPath": "wip/G036/r1/followups-G036.json",
+   "driveId": "1bCEBdz2aYs4o0cuuomzKAu56b1mw5pLL",
+   "receiptSha256": "588dc755ee0a404c143a9319efe93f038ed78310aedaa1aaba3ee8bacf5e2b20",
+   "receiptFile": "wip/G036/r1/followups-G036-receipt.json"
+  }
+ ],
+ "note": "Two global-label dossiers and one follow-up draft; READY for independent review. For the queue owner: Collections specialist is an exact O*NET title under 43-3011.00, 13-2081.00 and 19-3093.00, written with the debt reading; Land registry officer overlaps Deeds clerk (PW-DISC-ddca93cb578c2a23, IG278)."
+}

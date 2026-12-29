@@ -1,0 +1,585 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G036r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G036",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-8cda6bf40a9bd237",
+ "title": "Land registry officer",
+ "globalLabel": {
+  "id": "PW-DISC-8cda6bf40a9bd237",
+  "title": "Land registry officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:3533 (canonicalCandidate 43-4031.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-4031.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 76.2,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1403"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-4031.00 (L033c1) and, for the label-specific duties, 23-2093.00 (L179c2) and 17-3031.00 (L446). Tasks 23273 and 23268 are listed but not rated in the certified anchor. The layout follows the G035 dossier for Civil registry clerk, a sister job under the same anchor. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:656. The 29 tasks of 43-4031.00 are task_statements.csv:12672-12700; none names land, a title or a deed. No job title in O*NET is Land Registry Officer, Land Registrar, Land Registration Officer, Land Registry Clerk, Registrar of Titles, Land Titles Officer or Deeds Clerk. Near titles under the anchor: \"Deeds Recorder\" (43-4031.00, job_titles.csv:24173), \"Deeds Register\" (43-4031.00, job_titles.csv:24174) and \"Registrar\" (43-4031.00, job_titles.csv:24201). Elsewhere: \"Recorder of Deeds\" (43-4199.00, job_titles.csv:24898), \"Register of Deeds\" (43-4199.00, job_titles.csv:24899), \"Land Title Examiner\" (23-2093.00, job_titles.csv:11172), \"Land Examiner\" (23-2093.00, job_titles.csv:11171), \"Title Examiner\" (23-2093.00, job_titles.csv:11183) and \"Title Officer\" (23-2093.00, job_titles.csv:11186). Occupation description of 23-2093.00: occupation_data.csv:298.",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on land registration and on debt collection) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "coreDuties": [
+  {
+   "id": "23295",
+   "duty": "Plan or direct the maintenance, filing, safekeeping, or computerization of all municipal documents.",
+   "taskType": "Core",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:12672",
+    "task_ratings.csv:110916"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23283",
+   "duty": "Perform general office duties, such as taking or transcribing dictation, typing or proofreading correspondence, distributing or filing official forms, or scheduling appointments.",
+   "taskType": "Core",
+   "importance": 4.24,
+   "rows": [
+    "task_statements.csv:12676",
+    "task_ratings.csv:110952"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23270",
+   "duty": "Question applicants to obtain required information, such as name, address, or age, and record data on prescribed forms.",
+   "taskType": "Core",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:12677",
+    "task_ratings.csv:110961"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23285",
+   "duty": "Respond to requests for information from the public, other municipalities, state officials, or state and federal legislative offices.",
+   "taskType": "Core",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:12680",
+    "task_ratings.csv:110988"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23291",
+   "duty": "Research information in the municipal archives upon request of public officials or private citizens.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:12682",
+    "task_ratings.csv:111006"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23287",
+   "duty": "Coordinate or maintain office tracking systems for correspondence or follow-up actions.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:12681",
+    "task_ratings.csv:110997"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23294",
+   "duty": "Issue various permits and licenses, such as marriage, fishing, hunting, and dog licenses, and collect appropriate fees.",
+   "taskType": "Supplemental",
+   "importance": 4.47,
+   "rows": [
+    "task_statements.csv:12686",
+    "task_ratings.csv:111042"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23273",
+   "duty": "Answer questions or provide advice to the public regarding licensing policies, procedures, or regulations.",
+   "taskType": "Supplemental",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:12695",
+    "task_ratings.csv:111123"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "23268",
+   "duty": "Verify the authenticity of documents, such as foreign identification or immigration documents.",
+   "taskType": "Supplemental",
+   "importance": 3.89,
+   "rows": [
+    "task_statements.csv:12699",
+    "task_ratings.csv:111159"
+   ],
+   "anchor": "43-4031.00"
+  },
+  {
+   "id": "L-9236",
+   "duty": "Verify accuracy and completeness of land-related documents accepted for registration, preparing rejection notices when documents are not acceptable.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:5854",
+    "task_ratings.csv:50949"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2093.00 Title Examiners, Abstractors, and Searchers, task 9236, statement copied exactly (task_statements.csv:5854; importance and type are that occupation's). For this title: the first check on every document lodged: signed, witnessed, dated, complete, the right property and the right people; if not, sending it back with the reasons."
+  },
+  {
+   "id": "L-9231",
+   "duty": "Examine documentation such as mortgages, liens, judgments, easements, plat books, maps, contracts, and agreements to verify factors such as properties' legal descriptions, ownership, or restrictions.",
+   "taskType": "Core",
+   "importance": 4.73,
+   "rows": [
+    "task_statements.csv:5849",
+    "task_ratings.csv:50904"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2093.00 Title Examiners, Abstractors, and Searchers, task 9231, statement copied exactly (task_statements.csv:5849; importance and type are that occupation's). For this title: title examination: reading the title and the documents behind it before anything is changed on the register."
+  },
+  {
+   "id": "L-9245",
+   "duty": "Determine whether land-related documents can be registered under the relevant legislation, such as the Land Titles Act.",
+   "taskType": "Supplemental",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:5863",
+    "task_ratings.csv:51030"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2093.00 Title Examiners, Abstractors, and Searchers, task 9245, statement copied exactly (task_statements.csv:5863; importance and type are that occupation's). For this title: deciding whether the transfer, legal charge, lease or other dealing can be registered."
+  },
+  {
+   "id": "L-22114",
+   "duty": "Research and combine existing property information to describe property boundaries in relation to adjacent properties, taking into account parcel splits, combinations, or land boundary adjustments.",
+   "taskType": "Core",
+   "importance": 3.88,
+   "rows": [
+    "task_statements.csv:4197",
+    "task_ratings.csv:36333"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 17-3031.00 Surveying and Mapping Technicians, task 22114, statement copied exactly (task_statements.csv:4197; importance and type are that occupation's). For this title: plan work: checking the plan lodged against the parcel and its neighbours when land is divided, joined or its boundary changed."
+  },
+  {
+   "id": "L-9246",
+   "duty": "Assess fees related to registration of property-related documents.",
+   "taskType": "Supplemental",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:5864",
+    "task_ratings.csv:51039"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2093.00 Title Examiners, Abstractors, and Searchers, task 9246, statement copied exactly (task_statements.csv:5864; importance and type are that occupation's). For this title: working out the registration fee before the case goes on."
+  },
+  {
+   "id": "L-9238",
+   "duty": "Enter into record-keeping systems appropriate data needed to create new title records or to update existing ones.",
+   "taskType": "Core",
+   "importance": 4.47,
+   "rows": [
+    "task_statements.csv:5859",
+    "task_ratings.csv:50994"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2093.00 Title Examiners, Abstractors, and Searchers, task 9238, statement copied exactly (task_statements.csv:5859; importance and type are that occupation's). For this title: making the entry: a new owner, a legal charge added or taken off, or a new title for a new parcel."
+  },
+  {
+   "id": "L-9230",
+   "duty": "Prepare lists of all legal instruments applying to a specific piece of land and the buildings on it.",
+   "taskType": "Core",
+   "importance": 4.6,
+   "rows": [
+    "task_statements.csv:5852",
+    "task_ratings.csv:50931"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 23-2093.00 Title Examiners, Abstractors, and Searchers, task 9230, statement copied exactly (task_statements.csv:5852; importance and type are that occupation's). For this title: an official search: listing every entry and document that affects one parcel, and issuing the result or a certified copy."
+  }
+ ],
+ "scopeStatement": "Reading chosen: the officer at a government land registry who takes in documents about land (transfers, legal charges, leases, new plans), checks them, examines the title, decides or recommends whether they can be registered, makes the entry, and answers official searches. FLAG 1: this is a government post with a register set by law. KEYFLOW is not the legal register and this dossier does not claim that it can be. The certified anchor says the core records of public bodies are outside v1's purpose, and v1 launches for a service business getting paid (D-263, docs/reconstruction/BUILD-MAP-001.md:1270). Whether KEYFLOW should serve public bodies at all is an open owner question (L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first)). The rows are rated on what any v1 business could do, so the partial rows are general office and fee work only. FLAG 2: near title. Deeds clerk (PW-DISC-ddca93cb578c2a23, scope/ingest/IG278.json, same anchor, proposed for its own dossier) describes overlapping work: checking a deed, giving it a number, indexing, searches and copies. Read here as the more junior desk; the owner may want one dossier for both. FLAG 3: anchor. Six of the seven label-specific duties come from 23-2093.00, whose tasks 9236, 9245 and 9246 are a registry's own work, so that certified code may be the closer match; the anchor is the queue owner's choice and is kept. The person doing private title searches for law firms is that other occupation, not this one. How a land registry in Trinidad and Tobago is organised, and which of these steps an officer may decide alone, is UNVERIFIED.",
+ "coreDutiesSelectionNote": "Anchored: 9 of the 29 tasks of 43-4031.00. Left out as court work: 23282, 23278, 23288, 23290, 23281, 23296, 23275 and 23286. Left out as council work: 23276, 23271, 23274, 23269 and 23292. Left out because a closer land task is used: 23267 (applications for licences; see L-9236 and L-9245), 23272 (vital and fiscal records; see L-9238 for the register and 23294 for the fee) and 23277 (typing in application details; see L-9238). Left out as another post's work or a repeat: 23284 (general administration, as 23283), 23280 (checks on licence holders), 23289 (training others) and 23279 (budgets). Label-specific: six tasks of 23-2093.00 and one of 17-3031.00; they are what sets this job apart. Of 23-2093.00, title insurance and closing work (9241, 9243, 9244), fetching maps from other offices (9240) and supervising (9239) are left out as private-firm or senior work; 9234, 9235, 9233, 9232, 9237 and 9242 repeat what 9231, 9230 and the anchor tasks already carry. A legal charge and a queue of cases by time of lodging are not named by any O*NET task found; they are in the duty notes, records and journey as author judgement.",
+ "tools": [
+  {
+   "category": "Document management software",
+   "example": "Adobe Acrobat",
+   "row": "software_skills.csv:27130"
+  },
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:27138"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:27140"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Microsoft Word",
+   "row": "software_skills.csv:27142"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:27146"
+  },
+  {
+   "category": "Geographic information system",
+   "example": "Geographic information system GIS databases",
+   "row": "software_skills.csv:18848"
+  },
+  {
+   "category": "Document management software",
+   "example": "File management software",
+   "row": "software_skills.csv:18845"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Microsoft Access",
+   "row": "software_skills.csv:18851"
+  }
+ ],
+ "toolsNote": "Five software rows of 43-4031.00 and three of 23-2093.00. The main tool, the state's own land registration system, has no row in O*NET. United States title-company products and court case systems are left out.",
+ "records": [
+  {
+   "name": "Application for registration",
+   "fields": [
+    "case number",
+    "date and time received",
+    "kind of dealing",
+    "property",
+    "parties",
+    "lodged by",
+    "documents lodged",
+    "fee paid"
+   ],
+   "basis": "tasks 9236, 23270; no product record"
+  },
+  {
+   "name": "Title entry",
+   "fields": [
+    "title number",
+    "parcel and plan",
+    "owner",
+    "legal charges",
+    "other interests and restrictions",
+    "date of each entry",
+    "registering officer"
+   ],
+   "basis": "task 9238; kept in the statutory register; no product record, and none is proposed"
+  },
+  {
+   "name": "Legal charge",
+   "fields": [
+    "title number",
+    "lender",
+    "date and rank",
+    "date taken off"
+   ],
+   "basis": "task 9238; kept in the statutory register; no product record, and none is proposed"
+  },
+  {
+   "name": "Plan",
+   "fields": [
+    "plan number",
+    "parcel and neighbours",
+    "area",
+    "surveyor",
+    "what changed",
+    "accepted on"
+   ],
+   "basis": "task 22114; no product record"
+  },
+  {
+   "name": "Question or rejection notice",
+   "fields": [
+    "case number",
+    "what is wrong",
+    "what is needed",
+    "sent to and date",
+    "answer due",
+    "answered on"
+   ],
+   "basis": "tasks 9236, 23287; product: a dated task on a contact only (apps/web/src/components/contacts/contact-detail-info.tsx:237)"
+  },
+  {
+   "name": "Official search",
+   "fields": [
+    "person asking",
+    "property",
+    "search made up to",
+    "entries found",
+    "copies issued",
+    "fee"
+   ],
+   "basis": "task 9230; product: the fee as an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922); the request and the result are not held"
+  },
+  {
+   "name": "Appointment",
+   "fields": [
+    "person",
+    "purpose",
+    "date and time",
+    "staff member"
+   ],
+   "basis": "task 23283; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Receive the papers at the counter or by post and take the details",
+   "duty": "23270"
+  },
+  {
+   "step": "Check the documents and the plan are complete and properly signed",
+   "duty": "L-9236",
+   "decision": {
+    "question": "Can the case be accepted?",
+    "branches": [
+     "yes: give it a number and the time received",
+     "something small is missing: ask for it",
+     "not acceptable: send it back with the reasons"
+    ]
+   }
+  },
+  {
+   "step": "Work out the fee",
+   "duty": "L-9246"
+  },
+  {
+   "step": "Take the fee and give the receipt",
+   "duty": "23294"
+  },
+  {
+   "step": "Check that the signatures and identity papers are genuine",
+   "duty": "23268"
+  },
+  {
+   "step": "Examine the title and what already affects it",
+   "duty": "L-9231"
+  },
+  {
+   "step": "Check the plan if the land is divided, joined or its boundary changed",
+   "duty": "L-22114"
+  },
+  {
+   "step": "Decide whether the dealing can be registered",
+   "duty": "L-9245",
+   "decision": {
+    "question": "Is anything in the way?",
+    "branches": [
+     "no: register it in its turn",
+     "a question: write to the person who lodged it and set a date",
+     "a dispute or signs of fraud: pass it to the registrar"
+    ]
+   }
+  },
+  {
+   "step": "Follow up the questions still open",
+   "duty": "23287"
+  },
+  {
+   "step": "Make the entry: new owner, legal charge or new title",
+   "duty": "L-9238"
+  },
+  {
+   "step": "Answer an official search and issue the result or a certified copy",
+   "duty": "L-9230"
+  },
+  {
+   "step": "File the documents and the plan",
+   "duty": "23295"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The order of steps and who decides differ between registries.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: which office keeps the land registers, which systems of title are in use, which law governs registration, who may examine a title and sign an entry, the forms, the fees and any duty payable on a document, the order in which cases rank, how mistakes are corrected, what a search may show to the public, and which rules protect the personal data were not checked against a primary source, so nothing is stated and no body is named. The product's checklist is for private businesses and only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "23295",
+   "status": "missing",
+   "product": "keeping the land register, the plans and the lodged documents safe and in order. KEYFLOW has no register of titles, parcels or deeds. A search of apps and packages (tests left out) for land registry or registration, title deed, legal charge, cadastre, survey plan, conveyancing, encumbrance, easement, mortgage and lien finds nothing. No page was found that files a paper against a person or a property and finds it again: an uploaded file goes on an expense as its receipt (packages/db/prisma/schema.prisma:4985) or on a payment as evidence (packages/db/prisma/schema.prisma:3725)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; L011 draft FU-ATLAS-RECORD-FILING for ordinary office papers. Referenced."
+  },
+  {
+   "duty": "23283",
+   "status": "partial",
+   "product": "appointments and letters. A visit to lodge papers or see an officer can be booked at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207), or by the public on the booking page (apps/server/src/modules/bookings/bookings.controller.ts:292; apps/server/src/modules/bookings/bookings.controller.ts:330), and a calendar event can hold the office's other work (apps/server/src/modules/calendar/calendar.controller.ts:450). For letters, an email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. Not held: official forms to give out or file, and a letter kept as a filed paper",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; the office's own forms: L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries. Referenced."
+  },
+  {
+   "duty": "23270",
+   "status": "partial",
+   "product": "writing down ordinary contact details. The person or law firm that lodges papers is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), and other answers can go in custom fields the office sets up (apps/web/src/app/app/settings/custom-fields/page.tsx:179; apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861). A field keeps one current value per contact (packages/db/prisma/schema.prisma:2746), so a firm's second case overwrites its first. Not held: the prescribed lodging form, the time it was received, the property, and the declaration signed. Asking the questions is spoken",
+   "followUp": "L019 draft FU-ATLAS-QUESTIONNAIRE (one dated response per person and form); L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries for the application. Referenced."
+  },
+  {
+   "duty": "23285",
+   "status": "partial",
+   "product": "sending the answer. An email goes out from the business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), one message per recipient. The writing window opens from a booking (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:356), from a contact with a second email address (apps/web/src/components/contacts/contact-detail-info.tsx:315), or from a contact's insight card when it suggests an email (apps/web/src/components/contacts/contact-insight-card.tsx:182); a contact's main email link leads to a page hidden in v1 (apps/web/src/components/contacts/contact-detail-header.tsx:89; packages/shared/src/v1-modules.ts:201). Replies are not shown: the server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route. A note can keep what was asked and answered for a person who is a contact (apps/server/src/modules/crm/crm.controller.ts:1056). Not held: a register of requests with who asked, their right to the information, the answer and its date",
+   "followUp": "L005 draft FU-ATLAS-INTERACTION-LOG; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries. Referenced."
+  },
+  {
+   "duty": "23291",
+   "status": "missing",
+   "product": "searching old deeds, books and plans. No register or index is held to search. Contacts can be searched, but they are the office's customers, not its titles. A search of apps and packages (tests left out) for land registry or registration, title deed, legal charge, cadastre, survey plan, conveyancing, encumbrance, easement, mortgage and lien finds nothing",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; L011 draft FU-ATLAS-RECORD-FILING (find a filed paper again). Referenced."
+  },
+  {
+   "duty": "23287",
+   "status": "partial",
+   "product": "following something up, such as a missing signature or a corrected plan: a task with a due date raised from the contact's next scheduled interaction at crm write (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). Not held: the case itself with its place in the queue, the questions sent out and the date by which they must be answered, and a task that belongs to no contact (Projects and tasks are deferred by the v1 gate, packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L005 draft FU-ATLAS-INTERACTION-LOG; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries. Referenced."
+  },
+  {
+   "duty": "23294",
+   "status": "partial",
+   "product": "collecting the fee only. A registration or search fee can be an invoice line at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922), with the payment recorded by method (apps/server/src/modules/commerce/commerce.controller.ts:2029) or paid by link (apps/server/src/modules/commerce/commerce.controller.ts:2312), and the receipt sent again (apps/server/src/modules/commerce/commerce.controller.ts:1862; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:618). The O*NET task speaks of permits and licences; a land registry issues titles, search results and certified copies instead, and issuing them is missing (L-9238, L-9230). A government receipt may have its own prescribed form, which was not checked",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced."
+  },
+  {
+   "duty": "23273",
+   "status": "missing",
+   "product": "explaining which form is needed, what it costs and how long it takes is advising, and the officer must stop short of legal advice. Around it only: a service on the public booking page shows its description (apps/web/src/app/book/[slug]/page.tsx:656). Questions and answers typed for that page are saved under one name (apps/web/src/app/app/store/components/faq-manager.tsx:45) and read under another (apps/web/src/app/book/[slug]/page.tsx:1507), so they do not reach it",
+   "followUp": "L139 draft FU-ATLAS-BOOKING-PAGE-FAQ; L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries. Referenced."
+  },
+  {
+   "duty": "23268",
+   "status": "missing",
+   "product": "judging whether a deed, a signature, a power of attorney or an identity document is genuine, which is the main guard against land fraud, is done by eye or with whoever issued it. No page records which document was seen, by whom and when, and copies of identity documents are not proposed for KEYFLOW",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced."
+  },
+  {
+   "duty": "L-9236",
+   "status": "missing",
+   "product": "checking lodged documents, and writing the notice that sends them back, is the registry's own legal step. No page holds an application with its documents, the faults found and the notice sent. A contact, a note or an email is not named as a substitute",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced."
+  },
+  {
+   "duty": "L-9231",
+   "status": "missing",
+   "product": "examining a title is reading and legal judgement. No title, parcel, plan or charge is held to examine. A search of apps and packages (tests left out) for land registry or registration, title deed, legal charge, cadastre, survey plan, conveyancing, encumbrance, easement, mortgage and lien finds nothing",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced. The private searcher's work is L179 draft FU-ATLAS-TITLE-SEARCH."
+  },
+  {
+   "duty": "L-9245",
+   "status": "missing",
+   "product": "deciding whether a dealing can be registered is a legal decision for the registry. The Land Titles Act in the task text is O*NET's own example, not a Trinidad and Tobago statute. Nothing holds the decision, its reasons or who made it",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced. The rules themselves are UNVERIFIED (ttNote)."
+  },
+  {
+   "duty": "L-22114",
+   "status": "missing",
+   "product": "checking a plan against the parcels beside it needs the registry's map and earlier plans, which KEYFLOW does not hold. A search of apps and packages (tests left out) for land registry or registration, title deed, legal charge, cadastre, survey plan, conveyancing, encumbrance, easement, mortgage and lien finds nothing",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced. The land surveyor's own record is L008 draft FU-ATLAS-PROPERTY-LISTING with its L316 amendment."
+  },
+  {
+   "duty": "L-9246",
+   "status": "missing",
+   "product": "working out the fee is the registry's calculation from its own schedule, by kind of document and often by value. A fixed fee could be a product with a price, but no page works out a fee from a scale. Taking the money afterwards is 23294 (apps/server/src/modules/commerce/commerce.controller.ts:922)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced."
+  },
+  {
+   "duty": "L-9238",
+   "status": "missing",
+   "product": "this is the entry on the register: the owner, the legal charge, the new title. KEYFLOW is not offered as the register. Editing a contact changes the current value and does not keep the old one beside it (apps/server/src/modules/crm/crm.controller.ts:754), so contact fields must not stand in for a title",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; referenced."
+  },
+  {
+   "duty": "L-9230",
+   "status": "missing",
+   "product": "a search result or certified copy is only as good as the register it comes from, and the register is not held here. No log shows which result or copy was issued, to whom and when. Around it only: the request can be a note (apps/server/src/modules/crm/crm.controller.ts:1056) and the fee an invoice (apps/server/src/modules/commerce/commerce.controller.ts:922)",
+   "followUp": "L033 draft FU-ATLAS-PUBLIC-BODY-SCOPE (owner ruling first), with its L179 amendment for land registries; L011 draft FU-ATLAS-RECORD-FILING with its L077 amendment (a log of what was released to whom). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Land registry officer (member)",
+   "module": "bookings",
+   "access": "write",
+   "why": "appointments and calendar events (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "role": "Land registry officer (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "contact details, notes and follow-up tasks for people and firms that lodge papers (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); not title details"
+  },
+  {
+   "role": "Land registry officer (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "taking a fee (apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029) and sending email (apps/server/src/modules/commerce/commerce.controller.ts:1591). It also opens refunds and the manual journal (apps/server/src/modules/commerce/commerce.controller.ts:2233; apps/server/src/modules/finance/finance.controller.ts:156), which is wider than this job needs; the certified anchor gives its counter clerk the same"
+  },
+  {
+   "role": "Land registry officer (member)",
+   "module": "expenses",
+   "access": "none",
+   "why": "office spending is not this job"
+  },
+  {
+   "role": "Registrar or head of the office (owner or admin)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding a General approval request (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). The rows say how the modules would map if a registry used KEYFLOW for office and fee work; they do not say that it should. A registry that keeps fees with a cashier would give revenue write to the cashier instead, and the officer could then not send email from KEYFLOW. Roles and their split are author judgement, not O*NET or product facts.",
+ "approvals": [
+  {
+   "decision": "Register a dealing, or refuse it",
+   "approverRole": "Registrar, or the officer the law names",
+   "moneyLimit": null,
+   "product": "none; the entry is outside KEYFLOW"
+  },
+  {
+   "decision": "Correct a mistake on the register",
+   "approverRole": "Registrar, or whoever the law names",
+   "moneyLimit": null,
+   "product": "none; the entry is outside KEYFLOW"
+  },
+  {
+   "decision": "Hold a case where fraud is suspected",
+   "approverRole": "Registrar, or whoever the law names",
+   "moneyLimit": null,
+   "product": "none"
+  },
+  {
+   "decision": "Waive or refund a fee",
+   "approverRole": "Registrar or head of the office",
+   "moneyLimit": null,
+   "product": "no approval step: a refund needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233), which the officer holds here"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement; what the law requires is UNVERIFIED.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists booking., contact. and invoice.; they are left out here because other roles share them. booking.created (apps/server/src/modules/bookings/bookings.service.ts:1953) is emitted when an appointment is booked. No event for an application, a title, a charge or a search was found.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "An officer who signs entries on a land register is commonly appointed by the state; that is a general statement, not a Trinidad and Tobago finding. No source was checked and no body is named."
+ },
+ "productGapsNote": "0 covered; 5 partial (23283, 23270, 23285, 23287, 23294); 11 missing (23295, 23291, 23273, 23268, L-9236, L-9231, L-9245, L-22114, L-9246, L-9238, L-9230). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. The seven rows the certified 43-4031.00 (L033c1) rates have the same status here. 23273 and 23268 are not rated there and are missing under the rule, as advising and judging. Four label-specific rows (L-9236, L-9231, L-9245, L-9246) are missing in the certified 23-2093.00 (L179c2) too. Three differ on purpose. L-9238 and L-9230 are partial there, because a private searcher can type a client's details and a list of documents into contact fields and notes; L-22114 is partial in 17-3031.00 (L446), because a surveying technician can write the boundary description as a note. Here each act works on the statutory register, plans and official results, which KEYFLOW does not hold, so each is missing. Not counted: the server's Gmail thread list, which no page calls. No new follow-up is drafted for this dossier: the register waits on the owner ruling already drafted in L033 and L179, and the office gaps are held by other drafts. Follow-up drafts (FU-ATLAS-*) are named as the certified dossiers name them; their files were not opened in this session.",
+ "timing": {
+  "builtUtc": "2026-12-29T10:49:03Z",
+  "note": "time this file was built; one product survey served both G036 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}
