@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9554f19c85028e41-G063r1.json",
+  "sha256": "e5d12a8cc5f72ce1eccc87ea3e43df8fbbc75ca9c05b6d5a28993048fcbe42c1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 16 duty rows and 6 tool rows to the pinned CSVs (importance is null for 22542 and 22543 because O*NET gives none); every path:line cite resolves on main 9b154444. I opened the certified 27-2012.00 and 13-1121.00 (sha256 as certified): the six anchor rows and the seven label rows rated there have the same status. The selection note accounts for all 30 anchor tasks and all 21 of 13-1121.00. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-1225 (partial, not rated in 13-1121.00) weighed as the author asked. Partial is right: the dated Promotions Banner on the public page publicises an event on a page a v1 user can reach (book/[slug]/page.tsx:1573), and the certified 27-2091.00 row 22606 is partial on the same banner. The row lists what sponsors need as not held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-1227 (partial, not rated in 13-1121.00) weighed as the author asked. Partial is acceptable: the entry keeps the permit's name, number and end date once it is given, and the row says that obtaining it is done with the authority and that the application, its state and the paper are not held. The dossier names no authority.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Festival producer against Event producer (G049) weighed as the author asked. The dossier draws a clear line (a public festival of many acts with its own money risk, against one show for a client), says that one person may do both, and leaves the question to the owner. The five planner rows shared with G049 have the same status. I see enough duties of its own here (financing, sponsors, stalls, choice of acts, permits) for a separate dossier if the owner keeps two jobs.",
+   "fix": "For the owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "Draft FU-ATLAS-EVENING-BOOKING-TIMES: confirmed by reading. Start times are a fixed list from 7:00 AM to 8:00 PM in booking-form.tsx:72 and booking-detail-drawer.tsx:103, and the events template uses the food hours (industry-templates.ts:218).",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:06:44Z"
+}

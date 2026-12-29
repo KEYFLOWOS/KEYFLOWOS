@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-9cde7dd490c4fc16-G063r1.json",
+  "sha256": "d7b4dd8578f09739ac419f26479e444852d46e32b0388a38851896edf5575a99"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 17 duty rows and 4 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 27-3011.00 and 27-2091.00 (sha256 as certified): the four anchor rows and the seven label rows rated there have the same status. The other six label rows carry no status there and are physical, performing or listening acts, so missing is right. The selection note accounts for all 19 tasks of 27-2091.00. Every server route counted has a caller; GET gmail/threads has none, and the dossier says so.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The two covered rows (L-22608 payments, L-22611 invoices) weighed as the author asked. Covered is right: both duties are done whole on reachable pages, both are covered in the certified 27-2091.00, and I confirmed the callers of the invoice, payment, payment link, receipt and send routes.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "20890 (partial) weighed as the author asked. Partial is right on the Asset Registry entries for a music service or licence, as in the certified 27-3011.00. I confirm the reason for not using L029's business note: the notes drawer takes its target from the page scope and not from the tab (keyflow-notes-drawer.tsx:87 and :134-137).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question weighed as the author asked. I confirm O*NET lists DJ under 27-2091.00 (job_titles.csv:15136), and the queue's own reason names that code (CL-GLOBAL-TITLES-D69-r5.json, REVIEW_R2_DEFECT). In my judgement this label is a plain alias of the certified 27-2091.00: 13 of the 17 rows come from it, three of the four anchor rows repeat tasks of it (22619, 22604, 22621), and only the talk between songs (3929) is extra. The dossier says this openly and is correct for the reading it states, so it passes; whether to record it or to make DJ an alias is for the owner to settle first.",
+   "fix": "For the owner, before recording; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "Draft FU-ATLAS-NOTES-DRAWER-TABS: confirmed by reading, with one detail. The Page tab does show other content; the Contact, Project and Business tabs share one list and one target, as the draft says. Draft FU-ATLAS-EVENING-BOOKING-TIMES: confirmed. One detail for whoever builds it: business hours are not consulted at all when the staff member has hours of their own (bookings.service.ts:1590-1623), so changing the business hours alone does not free a late gig for such a DJ. The row does cite the staff-hours limit.",
+   "fix": "Add this detail when the draft is taken up; none in the payload."
+  }
+ ],
+ "timestampUtc": "2026-12-29T16:06:44Z"
+}
