@@ -12369,10 +12369,10 @@
    "openBatches": 16,
    "next": [
     "G017-LEAN-RECORD",
+    "G021-LEAN-RECORD",
     "G023-LEAN-RECORD",
     "G047-LEAN-RECORD",
-    "G049-LEAN-RECORD",
-    "IG052-INGEST-RECORD"
+    "G049-LEAN-RECORD"
    ]
   }
  },
