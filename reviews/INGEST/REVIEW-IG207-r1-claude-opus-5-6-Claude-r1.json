@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG207-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG207",
+ "record": {
+  "file": "scope/ingest/IG207.json",
+  "sha256": "d10bb7281b43a32b2a296903758dfcb11c20dc042e294b71bb4e98f214096889",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bff311e34b40247c",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Refugee caseworker -> 21-1021.00 (narrower, NEEDS_DOSSIER). Agree. 'Caseworker' is under 21-1021.00, 21-1022.00 and a residual code; none of its 21 tasks names refugees, asylum or interpreters, so NEEDS_DOSSIER is right. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-c00f054c9a6b0f02",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Cement plant operator -> 51-9021.00 (related, NEEDS_DOSSIER). Agree. No such title exists; kiln titles are under 51-9051.00 and grinding under 51-9021.00, whose 21 tasks do not name a kiln. Neither covers the whole plant, so related and NEEDS_DOSSIER are right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
