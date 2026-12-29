@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-63ed1047c84d70d4-G017r1.json",
+  "sha256": "2495795e0d710954f971673b24c8863309d585dee86812a8d7896c6c12a1456c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; the 7 anchored rows, the label row and 3 tool rows match the pinned CSVs; every path:line cite resolves on main 9b154444. All 8 statuses equal the certified 41-3021.00 (L016) and 43-9041.00 (L062c1), which I opened (sha256 as certified). My own search of schema.prisma finds no policy, premium, insurer or underwriter record. Every server route counted in a partial row has a caller in apps/web/src, and the role holds crm and revenue write for them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "718, 725 and 729 do not name their certified status. It is missing for all three, the same as here.",
+   "fix": "Say so if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The selection note explains only 723 and 721. Core tasks 722, 724, 726, 731 and 732 are also left out without a reason. 726 (see that policy requirements are fulfilled) is close to account work. No rating depends on it.",
+   "fix": "Name the omitted Core tasks and why, if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The queue refused the alias because 'account executive' is an O*NET title under other codes (CL-GLOBAL-TITLES-D69-r5.json, HEAD_PHRASE). The dossier states the work as servicing existing business accounts, which sets it apart from General insurance agent (G002). No licensing claim is made.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:52:19Z"
+}

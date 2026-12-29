@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7db4e1328285db9b-G023r1.json",
+  "sha256": "aadcf6df7e008694169c07fd7a0ba0d278006e5f40f7f994017a52c30d1220fa"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 9 duty rows and 5 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 21-1021.00 (L202c2), 21-1094.00 (L193c2) and 11-9199.02 (L084c3) (sha256 as certified): all five anchored rows, L-19042 and L-15637 are equal. The selection note accounts for all 21 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src, and the officer holds the modules those rows need.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Label question, answered as the author asked. Safeguarding lead (PW-DISC-380738a21c3d8984, scope/ingest/IG121.json) is in my judgement the same job. Its record says its own work is taking concerns about a child or an adult at risk, deciding when to refer them and training staff; those are L-15637, L-19042 and L-15644 here, on the same anchor, and that record itself calls this title the sister label. I found no duty in it that this dossier lacks. Child protection caseworker (IG277) is a different job: it investigates for an authority. Whether one dossier serves both labels is the queue owner's decision, not this review's.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "L-15644 is missing here and partial in the certified 11-9199.02, which counts drafted material and a calendar event. Missing follows LC-D64: training staff is an act done with people, and no reachable page keeps who was trained. The dossier explains the difference. L-21091 has no certified status and is partial on the kept policy document, which follows the same rule.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Concerns about a named person are kept out of every row, record and example, and the open owner question (L193 draft FU-ATLAS-SAFEGUARDING-REPORT-RULE) is referenced, not answered. I confirmed two reasons given: a CRM member at read or write sees all contacts by default (packages/db/src/crm-access.ts:46-49), and a deleted note's text stays in the audit record (apps/server/src/modules/crm/crm-timeline.service.ts:530). No reporting duty in law is claimed. This is the right treatment.",
+   "fix": "None; keep it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:52:19Z"
+}

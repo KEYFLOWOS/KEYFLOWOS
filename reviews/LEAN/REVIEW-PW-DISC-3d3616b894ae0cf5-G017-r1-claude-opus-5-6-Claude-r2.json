@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-3d3616b894ae0cf5-G017r1.json",
+  "sha256": "7ef98e52db349da00586d3f4e8280354da77f2c7e012b9503150715c619eb795"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "LS-4728 (Collect and record customer deposits and fees and issue receipts) is rated missing because payments exist 'only against the business's own invoices, which is revenue, not a member's savings'. That is right for deposits and leaves out the other half of the statement: fees. A fee a credit union charges a member is its own revenue. In v1 it can be invoiced (apps/server/src/modules/commerce/commerce.controller.ts:922), its payment recorded with method and reference (commerce.controller.ts:2029; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:336) and a receipt issued by link (commerce.controller.ts:2336; apps/web/src/app/app/commerce/invoices/[id]/page.tsx:505). A v1 page keeps the record that half produces, which is partial under LC-D64. The certified 43-4141.00 (L040) rates this same row partial on the fee and says the deposit is not held; the dossier does not mention that status. The same author rates 'collecting a premium and issuing a receipt' partial on these same four routes in G002 (General insurance agent, LS-23330).",
+   "fix": "Set LS-4728 to partial on fees invoiced, paid and receipted; keep deposits, balances and the member ledger as not held, with OQ-ALA-R9; name the certified status. Correct productGapsNote (4 partial, 5 missing), add revenue write to the officer in roleAccess (or name who takes fees), and narrow the reason for LS-4728 in followups-G017.json to deposits."
+  },
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; the 7 anchored rows, the 2 label rows and 3 tool rows match the pinned CSVs; every path:line cite resolves on main 9b154444. The seven anchored statuses equal the certified 13-2072.00 (L053c2), which I opened with 43-4141.00 (L040) (sha256 as certified). My own search of schema.prisma finds no loan, collateral or member account record.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "LS-4725 is missing here and partial in the certified 43-4141.00, which was rated before LC-D64, as the dossier says. Missing is acceptable: it has the same shape as 3408 (meet applicants to obtain information), which the certified 13-2072.00 rates missing after LC-D64.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "3417 counts a refund at revenue write, but roleAccess gives the officer no revenue. The note and task at crm write carry the partial alone, so the status stands.",
+   "fix": "Covered by the roleAccess fix above."
+  },
+  {
+   "severity": "note",
+   "text": "The selection note does not say why seven Core tasks of 13-2072.00 are left out: 3411, 3413, 3415, 3416, 3418, 3421 and 3425. 3411 (obtain credit histories) and 3413 (check loan agreements) are close to this job. No rating depends on it.",
+   "fix": "Name the omitted Core tasks and why, if revised."
+  },
+  {
+   "severity": "note",
+   "text": "The queue refused the alias because the title is a general credit union role, not only lending (CL-GLOBAL-TITLES-D69-r5.json). The two member-account rows answer that, and managing the credit union is put out of scope. The reading is reasonable.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:52:19Z"
+}

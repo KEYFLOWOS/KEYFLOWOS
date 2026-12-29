@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5f66d73ab6c0ad62-G047r1.json",
+  "sha256": "57f22c30ff4ed1c9226d4aee8587af06396ddf63d1b124d581b7c38bacc8b9e0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 11 duty rows and 8 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 11-9033.00 (L068c4), 25-1194.00 (L348) and 43-6011.00 (L014) (sha256 as certified): all ten rows they rate are equal. The selection note accounts for all 27 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "5254 has no certified status. Partial follows LC-D64: a course kept as a service is listed for the public with its name, length and price, which is part of a course catalogue. The row says a printed catalogue and a class schedule by term are not held.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Alias question, answered as the author asked. By title it is close to a plain synonym: O*NET lists Academic Coordinator under the anchor (job_titles.csv:1180). By duties it is not the same job: the anchor directs a college or department, and this person keeps registers, arranges speakers and services the programme board (L-6449, L-6463, L-18575), which no 11-9033.00 task states. The pinned queue refused the alias on setting and level (CL-GLOBAL-TITLES-D69-r5.json, R2_PATTERN_RULE). A dossier is right; changing that is the owner's choice.",
+   "fix": "Cite the queue's aliasRefused entry if revised."
+  },
+  {
+   "severity": "note",
+   "text": "21042 rests partly on the Reports page, which the coordinator does not open; the row and roleAccess both say the director does. The count of tagged students on a smart list carries the partial for this role.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:52:19Z"
+}

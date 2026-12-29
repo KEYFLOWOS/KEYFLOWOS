@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4fd1c176fd2f8763-G023r1.json",
+  "sha256": "cb4e5d951108d259a46c979ed535e7f25c2c48232336ba831c912017d8a474df"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 7 duty rows and 5 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 43-9021.00 (L184r2) and 15-1299.03 (L346r2) (sha256 as certified): 11403, 11407, 11406 and L-16239 are equal. L-9798 has no certified status and is missing as work inside the annotation tool. The selection note accounts for all 9 anchor tasks. The one server route the partial row counts, the calendar event, has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "11405 and 11402 (missing here, partial in the certified 43-9021.00) tested as the author asked. Missing is right for both. The certified row 11405 rests on the Data quality and Duplicates pages, which check contacts; row 11402 rests on the contact and product imports. An annotator's items are in neither, and my own search of apps/web/src and schema.prisma finds no annotation, label set, dataset or training data. The certified rows are right for a keyer who enters the business's own records, so nothing there needs correcting.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The title was refused as an alias by the pinned queue (CL-GLOBAL-TITLES-D69-r5.json, aliasRefused: judgement labels under guidelines, beyond keying). L-16239 carries exactly that duty, so the reason for a dossier is met.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:52:19Z"
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-99d527ce71353e51-G047r1.json",
+  "sha256": "18dc4d65e038ea889bea9ad87877b8ae1ff1e4d7011cf545f8340481e6a42b41"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 = hand-off; LEAN_OK and LANE_OK; a script matched all 10 duty rows and 7 tool rows to the pinned CSVs; every path:line cite resolves on main 9b154444. I opened the certified 13-2052.00 (L067c3), 13-2011.00 (L032c2), 23-2011.00 (L081c3), 43-3031.00 (L001c1) and 23-1011.00 (L043c2) (sha256 as certified): the five anchor rows they rate and L-1642 are equal, and 12918, L-3791 and L-2490 are indeed unrated there. The selection note accounts for all 21 anchor tasks. Every server route counted in a partial row has a caller in apps/web/src.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-21526 (missing; partial in the certified 13-2011.00) tested as the author asked. Missing is right. The certified partial rests on the Tax centre working out the business's own VAT, sales tax and levy, and that row itself says nothing computes a client's return. Here the taxpayer is a trust or an estate. A dated task reminds and prepares nothing.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Label question, answered as the author asked. Trust officer (PW-DISC-2f2e3786681c4660, scope/ingest/IG102.json) is in my judgement the same job on the reading taken here. Its record gives running the trust by its deed, paying beneficiaries and keeping trust accounts as its own work, which are L-3791, 12918 and L-2490 here, on the same anchor. Probate administrator (IG344) is narrower: it applies to the court and closes one estate. Whether one dossier serves two labels is the queue owner's decision, not this review's.",
+   "fix": "For the queue owner; none in the payload."
+  },
+  {
+   "severity": "note",
+   "text": "No row counts the firm's own journals, bills or bank accounts as trust money, and the open question OQ-ALA-R9 (client money) is referenced, not answered. That is the right treatment. My own search of apps/web/src and schema.prisma finds no trustee, beneficiary, probate or trust account. No licensing claim is made.",
+   "fix": "None; keep it."
+  }
+ ],
+ "timestampUtc": "2026-12-29T12:52:19Z"
+}
