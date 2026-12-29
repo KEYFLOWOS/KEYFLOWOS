@@ -934,7 +934,9 @@
   "CL-LEAN-20261229-A905-r1.json",
   "CL-LEAN-20261229-A906-r1.json",
   "CL-LEAN-20261229-A907-r1.json",
-  "CL-LEAN-20261229-A908-r1.json"
+  "CL-LEAN-20261229-A908-r1.json",
+  "CL-LEAN-20261229-A909-r1.json",
+  "CL-LEAN-20261229-A910-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -1126,11 +1128,11 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 1012,
+  "covered": 1016,
   "denominator": 2211,
-  "percent": 45.7711,
+  "percent": 45.9521,
   "onet": 901,
-  "global": 111,
+  "global": 115,
   "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"
  },
  "v1_scopeExclusions": {
@@ -9104,6 +9106,22 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A909-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261229-A910-r1.json",
+   "before": 721,
+   "after": 721,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": null
   }
  ],
  "admittedIds": [
@@ -11577,9 +11595,11 @@
   "PW-DISC-4607b4176b5d8679",
   "PW-DISC-46d7600bd78ff9a0",
   "PW-DISC-472de1493fc9f9ed",
+  "PW-DISC-479a8613186bd99f",
   "PW-DISC-483b6b6354b3da50",
   "PW-DISC-4978726ccd44a4d1",
   "PW-DISC-4b990150dd3ff49d",
+  "PW-DISC-4c99b107c90af2e9",
   "PW-DISC-4d6a00c1f2877ce0",
   "PW-DISC-4ea4d6aecc32a668",
   "PW-DISC-4fd1c176fd2f8763",
@@ -11602,6 +11622,7 @@
   "PW-DISC-60ecc50303e7391a",
   "PW-DISC-613c1ab10b04010d",
   "PW-DISC-614af9f934d6d699",
+  "PW-DISC-617aeec3b378f60d",
   "PW-DISC-628ad2c465688100",
   "PW-DISC-63ed1047c84d70d4",
   "PW-DISC-640c634f764bc396",
@@ -11639,6 +11660,7 @@
   "PW-DISC-7a8e46ee655b71a6",
   "PW-DISC-7b85d644f9504751",
   "PW-DISC-7db4e1328285db9b",
+  "PW-DISC-7dc0a3a88be4b4e9",
   "PW-DISC-7ff8c6557a465df4",
   "PW-DISC-7ffe74f60fc9eac5",
   "PW-DISC-8297b366a057da26",

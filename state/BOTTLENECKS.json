@@ -131,10 +131,10 @@
     },
     "Claude-Gauss": {
      "ledgersRecorded": 0,
-     "recordsAuthored": 104,
+     "recordsAuthored": 108,
      "attacks": 0,
      "reviews": 4,
-     "last7d": 108
+     "last7d": 112
     },
     "Claude-r1": {
      "ledgersRecorded": 150,
@@ -158,18 +158,18 @@
      "last7d": 190
     },
     "Claude-w1": {
-     "ledgersRecorded": 2,
+     "ledgersRecorded": 4,
      "recordsAuthored": 5,
      "attacks": 0,
      "reviews": 0,
-     "last7d": 7
+     "last7d": 9
     },
     "Claude-w2": {
      "ledgersRecorded": 19,
      "recordsAuthored": 0,
      "attacks": 0,
-     "reviews": 12,
-     "last7d": 31
+     "reviews": 16,
+     "last7d": 35
     },
     "Claude-w3": {
      "ledgersRecorded": 7,
@@ -1676,20 +1676,20 @@
    ]
   },
   "queue": {
-   "units": 360,
-   "ready": 359,
+   "units": 358,
+   "ready": 357,
    "waiting": 0,
    "ownerBlocked": 1,
    "remainingLabels": 535,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 12,
+   "openBatches": 10,
    "next": [
-    "G042-LEAN-RECORD",
-    "G045-LEAN-RECORD",
     "G068-LEAN-RECORD",
     "G001-LEAN-REVIEW-R2",
-    "G022-LEAN-REVIEW-R1"
+    "G022-LEAN-REVIEW-R1",
+    "G038-LEAN-REVIEW-R1",
+    "G044-LEAN-REVIEW-R1"
    ]
   }
  },
@@ -3461,7 +3461,7 @@
     "direction": "min",
     "bound": 0,
     "target": 60,
-    "measured": 15.86,
+    "measured": 16.43,
     "ownerWave": "LC-D65 continue until 100%",
     "enforcement": "REPORT_ONLY"
    },
@@ -3552,8 +3552,8 @@
    {
     "metric": "lean_dossiers_per_day",
     "current": 0,
-    "suggested": 14.274,
-    "measured": 15.86,
+    "suggested": 14.787,
+    "measured": 16.43,
     "rule": "1.10 x measured (0.90 x for a floor), bounded by the target; a coordinator commit with boundHistory applies it"
    },
    {
@@ -4931,7 +4931,7 @@
    "review",
    "record"
   ],
-  "certificates": 1933,
+  "certificates": 1937,
   "supersedingRevisions": 921,
   "reviews": 2584,
   "holdReviews": 352,
@@ -4948,7 +4948,7 @@
    "2026-12-21": 239,
    "2026-12-22": 129,
    "2026-12-28": 12,
-   "2026-12-29": 99
+   "2026-12-29": 103
   },
   "holdPatterns": {
    "UNCLASSIFIED": 1365,
