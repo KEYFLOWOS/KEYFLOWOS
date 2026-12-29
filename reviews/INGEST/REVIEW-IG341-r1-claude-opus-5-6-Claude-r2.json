@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG341-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG341",
+ "record": {
+  "file": "scope/ingest/IG341.json",
+  "sha256": "9ec786d99680f79063cd9c94e5be372b68197dbb137cc2b5861c12aa674b439e",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f90f3f0591f10963",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "17-3029.01 opened: 6 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. The code's own work and title."
+  },
+  {
+   "id": "PW-DISC-f97b51fcb24072b3",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "11-9013.00 opened: 3 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. The record misses Oyster Farmer under 45-2093.00 (job_titles.csv). Shellfish Manager under 11-9013.00 and the word farmer keep the manager code right."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T01:34:17Z"
+}
