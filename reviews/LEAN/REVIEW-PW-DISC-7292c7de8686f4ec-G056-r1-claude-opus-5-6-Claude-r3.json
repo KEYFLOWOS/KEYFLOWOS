@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7292c7de8686f4ec-G056r1.json",
+  "sha256": "4311d18b16d95c516cab7b3bce92bb1ed9def0cf47f8822413d276f018940009"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 6 partial, 9 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "11637 and 11626, weighed as asked: missing is accepted for both although the certified anchor rates them partial. One is repairing or replacing parts with tools, the other reinstalling software or changing settings. Neither produces a record of its own; a booking, an invoice and a typed note surround them, and those are counted once each in L-689, 11638 and 11631.",
+   "fix": "For a consistency pass: rate the two the same way in 49-2011.00."
+  },
+  {
+   "severity": "note",
+   "text": "Traced and right: the public booking page sends no notes (book/[slug]/page.tsx:969-988); the drawing from the sign-off pad stays in the open page and only a dated line goes to the notes (booking-detail-drawer.tsx:207, 606-617); no file of the commerce or bookings server code writes stock; no web file calls the serial and warranty routes. IMEI appears in the code only in two comments of the redaction rules.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The near labels are described and none is the same job. No guarantee, uncollected goods, stolen phone or battery disposal rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:41:30Z"
+}

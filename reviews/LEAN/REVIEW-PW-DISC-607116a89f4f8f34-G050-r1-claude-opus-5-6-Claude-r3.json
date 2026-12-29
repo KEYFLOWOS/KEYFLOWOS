@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-607116a89f4f8f34-G050r1.json",
+  "sha256": "904ecb54ced8cc56a475c90a03510a132ecb2eb96a30baba38d2ba685e375700"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 4 partial, 8 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as Banquet coordinator (PW-DISC-d156dde120ef15db, scope/ingest/IG245.json)? Yes: the same title in another spelling on the same anchor, and that record calls it meals for groups. Nothing in it names a duty this dossier lacks. The owner decides.",
+   "fix": "Treat Banquet coordinator as covered by this dossier."
+  },
+  {
+   "severity": "note",
+   "text": "L-1103: partial is accepted, and its limit was traced. The booking form refuses to save without a staff member (bookings/page.tsx:461), and with one the server looks for a clash on that person and not on the service (bookings.service.ts:1388). Two functions with different staff can therefore be put in one room, as the row says.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The whole-word search for the ten terms of rows L-11142 and L-2154 was repeated on the web app and the schema and gives no line. No hygiene, alcohol, hall capacity or service charge rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:41:30Z"
+}

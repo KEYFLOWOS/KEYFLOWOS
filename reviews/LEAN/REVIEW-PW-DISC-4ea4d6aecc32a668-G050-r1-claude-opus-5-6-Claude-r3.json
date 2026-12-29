@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-4ea4d6aecc32a668-G050r1.json",
+  "sha256": "ccef068daf13e31ebef3250c862e6f98a319570f72109bdd199f85dc876864ba"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 6 partial, 5 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as Research ethics administrator (PW-DISC-205d6bbf726339d5, scope/ingest/IG068.json)? Yes, on the evidence: same anchor, and four of the tasks that record reads (21447, 21457, 21458, 21449) are rows here. It says that running the committee's applications, agendas, decisions and follow-up is the whole job, which is this dossier's reading. The owner decides.",
+   "fix": "Treat the two as one."
+  },
+  {
+   "severity": "note",
+   "text": "2774, weighed as asked: missing is accepted although the certified 43-6011.00 rates it partial. The task is to file and retrieve documents. The papers filed here come from researchers, and no v1 page files a received paper against a person or a study. The document list holds only what KEYFLOW made, and the office's own procedures and yearly report there are counted in 21449 and 21461.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21457 says correctly that no page calls the route that lists Gmail threads (commerce.controller.ts:1528) and counts sending only. Health data is kept out, which follows D-395. No committee, approval or retention rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:41:30Z"
+}

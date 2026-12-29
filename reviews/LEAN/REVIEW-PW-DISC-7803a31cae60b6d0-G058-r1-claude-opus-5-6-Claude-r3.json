@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-7803a31cae60b6d0-G058r1.json",
+  "sha256": "be3ea21c2d29e10d88b985ec082ce6433a2e27bac6163d1ac14453e9a58d8024"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 5 partial, 19 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "21574, weighed as asked: missing is accepted although the certified anchor rates it partial. The task is to testify. A date in the calendar and an invoice stand beside it and are no part of it, and the certified 13-2022.00 and Real estate valuer rate it missing.",
+   "fix": "For a consistency pass: rate it the same way in 13-2023.00."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as Tax assessor, held covered through 13-2023.00? Mostly. Twenty of the 24 rows are that code's own tasks, and eight of them are exactly the assessor's tasks the certified dossier leaves out. The four label rows add the purpose of a value, a register, the letter to the owner and the objection file, which an assessor's office does too. What the reading adds is valuing land the state buys, rents or sells, and that is the same act for another purpose. This dossier is useful as the one place where the assessor's tasks are rated. The owner decides.",
+   "fix": "If Valuation officer and Tax assessor are treated as one, point Tax assessor here and not at the anchor, whose dossier does not rate those tasks."
+  },
+  {
+   "severity": "note",
+   "text": "The email rows are honest about access: sending needs revenue write, the officer is not given it, and the row says who sends. The whole-word search for the twelve property terms of the scope statement was repeated on apps and packages without tests and gives no line.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Left to the owner and not decided: whether public bodies are in v1's audience. Whether a property tax is in force, and how a value is objected to, is marked UNVERIFIED and not stated.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:41:30Z"
+}

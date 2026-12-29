@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5df5a972128e915d-G056r1.json",
+  "sha256": "1d66a6c97e7dd9eb469ada1ed83453d23058d8ce365f21d26d354430601dd7e5"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 7 partial, 1 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, wrong fact: for the settings module it says 'the Staff role gives read' and cites team-settings-helpers.tsx:103. The Staff role gives none: STAFF_DENIED names settings, team and ai there (line 91) and on the server (module-vocabulary.ts:114). Research ethics coordinator (G050) and Valuation officer (G058) say none. No rating rests on it.",
+   "fix": "Say that the Staff role has none by default, so read on settings is a grant per member."
+  },
+  {
+   "severity": "note",
+   "text": "The partials, weighed as asked: accepted, and generous in total. 21586, L-1290 and L-23201 produce written papers or a quote that a page keeps. 21588, L-23199, L-4723 and L-4729 rest on the contact, its fields and its notes. L-23199 is the closest call: it is an interview, and 3408 (meeting applicants to obtain information) is missing in Mortgage adviser, G042, on the same pages. It can stand because the answers it determines are kept as fields, but the two rows should not differ for long. L-4729 counts the note of a query and says that the bank's record is corrected elsewhere.",
+   "fix": "For a consistency pass: settle interview rows that rest on a contact's fields together."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as Treasury analyst (PW-DISC-ff32dc423222da26, scope/ingest/IG357.json)? Not in the reading taken. That title is in-company analysis and is listed under the anchor; this dossier is the bank's officer who sells and sets up cash services for clients. In the other reading they would be the same. The refusal of the alias names the same doubt. The owner decides which is meant, and whether KEYFLOW serves regulated financial businesses.",
+   "fix": "Confirm the reading before the dossier is recorded."
+  },
+  {
+   "severity": "note",
+   "text": "The search for lockbox, positive pay, remote deposit, sweep account, night deposit, exposure limit and armoured cash pickup was repeated on apps and packages without tests and gives no line. No banking, identity or reporting rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T15:41:30Z"
+}
