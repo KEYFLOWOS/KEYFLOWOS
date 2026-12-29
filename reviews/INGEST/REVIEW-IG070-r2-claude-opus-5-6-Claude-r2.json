@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG070-INGEST-REVIEW-R2",
+ "ingestBatch": "IG070",
+ "record": {
+  "file": "scope/ingest/IG070.json",
+  "sha256": "ed7b5096df40553467e8fc645a161d2684bb100527637eb635fd9a82e1193798",
+  "revision": 2
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-213e88ec8794cce8",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "Entry unchanged from revision 1. Re-read: the 4 quoted tasks, both job_titles.csv rows and the sample row match; the bare title is only here and under the residual 13-1199.00. The code also covers arbitrators, who write decisions (Task 12999), so narrower is right."
+  },
+  {
+   "id": "PW-DISC-2144d64513ec695e",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "My revision 1 HOLD is answered: relation broader, NEEDS_DOSSIER, 39-5091.00 kept, 39-5012.00 named as the second code. The 5 quoted tasks, 4 title rows and the definition match O*NET 31.0; the code has 22 tasks and only Task 14817 names clients. The definition of 39-5012.00 itself says 'apply makeup', which supports the second anchor."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "aliasRefused lists lessons among the label's own duties, but Task 14817 of the anchor already covers 'instruction in makeup application' to clients. The dossier should cite that task for lessons; trials, travel and prices have no task in the anchor and need their own basis.",
+   "fix": "None for this record; for the dossier author."
+  }
+ ],
+ "timestampUtc": "2026-12-29T10:12:53Z"
+}
