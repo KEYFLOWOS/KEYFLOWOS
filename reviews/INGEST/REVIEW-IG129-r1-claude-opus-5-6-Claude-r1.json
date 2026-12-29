@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG129-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG129",
+ "record": {
+  "file": "scope/ingest/IG129.json",
+  "sha256": "bddbf56dfd049d2f19e4628ef38cad7caaa0fc62172e3591eea07363b2a0a0b5",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-5522d446c44c6f01",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Elections returning officer -> 13-1041.00 (related, NEEDS_DOSSIER). Agree. No task of 13-1041.00 (16 read) names elections and no non-residual code has a returning-officer title, so a related anchor and NEEDS_DOSSIER are right. The queue gives no draft, so no verdict is due. Checked line by line: 2 of 2 job_titles.csv and 3 of 3 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-5ad25f8a5c0c8a1b",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Hydroponic grower -> 45-2092.00 (narrower, NEEDS_DOSSIER). Agree. The only hydroponic title is under 45-2092.00. Its 27 tasks name irrigation and climate control but not nutrient solution, so the duties of its own are real and NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Elections returning officer: 'Election Clerk' is also listed under the non-residual 43-9061.00 Office Clerks, General, not only under the residual 43-4199.00 the evidence names. That is a clerk's job, so code and method do not change.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T00:33:32Z"
+}
