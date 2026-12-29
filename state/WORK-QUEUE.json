@@ -11,6 +11,7 @@
    "G024",
    "G028",
    "G030",
+   "G031",
    "IG011",
    "IG052",
    "IG070",
@@ -34,15 +35,15 @@
   "byStatusRole": {
    "READY": {
     "RECORD": 9,
-    "REVIEW": 1,
+    "REVIEW": 2,
     "REPAIR": 5,
-    "AUTHOR": 386
+    "AUTHOR": 385
    },
    "OWNER_BLOCKED": {
     "REVIEW": 1
    }
   },
-  "remainingLabels": 617,
+  "remainingLabels": 615,
   "globalsNotOnBranch": 0
  },
  "units": [
@@ -352,6 +353,38 @@
    "queuePosition": 10
   },
   {
+   "id": "G031-LEAN-REVIEW-R1",
+   "class": "lean-global",
+   "kind": "lean",
+   "role": "REVIEW",
+   "batch": "G031",
+   "ids": [
+    "PW-DISC-64e760672d1d9a84",
+    "PW-DISC-782cf01cd511ce47"
+   ],
+   "titles": [
+    "Branch operations officer",
+    "Virtual assistant"
+   ],
+   "revision": 1,
+   "status": "READY",
+   "dependsOn": [
+    "G031-LEAN-AUTHOR"
+   ],
+   "why": "READY hand-off waiting for its independent review",
+   "eligibility": {
+    "requiredSession": null,
+    "claudeOnly": true
+   },
+   "rank": [
+    1,
+    1,
+    30,
+    "G031-LEAN-REVIEW-R1"
+   ],
+   "queuePosition": 11
+  },
+  {
    "id": "IG070-INGEST-REPAIR-R2",
    "class": "ingest",
    "kind": "ingest",
@@ -380,7 +413,7 @@
     69,
     "IG070-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 11
+   "queuePosition": 12
   },
   {
    "id": "IG132-INGEST-REPAIR-R2",
@@ -411,7 +444,7 @@
     131,
     "IG132-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 12
+   "queuePosition": 13
   },
   {
    "id": "IG141-INGEST-REPAIR-R2",
@@ -442,7 +475,7 @@
     140,
     "IG141-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 13
+   "queuePosition": 14
   },
   {
    "id": "IG155-INGEST-REPAIR-R2",
@@ -473,7 +506,7 @@
     154,
     "IG155-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 14
+   "queuePosition": 15
   },
   {
    "id": "IG214-INGEST-REPAIR-R2",
@@ -504,7 +537,7 @@
     213,
     "IG214-INGEST-REPAIR-R2"
    ],
-   "queuePosition": 15
+   "queuePosition": 16
   },
   {
    "id": "G017-LEAN-AUTHOR",
@@ -533,7 +566,7 @@
     16,
     "G017-LEAN-AUTHOR"
    ],
-   "queuePosition": 16
+   "queuePosition": 17
   },
   {
    "id": "G018-LEAN-AUTHOR",
@@ -562,7 +595,7 @@
     17,
     "G018-LEAN-AUTHOR"
    ],
-   "queuePosition": 17
+   "queuePosition": 18
   },
   {
    "id": "G020-LEAN-AUTHOR",
@@ -591,7 +624,7 @@
     19,
     "G020-LEAN-AUTHOR"
    ],
-   "queuePosition": 18
+   "queuePosition": 19
   },
   {
    "id": "G021-LEAN-AUTHOR",
@@ -620,7 +653,7 @@
     20,
     "G021-LEAN-AUTHOR"
    ],
-   "queuePosition": 19
+   "queuePosition": 20
   },
   {
    "id": "G022-LEAN-AUTHOR",
@@ -649,7 +682,7 @@
     21,
     "G022-LEAN-AUTHOR"
    ],
-   "queuePosition": 20
+   "queuePosition": 21
   },
   {
    "id": "G023-LEAN-AUTHOR",
@@ -678,7 +711,7 @@
     22,
     "G023-LEAN-AUTHOR"
    ],
-   "queuePosition": 21
+   "queuePosition": 22
   },
   {
    "id": "G029-LEAN-AUTHOR",
@@ -706,35 +739,6 @@
     1,
     28,
     "G029-LEAN-AUTHOR"
-   ],
-   "queuePosition": 22
-  },
-  {
-   "id": "G031-LEAN-AUTHOR",
-   "class": "lean-global",
-   "kind": "lean",
-   "role": "AUTHOR",
-   "batch": "G031",
-   "ids": [
-    "PW-DISC-64e760672d1d9a84",
-    "PW-DISC-782cf01cd511ce47"
-   ],
-   "titles": [
-    "Branch operations officer",
-    "Virtual assistant"
-   ],
-   "revision": 1,
-   "status": "READY",
-   "dependsOn": [],
-   "why": "next needs-dossier labels of the LC-D69 queue (2 per batch)",
-   "eligibility": {
-    "claudeOnly": true
-   },
-   "rank": [
-    4,
-    1,
-    30,
-    "G031-LEAN-AUTHOR"
    ],
    "queuePosition": 23
   },

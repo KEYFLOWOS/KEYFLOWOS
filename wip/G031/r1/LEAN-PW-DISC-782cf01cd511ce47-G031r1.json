@@ -1,0 +1,604 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G031r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G031",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-782cf01cd511ce47",
+ "title": "Virtual assistant",
+ "globalLabel": {
+  "id": "PW-DISC-782cf01cd511ce47",
+  "title": "Virtual assistant",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:2739 (canonicalCandidate 43-6014.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-6014.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 84.6,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1316"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-6014.00 (L013c1) and, for the label-specific duties, 41-3091.00 (L043c1), 43-6012.00 (L037r3), 27-3031.00 (L088c3) and 27-3091.00 (L250c1). 43-6014.00 also has a certified depth payload (CL-ONET-20261223-D309-r5, ledger CL-ADMIT-20261223-A636-r1); it is a different format and was not opened. Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:686. The 31 tasks of 43-6014.00 are task_statements.csv:13209-13239. No O*NET job title contains virtual, remote or online assistant or a virtual or remote secretary or administrator. Nearest titles: \"Administrative Assistant\" (13-1199.00, job_titles.csv:3322); \"Office Assistant\" (43-4071.00, job_titles.csv:24460); \"Office Assistant\" (43-4171.00, job_titles.csv:24786); \"Administrative Assistant\" (43-6011.00, job_titles.csv:25677); \"Executive Assistant\" (43-6011.00, job_titles.csv:25696); \"Office Assistant\" (43-6011.00, job_titles.csv:25704); \"Personal Assistant\" (43-6011.00, job_titles.csv:25705); \"Administrative Assistant (Admin Assistant)\" (43-6014.00, job_titles.csv:25785); \"Office Assistant\" (43-6014.00, job_titles.csv:25805); \"Personal Assistant\" (43-6014.00, job_titles.csv:25808); \"Clerical Assistant\" (43-9061.00, job_titles.csv:26117); \"Office Assistant\" (43-9061.00, job_titles.csv:26161).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on virtual assistants; bls.gov on tellers) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: a self-employed person who does office work for several small businesses from their own place, by phone, email and shared software, without meeting them in person. This is author judgement (UNVERIFIED): the title says how the work is done, not what it is, and the queue notes that it does not establish the anchor. An employee who works remotely for one business would have the anchored duties only. Software that answers questions, also called a virtual assistant, is not a job and is not meant. Rated for an assistant in Trinidad and Tobago with several clients who use KEYFLOW. Two settings follow: the assistant is a member in each client's business and does the anchored duties, L-23951 and L-9326 there; and the assistant has their own KEYFLOW business for L-23235 and L-18780. Where a client does not use KEYFLOW, the anchored duties are done in the client's own software. A client that is a healthcare business is outside this rating.",
+ "coreDuties": [
+  {
+   "id": "2790",
+   "duty": "Answer telephones and give information to callers, take messages, or transfer calls to appropriate individuals.",
+   "taskType": "Core",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:13209",
+    "task_ratings.csv:115704"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "20281",
+   "duty": "Create, maintain, and enter information into databases.",
+   "taskType": "Core",
+   "importance": 4.22,
+   "rows": [
+    "task_statements.csv:13211",
+    "task_ratings.csv:115722"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "20282",
+   "duty": "Set up and manage paper or electronic filing systems, recording information, updating paperwork, or maintaining documents, such as attendance records, correspondence, or other material.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:13214",
+    "task_ratings.csv:115749"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2813",
+   "duty": "Operate electronic mail systems and coordinate the flow of information, internally or with other organizations.",
+   "taskType": "Core",
+   "importance": 3.95,
+   "rows": [
+    "task_statements.csv:13215",
+    "task_ratings.csv:115758"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2801",
+   "duty": "Schedule and confirm appointments for clients, customers, or supervisors.",
+   "taskType": "Core",
+   "importance": 3.93,
+   "rows": [
+    "task_statements.csv:13216",
+    "task_ratings.csv:115767"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2800",
+   "duty": "Maintain scheduling and event calendars.",
+   "taskType": "Core",
+   "importance": 3.84,
+   "rows": [
+    "task_statements.csv:13217",
+    "task_ratings.csv:115776"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "20284",
+   "duty": "Compose, type, and distribute meeting notes, routine correspondence, or reports, such as presentations or expense, statistical, or monthly reports.",
+   "taskType": "Core",
+   "importance": 3.83,
+   "rows": [
+    "task_statements.csv:13218",
+    "task_ratings.csv:115785"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2794",
+   "duty": "Open, read, route, and distribute incoming mail or other materials and answer routine letters.",
+   "taskType": "Core",
+   "importance": 3.67,
+   "rows": [
+    "task_statements.csv:13222",
+    "task_ratings.csv:115821"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "20286",
+   "duty": "Collect and deposit money into accounts, disburse funds from cash accounts to pay bills or invoices, keep records of collections and disbursements, and ensure accounts are balanced.",
+   "taskType": "Supplemental",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:13230",
+    "task_ratings.csv:115893"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2806",
+   "duty": "Provide services to customers, such as order placement or account information.",
+   "taskType": "Supplemental",
+   "importance": 3.77,
+   "rows": [
+    "task_statements.csv:13232",
+    "task_ratings.csv:115911"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2812",
+   "duty": "Arrange conference, meeting, or travel reservations for office personnel.",
+   "taskType": "Supplemental",
+   "importance": 3.7,
+   "rows": [
+    "task_statements.csv:13234",
+    "task_ratings.csv:115929"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "2803",
+   "duty": "Mail newsletters, promotional material, or other information.",
+   "taskType": "Supplemental",
+   "importance": 3.42,
+   "rows": [
+    "task_statements.csv:13238",
+    "task_ratings.csv:115965"
+   ],
+   "anchor": "43-6014.00"
+  },
+  {
+   "id": "L-23235",
+   "duty": "Negotiate prices or terms of sales or service agreements.",
+   "taskType": "Core",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:12224",
+    "task_ratings.csv:106884"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 41-3091.00 Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel, task 23235, statement copied exactly (task_statements.csv:12224; importance and type are that occupation's). For this title: agreeing the hours, tasks and price with each client before starting. An employed assistant does not do this; that virtual assistants usually do is author judgement."
+  },
+  {
+   "id": "L-18780",
+   "duty": "Prepare and distribute invoices to bill clients or pay account expenses.",
+   "taskType": "Core",
+   "importance": 4.3,
+   "rows": [
+    "task_statements.csv:13182",
+    "task_ratings.csv:115461"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-6012.00 Legal Secretaries and Administrative Assistants, task 18780, statement copied exactly (task_statements.csv:13182; importance and type are that occupation's). For this title: billing each client for the hours or the monthly fee. The O*NET task belongs to a law office; here the bills are the assistant's own. That is author judgement."
+  },
+  {
+   "id": "L-23951",
+   "duty": "Post and update content on the company's Web site and social media outlets.",
+   "taskType": "Core",
+   "importance": 4.41,
+   "rows": [
+    "task_statements.csv:8028",
+    "task_ratings.csv:70317"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3031.00 Public Relations Specialists, task 23951, statement copied exactly (task_statements.csv:8028; importance and type are that occupation's). For this title: putting posts and updates that the client has approved on the client's website and social pages. Common in this work, but not every virtual assistant does it (author judgement)."
+  },
+  {
+   "id": "L-9326",
+   "duty": "Follow ethical codes that protect the confidentiality of information.",
+   "taskType": "Core",
+   "importance": 4.86,
+   "rows": [
+    "task_statements.csv:8117",
+    "task_ratings.csv:71118"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 27-3091.00 Interpreters and Translators, task 9326, statement copied exactly (task_statements.csv:8117; importance and type are that occupation's). For this title: keeping one client's business from another, and guarding the logins that clients hand over. The O*NET task is about interpreters; applying it here is author judgement."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 12 of the 31 tasks of 43-6014.00, those that can be done from a distance. Left out because they need someone in the office: 2791 (greeting visitors), 20283 (office machines), 2804 (supplies), 2808 (mailing cheques) and 2796 (copies). Left out as the work of an employee with staff or payroll duties: 20285, 2809, 2814 and 20289. Left out as part of a rated duty: 20280, 2795, 2793 and 2805 (the internet search is a skill the product does not record), 2797 and 2799; 20290 and 20287 (events, with 2812); 20288 (web sites, with L-23951). Left out as too general to rate: 2802 (projects or committee work). The certified dossier rates 2791, 20283, 2793, 2804, 20285, 2809, 2808, 2802 and 20287. Label-specific: one task each of 41-3091.00, 43-6012.00, 27-3031.00 and 27-3091.00, chosen because the anchor names no fee agreement, no billing of one's own clients, no social media and no duty of confidence. 43-6011.00 task 2779, travel for executives (task_statements.csv:13159), repeats 2812 and is not used. Recording hours per client is part of L-18780; no O*NET task was found that states it for this work.",
+ "tools": [
+  {
+   "category": "Office suite software",
+   "example": "Google Workspace software",
+   "row": "software_skills.csv:28061"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:28093"
+  },
+  {
+   "category": "Video conferencing software",
+   "example": "Web conferencing software",
+   "row": "software_skills.csv:28139"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Appointment scheduling software",
+   "row": "software_skills.csv:28032"
+  },
+  {
+   "category": "Cloud-based data access and sharing software",
+   "example": "Dropbox",
+   "row": "software_skills.csv:28047"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Social media sites",
+   "row": "software_skills.csv:28133"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:28074"
+  }
+ ],
+ "toolsNote": "7 of the software rows of 43-6014.00. A password manager, a time tracker and a messaging app are author judgement and have no row used here.",
+ "records": [
+  {
+   "name": "Client agreement",
+   "fields": [
+    "client",
+    "tasks included",
+    "hours or monthly fee",
+    "rate for extra hours",
+    "start date and notice",
+    "accepted on"
+   ],
+   "basis": "task 23235; product: a quote (apps/server/src/modules/commerce/commerce.controller.ts:1298) holds price, expiry and acceptance, not the agreement in force"
+  },
+  {
+   "name": "Hours worked",
+   "fields": [
+    "client",
+    "date",
+    "task",
+    "time spent",
+    "billed on which invoice"
+   ],
+   "basis": "task 18780; no reachable product record"
+  },
+  {
+   "name": "Client invoice",
+   "fields": [
+    "client",
+    "period",
+    "hours or fee",
+    "total",
+    "due date",
+    "paid on"
+   ],
+   "basis": "task 18780; product Invoice (apps/server/src/modules/commerce/commerce.controller.ts:922) with lines (packages/db/prisma/schema.prisma:3696)"
+  },
+  {
+   "name": "Task list per client",
+   "fields": [
+    "client",
+    "what was asked",
+    "due date",
+    "question sent back",
+    "done on"
+   ],
+   "basis": "tasks 2813, 2794; product: a contact task (apps/server/src/modules/crm/crm.controller.ts:1293) in the client's business, one business at a time"
+  },
+  {
+   "name": "Appointment",
+   "fields": [
+    "client business",
+    "customer",
+    "date and time",
+    "place or meeting link",
+    "confirmed"
+   ],
+   "basis": "tasks 2801, 2800; product: a booking (apps/server/src/modules/bookings/bookings.controller.ts:207) or a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450)"
+  },
+  {
+   "name": "Access list",
+   "fields": [
+    "client",
+    "service",
+    "level of access",
+    "given on",
+    "removed on"
+   ],
+   "basis": "task 9326; product: membership and levels in each KEYFLOW business (apps/web/src/app/app/settings/team/page.tsx:240); other services are not held"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Agree the tasks, hours and price with a new client",
+   "duty": "L-23235",
+   "decision": {
+    "question": "Does the client accept the quote?",
+    "branches": [
+     "yes: agree a start date and get access",
+     "asks for changes: revise the quote",
+     "no: close it"
+    ]
+   }
+  },
+  {
+   "step": "Get access to the client's systems at the lowest level that works",
+   "duty": "L-9326"
+  },
+  {
+   "step": "Read the client's mail and messages and sort them",
+   "duty": "2794",
+   "decision": {
+    "question": "Can this be answered without the client?",
+    "branches": [
+     "yes: answer it",
+     "no: send the client a short question",
+     "urgent: phone the client"
+    ]
+   }
+  },
+  {
+   "step": "Book and confirm appointments, and keep the calendar",
+   "duty": "2801",
+   "decision": {
+    "question": "Does the time clash with something else?",
+    "branches": [
+     "no: confirm it",
+     "yes: offer another time"
+    ]
+   }
+  },
+  {
+   "step": "Update the client's customer list and records",
+   "duty": "20281"
+  },
+  {
+   "step": "Prepare a post and publish it once the client approves",
+   "duty": "L-23951",
+   "decision": {
+    "question": "Has the client approved it?",
+    "branches": [
+     "yes: publish",
+     "changes wanted: correct and ask again"
+    ]
+   }
+  },
+  {
+   "step": "Tell the client what was done and what is waiting",
+   "duty": "2813"
+  },
+  {
+   "step": "Add up the hours and send the invoice",
+   "duty": "L-18780"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: whether a virtual assistant is self-employed or an employee, registration of a one-person business, income tax, national insurance and VAT, payment from clients abroad, and rules on handling other people's personal data were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "2790",
+   "status": "partial",
+   "product": "finding the caller and writing the message. The caller is looked up among the contacts at crm read (apps/server/src/modules/crm/crm.controller.ts:524), and the message is a note (apps/server/src/modules/crm/crm.controller.ts:1056) or a task (apps/server/src/modules/crm/crm.controller.ts:1293) at crm write, with a date if raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237). Not held: the call, and a message for a named person; a caller who is not a contact must be added first. KEY voice is deferred by the v1 gate (packages/shared/src/v1-modules.ts:864)",
+   "followUp": "L009 draft FU-ATLAS-PHONE-MESSAGE; referenced."
+  },
+  {
+   "duty": "20281",
+   "status": "partial",
+   "product": "the client's customer list. Contacts are added and imported from a file at crm write (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1506; apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx:363), grouped in lists (apps/server/src/modules/crm/crm.controller.ts:1879; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774) and given the business's own fields (apps/server/src/modules/crm/crm-custom-fields.controller.ts:47; apps/web/src/components/contacts/contact-form.tsx:861). Not held: a supplier list, since Suppliers is deferred by the v1 gate (packages/shared/src/v1-modules.ts:679), and any other table a client may keep",
+   "followUp": "Suppliers returns with Procurement (D-152, docs/reconstruction/BUILD-MAP-001.md:1159), not drafted."
+  },
+  {
+   "duty": "20282",
+   "status": "partial",
+   "product": "money papers only. A receipt is attached to an expense (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:884; apps/server/src/modules/expenses/expenses.controller.ts:169) and evidence to a payment (apps/web/src/app/app/finance/components/payment-record-modal.tsx:428; apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: letters, forms and other files kept against a customer or a client. Google Drive is among the connectors that v1 defers (packages/shared/src/v1-modules.ts:491)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; referenced."
+  },
+  {
+   "duty": "2813",
+   "status": "partial",
+   "product": "sending. A message goes out from the client business's connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405). Not held: the incoming mail. The server can list Gmail threads (apps/server/src/modules/commerce/commerce.controller.ts:1528), but no page calls that route (searched apps/web/src), and KEY inbox is deferred by the v1 gate (packages/shared/src/v1-modules.ts:809), so messages are read in Gmail itself. An assistant who only handles mail must also be given invoicing and refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233)",
+   "followUp": "L011 amendment of WORK-LEDGER FU-ATLAS-PRESET-SCOPES (docs/reconstruction/WORK-LEDGER.json:6874), mail under its own permission; KEY inbox returns by release decision (D-152). Referenced."
+  },
+  {
+   "duty": "2801",
+   "status": "partial",
+   "product": "appointments with the client's customers. An appointment is a booking at bookings write (apps/server/src/modules/bookings/bookings.controller.ts:207), moved (apps/server/src/modules/bookings/bookings.controller.ts:161) and confirmed by its status (apps/server/src/modules/bookings/bookings.controller.ts:140). It needs a service and a contact (packages/db/prisma/schema.prisma:3900), so a meeting that is not a sold service is a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450), with no attendees and no invitation",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced. Seeing clashes between clients: new draft FU-ATLAS-MEMBER-DAY-ACROSS-BUSINESSES (followups-G031.json)."
+  },
+  {
+   "duty": "2800",
+   "status": "partial",
+   "product": "one client's calendar. Bookings and events are on the client's Schedule (apps/web/src/lib/nav-config.ts:229); an event is added at bookings write (apps/server/src/modules/calendar/calendar.controller.ts:450; apps/web/src/app/app/calendar/create-event-dialog.tsx:166) and moved on the calendar (apps/web/src/app/app/calendar/master-calendar.tsx:321). It is private unless the assistant changes that (apps/web/src/app/app/calendar/create-event-dialog.tsx:128), so the client does not see it by default, and the page names no person for it although the record could (packages/db/prisma/schema.prisma:3083). Google Calendar sync is deferred by the v1 gate (packages/shared/src/v1-modules.ts:491). Not held: one view of all clients; the assistant sees one business at a time and changes it with Switch business (apps/web/src/components/layout/business-switcher.tsx:69; apps/web/src/components/layout/app-header.tsx:424). The server's cross-business summary (apps/server/src/modules/ai/ai-intelligence.controller.ts:17) counts bookings (apps/server/src/modules/ai/cross-business-intelligence.service.ts:17) and lists none, and no page calls it",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE; new draft FU-ATLAS-MEMBER-DAY-ACROSS-BUSINESSES (followups-G031.json). The first is referenced."
+  },
+  {
+   "duty": "20284",
+   "status": "partial",
+   "product": "routine letters and money reports. A letter is an email at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), and reports are read at revenue read (apps/web/src/lib/nav-config.ts:250; apps/server/src/modules/reports/reports.controller.ts:221). The assistant holds no operations access here (roleAccess), so the document generator is the client's to use. Not held: the notes of a meeting, unless it was with one contact, when they can be a contact note (apps/server/src/modules/crm/crm.controller.ts:1056); slides and spreadsheets are made in other software",
+   "followUp": "L013 draft FU-ATLAS-MEETING-SCHEDULE (meeting notes); L011 draft FU-ATLAS-RECORD-FILING. Referenced."
+  },
+  {
+   "duty": "2794",
+   "status": "partial",
+   "product": "answering. A routine letter is answered as an email from the connected Gmail at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/web/src/components/email/compose-modal.tsx:405), and passed on as a task on the contact (apps/server/src/modules/crm/crm.controller.ts:1293). Opening and reading are done in Gmail, since no v1 page shows the text of incoming mail (KEY inbox is deferred by the v1 gate (packages/shared/src/v1-modules.ts:809)). Paper mail does not reach a remote assistant unless the client scans it (author judgement)",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING; KEY inbox returns by release decision (D-152). Referenced."
+  },
+  {
+   "duty": "20286",
+   "status": "partial",
+   "product": "the client's payments and bills. Money in is recorded against an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2029), a bill is entered and marked paid at expenses write (apps/server/src/modules/expenses/bills.controller.ts:30; apps/server/src/modules/expenses/bills.controller.ts:55), and the bank statement can be imported to check the account (apps/server/src/modules/finance/finance.controller.ts:948; apps/web/src/lib/nav-config.ts:253). Moving the money is done at the bank. Not held: an approval by the client before a bill is marked paid",
+   "followUp": "L001 draft FU-ATLAS-BILL-PAY-APPROVAL; referenced."
+  },
+  {
+   "duty": "2806",
+   "status": "partial",
+   "product": "orders and account questions. An order is a quote or invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922), and a customer's payments are read from the list at revenue read (apps/server/src/modules/commerce/commerce.controller.ts:2207). Not held: a statement of account to send, and a question or complaint with its own status, since Helpdesk is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189)",
+   "followUp": "L006 draft FU-ATLAS-CUSTOMER-CREDIT-TERMS (statement); L004 draft FU-ATLAS-COMPLAINT-LOG. Referenced."
+  },
+  {
+   "duty": "2812",
+   "status": "missing",
+   "product": "making reservations is done with airlines, hotels and venues. Around it only: the dates can be a calendar event (apps/server/src/modules/calendar/calendar.controller.ts:450) and the cost an expense (apps/server/src/modules/expenses/expenses.controller.ts:169). A search of the Prisma schema for travel, itinerary, flight and hotel finds nothing",
+   "followUp": "Not drafted, as in the certified anchor: reservations are made with outside providers. The meeting half: L013 draft FU-ATLAS-MEETING-SCHEDULE, referenced."
+  },
+  {
+   "duty": "2803",
+   "status": "missing",
+   "product": "sending a newsletter to a list is Campaigns, deferred by the v1 gate (packages/shared/src/v1-modules.ts:728). Around it only: the list of people can be kept (apps/server/src/modules/crm/crm.controller.ts:1879; apps/web/src/app/app/crm/pipeline/contacts-database.tsx:774)",
+   "followUp": "Campaigns returns by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "L-23235",
+   "status": "partial",
+   "product": "the price and terms offered, in the assistant's own business. They are a quote on the Quotes tab of Sales (apps/web/src/app/app/commerce/page.tsx:77) at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:1298), with lines, a discount (apps/server/src/modules/commerce/dto/create-quote.dto.ts:95) and an expiry date (packages/db/prisma/schema.prisma:3578); the client accepts at its link (apps/server/src/modules/commerce/commerce.controller.ts:1261), and it becomes an invoice (apps/server/src/modules/commerce/commerce.controller.ts:1362). A Service Agreement (apps/server/src/modules/documents/document-taxonomy.ts:207) can be drafted with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74), where an AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237). The talking is not counted. Not held: earlier offers, since editing replaces the lines, and the agreement in force with hours included and an end date: Contracts and Retainers are deferred by the v1 gate (packages/shared/src/v1-modules.ts:562; packages/shared/src/v1-modules.ts:212)",
+   "followUp": "L026 draft FU-ATLAS-SOLUTION-QUOTE (revisions kept); Contracts and Retainers return by release decision (D-152). Referenced."
+  },
+  {
+   "duty": "L-18780",
+   "status": "partial",
+   "product": "the bill itself, in the assistant's own business. Each client is a contact (apps/server/src/modules/crm/crm.controller.ts:617) and is billed by an invoice at revenue write (apps/server/src/modules/commerce/commerce.controller.ts:922) with typed lines (packages/db/prisma/schema.prisma:3696), emailed (apps/server/src/modules/commerce/commerce.controller.ts:1783) with a pay link (apps/server/src/modules/commerce/commerce.controller.ts:2312); the payment is recorded against it (apps/server/src/modules/commerce/commerce.controller.ts:2029). Not held: the hours the bill rests on, since Time tracking is deferred by the v1 gate (packages/shared/src/v1-modules.ts:235), and hours used from a monthly package, since Retainers is deferred (packages/shared/src/v1-modules.ts:212); hours are kept elsewhere and typed in",
+   "followUp": "Time tracking and Retainers return by release decision (D-152), not drafted."
+  },
+  {
+   "duty": "L-23951",
+   "status": "partial",
+   "product": "a notice on the client's KEYFLOW page. A promotional banner with start and end dates (apps/web/src/app/app/store/components/merchandising-panel.tsx:776; apps/web/src/app/app/store/components/merchandising-panel.tsx:896) is saved at storefront write (apps/server/src/modules/site/site.controller.ts:226) and shown on the public booking page (apps/web/src/app/book/[slug]/page.tsx:1573). Not held: posts to social pages, a content calendar, the client's approval of a post, and the client's own website: Social, Content operations and the website pages are deferred by the v1 gate (packages/shared/src/v1-modules.ts:756; packages/shared/src/v1-modules.ts:744; packages/shared/src/v1-modules.ts:378)",
+   "followUp": "Planned H1-E10-COMPOSER-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:3599, todo), a social composer with approval; Social and Content operations return by release decision (D-152). Referenced."
+  },
+  {
+   "duty": "L-9326",
+   "status": "partial",
+   "product": "keeping records apart. Each client is a separate business, and the assistant sees only those they are a member of (apps/server/src/modules/identity/identity.controller.ts:953). In each, the client sets the level for every kind of record (apps/web/src/app/app/settings/team/page.tsx:240), can limit the assistant to their own contacts (apps/web/src/app/app/settings/team/components/team-settings-sections.tsx:284) and can remove them (apps/server/src/modules/identity/identity.controller.ts:1378). The assistant's conduct is missing. Not held: a signed confidentiality agreement filed with the client, though one can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:275), and logins to other services, which belong in a password manager",
+   "followUp": "L011 draft FU-ATLAS-RECORD-FILING (signed forms); referenced. The conduct is not proposed."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "crm",
+   "access": "write",
+   "why": "the client's contacts, notes and tasks (apps/server/src/modules/crm/crm.controller.ts:617; apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "bookings",
+   "access": "write",
+   "why": "appointments and calendar events (apps/server/src/modules/bookings/bookings.controller.ts:207; apps/server/src/modules/calendar/calendar.controller.ts:450); the Staff role gives it (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "revenue",
+   "access": "write",
+   "why": "email, quotes, invoices and payments (apps/server/src/modules/commerce/commerce.controller.ts:1591; apps/server/src/modules/commerce/commerce.controller.ts:922; apps/server/src/modules/commerce/commerce.controller.ts:2029); a grant above the Staff role. It also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), so a client may keep it at read, and then email is not sent from KEYFLOW"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "expenses",
+   "access": "write",
+   "why": "receipts and bills (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30), only where the client hands over that work; a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "storefront",
+   "access": "write",
+   "why": "the banner on the client's page (apps/server/src/modules/site/site.controller.ts:226), only where the client hands over that work; a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "operations",
+   "access": "none",
+   "why": "approval requests and the document generator stay with the client; author judgement. The level is lowered where the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103; apps/web/src/app/app/settings/team/page.tsx:240)"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "team",
+   "access": "none",
+   "why": "as the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); the certified anchor gives an office assistant read"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "settings",
+   "access": "none",
+   "why": "as the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Virtual assistant (member in a client's business)",
+   "module": "ai",
+   "access": "none",
+   "why": "as the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103); no duty here needs KEY"
+  },
+  {
+   "role": "Virtual assistant (owner of their own business)",
+   "module": "revenue",
+   "access": "write",
+   "why": "own quotes and invoices (apps/server/src/modules/commerce/commerce.controller.ts:1298; apps/server/src/modules/commerce/commerce.controller.ts:922); an owner has every level"
+  },
+  {
+   "role": "Virtual assistant (owner of their own business)",
+   "module": "crm",
+   "access": "write",
+   "why": "own clients as contacts (apps/server/src/modules/crm/crm.controller.ts:617); an owner has every level"
+  },
+  {
+   "role": "Client (owner)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting the assistant (apps/server/src/modules/identity/identity.controller.ts:1337); setting the levels needs team admin, which an owner has"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. An assistant who signs in takes a staff place in each client's plan: one on the Free plan (apps/server/src/modules/subscriptions/plans.ts:347), five on Flow (apps/server/src/modules/subscriptions/plans.ts:401). No invite choice fits an assistant who handles mail and customers without refunds (WORK-LEDGER FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874).",
+ "approvals": [
+  {
+   "decision": "Publish a post or notice in the client's name",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "no approval step on the banner (apps/server/src/modules/site/site.controller.ts:226); a General request needs operations write (apps/web/src/app/app/approvals/page.tsx:410)"
+  },
+  {
+   "decision": "Pay a bill or refund a customer",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "a bill needs expenses write only (apps/server/src/modules/expenses/bills.controller.ts:55) and a refund revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "decision": "Book travel or a venue that costs money",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "an Expense request at expenses write (apps/web/src/app/app/approvals/page.tsx:412)"
+  },
+  {
+   "decision": "Do more hours than agreed",
+   "approverRole": "Client",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW; hours are not held"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [
+  "booking."
+ ],
+ "ownedEventsNote": "booking.created is emitted (apps/server/src/modules/bookings/bookings.service.ts:1953) and forwarded by the event bridge (apps/server/src/modules/key-cortex/event-emitter-flow-bridge.service.ts:29). That the assistant is the one who acts on it is author judgement, as in the certified anchor. The anchor also lists contact_task. and bill.; they were not traced again and are left out.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence or registration for self-employed office workers in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 14 partial (2790, 20281, 20282, 2813, 2801, 2800, 20284, 2794, 20286, 2806, L-23235, L-18780, L-23951, L-9326); 2 missing (2812, 2803). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All 12 anchored rows have the same status as in the certified 43-6014.00 (L013c1), L-23235 as in 41-3091.00 (L043c1), L-18780 as in 43-6012.00 (L037r3), L-23951 as in 27-3031.00 (L088c3) and L-9326 as in 27-3091.00 (L250c1). What the partial rests on differs in two rows: 2813 and 2794 count sending only, because no v1 page shows the text of incoming mail (the server's thread route is called by no page, and KEY inbox is deferred), where 43-6014.00 counted reading it. One new follow-up is drafted, in followups-G031.json (draft only, not in WORK-LEDGER). No follow-up draft file was opened in this session: every draft (FU-ATLAS-*) is named as the certified dossiers name it.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:48:40Z",
+  "note": "time this file was built; one product survey served both G031 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

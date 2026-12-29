@@ -1,0 +1,591 @@
+{
+ "schema": "peopleworks.atlas.lean-dossier.v1",
+ "batch": "G031r1",
+ "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/author-G031",
+ "decision": "LC-D69 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), unit from LC-D72 queue",
+ "occupationId": "PW-DISC-64e760672d1d9a84",
+ "title": "Branch operations officer",
+ "globalLabel": {
+  "id": "PW-DISC-64e760672d1d9a84",
+  "title": "Branch operations officer",
+  "source": "scope/CL-GLOBAL-TITLES-D69-r5.json; research/RP-DOSSIER-PURPOSE/globals.json:1795 (canonicalCandidate 43-1011.00, narrower)"
+ },
+ "anchorOnetCodes": [
+  "43-1011.00"
+ ],
+ "relevance": {
+  "tier": "A",
+  "score": 85.1,
+  "source": "research/RP-DOSSIER-PURPOSE/relevance.csv:1214"
+ },
+ "derivedFrom": "New dossier. Compared by script with the certified 43-1011.00 (L012c2) and, for the label-specific duties, 43-3071.00 (L022) and 11-3031.00 (L066c3). Every product cite was read again on the main named in sources.",
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; row numbers are 1-based file lines including the header; importance is the IM row of task_ratings.csv. Occupation description: occupation_data.csv:642. The 28 tasks of 43-1011.00 are task_statements.csv:12430-12457. No O*NET title is Branch Operations Officer, Branch Operations Manager, Branch Operations Supervisor or Bank Operations Officer. Operations Officer is listed under two codes and not under the anchor: \"Operations Officer\" (13-2099.00, job_titles.csv:4174), a residual code with no task statements, and \"Operations Officer\" (53-2022.00, job_titles.csv:50300), airfield work. Near titles: \"Branch Office Administrator (Branch Office Admin)\" (43-1011.00, job_titles.csv:23391) and \"Teller Supervisor\" (43-1011.00, job_titles.csv:23533) under the anchor; \"Branch Operations Specialist\" (43-3071.00, job_titles.csv:24006); \"Branch Service Specialist\" (43-4141.00, job_titles.csv:24647); \"Bank Branch Manager\" (11-3031.00, job_titles.csv:515); \"Branch Office Manager\" (11-9199.00, job_titles.csv:1903); \"Branch Operation Evaluation Manager\" (13-1199.00, job_titles.csv:3325); \"Airport Operations Officer\" (13-1041.04, job_titles.csv:2601).",
+  "product": "KEYFLOWOS origin/main 9b154444a4136a1b30f1c20f1bed5f254b569644 (committed 2026-12-29T02:42:05+00:00); every product cite is path:line on that commit, found by text pattern when this file was built. The product was read, not run.",
+  "web": "Two public pages (wikipedia.org on virtual assistants; bls.gov on tellers) were tried once each; the network settings did not allow them, so no web page is a source."
+ },
+ "scopeStatement": "Reading chosen: the officer in charge of the back office and counter of one branch of a credit union or similar deposit-taking business in Trinidad and Tobago: supervises tellers and clerks, looks after vault cash, finds differences at the end of the day, keeps procedures and controls, and reports to the branch manager. This is author judgement (UNVERIFIED): the title does not name the industry, and a branch of a shop, a courier or an insurer would have the anchor duties without a vault. The officer does not lend, sell or set policy. Customers' accounts and teller transactions stay in the business's own banking system; no deposit-taking feature is proposed. A bank is outside the v1 launch wedge (D-263, docs/reconstruction/BUILD-MAP-001.md:1270), and whether regulated financial businesses are served at all is an owner question held by L022 draft FU-ATLAS-DEPOSIT-TAKING. The ratings are therefore for the general tools any branch could use for cash, staff, supplies and complaints. The queue also holds Branch manager and, in the ingest lists, Insurance branch manager and Credit card operations officer; none is this job.",
+ "coreDuties": [
+  {
+   "id": "9704",
+   "duty": "Supervise the work of office, administrative, or customer service employees to ensure adherence to quality standards, deadlines, and proper procedures, correcting errors or problems.",
+   "taskType": "Core",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12430",
+    "task_ratings.csv:108738"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9703",
+   "duty": "Resolve customer complaints or answer customers' questions regarding policies and procedures.",
+   "taskType": "Core",
+   "importance": 4.36,
+   "rows": [
+    "task_statements.csv:12431",
+    "task_ratings.csv:108747"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9705",
+   "duty": "Provide employees with guidance in handling difficult or complex problems or in resolving escalated complaints or disputes.",
+   "taskType": "Core",
+   "importance": 4.34,
+   "rows": [
+    "task_statements.csv:12432",
+    "task_ratings.csv:108756"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9710",
+   "duty": "Review records or reports pertaining to activities such as production, payroll, or shipping to verify details, monitor work activities, or evaluate performance.",
+   "taskType": "Core",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:12433",
+    "task_ratings.csv:108765"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9713",
+   "duty": "Prepare and issue work schedules, deadlines, and duty assignments for office or administrative staff.",
+   "taskType": "Core",
+   "importance": 4.06,
+   "rows": [
+    "task_statements.csv:12435",
+    "task_ratings.csv:108783"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9712",
+   "duty": "Interpret and communicate work procedures and company policies to staff.",
+   "taskType": "Core",
+   "importance": 4.03,
+   "rows": [
+    "task_statements.csv:12437",
+    "task_ratings.csv:108801"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9709",
+   "duty": "Evaluate employees' job performance and conformance to regulations and recommend appropriate personnel action.",
+   "taskType": "Core",
+   "importance": 4.0,
+   "rows": [
+    "task_statements.csv:12438",
+    "task_ratings.csv:108810"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9708",
+   "duty": "Train or instruct employees in job duties or company policies or arrange for training to be provided.",
+   "taskType": "Core",
+   "importance": 3.99,
+   "rows": [
+    "task_statements.csv:12439",
+    "task_ratings.csv:108819"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9716",
+   "duty": "Research, compile, and prepare reports, manuals, correspondence, or other information required by management or governmental agencies.",
+   "taskType": "Core",
+   "importance": 3.98,
+   "rows": [
+    "task_statements.csv:12440",
+    "task_ratings.csv:108828"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9714",
+   "duty": "Maintain records pertaining to inventory, personnel, orders, supplies, or machine maintenance.",
+   "taskType": "Core",
+   "importance": 3.68,
+   "rows": [
+    "task_statements.csv:12447",
+    "task_ratings.csv:108891"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "9725",
+   "duty": "Monitor inventory levels and requisition or purchase supplies as needed.",
+   "taskType": "Supplemental",
+   "importance": 3.14,
+   "rows": [
+    "task_statements.csv:12454",
+    "task_ratings.csv:108954"
+   ],
+   "anchor": "43-1011.00"
+  },
+  {
+   "id": "L-2563",
+   "duty": "Monitor bank vaults to ensure cash balances are correct.",
+   "taskType": "Core",
+   "importance": 4.78,
+   "rows": [
+    "task_statements.csv:12619",
+    "task_ratings.csv:110439"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3071.00 Tellers, task 2563, statement copied exactly (task_statements.csv:12619; importance and type are that occupation's). For this title: checking that the cash in the branch vault agrees with the books, for the whole branch rather than for one till. That the officer, and not a teller, does this is author judgement."
+  },
+  {
+   "id": "L-2564",
+   "duty": "Order a supply of cash to meet daily needs.",
+   "taskType": "Core",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:12632",
+    "task_ratings.csv:110556"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3071.00 Tellers, task 2564, statement copied exactly (task_statements.csv:12632; importance and type are that occupation's). For this title: ordering cash so that the branch has enough for the day, and sending back what it does not need (the second half is author judgement)."
+  },
+  {
+   "id": "L-2555",
+   "duty": "Identify transaction mistakes when debits and credits do not balance.",
+   "taskType": "Core",
+   "importance": 4.54,
+   "rows": [
+    "task_statements.csv:12628",
+    "task_ratings.csv:110520"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 43-3071.00 Tellers, task 2555, statement copied exactly (task_statements.csv:12628; importance and type are that occupation's). For this title: finding the mistake when a teller or the branch does not balance at the end of the day. O*NET gives it to the teller for their own till; that the officer does it for all tills is author judgement."
+  },
+  {
+   "id": "L-21312",
+   "duty": "Plan, direct, or coordinate the activities of workers in branches, offices, or departments of establishments, such as branch banks, brokerage firms, risk and insurance departments, or credit departments.",
+   "taskType": "Core",
+   "importance": 4.13,
+   "rows": [
+    "task_statements.csv:277",
+    "task_ratings.csv:2124"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3031.00 Financial Managers, task 21312, statement copied exactly (task_statements.csv:277; importance and type are that occupation's). For this title: coordinating the branch staff day to day, under the branch manager who plans and directs. The statement names branch banks and covers the manager as well."
+  },
+  {
+   "id": "L-21327",
+   "duty": "Establish procedures for custody or control of assets, records, loan collateral, or securities to ensure safekeeping.",
+   "taskType": "Supplemental",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:281",
+    "task_ratings.csv:2160"
+   ],
+   "labelSpecific": true,
+   "source": "O*NET 31.0 11-3031.00 Financial Managers, task 21327, statement copied exactly (task_statements.csv:281; importance and type are that occupation's). For this title: keeping the controls on cash, keys and records working in the branch. Head office usually sets them (author judgement); securities and loan collateral are not in this work."
+  }
+ ],
+ "coreDutiesSelectionNote": "Anchored: 11 of the 28 tasks of 43-1011.00. Left out though the certified dossier rates them: 9707 (discussing performance problems; with 9709), 9711 (recruiting) and 9718 (budget input), which sit with the branch manager or head office by author judgement, 9724 (schedules to a budget; with 9713) and 9715 (computing totals; the branch figure work is L-2555). The other 12 are setting policy, advising managers, coordination, training design, labour agreements, repairs, shipping or storage layout; the certified dossier lists them as outside the product. Label-specific: three tasks of 43-3071.00 and two of 11-3031.00, which hold the branch and vault work the anchor does not name. Left out of 43-3071.00: serving customers at the counter. Not in any O*NET task found, so only in the journey as author judgement: opening and closing the branch with two people.",
+ "tools": [
+  {
+   "category": "Spreadsheet software",
+   "example": "Microsoft Excel",
+   "row": "software_skills.csv:26702"
+  },
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Work scheduling software",
+   "row": "software_skills.csv:26746"
+  },
+  {
+   "category": "Document management software",
+   "example": "Microsoft SharePoint",
+   "row": "software_skills.csv:26710"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Database software",
+   "row": "software_skills.csv:26670"
+  },
+  {
+   "category": "Electronic mail software",
+   "example": "Microsoft Outlook",
+   "row": "software_skills.csv:26706"
+  },
+  {
+   "category": "Human resources software",
+   "example": "ADP Workforce Now",
+   "row": "software_skills.csv:26662"
+  }
+ ],
+ "toolsNote": "6 of the software rows of 43-1011.00. The branch's banking system, currency counter, vault and alarm are author judgement and have no row under the anchor.",
+ "records": [
+  {
+   "name": "Daily branch balance",
+   "fields": [
+    "date",
+    "total per teller",
+    "vault total",
+    "book total",
+    "difference and reason",
+    "balanced by and checked by"
+   ],
+   "basis": "tasks 2555, 2563; no product record of a count"
+  },
+  {
+   "name": "Vault cash record",
+   "fields": [
+    "date and time",
+    "notes and coins counted",
+    "moved to or from tills",
+    "two people present",
+    "agrees with the books"
+   ],
+   "basis": "task 2563; product: a chart row (apps/server/src/modules/finance/finance.controller.ts:603) and journals (apps/server/src/modules/finance/finance.controller.ts:156) hold the book figure only"
+  },
+  {
+   "name": "Cash order",
+   "fields": [
+    "amount and notes wanted",
+    "requested by and approved by",
+    "carrier and seal numbers",
+    "received and counted by"
+   ],
+   "basis": "task 2564; product: a General request (apps/web/src/app/app/approvals/page.tsx:410) holds the request and decision"
+  },
+  {
+   "name": "Staff schedule",
+   "fields": [
+    "date",
+    "staff member",
+    "counter or duty",
+    "start and end",
+    "break"
+   ],
+   "basis": "task 9713; no product record"
+  },
+  {
+   "name": "Complaint or escalated case",
+   "fields": [
+    "customer",
+    "what happened",
+    "raised by",
+    "decision and by whom",
+    "date closed"
+   ],
+   "basis": "tasks 9703, 9705; product: a contact note (apps/server/src/modules/crm/crm.controller.ts:1056) and an approval request (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "name": "Key and code list",
+   "fields": [
+    "key or code",
+    "holder",
+    "handed over and returned",
+    "changed on"
+   ],
+   "basis": "task 21327; no product record"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Open the branch with a second person and issue cash to the tellers",
+   "duty": "L-2563"
+  },
+  {
+   "step": "Place staff at the counters and give out the day's work",
+   "duty": "9713",
+   "decision": {
+    "question": "Is anyone absent?",
+    "branches": [
+     "no: carry on with the schedule",
+     "yes: move someone, or tell the branch manager that a counter will close"
+    ]
+   }
+  },
+  {
+   "step": "Watch the work and help with difficult cases",
+   "duty": "9705",
+   "decision": {
+    "question": "Is the case within the officer's limit?",
+    "branches": [
+     "yes: decide it and record why",
+     "no: send it to the branch manager or head office"
+    ]
+   }
+  },
+  {
+   "step": "Check cash levels and order what the branch needs",
+   "duty": "L-2564",
+   "decision": {
+    "question": "Is there enough cash for the coming days?",
+    "branches": [
+     "yes: no order",
+     "too little: order more",
+     "too much: arrange to send the excess back"
+    ]
+   }
+  },
+  {
+   "step": "At close, balance each teller and the vault against the books",
+   "duty": "L-2555",
+   "decision": {
+    "question": "Does everything agree?",
+    "branches": [
+     "yes: sign the daily balance",
+     "no: recount and trace the transactions",
+     "still not found: record the difference and report it"
+    ]
+   }
+  },
+  {
+   "step": "Lock the vault and close the branch with a second person",
+   "duty": "L-21327"
+  },
+  {
+   "step": "Prepare the branch reports for the manager and head office",
+   "duty": "9716"
+  }
+ ],
+ "journeyNote": "Author judgement, not O*NET facts. The business's own procedures come first.",
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: who supervises credit unions and banks, cash-handling and reporting duties, checks on customers' identity, limits on cash held, and how long branch records must be kept were not checked against a primary source, so nothing is stated and no body is named. The product's checklist only says to verify industry licensing with the relevant authority (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:63)."
+ },
+ "productGaps": [
+  {
+   "duty": "9704",
+   "status": "missing",
+   "product": "supervising staff for quality, deadlines and procedure is supervision. Around it only: the activity list on Settings > Team shows what each member did in KEYFLOW, at team read (apps/server/src/modules/identity/identity.controller.ts:1397; apps/web/src/app/app/settings/team/page.tsx:148). It shows nothing done in the branch's own banking system",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9703",
+   "status": "partial",
+   "product": "the record of the complaint or question. The customer is a contact at crm write (apps/server/src/modules/crm/crm.controller.ts:617), the complaint a note (apps/server/src/modules/crm/crm.controller.ts:1056) and the promise to call back a dated task raised from the contact's Next Scheduled Interaction (apps/web/src/components/contacts/contact-detail-info.tsx:237; apps/server/src/modules/crm/crm.controller.ts:1293). A refund on one of the business's own invoices needs revenue write (apps/server/src/modules/commerce/commerce.controller.ts:2233). Not held: a complaint with its own status and outcome, since Helpdesk is deferred by the v1 gate (packages/shared/src/v1-modules.ts:189), and anything about a customer's deposit or loan account",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG; planned MD-CS-CASES-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:18033, todo). Referenced."
+  },
+  {
+   "duty": "9705",
+   "status": "partial",
+   "product": "the escalated case. A teller's difficult case can be raised to the officer as a General request at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval-request.service.ts:34) or a Refund request at revenue write (apps/web/src/app/app/approvals/page.tsx:414), and the officer's decision is kept on it (apps/server/src/modules/approvals/approval.controller.ts:134) on the Approvals page (apps/web/src/lib/nav-config.ts:339). Guiding the employee is missing. Not held: a link from the request to the customer or complaint; the page sends type, title, description and approvers only (apps/web/src/app/app/approvals/page.tsx:161)",
+   "followUp": "L004 draft FU-ATLAS-COMPLAINT-LOG with its L005 referral amendment; WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (docs/reconstruction/WORK-LEDGER.json:7949). Referenced."
+  },
+  {
+   "duty": "9710",
+   "status": "partial",
+   "product": "records that are in KEYFLOW. Payments are listed at revenue read (apps/server/src/modules/commerce/commerce.controller.ts:2207), and the activity list can be filtered by member and module at team read (apps/server/src/modules/identity/identity.controller.ts:1397; apps/web/src/app/app/settings/team/page.tsx:148). Judging the work from them is missing. Not held: teller transactions and till totals, which stay in the branch's banking system; payroll records, since Payroll is deferred by the v1 gate (packages/shared/src/v1-modules.ts:256)",
+   "followUp": "Payroll returns in V1.2, not drafted. Customer accounts, deposits and withdrawals: L022 draft FU-ATLAS-DEPOSIT-TAKING, which waits on an owner ruling on regulated financial businesses; referenced."
+  },
+  {
+   "duty": "9713",
+   "status": "missing",
+   "product": "making and giving out the staff schedule. This officer holds no bookings access (roleAccess), so a booking or calendar event that names a staff member is not a record they keep. No reachable page holds a dated shift: a staff member has weekly availability only (apps/server/src/modules/bookings/bookings.controller.ts:597). Projects and tasks, where work is assigned, are deferred by the v1 gate (packages/shared/src/v1-modules.ts:515)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L004 draft FU-ATLAS-SHIFT-ROTA; planned MD-HR-ROSTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17364, todo). Referenced."
+  },
+  {
+   "duty": "9712",
+   "status": "partial",
+   "product": "the written procedure. A Standard Operating Procedure or Employee Handbook (apps/server/src/modules/documents/document-taxonomy.ts:224; apps/server/src/modules/documents/document-taxonomy.ts:239) can be drafted and kept with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), where an AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237) and a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). Explaining it to staff is missing. Not held: who has read it, and a head-office circular filed as received",
+   "followUp": "Planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo) and MD-KNOW-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:18003, todo), where a policy has an owner, a review date and staff acknowledgement; L004 draft FU-ATLAS-STAFF-FILE. Referenced."
+  },
+  {
+   "duty": "9709",
+   "status": "missing",
+   "product": "evaluating staff is a judgement, and no reachable page holds an evaluation: a staff member has a name, weekly hours, an hourly rate and skills (packages/db/prisma/schema.prisma:3792). Performance is deferred by the v1 gate (packages/shared/src/v1-modules.ts:535)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; referenced. The act itself is not proposed."
+  },
+  {
+   "duty": "9708",
+   "status": "missing",
+   "product": "training is an act done with the person, and no reachable page holds what training was given: a staff member record has no such field (packages/db/prisma/schema.prisma:3792)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo) (training completion). Referenced."
+  },
+  {
+   "duty": "9716",
+   "status": "partial",
+   "product": "reports on what KEYFLOW holds. Reports (apps/web/src/lib/nav-config.ts:250) gives profit and loss and the rest of the money reports at revenue read (apps/server/src/modules/reports/reports.controller.ts:237; apps/server/src/modules/reports/reports.controller.ts:221), and an Incident Report Template can be drafted (apps/server/src/modules/documents/document-taxonomy.ts:282) with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), where an AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237) and a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260). Not held: branch returns on deposits, tills and customers, which come from the branch's banking system, and figures for one branch, since the finance records have no branch",
+   "followUp": "L061 draft FU-ATLAS-OUTLET-SPLIT; referenced. Customer accounts, deposits and withdrawals: L022 draft FU-ATLAS-DEPOSIT-TAKING, which waits on an owner ruling on regulated financial businesses; referenced."
+  },
+  {
+   "duty": "9714",
+   "status": "partial",
+   "product": "supplies and orders. Forms and stationery are stock with a quantity and a reorder level (apps/server/src/modules/marketplace/marketplace.controller.ts:191; packages/db/prisma/schema.prisma:5902) on the Inventory page (apps/web/src/lib/nav-config.ts:223) at storefront write, and a purchase is an expense (apps/server/src/modules/expenses/expenses.controller.ts:169). Not held: personnel records (packages/db/prisma/schema.prisma:3792) and equipment or service visits, since Fixed assets is deferred by the v1 gate (packages/shared/src/v1-modules.ts:306)",
+   "followUp": "L004 draft FU-ATLAS-STAFF-FILE; L003 draft FU-ATLAS-EQUIPMENT-REGISTER. Referenced."
+  },
+  {
+   "duty": "9725",
+   "status": "partial",
+   "product": "levels and the request to buy. The Inventory page counts items below their reorder level (apps/web/src/app/app/marketplace/components/inventory-command-center/inventory-core-tabs.tsx:62; packages/db/prisma/schema.prisma:5902); a requisition is a Purchase Order request at expenses write (apps/web/src/app/app/approvals/page.tsx:415), decided at operations write (apps/server/src/modules/approvals/approval.controller.ts:134); the purchase is a supplier bill (apps/server/src/modules/expenses/bills.controller.ts:30). The order to the supplier is missing, since Procurement is deferred by the v1 gate (packages/shared/src/v1-modules.ts:661)",
+   "followUp": "Purchase orders return with Procurement (D-152, docs/reconstruction/BUILD-MAP-001.md:1159), not drafted. L001 draft FU-ATLAS-BILL-PAY-APPROVAL; referenced."
+  },
+  {
+   "duty": "L-2563",
+   "status": "partial",
+   "product": "the book figure for the vault. A chart-of-accounts row for the vault can be added at revenue write (apps/server/src/modules/finance/finance.controller.ts:603; apps/web/src/app/app/finance/settings/page.tsx:429) in Accounts & tax setup (apps/web/src/lib/nav-config.ts:252), and cash moved between it and the tills or the bank by journal (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/app/app/finance/components/books-journal-tab.tsx:137) on Journal entries (apps/web/src/lib/nav-config.ts:257). Not held: the count, its notes and coins, the second person who counted, and the difference. A search of the Prisma schema, the web app pages and the finance services for teller, cash drawer, cash count, vault balance and float count finds nothing",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP, with its L022 amendment for the vault; planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo) and H1-E1-DAILY-CLOSE-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1496, todo), a daily close per branch. Referenced."
+  },
+  {
+   "duty": "L-2564",
+   "status": "partial",
+   "product": "the request and the booking. A cash order can be raised as a General request with its amount in the text at operations write (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval-request.service.ts:34) and decided there (apps/server/src/modules/approvals/approval.controller.ts:134); when the cash arrives it is a journal from bank to vault (apps/server/src/modules/finance/finance.controller.ts:156; apps/web/src/app/app/finance/components/books-journal-tab.tsx:137). Not held: the order to the bank or carrier, its delivery and seal numbers, or a suggested amount",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP, with its L022 amendment for cash ordered and received; L004 draft FU-ATLAS-ITEM-CUSTODY for sealed bags. Referenced."
+  },
+  {
+   "duty": "L-2555",
+   "status": "partial",
+   "product": "mistakes in the business's own books. The Journal entries page refuses lines whose debits and credits differ (apps/web/src/app/app/finance/components/books-journal-tab.tsx:131), and Reconcile bank (apps/web/src/lib/nav-config.ts:253; apps/server/src/modules/finance/finance.controller.ts:1128) gives a report of the difference between a bank statement and the books (apps/server/src/modules/finance/finance.controller.ts:1184). Neither finds a teller's mistake, which shows only when a till count differs from its transactions, and there is no till count",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP (difference and its reason); planned H1-E1-DAILY-CLOSE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:1465, todo). Referenced."
+  },
+  {
+   "duty": "L-21312",
+   "status": "missing",
+   "product": "coordinating the work of branch staff. This officer holds no bookings access (roleAccess), so no record that names a staff member for a job is theirs to keep. Around it only: member access on Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240), and approval requests (apps/web/src/lib/nav-config.ts:339). Structure, with its units, is deferred by the v1 gate (packages/shared/src/v1-modules.ts:472)",
+   "followUp": "L012 draft FU-ATLAS-WORK-ASSIGNMENT; L061 draft FU-ATLAS-OUTLET-SPLIT; referenced."
+  },
+  {
+   "duty": "L-21327",
+   "status": "partial",
+   "product": "written procedures and access to records. An Approval Matrix or Standard Operating Procedure (apps/server/src/modules/documents/document-taxonomy.ts:225; apps/server/src/modules/documents/document-taxonomy.ts:224) can be drafted and kept with the document generator at operations write (apps/server/src/modules/documents/documents.controller.ts:21; apps/server/src/modules/documents/documents.controller.ts:72) on the Outputs tab (apps/web/src/app/app/profile/page.tsx:74) of Settings > Business profile (apps/web/src/lib/nav-config.ts:282), where an AI model writes the draft (apps/server/src/modules/documents/documents.service.ts:237) and a section can be edited by hand (apps/web/src/app/app/documents/[instanceId]/page.tsx:260); who may read or change each kind of record is set per member on Settings > Team (apps/web/src/app/app/settings/team/page.tsx:240), by someone with team admin rather than this officer. Not held: who has which key or code, two-person control, and a record of a surprise count",
+   "followUp": "L001 draft FU-ATLAS-CASH-UP; L004 draft FU-ATLAS-ITEM-CUSTODY (keys, handed over and returned); planned MD-KNOW-SOP-REGISTER-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17972, todo). Referenced."
+  }
+ ],
+ "roleAccess": [
+  {
+   "role": "Branch operations officer (member)",
+   "module": "team",
+   "access": "read",
+   "why": "the staff list and activity (apps/server/src/modules/identity/identity.controller.ts:1397); a grant above the Staff role, which has none (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "complaints as notes and dated tasks (apps/server/src/modules/crm/crm.controller.ts:1056; apps/server/src/modules/crm/crm.controller.ts:1293); a grant above the Staff role, which gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "revenue",
+   "access": "write",
+   "why": "the vault row and journals (apps/server/src/modules/finance/finance.controller.ts:603; apps/server/src/modules/finance/finance.controller.ts:156); a grant above the Staff role. It also opens refunds (apps/server/src/modules/commerce/commerce.controller.ts:2233), more than the work needs. The certified anchor gives revenue read; write is for L-2563 and L-2564 only"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "expenses",
+   "access": "write",
+   "why": "supplies and their bills (apps/server/src/modules/expenses/expenses.controller.ts:169; apps/server/src/modules/expenses/bills.controller.ts:30); a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "storefront",
+   "access": "write",
+   "why": "stationery and forms in stock (apps/server/src/modules/marketplace/marketplace.controller.ts:191; apps/server/src/modules/marketplace/marketplace.controller.ts:623); a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "approval requests and written procedures (apps/server/src/modules/approvals/approval.controller.ts:134; apps/server/src/modules/documents/documents.controller.ts:21); a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "bookings",
+   "access": "none",
+   "why": "the branch does not sell appointments in this frame; the Staff role gives write (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner lowers it (apps/web/src/app/app/settings/team/page.tsx:240); as in the certified anchor"
+  },
+  {
+   "role": "Branch operations officer (member)",
+   "module": "settings",
+   "access": "none",
+   "why": "not needed; author judgement"
+  },
+  {
+   "role": "Branch manager (member)",
+   "module": "operations",
+   "access": "write",
+   "why": "deciding what is above the officer's limit (apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "role": "Branch manager (member)",
+   "module": "team",
+   "access": "write",
+   "why": "inviting staff (apps/server/src/modules/identity/identity.controller.ts:1337)"
+  },
+  {
+   "role": "Teller or clerk (member)",
+   "module": "crm",
+   "access": "write",
+   "why": "writing down a complaint (apps/server/src/modules/crm/crm.controller.ts:1056); a grant above the Staff role (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103)"
+  },
+  {
+   "role": "Teller or clerk (member)",
+   "module": "revenue",
+   "access": "none",
+   "why": "counter work is done in the banking system; the Staff role gives read (apps/web/src/app/app/settings/team/components/team-settings-helpers.tsx:103), so the owner lowers it (apps/web/src/app/app/settings/team/page.tsx:240)"
+  }
+ ],
+ "roleAccessNote": "Modules are the canonical keys (apps/server/src/core/authority/module-vocabulary.ts:46). Roles and their split are author judgement. No invite choice fits this officer (WORK-LEDGER FU-ATLAS-PRESET-SCOPES, docs/reconstruction/WORK-LEDGER.json:6874); role choices that include a branch manager are planned (H1-FND-BETA-ROLES (docs/reconstruction/PROGRAMME-PLAN-001.json:1095, todo)).",
+ "approvals": [
+  {
+   "decision": "Accept a cash difference that cannot be found",
+   "approverRole": "Branch manager",
+   "moneyLimit": null,
+   "product": "no cash count; a General request can carry it (apps/web/src/app/app/approvals/page.tsx:410; apps/server/src/modules/approvals/approval.controller.ts:134)"
+  },
+  {
+   "decision": "Order cash or send it back",
+   "approverRole": "Branch operations officer, or the branch manager above a limit the business sets",
+   "moneyLimit": null,
+   "product": "a General request (apps/web/src/app/app/approvals/page.tsx:410); the page asks for no amount"
+  },
+  {
+   "decision": "Refund a charge or settle a complaint",
+   "approverRole": "Branch operations officer within a limit, otherwise the branch manager",
+   "moneyLimit": null,
+   "product": "a Refund request (apps/web/src/app/app/approvals/page.tsx:414); the refund itself needs revenue write only (apps/server/src/modules/commerce/commerce.controller.ts:2233)"
+  },
+  {
+   "decision": "Personnel action after an evaluation",
+   "approverRole": "Branch manager or head office",
+   "moneyLimit": null,
+   "product": "none in KEYFLOW"
+  }
+ ],
+ "approvalsNote": "Money limits are null: no source sets one. Approver roles are author judgement.",
+ "ownedEvents": [],
+ "ownedEventsNote": "None claimed. The certified anchor lists expense. and bill. for an office supervisor; here supplies are a small part of the work, and nothing found on main holds a till count, vault count or cash order that could raise an event.",
+ "licensing": {
+  "required": "unknown",
+  "body": null,
+  "status": "UNVERIFIED",
+  "note": "No source was checked on any licence, registration or fitness test for branch officers of deposit-taking businesses in Trinidad and Tobago; no body is named."
+ },
+ "productGapsNote": "0 covered; 11 partial (9703, 9705, 9710, 9712, 9716, 9714, 9725, L-2563, L-2564, L-2555, L-21327); 5 missing (9704, 9713, 9709, 9708, L-21312). Rating rule (LC-D64): partial only where a page a v1 user can reach does part of the duty or keeps the record it produces; physical, planning, supervising, training and judging acts are missing. All 11 anchored rows have the same status as in the certified 43-1011.00 (L012c2), L-2563, L-2564 and L-2555 as in 43-3071.00 (L022), and L-21312 and L-21327 as in 11-3031.00 (L066c3). What the partial rests on differs where main or this setting differs: 9705 rests on an approval request, a record the officer's decision is kept on, where the certified row names a contact task whose assignee no page sets; 9712 rests on the document generator, which 43-1011.00 counted as hidden: the gate on that controller asks for operations write and does not close it (apps/server/src/modules/documents/documents.controller.ts:21); L-2564 adds the approval request. L022 is older than LC-D64; its three rows were tested against that rule here and kept, on the vault's book figure, the order request and the reconciliation report. No new follow-up is drafted. No follow-up draft file was opened in this session: every draft (FU-ATLAS-*) is named as the certified dossiers name it.",
+ "timing": {
+  "builtUtc": "2026-12-29T04:48:39Z",
+  "note": "time this file was built; one product survey served both G031 dossiers"
+ },
+ "workerName": "Claude-Gauss"
+}

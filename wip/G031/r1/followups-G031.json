@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.followup-drafts.v1",
+ "batch": "G031",
+ "rows": [
+  {
+   "id": "FU-ATLAS-MEMBER-DAY-ACROSS-BUSINESSES",
+   "title": "One day list for a person who is a member of several businesses: the app shows one business at a time (Switch business, apps/web/src/components/layout/business-switcher.tsx:69), so someone who keeps the calendars of several clients cannot see today's bookings, events and due tasks together or notice that two clash. The server's cross-business summary (apps/server/src/modules/ai/ai-intelligence.controller.ts:17) returns counts (apps/server/src/modules/ai/cross-business-intelligence.service.ts:17), not a list, and no page calls it",
+   "lane": "both",
+   "size": "M",
+   "priority": "P3",
+   "source": "G031 lean global-label dossiers (LC-D52a, LC-D69a), author session session_017o9EBfcDqyJSyU383iT3Ka/author-G031 (Claude-Gauss), 2026-12-29; draft only, not in WORK-LEDGER; PW-DISC-782cf01cd511ce47 (Virtual assistant) rows 2800 and 2801",
+   "note": "read only; each row names its business and opens it there; each business's own module levels and private events still apply; strict-tier businesses stay out (planned MD-PRIV-CROSS-BUSINESS-FENCE-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:16500, todo)); one client's details never shown to another client. Not found in PROGRAMME-PLAN-001, V1-PLAN-RECUT, BUILD-MAP-001 or WORK-LEDGER by a text search for cross-business, multi-business, multi-client and across businesses. Owner may prefer to wait for Google Calendar sync, which v1 defers, since a person can combine calendars there.",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ]
+}
