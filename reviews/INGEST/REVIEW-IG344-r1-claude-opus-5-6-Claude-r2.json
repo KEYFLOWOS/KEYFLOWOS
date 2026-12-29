@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG344-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG344",
+ "record": {
+  "file": "scope/ingest/IG344.json",
+  "sha256": "c2275e2efb8a2d617310396509f60b2b6a16f14e3b3d9543aa5b3fddd1dc290a",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-fa0f790b5da95736",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "19-4042.00 opened: 6 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. The monitoring title is only here; sampling, testing and reporting are stated."
+  },
+  {
+   "id": "PW-DISC-fa723dbf850ab701",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "23-2011.00 opened: 3 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. The record misses Estate Administrator under the residual 13-2099.00 (job_titles.csv). That code has no tasks; Task 1642 supports 23-2011.00 as the nearest certified code, related."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
