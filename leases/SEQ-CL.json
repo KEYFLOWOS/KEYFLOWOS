@@ -9,8 +9,8 @@
  "token": 7,
  "fencing": 7,
  "sinceUtc": "2026-12-28T22:08:40Z",
- "heartbeatUtc": "2026-12-29T00:07:09Z",
- "expiresUtc": "2026-12-29T02:07:09Z",
+ "heartbeatUtc": "2026-12-29T02:03:56Z",
+ "expiresUtc": "2026-12-29T04:03:56Z",
  "ttlMin": 120,
  "handoff": {
   "branchPaths": [],
