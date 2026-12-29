@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG339-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG339",
+ "record": {
+  "file": "scope/ingest/IG339.json",
+  "sha256": "f0fb24a96839a3b286bb9edde97dea72f490e2d3caaa6738af5743ef0200a53d",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r2",
+ "reviewerSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-f83c5df025a3f99d",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "43-1011.00 opened: 6 quoted task(s) match task_statements.csv word for word and 2 cited job_titles.csv row(s) were read. One other code only (11-1021.00); the supervising tasks cover the label."
+  },
+  {
+   "id": "PW-DISC-f84ce425dbff5985",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "41-4011.00 opened: 6 quoted task(s) match task_statements.csv word for word and 1 cited job_titles.csv row(s) were read. Industrial Machinery Sales Representative is only here; the technical sales tasks cover the label."
+  }
+ ],
+ "findings": [],
+ "timestampUtc": "2026-12-29T00:54:10Z"
+}
