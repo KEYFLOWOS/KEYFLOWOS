@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.ingest-classification.v1",
  "unit": "IG107-INGEST",
  "ingestBatch": "IG107",
- "revision": 1,
+ "revision": 2,
  "ownerDecision": "LC-D72j",
  "authority": [
   "LC-D72j",
@@ -13,24 +13,24 @@
  "queueFile": "scope/CL-GLOBAL-INGEST-D72-r1.json",
  "queueSha256": "a0f7b9610630cef0df0426310caeef2921fd32a546dfb8c9c74dc4c3f3461ff2",
  "onetRelease": "O*NET 31.0 (tools/fetch_onet31.sh)",
- "authorWorker": "Claude-Gauss",
- "authorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG107",
+ "authorWorker": "Claude-r2",
+ "authorSession": "session_017o9EBdGYrhb3ES9XKFPs4L",
  "authorModel": "claude-opus-5-6",
- "timestampUtc": "2026-12-28T04:03:58Z",
+ "timestampUtc": "2026-12-29T01:34:17Z",
  "labels": [
   {
    "id": "PW-DISC-3181fca78edb5175",
    "title": "Shop floor supervisor",
-   "onetCode": "51-1011.00",
-   "onetTitle": "First-Line Supervisors of Production and Operating Workers",
-   "semanticRelation": "exact",
+   "onetCode": "41-1011.00",
+   "onetTitle": "First-Line Supervisors of Retail Sales Workers",
+   "semanticRelation": "narrower",
    "proposedMethod": "NEEDS_DOSSIER",
-   "evidence": "O*NET lists 'Shop Supervisor' word for word under 51-1011.00 (job_titles.csv:34598), 39-1014.00 (job_titles.csv:20902), 49-1011.00 (job_titles.csv:31240); 'Floor Supervisor' is under four others. Tasks read: Task 8451 'Direct and coordinate the activities of employees engaged in the production or processing of goods, such as inspectors, machine setters, or fabricators' (task_statements.csv:15794); Task 8454 'Plan and establish work schedules, assignments, and production sequences to meet production goals' (task_statements.csv:15790); Task 8450 'Enforce safety and sanitation regulations' (task_statements.csv:15786); Task 8457 'Observe work and monitor gauges, dials, and other indicators to ensure that operators conform to production or processing standards' (task_statements.csv:15793); Task 20155 'Keep records of employees' attendance and hours worked' (task_statements.csv:15787). Draft confirmed. In a factory, shop floor means the production area.",
+   "evidence": "The queue places the label in 'Retail commercial and supply networks', where the shop floor is the sales floor. O*NET has no 'Shop Floor Supervisor'; it lists 'Floor Supervisor' (job_titles.csv:22070) and 'Floor Manager' (job_titles.csv:22069) under this code. Tasks read: Task 660 'Direct and supervise employees engaged in sales, inventory-taking, reconciling cash receipts, or in performing services for customers' (task_statements.csv:12004); Task 658 'Monitor sales activities to ensure that customers receive satisfactory service and quality goods' (task_statements.csv:12006); Task 671 'Examine merchandise to ensure that it is correctly priced and displayed and that it functions as advertised' (task_statements.csv:12005); Task 659 'Assign employees to specific duties' (task_statements.csv:12008). Draft 51-1011.00 rejected: it supervises factory production, and O*NET lists 'Shop Supervisor' (job_titles.csv:34598) there, not a floor supervisor. Narrower: the supervisor of the sales floor, not the manager of the store, whose buying and budgets are also in this code.",
    "candidate": {
     "draftCanonicalCandidate": "51-1011.00",
-    "verdict": "CONFIRMED"
+    "verdict": "REJECTED"
    },
-   "aliasRefused": "O*NET lists the title under two or more other codes that are not residual, the case LC-D69 refused as ambiguous (MULTI, Social studies teacher). The dossier must keep to production and leave out repair shops (49-1011.00) and sales floors (41-1011.00)."
+   "aliasRefused": "Ambiguous: 'Floor Supervisor' is also under 35-1012.00, 39-1013.00 and 53-1042.00, codes that are not residual (LC-D69 pattern MULTI), and in industry the shop floor means the production area (51-1011.00). The dossier must keep to the sales floor and leave out factories, kitchens, casinos and warehouses."
   },
   {
    "id": "PW-DISC-31b219163a2a4840",
@@ -46,5 +46,13 @@
    },
    "aliasRefused": "The title is in one code and the volunteer tasks in the other: none of the anchor's 26 task statements names volunteers. Matching volunteers to shifts, inducting them, and thanking and keeping them are the label's own duties."
   }
- ]
+ ],
+ "repair": {
+  "reviewFile": "reviews/INGEST/REVIEW-IG107-r1-claude-opus-5-6-Claude-r3.json",
+  "findings": [
+   "Shop floor supervisor: checked in job_titles.csv and against the pinned queue's retail family -> code changed to 41-1011.00, draft 51-1011.00 rejected, relation changed to narrower, the 'word for word' sentence removed; method NEEDS_DOSSIER kept with a new aliasRefused"
+  ],
+  "revision1AuthorSession": "session_017o9EBfcDqyJSyU383iT3Ka/ingest-IG107",
+  "revision1AuthorWorker": "Claude-Gauss"
+ }
 }
