@@ -2291,20 +2291,20 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 561,
-   "ready": 560,
+   "units": 568,
+   "ready": 567,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 427,
+   "remainingLabels": 470,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 296,
+   "openBatches": 278,
    "next": [
     "G013-LEAN-RECORD",
     "G004-LEAN-RECORD",
+    "G005-LEAN-RECORD",
     "G008-LEAN-RECORD",
-    "G010-LEAN-RECORD",
-    "IG004-INGEST-RECORD"
+    "G010-LEAN-RECORD"
    ]
   }
  },
@@ -5548,9 +5548,9 @@
   ],
   "certificates": 1834,
   "supersedingRevisions": 921,
-  "reviews": 2477,
+  "reviews": 2484,
   "holdReviews": 345,
-  "passReviews": 2117,
+  "passReviews": 2124,
   "holdsPerCertificate": 0.188,
   "certificatesPerDay": {
    "2026-12-12": 306,
