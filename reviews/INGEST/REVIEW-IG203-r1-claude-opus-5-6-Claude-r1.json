@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG203-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG203",
+ "record": {
+  "file": "scope/ingest/IG203.json",
+  "sha256": "493b22467c0c3bea8f8e2151bc332192b36b8192b18d6c66e4e41824f5244e0f",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bf22b6d6a3d3f7b2",
+   "method": "ALIAS",
+   "agree": true,
+   "note": "School counsellor -> 21-1012.00 (exact, ALIAS). Agree. 'School Counselor' is listed under 21-1012.00 word for word, so the LC-D69 SOCIAL pattern does not apply; counselling pupils on study, crises and referral are its tasks. Lean-certified, no duty of its own. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-bf2aa63796e42e61",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Network technician -> 15-1231.00 (exact, NEEDS_DOSSIER). Agree. The exact title is under three non-residual codes, the LC-D69 MULTI case, so an alias is refused; 15-1231.00, whose tasks include repairing cables and wireless equipment, is the best single anchor. Checked line by line: 3 of 3 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "sample_of_reported_titles.csv was not available in this session, so its citation(s) in the evidence are NOT verified; the verdict does not rest on them.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:40:31Z"
+}
