@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-57bec1806e513767-G049r1.json",
+  "sha256": "8d93367fedce6d83d02a004a92fcfcbacfdf966212af1f99b307704661e70e0c"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 9 partial, 7 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Is this the same job as Festival producer (PW-DISC-9554f19c85028e41)? Not as read here, but they overlap. The queue describes Festival producer as planning and running a festival (programme, budget, vendors, logistics) and says it is not producing stage work. This dossier reads Event producer as the staged side of a show made for a client, with seven of its 16 rows from the producer codes. The planner tasks a festival needs most, sponsors (1220), choosing suppliers (1222), permits (1227) and publicity (1225, 1228), are the ones left out here. The two titles are anchored the wrong way round for these readings: this one on the planner code, the festival one on the producer code. The owner decides.",
+   "fix": "Settle the two labels and their anchors together before a Festival producer dossier is written; Festival operations manager and Festival logistics coordinator are close to it too."
+  },
+  {
+   "severity": "note",
+   "text": "L-7682, tested as asked: missing is accepted. Giving cues is a live act, and no page shows a running order, a clock or a next cue. The whole-word search was repeated on apps and packages without tests. It gives the starter package text the row L-22526 names and two lines of the compute engine (next note), and no record.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "1213 does not mention that the code holds an event budget planner: apps/compute-engine/solvers/event_cashflow_planner.py works out vendor choice, a schedule and the effect on cash. The server has a client for it (compute-sidecar.client.ts:234; phase-b-runtime.service.ts:178), but outside tests nothing in the server or the web app calls that method, so no v1 page reaches it and missing stands.",
+   "fix": "Name it in row 1213 and in the L071 event budget amendment, so that it is not built twice."
+  },
+  {
+   "severity": "note",
+   "text": "The follow-up FU-ATLAS-HIDDEN-MODULE-DOORS was traced and holds as read, not run. The New menu lists Event, Project and Flow without a check, the Sales launcher Events and Inbox, and the Commerce Hub Events & Ticketing, Mass Comms and Business Portal. Each target has the coming-soon gate (events, projects, automations, data-inbox and portal layouts; communicate/campaigns/page.tsx:13). A business with older records in a module sees them read only.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-22529 states correctly that no page calls the route that lists Gmail threads (commerce.controller.ts:1528), so replies are not counted. No event, music, noise or safety rule of Trinidad and Tobago is stated as fact.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T13:01:05Z"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBgStoToVMAA9n5ZDvA",
+ "reviewerModel": "claude-opus-5-6",
+ "payload": {
+  "file": "LEAN-PW-DISC-5bb7a2fcd0a46a86-G049r1.json",
+  "sha256": "6226d4d4afde5ad3591ff634af5cd6c1c4e1e1f09e8f72fb15cd3885f56aa4df"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked: payload sha256 matches the hand-off. lean_check LEAN_OK on the pinned O*NET 31.0 files and lane_check LANE_OK. Every duty, importance, task type, tool row and job title cite was read in the pinned files and agrees. Every product cite (path:line) was printed on main 9b154444a, the commit the dossier names. Every controller route a row counts has a web caller on a page v1 shows; routes without one are named in the row as not counted. 0 covered, 8 partial, 6 missing is right. The comparison with the certified dossiers of the source occupations was not repeated, because those payloads are not on the branch.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-740, tested as asked: partial is accepted, and thin. Booking rooms and coaches produces a reservation. The part a v1 page keeps is the confirmation typed on the supplier's contact, a dated task for the release date, and the charge as a bill. The reservation itself, with rooms, dates, reference and status, is not kept, and the row says so. 1214 stays missing beside it because it names organising and leaves no list of arrangements.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "L-13164, tested as asked: missing is accepted. Advice on sightseeing is the person's own knowledge. An email or the public questions and answers can carry it and do no part of it, and the row names both as around it only.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The whole-word search for itinerary, rooming, room block, site visit, sightseeing, excursion and destination management was repeated on apps and packages without tests and gives no line.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "The reading as a destination management company fits the anchor and is flagged; the queue refused the alias because of exactly this doubt. The other reading, a body that promotes a place, would change most rows, as the dossier says. Both this and whether public bodies are in v1's audience are for the owner. No licence, tax or transport rule of Trinidad and Tobago is stated as fact.",
+   "fix": "Confirm the reading before the dossier is recorded."
+  }
+ ],
+ "timestampUtc": "2026-12-29T13:01:05Z"
+}
