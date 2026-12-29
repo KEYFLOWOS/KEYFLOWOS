@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.ingest-review.v1",
+ "unit": "IG198-INGEST-REVIEW-R1-REDO2",
+ "ingestBatch": "IG198",
+ "record": {
+  "file": "scope/ingest/IG198.json",
+  "sha256": "4fe8101a71fd2ad5f6f9770700c71653daa723ebda7936890987aa87d8dfd203",
+  "revision": 1
+ },
+ "reviewerWorker": "Claude-r1",
+ "reviewerSession": "session_017o9EBdzqaWjfNW4xqzX6q1",
+ "reviewerModel": "claude-opus-5-6",
+ "result": "PASS",
+ "labels": [
+  {
+   "id": "PW-DISC-bd8c655d032e5f92",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Offshore medic -> 29-2043.00 (narrower, NEEDS_DOSSIER). Agree. No offshore title exists; 29-2043.00 is the emergency care code and none of its 13 tasks names remote or long-term care, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 4 of 4 quoted task_statements.csv citations match."
+  },
+  {
+   "id": "PW-DISC-bdadc16f477041fe",
+   "method": "NEEDS_DOSSIER",
+   "agree": true,
+   "note": "Mobile phone sales adviser -> 41-2031.00 (narrower, NEEDS_DOSSIER). Agree. The label works in a shop, which is 41-2031.00; 'Wireless Sales Specialist' is under 41-3091.00. None of its 24 tasks names phones or tariffs, so NEEDS_DOSSIER is right. Checked line by line: 1 of 1 job_titles.csv and 5 of 5 quoted task_statements.csv citations match."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Pinned O*NET 31.0 files used: task_statements.csv 4568e14d..., occupation_data.csv a09eae1d..., job_titles.csv 75a3b46d..., each equal to the sha256 recorded on this branch (scope/ONET-NOTASK-CODES-31.json; ledgers/CG-ADMIT-20261207-A002-r1.json). They were taken from the owner's Drive hand-off zip (B018) because tools/fetch_onet31.sh could not be used in this session, so the db_31_0_csv.zip archive itself was not re-verified here.",
+   "fix": "None."
+  }
+ ],
+ "timestampUtc": "2026-12-29T01:33:09Z"
+}
