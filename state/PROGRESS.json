@@ -134,9 +134,9 @@
     "definition": "distinct global labels (PW-DISC ids) with any coverage: breadth (incl. the baseline's global resolutions), lean or global alias"
    },
    "needsDossierUncovered": {
-    "value": 384,
+    "value": 446,
     "denominator": 1195,
-    "percent": 32.1339,
+    "percent": 37.3222,
     "definition": "labels on the branch with NO coverage of any kind that the pinned LC-D69 queue marks needsDossier; NOT the whole needs-dossier queue (see needsDossierQueue below: queued labels without their own lean dossier are mostly already counted as covered through breadth)"
    },
    "needsReview": {
@@ -146,9 +146,9 @@
     "definition": "labels on the branch, not covered, with queue method NEEDS_REVIEW (neither alias nor dossier until reviewed)"
    },
    "otherOnBranchUncovered": {
-    "value": 341,
+    "value": 279,
     "denominator": 1195,
-    "percent": 28.5356,
+    "percent": 23.3473,
     "definition": "labels on the branch, not covered, that are neither needs-dossier nor needs-review (e.g. an ALIAS label not yet recorded)"
    },
    "notYetOnBranch": {
@@ -8277,7 +8277,7 @@
    }
   },
   "leases": {
-   "open": 284,
+   "open": 322,
    "stale": 0,
    "done": 885,
    "released": 1,
@@ -9516,6 +9516,13 @@
      "expiresUtc": "2026-12-29T07:32:22Z"
     },
     {
+     "unit": "IG193-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:18Z"
+    },
+    {
      "unit": "IG194-INGEST-REVIEW-R1-REDO2",
      "worker": "Claude-r1",
      "role": "REVIEW",
@@ -9556,6 +9563,265 @@
      "role": "REVIEW",
      "token": 1,
      "expiresUtc": "2026-12-29T07:33:02Z"
+    },
+    {
+     "unit": "IG200-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:19Z"
+    },
+    {
+     "unit": "IG201-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:19Z"
+    },
+    {
+     "unit": "IG202-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:20Z"
+    },
+    {
+     "unit": "IG203-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:20Z"
+    },
+    {
+     "unit": "IG204-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:20Z"
+    },
+    {
+     "unit": "IG205-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:21Z"
+    },
+    {
+     "unit": "IG206-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:21Z"
+    },
+    {
+     "unit": "IG207-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:21Z"
+    },
+    {
+     "unit": "IG208-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:21Z"
+    },
+    {
+     "unit": "IG209-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:22Z"
+    },
+    {
+     "unit": "IG210-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:22Z"
+    },
+    {
+     "unit": "IG211-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:22Z"
+    },
+    {
+     "unit": "IG212-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:23Z"
+    },
+    {
+     "unit": "IG213-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:23Z"
+    },
+    {
+     "unit": "IG214-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:23Z"
+    },
+    {
+     "unit": "IG215-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:24Z"
+    },
+    {
+     "unit": "IG216-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:24Z"
+    },
+    {
+     "unit": "IG217-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:24Z"
+    },
+    {
+     "unit": "IG218-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:25Z"
+    },
+    {
+     "unit": "IG219-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:25Z"
+    },
+    {
+     "unit": "IG220-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:25Z"
+    },
+    {
+     "unit": "IG221-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:26Z"
+    },
+    {
+     "unit": "IG222-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:26Z"
+    },
+    {
+     "unit": "IG223-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:26Z"
+    },
+    {
+     "unit": "IG224-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:27Z"
+    },
+    {
+     "unit": "IG225-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:27Z"
+    },
+    {
+     "unit": "IG226-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:27Z"
+    },
+    {
+     "unit": "IG227-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:28Z"
+    },
+    {
+     "unit": "IG228-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:28Z"
+    },
+    {
+     "unit": "IG229-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:28Z"
+    },
+    {
+     "unit": "IG230-INGEST-REVIEW-R2-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:29Z"
+    },
+    {
+     "unit": "IG231-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:29Z"
+    },
+    {
+     "unit": "IG232-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:29Z"
+    },
+    {
+     "unit": "IG233-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:30Z"
+    },
+    {
+     "unit": "IG234-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:30Z"
+    },
+    {
+     "unit": "IG235-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:30Z"
+    },
+    {
+     "unit": "IG236-INGEST-REVIEW-R1-REDO2",
+     "worker": "Claude-r1",
+     "role": "REVIEW",
+     "token": 1,
+     "expiresUtc": "2026-12-29T07:40:31Z"
     },
     {
      "unit": "IG237-INGEST-REVIEW-R1-REDO2",
@@ -10275,14 +10541,14 @@
    "staleUnits": []
   },
   "queue": {
-   "units": 599,
-   "ready": 598,
+   "units": 611,
+   "ready": 610,
    "waiting": 0,
    "ownerBlocked": 1,
-   "remainingLabels": 559,
+   "remainingLabels": 621,
    "globalsNotOnBranch": 0,
    "wipCap": 16,
-   "openBatches": 249,
+   "openBatches": 224,
    "next": [
     "G013-LEAN-RECORD",
     "G004-LEAN-RECORD",
