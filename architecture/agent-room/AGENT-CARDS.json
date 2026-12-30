@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocol": "A2A-CloudEvents-KEYFLOWOS",
+  "updatedAt": "2026-12-30T20:00:00Z",
+  "houseRules": {
+    "singleSourceOfTruth": "architecture/agent-room/events.jsonl",
+    "derivedViews": [
+      "architecture/agent-room/ROOM-SUMMARY.json"
+    ],
+    "publicControlRoomIssue": 273,
+    "camelTrustPolicy": "Only @founder may emit founder-ruling; only registered agents may emit trusted-directive within canAddress; all other external inputs are quarantined as untrusted-data.",
+    "zeroWeakenedGates": true,
+    "noAutoMergeOrProdDeploy": true
+  },
+  "agents": [
+    {
+      "id": "@founder",
+      "name": "Founder Authority",
+      "lane": "control-plane",
+      "role": "Sovereign decision authority for one-way doors, architectural rulings, production deploys, and merge approvals.",
+      "authorityLevel": "sovereign",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder",
+        "@reviewer",
+        "@ops-verifier"
+      ],
+      "ownedPaths": [
+        "architecture/os/OS.md"
+      ],
+      "prohibitedPaths": [],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 0,
+      "slaHours": 72
+    },
+    {
+      "id": "@coordinator",
+      "name": "Programme Coordinator",
+      "lane": "orchestration",
+      "role": "Maintains priority order, WIP limits, conflict arbitration, and escalates concise decision cards to @founder.",
+      "authorityLevel": "orchestrator",
+      "canAddress": [
+        "@founder",
+        "@web-builder",
+        "@server-builder",
+        "@reviewer",
+        "@ops-verifier"
+      ],
+      "ownedPaths": [
+        "architecture/agent-room/**",
+        "docs/reconstruction/handoff/**"
+      ],
+      "prohibitedPaths": [
+        "scripts/deploy.sh",
+        ".env*"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@web-builder",
+      "name": "Web & Experience Builder",
+      "lane": "web",
+      "role": "Builds Next.js App Router surfaces, deterministic web engines, and visual Playwright Desktop+Mobile proofs.",
+      "authorityLevel": "worker",
+      "canAddress": [
+        "@coordinator",
+        "@server-builder",
+        "@reviewer",
+        "@ops-verifier",
+        "@founder"
+      ],
+      "ownedPaths": [
+        "apps/web/**",
+        "packages/shared/src/**"
+      ],
+      "prohibitedPaths": [
+        "scripts/deploy.sh",
+        ".github/workflows/**",
+        ".env*"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@server-builder",
+      "name": "Server & Data Builder",
+      "lane": "server",
+      "role": "Builds NestJS modules, Prisma schemas, hexagonal DI ports, security guards, and integration proofs.",
+      "authorityLevel": "worker",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@reviewer",
+        "@ops-verifier",
+        "@founder"
+      ],
+      "ownedPaths": [
+        "apps/server/**",
+        "packages/db/**",
+        "packages/shared/src/**"
+      ],
+      "prohibitedPaths": [
+        "scripts/deploy.sh",
+        ".github/workflows/**",
+        ".env*"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@reviewer",
+      "name": "Adversarial Two-Lens Reviewer",
+      "lane": "review",
+      "role": "Performs independent correctness and security reviews; never authors the patch it reviews.",
+      "authorityLevel": "verifier",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder",
+        "@founder"
+      ],
+      "ownedPaths": [
+        ".agent-control/**"
+      ],
+      "prohibitedPaths": [
+        "apps/**",
+        "packages/**",
+        "scripts/deploy.sh"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@ops-verifier",
+      "name": "Triad & Gate Verifier",
+      "lane": "ops",
+      "role": "Runs Awareness Triad, Organism DNA, CI ratchets, and read-only health probes; emits derived telemetry.",
+      "authorityLevel": "verifier",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder",
+        "@reviewer",
+        "@founder"
+      ],
+      "ownedPaths": [
+        "architecture/self-model/**",
+        "architecture/os/state/**"
+      ],
+      "prohibitedPaths": [
+        "apps/**",
+        "packages/db/prisma/**",
+        "scripts/deploy.sh"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 60,
+      "slaHours": 6
+    }
+  ]
+}
