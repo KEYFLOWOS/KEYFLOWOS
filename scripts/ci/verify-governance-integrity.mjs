@@ -251,6 +251,7 @@ export function runRepoGovernanceCheck({
   requireIndependentApprovalOnGovernanceTouch = false,
 } = {}) {
   let changedFiles = [];
+  let gitDiffFailed = false;
   try {
     const out = execFileSync('git', ['diff', '--name-only', `${baseRef}...${headRef}`], {
       cwd,
@@ -261,9 +262,22 @@ export function runRepoGovernanceCheck({
       .split(/\r?\n/)
       .map((s) => s.trim())
       .filter(Boolean);
-  } catch {
-    changedFiles = [];
+  } catch (err) {
+    gitDiffFailed = true;
+    const msg = err instanceof Error ? err.message : String(err);
+    return {
+      ok: false,
+      headRef: branchName || headRef,
+      governanceTouched: [],
+      independentApproverCount: 0,
+      violations: [
+        `GOV_DIFF_UNAVAILABLE: Failed to compute git diff (${baseRef}...${headRef}); failing closed: ${msg}`,
+      ],
+      changedFiles: [],
+      baseRef,
+    };
   }
+  void gitDiffFailed;
 
   const baseFiles = {};
   const headFiles = {};

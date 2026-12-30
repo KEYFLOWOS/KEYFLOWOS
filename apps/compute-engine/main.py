@@ -35,7 +35,14 @@ from solvers import (
 logger = logging.getLogger("keyflowos.compute_engine")
 logging.basicConfig(level=os.environ.get("COMPUTE_ENGINE_LOG_LEVEL", "INFO"))
 
-IS_PROD = os.environ.get("COMPUTE_ENGINE_ENV", "").strip().lower() == "production"
+def _is_production_env() -> bool:
+    return (
+        os.environ.get("COMPUTE_ENGINE_ENV", "").strip().lower() == "production"
+        or os.environ.get("NODE_ENV", "").strip().lower() == "production"
+    )
+
+
+IS_PROD = _is_production_env()
 
 app = FastAPI(
     title="KEYFLOWOS Compute Engine",
@@ -54,7 +61,7 @@ def verify_internal_secret(
     endpoints whenever COMPUTE_ENGINE_SECRET is configured or in production.
     """
     expected = os.environ.get("COMPUTE_ENGINE_SECRET", "").strip()
-    is_prod = os.environ.get("COMPUTE_ENGINE_ENV", "").strip().lower() == "production"
+    is_prod = _is_production_env()
     if not expected:
         if is_prod:
             logger.error("COMPUTE_ENGINE_SECRET missing in production — failing closed")

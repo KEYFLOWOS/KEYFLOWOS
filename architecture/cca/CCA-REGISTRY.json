@@ -316,7 +316,7 @@
     },
     {
       "ccaId": "CCA-015",
-      "name": "Formal Z3 Invariant Proofs & Spec-to-Module Metaprogramming Factory",
+      "name": "Formal Transition-System Safety Models & Spec-to-Module Metaprogramming Factory",
       "csDomains": ["17. Formal Verification", "5. Metaprogramming"],
       "engineId": "E10",
       "mechanism": "MECH:M10",
@@ -333,7 +333,7 @@
         "scripts/module-factory/factory.spec.mjs"
       ],
       "invariants": [
-        "INV-FORMAL-01: Z3 proofs of 6 crown-jewel invariants pass UNSAT on negated safety predicates in CI"
+        "INV-FORMAL-01: Formal state-machine / transition models of 6 crown-jewel safety protocols (FORCE RLS + NOBYPASSRLS, multi-event integer-cent conservation, idempotency uniqueness, non-negative buffer booking exclusion, dual-control approval machine, ratchet monotonicity) prove UNSAT under Z3 / bounded model checking with SAT mutation negative controls; runtime TypeScript/SQL fidelity is verified separately by unit/CI gates."
       ],
       "negativeControls": [
         "Mutating any invariant predicate MUST cause Z3 solver to emit SAT counterexample and fail CI"

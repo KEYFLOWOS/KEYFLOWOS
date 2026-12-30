@@ -115,8 +115,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3001"
-      DATABASE_URL: postgresql://keyflow:${POSTGRES_PASSWORD}@db:5432/keyflow?schema=public
-      REDIS_URL: redis://redis:6379
+      # Runtime traffic connects as non-owner NOBYPASSRLS role `keyflow_app` so
+      # PostgreSQL FORCE ROW LEVEL SECURITY is kernel-enforced (never superuser).
+      # DDL migrations run separately with owner credentials during deploy.
+      DATABASE_URL: postgresql://keyflow_app:${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD must be set}@db:5432/keyflow?schema=public
+      REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD must be set}@redis:6379
       APP_URL: ${APP_URL}
       PUBLIC_API_URL: ${PUBLIC_API_URL}
       DOCLING_URL: http://docling:5001
@@ -168,7 +171,7 @@ services:
     # BYOK_ENCRYPTION_SECRET, SUPABASE_SERVICE_ROLE_KEY, or payment keys).
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://keyflow:${POSTGRES_PASSWORD}@db:5432/keyflow?schema=public
+      DATABASE_URL: postgresql://keyflow_app:${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD must be set}@db:5432/keyflow?schema=public
       LIVEKIT_URL: ${PUBLIC_LIVEKIT_WS_URL}
       LIVEKIT_WS_URL: ${PUBLIC_LIVEKIT_WS_URL}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
@@ -179,6 +182,10 @@ services:
       KEY_VOICE_NAME: ${KEY_VOICE_NAME:-alloy}
       VOICE_AGENT_HEALTH_PORT: "8081"
       VOICE_MAX_CALL_DURATION_MS: ${VOICE_MAX_CALL_DURATION_MS:-1800000}
+      KEY_DISABLED: ${KEY_DISABLED:-}
+      ALL_MODEL_EGRESS_DISABLED: ${ALL_MODEL_EGRESS_DISABLED:-}
+      LLM_DISABLED: ${LLM_DISABLED:-}
+      SPEECH_MODELS_DISABLED: ${SPEECH_MODELS_DISABLED:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -202,9 +209,11 @@ services:
     environment:
       POSTGRES_USER: keyflow
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?POSTGRES_APP_PASSWORD must be set}
       POSTGRES_DB: keyflow
     volumes:
       - prod_db:/var/lib/postgresql/data
+      - ./infrastructure/postgres/01-init-rls-app-role.sh:/docker-entrypoint-initdb.d/01-init-rls-app-role.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U keyflow -d keyflow"]
       interval: 5s
@@ -218,6 +227,9 @@ services:
     restart: unless-stopped
     logging: *default-logging
     mem_limit: 512m
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD must be set}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
     volumes:
       - prod_redis:/data
     healthcheck:
@@ -275,6 +287,7 @@ services:
     mem_limit: 1g
     environment:
       NODE_ENV: production
+      COMPUTE_ENGINE_ENV: production
       COMPUTE_ENGINE_SECRET: ${COMPUTE_ENGINE_SECRET:-}
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
@@ -301,6 +314,7 @@ services:
       # Fails closed: with keys from neither source LiveKit refuses to start,
       # which is the right outcome if .env.production is ever incomplete.
       LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+      LIVEKIT_REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
     volumes:
       - ./infrastructure/livekit.production.yaml:/etc/livekit.yaml:ro
     ports:
@@ -335,7 +349,7 @@ services:
       POSTGRES_USERNAME: keyflow
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DATABASE: chatwoot
-      REDIS_URL: redis://redis:6379/5
+      REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD must be set}@redis:6379/5
       RAILS_MAX_THREADS: "5"
       RAILS_LOG_TO_STDOUT: "true"
       SAFE_FETCH_ALLOW_PRIVATE_NETWORK: "true"
