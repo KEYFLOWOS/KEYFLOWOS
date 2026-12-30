@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getStoredToken } from "@/lib/workspace";
 import type {
   FileInspectionReport,
@@ -28,7 +28,7 @@ import type {
   GovernedProposalResponse,
 } from "./founder-chamber-explore-tab";
 
-export type CockpitTab = "overview" | "dna" | "explore" | "activity";
+export type CockpitTab = "overview" | "dna" | "triad" | "explore" | "activity";
 
 function authHeaders(json = false, sessionToken?: string | null): Record<string, string> {
   const adminToken =
@@ -390,6 +390,8 @@ export function useFounderChamberState() {
     [visibleModules, selectedModuleId],
   );
 
+  const getChamberAuthHeaders = useCallback(() => authHeaders(false, sessionTokenRef.current), []);
+
   return {
     unlocked,
     passkey,
@@ -456,5 +458,6 @@ export function useFounderChamberState() {
     handleInspectFile,
     handlePropose,
     handleSwitchTab,
+    getChamberAuthHeaders,
   };
 }
