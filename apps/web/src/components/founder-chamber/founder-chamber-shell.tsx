@@ -1,12 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Activity, Compass, Dna, HeartPulse, Lock, Radar, Shield, Sparkles } from "lucide-react";
+import { Activity, Compass, Dna, HeartPulse, Lock, MessagesSquare, Radar, Shield, Sparkles } from "lucide-react";
 import { FounderChamberLockGate } from "./founder-chamber-lock-gate";
 import { FounderChamberHealthTab } from "./founder-chamber-health-tab";
 import { FounderChamberDnaTab } from "./founder-chamber-dna-tab";
 import { FounderChamberTriadTab } from "./founder-chamber-triad-tab";
+import { FounderChamberAgentRoomTab } from "./founder-chamber-agent-room-tab";
 import { FounderChamberExploreTab } from "./founder-chamber-explore-tab";
 import { FounderChamberLiveTab } from "./founder-chamber-live-tab";
 import { useFounderChamberState } from "./use-founder-chamber-state";
@@ -18,6 +20,7 @@ const DynamicOrganism3D = dynamic(
 
 export function FounderChamberShell() {
   const s = useFounderChamberState();
+  const [roomActive, setRoomActive] = useState(false);
 
   if (s.unlocked === false) {
     return (
@@ -191,24 +194,32 @@ export function FounderChamberShell() {
       </div>
 
       <aside className="relative z-20 w-full lg:w-[460px] lg:h-dvh flex flex-col border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[#0a0807]/96 backdrop-blur-2xl">
-        <nav className="grid grid-cols-5 gap-1 p-2.5 lg:pt-16 border-b border-white/[0.08] bg-black/30 shrink-0">
+        <nav className="grid grid-cols-6 gap-1 p-2.5 lg:pt-16 border-b border-white/[0.08] bg-black/30 shrink-0">
           {(
             [
               { id: "overview", label: "Health", icon: HeartPulse },
               { id: "dna", label: "DNA", icon: Dna },
               { id: "triad", label: "Triad", icon: Radar },
+              { id: "room", label: "Room", icon: MessagesSquare },
               { id: "explore", label: "Explore", icon: Compass },
               { id: "activity", label: "Live", icon: Activity },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
-            const active = s.activeTab === t.id;
+            const active = t.id === "room" ? roomActive : !roomActive && s.activeTab === t.id;
             return (
               <button
                 key={t.id}
                 type="button"
-                onClick={() => s.handleSwitchTab(t.id)}
-                className={`min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-xs font-medium transition-all ${
+                onClick={() => {
+                  if (t.id === "room") {
+                    setRoomActive(true);
+                  } else {
+                    setRoomActive(false);
+                    s.handleSwitchTab(t.id);
+                  }
+                }}
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2 text-[11px] font-medium transition-all ${
                   active
                     ? "bg-[hsl(24_95%_53%/0.18)] text-[hsl(24_95%_68%)] border border-[hsl(24_95%_55%/0.45)]"
                     : "text-white/65 hover:text-white hover:bg-white/[0.05] border border-transparent"
@@ -222,7 +233,11 @@ export function FounderChamberShell() {
         </nav>
 
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-          {s.activeTab === "overview" && (
+          {roomActive && (
+            <FounderChamberAgentRoomTab getAuthHeaders={s.getChamberAuthHeaders} />
+          )}
+
+          {!roomActive && s.activeTab === "overview" && (
             <FounderChamberHealthTab
               graph={s.graph}
               dnaReport={s.dnaReport}
@@ -236,7 +251,7 @@ export function FounderChamberShell() {
             />
           )}
 
-          {s.activeTab === "dna" && (
+          {!roomActive && s.activeTab === "dna" && (
             <FounderChamberDnaTab
               dnaReport={s.dnaReport}
               dnaSimulation={s.dnaSimulation}
@@ -246,14 +261,14 @@ export function FounderChamberShell() {
             />
           )}
 
-          {s.activeTab === "triad" && (
+          {!roomActive && s.activeTab === "triad" && (
             <FounderChamberTriadTab
               getAuthHeaders={s.getChamberAuthHeaders}
               onInspectFile={(rel) => void s.handleInspectFile(rel, 1, 100, true)}
             />
           )}
 
-          {s.activeTab === "explore" && (
+          {!roomActive && s.activeTab === "explore" && (
             <FounderChamberExploreTab
               search={s.search}
               onSearchChange={(v) => {
@@ -300,7 +315,7 @@ export function FounderChamberShell() {
             />
           )}
 
-          {s.activeTab === "activity" && (
+          {!roomActive && s.activeTab === "activity" && (
             <FounderChamberLiveTab
               sseConnected={s.sseConnected}
               livePulses={s.livePulses}
