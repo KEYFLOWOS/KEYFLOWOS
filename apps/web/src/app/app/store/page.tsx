@@ -204,21 +204,21 @@ export default function StorePage() {
           <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full" style={{ background: `radial-gradient(circle, ${sc}08, transparent 60%)` }} />
         </div>
 
-        <Surface variant="glass" className="relative m-4 p-4 border-transparent bg-card/70 backdrop-blur-2xl">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3.5 min-w-0">
+        <Surface variant="glass" className="relative m-2.5 sm:m-4 p-3.5 sm:p-4 border-transparent bg-card/70 backdrop-blur-2xl">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+            <div className="flex items-center gap-3 min-w-0">
               {logoUrl ? (
-                <div className="h-12 w-12 rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-primary/20 shadow-sm bg-card">
+                <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden border-2 border-primary/20 shadow-sm bg-card">
                   <Image src={logoUrl} alt="" className="w-full h-full object-cover" fill sizes="(max-width: 768px) 100vw, 50vw" unoptimized />
                 </div>
               ) : (
-                <div className="h-12 w-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-primary to-secondary shadow-md">
+                <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-primary to-secondary shadow-md">
                   <Store className="w-5 h-5 text-white" />
                 </div>
               )}
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h1 className="font-display text-title font-bold tracking-tight truncate text-foreground">{storeName}</h1>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h1 className="font-display text-base sm:text-title font-bold tracking-tight truncate max-w-full text-foreground">{storeName}</h1>
                   <Badge variant="status" color={s.storeEnabled ? "mint" : "orange"}>
                     <span className="flex items-center gap-1.5">
                       <span className={cn("w-1.5 h-1.5 rounded-full", s.storeEnabled ? "bg-mint" : "bg-primary")} />

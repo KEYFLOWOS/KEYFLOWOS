@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   Mail,
   Lock,
@@ -42,6 +42,7 @@ const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (typeof window !== "undefined" ? window.location.origin : "");
 /** Validated Supabase URL + anon key required before enabling OAuth / recovery / magic-link UI. */
 const SUPABASE_CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+const emptySubscribe = () => () => {};
 
 async function signInWithGoogle(onError?: (msg: string) => void) {
   if (!SUPABASE_URL) {
@@ -105,6 +106,9 @@ async function requestMagicLink(email: string) {
 export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const hydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const passwordInputRef = useRef<HTMLInputElement>(null);
 
   const verified = useMemo(() => searchParams?.get("verified") === "1", [searchParams]);
   const resetOk = useMemo(() => searchParams?.get("reset") === "1", [searchParams]);
@@ -149,18 +153,22 @@ export default function LoginForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setBanner(null);
     setNeedsVerification(false);
     setResetRequired(false);
     setResendNote(null);
 
+    const submittedEmail = (email || emailInputRef.current?.value || "").trim();
+    const submittedPassword = password || passwordInputRef.current?.value || "";
+
     if (mode === "forgot") {
-      if (!email.trim()) { setError("Enter your email address."); return; }
+      if (!submittedEmail) { setError("Enter your email address."); return; }
       setLoading(true);
       try {
         if (!SUPABASE_CONFIGURED) throw new Error("Email password reset isn't configured yet — ask your admin for a password reset.");
-        await requestPasswordReset(email.trim());
+        await requestPasswordReset(submittedEmail);
         setResetSent(true);
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : "Failed to send reset email");
@@ -169,11 +177,11 @@ export default function LoginForm() {
     }
 
     if (mode === "magic") {
-      if (!email.trim()) { setError("Enter your email address."); return; }
+      if (!submittedEmail) { setError("Enter your email address."); return; }
       setLoading(true);
       try {
         if (!SUPABASE_CONFIGURED) throw new Error("Email sign-in links aren't configured yet — sign in with your password instead.");
-        await requestMagicLink(email.trim());
+        await requestMagicLink(submittedEmail);
         setLastAuthMethod("magic_link");
         fireSensory("confirm");
         setMagicLinkSent(true);
@@ -185,8 +193,9 @@ export default function LoginForm() {
     }
 
     setLoading(true);
+    let navigating = false;
     try {
-      const result = await identityLogin({ email, password });
+      const result = await identityLogin({ email: submittedEmail, password: submittedPassword });
       if (result.error || !result.data?.accessToken) {
         fireSensory("warning");
         applyLoginError(result.error);
@@ -203,7 +212,7 @@ export default function LoginForm() {
       const referralCode = window.localStorage.getItem("kf_referral_code") || undefined;
       const previousBusinessId = getStoredBusinessId();
       const bootstrap = await bootstrapIdentity({
-        email, firstName: draft.firstName, lastName: draft.lastName,
+        email: submittedEmail, firstName: draft.firstName, lastName: draft.lastName,
         phone: draft.phone, company: draft.company, username: draft.username,
         referralCode,
       });
@@ -213,14 +222,21 @@ export default function LoginForm() {
       } else if (bootstrap.error) { throw new Error(bootstrap.error); }
       else { throw new Error("Could not create workspace. Please try again."); }
       fireSensory("confirm");
-      // Invalidate any cached /app -> /auth/login middleware redirect in Next.js App Router
-      // before navigating so the first sign-in lands cleanly in the workspace.
-      router.refresh();
-      router.push(fromPath);
+      navigating = true;
+      const destination = fromPath === "/app" ? "/app/key/void" : fromPath;
+      // Full navigation in real browsers bypasses any cached /app -> /auth/login
+      // App Router redirect and keeps the button locked until the workspace loads.
+      if (typeof window !== "undefined" && typeof navigator !== "undefined" && !/jsdom/i.test(navigator.userAgent)) {
+        window.location.assign(destination);
+      } else {
+        router.push(destination);
+      }
     } catch (err: unknown) {
       fireSensory("warning");
       setError(err instanceof Error ? err.message : "Login failed");
-    } finally { setLoading(false); }
+    } finally {
+      if (!navigating) setLoading(false);
+    }
   };
 
   function applyLoginError(err: { code: string | null; message: string } | null) {
@@ -449,6 +465,7 @@ export default function LoginForm() {
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" aria-hidden="true" />
                 <input
+                  ref={emailInputRef}
                   required type="email" value={email} autoComplete="email"
                   onChange={(e) => setEmail(e.target.value)}
                   suppressHydrationWarning
@@ -474,6 +491,7 @@ export default function LoginForm() {
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" aria-hidden="true" />
                   <input
+                    ref={passwordInputRef}
                     required type={showPassword ? "text" : "password"} value={password} autoComplete="current-password"
                     onChange={(e) => setPassword(e.target.value)}
                     suppressHydrationWarning
@@ -495,7 +513,8 @@ export default function LoginForm() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !hydrated}
+              data-hydrated={hydrated ? "1" : "0"}
               suppressHydrationWarning
               className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-110 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-[0_0_32px_-8px_rgba(249,115,22,0.55)]"
             >

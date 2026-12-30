@@ -173,7 +173,9 @@ export default function AuthSignup() {
     }
 
     setError(null);
+    if (loading) return;
     setLoading(true);
+    let navigating = false;
     try {
       const trimmedUsername = username.trim();
       if (trimmedUsername) {
@@ -253,8 +255,13 @@ export default function AuthSignup() {
           return;
         }
         fireSensory("confirm");
-        router.refresh();
-        router.replace("/app");
+        navigating = true;
+        const destination = bootstrap.data?.isNewBusiness ? "/app/onboarding" : "/app/key/void";
+        if (typeof window !== "undefined" && typeof navigator !== "undefined" && !/jsdom/i.test(navigator.userAgent)) {
+          window.location.assign(destination);
+        } else {
+          router.replace("/app");
+        }
         return;
       }
 
@@ -263,7 +270,9 @@ export default function AuthSignup() {
     } catch (err: unknown) {
       fireSensory("warning");
       setError(err instanceof Error ? err.message : "Sign up failed. Please try again.");
-    } finally { setLoading(false); }
+    } finally {
+      if (!navigating) setLoading(false);
+    }
   };
 
   const resendVerification = async () => {

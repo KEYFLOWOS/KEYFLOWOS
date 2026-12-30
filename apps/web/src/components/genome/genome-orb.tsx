@@ -168,7 +168,7 @@ export function GenomeOrb({ genome, compact, onBuildClick, className, ...props }
                     section.integrity >= 80
                       ? "text-mint"
                       : section.integrity >= 50
-                        ? "text-gold-foreground"
+                        ? "text-amber-600 dark:text-amber-300"
                         : "text-rose",
                   )}
                 >

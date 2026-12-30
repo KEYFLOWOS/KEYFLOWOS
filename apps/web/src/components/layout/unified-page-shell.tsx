@@ -68,7 +68,7 @@ export function UnifiedPageShell({
 
         {tabs && tabs.length > 0 && (
           <div className="mt-4 mb-6">
-            <div className="flex gap-1 p-1 rounded-xl bg-muted/30 border border-border/40 overflow-x-auto scrollbar-none">
+            <div className="flex gap-1 p-1 rounded-2xl bg-muted/30 dark:bg-[#07090f]/90 border border-border/40 dark:border-white/[0.08] overflow-x-auto scrollbar-none">
               {tabs.map((tab) => {
                 const isActive = pathname === tab.href || pathname.startsWith(tab.href + "/");
                 const TabIcon = tab.icon;
@@ -77,16 +77,16 @@ export function UnifiedPageShell({
                     key={tab.href}
                     href={tab.href}
                     className={cn(
-                      "relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 shrink-0",
+                      "relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium transition-all duration-200 shrink-0",
                       isActive
                         ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground/80"
+                        : "text-muted-foreground hover:text-foreground/85"
                     )}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="unified-shell-tab-bg"
-                        className="absolute inset-0 rounded-lg bg-background border border-border/60 shadow-sm"
+                        className="absolute inset-0 rounded-xl bg-background dark:bg-white/[0.08] border border-border/60 dark:border-white/[0.12] shadow-sm"
                         transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
                       />
                     )}

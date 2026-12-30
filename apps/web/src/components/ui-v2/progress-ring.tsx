@@ -72,7 +72,7 @@ export function ProgressRing({
         })}
         {children && (
           <foreignObject x="0" y="0" width={size} height={size}>
-            <div className="flex h-full w-full items-center justify-center">{children}</div>
+            <div className="flex h-full w-full items-center justify-center rotate-90">{children}</div>
           </foreignObject>
         )}
       </svg>

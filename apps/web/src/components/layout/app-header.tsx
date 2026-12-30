@@ -197,8 +197,8 @@ export function AppHeader({
           <span className="hidden sm:block text-sm font-bold tracking-[0.12em] truncate">KEYFLOWOS</span>
         </div>
 
-        {/* KEY Dynamic Command Pill (Ask KEY — opens chat drawer, ⌘J) */}
-        {showKeyDoor && (
+        {/* KEY Dynamic Command Pill (Ask KEY — opens chat drawer, ⌘J; hidden when already inside KEY Void center) */}
+        {showKeyDoor && !isOnVoid && (
           <motion.button
             type="button"
             aria-label="Ask KEY"
@@ -227,11 +227,11 @@ export function AppHeader({
           </motion.button>
         )}
 
-        {/* 1-Tap Return to KEY Center (shown whenever away from KEY center; never overflows 360px phones) */}
+        {/* 1-Tap Return to KEY Center (shown on sm+ whenever away from KEY center so 390px mobile headers stay uncluttered) */}
         {showKeyDoor && !isOnVoid && (
           <Link
             href="/app/key/void"
-            className="inline-flex items-center gap-1 rounded-full border border-teal-400/35 bg-teal-500/12 px-2 sm:px-3 py-1.5 min-h-[34px] text-[11px] sm:text-xs font-semibold text-teal-700 dark:text-teal-200 hover:border-orange-400/45 hover:bg-orange-500/12 transition-all shrink-0 whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-teal-400/35 bg-teal-500/12 px-3 py-1.5 min-h-[34px] text-xs font-semibold text-teal-700 dark:text-teal-200 hover:border-orange-400/45 hover:bg-orange-500/12 transition-all shrink-0 whitespace-nowrap"
             title="Talk to KEY (Alt+V)"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0" aria-hidden="true" />
@@ -270,7 +270,7 @@ export function AppHeader({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setAddMenuOpen((v) => !v)}
-            className="kf-btn-glow inline-flex items-center gap-1.5 !px-2.5 !py-1.5 !text-xs !rounded-xl min-h-[44px] md:min-h-0"
+            className="kf-btn-glow inline-flex items-center justify-center gap-1.5 !px-2.5 !py-1.5 !text-xs !rounded-xl min-w-[44px] min-h-[44px] sm:min-w-0 md:min-h-0"
             title="New (⌘N)"
             aria-label="New"
             aria-haspopup="menu"

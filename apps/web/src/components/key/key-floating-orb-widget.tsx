@@ -113,10 +113,12 @@ export function KeyFloatingOrbWidget() {
     const saved = loadSavedPos();
     if (saved) return saved;
     if (typeof window !== "undefined") {
-      const init = clampToViewport(window.innerWidth - ORB_SIZE - 18, 92);
+      // Dock bottom-right by default so it NEVER covers top-right primary page CTAs (Refresh, + New Invoice, + New Booking, Share)
+      const defaultY = Math.max(92, window.innerHeight - ORB_SIZE - 24);
+      const init = clampToViewport(window.innerWidth - ORB_SIZE - 18, defaultY);
       return { x: init.x, y: init.y, pinned: false };
     }
-    return { x: 24, y: 92, pinned: false };
+    return { x: 24, y: 640, pinned: false };
   });
 
   const [open, setOpen] = useState(false);

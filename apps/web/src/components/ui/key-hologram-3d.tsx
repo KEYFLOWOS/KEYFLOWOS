@@ -63,6 +63,8 @@ export interface KeyHologram3DProps {
   voiceLevel?: number;
   /** Live KEY TTS / audio output amplitude (0..1) for speaking resonance. */
   outputLevel?: number;
+  /** Optional 60fps mutable telemetry ref (zero React re-renders) for real-time FFT audio reactivity. */
+  audioTelemetryRef?: { readonly current: { inputLevel: number; outputLevel: number } };
   /** Smoothly expands the Seed of Life dome, orbitals, sentinels & 5D penteract into Exploded View. */
   exploded?: boolean;
   /** Optional explicit config override (defaults to live stored KeyAvatarConfig layer). */
@@ -1927,6 +1929,7 @@ export function KeySpiritCoreGroup({
   mood,
   voiceLevel,
   outputLevel,
+  audioTelemetryRef,
   exploded,
   config,
   syncCamera = true,
@@ -1939,6 +1942,7 @@ export function KeySpiritCoreGroup({
   mood: LatticeMood;
   voiceLevel: number;
   outputLevel: number;
+  audioTelemetryRef?: { readonly current: { inputLevel: number; outputLevel: number } };
   exploded: boolean;
   config: KeyAvatarConfig;
   syncCamera?: boolean;
@@ -2013,9 +2017,11 @@ export function KeySpiritCoreGroup({
       pulseRef.current *= Math.pow(0.08, dt);
     }
 
-    const audioEnergy = Math.max(voiceLevel, outputLevel);
+    const liveIn = audioTelemetryRef?.current?.inputLevel ?? 0;
+    const liveOut = audioTelemetryRef?.current?.outputLevel ?? 0;
+    const audioEnergy = Math.max(voiceLevel, outputLevel, liveIn, liveOut);
     audioEnergyRef.current = audioEnergy;
-    const dynamicScale = 1 + audioEnergy * 0.08 + pulseRef.current * 0.07;
+    const dynamicScale = 1 + audioEnergy * 0.1 + pulseRef.current * 0.07;
 
     if (hoverRootRef.current) {
       const amp = config.stage.hoverAmplitude;
@@ -2316,6 +2322,7 @@ export function KeyHologram3D({
   enableZoom = true,
   voiceLevel = 0,
   outputLevel = 0,
+  audioTelemetryRef,
   exploded = false,
   config: configOverride,
   preset,
@@ -2370,6 +2377,7 @@ export function KeyHologram3D({
           mood={mood}
           voiceLevel={voiceLevel}
           outputLevel={outputLevel}
+          audioTelemetryRef={audioTelemetryRef}
           exploded={exploded}
           config={activeConfig}
           selectedSlot={selectedSlot}

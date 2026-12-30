@@ -43,6 +43,17 @@ export interface PersistedTurn {
       secondaryLabel?: string;
     }>;
   };
+  cashflowMicroApp?: {
+    paidTotal: number;
+    unpaidTotal: number;
+    expenses30d: number;
+    unpaidCount: number;
+    currency: string;
+  };
+  contactDeckMicroApp?: {
+    totalCount: number;
+    contacts: Array<{ id: string; name: string; subtitle: string; phone?: string }>;
+  };
   timestamp: number;
 }
 
@@ -124,6 +135,117 @@ export function appendActionRecord(
 }
 
 const JOURNAL_ROOT_STORAGE_KEY = "kf_void_journal_v2";
+const POSTGRES_MEMORY_CATEGORY = "patterns" as const;
+const POSTGRES_JOURNAL_KEY = "key_void_journal_snapshot_v2";
+
+/**
+ * Conflict-free deterministic merge of two device journals (e.g., phone + laptop).
+ * Preserves all unique threads (keeping the richer/newer version when ids match)
+ * and unions executed Postgres actions without duplicates.
+ */
+export function mergeJournalStates(
+  local: KeyJournalState,
+  remote: KeyJournalState,
+): KeyJournalState {
+  const byThreadId = new Map<string, PersistedThread>();
+
+  for (const t of [...remote.threads, ...local.threads]) {
+    if (!t || typeof t.id !== "string" || !Array.isArray(t.turns) || t.turns.length === 0) continue;
+    const existing = byThreadId.get(t.id);
+    if (!existing) {
+      byThreadId.set(t.id, t);
+      continue;
+    }
+    // Prefer the thread copy with more turns, or newer updatedAt on tie
+    const takeIncoming =
+      t.turns.length > existing.turns.length ||
+      (t.turns.length === existing.turns.length && (t.updatedAt ?? 0) >= (existing.updatedAt ?? 0));
+    if (takeIncoming) {
+      byThreadId.set(t.id, t);
+    }
+  }
+
+  const mergedThreads = Array.from(byThreadId.values())
+    .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
+    .slice(0, MAX_THREADS);
+
+  const byActionId = new Map<string, LoggedActionRecord>();
+  for (const act of [...remote.actions, ...local.actions]) {
+    if (!act || typeof act.id !== "string") continue;
+    if (!byActionId.has(act.id)) byActionId.set(act.id, act);
+  }
+  const mergedActions = Array.from(byActionId.values())
+    .sort((a, b) => (b.at ?? 0) - (a.at ?? 0))
+    .slice(0, MAX_ACTIONS);
+
+  const activeThreadId =
+    mergedThreads.some((t) => t.id === local.activeThreadId)
+      ? local.activeThreadId
+      : mergedThreads[0]?.id ?? local.activeThreadId;
+
+  return {
+    activeThreadId,
+    threads: mergedThreads.length > 0 ? mergedThreads : local.threads,
+    actions: mergedActions,
+  };
+}
+
+/**
+ * Compact wire-safe snapshot for Tier-3 Postgres sync (bounded size so AiMemory
+ * rows stay lightweight and fast across phone & laptop).
+ */
+export function serializeJournalForPostgres(state: KeyJournalState): string {
+  const compact: KeyJournalState = {
+    activeThreadId: state.activeThreadId,
+    threads: state.threads.slice(0, 10).map((t) => ({
+      ...t,
+      turns: t.turns.slice(-30),
+    })),
+    actions: state.actions.slice(0, 40),
+  };
+  return JSON.stringify(compact);
+}
+
+export async function syncJournalFromPostgres(
+  businessId: string | null | undefined,
+): Promise<KeyJournalState | null> {
+  if (!businessId) return null;
+  try {
+    const { fetchAiMemory } = await import("@/lib/client/ai-memory-strategy-reports");
+    const res = await fetchAiMemory(businessId, POSTGRES_MEMORY_CATEGORY);
+    const memories = res.data?.memories ?? [];
+    const hit = memories.find((m) => m.key === POSTGRES_JOURNAL_KEY);
+    if (!hit?.value) return null;
+    const parsed = JSON.parse(hit.value) as Partial<KeyJournalState>;
+    if (!Array.isArray(parsed.threads) || parsed.threads.length === 0) return null;
+    return {
+      activeThreadId: typeof parsed.activeThreadId === "string" ? parsed.activeThreadId : parsed.threads[0].id,
+      threads: parsed.threads.slice(0, MAX_THREADS),
+      actions: Array.isArray(parsed.actions) ? parsed.actions.slice(0, MAX_ACTIONS) : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function syncJournalToPostgres(
+  businessId: string | null | undefined,
+  state: KeyJournalState,
+): Promise<boolean> {
+  if (!businessId) return false;
+  try {
+    const { upsertAiMemory } = await import("@/lib/client/ai-memory-strategy-reports");
+    const res = await upsertAiMemory(businessId, {
+      category: POSTGRES_MEMORY_CATEGORY,
+      key: POSTGRES_JOURNAL_KEY,
+      value: serializeJournalForPostgres(state),
+      confidence: 1,
+    });
+    return !res.error;
+  } catch {
+    return false;
+  }
+}
 
 function readJournalBuckets(): Record<string, Partial<KeyJournalState>> {
   if (typeof window === "undefined") return {};
