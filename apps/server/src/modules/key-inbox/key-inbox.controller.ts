@@ -23,7 +23,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { BUSINESS_EVENT_PORT, type BusinessEventPort } from '../../core/ports/platform-ports';
-import { readersModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
+import { readersModuleSight } from '../../core/authority/reader-module-sight';
 import { KeyInboxService } from './key-inbox.service';
 import { KeyInboxActionExecutorService } from './key-inbox-action-executor.service';
 import { KeyInboxIntelligenceService } from './key-inbox-intelligence.service';

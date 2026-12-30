@@ -156,9 +156,11 @@ export class IngestionOrchestrator {
     }
   }
 
-  async execute(itemId: string, userId: string) {
+  async execute(itemId: string, userId: string, expectedBusinessId?: string) {
     const item = await this.prisma.client.ingestionItem.findUnique({ where: { id: itemId } });
-    if (!item) throw new NotFoundException('Ingestion item not found');
+    if (!item || (expectedBusinessId && item.businessId !== expectedBusinessId)) {
+      throw new NotFoundException('Ingestion item not found');
+    }
     if (item.status === 'approved' || item.status === 'auto_executed') return item;
     if (item.status !== 'reviewing' && item.status !== 'error') {
       throw new BadRequestException(`Cannot execute item with status ${item.status}`);
@@ -214,9 +216,11 @@ export class IngestionOrchestrator {
     }
   }
 
-  async reject(itemId: string, _userId: string, reason?: string) {
+  async reject(itemId: string, _userId: string, reason?: string, expectedBusinessId?: string) {
     const item = await this.prisma.client.ingestionItem.findUnique({ where: { id: itemId } });
-    if (!item) throw new NotFoundException('Ingestion item not found');
+    if (!item || (expectedBusinessId && item.businessId !== expectedBusinessId)) {
+      throw new NotFoundException('Ingestion item not found');
+    }
     if (item.status !== 'reviewing' && item.status !== 'error' && item.status !== 'pending') {
       throw new BadRequestException(`Cannot reject item with status ${item.status}`);
     }
@@ -234,9 +238,11 @@ export class IngestionOrchestrator {
     );
   }
 
-  async correct(itemId: string, correctedActions: Record<string, unknown>[], note?: string) {
+  async correct(itemId: string, correctedActions: Record<string, unknown>[], note?: string, expectedBusinessId?: string) {
     const item = await this.prisma.client.ingestionItem.findUnique({ where: { id: itemId } });
-    if (!item) throw new NotFoundException('Ingestion item not found');
+    if (!item || (expectedBusinessId && item.businessId !== expectedBusinessId)) {
+      throw new NotFoundException('Ingestion item not found');
+    }
     if (item.status !== 'reviewing' && item.status !== 'error') {
       throw new BadRequestException(`Cannot correct item with status ${item.status}`);
     }

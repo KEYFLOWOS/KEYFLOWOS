@@ -103,7 +103,8 @@ export class OsService {
       select: { id: true, name: true, currency: true },
     });
 
-    const currency = business?.currency ?? 'TTD';
+    // D-388: global reusable platform default currency when unset.
+    const currency = business?.currency ?? 'USD';
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -194,7 +195,7 @@ export class OsService {
     let taxReserved = 0;
     if (taxPayableAccount) {
       const agg = await this.prisma.client.ledgerEntry.aggregate({
-        where: { accountId: taxPayableAccount.id },
+        where: { businessId, accountId: taxPayableAccount.id },
         _sum: { debit: true, credit: true },
       });
       taxReserved = Number(agg._sum.credit ?? 0) - Number(agg._sum.debit ?? 0);
@@ -210,12 +211,17 @@ export class OsService {
     });
     const pipelineValue = Number(pipelineValueAgg._sum.value ?? 0);
 
-    const moneyHealth = this.computeHealthScore(cashBalance, overdueInvoices, billsDue);
-    const timeHealth = this.computeHealthScore(100 - overdueTasks * 10, pendingBookings * 5, 0);
+    const moneyBase = cashBalance > 0 ? 75 : 35;
+    const overdueRatio = overdueInvoices > 0 ? Math.min(35, Math.round((overdueInvoices / Math.max(1, cashBalance + overdueInvoices)) * 35)) : 0;
+    const billsShortfallPenalty = billsDue > cashBalance ? 25 : billsDue > 0 ? 5 : 0;
+    const moneyBonus = cashBalance > billsDue && overdueInvoices === 0 ? 15 : 0;
+
+    const moneyHealth = this.computeHealthScore(moneyBase, -(overdueRatio + billsShortfallPenalty), moneyBonus);
+    const timeHealth = this.computeHealthScore(100, -(overdueTasks * 10 + pendingBookings * 3), confirmedToday > 0 ? 5 : 0);
     const peopleHealth = this.computeHealthScore(totalContacts > 0 ? 70 : 40, staleLeads * -5, highValueCustomers * 5);
-    const salesHealth = this.computeHealthScore(openDeals > 0 ? 60 : 30, pendingQuotes * 5, 0);
+    const salesHealth = this.computeHealthScore(openDeals > 0 ? 60 : 30, 0, pendingQuotes * 5);
     const opsHealth = this.computeHealthScore(activeProjects > 0 ? 70 : 50, -blockedTasks * 10, 0);
-    const govHealth = this.computeHealthScore(100 - pendingApprovals * 15, 0, 0);
+    const govHealth = this.computeHealthScore(100, -(pendingApprovals * 15), 0);
 
     const overallScore = Math.round(
       (moneyHealth.score + timeHealth.score + peopleHealth.score + salesHealth.score + opsHealth.score + govHealth.score) / 6,
@@ -291,7 +297,9 @@ export class OsService {
     if (score < 40) label = 'Critical';
     else if (score < 60) label = 'At Risk';
     else if (score < 80) label = 'Fair';
-    const trend: 'up' | 'down' | 'flat' = penalty > bonus ? 'down' : bonus > penalty ? 'up' : 'flat';
+    const penaltyMagnitude = Math.abs(Math.min(0, penalty));
+    const trend: 'up' | 'down' | 'flat' =
+      penaltyMagnitude > bonus ? 'down' : bonus > penaltyMagnitude ? 'up' : 'flat';
     return { score, label, trend };
   }
 }

@@ -34,7 +34,7 @@ export interface DncGuardDbClient {
         channel?: { in: string[] };
         consentType?: { in: string[] };
       };
-      orderBy: { recordedAt: 'desc' };
+      orderBy: { createdAt: 'desc' };
       select: { status: true; channel: true; consentType: true };
     }) => Promise<{ status: string; channel?: string; consentType?: string } | null>;
   };
@@ -99,7 +99,7 @@ export async function evaluateOutboundContactEligibility(
           channel: { in: channels },
           consentType: { in: ['marketing', 'all'] },
         },
-        orderBy: { recordedAt: 'desc' },
+        orderBy: { createdAt: 'desc' },
         select: { status: true, channel: true, consentType: true },
       });
       if (latestConsent?.status === 'revoked') {

@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { COMMUNICATIONS_PORT } from '../../core/ports/platform-ports';
 import { CommunicationsController } from './communications.controller';
 import { CommunicationsService } from './communications.service';
 import { ChannelConnectionService } from './channel-connection.service';
@@ -51,6 +52,7 @@ import { WhatsAppModule } from '../whatsapp/whatsapp.module';
     MessageIntakeOrchestrator,
     MessageIntakeListener,
     CommunicationsService,
+    { provide: COMMUNICATIONS_PORT, useExisting: CommunicationsService },
   ],
   exports: [
     ChannelConnectionService,
@@ -67,6 +69,7 @@ import { WhatsAppModule } from '../whatsapp/whatsapp.module';
     OmnichannelProcessorService,
     MessageIntakeOrchestrator,
     CommunicationsService,
+    COMMUNICATIONS_PORT,
   ],
 })
 export class CommunicationsModule {}

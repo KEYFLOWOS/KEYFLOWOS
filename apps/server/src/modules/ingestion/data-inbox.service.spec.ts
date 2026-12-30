@@ -161,7 +161,7 @@ describe('DataInboxService', () => {
 
       const result = await service.approveItem('biz_1', 'item_1', 'user_1');
 
-      expect(orchestrator.execute).toHaveBeenCalledWith('item_1', 'user_1');
+      expect(orchestrator.execute).toHaveBeenCalledWith('item_1', 'user_1', 'biz_1');
       expect(result.status).toBe('approved');
     });
   });
@@ -173,7 +173,7 @@ describe('DataInboxService', () => {
 
       const result = await service.rejectItem('biz_1', 'item_1', 'spam');
 
-      expect(orchestrator.reject).toHaveBeenCalledWith('item_1', 'user', 'spam');
+      expect(orchestrator.reject).toHaveBeenCalledWith('item_1', 'user', 'spam', 'biz_1');
       expect(result.status).toBe('rejected');
     });
   });
@@ -185,7 +185,7 @@ describe('DataInboxService', () => {
 
       const result = await service.correctItem('biz_1', 'item_1', [{ type: 'updated' }], 'fix amount');
 
-      expect(orchestrator.correct).toHaveBeenCalledWith('item_1', [{ type: 'updated' }], 'fix amount');
+      expect(orchestrator.correct).toHaveBeenCalledWith('item_1', [{ type: 'updated' }], 'fix amount', 'biz_1');
       expect(result.proposedActions).toEqual([{ type: 'updated' }]);
     });
 

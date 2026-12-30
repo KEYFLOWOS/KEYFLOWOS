@@ -124,12 +124,12 @@ export class DataInboxService {
 
   async approveItem(businessId: string, itemId: string, userId: string) {
     await this.guardOwnership(businessId, itemId);
-    return this.orchestrator.execute(itemId, userId || 'user');
+    return this.orchestrator.execute(itemId, userId || 'user', businessId);
   }
 
   async rejectItem(businessId: string, itemId: string, reason?: string) {
     await this.guardOwnership(businessId, itemId);
-    return this.orchestrator.reject(itemId, 'user', reason);
+    return this.orchestrator.reject(itemId, 'user', reason, businessId);
   }
 
   async correctItem(
@@ -142,7 +142,7 @@ export class DataInboxService {
     if (!Array.isArray(correctedActions) || correctedActions.length === 0) {
       throw new BadRequestException('correctedActions must be a non-empty array');
     }
-    return this.orchestrator.correct(itemId, correctedActions as Record<string, unknown>[], note);
+    return this.orchestrator.correct(itemId, correctedActions as Record<string, unknown>[], note, businessId);
   }
 
   /**

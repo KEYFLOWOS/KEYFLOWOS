@@ -174,15 +174,36 @@ export class ForgeService {
     promotionReceipt: ForgePromotionReceipt | null;
   }> {
     const compiled = await this.compile(businessId, blueprint);
+
+    // Wave 4 (anti-spoofed gate attestation): validate gate step integrity so
+    // duplicate gate IDs, non-zero exit codes claiming passed=true, or malformed
+    // commit SHAs can never mint a promotion receipt.
+    const seenGates = new Set<string>();
+    const sanitizedGateResults: ForgeGateStepResult[] = [];
+    for (const step of gateResults) {
+      if (!step || typeof step.gateId !== 'string' || seenGates.has(step.gateId)) {
+        continue;
+      }
+      seenGates.add(step.gateId);
+      const exitCode = Number.isInteger(step.exitCode) ? step.exitCode : 1;
+      const durationMs = Number.isFinite(step.durationMs) && step.durationMs >= 0 ? step.durationMs : 0;
+      const passed = step.passed === true && exitCode === 0;
+      sanitizedGateResults.push({ ...step, passed, exitCode, durationMs });
+    }
+
     const verdict = evaluateForgeGateRun(
       compiled.blueprint,
-      gateResults,
+      sanitizedGateResults,
       negativeControlsExecuted,
     );
     const repairBudget = evaluateForgeRepairBudget(compiled.blueprint, spend);
+    const validCommitSha =
+      typeof commitSha === 'string' && /^[0-9a-f]{7,40}$/i.test(commitSha.trim())
+        ? commitSha.trim()
+        : undefined;
     const promotionReceipt =
-      verdict.admitted && commitSha
-        ? buildForgePromotionReceipt(compiled, verdict, commitSha)
+      verdict.admitted && validCommitSha && repairBudget.decision !== 'HALT_BUDGET_EXCEEDED'
+        ? buildForgePromotionReceipt(compiled, verdict, validCommitSha)
         : null;
     return { verdict, repairBudget, promotionReceipt };
   }

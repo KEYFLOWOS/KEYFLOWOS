@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { createHash, randomBytes } from 'crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 
 @Injectable()
 export class ApiKeysService {
@@ -67,6 +67,9 @@ export class ApiKeysService {
   }
 
   async validateKey(rawKey: string) {
+    if (typeof rawKey !== 'string' || !rawKey.startsWith('kf_') || rawKey.length < 16 || rawKey.length > 256) {
+      return null;
+    }
     const prefix = rawKey.slice(0, 8);
     const hashedKey = createHash('sha256').update(rawKey).digest('hex');
 
@@ -74,12 +77,25 @@ export class ApiKeysService {
       where: { prefix, hashedKey, revokedAt: null },
     });
 
-    if (!key) return null;
+    if (!key || typeof key.hashedKey !== 'string') return null;
 
-    await this.prisma.client.apiKey.update({
-      where: { id: key.id },
-      data: { lastUsedAt: new Date() },
-    });
+    // Constant-time hash verification defense-in-depth
+    const expectedBuf = Buffer.from(key.hashedKey, 'utf8');
+    const actualBuf = Buffer.from(hashedKey, 'utf8');
+    if (expectedBuf.length !== actualBuf.length || !timingSafeEqual(expectedBuf, actualBuf)) {
+      return null;
+    }
+
+    await this.prisma.client.apiKey
+      .updateMany({
+        where: { id: key.id, businessId: key.businessId, revokedAt: null },
+        data: { lastUsedAt: new Date() },
+      })
+      .catch((err: unknown) => {
+        this.logger.warn(
+          `Failed to update lastUsedAt for API key ${key.id}: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
 
     return { businessId: key.businessId, scopes: key.scopes, keyId: key.id };
   }

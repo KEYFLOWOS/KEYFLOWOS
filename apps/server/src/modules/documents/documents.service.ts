@@ -12,7 +12,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { BusinessContextService } from '../identity/business-context.service';
 import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailPort } from '../../core/ports/platform-ports';
-import { GoogleDriveService } from '../google-drive/google-drive.service';
+import { GoogleDriveService, sanitizeRichHtml } from '../google-drive/google-drive.service';
 import { getDocumentBlueprint, getCategoryDirective, getSensitivityLayers } from './document-blueprints';
 import { appLink } from '../../core/config/runtime-urls';
 
@@ -466,7 +466,9 @@ export class DocumentsService {
     const section = inst.sections.find((s) => s.sectionKey === sectionKey);
     if (!section) throw new NotFoundException('Section not found');
 
-    if (section.editableMode === 'RESTRICTED' && section.content !== body.content) {
+    const sanitizedContent = section.contentFormat === 'HTML' ? sanitizeRichHtml(body.content) : body.content;
+
+    if (section.editableMode === 'RESTRICTED' && section.content !== sanitizedContent) {
       await this.prisma.client.reviewTask.create({
         data: {
           businessId,
@@ -482,10 +484,10 @@ export class DocumentsService {
     const prevContent = section.content;
     await this.prisma.client.documentSection.update({
       where: { id: section.id },
-      data: { content: body.content, contentSource: 'USER_EDITED', lastModifiedBy: body.changedBy || 'user' },
+      data: { content: sanitizedContent, contentSource: 'USER_EDITED', lastModifiedBy: body.changedBy || 'user' },
     });
 
-    await this.logChange(businessId, instanceId, 'INLINE_EDIT', 'CHANGE', sectionKey, prevContent, body.content, body.changedBy || 'user');
+    await this.logChange(businessId, instanceId, 'INLINE_EDIT', 'CHANGE', sectionKey, prevContent, sanitizedContent, body.changedBy || 'user');
 
     return this.getInstance(businessId, instanceId);
   }
@@ -656,8 +658,13 @@ export class DocumentsService {
 
   async upsertOrgStandard(businessId: string, body: { id?: string; category: string; rule: string }) {
     if (body.id) {
+      // Wave 3C (IDOR defense): verify tenant ownership before mutating orgStandard by id.
+      const existing = await this.prisma.client.orgStandard.findFirst({
+        where: { id: body.id, businessId },
+      });
+      if (!existing) throw new NotFoundException('Organization standard not found');
       return this.prisma.client.orgStandard.update({
-        where: { id: body.id },
+        where: { id: existing.id },
         data: { category: body.category, rule: body.rule },
       });
     }
@@ -667,8 +674,13 @@ export class DocumentsService {
   }
 
   async deleteOrgStandard(businessId: string, standardId: string) {
+    // Wave 3C (IDOR defense): verify tenant ownership before deactivating orgStandard by id.
+    const existing = await this.prisma.client.orgStandard.findFirst({
+      where: { id: standardId, businessId },
+    });
+    if (!existing) throw new NotFoundException('Organization standard not found');
     return this.prisma.client.orgStandard.update({
-      where: { id: standardId },
+      where: { id: existing.id },
       data: { isActive: false },
     });
   }
@@ -890,6 +902,7 @@ export class DocumentsService {
     const inst = await this.getInstance(businessId, instanceId);
     const previousSectionCount = inst.sections.length;
     const contentFormat = body.contentFormat === 'HTML' ? 'HTML' : 'PLAIN';
+    const safeContent = contentFormat === 'HTML' ? sanitizeRichHtml(body.content) : body.content;
 
     await this.prisma.client.$transaction(async (tx) => {
       await tx.documentSection.deleteMany({ where: { instanceId: inst.id } });
@@ -898,7 +911,7 @@ export class DocumentsService {
           instanceId: inst.id,
           sectionKey: 'imported-body',
           sectionName: body.driveFileName || 'Imported Body',
-          content: body.content,
+          content: safeContent,
           contentFormat,
           contentSource: 'USER_EDITED',
           editableMode: 'GUIDED',

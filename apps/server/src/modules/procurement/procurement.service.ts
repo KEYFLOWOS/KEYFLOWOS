@@ -336,28 +336,50 @@ export class ProcurementService {
 
   async issuePO(businessId: string, id: string, userId?: string) {
     const req = await this.get(businessId, id);
+    if (req.status !== 'APPROVED') {
+      throw new ConflictException(
+        `A purchase order can only be issued once a request is APPROVED; this one is ${req.status}`,
+      );
+    }
     if (!req.supplierConnectionId) throw new NotFoundException('No vendor selected');
     const supplier = await this.prisma.client.supplierConnection.findFirst({
       where: { id: req.supplierConnectionId, businessId },
     });
     if (!supplier) throw new NotFoundException('Supplier not found');
 
-    const budgetRange = this.readBudgetRange(req.estimatedBudget);
-    const po = await this.prisma.client.purchaseOrder.create({
-      data: {
-        businessId,
-        poNumber: `PO-${Date.now()}`,
-        status: 'DRAFT',
-        supplierName: supplier.displayName,
-        supplierConnectionId: supplier.id,
-        items: (Array.isArray(req.recommendedPackages) ? req.recommendedPackages : []) as Prisma.InputJsonValue,
-        subtotal: budgetRange.max ?? budgetRange.min ?? 0,
-        total: budgetRange.max ?? budgetRange.min ?? 0,
-        currency: 'TTD',
-      },
+    const business = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { currency: true },
     });
+    const currency = (business?.currency?.trim().toUpperCase()) || 'USD';
 
-    const updated = await this.writeRequest(businessId, id, { status: 'PO_ISSUED', purchaseOrderId: po.id, poIssuedAt: new Date() });
+    const budgetRange = this.readBudgetRange(req.estimatedBudget);
+    const { updated, po } = await this.prisma.client.$transaction(async (tx) => {
+      const createdPo = await tx.purchaseOrder.create({
+        data: {
+          businessId,
+          poNumber: `PO-${Date.now()}`,
+          status: 'DRAFT',
+          supplierName: supplier.displayName,
+          supplierConnectionId: supplier.id,
+          items: (Array.isArray(req.recommendedPackages) ? req.recommendedPackages : []) as Prisma.InputJsonValue,
+          subtotal: budgetRange.max ?? budgetRange.min ?? 0,
+          total: budgetRange.max ?? budgetRange.min ?? 0,
+          currency,
+        },
+      });
+      const movedReq = await this.writeRequest(
+        businessId,
+        id,
+        { status: 'PO_ISSUED', purchaseOrderId: createdPo.id, poIssuedAt: new Date() },
+        {
+          fromStatus: 'APPROVED',
+          conflict: 'Purchase order was already issued or the request is no longer APPROVED',
+          client: tx,
+        },
+      );
+      return { updated: movedReq, po: createdPo };
+    });
 
     this.timeline.recordEvent({
       businessId,

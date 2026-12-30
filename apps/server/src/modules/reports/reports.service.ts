@@ -62,10 +62,11 @@ export class ReportsService {
     });
 
     const currency = business?.currency || 'TTD';
+    const reportCurrency = normalizeCurrency(currency) || 'TTD';
 
-    // Audit Finding 5: Use DB-level groupBy/aggregate and cursor pagination
-    // (readAllReportPages) so businesses with >1,000 invoices, expenses, or
-    // bookings in a period never silently truncate at the 1,000-row cap.
+    // Audit Finding 5 + D-13 single-currency conservation:
+    // Use DB-level groupBy/aggregate scoped strictly to reportCurrency so
+    // businesses with >1,000 rows never truncate AND multi-currency totals never mix.
     const [
       invoiceStatusGroups,
       paidInvoicesInPeriod,
@@ -79,29 +80,29 @@ export class ReportsService {
     ] = await Promise.all([
       this.prisma.client.invoice.groupBy({
         by: ['status'],
-        where: { businessId, deletedAt: null, createdAt: { gte: start, lte: end } },
+        where: { businessId, deletedAt: null, currency: reportCurrency, createdAt: { gte: start, lte: end } },
         _count: true,
         _sum: { total: true },
       }),
       this.prisma.client.invoice.aggregate({
-        where: { businessId, deletedAt: null, status: 'PAID', paidAt: { gte: start, lte: end } },
+        where: { businessId, deletedAt: null, currency: reportCurrency, status: 'PAID', paidAt: { gte: start, lte: end } },
         _sum: { total: true },
         _count: true,
       }),
       this.prisma.client.expense.aggregate({
-        where: { businessId, deletedAt: null, date: { gte: start, lte: end } },
+        where: { businessId, deletedAt: null, currency: reportCurrency, date: { gte: start, lte: end } },
         _sum: { amount: true },
         _count: true,
       }),
       this.prisma.client.expense.groupBy({
         by: ['categoryId'],
-        where: { businessId, deletedAt: null, date: { gte: start, lte: end } },
+        where: { businessId, deletedAt: null, currency: reportCurrency, date: { gte: start, lte: end } },
         _sum: { amount: true },
         _count: true,
       }),
       this.prisma.client.expense.groupBy({
         by: ['vendor'],
-        where: { businessId, deletedAt: null, date: { gte: start, lte: end } },
+        where: { businessId, deletedAt: null, currency: reportCurrency, date: { gte: start, lte: end } },
         _sum: { amount: true },
         orderBy: { _sum: { amount: 'desc' } },
         take: 10,
@@ -132,7 +133,6 @@ export class ReportsService {
     }) : [];
     const categoryMap = new Map(categories.map(c => [c.id, c.name]));
 
-    const reportCurrency = normalizeCurrency(currency) || 'TTD';
     const owedInvoices = (await readInvoiceMoney(this.prisma.client, businessId, now, { openOnly: true })).filter(
       (inv) => inv.remaining > 0 && inv.currency !== '',
     );
@@ -205,6 +205,7 @@ export class ReportsService {
       where: {
         businessId,
         deletedAt: null,
+        currency: reportCurrency,
         status: 'PAID',
         paidAt: { gte: start, lte: end },
       },

@@ -82,7 +82,7 @@ export class GoogleDriveController {
     }
 
     try {
-      await this.driveService.saveDriveCredentials(oauthState.businessId, code);
+      await this.driveService.saveDriveCredentials(oauthState.businessId, code, oauthState.codeVerifier);
       return res.redirect(`${returnPath}?drive=success`);
     } catch (err: any) {
       return res.redirect(`${returnPath}?drive=error&reason=token_exchange`);

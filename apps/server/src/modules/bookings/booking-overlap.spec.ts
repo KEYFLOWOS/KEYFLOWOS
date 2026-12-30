@@ -357,6 +357,7 @@ describe('V1-16: every booking write claims its slot under a transaction-scoped 
   }
 
   const LOCKED_WRITE = ['tx:begin', 'tx:lock', 'tx:check'];
+  const DUAL_LOCKED_WRITE = ['tx:begin', 'tx:lock', 'tx:lock', 'tx:check'];
 
   it('a public create reads, then locks the service, re-reads and inserts in one transaction', async () => {
     const h = claimHarness();
@@ -366,10 +367,16 @@ describe('V1-16: every booking write claims its slot under a transaction-scoped 
     expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:${SERVICE}`]);
   });
 
-  it('with a staff member, the staff member is the locked resource', async () => {
+  it('with a staff member, locks both staff and service calendars in deterministic sorted order to prevent split-key races', async () => {
     const h = claimHarness();
     await h.service.publicCreateBooking({ businessId: BIZ, serviceId: SERVICE, staffId: 'staff_1', startTime: START, contact: { email: 'a@example.com' } });
-    expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:staff_1`]);
+    expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:staff_1`, `booking-slot:${BIZ}:${SERVICE}`].sort());
+  });
+
+  it('locks staff and service in deterministic lexicographical order even when staffId sorts after serviceId (deadlock-free)', async () => {
+    const h = claimHarness();
+    await h.service.publicCreateBooking({ businessId: BIZ, serviceId: SERVICE, staffId: 'z_staff_9', startTime: START, contact: { email: 'a@example.com' } });
+    expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:${SERVICE}`, `booking-slot:${BIZ}:z_staff_9`]);
   });
 
   it('an in-app create writes through the same claim', async () => {
@@ -378,8 +385,8 @@ describe('V1-16: every booking write claims its slot under a transaction-scoped 
       businessId: BIZ, contactId: 'contact_1', serviceId: SERVICE, staffId: 'staff_1',
       startTime: START, endTime: new Date(START.getTime() + 3600_000),
     });
-    expect(h.calls).toEqual(['check', ...LOCKED_WRITE, 'tx:create', 'tx:commit']);
-    expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:staff_1`]);
+    expect(h.calls).toEqual(['check', ...DUAL_LOCKED_WRITE, 'tx:create', 'tx:commit']);
+    expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:staff_1`, `booking-slot:${BIZ}:${SERVICE}`].sort());
   });
 
   it('a reschedule moves the booking through the same claim', async () => {
@@ -431,11 +438,11 @@ describe('V1-16: every booking write claims its slot under a transaction-scoped 
       });
     });
 
-    it('NO_SHOW -> PENDING with a staff member locks that staff member', async () => {
+    it('NO_SHOW -> PENDING with a staff member locks both staff and service calendars in sorted order', async () => {
       const h = claimHarness({ status: 'NO_SHOW', staffId: 'staff_1' });
       await h.service.updateBookingStatus(BIZ, 'bk_existing', 'PENDING');
-      expect(h.calls).toEqual(CLAIMED_UPDATE);
-      expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:staff_1`]);
+      expect(h.calls).toEqual([...DUAL_LOCKED_WRITE, 'tx:update', 'tx:commit']);
+      expect(h.lockKeys).toEqual([`booking-slot:${BIZ}:staff_1`, `booking-slot:${BIZ}:${SERVICE}`].sort());
     });
 
     it('a slot booked since the cancellation refuses it with the overlap message, writes nothing and announces nothing', async () => {

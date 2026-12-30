@@ -2,7 +2,7 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 import { Injectable, BadRequestException, Logger, Inject, Optional } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { createHmac, randomBytes } from 'crypto';
+import { createHash, createHmac, randomBytes } from 'crypto';
 import sanitizeHtml from 'sanitize-html';
 import { GoogleDriveConnector } from '../../core/connectors/implementations/google-drive.connector';
 import { providerFailure, readProviderFailureBody } from '../../core/connectors/provider-failure';
@@ -40,6 +40,10 @@ export const RICH_HTML_SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowProtocolRelative: false,
 };
 
+export function sanitizeRichHtml(html: string): string {
+  return sanitizeHtml(html, RICH_HTML_SANITIZE_OPTIONS);
+}
+
 /**
  * W8-GOOGLE-CONSENT-OWNER review repair (owner ruling D-99; SEC-W8GCO-1): the
  * flow tag a state minted by getAuthUrl carries. GOOGLE_STATE_SECRET also signs
@@ -55,6 +59,7 @@ interface OAuthState {
   nonce: string;
   exp: number;
   flow: typeof DRIVE_FLOW;
+  codeVerifier?: string;
 }
 
 export interface DriveFile {
@@ -103,6 +108,9 @@ export class GoogleDriveService {
    * Gmail (R0-07) and Google Suite (SEC-CMF5-R1) stores are.
    */
   private readonly acceptedStateNonces = new Map<string, number>();
+
+  /** Wave 3C (RFC 7636 PKCE): per-nonce S256 code_verifier bound to getAuthUrl(). */
+  private readonly pkceVerifiers = new Map<string, { verifier: string; exp: number }>();
 
   private getRedirectUri(): string {
     const explicit = process.env.DRIVE_REDIRECT_URI || process.env.GOOGLE_REDIRECT_URI;
@@ -216,6 +224,15 @@ export class GoogleDriveService {
       }
       this.acceptedStateNonces.set(state.nonce, state.exp);
 
+      for (const [k, entry] of this.pkceVerifiers) {
+        if (entry.exp < now) this.pkceVerifiers.delete(k);
+      }
+      const pkce = this.pkceVerifiers.get(state.nonce);
+      if (pkce) {
+        this.pkceVerifiers.delete(state.nonce);
+        (state as OAuthState).codeVerifier = pkce.verifier;
+      }
+
       return state as OAuthState;
     } catch (__nfErr) { __kfNfLogger.warn(`[google-drive.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       this.logger.warn('Failed to verify Drive OAuth state');
@@ -228,14 +245,23 @@ export class GoogleDriveService {
       throw new BadRequestException('Google OAuth not configured');
     }
 
+    const exp = Date.now() + 10 * 60 * 1000;
     const state: OAuthState = {
       businessId,
       // SEC-W8GCO-1: the nonce is the single-use key verifyState records, so it
       // comes from a cryptographic source (Math.random() is predictable in V8).
       nonce: randomBytes(16).toString('hex'),
-      exp: Date.now() + 10 * 60 * 1000,
+      exp,
       flow: DRIVE_FLOW,
     };
+
+    const codeVerifier = randomBytes(32).toString('base64url');
+    const codeChallenge = createHash('sha256').update(codeVerifier).digest('base64url');
+    const now = Date.now();
+    for (const [k, entry] of this.pkceVerifiers) {
+      if (entry.exp < now) this.pkceVerifiers.delete(k);
+    }
+    this.pkceVerifiers.set(state.nonce, { verifier: codeVerifier, exp });
 
     const signedState = this.signState(state);
 
@@ -253,28 +279,36 @@ export class GoogleDriveService {
       access_type: 'offline',
       prompt: 'consent',
       state: signedState,
+      code_challenge: codeChallenge,
+      code_challenge_method: 'S256',
     });
 
     return `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
   }
 
-  async saveDriveCredentials(businessId: string, code: string): Promise<void> {
+  async saveDriveCredentials(businessId: string, code: string, codeVerifier?: string): Promise<void> {
     const redirectUri = this.getRedirectUri();
 
     if (!this.clientId || !this.clientSecret) {
       throw new BadRequestException('Google OAuth not configured');
     }
 
+    const tokenParams: Record<string, string> = {
+      client_id: this.clientId,
+      client_secret: this.clientSecret,
+      redirect_uri: redirectUri,
+      grant_type: 'authorization_code',
+      code,
+    };
+    if (codeVerifier) {
+      tokenParams.code_verifier = codeVerifier;
+    }
+
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: this.clientId,
-        client_secret: this.clientSecret,
-        redirect_uri: redirectUri,
-        grant_type: 'authorization_code',
-        code,
-      }),
+      body: new URLSearchParams(tokenParams),
+      signal: AbortSignal.timeout(15_000),
     });
 
     if (!tokenRes.ok) {
@@ -290,6 +324,7 @@ export class GoogleDriveService {
 
     const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
       headers: { Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(15_000),
     });
     const userInfo = userInfoRes.ok ? await userInfoRes.json() : {};
 

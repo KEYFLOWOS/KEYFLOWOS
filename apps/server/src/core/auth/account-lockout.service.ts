@@ -14,7 +14,10 @@
  * Zero third-party dependencies. Bounded memory footprint (LRU eviction).
  */
 
+import { createHash } from 'node:crypto';
 import { Inject, Injectable, Optional } from '@nestjs/common';
+import type { Redis } from 'ioredis';
+import { REDIS_CLIENT } from '../redis/redis.constants';
 
 export const ACCOUNT_LOCKOUT_POLICY = 'ACCOUNT_LOCKOUT_POLICY';
 
@@ -75,8 +78,59 @@ export class AccountLockoutService {
     @Optional()
     @Inject(ACCOUNT_LOCKOUT_POLICY)
     policyOverrides?: Partial<LockoutPolicy>,
+    @Optional()
+    @Inject(REDIS_CLIENT)
+    private readonly redis?: Redis,
   ) {
     this.policy = { ...DEFAULT_LOCKOUT_POLICY, ...policyOverrides };
+  }
+
+  private redisKey(normalizedKey: string): string {
+    const hash = createHash('sha256').update(normalizedKey).digest('hex').slice(0, 32);
+    return `auth:lockout:${hash}`;
+  }
+
+  private async readRedisRecord(
+    normalizedKey: string,
+  ): Promise<{ ok: true; record: LockoutRecord | null } | { ok: false }> {
+    if (!this.redis || typeof this.redis.get !== 'function') return { ok: false };
+    try {
+      const raw = await this.redis.get(this.redisKey(normalizedKey));
+      if (!raw) return { ok: true, record: null };
+      const parsed = JSON.parse(raw) as Partial<LockoutRecord>;
+      if (typeof parsed.failures !== 'number' || typeof parsed.lastFailureAtMs !== 'number') {
+        return { ok: true, record: null };
+      }
+      return {
+        ok: true,
+        record: {
+          failures: parsed.failures,
+          lockedUntilMs: typeof parsed.lockedUntilMs === 'number' ? parsed.lockedUntilMs : null,
+          lastFailureAtMs: parsed.lastFailureAtMs,
+        },
+      };
+    } catch {
+      return { ok: false };
+    }
+  }
+
+  private async writeRedisRecord(normalizedKey: string, rec: LockoutRecord): Promise<void> {
+    if (!this.redis || typeof this.redis.set !== 'function') return;
+    const ttlSeconds = Math.max(60, Math.ceil(this.policy.decayWindowMs / 1000));
+    try {
+      await this.redis.set(this.redisKey(normalizedKey), JSON.stringify(rec), 'EX', ttlSeconds);
+    } catch {
+      // Non-fatal: local map still tracks failures on this instance
+    }
+  }
+
+  private async deleteRedisRecord(normalizedKey: string): Promise<void> {
+    if (!this.redis || typeof this.redis.del !== 'function') return;
+    try {
+      await this.redis.del(this.redisKey(normalizedKey));
+    } catch {
+      // Non-fatal
+    }
   }
 
   private evictIfNeeded(): void {
@@ -169,6 +223,56 @@ export class AccountLockoutService {
   recordSuccess(accountId: string): void {
     const key = normalizeAccountKey(accountId);
     this.records.delete(key);
+  }
+
+  /**
+   * Distributed multi-pod lockout status check (Redis-backed when configured,
+   * seamlessly falling back to the local LRU map).
+   */
+  async checkStatusAsync(accountId: string, nowMs = Date.now()): Promise<LockoutStatus> {
+    const key = normalizeAccountKey(accountId);
+    const remote = await this.readRedisRecord(key);
+    if (remote.ok) {
+      if (remote.record) {
+        this.records.set(key, remote.record);
+      } else {
+        // Redis authoritatively reports no lockout record (e.g. cleared after login on another pod)
+        this.records.delete(key);
+      }
+    }
+    return this.checkStatus(accountId, nowMs);
+  }
+
+  /**
+   * Distributed multi-pod failure recorder (hydrates prior count from Redis,
+   * applies progressive lockout, and writes back with decay TTL).
+   */
+  async recordFailureAsync(accountId: string, nowMs = Date.now()): Promise<LockoutStatus> {
+    const key = normalizeAccountKey(accountId);
+    const remote = await this.readRedisRecord(key);
+    const local = this.records.get(key);
+    if (remote.ok) {
+      if (remote.record && (!local || remote.record.failures > local.failures)) {
+        this.records.set(key, remote.record);
+      } else if (!remote.record && local) {
+        this.records.delete(key);
+      }
+    }
+    const status = this.recordFailure(accountId, nowMs);
+    const latest = this.records.get(key);
+    if (latest) {
+      await this.writeRedisRecord(key, latest);
+    }
+    return status;
+  }
+
+  /**
+   * Clears lockout state across both local memory and Redis on verified login.
+   */
+  async recordSuccessAsync(accountId: string): Promise<void> {
+    const key = normalizeAccountKey(accountId);
+    this.recordSuccess(accountId);
+    await this.deleteRedisRecord(key);
   }
 
   trackedCount(): number {

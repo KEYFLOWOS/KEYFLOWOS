@@ -42,6 +42,7 @@ export class SlackService {
       const response = await fetch(parsed.toString(), {
         method: 'POST',
         redirect: 'error',
+        signal: AbortSignal.timeout(10_000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         dispatcher,
@@ -66,6 +67,22 @@ export class SlackService {
     }
   }
 
+  private escapeSlackMrkdwn(value: string): string {
+    return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  private sanitizeHttpsUrl(rawUrl: string): string | null {
+    try {
+      const parsed = new URL(rawUrl.trim());
+      if (parsed.protocol !== 'https:') return null;
+      const href = parsed.toString();
+      if (/[<>|\r\n]/.test(href)) return null;
+      return href;
+    } catch {
+      return null;
+    }
+  }
+
   formatEscalationMessage(params: {
     businessName: string;
     type: string;
@@ -76,6 +93,14 @@ export class SlackService {
     message?: string;
     recentFailures?: number;
   }): SlackMessagePayload {
+    const safeBusinessName = this.escapeSlackMrkdwn(params.businessName);
+    const appBase = (
+      process.env.FRONTEND_URL ||
+      process.env.NEXT_PUBLIC_APP_URL ||
+      'https://app.keyflowos.com'
+    ).replace(/\/+$/, '');
+    const operationsUrl = this.sanitizeHttpsUrl(`${appBase}/app/operations`) ?? 'https://app.keyflowos.com/app/operations';
+
     const blocks: SlackMessageBlock[] = [
       {
         type: 'header',
@@ -84,7 +109,7 @@ export class SlackService {
       { type: 'divider' },
       {
         type: 'section',
-        text: { type: 'mrkdwn', text: `*Business:* ${params.businessName}` },
+        text: { type: 'mrkdwn', text: `*Business:* ${safeBusinessName}` },
       },
     ];
 
@@ -92,8 +117,8 @@ export class SlackService {
       blocks.push({
         type: 'section',
         fields: [
-          { type: 'mrkdwn', text: `*Plan:*\n${params.planId}` },
-          { type: 'mrkdwn', text: `*Step:*\n${params.stepId ?? 'N/A'}` },
+          { type: 'mrkdwn', text: `*Plan:*\n${this.escapeSlackMrkdwn(params.planId)}` },
+          { type: 'mrkdwn', text: `*Step:*\n${this.escapeSlackMrkdwn(params.stepId ?? 'N/A')}` },
         ],
       });
     }
@@ -101,21 +126,21 @@ export class SlackService {
     if (params.toolName) {
       blocks.push({
         type: 'section',
-        text: { type: 'mrkdwn', text: `*Tool:* \`${params.toolName}\`` },
+        text: { type: 'mrkdwn', text: `*Tool:* \`${this.escapeSlackMrkdwn(params.toolName)}\`` },
       });
     }
 
     if (params.error) {
       blocks.push({
         type: 'section',
-        text: { type: 'mrkdwn', text: `*Error:*\n\`\`\`${params.error.slice(0, 500)}\`\`\`` },
+        text: { type: 'mrkdwn', text: `*Error:*\n\`\`\`${this.escapeSlackMrkdwn(params.error.slice(0, 500))}\`\`\`` },
       });
     }
 
     if (params.message) {
       blocks.push({
         type: 'section',
-        text: { type: 'mrkdwn', text: `*Message:*\n${params.message}` },
+        text: { type: 'mrkdwn', text: `*Message:*\n${this.escapeSlackMrkdwn(params.message)}` },
       });
     }
 
@@ -128,7 +153,7 @@ export class SlackService {
 
     blocks.push({
       type: 'section',
-      text: { type: 'mrkdwn', text: `<https://keyflow.os/app/operations|View Operations Feed>` },
+      text: { type: 'mrkdwn', text: `<${operationsUrl}|View Operations Feed>` },
     });
 
     return {
@@ -151,18 +176,19 @@ export class SlackService {
     const blocks: SlackMessageBlock[] = [
       {
         type: 'section',
-        text: { type: 'mrkdwn', text: `${emoji[params.priority]} *${params.title}*` },
+        text: { type: 'mrkdwn', text: `${emoji[params.priority]} *${this.escapeSlackMrkdwn(params.title)}*` },
       },
       {
         type: 'section',
-        text: { type: 'mrkdwn', text: params.description },
+        text: { type: 'mrkdwn', text: this.escapeSlackMrkdwn(params.description) },
       },
     ];
 
-    if (params.actionUrl) {
+    const safeActionUrl = params.actionUrl ? this.sanitizeHttpsUrl(params.actionUrl) : null;
+    if (safeActionUrl) {
       blocks.push({
         type: 'section',
-        text: { type: 'mrkdwn', text: `<${params.actionUrl}|Take Action>` },
+        text: { type: 'mrkdwn', text: `<${safeActionUrl}|Take Action>` },
       });
     }
 

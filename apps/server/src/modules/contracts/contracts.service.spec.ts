@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { vi } from 'vitest';
 import { ContractsService } from './contracts.service';
-import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
+import { DOCUMENT_INTELLIGENCE_PORT } from '../../core/ports/document-intelligence.port';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 const createMockPrisma = () => {
@@ -128,7 +128,7 @@ describe('ContractsService', () => {
       providers: [
         ContractsService,
         { provide: PrismaService, useValue: { client: prisma } },
-        { provide: DocumentIntelligenceService, useValue: { extractFromDocument: vi.fn() } },
+        { provide: DOCUMENT_INTELLIGENCE_PORT, useValue: { extractFromDocument: vi.fn() } },
         { provide: EventEmitter2, useValue: {} },
       ],
     }).compile();

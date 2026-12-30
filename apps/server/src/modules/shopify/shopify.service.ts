@@ -148,6 +148,7 @@ export class ShopifyService {
         'Content-Type': 'application/json',
       },
       body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(20_000),
     });
 
     if (!res.ok) {
@@ -185,16 +186,27 @@ export class ShopifyService {
     for (const product of data.products) {
       for (const variant of product.variants) {
         const shopifyVariantId = `shopify:${variant.id}`;
-        // Use sku field to track Shopify variant ID for dedup
+        const trimmedSku = typeof variant.sku === 'string' && variant.sku.trim().length > 0 ? variant.sku.trim() : null;
+        // Wave 5A (SKU duplication fix): previously searched ONLY sku=`shopify:${variant.id}`
+        // while writing `sku: variant.sku ?? shopifyVariantId`, duplicating every variant with a
+        // real SKU on every sync. Match by stable Shopify variant ID in executionMeta OR SKU.
         const existing = await this.prisma.client.product.findFirst({
-          where: { businessId, sku: shopifyVariantId },
+          where: {
+            businessId,
+            deletedAt: null,
+            OR: [
+              { executionMeta: { path: ['shopifyVariantId'], equals: variant.id } },
+              { sku: shopifyVariantId },
+              ...(trimmedSku ? [{ sku: trimmedSku }] : []),
+            ],
+          },
         });
 
         const productData: Parameters<CatalogService['createProduct']>[0] = {
           businessId,
           name: `${product.title}${product.variants.length > 1 ? ` — ${variant.title}` : ''}`,
           description: product.body_html?.replace(/<[^>]+>/g, '') ?? '',
-          sku: variant.sku ?? shopifyVariantId,
+          sku: trimmedSku ?? shopifyVariantId,
           price: parseFloat(variant.price) || 0,
           category: product.product_type || 'PRODUCT',
           isActive: product.status === 'active',

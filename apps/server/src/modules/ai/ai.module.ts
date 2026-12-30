@@ -1,5 +1,6 @@
 import { Global, Module, forwardRef } from '@nestjs/common';
 import { AI_USAGE_PORT } from '../../core/ports/ai-usage.port';
+import { DOCUMENT_INTELLIGENCE_PORT } from '../../core/ports/document-intelligence.port';
 import {
   AI_OVERSIGHT_PORT,
   AI_MESSAGE_SENDER_PORT,
@@ -59,7 +60,6 @@ import { ExpensesModule } from '../expenses/expenses.module';
 import { ContractsModule } from '../contracts/contracts.module';
 import { HelpdeskModule } from '../helpdesk/helpdesk.module';
 import { KeyInboxModule } from '../key-inbox/key-inbox.module';
-import { CommunicationsModule } from '../communications/communications.module';
 import { McpModule } from '../mcp/mcp.module';
 import { StructureModule } from '../structure/structure.module';
 import { PayrollModule } from '../payroll/payroll.module';
@@ -107,7 +107,7 @@ import { AiApprovalsService } from './ai-approvals.service';
 
 @Global()
 @Module({
-  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, forwardRef(() => FinanceModule), CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), forwardRef(() => ExpensesModule), forwardRef(() => ContractsModule), HelpdeskModule, forwardRef(() => KeyInboxModule), forwardRef(() => CommunicationsModule), forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
+  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, forwardRef(() => FinanceModule), CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), ExpensesModule, ContractsModule, HelpdeskModule, forwardRef(() => KeyInboxModule), forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
   controllers: [AiController, AiSettingsController, OutputTemplateController, AiFlowController, GraphActionsController, AiUsageAdminController, AiIntelligenceController, BlueprintOnboardingController, AiApprovalsController, AgentController, CodeExecutorController],
   providers: [
     AiListener,
@@ -156,6 +156,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     PatternDetectorService,
     DefaultTriggersService,
     DocumentIntelligenceService,
+    { provide: DOCUMENT_INTELLIGENCE_PORT, useExisting: DocumentIntelligenceService },
     ConnectorIntelligenceService,
     ConversationalAIService,
     CalendarIntelligenceService,
@@ -220,6 +221,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     PatternDetectorService,
     DefaultTriggersService,
     DocumentIntelligenceService,
+    DOCUMENT_INTELLIGENCE_PORT,
     ConnectorIntelligenceService,
     ConversationalAIService,
     CalendarIntelligenceService,

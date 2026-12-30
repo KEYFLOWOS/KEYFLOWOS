@@ -147,6 +147,21 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
 
     for (const enrollment of dueEnrollments) {
       try {
+        // Multi-pod atomic lease claim prevents duplicate sends across concurrent scheduler pods.
+        if (typeof this.db.crmSequenceEnrollment?.updateMany === 'function') {
+          const leaseUntil = new Date(now.getTime() + 5 * 60_000);
+          const claimed = await this.db.crmSequenceEnrollment.updateMany({
+            where: {
+              id: enrollment.id,
+              status: 'active',
+              nextStepAt: { lte: now },
+            },
+            data: { nextStepAt: leaseUntil },
+          });
+          if (claimed.count !== 1) {
+            continue;
+          }
+        }
         const tenantId: string | undefined = enrollment.businessId ?? enrollment.sequence?.businessId;
         if (tenantId) {
           await runForTenant(tenantId, () => this.processEnrollmentWithRetry(enrollment));

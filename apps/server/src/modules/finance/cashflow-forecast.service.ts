@@ -84,7 +84,17 @@ export class CashflowForecastService {
             { status: 'OVERDUE' },
           ],
         },
-        select: { id: true, total: true, currency: true, dueDate: true, status: true },
+        select: {
+          id: true,
+          total: true,
+          currency: true,
+          dueDate: true,
+          status: true,
+          payments: {
+            where: { status: { in: ['SUCCESSFUL', 'REFUNDED'] } },
+            select: { amount: true },
+          },
+        },
       }),
       this.prisma.client.recurringExpense.findMany({
         where: {
@@ -92,7 +102,7 @@ export class CashflowForecastService {
           isActive: true,
           nextRunDate: { gte: now, lte: horizonEnd },
         },
-        select: { amount: true, currency: true, nextRunDate: true, vendor: true, description: true },
+        select: { amount: true, currency: true, nextRunDate: true, frequency: true, endDate: true, vendor: true, description: true },
       }),
       this.prisma.client.taxLiability.findMany({
         where: {
@@ -112,33 +122,79 @@ export class CashflowForecastService {
     // Build events in the business currency only (D-13 / D-135).
     // Past-due open invoices (dueDate < now) are treated as overdue and projected
     // on day 0 (today) so they enter both the daily series and overdue recommendations.
+    // Subtract already-collected payments on PARTIALLY_PAID invoices so openingCash
+    // is never double-counted.
     const inflowEvents: ForecastEvent[] = openInvoices
       .filter((inv) => matchesHomeCurrency(inv.currency))
       .map((inv) => {
+        const grossTotal = Number(inv.total ?? 0);
+        const payments = Array.isArray((inv as { payments?: Array<{ amount?: unknown }> }).payments)
+          ? (inv as { payments: Array<{ amount?: unknown }> }).payments
+          : [];
+        const netPaid = payments.reduce((sum, p) => sum + Number(p.amount ?? 0), 0);
+        const remainingAmount = Math.max(0, Math.round((grossTotal - netPaid) * 100) / 100);
         const isPastDue = inv.dueDate != null && inv.dueDate.getTime() < now.getTime();
         const isOverdue = inv.status === 'OVERDUE' || isPastDue;
         const eventDate = inv.dueDate != null && inv.dueDate.getTime() >= now.getTime() ? inv.dueDate : now;
         return {
           date: eventDate.toISOString().slice(0, 10),
-          type: 'INFLOW',
+          type: 'INFLOW' as const,
           source: 'invoice',
-          amount: Number(inv.total ?? 0),
+          amount: remainingAmount,
           probability: isOverdue ? 0.6 : 0.85,
           description: isOverdue ? 'Invoice overdue' : `Invoice ${inv.status?.toLowerCase()}`,
         };
-      });
+      })
+      .filter((e) => e.amount > 0);
 
-    const outflowEvents: ForecastEvent[] = [
-      ...recurringExpenses
-        .filter((e) => matchesHomeCurrency(e.currency))
-        .map((e) => ({
-          date: (e.nextRunDate ?? now).toISOString().slice(0, 10),
-          type: 'OUTFLOW' as const,
+    const advanceRecurringDate = (current: Date, frequency?: string | null): Date | null => {
+      const next = new Date(current.getTime());
+      switch ((frequency ?? '').trim().toUpperCase()) {
+        case 'WEEKLY':
+          next.setUTCDate(next.getUTCDate() + 7);
+          return next;
+        case 'BIWEEKLY':
+          next.setUTCDate(next.getUTCDate() + 14);
+          return next;
+        case 'MONTHLY':
+          next.setUTCMonth(next.getUTCMonth() + 1);
+          return next;
+        case 'QUARTERLY':
+          next.setUTCMonth(next.getUTCMonth() + 3);
+          return next;
+        case 'YEARLY':
+          next.setUTCFullYear(next.getUTCFullYear() + 1);
+          return next;
+        default:
+          return null;
+      }
+    };
+
+    const expandedRecurringOutflows: ForecastEvent[] = [];
+    for (const e of recurringExpenses) {
+      if (!matchesHomeCurrency(e.currency)) continue;
+      const firstDate = e.nextRunDate ?? now;
+      const freq = (e as { frequency?: string | null }).frequency;
+      const endDate = (e as { endDate?: Date | null }).endDate;
+      const capMs = endDate ? Math.min(horizonEnd.getTime(), endDate.getTime()) : horizonEnd.getTime();
+      let cursor: Date | null = firstDate;
+      let count = 0;
+      while (cursor && cursor.getTime() <= capMs && count < 60) {
+        expandedRecurringOutflows.push({
+          date: cursor.toISOString().slice(0, 10),
+          type: 'OUTFLOW',
           source: 'recurring_bill',
           amount: Number(e.amount ?? 0),
           probability: 1.0,
           description: `Recurring bill: ${e.description || e.vendor || 'Vendor'}`,
-        })),
+        });
+        count += 1;
+        cursor = advanceRecurringDate(cursor, freq);
+      }
+    }
+
+    const outflowEvents: ForecastEvent[] = [
+      ...expandedRecurringOutflows,
       ...taxLiabilities.map((t) => ({
         date: (t.periodEnd ?? now).toISOString().slice(0, 10),
         type: 'OUTFLOW' as const,

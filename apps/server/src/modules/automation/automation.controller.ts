@@ -27,7 +27,9 @@ export class AutomationController {
   @Public('Automation module liveness probe')
   @Get('health')
   health() {
-    return this.automation.health();
+    // Public liveness probe only: never expose cross-tenant recent businessId/contactId telemetry.
+    const { status } = this.automation.health();
+    return { status };
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
