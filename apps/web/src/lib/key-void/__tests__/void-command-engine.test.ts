@@ -64,4 +64,17 @@ describe("void-command-engine: questions answer with live data instead of deflec
     expect(res.nextDraft?.fields.find((f) => f.key === "client")?.value).toBe("Marcus Grant");
     expect(res.nextDraft?.fields.find((f) => f.key === "note")?.value).toBe("confirmed Friday delivery");
   });
+
+  it("handles natural business setup queries (including typos) deterministically in Tier-0", () => {
+    const res = evaluateVoidUtterance("Can we setup eveeything i need for business", null);
+    expect(res.handledBy).toBe("tier-0-code");
+    expect(res.portalLinks[0]?.href).toBe("/app/brand-setup");
+    expect(res.portalLinks.some((l) => l.href === "/app/ceo-ops")).toBe(true);
+  });
+
+  it("routes phone receipt snap, 90-day cash runway, and SaaS savings directly to /app/ceo-ops", () => {
+    expect(evaluateVoidUtterance("snap a receipt", null).portalLinks[0]?.href).toBe("/app/ceo-ops?tab=capture");
+    expect(evaluateVoidUtterance("check my 90-day cash runway", null).portalLinks[0]?.href).toBe("/app/ceo-ops?tab=runway");
+    expect(evaluateVoidUtterance("what old saas bills can I cancel", null).portalLinks[0]?.href).toBe("/app/ceo-ops?tab=savings");
+  });
 });

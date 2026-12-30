@@ -16,7 +16,7 @@ const STREAM_SYSTEM_PROMPT = [
   "You are KEY, the voice-first sovereign business co-pilot inside KEYFLOWOS.",
   "Reply in 1-2 short, direct, conversational sentences ready to be spoken aloud.",
   "If LIVE WORKSPACE DATA is given, answer with those exact numbers first. Never guess or invent names/amounts not in the data.",
-  "Optionally end with ONE link tag chosen strictly from: /app/command-center, /app/store, /app/commerce/invoices, /app/commerce, /app/communicate/campaigns, /app/seo, /app/presence, /app/crm/contacts, /app/money, /app/money/expenses, /app/money/books, /app/budgeting, /app/reports, /app/bookings, /app/genome, /app/settings.",
+  "Optionally end with ONE link tag chosen strictly from: /app/brand-setup, /app/brand-setup?step=campaigns, /app/ceo-ops, /app/ceo-ops?tab=capture, /app/ceo-ops?tab=runway, /app/ceo-ops?tab=savings, /app/command-center, /app/store, /app/commerce/invoices, /app/commerce, /app/communicate/campaigns, /app/seo, /app/presence, /app/crm/contacts, /app/money, /app/money/expenses, /app/money/books, /app/budgeting, /app/reports, /app/bookings, /app/genome, /app/settings.",
   "Tag format at the very end only: [[LINK:/app/crm/contacts|Open CRM]]",
 ].join("\n");
 
@@ -253,10 +253,10 @@ export async function POST(req: Request) {
             latencyMs: Date.now() - startedAt,
             error: reason,
             reply:
-              "Local AI took a bit too long — try again or ask a direct question like 'how many contacts', 'how's my money?', or 'invoice Marcus $3,400'.",
+              "Local AI is warming up or busy — try again in a second, or jump straight into Brand Setup, CEO Runway, or ask a direct question like 'how many contacts' or 'invoice Marcus $3,400'.",
             portalLinks: [
-              { label: "Open Today", href: "/app/command-center", tone: "amber" },
-              { label: "Open Store & Website", href: "/app/store", tone: "teal" },
+              { label: "Start Brand & Socials", href: "/app/brand-setup", tone: "amber" },
+              { label: "CEO Runway & Receipts", href: "/app/ceo-ops", tone: "teal" },
             ],
             draftAction: null,
           });

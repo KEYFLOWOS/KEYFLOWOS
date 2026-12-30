@@ -88,6 +88,9 @@ interface RouteRule {
 }
 
 const ROUTE_RULES: readonly RouteRule[] = [
+  { keywords: /\b(snap[\s\w]{0,12}receipt|scan[\s\w]{0,12}receipt|bank[\s\w]{0,12}alert|bank[\s\w]{0,12}match|match[\s\w]{0,12}deposit|cpa[\s\w]{0,12}export|phone[\s\w]{0,12}books)\b/i, label: "Open Phone Receipt & Bank Match", href: "/app/ceo-ops?tab=capture", reply: "Opening 5-Second Phone Receipt Snap, Bank Alert Matcher & CPA Export.", tone: "amber" },
+  { keywords: /\b(cash[\s\w]{0,10}runway|90[\s-]day[\s\w]{0,10}runway|runway[\s\w]{0,10}sim|monte[\s\w]{0,10}carlo|cash[\s\w]{0,10}crunch|ceo[\s\w]{0,8}ops)\b/i, label: "Open 90-Day Cash Runway", href: "/app/ceo-ops?tab=runway", reply: "Opening your 90-Day Cashflow Runway Digital Twin & Bottleneck Detector.", tone: "teal" },
+  { keywords: /\b(saas[\s\w]{0,12}saving|cancel[\s\w]{0,16}(?:old[\s\w]{0,8})?(?:saas|apps|bills|subscriptions)|replace[\s\w]{0,12}saas|saas[\s\w]{0,10}eliminator|old[\s\w]{0,10}saas)\b/i, label: "Open SaaS Bill Eliminator", href: "/app/ceo-ops?tab=savings", reply: "Opening your SaaS Bill Eliminator & Live Monthly Savings Meter.", tone: "amber" },
   { keywords: /\b(content autopilot|30[\s-]day content|ad roi|ad roas|paid ads roi|conversion loop|capi)\b/i, label: "Open Content Autopilot & Ad ROI", href: "/app/brand-setup?step=campaigns", reply: "Opening your 30-Day Phone Content Autopilot and Live Paid Ads ROI Loop.", tone: "teal" },
   { keywords: /\b(create[\s\w]{0,16}logo|upload[\s\w]{0,16}logo|brand setup|brand kit|branding|google workspace|meta ads|tiktok ads|setup[\s\w]{0,16}social|connect[\s\w]{0,16}google|connect[\s\w]{0,16}social|ads marketing)\b/i, label: "Open Brand & Channels Studio", href: "/app/brand-setup", reply: "Opening your complete Brand, Logo, Google Workspace, Socials, SEO & Ads Setup Studio.", tone: "amber" },
   { keywords: /\b(store|storefront|shop|online store|e-?commerce|merchandising)\b/i, label: "Open Store & Website", href: "/app/store", reply: "Opening your Online Store & Website studio.", tone: "amber" },
@@ -448,6 +451,68 @@ export function evaluateVoidUtterance(
         };
       }
     }
+  }
+
+  // 1b. End-to-End Business Setup & CEO Ops Direct Intents (<1ms Tier-0, $0 LLM — catches natural phrasing & common typos!)
+  if (
+    /\b(set\s*up|setup|start|launch|build|create)\b/i.test(input) &&
+    /\b(business|company|brand|everything|eveeything|everthing|evrything|all i need|from scratch)\b/i.test(input) &&
+    !/\b(invoice|quote|expense|receipt|customer|contact|product|service)\b/i.test(input)
+  ) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply:
+        "Let’s set up your entire business end-to-end right from your phone — start with Logo, Brand Kit, Google Workspace & Socials, then flip on your 30-Day Content Autopilot and Phone Books.",
+      portalLinks: [
+        { label: "Start Brand, Logo & Socials", href: "/app/brand-setup", tone: "amber" },
+        { label: "30-Day Content & Ads ROI", href: "/app/brand-setup?step=campaigns", tone: "teal" },
+        { label: "Receipts, Runway & SaaS Savings", href: "/app/ceo-ops", tone: "amber" },
+      ],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(snap[\s\w]{0,12}receipt|scan[\s\w]{0,12}receipt|bank[\s\w]{0,12}alert|match[\s\w]{0,12}deposit|cpa[\s\w]{0,12}export)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening 5-Second Phone Receipt Snap, Bank Alert Deposit Matcher & CPA CSV Export.",
+      portalLinks: [{ label: "Open Phone Receipt & Bank Match", href: "/app/ceo-ops?tab=capture", tone: "amber" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(cash[\s\w]{0,10}runway|90[\s-]day[\s\w]{0,10}runway|runway[\s\w]{0,10}sim|cash[\s\w]{0,10}crunch)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your live 90-Day Cashflow Runway Digital Twin powered by your Postgres numbers.",
+      portalLinks: [{ label: "Open 90-Day Cash Runway", href: "/app/ceo-ops?tab=runway", tone: "teal" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(saas[\s\w]{0,12}saving|cancel[\s\w]{0,16}(?:old[\s\w]{0,8})?(?:saas|apps|bills|subscriptions)|replace[\s\w]{0,12}saas|old[\s\w]{0,10}saas)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your SaaS Bill Eliminator so you can see exactly which monthly subscriptions KEYFLOWOS replaces.",
+      portalLinks: [{ label: "Open SaaS Bill Eliminator", href: "/app/ceo-ops?tab=savings", tone: "amber" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
   }
 
   // 2a-0. Phase B Multi-Step Chain: Mark Invoice Paid
