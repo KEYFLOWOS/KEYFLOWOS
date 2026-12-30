@@ -96,7 +96,7 @@
       "chalk@^5.3.0": "^4.1.2",
       "jose": "^5.10.0",
       "proxy-addr": "^2.0.8",
-      "tar": "^8.0.2",
+      "tar": "^8.1.5",
       "tinypool": "^2.1.2",
       "@xmldom/xmldom": "^0.8.15",
       "browserslist": "^4.29.6",
