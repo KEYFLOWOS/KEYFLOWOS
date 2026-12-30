@@ -10,6 +10,7 @@ import {
   getStoredToken,
   refreshAccessToken,
 } from "@/lib/workspace";
+import { getInMemoryAdminToken } from "@/lib/auth/session-memory";
 // The sub claim decides whether a changed token still belongs to the user the shell was verified for (the shell then
 // stays while /identity/me confirms it in the background); one helper, shared with the token refresh.
 import { tokenSubject } from "@/lib/token-subject";
@@ -32,13 +33,25 @@ interface StoredSession {
 }
 
 function storedSession(): StoredSession | null {
-  const token = getStoredToken();
-  if (!token) return null;
   let admin: string | null = null;
   try {
-    admin = window.localStorage.getItem(ADMIN_TOKEN_KEY);
+    admin = getInMemoryAdminToken() ?? window.localStorage.getItem(ADMIN_TOKEN_KEY);
   } catch (__nfErr) { console.warn(`[require-auth] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     admin = null;
+  }
+  const token = getStoredToken();
+  if (!token) {
+    // R31: After a full page reload under HttpOnly cookies, no raw token lives in
+    // localStorage or JS memory, while `kf_user_cache` (non-secret UI metadata,
+    // wiped on logout) indicates an active cookie-backed session to verify via /identity/me.
+    try {
+      if (window.localStorage.getItem("kf_user_cache")) {
+        return { key: `httponly-cookie\n${admin ?? ""}`, token: "", sub: null, admin };
+      }
+    } catch {
+      // ignore storage failure
+    }
+    return null;
   }
   return { key: `${token}\n${admin ?? ""}`, token, sub: tokenSubject(token), admin };
 }
@@ -92,6 +105,7 @@ async function askIdentity(stale: () => boolean): Promise<IdentityAnswer> {
     try {
       let asked = storedSession();
       let res = await fetch(`${API_BASE}/identity/me`, {
+        credentials: "include",
         headers: getAuthHeaders(),
         cache: "no-store",
       });
@@ -103,6 +117,7 @@ async function askIdentity(stale: () => boolean): Promise<IdentityAnswer> {
         if (refreshed) {
           asked = storedSession();
           res = await fetch(`${API_BASE}/identity/me`, {
+            credentials: "include",
             headers: getAuthHeaders(),
             cache: "no-store",
           });

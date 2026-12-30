@@ -8,6 +8,7 @@ import {
   clearAdminSession,
   setStoredRefreshToken,
   setStoredTokenExpiry,
+  syncHttpOnlySession,
   setStoredBusinessId,
   getStoredBusinessId,
   restoreBusinessChoice,
@@ -105,6 +106,10 @@ function AuthCallbackInner() {
         if (refreshToken) {
           setStoredRefreshToken(refreshToken);
         }
+        void syncHttpOnlySession({
+          accessToken,
+          refreshToken,
+        });
         if (expiresAt || expiresIn) {
           const ms = expiresAt
             ? Date.parse(expiresAt)

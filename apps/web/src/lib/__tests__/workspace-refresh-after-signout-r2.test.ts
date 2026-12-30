@@ -128,7 +128,7 @@ describe("a token refresh writes and answers only for the user it started for (F
     setStoredRefreshToken("refresh_1");
     const refreshed = refreshAccessToken();
     await flush();
-    window.localStorage.removeItem("kf_refresh_token");
+    ws.clearStoredRefreshToken();
     pending[0].resolve(ok(jwt("user_1", 2), "refresh_2"));
     expect(await refreshed).toBe(false);
     expect(getStoredToken(), "nothing written").toBe(jwt("user_1", 1));

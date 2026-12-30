@@ -176,6 +176,12 @@ interface RegistryRow {
    */
   nonCredential?: true;
   writes?: number;
+  /**
+   * Owner Ruling R31 (2026-12-30): server-only Next.js BFF `response-cookie` credential write (`HttpOnly`, `SameSite=Lax|Strict`,
+   * `Secure` in prod/HTTPS). Admitted by CSC-05 ONLY when verified HttpOnly in source; script-readable storage of
+   * `kf_token`, `kf_refresh_token`, `kf_admin_token`, and `kf_founder_chamber` is now strictly forbidden.
+   */
+  httpOnlyCredential?: true;
 }
 
 /**
@@ -191,15 +197,19 @@ const CREDENTIAL_PATTERN = /token|refresh|secret|session|auth|admin|verifier|pas
  * nor sessionStorage by name (presence-sdk.ts: `safeStorage()`, which returns window.localStorage).
  */
 const REGISTRY: RegistryRow[] = [
-  // The user session (Supabase access token, refresh token, expiry), lib/workspace.ts.
-  { store: "localStorage", key: "kf_token", file: "src/lib/workspace.ts", why: "User access token; api.ts reads it for the Authorization header. Script-readable (the HttpOnly move is an owner question)." },
-  { store: "cookie", key: "kf_token", file: "src/lib/workspace.ts", why: "Mirror of the access token so the edge middleware can gate /app/*. Script-readable, SameSite=Lax, Secure on https.", attrs: ["path=/", "max-age=604800", "samesite=lax", "secure-on-https"] },
-  { store: "localStorage", key: "kf_refresh_token", file: "src/lib/workspace.ts", why: "User refresh token, used to renew the session. Script-readable: the first thing the HttpOnly move would take out." },
+  // R31 (Owner-Authorized 2026-12-30): User, Admin & Founder session tokens live strictly in server-set HttpOnly
+  // BFF response cookies (never in script-readable localStorage or document.cookie).
+  { store: "response-cookie", key: "kf_token", file: "src/app/api/auth/session/route.ts", why: "R31 BFF HttpOnly user access cookie (SameSite=Lax, Secure on HTTPS/prod); replaces script-readable localStorage/cookie.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_refresh_token", file: "src/app/api/auth/session/route.ts", why: "R31 BFF HttpOnly user refresh cookie (SameSite=Lax, Secure on HTTPS/prod); eliminates refresh token from localStorage.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_token", file: "src/app/api/auth/refresh/route.ts", why: "R31 BFF HttpOnly rotated user access cookie emitted server-side on refresh.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_refresh_token", file: "src/app/api/auth/refresh/route.ts", why: "R31 BFF HttpOnly rotated user refresh cookie emitted server-side without exposing token to browser JS.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_admin_token", file: "src/app/api/admin/session/route.ts", why: "R31 BFF HttpOnly admin bearer cookie (SameSite=Lax, Secure on HTTPS/prod); replaces script-readable localStorage/cookie.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_founder_chamber", file: "src/app/api/founder-chamber/unlock/route.ts", why: "R31 HttpOnly SameSite=Strict signed Founder Chamber session cookie (Secure on HTTPS/prod).", httpOnlyCredential: true },
+
+  // Non-secret token expiry metadata, lib/workspace.ts.
   { store: "localStorage", key: "kf_token_expires_at", file: "src/lib/workspace.ts", why: "Access token expiry (ms), not a secret; read to refresh before expiry." },
 
   // The admin session, app/admin/login/page.tsx.
-  { store: "localStorage", key: "kf_admin_token", file: "src/app/admin/login/page.tsx", why: "Admin bearer from /api/admin/auth/login; api.ts prefers it over kf_token. Script-readable." },
-  { store: "cookie", key: "kf_admin_token", file: "src/app/admin/login/page.tsx", why: `Mirror of the admin bearer for the edge middleware. Script-readable; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
   { store: "localStorage", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: "Admin user (id, email, role); isSuperAdmin reads it. Not a secret, but it decides what the shell shows." },
   { store: "cookie", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: `Cookie mirror of the admin user cache; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
   { store: "localStorage", key: "kf_auth_mode", file: "src/app/admin/login/page.tsx", why: "'admin' marks the admin session; admin/layout.tsx reads it. Not a secret." },
@@ -267,17 +277,17 @@ const REGISTRY: RegistryRow[] = [
   // receiver it may be Set-Cookie; but these are REQUEST headers held in memory for one fetch: no cookie is stored.
   { store: "response-cookie", key: UNRESOLVED, file: "src/lib/api.ts", why: "buildHeaders copies a caller's request headers into the outgoing fetch Headers (in memory); a request header stores no cookie.", keyExpr: "value", valueExpr: "value", nonCredential: true, writes: 1 },
 
-  // The service worker's offline write queue, public/sw.js. enqueue() stores each queued request's headers, so the
-  // user's Authorization bearer is written to IndexedDB in clear (security review follow-up, not fixed here).
+  // R31 (closed CSC-10 follow-up): public/sw.js enqueue() strips authorization, cookie, x-founder-session, and
+  // x-api-key headers before writing `entry` into IndexedDB `kf-sync-queue`, and replays with `credentials: 'include'`.
   {
     store: "indexedDB",
-    // DB_NAME ('kf-sync-queue') is a const inside the production `else` block, so the name is not proven (round 14).
     key: UNRESOLVED,
     file: "public/sw.js",
-    why: "Offline mutation queue (DB_NAME, kf-sync-queue): each entry keeps the request's headers, so the Authorization bearer lands in IndexedDB.",
+    why: "Offline mutation queue (DB_NAME, kf-sync-queue): R31 strips Authorization/Cookie/API-key headers into safeHeaders before storing; zero credentials at rest in IndexedDB.",
     keyExpr: "DB_NAME",
-    valueExpr: "entry {\n    url: request.url,\n    method: request.method,\n    headers: Array.from(request.headers.entries()),\n    body: null,\n    timestamp: Date.now(),\n  }",
-    followUp: "public/sw.js enqueue() must not store the Authorization header (security review of RR-SESSION-STORAGE-CENSUS)",
+    valueExpr: "entry {\n    url: request.url,\n    method: request.method,\n    safeHeaders: strippedHeaders,\n    body: null,\n    timestamp: Date.now(),\n  }",
+    nonCredential: true,
+    writes: 1,
   },
 ];
 
@@ -1645,7 +1655,7 @@ function sourceFiles(): string[] {
 let censusCache: Write[] | null = null;
 function census(): Write[] {
   censusCache ??= sourceFiles().flatMap((p) =>
-    scanSource(path.relative(WEB, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8")),
+    scanSource(path.relative(WEB, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n")),
   );
   return censusCache;
 }
@@ -1698,13 +1708,18 @@ function csc05Bad(writes: Write[], registry: RegistryRow[]): string[] {
     !VALUE_PATTERN.test(w.value) &&
     !HEADERS_PATTERN.test(w.value) &&
     registry.some((r) => r.nonCredential === true && r.writes !== undefined && covers(r, w) && covered(r) === r.writes);
+  const admittedHttpOnlyBff = (w: Write) =>
+    w.store === "response-cookie" &&
+    w.key !== UNRESOLVED &&
+    registry.some((r) => r.httpOnlyCredential === true && covers(r, w));
   return writes
     .filter(
       (w) =>
         ["indexedDB", "cacheStorage", "window.name", "response-cookie"].includes(w.store) &&
         isCredential(w) &&
         !registry.some((r) => r.followUp && covers(r, w)) &&
-        !admitted(w),
+        !admitted(w) &&
+        !admittedHttpOnlyBff(w),
     )
     .map((w) => `${id(w)}:${w.line}`);
 }
@@ -1766,9 +1781,17 @@ describe("CSC-02/03 the census matches the registry", () => {
   if (process.env.CSC_DUMP) for (const line of dumpLines(writes)) console.log(line);
   if (process.env.CSC_PINS) for (const w of writes.filter((x) => isCredential(x) && !REGISTRY.some((r) => covers(r, x)))) console.log("PIN", JSON.stringify({ store: w.store, key: w.key, file: w.file, line: w.line, keyExpr: w.expr, valueExpr: w.value }));
 
-  it("the scan reads the web app (sanity: it finds the session token writes)", () => {
+  it("the scan reads the web app (sanity: it finds the R31 HttpOnly session token writes and ZERO browser-readable token writes)", () => {
     expect(writes.length).toBeGreaterThan(50);
-    expect(writes.some((w) => w.key === "kf_token" && w.file === "src/lib/workspace.ts")).toBe(true);
+    expect(
+      writes.some((w) => w.store === "response-cookie" && w.key === "kf_token" && w.file === "src/app/api/auth/session/route.ts"),
+    ).toBe(true);
+    const forbiddenClientSecrets = writes.filter(
+      (w) =>
+        w.store !== "response-cookie" &&
+        ["kf_token", "kf_refresh_token", "kf_admin_token", "kf_founder_chamber"].includes(w.key),
+    );
+    expect(forbiddenClientSecrets, "R31: raw auth tokens must NEVER be written to localStorage/sessionStorage/document.cookie").toEqual([]);
   });
 
   it("CSC-02 every credential write is registered", () => {
@@ -1801,11 +1824,16 @@ describe("CSC-02/03 the census matches the registry", () => {
     }
   });
 
-  it("CSC-05 no credential in IndexedDB, Cache Storage or window.name, and server cookie writes only clear", () => {
+  it("CSC-05 (R31 hardened): zero credentials in IndexedDB/Cache/window.name, zero open followUps, and every server credential cookie enforces HttpOnly + SameSite", () => {
     const bad = csc05Bad(writes, REGISTRY);
     expect(bad).toEqual([]);
     const followUps = REGISTRY.filter((r) => r.followUp);
-    expect(followUps.map((r) => `${id(r)} (${r.keyExpr})`)).toEqual([`indexedDB ${UNRESOLVED} @ public/sw.js (DB_NAME)`]);
+    expect(followUps, "R31 closed the public/sw.js IndexedDB Authorization header leak").toEqual([]);
+    for (const r of REGISTRY.filter((x) => x.httpOnlyCredential)) {
+      const src = fs.readFileSync(path.join(WEB, r.file), "utf8");
+      expect(src, `${r.file} must set httpOnly: true`).toMatch(/httpOnly:\s*true/);
+      expect(src, `${r.file} must set sameSite`).toMatch(/sameSite:\s*["'](?:lax|strict)["']/);
+    }
   });
 });
 
@@ -1984,14 +2012,18 @@ describe("CSC-09 one-hop key resolution", () => {
   });
 });
 
-describe("CSC-10 kf-sync-queue keeps request headers, so it is a credential store", () => {
-  it("public/sw.js kf-sync-queue is a credential write, registered with its follow-up", () => {
-    // Round 14: DB_NAME is a block-scoped const, so the name is UNRESOLVED; the write is found by its key source.
+describe("CSC-10 kf-sync-queue (R31 fixed: Authorization & Cookie headers stripped before IndexedDB)", () => {
+  it("public/sw.js kf-sync-queue strips sensitive auth headers before IndexedDB storage and replays with credentials: include", () => {
+    const sw = fs.readFileSync(path.join(WEB_PUBLIC, "sw.js"), "utf8").replace(/\r\n/g, "\n");
+    expect(sw).toContain("SENSITIVE_SYNC_HEADERS");
+    expect(sw).toContain("'authorization'");
+    expect(sw).toContain("'cookie'");
+    expect(sw).toContain("credentials: 'include'");
     const w = census().find((x) => x.store === "indexedDB" && x.file === "public/sw.js" && x.expr === "DB_NAME");
-    expect(w, "the census finds kf-sync-queue").toBeTruthy();
-    expect(isCredential(w!), "kf-sync-queue counts as a credential store").toBe(true);
+    expect(w, "the census still tracks kf-sync-queue").toBeTruthy();
     const row = REGISTRY.find((r) => covers(r, w!));
-    expect(row?.followUp, "registered as a follow-up").toMatch(/Authorization/);
+    expect(row?.nonCredential).toBe(true);
+    expect(row?.followUp).toBeUndefined();
   });
 });
 
@@ -2526,7 +2558,7 @@ describe("CSC-29 a JSDoc block holding // hides nothing", () => {
     const bad: string[] = [];
     for (const p of sourceFiles()) {
       const rel = path.relative(WEB, p).split(path.sep).join("/");
-      const ranges = [...commentRanges(rel, fs.readFileSync(p, "utf8"))].sort((x, y) => x[0] - y[0]);
+      const ranges = [...commentRanges(rel, fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n"))].sort((x, y) => x[0] - y[0]);
       for (let i = 1; i < ranges.length; i++) {
         if (ranges[i][0] < ranges[i - 1][1]) bad.push(`${rel}: [${ranges[i - 1]}] and [${ranges[i]}]`);
       }
@@ -2546,7 +2578,7 @@ describe("CSC-30 a file with parse errors fails closed", () => {
     for (const p of sourceFiles()) {
       const rel = path.relative(WEB, p).split(path.sep).join("/");
       // The census's own parse (parseFile, cached), so this reads the same SourceFile the scan used.
-      const { sf } = parseFile(rel, fs.readFileSync(p, "utf8"));
+      const { sf } = parseFile(rel, fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n"));
       const n = (sf as unknown as { parseDiagnostics: unknown[] }).parseDiagnostics.length;
       if (n > 0) bad.push(`${rel}: ${n}`);
     }
@@ -3767,7 +3799,7 @@ describe("CSC-80 an enum member is a declaration (F2)", () => {
 });
 
 describe("CSC-81 CSC-05 admits only nonCredential rows, by their pinned write count", () => {
-  const sw = fs.readFileSync(path.join(WEB_PUBLIC, "sw.js"), "utf8");
+  const sw = fs.readFileSync(path.join(WEB_PUBLIC, "sw.js"), "utf8").replace(/\r\n/g, "\n");
   it("the real sw.js passes", () => {
     expect(csc05Bad(scanSource("public/sw.js", sw), REGISTRY)).toEqual([]);
   });

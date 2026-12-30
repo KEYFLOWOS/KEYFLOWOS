@@ -153,7 +153,8 @@ describe("RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind", () => {
     window.localStorage.setItem("kf_refresh_token", "v1rr_refresh");
     serve(200);
     expect(await ws.refreshAccessToken()).toBe(true);
-    expect(window.localStorage.getItem("kf_token")).toBe("v1rr_refreshed_user_token");
+    expect(ws.getStoredToken()).toBe("v1rr_refreshed_user_token");
+    expect(window.localStorage.getItem("kf_token"), "R31: kf_token must not persist in localStorage").toBeNull();
     expect(adminKeysLeft()).toEqual([...ADMIN_KEYS]);
   });
 });

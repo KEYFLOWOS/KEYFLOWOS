@@ -21,6 +21,7 @@ import {
   clearAdminSession,
   setStoredBusinessId,
   setStoredRefreshToken,
+  syncHttpOnlySession,
   getStoredBusinessId,
   restoreBusinessChoice,
 } from "@/lib/workspace";
@@ -207,6 +208,10 @@ export default function LoginForm() {
       if (result.data.refreshToken) {
         setStoredRefreshToken(result.data.refreshToken);
       }
+      void syncHttpOnlySession({
+        accessToken: result.data.accessToken,
+        refreshToken: result.data.refreshToken,
+      });
       setLastAuthMethod("email");
       const draft = JSON.parse(window.localStorage.getItem("kf_profile_draft") || "{}");
       const referralCode = window.localStorage.getItem("kf_referral_code") || undefined;

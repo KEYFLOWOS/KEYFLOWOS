@@ -32,6 +32,7 @@ vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 import LoginForm from "../login-form";
 import AdminLayout from "@/app/admin/layout";
+import { clearStoredBusinessId, getStoredToken } from "@/lib/workspace";
 
 const ADMIN_KEYS = ["kf_admin_token", "kf_admin_user_cache", "kf_auth_mode"] as const;
 const adminKeysLeft = () => ADMIN_KEYS.filter((k) => window.localStorage.getItem(k) !== null || document.cookie.includes(`${k}=`));
@@ -78,6 +79,7 @@ function signIn() {
 
 beforeEach(() => {
   calls = [];
+  clearStoredBusinessId();
   window.localStorage.clear();
   for (const k of [...ADMIN_KEYS, "kf_token", "kf_refresh_token"]) document.cookie = `${k}=; path=/; max-age=0`;
   nav.router.replace.mockClear();
@@ -97,7 +99,9 @@ describe("RR-ADMIN-LOGOUT: a user sign-in clears the admin session; the admin ar
 
     signIn();
 
-    await waitFor(() => expect(window.localStorage.getItem("kf_token")).toBe("v1rr_user_token"));
+    await waitFor(() => expect(getStoredToken()).toBe("v1rr_user_token"));
+    expect(window.localStorage.getItem("kf_token"), "R31: kf_token must not persist in localStorage").toBeNull();
+    expect(calls.some((c) => c.path === "/api/auth/session" && c.method === "POST")).toBe(true);
     expect(adminKeysLeft()).toEqual([]);
     expect(calls.some((c) => c.path === "/api/admin/auth/logout")).toBe(false);
   });

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Shield, Eye, EyeOff, Loader2, AlertCircle, Mail, Lock } from "lucide-react";
 import { apiPostSimple } from "@/lib/api";
+import { setStoredAdminToken, syncAdminHttpOnlySession } from "@/lib/workspace";
 import { cn } from "@/lib/utils";
 import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
 import { OBSIDIAN_VOID_KEYHOLE_CONFIG } from "@/lib/key-avatar/key-avatar-config";
@@ -42,16 +43,15 @@ export default function AdminLoginPage() {
       return;
     }
 
-    // Store admin token under a dedicated key so it never collides with Supabase auth
-    localStorage.setItem("kf_admin_token", res.data.accessToken);
+    // R31: Store admin bearer strictly in module memory + server-set HttpOnly cookie
+    // (NEVER in script-readable localStorage or document.cookie). Non-secret UI display
+    // metadata (`kf_admin_user_cache`, `kf_auth_mode`) stays available to the shell.
+    setStoredAdminToken(res.data.accessToken);
+    await syncAdminHttpOnlySession(res.data.accessToken);
     localStorage.setItem("kf_admin_user_cache", JSON.stringify(res.data.user));
     localStorage.setItem("kf_auth_mode", "admin");
 
-    // Also mirror to cookie for SSR/edge middleware. SameSite=Lax always, Secure on https (as writeTokenCookie
-    // writes kf_token): a browser drops a Secure cookie set over plain http, and the edge gate would refuse every
-    // admin page in local dev.
     const attrs = `; path=/; max-age=86400; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
-    document.cookie = `kf_admin_token=${res.data.accessToken}${attrs}`;
     document.cookie = `kf_admin_user_cache=${encodeURIComponent(JSON.stringify(res.data.user))}${attrs}`;
     document.cookie = `kf_auth_mode=admin${attrs}`;
 

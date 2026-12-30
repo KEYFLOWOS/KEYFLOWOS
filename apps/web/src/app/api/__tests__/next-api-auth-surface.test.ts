@@ -49,7 +49,10 @@ function walkRouteFiles(dir: string, out: string[] = []): string[] {
  */
 const PUBLIC_NEXT_API_ALLOWLIST: Readonly<Record<string, string>> = Object.freeze({
   "actions/route.ts": "410 Gone tombstone",
+  "admin/session/route.ts": "R31 BFF HttpOnly admin cookie gate (validates admin JWT + HMAC before setting HttpOnly cookie)",
   "ai/suggest/route.ts": "410 Gone tombstone",
+  "auth/refresh/route.ts": "R31 BFF HttpOnly refresh proxy (exchanges HttpOnly kf_refresh_token cookie server-side)",
+  "auth/session/route.ts": "R31 BFF HttpOnly session cookie gate (validates JWT shape, sets HttpOnly cookies, never echoes tokens)",
   "bookings/calendar/callback/route.ts": "OAuth callback (verifies provider state)",
   "commerce/gmail/callback/route.ts": "OAuth callback (verifies provider state)",
   "crm/google/callback/route.ts": "OAuth callback (verifies provider state)",
@@ -92,6 +95,9 @@ describe("AUDIT-P0-WAVE-1: Next.js App Router API Authentication & Founder Bound
       if (rel in PUBLIC_NEXT_API_ALLOWLIST) {
         if (rel === "actions/route.ts" || rel === "ai/suggest/route.ts") {
           expect(src, `${rel} must remain a 410 tombstone`).toContain("status: 410");
+        }
+        if (rel === "auth/session/route.ts" || rel === "auth/refresh/route.ts" || rel === "admin/session/route.ts") {
+          expect(src, `${rel} must enforce httpOnly: true cookies under R31`).toMatch(/httpOnly:\s*true/);
         }
         continue;
       }
@@ -239,10 +245,10 @@ describe("AUDIT-P0-WAVE-1: Next.js App Router API Authentication & Founder Bound
     }
   });
 
-  it("SECURITY: /api/founder-chamber/unlock issues ephemeral sessionToken without credential Set-Cookie (CSC-05) and rate-limits brute force at 10 failures", async () => {
+  it("SECURITY (R31): /api/founder-chamber/unlock sets HttpOnly SameSite=Strict cookie + ephemeral token and rate-limits brute force at 10 failures", async () => {
     process.env.KEYFLOW_FOUNDER_CHAMBER_KEY = "unlock-secret-key-8888";
 
-    // Valid passkey unlock returns ephemeral token for x-founder-session header (no Set-Cookie write -> CSC-05 compliant)
+    // Valid passkey unlock emits HttpOnly SameSite=Strict kf_founder_chamber cookie under R31
     const okRes = await founderUnlockPost(
       new Request("http://localhost/api/founder-chamber/unlock", {
         method: "POST",
@@ -251,7 +257,10 @@ describe("AUDIT-P0-WAVE-1: Next.js App Router API Authentication & Founder Bound
       }),
     );
     expect(okRes.status).toBe(200);
-    expect(okRes.headers.get("set-cookie")).toBeNull();
+    const setCookie = okRes.headers.get("set-cookie") ?? "";
+    expect(setCookie).toContain(`${FOUNDER_COOKIE_NAME}=`);
+    expect(setCookie).toMatch(/HttpOnly/i);
+    expect(setCookie).toMatch(/SameSite=strict/i);
     const okBody = (await okRes.json()) as { ok?: boolean; unlocked?: boolean; sessionToken?: string };
     expect(okBody.ok).toBe(true);
     expect(okBody.unlocked).toBe(true);

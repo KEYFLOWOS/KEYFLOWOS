@@ -31,13 +31,19 @@ vi.mock("@/lib/api", () => ({
 
 import AdminLoginPage from "@/app/admin/login/page";
 
-const NAMES = ["kf_admin_token", "kf_admin_user_cache", "kf_auth_mode"] as const;
+const METADATA_NAMES = ["kf_admin_user_cache", "kf_auth_mode"] as const;
 let writes: string[] = [];
+let fetchCalls: Array<{ url: string; method: string }> = [];
 
 beforeEach(() => {
   writes = [];
+  fetchCalls = [];
   window.localStorage.clear();
   nav.router.replace.mockReset();
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    fetchCalls.push({ url: String(input), method: (init?.method ?? "GET").toUpperCase() });
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  }));
   const desc = Object.getOwnPropertyDescriptor(Document.prototype, "cookie")!;
   Object.defineProperty(document, "cookie", {
     configurable: true,
@@ -51,11 +57,12 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   delete (document as unknown as { cookie?: string }).cookie;
   window.localStorage.clear();
 });
 
-/** Sign in through the real form; returns each admin cookie's attributes (lower-cased) as last written. */
+/** Sign in through the real form; returns each non-secret metadata cookie's attributes (lower-cased) as last written. */
 async function signIn(): Promise<Map<string, string[]>> {
   render(<AdminLoginPage />);
   fireEvent.change(screen.getByPlaceholderText("admin@example.com"), { target: { value: "admin@alc.test" } });
@@ -73,26 +80,31 @@ async function signIn(): Promise<Map<string, string[]>> {
         .map((a) => a.trim().toLowerCase()),
     );
   }
-  for (const n of NAMES) expect(byName.has(n), `${n} is written`).toBe(true);
+  for (const n of METADATA_NAMES) expect(byName.has(n), `${n} is written`).toBe(true);
+  // R31: kf_admin_token must NEVER be persisted in localStorage or non-HttpOnly document.cookie;
+  // it is scrubbed locally (max-age=0) and persisted via POST /api/admin/session (HttpOnly).
+  expect(window.localStorage.getItem("kf_admin_token")).toBeNull();
+  expect(byName.get("kf_admin_token")).toContain("max-age=0");
+  expect(fetchCalls.some((c) => c.url.endsWith("/api/admin/session") && c.method === "POST")).toBe(true);
   return byName;
 }
 
 const onHttps = window.location.protocol === "https:";
 
 describe(`the admin sign-in's cookies (${window.location.protocol})`, () => {
-  it("ALC-01 each admin cookie is SameSite=Lax", async () => {
+  it("ALC-01 each admin metadata cookie is SameSite=Lax (and kf_admin_token is HttpOnly-only under R31)", async () => {
     const byName = await signIn();
-    for (const n of NAMES) expect(byName.get(n), n).toContain("samesite=lax");
+    for (const n of METADATA_NAMES) expect(byName.get(n), n).toContain("samesite=lax");
   });
 
   it(`ALC-02 Secure is ${onHttps ? "set" : "left off"}`, async () => {
     const byName = await signIn();
-    for (const n of NAMES) expect(byName.get(n)!.includes("secure"), n).toBe(onHttps);
+    for (const n of METADATA_NAMES) expect(byName.get(n)!.includes("secure"), n).toBe(onHttps);
   });
 
   it("ALC-03 path=/ and max-age=86400 are kept", async () => {
     const byName = await signIn();
-    for (const n of NAMES) {
+    for (const n of METADATA_NAMES) {
       expect(byName.get(n), n).toContain("path=/");
       expect(byName.get(n), n).toContain("max-age=86400");
     }

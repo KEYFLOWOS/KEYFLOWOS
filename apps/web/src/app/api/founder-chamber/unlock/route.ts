@@ -7,6 +7,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const FOUNDER_SESSION_COOKIE = "kf_founder_chamber";
 const UNLOCK_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILED_ATTEMPTS = 10;
 const failedUnlockAttempts = new Map<string, number[]>();
@@ -76,10 +77,45 @@ export async function POST(req: Request) {
     );
   }
 
-  // Return ephemeral signed session token for in-memory header auth (`x-founder-session`).
-  // Does not emit a server Set-Cookie credential write, honoring CSC-05 in credential-storage-census.
-  return NextResponse.json(
+  // R31: Persist signed Founder Chamber session strictly in an HttpOnly,
+  // SameSite=Strict cookie (Secure on HTTPS/prod) while preserving the
+  // ephemeral header token for active in-memory SSE streams.
+  const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  const isSecure =
+    process.env.NODE_ENV === "production" ||
+    proto === "https" ||
+    req.url.startsWith("https://");
+
+  const res = NextResponse.json(
     { ok: true, unlocked: true, sessionToken: token },
-    { status: 200 },
+    { status: 200, headers: { "Cache-Control": "private, no-store" } },
   );
+  res.cookies.set(FOUNDER_SESSION_COOKIE, token, {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: isSecure,
+    path: "/",
+    maxAge: 12 * 60 * 60,
+  });
+  return res;
+}
+
+export async function DELETE(req: Request) {
+  const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  const isSecure =
+    process.env.NODE_ENV === "production" ||
+    proto === "https" ||
+    req.url.startsWith("https://");
+  const res = NextResponse.json(
+    { ok: true, unlocked: false },
+    { status: 200, headers: { "Cache-Control": "private, no-store" } },
+  );
+  res.cookies.set(FOUNDER_SESSION_COOKIE, "", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: isSecure,
+    path: "/",
+    maxAge: 0,
+  });
+  return res;
 }
