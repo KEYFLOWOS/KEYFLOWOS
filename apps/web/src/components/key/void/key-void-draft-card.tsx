@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check, Copy, Loader2, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Copy, Loader2, MessageCircle, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { VoidDraftCard } from "@/lib/key-void/void-command-engine";
 
@@ -26,6 +27,14 @@ export function KeyVoidDraftCard({
   onDiscard: () => void;
   onOpenPortal: (href: string) => void;
 }) {
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  const handleCopyShare = (text: string) => {
+    void navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedShare(true);
+    window.setTimeout(() => setCopiedShare(false), 1800);
+  };
+
   return (
     <AnimatePresence>
       {draft && draft.status !== "cancelled" && (
@@ -130,16 +139,39 @@ export function KeyVoidDraftCard({
                 </button>
               </>
             ) : (
-              draft.portalLink && (
-                <button
-                  type="button"
-                  onClick={() => onOpenPortal(draft.portalLink!.href)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 transition-colors"
-                >
-                  <span>{draft.portalLink.label}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              )
+              <div className="flex flex-wrap items-center gap-2 w-full">
+                {draft.shareAction && (
+                  <>
+                    <a
+                      href={draft.shareAction.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_24px_-6px_rgba(16,185,129,0.55)] hover:brightness-110 active:scale-95 transition-all"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{draft.shareAction.label}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyShare(draft.shareAction!.copyText)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/35 bg-teal-500/12 px-3 py-2 text-xs font-medium text-teal-200 hover:bg-teal-500/20 transition-colors"
+                    >
+                      {copiedShare ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+                      <span>{copiedShare ? "Copied!" : "Copy Link & Msg"}</span>
+                    </button>
+                  </>
+                )}
+                {draft.portalLink && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenPortal(draft.portalLink!.href)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 transition-colors"
+                  >
+                    <span>{draft.portalLink.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </motion.div>

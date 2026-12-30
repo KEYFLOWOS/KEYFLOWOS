@@ -76,7 +76,8 @@ import {
 } from "@/lib/key-void/key-interaction-journal";
 import { apiPost } from "@/lib/client/transport";
 import { createInvoice, createProduct } from "@/lib/client/crm-custom-fields-bookings";
-import { createQuote } from "@/lib/client/quotes-identity-services";
+import { createQuote, createQuotePublicLink, updateQuoteStatus } from "@/lib/client/quotes-identity-services";
+import { buildQuickSaleShareAction } from "@/lib/key-void/quick-sale-share";
 import { createExpense, fetchExpenseSummary } from "@/lib/client/expenses-ai-chat";
 import { addContactNote, createContact, fetchBookings, fetchContacts, fetchInvoices, fetchProducts } from "@/lib/client/crm-contacts";
 import { ensureTokenCookieMirror, ensureWorkspace, getStoredBusinessId, getStoredToken } from "@/lib/workspace";
@@ -762,7 +763,21 @@ export function KeyVoidLyricsOS({
           const inv = invRes.data;
           const invHref = `/app/commerce/invoices/${encodeURIComponent(inv.id)}`;
           const invLabel = inv.invoiceNumber ? `Open Invoice #${inv.invoiceNumber}` : "Open Saved Invoice";
-          const reply = `Saved real invoice ${inv.invoiceNumber ? `#${inv.invoiceNumber} ` : ""}for ${clientName} in your database ($0 AI spend).`;
+          const invPublicUrl =
+            (inv as { paymentUrl?: string | null; publicUrl?: string | null }).paymentUrl ??
+            (inv as { paymentUrl?: string | null; publicUrl?: string | null }).publicUrl ??
+            invHref;
+          const shareAction = buildQuickSaleShareAction({
+            kind: "invoice",
+            documentNumber: inv.invoiceNumber,
+            clientName,
+            clientPhone: matched?.phone,
+            itemDescription: itemDesc,
+            amountLabel: getField("amount") || `$${amount}`,
+            dueLabel: getField("due") || undefined,
+            publicUrl: invPublicUrl,
+          });
+          const reply = `Saved real invoice ${inv.invoiceNumber ? `#${inv.invoiceNumber} ` : ""}for ${clientName} in your database ($0 AI spend). Tap Send on WhatsApp below to deliver it in 1 tap.`;
 
           recordExecutedAction({
             id: draft.id,
@@ -778,6 +793,7 @@ export function KeyVoidLyricsOS({
             ...draft,
             status: "approved",
             portalLink: { label: invLabel, href: invHref, tone: "amber" },
+            shareAction,
           });
           setTurns((prev) => [
             ...prev,
@@ -841,11 +857,33 @@ export function KeyVoidLyricsOS({
             throw new Error(qtRes.error || "Could not create quote.");
           }
 
-          const reply = `Saved real quote ${qtRes.data.quoteNumber ? `#${qtRes.data.quoteNumber} ` : ""}for ${clientName} in Postgres ($0 AI spend).`;
+          let quotePublicUrl: string | undefined;
+          try {
+            await updateQuoteStatus(qtRes.data.id, "SENT", businessId);
+            const linkRes = await createQuotePublicLink(businessId, qtRes.data.id);
+            if (linkRes.data?.url) quotePublicUrl = linkRes.data.url;
+            else if (linkRes.data?.token) quotePublicUrl = `/quote/${encodeURIComponent(linkRes.data.token)}`;
+          } catch {
+            // Quote stays saved even if public link minting is unavailable
+          }
+
+          const shareAction = buildQuickSaleShareAction({
+            kind: "quote",
+            documentNumber: qtRes.data.quoteNumber,
+            clientName,
+            clientPhone: matched?.phone,
+            itemDescription: itemDesc,
+            amountLabel: getField("amount") || `$${amount}`,
+            dueLabel: getField("due") || undefined,
+            publicUrl: quotePublicUrl ?? "/app/commerce",
+          });
+
+          const reply = `Saved real quote ${qtRes.data.quoteNumber ? `#${qtRes.data.quoteNumber} ` : ""}for ${clientName}${quotePublicUrl ? " with a live clickable acceptance link" : ""} ($0 AI spend). Tap Send on WhatsApp below to deliver it in 1 tap.`;
           setActiveDraft({
             ...draft,
             status: "approved",
             portalLink: { label: "Open Sales & Quotes", href: "/app/commerce", tone: "amber" },
+            shareAction,
           });
           setTurns((prev) => [
             ...prev,

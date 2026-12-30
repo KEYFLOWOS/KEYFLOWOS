@@ -38,6 +38,8 @@ export interface VoidLiveQueryRequest {
   method?: string;
 }
 
+import type { VoidShareAction } from "@/lib/key-void/quick-sale-share";
+
 export interface VoidPortalLink {
   label: string;
   href: string;
@@ -61,6 +63,7 @@ export interface VoidDraftCard {
   embedSnippet?: string;
   primaryActionLabel: string;
   portalLink?: VoidPortalLink;
+  shareAction?: VoidShareAction;
   meta?: Record<string, string>;
 }
 
