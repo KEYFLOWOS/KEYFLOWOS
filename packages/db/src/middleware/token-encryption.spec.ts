@@ -420,3 +420,69 @@ describe('SEC-CONNECTOR-TOKEN-ENCRYPTION: IntegrationConnection.authData at-rest
     ).rejects.toThrow(/requires a real key/i);
   });
 });
+
+describe('assertProductionTokenEncryptionKey (RR-DB-CRYPTO-PROD-GUARD)', () => {
+  const RING_VARS = ['TOKEN_ENCRYPTION_KEY_RING', 'TOKEN_ENCRYPTION_ACTIVE_KEY_ID'] as const;
+  const savedRing: Record<string, string | undefined> = {};
+
+  beforeEach(() => {
+    for (const v of RING_VARS) {
+      savedRing[v] = process.env[v];
+      delete process.env[v];
+    }
+  });
+
+  afterEach(() => {
+    for (const v of RING_VARS) {
+      if (savedRing[v] === undefined) delete process.env[v];
+      else process.env[v] = savedRing[v];
+    }
+  });
+
+  it('refuses boot in production (case/whitespace normalized) when all key vars are unset, blank, or dev fallback', () => {
+    const devLiteral = ['dev', 'only', 'local', 'key', 'not', 'for', 'production'].join('-');
+    for (const prodEnv of ['production', 'PRODUCTION', ' production ']) {
+      process.env.NODE_ENV = prodEnv;
+      expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).toThrow(
+        /CONNECTOR_CREDENTIALS_KEY.*CREDENTIALS_ENCRYPTION_KEY.*JWT_SECRET/,
+      );
+    }
+
+    process.env.NODE_ENV = 'production';
+    process.env.JWT_SECRET = '   ';
+    expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).toThrow(/Refusing to start/);
+
+    process.env.JWT_SECRET = devLiteral;
+    expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).toThrow(/Refusing to start/);
+  });
+
+  it('fails closed in production when TOKEN_ENCRYPTION_KEY_RING is malformed even if JWT_SECRET is set', () => {
+    process.env.NODE_ENV = 'production';
+    process.env.JWT_SECRET = 'valid-legacy-jwt';
+    process.env.TOKEN_ENCRYPTION_KEY_RING = '{bad-json';
+    expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).toThrow(/Refusing to start/);
+  });
+
+  it('passes in production when any real legacy key or valid key ring is configured', () => {
+    process.env.NODE_ENV = 'production';
+    for (const keyVar of KEY_VARS) {
+      for (const v of KEY_VARS) delete process.env[v];
+      process.env[keyVar] = `prod-real-${keyVar.toLowerCase()}`;
+      expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).not.toThrow();
+    }
+
+    for (const v of KEY_VARS) delete process.env[v];
+    process.env.TOKEN_ENCRYPTION_KEY_RING = JSON.stringify({ k1: 'ring-prod-secret-k1' });
+    process.env.TOKEN_ENCRYPTION_ACTIVE_KEY_ID = 'k1';
+    expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).not.toThrow();
+  });
+
+  it('allows development and test boot without any key env var set (negative control)', () => {
+    for (const nonProd of ['development', 'test', undefined]) {
+      if (nonProd === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = nonProd;
+      expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).not.toThrow();
+    }
+  });
+});
+

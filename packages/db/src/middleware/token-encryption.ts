@@ -188,6 +188,21 @@ export function isProductionTokenEncryptionEnv(): boolean {
   return (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 }
 
+/**
+ * Boot-time fail-fast guard (RR-DB-CRYPTO-PROD-GUARD, V1-72; D-261, D-262, D-174, OQ-5).
+ * Refuses server startup in production when no real token encryption key is configured
+ * (none of CONNECTOR_CREDENTIALS_KEY, CREDENTIALS_ENCRYPTION_KEY, JWT_SECRET, or a
+ * valid TOKEN_ENCRYPTION_KEY_RING), so misconfiguration fails at deploy rather than
+ * at the first token read/write. Development and test retain the in-repo fallback.
+ */
+export function assertProductionTokenEncryptionKey(): void {
+  if (!isProductionTokenEncryptionEnv()) return;
+  if (tokenEncryptionKeySource() !== null) return;
+  throw new Error(
+    `[FATAL] Token encryption requires a real key in ${KEY_ENV_CHAIN.join(', ')} (or a valid TOKEN_ENCRYPTION_KEY_RING) in production. Refusing to start.`,
+  );
+}
+
 function getDerivedKey(): Buffer {
   const source = legacyTokenEncryptionKeySource();
   const secret = source ? process.env[source] : undefined;
