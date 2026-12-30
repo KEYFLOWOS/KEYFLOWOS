@@ -22,6 +22,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/briefing",
   "/app/budgeting",
   "/app/budgeting/planner",
+  "/app/business-ops",
   "/app/calendar",
   "/app/call-tasks",
   "/app/call-tasks/[id]",
