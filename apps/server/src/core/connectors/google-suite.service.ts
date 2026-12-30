@@ -10,7 +10,7 @@ import { getCurrentBusinessId } from '../tenant/tenant-context';
 import { ConnectorRegistryService } from './connector-registry.service';
 import { ConnectorActivityService } from './connector-activity.service';
 import type { ConnectorType } from './connector.interface';
-import type { GmailService } from '../../modules/commerce/gmail.service';
+import { GMAIL_PORT, type GmailPort } from '../ports/commerce-structure-ports';
 
 const GOOGLE_SUITE_NONCE_PREFIX = 'oauth:nonce:google-suite:';
 
@@ -46,11 +46,10 @@ interface OAuthState {
  * connect or disconnect gmail here resolve it from the application container,
  * and fail closed (503) when it is not there rather than skip the rule.
  */
-export async function resolveGmailService(moduleRef: ModuleRef): Promise<GmailService> {
-  const { GmailService: GmailServiceClass } = await import('../../modules/commerce/gmail.service');
-  let gmail: GmailService | undefined;
+export async function resolveGmailService(moduleRef: ModuleRef): Promise<GmailPort> {
+  let gmail: GmailPort | undefined;
   try {
-    gmail = moduleRef.get(GmailServiceClass, { strict: false });
+    gmail = moduleRef.get<GmailPort>(GMAIL_PORT, { strict: false });
   } catch (__nfErr) { logNonFatalError('google-suite.service', __nfErr);
     gmail = undefined;
   }
@@ -143,7 +142,7 @@ export class GoogleSuiteService {
   ) {}
 
   /** The commerce GmailService (owner rule, pending/confirm binding); 503 when absent. */
-  gmailBinding(): Promise<GmailService> {
+  gmailBinding(): Promise<GmailPort> {
     return resolveGmailService(this.moduleRef);
   }
 

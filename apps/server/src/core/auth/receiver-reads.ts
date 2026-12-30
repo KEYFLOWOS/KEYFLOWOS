@@ -4,7 +4,7 @@ import { ForbiddenException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
 import { LEVEL_RANK } from '../authority/module-vocabulary';
 import { memberModuleLevel, type ModuleLevelActor } from './member-module-level';
-import { resolveCrmAccess, visibilityClause } from '../../modules/crm/crm-permissions.helper';
+import { resolveCrmAccess, visibilityClause } from '../crm/crm-permissions.helper';
 
 /**
  * SWEEP-P0-SCOPES round 2 class repair (CLASS A; findings WHP-1, WHP-2): what a member must read before

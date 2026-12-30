@@ -1,13 +1,13 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Inject, Injectable, Optional } from '@nestjs/common';
-import { BlueprintService } from '../../modules/blueprint/blueprint.service';
+import { BLUEPRINT_INTEGRITY_PORT, type BlueprintIntegrityPort } from '../ports/platform-ports';
 import { PrismaService } from '../prisma/prisma.service';
-import { genomeReaderReadsRevenue } from '../../modules/business-genome/key-genome/genome-finance-scope';
-import type { DnaSectionKey } from '../../modules/blueprint/blueprint.types';
+import { genomeReaderReadsRevenue } from './genome-reader-revenue';
+import type { DnaSectionKey } from '../blueprint/blueprint.types';
 
 @Injectable()
 export class GenomeGateGuard implements CanActivate {
   constructor(
-    @Inject(BlueprintService) private readonly blueprint: BlueprintService,
+    @Inject(BLUEPRINT_INTEGRITY_PORT) private readonly blueprint: BlueprintIntegrityPort,
     // FU-GENOME-EVOLUTION-SURFACES (D-233): to name the integrity only to a revenue reader. Optional so every existing
     // construction keeps working; without it the integrity is left out (fail closed).
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,

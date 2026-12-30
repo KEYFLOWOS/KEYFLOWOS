@@ -1,4 +1,4 @@
-import { Global, Module, forwardRef } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { ConnectorRegistryService } from './connector-registry.service';
 import { ConnectorActivityService } from './connector-activity.service';
 import { ConnectorHealthMonitorService } from './connector-health-monitor.service';
@@ -11,8 +11,6 @@ import { ConnectorInitializerService } from './connector-initializer.service';
 import { GoogleSuiteService } from './google-suite.service';
 import { GoogleSuiteController } from './google-suite.controller';
 import { FormWebhookController } from './form-webhook.controller';
-import { NotificationsModule } from '../../modules/notifications/notifications.module';
-import { KeyInboxModule } from '../../modules/key-inbox/key-inbox.module';
 import {
   GmailConnector,
   GmailIngestionService,
@@ -42,7 +40,6 @@ import {
 
 @Global()
 @Module({
-  imports: [NotificationsModule, forwardRef(() => KeyInboxModule)],
   controllers: [ConnectorController, GoogleSuiteController, FormWebhookController],
   providers: [
     ConnectorRegistryService,

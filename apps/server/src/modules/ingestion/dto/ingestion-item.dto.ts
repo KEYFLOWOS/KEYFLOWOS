@@ -34,19 +34,7 @@ export class RejectItemDto {
   reason?: string;
 }
 
-export class UpdateInboxConfigDto {
-  @IsOptional()
-  intakeEnabled?: boolean;
-
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @IsOptional()
-  autoApproveThreshold?: number | null;
-
-  @IsOptional()
-  createContactsAutomatically?: boolean;
-}
+export { UpdateInboxConfigDto } from '../../../core/connectors/dto/update-inbox-config.dto';
 
 export class ListIngestionItemsQuery {
   @IsString()
