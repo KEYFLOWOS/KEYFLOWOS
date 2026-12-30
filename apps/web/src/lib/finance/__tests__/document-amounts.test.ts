@@ -21,7 +21,7 @@
  *                      or discount count as 0, a blank discount means none
  */
 import { describe, it, expect } from "vitest";
-import { computeDocumentAmounts as serverAmounts, lineAmount as serverLine } from "../../../../../server/src/modules/commerce/money";
+import { computeDocumentAmounts as serverAmounts, lineAmount as serverLine } from "@keyflow/shared";
 
 type Amounts = { lineTotals: number[]; subtotal: number; taxAmount: number; discountAmount: number; total: number };
 type Input = { lines: number[]; taxRate?: number | null; discountType?: string | null; discountValue?: number | null };
