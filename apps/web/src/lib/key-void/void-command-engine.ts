@@ -88,6 +88,9 @@ interface RouteRule {
 }
 
 const ROUTE_RULES: readonly RouteRule[] = [
+  { keywords: /\b(business[\s\w]{0,10}readiness|launch[\s\w]{0,10}(?:score|checklist|os)|business[\s\w]{0,10}scoreboard|what should i do next)\b/i, label: "Open 0-100% Business Launch Scoreboard", href: "/app/launch-os?tab=readiness", reply: "Opening your live 0–100% Business Launch Scoreboard with your exact next tap.", tone: "amber" },
+  { keywords: /\b(rfm|retention[\s\w]{0,12}autopilot|win[\s-]back[\s\w]{0,10}customers|referral[\s\w]{0,10}autopilot|churn[\s\w]{0,10}risk)\b/i, label: "Open RFM Retention & Win-Back", href: "/app/launch-os?tab=retention", reply: "Opening your RFM Customer Retention, Win-Back & Referral Autopilot.", tone: "teal" },
+  { keywords: /\b(no[\s-]show|deposit[\s\w]{0,10}guard|booking[\s\w]{0,10}protection|field[\s\w]{0,8}ops)\b/i, label: "Open Bookings Deposit Guard", href: "/app/launch-os?tab=field-ops", reply: "Opening Bookings No-Show Protection & Exact-Cent Deposit Guard.", tone: "amber" },
   { keywords: /\b(snap[\s\w]{0,12}receipt|scan[\s\w]{0,12}receipt|bank[\s\w]{0,12}alert|bank[\s\w]{0,12}match|match[\s\w]{0,12}deposit|cpa[\s\w]{0,12}export|phone[\s\w]{0,12}books)\b/i, label: "Open Phone Receipt & Bank Match", href: "/app/ceo-ops?tab=capture", reply: "Opening 5-Second Phone Receipt Snap, Bank Alert Matcher & CPA Export.", tone: "amber" },
   { keywords: /\b(cash[\s\w]{0,10}runway|90[\s-]day[\s\w]{0,10}runway|runway[\s\w]{0,10}sim|monte[\s\w]{0,10}carlo|cash[\s\w]{0,10}crunch|ceo[\s\w]{0,8}ops)\b/i, label: "Open 90-Day Cash Runway", href: "/app/ceo-ops?tab=runway", reply: "Opening your 90-Day Cashflow Runway Digital Twin & Bottleneck Detector.", tone: "teal" },
   { keywords: /\b(saas[\s\w]{0,12}saving|cancel[\s\w]{0,16}(?:old[\s\w]{0,8})?(?:saas|apps|bills|subscriptions)|replace[\s\w]{0,12}saas|saas[\s\w]{0,10}eliminator|old[\s\w]{0,10}saas)\b/i, label: "Open SaaS Bill Eliminator", href: "/app/ceo-ops?tab=savings", reply: "Opening your SaaS Bill Eliminator & Live Monthly Savings Meter.", tone: "amber" },
@@ -469,6 +472,45 @@ export function evaluateVoidUtterance(
         { label: "30-Day Content & Ads ROI", href: "/app/brand-setup?step=campaigns", tone: "teal" },
         { label: "Receipts, Runway & SaaS Savings", href: "/app/ceo-ops", tone: "amber" },
       ],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(business[\s\w]{0,10}readiness|launch[\s\w]{0,10}(?:score|checklist|os)|business[\s\w]{0,10}scoreboard|what should i do next)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your live 0–100% Business Launch Scoreboard so you see every active pillar and your exact next tap.",
+      portalLinks: [{ label: "Open 0-100% Launch Scoreboard", href: "/app/launch-os?tab=readiness", tone: "amber" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(rfm|retention[\s\w]{0,12}autopilot|churn[\s\w]{0,10}risk)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your live RFM Retention & Win-Back Autopilot to turn one-time buyers into VIP repeat clients.",
+      portalLinks: [{ label: "Open RFM Retention & Win-Back", href: "/app/launch-os?tab=retention", tone: "teal" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(no[\s-]show|deposit[\s\w]{0,10}guard|booking[\s\w]{0,10}protection|field[\s\w]{0,8}ops)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your Bookings No-Show Risk & Exact-Cent Deposit Guard.",
+      portalLinks: [{ label: "Open Bookings Deposit Guard", href: "/app/launch-os?tab=field-ops", tone: "amber" }],
       nextDraft: activeDraft,
       draftMutated: false,
       shouldPushUndo: false,

@@ -77,4 +77,10 @@ describe("void-command-engine: questions answer with live data instead of deflec
     expect(evaluateVoidUtterance("check my 90-day cash runway", null).portalLinks[0]?.href).toBe("/app/ceo-ops?tab=runway");
     expect(evaluateVoidUtterance("what old saas bills can I cancel", null).portalLinks[0]?.href).toBe("/app/ceo-ops?tab=savings");
   });
+
+  it("routes business readiness, RFM retention, and booking deposit guard to /app/launch-os", () => {
+    expect(evaluateVoidUtterance("check my business readiness score", null).portalLinks[0]?.href).toBe("/app/launch-os?tab=readiness");
+    expect(evaluateVoidUtterance("open rfm retention autopilot", null).portalLinks[0]?.href).toBe("/app/launch-os?tab=retention");
+    expect(evaluateVoidUtterance("protect bookings against no-show", null).portalLinks[0]?.href).toBe("/app/launch-os?tab=field-ops");
+  });
 });

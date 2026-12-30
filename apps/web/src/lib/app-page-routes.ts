@@ -147,6 +147,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/key/voice-sessions",
   "/app/key/voice-settings",
   "/app/keyflow-command",
+  "/app/launch-os",
   "/app/learn",
   "/app/legal",
   "/app/market",
