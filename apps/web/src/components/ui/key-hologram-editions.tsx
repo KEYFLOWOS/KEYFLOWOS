@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
+import { prefersReducedMotionCached, useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
 import type {
   KeyAvatarPaletteConfig,
   KeyAvatarRenderStyle,
@@ -21,40 +22,29 @@ import {
   rotateVec5,
 } from "@/lib/key-avatar/key-geometry-math";
 
+import {
+  buildSculptedKeyholeGeometry,
+  buildRevolvedKeyholeGeometry,
+  buildInfallingToroidalStreamGeometry,
+  createInfallingMagneticStreamMaterial,
+  createGlassAuroraFieldMaterial,
+} from "./hologram-editions/keyhole-and-stream-shaders";
+import {
+  buildFullereneLiquidGlassDomeGeometry,
+  create3DDimensionalWaveShellMaterial,
+  createTesseractCrystalCageMaterial,
+  createOmniscientEyeIrisMaterial,
+} from "./hologram-editions/crystal-and-eye-shaders";
+import {
+  createCelestialHaloMaterial,
+  createSentientBrainMaterial,
+} from "./hologram-editions/celestial-and-brain-shaders";
+
+export { buildSculptedKeyholeGeometry };
+
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function buildSculptedKeyholeGeometry(): THREE.ExtrudeGeometry {
-  const shape = new THREE.Shape();
-  const headR = 0.24;
-  const headY = 0.21;
-  const neckHalfW = 0.095;
-  const baseHalfW = 0.185;
-  const baseY = -0.44;
-  const joinAngle = Math.asin(neckHalfW / headR);
-  const startAngle = -Math.PI / 2 + joinAngle;
-  const endAngle = (3 * Math.PI) / 2 - joinAngle;
-
-  shape.absarc(0, headY, headR, startAngle, endAngle, false);
-  shape.lineTo(-baseHalfW, baseY);
-  shape.lineTo(baseHalfW, baseY);
-  shape.closePath();
-
-  const geom = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.22,
-    bevelEnabled: true,
-    bevelThickness: 0.045,
-    bevelSize: 0.032,
-    bevelSegments: 5,
-    curveSegments: 36,
-  });
-  geom.translate(0, 0, -0.11);
-  return geom;
-}
+const prefersReducedMotion = prefersReducedMotionCached;
 
 function SculptedKeyholeCore({
   palette,
@@ -70,6 +60,7 @@ function SculptedKeyholeCore({
   onHoverPortal: (hovered: boolean) => void;
 }) {
   const geom = useMemo(() => buildSculptedKeyholeGeometry(), []);
+  useDisposeThree([geom]);
   return (
     <group
       scale={scale * (hot ? 1.07 : 1.0)}
@@ -585,50 +576,6 @@ function MetatronPlatonicAssembly({
  * (`THREE.LatheGeometry`). Every horizontal viewing angle (0°..360°) displays the exact same
  * smooth, sculptural, rounded keyhole silhouette with zero flat seams or boxy intersections.
  */
-function buildRevolvedKeyholeGeometry(): THREE.LatheGeometry {
-  const pts: THREE.Vector2[] = [];
-  const headY = 0.21;
-  const headR = 0.235;
-  const neckR = 0.086;
-  const baseR = 0.19;
-  const baseY = -0.44;
-
-  // 1. Bottom center -> smoothly rounded base bevel
-  pts.push(new THREE.Vector2(0.0, baseY));
-  pts.push(new THREE.Vector2(baseR * 0.78, baseY));
-  pts.push(new THREE.Vector2(baseR * 0.94, baseY + 0.012));
-  pts.push(new THREE.Vector2(baseR, baseY + 0.036));
-  pts.push(new THREE.Vector2(baseR * 0.985, baseY + 0.07));
-
-  // 2. Smoothly tapered conical stem up toward the spherical head
-  const neckY = headY - Math.sqrt(headR * headR - neckR * neckR);
-  const stemSteps = 10;
-  for (let i = 1; i <= stemSteps; i += 1) {
-    const f = i / stemSteps;
-    const y = baseY + 0.07 + (neckY - 0.035 - (baseY + 0.07)) * f;
-    const r = baseR * 0.985 + (neckR * 1.06 - baseR * 0.985) * f;
-    pts.push(new THREE.Vector2(r, y));
-  }
-
-  // 3. Smooth organic neck fillet into the upper sphere
-  pts.push(new THREE.Vector2(neckR, neckY - 0.01));
-  pts.push(new THREE.Vector2(neckR * 1.03, neckY + 0.012));
-
-  // 4. Spherical upper keyhole head sweeping smoothly over the north pole
-  const startTheta = Math.asin(Math.max(-1, Math.min(1, (neckY + 0.018 - headY) / headR)));
-  const headSteps = 28;
-  for (let i = 0; i <= headSteps; i += 1) {
-    const theta = startTheta + (Math.PI / 2 - startTheta) * (i / headSteps);
-    const r = Math.max(0, Math.cos(theta) * headR);
-    const y = headY + Math.sin(theta) * headR;
-    pts.push(new THREE.Vector2(r, y));
-  }
-
-  const geom = new THREE.LatheGeometry(pts, 64);
-  geom.computeVertexNormals();
-  return geom;
-}
-
 /**
  * Vertically-Revolved 3D Pitch-Black Keyhole Singularity Core with Fresnel Event-Horizon Rim:
  * 100% rounded in 3 dimensions around the vertical Y-axis so every 360° orbit angle shows
@@ -691,6 +638,7 @@ export function RevolvedKeyholeCore({
       }),
     [palette.ivory, palette.primary, palette.secondary, hot, rimExp],
   );
+  useDisposeThree([geom, rimMat]);
 
   return (
     <group
@@ -709,295 +657,6 @@ export function RevolvedKeyholeCore({
       <mesh geometry={geom} material={rimMat} />
     </group>
   );
-}
-
-/**
- * Component 2 Geometry — Sculptural Tapered 3D Toroidal Magnetic Stream:
- * Arches cleanly out of the keyhole's south/north vortex, sweeps wide around the 3D sphere
- * in a true golden-spiral dipole torus, and tapers smoothly directly INTO the dark nothingness
- * of the Keyhole Singularity at (0,0,0). Thick sculptural body at the outer arch, tapering
- * into the portal core so it reads as a solid interacting magnetic stream (not a thin wire).
- */
-function buildInfallingToroidalStreamGeometry(
-  streamIndex: number,
-  totalStreams: number,
-  archRadius: number,
-  twistRad: number,
-): THREE.BufferGeometry {
-  const basePhi = (streamIndex / totalStreams) * Math.PI * 2;
-  const tubularSegs = 84;
-  const radialSegs = 10;
-
-  // Parametric toroidal dipole path: u in [0, 1] starts deep inside bottom of keyhole,
-  // erupts upward & outward into a wide 3D spiral magnetic arch, and plunges directly back
-  // into the top/center void of the keyhole!
-  const spine: THREE.Vector3[] = [];
-  for (let i = 0; i <= tubularSegs; i += 1) {
-    const u = i / tubularSegs;
-    // Polar angle theta from -PI/2 (south sink inside keyhole) to +PI/2 (north sink inside keyhole)
-    const theta = (u - 0.5) * Math.PI;
-    const cosT = Math.cos(theta);
-    // True magnetic dipole equation r = R * cos^2(theta) -> guarantees smooth convergence into (0,0,0)!
-    const rRadial = archRadius * cosT * cosT;
-    const y = archRadius * 0.92 * Math.sin(theta) * (0.42 + 0.58 * cosT);
-    const phi = basePhi + (u - 0.5) * twistRad;
-    spine.push(new THREE.Vector3(rRadial * Math.cos(phi), y, rRadial * Math.sin(phi)));
-  }
-
-  const curve = new THREE.CatmullRomCurve3(spine, false, "centripetal");
-  const frames = curve.computeFrenetFrames(tubularSegs, false);
-
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
-
-  const P = new THREE.Vector3();
-  const N = new THREE.Vector3();
-  const B = new THREE.Vector3();
-  const vPos = new THREE.Vector3();
-  const vNorm = new THREE.Vector3();
-
-  for (let i = 0; i <= tubularSegs; i += 1) {
-    const u = i / tubularSegs;
-    curve.getPointAt(u, P);
-    N.copy(frames.normals[i]);
-    B.copy(frames.binormals[i]);
-
-    // Sculptural taper: thick solid ribbon (0.036) along the outer magnetic arch,
-    // tapering smoothly down to 0.005 as it plunges into the keyhole's nothingness!
-    const archFactor = Math.sin(u * Math.PI);
-    const radius = 0.005 + 0.033 * Math.pow(archFactor, 0.85);
-
-    for (let j = 0; j <= radialSegs; j += 1) {
-      const v = j / radialSegs;
-      const angle = v * Math.PI * 2;
-      const sinA = Math.sin(angle);
-      const cosA = -Math.cos(angle);
-
-      vNorm.set(
-        cosA * N.x + sinA * B.x,
-        cosA * N.y + sinA * B.y,
-        cosA * N.z + sinA * B.z,
-      ).normalize();
-
-      vPos.copy(P).addScaledVector(vNorm, radius);
-      positions.push(vPos.x, vPos.y, vPos.z);
-      normals.push(vNorm.x, vNorm.y, vNorm.z);
-      uvs.push(u, v);
-    }
-  }
-
-  const stride = radialSegs + 1;
-  for (let i = 0; i < tubularSegs; i += 1) {
-    for (let j = 0; j < radialSegs; j += 1) {
-      const a = i * stride + j;
-      const b = (i + 1) * stride + j;
-      const c = (i + 1) * stride + (j + 1);
-      const d = i * stride + (j + 1);
-      indices.push(a, b, d);
-      indices.push(b, c, d);
-    }
-  }
-
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geom.setIndex(indices);
-  return geom;
-}
-
-/**
- * Solid Sculptural Toroidal Magnetic Stream Shader:
- * Renders solid 3D shaded magnetic streams with flowing energy currents that accelerate
- * toward the keyhole event horizon and dissolve smoothly INTO the dark nothingness (#000000).
- */
-function createInfallingMagneticStreamMaterial(
-  colorA: string,
-  colorB: string,
-  ivoryColor: string,
-  coronaIntensity: number,
-  phaseOffset: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: true,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uIntegrity: { value: 0.85 },
-      uColorA: { value: new THREE.Color(colorA) },
-      uColorB: { value: new THREE.Color(colorB) },
-      uIvory: { value: new THREE.Color(ivoryColor) },
-      uCorona: { value: coronaIntensity },
-      uPhase: { value: phaseOffset },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      void main() {
-        vUv = uv;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform float uIntegrity;
-      uniform vec3 uColorA;
-      uniform vec3 uColorB;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      uniform float uPhase;
-      varying vec2 vUv;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-
-      void main() {
-        float t = uTime * (1.0 + uAudio * 1.15 + uIntegrity * 0.25);
-        float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
-
-        // 3D solid-tube shading: rich glowing core + bright Fresnel glassy edge
-        float fresnel = pow(1.0 - ndv, 2.2);
-        float coreShade = 0.45 + 0.55 * ndv;
-
-        // Distance from the keyhole sink at both ends (u=0 and u=1 plunge into dark nothingness!)
-        float distFromSink = sin(vUv.x * 3.14159265);
-        // Bright event-horizon flare right before merging into pure black nothingness
-        float horizonFlare = exp(-pow((distFromSink - 0.22) * 7.0, 2.0)) * 1.15;
-        // Smooth absorption into pure #000000 nothingness inside the keyhole core
-        float absorbMask = smoothstep(0.03, 0.20, distFromSink);
-
-        // Directional energy waves flowing continuously INTO the keyhole portal
-        float flowA = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 18.8495 - t * 3.4 + uPhase)), 5.0);
-        float flowB = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 12.5663 - t * 2.2 - uPhase)), 3.0);
-
-        vec3 baseCol = mix(uColorA, uColorB, clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.65 + uPhase), 0.0, 1.0));
-        vec3 lit = baseCol * (coreShade * 0.72 + fresnel * 1.15 + flowB * 0.45)
-          + mix(baseCol, uIvory, 0.75) * (flowA * 1.15 + horizonFlare * 0.95);
-
-        // Multiply by absorbMask so the stream physically merges into the pitch-black void!
-        vec3 finalCol = lit * absorbMask * (0.68 + uCorona * 0.24);
-        float alpha = clamp(absorbMask * (0.86 + fresnel * 0.14), 0.0, 0.98);
-        if (alpha < 0.01) discard;
-        gl_FragColor = vec4(finalCol, alpha);
-      }
-    `,
-  });
-}
-
-/**
- * Component 3 — Solid Glass-Like / Aurora Borealis Holo-Glow Field Shader:
- * A tactile, translucent refractive-glass shell closely encasing the Keyhole Portal,
- * rippling with rhythmic geometric-progression (6-fold Seed-of-Life & PHI harmonic)
- * Aurora Borealis holo-glow waves in Electric Teal, Solar Amber, Unlock Gold & Sunlit Ivory.
- */
-function createGlassAuroraFieldMaterial(
-  primaryColor: string,
-  secondaryColor: string,
-  coreColor: string,
-  ivoryColor: string,
-  coronaIntensity: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: THREE.FrontSide,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uIntegrity: { value: 0.85 },
-      uPrimary: { value: new THREE.Color(primaryColor) },
-      uSecondary: { value: new THREE.Color(secondaryColor) },
-      uCore: { value: new THREE.Color(coreColor) },
-      uIvory: { value: new THREE.Color(ivoryColor) },
-      uCorona: { value: coronaIntensity },
-    },
-    vertexShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      void main() {
-        float t = uTime * (0.9 + uAudio * 0.8);
-        vec3 d = normalize(position + vec3(0.0001));
-        float az = atan(d.z, d.x);
-        float el = asin(clamp(d.y, -1.0, 1.0));
-        // Subtle rhythmic geometric-progression breathing of the glass-aurora field
-        float geoBreath = sin(az * 6.0 - t * 1.618) * cos(el * 6.0 + t * 1.0) * 0.022 * (1.0 + uAudio * 0.8);
-        vec3 displaced = position + d * geoBreath;
-        vLocalPos = displaced;
-        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform float uIntegrity;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-
-      void main() {
-        vec3 n = normalize(vNormal);
-        vec3 v = normalize(vViewDir);
-        vec3 d = normalize(vLocalPos + vec3(0.0001));
-        float az = atan(d.z, d.x);
-        float el = asin(clamp(d.y, -1.0, 1.0));
-        float t = uTime * (0.85 + uAudio * 0.95 + uIntegrity * 0.2);
-
-        // 1. Tactile Glass-Like Optical Fresnel Rim & Specular Highlight
-        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-        float glassFresnel = pow(1.0 - ndv, 2.8);
-        vec3 lightDir = normalize(vec3(0.45, 0.78, 0.55));
-        float spec = pow(max(0.0, dot(n, normalize(lightDir + v))), 42.0);
-
-        // 2. Rhythmic Geometric-Progression Sacred Standing Waves (6-fold Seed-of-Life + PHI cascade)
-        float prog1 = pow(max(0.0, 0.5 + 0.5 * cos(az * 6.0 - t * 1.61803 + el * 3.0)), 4.0);
-        float prog2 = pow(max(0.0, 0.5 + 0.5 * cos(el * 12.0 - t * 2.61803 + sin(az * 3.0) * 1.4)), 5.0);
-        float seedLattice = pow(
-          max(0.0, 0.5 + 0.5 * cos(az * 6.0 + sin(el * 4.0 + t * 0.8)) * cos(el * 6.0 - t * 1.0)),
-          3.5
-        );
-
-        // 3. Silky Aurora Borealis Holo-Glow Curtains
-        float curtain = pow(max(0.0, 0.5 + 0.5 * sin(az * 4.0 + sin(el * 3.0 - t * 0.95) * 1.7 + t * 1.1)), 2.4);
-        float colorShift = clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.5 + t * 0.6), 0.0, 1.0);
-        vec3 auroraCol = mix(uSecondary, uPrimary, colorShift);
-        auroraCol = mix(auroraCol, uCore, clamp(prog2 * 0.65, 0.0, 0.7));
-
-        vec3 glassBody = auroraCol * (curtain * 0.42 + prog1 * 0.36 + seedLattice * 0.34)
-          + mix(auroraCol, uIvory, 0.72) * (glassFresnel * 1.25 + prog2 * 0.45)
-          + uIvory * spec * 1.35;
-
-        // Keep center crystal-clear over the pitch-black keyhole while rim & aurora glow richly
-        float centerWindow = 0.28 + 0.72 * pow(1.0 - ndv, 1.15);
-        vec3 finalCol = glassBody * centerWindow * (0.72 + uCorona * 0.25) * (1.0 + uAudio * 0.35);
-        float alpha = clamp(
-          (glassFresnel * 0.62 + spec * 0.48 + (curtain * 0.22 + seedLattice * 0.18 + prog2 * 0.16) * centerWindow),
-          0.0,
-          0.78
-        );
-
-        if (alpha < 0.004) discard;
-        gl_FragColor = vec4(finalCol, alpha);
-      }
-    `,
-  });
 }
 
 /**
@@ -1091,6 +750,7 @@ function BiophysicalGenomeAssembly({
       ),
     [palette.secondary, palette.core, palette.primary, palette.ivory, sing.coronaIntensity],
   );
+  useDisposeThree([streamGeoms, primaryStreamMat, secondaryStreamMat, glassAuroraMat, innerHaloMat]);
 
   useFrame((clockState) => {
     const reduced = prefersReducedMotion();
@@ -1332,300 +992,6 @@ function CelestialAstrolabeAssembly({
 }
 
 /**
- * Builds a single merged BufferGeometry for a true 3D Buckminsterfullerene (Truncated Icosahedron:
- * 12 pentagons + 20 hexagons, 60 vertices, 90 great-circle curved struts) with flared liquid-glass
- * Y-junctions at every vertex. Renders in 1 draw call with zero triangular wireframe sticks!
- */
-function buildFullereneLiquidGlassDomeGeometry(radius: number): THREE.BufferGeometry {
-  // 1. Exact 12 unit icosahedron vertices
-  const icoVerts: THREE.Vector3[] = [];
-  const raw: [number, number, number][] = [
-    [0, 1, PHI], [0, -1, PHI], [0, 1, -PHI], [0, -1, -PHI],
-    [1, PHI, 0], [-1, PHI, 0], [1, -PHI, 0], [-1, -PHI, 0],
-    [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1],
-  ];
-  for (const [x, y, z] of raw) {
-    icoVerts.push(new THREE.Vector3(x, y, z).normalize());
-  }
-
-  // 2. Exact 60 truncated-icosahedron vertices (trisecting all 30 directed icosahedron edges)
-  const c60Verts: THREE.Vector3[] = [];
-  for (let i = 0; i < icoVerts.length; i += 1) {
-    for (let j = 0; j < icoVerts.length; j += 1) {
-      if (i === j) continue;
-      if (icoVerts[i].distanceTo(icoVerts[j]) < 1.15) {
-        const p = icoVerts[i]
-          .clone()
-          .multiplyScalar(2 / 3)
-          .addScaledVector(icoVerts[j], 1 / 3)
-          .normalize()
-          .multiplyScalar(radius);
-        c60Verts.push(p);
-      }
-    }
-  }
-
-  // 3. Exact 90 equal-length edges of the truncated icosahedron (12 pentagons + 20 hexagons)
-  const edges: [THREE.Vector3, THREE.Vector3][] = [];
-  const maxEdgeLen = radius * 0.44;
-  for (let i = 0; i < c60Verts.length; i += 1) {
-    for (let j = i + 1; j < c60Verts.length; j += 1) {
-      if (c60Verts[i].distanceTo(c60Verts[j]) < maxEdgeLen) {
-        edges.push([c60Verts[i], c60Verts[j]]);
-      }
-    }
-  }
-
-  // 4. Sweep curved great-circle liquid-glass tubes with flared Y-junction ends into 1 merged geometry
-  const tubularSegs = 8;
-  const radialSegs = 8;
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const indices: number[] = [];
-
-  const P = new THREE.Vector3();
-  const T = new THREE.Vector3();
-  const N = new THREE.Vector3();
-  const B = new THREE.Vector3();
-  const nextP = new THREE.Vector3();
-  const vNorm = new THREE.Vector3();
-  const vPos = new THREE.Vector3();
-
-  let vertexOffset = 0;
-  const stride = radialSegs + 1;
-
-  for (const [a, b] of edges) {
-    for (let i = 0; i <= tubularSegs; i += 1) {
-      const u = i / tubularSegs;
-      P.lerpVectors(a, b, u).normalize().multiplyScalar(radius);
-      const uNext = Math.min(1, u + 0.02);
-      const uPrev = Math.max(0, u - 0.02);
-      nextP.lerpVectors(a, b, uNext).normalize().multiplyScalar(radius);
-      T.lerpVectors(a, b, uPrev).normalize().multiplyScalar(radius);
-      T.subVectors(nextP, T).normalize();
-
-      // Outward spherical normal as frame normal => zero Frenet twist along the dome!
-      N.copy(P).normalize();
-      B.crossVectors(T, N).normalize();
-      N.crossVectors(B, T).normalize();
-
-      // Organic liquid-glass flare at the 3-way hexagonal/pentagonal vertex junctions
-      const endFlare = Math.pow(Math.abs(u * 2 - 1), 2.4);
-      const rTube = 0.023 + 0.024 * endFlare;
-
-      for (let j = 0; j <= radialSegs; j += 1) {
-        const angle = (j / radialSegs) * Math.PI * 2;
-        const cosA = Math.cos(angle);
-        const sinA = Math.sin(angle);
-        vNorm.set(
-          cosA * N.x + sinA * B.x,
-          cosA * N.y + sinA * B.y,
-          cosA * N.z + sinA * B.z,
-        ).normalize();
-        vPos.copy(P).addScaledVector(vNorm, rTube);
-        positions.push(vPos.x, vPos.y, vPos.z);
-        normals.push(vNorm.x, vNorm.y, vNorm.z);
-      }
-    }
-
-    for (let i = 0; i < tubularSegs; i += 1) {
-      for (let j = 0; j < radialSegs; j += 1) {
-        const i0 = vertexOffset + i * stride + j;
-        const i1 = vertexOffset + (i + 1) * stride + j;
-        const i2 = vertexOffset + (i + 1) * stride + (j + 1);
-        const i3 = vertexOffset + i * stride + (j + 1);
-        indices.push(i0, i1, i3);
-        indices.push(i1, i2, i3);
-      }
-    }
-
-    vertexOffset += (tubularSegs + 1) * stride;
-  }
-
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setIndex(indices);
-  return geom;
-}
-
-/**
- * 3D Volumetric Undulating 5D Dimensional-Wave Shell Shader (NO 2D billboarding!):
- * Concentric flickering 5D standing-wave ribbons hugging the 3D revolved Keyhole Singularity
- * in ultraviolet-gold, sunlit ivory & electric teal, rotatable 360° on all axes.
- */
-function create3DDimensionalWaveShellMaterial(
-  palette: KeyAvatarPaletteConfig,
-  sing: KeyAvatarSingularityConfig,
-  layerPhase: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uPrimary: { value: new THREE.Color(palette.primary) },
-      uSecondary: { value: new THREE.Color(palette.secondary) },
-      uCore: { value: new THREE.Color(palette.core) },
-      uIvory: { value: new THREE.Color(palette.ivory) },
-      uMelt: { value: sing.meltAmount },
-      uCorona: { value: sing.coronaIntensity },
-      uPhase: { value: layerPhase },
-    },
-    vertexShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform float uMelt;
-      uniform float uPhase;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      void main() {
-        float t = uTime * (1.0 + uAudio * 1.1);
-        vec3 d = normalize(position + vec3(0.0001));
-        float az = atan(d.z, d.x);
-        float el = asin(clamp(d.y, -1.0, 1.0));
-        // True 3D harmonic wave displacement rippling around the 3D keyhole
-        float w1 = sin(az * 6.0 + el * 4.0 + t * 2.1 + uPhase) * 0.042 * (0.55 + uMelt);
-        float w2 = cos(az * 10.0 - el * 6.0 - t * 2.8 - uPhase) * 0.024 * (0.55 + uMelt);
-        vec3 displaced = position + d * (w1 + w2);
-        vLocalPos = displaced;
-        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      uniform float uPhase;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-
-      void main() {
-        vec3 d = normalize(vLocalPos + vec3(0.0001));
-        float az = atan(d.z, d.x);
-        float el = asin(clamp(d.y, -1.0, 1.0));
-        float t = uTime * (1.0 + uAudio * 1.2);
-
-        float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
-        // Crystal-clear front sightline over the pitch-black 3D Keyhole Singularity:
-        // Waves radiate brightly around the keyhole's silhouette from EVERY 360° angle without covering it!
-        float frontClear = smoothstep(0.24, 0.62, 1.0 - ndv);
-        float limb = pow(1.0 - ndv, 1.8) * frontClear;
-        if (limb < 0.004) discard;
-
-        float rippleA = pow(max(0.0, 0.5 + 0.5 * cos(el * 9.0 + sin(az * 6.0 + t * 2.0 + uPhase) * 1.9 - t * 3.0)), 12.0);
-        float rippleB = pow(max(0.0, 0.5 + 0.5 * cos(az * 8.0 - cos(el * 6.0 - t * 1.7) * 1.7 + t * 2.4 + uPhase)), 11.0);
-        float flicker = 0.9 + 0.1 * sin(t * 6.0 + az * 3.0 + uPhase);
-
-        vec3 colA = mix(uIvory, uCore, clamp(0.45 + 0.45 * sin(el * 3.0 + t), 0.0, 1.0));
-        vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.9 + uPhase), 0.0, 1.0));
-        vec3 col = (colA * rippleA * 1.95 + colB * rippleB * 1.75) * limb * 1.65 * flicker * uCorona;
-        float alpha = clamp((rippleA * 0.72 + rippleB * 0.62) * limb * 1.25, 0.0, 0.92);
-        if (alpha < 0.004) discard;
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-}
-
-function createTesseractCrystalCageMaterial(
-  palette: KeyAvatarPaletteConfig,
-  phaseOffset: number,
-  opacityMult: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uPhase: { value: phaseOffset },
-      uOpacity: { value: opacityMult },
-      uIvory: { value: new THREE.Color(palette.ivory) },
-      uDome: { value: new THREE.Color(palette.dome) },
-      uPrimary: { value: new THREE.Color(palette.primary) },
-      uSecondary: { value: new THREE.Color(palette.secondary) },
-    },
-    vertexShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform float uPhase;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      varying float vWDepth;
-
-      void main() {
-        float t = uTime * (0.52 + uAudio * 0.45);
-        // Lift 3D fullerene vertex into 4D (x, y, z, w) and apply true 4D Tesseract XW + YW rotations!
-        vec3 p = position;
-        float w = sin(length(p.xy) * 1.4 - t * 0.9 + uPhase) * 0.45;
-
-        float axw = sin(t * 0.72 + uPhase) * 0.52;
-        float cx = cos(axw), sx = sin(axw);
-        float x1 = p.x * cx - w * sx;
-        float w1 = p.x * sx + w * cx;
-
-        float ayw = cos(t * 0.56 - uPhase) * 0.46;
-        float cy = cos(ayw), sy = sin(ayw);
-        float y2 = p.y * cy - w1 * sy;
-        float w2 = p.y * sy + w1 * cy;
-
-        // Stereographic 4D -> 3D perspective projection (smooth Tesseract hyper-folding!)
-        float proj = 3.6 / (3.6 - clamp(w2, -1.2, 1.2));
-        vec3 folded = vec3(x1, y2, p.z) * proj;
-        vWDepth = clamp(0.5 + w2 * 0.45, 0.0, 1.0);
-
-        vec4 mv = modelViewMatrix * vec4(folded, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uIvory;
-      uniform vec3 uDome;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform float uOpacity;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      varying float vWDepth;
-
-      void main() {
-        vec3 n = normalize(vNormal);
-        vec3 v = normalize(vViewDir);
-        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-
-        // Ultra-transparent, whisper-thin diamond-polished crystal glass with brand prismatic edge dispersion
-        float fresnel = pow(1.0 - ndv, 4.4);
-        float razorPolish = pow(1.0 - ndv, 12.0);
-        vec3 prism = mix(uSecondary, uPrimary, vWDepth);
-        vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.65 + razorPolish, 0.0, 1.0)) * (fresnel * 0.58 + razorPolish * 1.15)
-          + prism * fresnel * 0.42;
-
-        // Whisper-transparent crystal body (0.012) so the deep black-hole keyhole & brand 5D rift stay crystal clear
-        float alpha = clamp((0.012 + fresnel * 0.24 + razorPolish * 0.34) * uOpacity, 0.0, 0.44);
-        if (alpha < 0.003) discard;
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-}
-
-/**
  * P1 — Crystal Geodesic 5D Rift (True 360° 3D Edition):
  *  - Center: Vertically-revolved 3D rounded pitch-black Keyhole Singularity (zero billboarding!)
  *  - Inner 5D Field: 3 nested 3D undulating ultraviolet-gold, ivory & electric-teal wave shells
@@ -1724,6 +1090,15 @@ function CrystalGeodesicRiftAssembly({
       }),
     [palette.ivory, palette.dome, palette.secondary],
   );
+  useDisposeThree([
+    fullereneGeom,
+    waveShellMatA,
+    waveShellMatB,
+    waveShellMatC,
+    liquidGlassCageMatOuter,
+    liquidGlassCageMatInner,
+    opticalGlassMat,
+  ]);
 
   useFrame((clockState) => {
     const reduced = prefersReducedMotion();
@@ -1849,6 +1224,7 @@ function SigilDiamondSealAssembly({
   const dashedOuterRef = useRef<THREE.Group | null>(null);
 
   const keyholeGeom = useMemo(() => buildRevolvedKeyholeGeometry(), []);
+  useDisposeThree([keyholeGeom]);
   const seedAngles = useMemo(() => Array.from({ length: 6 }, (_, i) => (i * Math.PI * 2) / 6), []);
   const dashAngles = useMemo(() => Array.from({ length: 16 }, (_, i) => (i * Math.PI * 2) / 16), []);
   const cardinalAngles = useMemo(() => [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2], []);
@@ -2006,139 +1382,6 @@ function SigilDiamondSealAssembly({
  *  - Curved 3D Vesica-Piscis eyelids blinking smoothly around the sphere
  *  - Radially striated living KEYFLOWOS brand iris (Solar Amber -> Unlock Gold -> Electric Teal)
  */
-function createOmniscientEyeIrisMaterial(
-  palette: KeyAvatarPaletteConfig,
-  sing: KeyAvatarSingularityConfig,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: true,
-    side: THREE.FrontSide,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uBlink: { value: 0 },
-      uDilation: { value: 1.0 },
-      uGaze: { value: new THREE.Vector2(0, 0) },
-      uPrimary: { value: new THREE.Color(palette.primary) },
-      uSecondary: { value: new THREE.Color(palette.secondary) },
-      uCore: { value: new THREE.Color(palette.core) },
-      uIvory: { value: new THREE.Color(palette.ivory) },
-      uCorona: { value: sing.coronaIntensity },
-    },
-    vertexShader: `
-      varying vec3 vViewNormal;
-      varying vec3 vViewDir;
-      varying vec3 vWorldPos;
-      void main() {
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vViewNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform float uBlink;
-      uniform float uDilation;
-      uniform vec2 uGaze;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      varying vec3 vViewNormal;
-      varying vec3 vViewDir;
-      varying vec3 vWorldPos;
-
-      float smin(float a, float b, float k) {
-        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-        return mix(b, a, h) - k * h * (1.0 - h);
-      }
-
-      float sdTrapezoid(vec2 p, float r1, float r2, float he) {
-        vec2 k1 = vec2(r2, he);
-        vec2 k2 = vec2(r2 - r1, 2.0 * he);
-        p.x = abs(p.x);
-        vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
-        vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
-        float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
-        return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
-      }
-
-      float sdKeyhole(vec2 p) {
-        vec2 q = p / uDilation;
-        float head = length(q - vec2(0.0, 0.13)) - 0.165;
-        float stem = sdTrapezoid(q - vec2(0.0, -0.145), 0.12, 0.065, 0.21);
-        return smin(head, stem, 0.032) * uDilation;
-      }
-
-      void main() {
-        vec3 n = normalize(vViewNormal);
-        vec3 v = normalize(vViewDir);
-        float ndv = clamp(dot(n, v), 0.0, 1.0);
-        float t = uTime * (1.0 + uAudio * 1.15);
-
-        // True 3D corneal refraction vector (creates real 3D recessed depth inside the curved eyeball!)
-        vec3 refr = refract(-v, n, 0.74);
-
-        // Apply smooth 3D gaze shift across the curved eyeball surface
-        vec2 irisUv = (n.xy - uGaze * 0.42) * 1.08 + refr.xy * 0.14;
-        // Keyhole pupil sits deeper inside the eye than the iris for unmistakable 3D parallax!
-        vec2 pupilUv = (n.xy - uGaze * 0.48) * 1.08 + refr.xy * 0.28;
-
-        float rIris = length(irisUv);
-        float angle = atan(irisUv.y, irisUv.x);
-
-        // 1. Curved 3D Vesica-Piscis Eyelids wrapping smoothly over the 3D sphere
-        float openHeight = mix(0.76, 0.012, clamp(uBlink, 0.0, 1.0));
-        float arch = max(0.0, openHeight * (1.0 - clamp(n.x * n.x * 1.08, 0.0, 1.0)));
-        float lidDist = abs(n.y) - arch;
-        float insideEye = 1.0 - smoothstep(-0.018, 0.018, lidDist);
-        float lidRim = exp(-abs(lidDist) * 46.0) * smoothstep(0.99, 0.65, abs(n.x));
-
-        // 2. Deep Recessed Pitch-Black Keyhole Pupil (#000000 void)
-        float dKey = sdKeyhole(pupilUv);
-        float inPupil = 1.0 - smoothstep(-0.008, 0.008, dKey);
-        float pupilRim = exp(-abs(dKey) * 82.0) * 1.35;
-
-        // 3. Radially Striated Living 3D Brand Iris (Solar Amber collarette -> Gold -> Electric Teal)
-        float irisMask = smoothstep(0.0, 0.032, dKey) * (1.0 - smoothstep(0.68, 0.84, rIris));
-        float f1 = pow(max(0.0, 0.5 + 0.5 * sin(angle * 36.0 + sin(rIris * 16.0 - t * 2.2) * 1.5)), 2.2);
-        float f2 = pow(max(0.0, 0.5 + 0.5 * cos(angle * 60.0 - rIris * 22.0 + t * 1.6)), 3.0);
-        float collarette = exp(-pow((rIris - 0.36) * 11.0, 2.0));
-        float limbalRing = exp(-pow((rIris - 0.74) * 15.0, 2.0));
-
-        // 3D spherical depth shading on the curved iris (brightest in front, curving smoothly into shadow at limbs)
-        float sphereShade = 0.42 + 0.58 * pow(ndv, 0.65);
-
-        vec3 irisCol = mix(uPrimary, uCore, clamp(collarette * 0.8 + f1 * 0.35, 0.0, 1.0));
-        irisCol = mix(irisCol, uSecondary, smoothstep(0.32, 0.7, rIris));
-        irisCol *= (0.42 + f1 * 0.88 + f2 * 0.55 + collarette * 0.68) * sphereShade;
-        irisCol += uIvory * pupilRim * 1.2 + uSecondary * limbalRing * 0.8;
-
-        // 4. Curved 3D Optical Cornea Fresnel Rim (crystal-clear curved sphere in deep space!)
-        float corneaFresnel = pow(1.0 - ndv, 4.4);
-        vec3 corneaRim = mix(uSecondary, uIvory, 0.65) * corneaFresnel * 0.75;
-
-        // 5. Dark obsidian eyelid surface when closed + glowing Vesica-Piscis lash-rim
-        vec3 eyeInterior = mix(irisCol * irisMask, vec3(0.0), inPupil);
-        vec3 lidGlow = mix(uPrimary, uIvory, 0.62) * lidRim * (0.95 + uBlink * 0.85);
-        vec3 closedLid = vec3(0.008, 0.008, 0.012) + corneaRim * 0.45;
-
-        vec3 finalCol = mix(closedLid, eyeInterior, insideEye) + lidGlow + corneaRim;
-        finalCol *= (0.8 + uCorona * 0.2);
-
-        // Smooth silhouette edge on the 3D eyeball
-        float edgeAlpha = smoothstep(0.0, 0.12, ndv);
-        gl_FragColor = vec4(finalCol, clamp(edgeAlpha, 0.0, 1.0));
-      }
-    `,
-  });
-}
-
 /**
  * Omniscient 3D Eye-Keyhole Assembly (100% True 3D Omnidirectional — ZERO 2D planes!):
  *  - Center: True 3D curved spherical Eye with recessed 3D optical-parallax Keyhole Pupil,
@@ -2174,6 +1417,7 @@ function OmniscientEyeKeyholeAssembly({
     () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.34),
     [palette],
   );
+  useDisposeThree([fullereneGeom, eyeIrisMat, waveShellMatA, waveShellMatB, liquidGlassCageMatOuter, liquidGlassCageMatInner]);
 
   useFrame((clockState, delta) => {
     const reduced = prefersReducedMotion();
@@ -2286,65 +1530,6 @@ function OmniscientEyeKeyholeAssembly({
 }
 
 /**
- * Ephemeral Celestial Halo Filament Shader:
- * Gossamer-thin shimmering starlight bands travelling along wide, serene celestial
- * rings with pure deep-space negative space and subtle golden-teal aurora dispersion.
- */
-function createCelestialHaloMaterial(
-  colorA: string,
-  colorB: string,
-  ivoryColor: string,
-  coronaIntensity: number,
-  phaseOffset: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uColorA: { value: new THREE.Color(colorA) },
-      uColorB: { value: new THREE.Color(colorB) },
-      uIvory: { value: new THREE.Color(ivoryColor) },
-      uCorona: { value: coronaIntensity },
-      uPhase: { value: phaseOffset },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform vec3 uColorA;
-      uniform vec3 uColorB;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      uniform float uPhase;
-      varying vec2 vUv;
-
-      void main() {
-        float t = uTime * (0.7 + uAudio * 0.9);
-        // Travelling starlight crests gliding majestically around the halo
-        float crest1 = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 12.5663 - t * 1.8 + uPhase)), 7.0);
-        float crest2 = pow(max(0.0, 0.5 + 0.5 * cos(vUv.x * 6.28318 + t * 1.1 - uPhase)), 4.0);
-        float hue = clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.45 + uPhase), 0.0, 1.0);
-        vec3 base = mix(uColorA, uColorB, hue);
-        vec3 col = mix(base, uIvory, clamp(crest1 * 0.82, 0.0, 0.92))
-          * (0.45 + crest1 * 1.45 + crest2 * 0.45)
-          * (0.68 + uCorona * 0.28);
-        float alpha = clamp(0.28 + crest1 * 0.65 + crest2 * 0.22, 0.0, 0.95);
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-}
-
-/**
  * Celestial 5D Majesty (Ephemeral Edition):
  *  - Center: Vertically-revolved 3D pitch-black Keyhole Singularity with hairline starlight corona
  *  - 5D Core: Real 32-vertex, 80-edge gossamer 5D Penteract hyper-folding through XW/YV/ZV/WV planes
@@ -2380,6 +1565,7 @@ function Celestial5DMajestyAssembly({
     () => createCelestialHaloMaterial(palette.ivory, palette.secondary, palette.core, sing.coronaIntensity, 4.2),
     [palette.ivory, palette.secondary, palette.core, sing.coronaIntensity],
   );
+  useDisposeThree([haloMatA, haloMatB, haloMatC]);
 
   // 160 celestial stardust motes distributed across 3 concentric Fibonacci shells
   const starSeeds = useMemo(() => {
@@ -2590,109 +1776,6 @@ function Celestial5DMajestyAssembly({
 }
 
 /**
- * Sentient 3D Cortical Brain Hemisphere Shader:
- * Displaces a high-res sphere into authentic organic gyri/sulci brain folds while
- * firing cascading Solar-Amber, Unlock-Gold & Electric-Teal neural action potentials
- * across the translucent cosmic cortex.
- */
-function createSentientBrainMaterial(
-  palette: KeyAvatarPaletteConfig,
-  coronaIntensity: number,
-  hemiSign: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: true,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uHemi: { value: hemiSign },
-      uPrimary: { value: new THREE.Color(palette.primary) },
-      uSecondary: { value: new THREE.Color(palette.secondary) },
-      uCore: { value: new THREE.Color(palette.core) },
-      uIvory: { value: new THREE.Color(palette.ivory) },
-      uCorona: { value: coronaIntensity },
-    },
-    vertexShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform float uHemi;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      varying vec3 vLocalPos;
-      varying float vFold;
-
-      float gyriPattern(vec3 p) {
-        float g1 = sin(p.x * 11.5 + sin(p.y * 8.0 + p.z * 7.0) * 1.4);
-        float g2 = cos(p.y * 13.0 + cos(p.z * 9.5 - p.x * 6.5) * 1.3);
-        float g3 = sin(p.z * 12.0 - sin(p.x * 9.0 + p.y * 7.5) * 1.2);
-        return (g1 + g2 + g3) / 3.0;
-      }
-
-      void main() {
-        vec3 p = position;
-        // Organic cerebral hemisphere shaping: cohesive symmetrical brain tightly hugging the Pineal Keyhole
-        p.x *= 0.96;
-        p.y *= 1.04;
-        p.z *= 1.12;
-        if (p.x * uHemi < 0.0) {
-          p.x *= 0.42;
-        }
-        float fold = gyriPattern(p * 1.55);
-        vFold = fold;
-        float breath = 1.0 + sin(uTime * 1.4 + uHemi) * 0.015 + uAudio * 0.05;
-        vec3 displaced = (p + normalize(position + vec3(0.0001)) * fold * 0.048) * breath;
-        vLocalPos = displaced;
-
-        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      varying vec3 vLocalPos;
-      varying float vFold;
-
-      void main() {
-        vec3 n = normalize(vNormal);
-        vec3 v = normalize(vViewDir);
-        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-        float t = uTime * (1.2 + uAudio * 1.5);
-
-        // Translucent cosmic-crystal cortex shading with crisp gyri crests & deep sulci valleys
-        float fresnel = pow(1.0 - ndv, 2.6);
-        float crest = smoothstep(-0.35, 0.55, vFold);
-        float sulcus = 1.0 - smoothstep(-0.55, -0.05, vFold);
-
-        // Cascading sentient neural action-potentials racing along the sulci & gyri!
-        float waveA = pow(max(0.0, 0.5 + 0.5 * sin(vLocalPos.y * 14.0 - t * 3.2 + vLocalPos.z * 9.0)), 8.0);
-        float waveB = pow(max(0.0, 0.5 + 0.5 * cos(vLocalPos.x * 16.0 + t * 2.4 - vLocalPos.y * 10.0)), 7.0);
-        float spark = (waveA * 1.3 + waveB * 0.9) * (0.45 + sulcus * 1.25);
-
-        vec3 baseCortex = mix(vec3(0.03, 0.07, 0.11), uSecondary * 0.55, crest * 0.72 + fresnel * 0.5);
-        vec3 neuralFire = mix(uPrimary, uCore, clamp(waveA, 0.0, 1.0)) * spark * 1.65
-          + uIvory * pow(spark, 2.2) * 0.85;
-        vec3 rimGlow = mix(uSecondary, uIvory, 0.65) * fresnel * 0.95;
-
-        vec3 col = (baseCortex + neuralFire + rimGlow) * (0.76 + uCorona * 0.24);
-        float alpha = clamp(0.72 + fresnel * 0.24 + spark * 0.18, 0.0, 0.96);
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-}
-
-/**
  * Sacred Sentient Brain-Key Encapsulated by a 3D Lotus of Life:
  *  - Bow: Two 3D sculpted sentient neural Brain hemispheres firing cascading brand synapses,
  *    cradling a dark 3D Pineal Keyhole Singularity right at the corpus-callosum center
@@ -2732,6 +1815,7 @@ function SentientBrainKeyLotusAssembly({
     () => createCelestialHaloMaterial(palette.primary, palette.secondary, palette.ivory, sing.coronaIntensity, 2.4),
     [palette.primary, palette.secondary, palette.ivory, sing.coronaIntensity],
   );
+  useDisposeThree([leftBrainMat, rightBrainMat, lotusPetalMatA, lotusPetalMatB]);
 
   // 18 symmetric 3D Lotus-of-Life meridian petal angles
   const lotusAngles = useMemo(() => Array.from({ length: 18 }, (_, i) => (i * Math.PI * 2) / 18), []);

@@ -1,19 +1,30 @@
 import { NextResponse } from "next/server";
-import { keyMeshBus, type MeshDeviceKind } from "@/lib/key-mesh/server-mesh-bus";
+import { authorizeFounderRequest } from "@/lib/founder-chamber/founder-gate";
+import { getKeyMeshBus, resolveKeyMeshNamespace, type MeshDeviceKind } from "@/lib/key-mesh/server-mesh-bus";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await authorizeFounderRequest(req);
+  if (!auth.authorized) {
+    return NextResponse.json({ error: "KEY-MESH authorization required." }, { status: 403 });
+  }
+  const meshBus = getKeyMeshBus(resolveKeyMeshNamespace(req, auth.via));
   return NextResponse.json(
     {
-      devices: keyMeshBus.listActiveDevices(),
-      sharedState: keyMeshBus.getSharedState(),
+      devices: meshBus.listActiveDevices(),
+      sharedState: meshBus.getSharedState(),
     },
     { status: 200 },
   );
 }
 
 export async function POST(req: Request) {
+  const auth = await authorizeFounderRequest(req);
+  if (!auth.authorized) {
+    return NextResponse.json({ error: "KEY-MESH authorization required." }, { status: 403 });
+  }
+  const meshBus = getKeyMeshBus(resolveKeyMeshNamespace(req, auth.via));
   const body = (await req.json().catch(() => ({}))) as {
     deviceId?: string;
     name?: string;
@@ -24,7 +35,7 @@ export async function POST(req: Request) {
   if (!body.deviceId || typeof body.deviceId !== "string") {
     return NextResponse.json({ error: "deviceId is required" }, { status: 400 });
   }
-  const device = keyMeshBus.registerDevice({
+  const device = meshBus.registerDevice({
     deviceId: body.deviceId.slice(0, 64),
     name: body.name,
     kind: body.kind,
@@ -34,7 +45,7 @@ export async function POST(req: Request) {
   return NextResponse.json(
     {
       device,
-      devices: keyMeshBus.listActiveDevices(),
+      devices: meshBus.listActiveDevices(),
     },
     { status: 200 },
   );

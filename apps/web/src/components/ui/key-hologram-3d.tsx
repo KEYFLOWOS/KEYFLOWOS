@@ -17,6 +17,7 @@ import type { WardrobeSlotId } from "@/lib/key-avatar/key-avatar-wardrobe";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
+import { prefersReducedMotionCached, useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
 import {
   MOOD_PALETTES,
   OBSIDIAN_VOID_KEYHOLE_CONFIG,
@@ -85,10 +86,7 @@ export interface KeyHologram3DProps {
 
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const prefersReducedMotion = prefersReducedMotionCached;
 
 const SEED_DOME_MERIDIANS: readonly [number, number, number][] = [
   [0, 0, 0],
@@ -640,6 +638,7 @@ function GeodesicRiftAssembly({
       }),
     [palette.ivory, palette.secondary, palette.primary, sing.glassTintOpacity],
   );
+  useDisposeThree([keyholeGeom, spiralTubes, primarySpiralMat, secondarySpiralMat, seedRingMat, innerGlassMat]);
 
   const innerR = domeCfg.radius * 0.74;
 
@@ -956,6 +955,7 @@ function PureWaveRiftAssembly({
 
   const meridianMat = useMemo(() => createWaveSliceMaterial(false), [createWaveSliceMaterial]);
   const polarMat = useMemo(() => createWaveSliceMaterial(true), [createWaveSliceMaterial]);
+  useDisposeThree([meridianMat, polarMat]);
 
   useFrame((clockState) => {
     const reduced = prefersReducedMotion();
@@ -1317,6 +1317,7 @@ function SingularityVaultDoorAssembly({
     () => createAnalyticalCrystalDomeMaterial(palette, sing.glassTintOpacity),
     [palette, sing.glassTintOpacity],
   );
+  useDisposeThree([keyholeMat, analyticalDomeMat]);
 
   const centralR = domeCfg.radius * 0.54;
   const subSphereR = domeCfg.radius * 0.5;
@@ -1596,6 +1597,7 @@ function KeyholePortalEpicenter({
       }),
     [keyholeInnerVoid],
   );
+  useDisposeThree([outerGeo, innerGeo]);
 
   const portalRingRef = useRef<THREE.Mesh | null>(null);
   useFrame((clockState) => {
@@ -1667,6 +1669,7 @@ function VolumetricPenteract5D({
 
   const cylGeo = useMemo(() => new THREE.CylinderGeometry(1, 1, 1, 6, 1), []);
   const nodeGeo = useMemo(() => new THREE.SphereGeometry(1, 10, 10), []);
+  useDisposeThree([cylGeo, nodeGeo]);
 
   // Exact 5D Penteract decomposition: 64 internal 4-cube edges + 16 5th-dimension bridges
   const innerEdges = PENTERACT_INTERNAL_4CUBE_EDGES;

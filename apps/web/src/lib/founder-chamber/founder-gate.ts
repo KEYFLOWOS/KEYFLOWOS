@@ -109,14 +109,9 @@ export async function authorizeFounderRequest(
     return { authorized: true, via: "passkey-header" };
   }
 
-  try {
-    const queryToken = new URL(req.url).searchParams.get("founderToken")?.trim();
-    if (verifyFounderSessionToken(queryToken)) {
-      return { authorized: true, via: "passkey-header" };
-    }
-  } catch {
-    // Ignore malformed URL
-  }
+  // Security: query-string ?founderToken= authentication was removed because
+  // URL query tokens leak to proxy logs, browser history, and Referer headers.
+  // Use the HttpOnly kf_founder_chamber cookie or x-founder-session header instead.
 
   const cookieToken = parseCookieHeader(req.headers.get("cookie"), FOUNDER_COOKIE_NAME);
   if (verifyFounderSessionToken(cookieToken)) {
@@ -206,9 +201,27 @@ export function resolveSafeRepoFile(
     return { ok: false, error: "File not found in repository." };
   }
 
+  // Security: resolve symlinks via realpathSync so in-repo symlinks cannot
+  // escape the repository root or bypass secret-file filtering.
+  let realRoot: string;
+  let realTarget: string;
+  try {
+    realRoot = fs.realpathSync(rootAbs);
+    realTarget = fs.realpathSync(targetAbs);
+  } catch {
+    return { ok: false, error: "Unable to resolve canonical file path." };
+  }
+  if (!realTarget.startsWith(realRoot + path.sep) && realTarget !== realRoot) {
+    return { ok: false, error: "Symlink escapes repository root." };
+  }
+  const realRel = path.relative(realRoot, realTarget).replace(/\\/g, "/");
+  if (FORBIDDEN_PATH_RE.test(realRel)) {
+    return { ok: false, error: "Symlink target points to a forbidden secret or environment file." };
+  }
+
   return {
     ok: true,
-    absPath: targetAbs,
-    relPath: path.relative(rootAbs, targetAbs).replace(/\\/g, "/"),
+    absPath: realTarget,
+    relPath: realRel,
   };
 }

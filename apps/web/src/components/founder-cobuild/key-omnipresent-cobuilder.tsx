@@ -113,19 +113,22 @@ export function KeyOmnipresentCoBuilder() {
     }
   }, []);
 
-  // Strict fail-closed gate: only activate when Founder is actually authenticated!
+  // Strict fail-closed gate: only probe when an admin session exists or on a
+  // /founder-* route, and run once (never per-navigation auth storms for tenants).
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent)) return;
     let cancelled = false;
-    const headers = getFounderAuthHeaders();
-    const isLocalHost =
-      window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1" ||
-      window.location.hostname.startsWith("192.168.");
-    // Never probe for anonymous non-local visitors with no token
-    if (!headers.Authorization && !isLocalHost) return;
+    let hasAdminToken = false;
+    try {
+      hasAdminToken = Boolean(window.localStorage.getItem("kf_admin_token"));
+    } catch {
+      hasAdminToken = false;
+    }
+    const onFounderRoute = window.location.pathname.startsWith("/founder-");
+    if (!hasAdminToken && !onFounderRoute) return;
 
+    const headers = getFounderAuthHeaders();
     void fetch("/api/founder-chamber/unlock", { headers, cache: "no-store" })
       .then((r) => (r.ok ? r.json() : { unlocked: false }))
       .then((d: { unlocked?: boolean }) => {
@@ -138,7 +141,7 @@ export function KeyOmnipresentCoBuilder() {
     return () => {
       cancelled = true;
     };
-  }, [loadState, pathname]);
+  }, [loadState]);
 
   // Live viewport & overflow telemetry + runtime error observation
   useEffect(() => {

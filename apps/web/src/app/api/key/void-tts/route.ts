@@ -1,9 +1,24 @@
 import { NextResponse } from "next/server";
+import {
+  isKeyEgressDisabled,
+  verifyAuthenticatedApiRequest,
+} from "@/lib/auth/verify-api-request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  const auth = await verifyAuthenticatedApiRequest(req);
+  if (!auth.authenticated) {
+    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+  }
+  const disabledSwitch = isKeyEgressDisabled("speech");
+  if (disabledSwitch) {
+    return NextResponse.json(
+      { ok: false, error: `Speech TTS disabled by kill-switch (${disabledSwitch}).` },
+      { status: 503 },
+    );
+  }
   let body: { text?: unknown; voice?: unknown; rate?: unknown };
   try {
     body = (await req.json()) as { text?: unknown; voice?: unknown; rate?: unknown };

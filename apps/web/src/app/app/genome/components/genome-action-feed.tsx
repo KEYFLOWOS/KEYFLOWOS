@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Lightbulb,
@@ -68,7 +69,10 @@ export function GenomeActionFeed({ compact }: ActionFeedProps) {
   const [processing, setProcessing] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    if (!businessId) return;
+    if (!businessId) {
+      setLoading(false);
+      return;
+    }
     Promise.all([
       getGenomeRecommendations(businessId, { status: "ACTIVE", limit: compact ? 3 : 10 }),
       getKeyGenomeGovernanceSummary(businessId),
@@ -277,12 +281,20 @@ function GovernanceItemCard({ item, index }: { item: KeyGenomeGovernanceItem; in
       </div>
       {item.actions.length > 0 && (
         <div className="flex items-center gap-2 mt-3">
-          {item.actions.slice(0, 2).map((action) => (
-            <Button key={action.actionType} size="sm" variant="outline" className="h-7 text-xs">
-              {action.label}
-              {action.href && <ArrowRight className="w-3 h-3 ml-1" />}
-            </Button>
-          ))}
+          {item.actions.slice(0, 2).map((action) =>
+            action.href ? (
+              <Link key={action.actionType} href={action.href}>
+                <Button size="sm" variant="outline" className="h-7 text-xs">
+                  {action.label}
+                  <ArrowRight className="w-3 h-3 ml-1" />
+                </Button>
+              </Link>
+            ) : (
+              <Button key={action.actionType} size="sm" variant="outline" className="h-7 text-xs" disabled>
+                {action.label}
+              </Button>
+            ),
+          )}
         </div>
       )}
     </motion.div>

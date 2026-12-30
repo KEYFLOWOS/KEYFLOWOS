@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { authorizeFounderRequest } from "@/lib/founder-chamber/founder-gate";
+import { isKeyEgressDisabled } from "@/lib/auth/verify-api-request";
 import {
   WARDROBE_SLOTS_REGISTRY,
   normalizeKeyAvatarWardrobe,
@@ -165,6 +167,17 @@ async function runOpenAiCompat(
 }
 
 export async function POST(req: Request) {
+  const auth = await authorizeFounderRequest(req);
+  if (!auth.authorized) {
+    return NextResponse.json({ error: "KEY-MESH authorization required." }, { status: 403 });
+  }
+  const disabledSwitch = isKeyEgressDisabled("llm");
+  if (disabledSwitch) {
+    return NextResponse.json(
+      { error: `KEY-MESH orchestration disabled by kill-switch (${disabledSwitch}).` },
+      { status: 503 },
+    );
+  }
   const t0 = Date.now();
   const body = (await req.json().catch(() => ({}))) as OrchestrateBody;
   const directive = typeof body.directive === "string" ? body.directive.trim() : "";

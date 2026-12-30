@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import {
+  isKeyEgressDisabled,
+  verifyAuthenticatedApiRequest,
+} from "@/lib/auth/verify-api-request";
+import {
   VOID_VERIFIED_ROUTES,
   type VoidDraftActionPayload,
   type VoidPortalLink,
@@ -22,6 +26,7 @@ const STREAM_SYSTEM_PROMPT = [
 
 interface WorkspaceSnapshot {
   signedIn?: boolean;
+  currency?: string;
   contactCount?: number;
   recentContacts?: string[];
   invoiceCount?: number;
@@ -110,14 +115,15 @@ function buildMessages(body: RequestBody, message: string): Array<{ role: "syste
   if (body.workspaceSnapshot && typeof body.workspaceSnapshot === "object") {
     const ws = body.workspaceSnapshot;
     if (ws.signedIn) {
+      const ccy = typeof ws.currency === "string" && /^[A-Z]{3}$/.test(ws.currency.trim()) ? ws.currency.trim() : "USD";
       contextParts.push(
         [
           "LIVE WORKSPACE DATA:",
           `- Contacts: ${ws.contactCount ?? 0}${ws.recentContacts?.length ? ` (${ws.recentContacts.slice(0, 4).join(", ")})` : ""}`,
           `- Total invoices: ${ws.invoiceCount ?? 0}`,
-          `- Unpaid invoices: ${ws.unpaidInvoiceCount ?? 0} totaling TT$${Math.round(ws.unpaidTotal ?? 0).toLocaleString("en-TT")}`,
-          `- Paid invoices total: TT$${Math.round(ws.paidTotal ?? 0).toLocaleString("en-TT")}`,
-          `- 30-day expenses: TT$${Math.round(ws.expense30dTotal ?? 0).toLocaleString("en-TT")}`,
+          `- Unpaid invoices: ${ws.unpaidInvoiceCount ?? 0} totaling ${ccy} ${Math.round(ws.unpaidTotal ?? 0).toLocaleString("en-US")}`,
+          `- Paid invoices total: ${ccy} ${Math.round(ws.paidTotal ?? 0).toLocaleString("en-US")}`,
+          `- 30-day expenses: ${ccy} ${Math.round(ws.expense30dTotal ?? 0).toLocaleString("en-US")}`,
           `- Bookings: ${ws.bookingCount ?? 0}`,
           `- Products: ${ws.productCount ?? 0}`,
         ].join("\n"),
@@ -140,6 +146,17 @@ function buildMessages(body: RequestBody, message: string): Array<{ role: "syste
 }
 
 export async function POST(req: Request) {
+  const auth = await verifyAuthenticatedApiRequest(req);
+  if (!auth.authenticated) {
+    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+  }
+  const disabledSwitch = isKeyEgressDisabled("llm");
+  if (disabledSwitch) {
+    return NextResponse.json(
+      { ok: false, error: `Local AI disabled by kill-switch (${disabledSwitch}).` },
+      { status: 503 },
+    );
+  }
   const startedAt = Date.now();
   let body: RequestBody;
   try {

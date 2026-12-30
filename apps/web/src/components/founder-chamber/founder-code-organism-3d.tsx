@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { PHI, fibonacciSphereOffsets } from "@/lib/key-avatar/key-geometry-math";
+import { prefersReducedMotionCached, useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
 import type {
   ChamberModuleCluster,
   CodeNodeHealth,
@@ -22,10 +23,7 @@ const HEALTH_COLORS: Record<CodeNodeHealth, string> = {
   conflict: "#fb7185",
 };
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-}
+const prefersReducedMotion = prefersReducedMotionCached;
 
 function OrganismScene({
   graph,
@@ -297,6 +295,7 @@ function OrganismScene({
     geom.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
     return geom;
   }, [isFullMode, activeSubgraph, fullGraph, galaxyCenters, starPosById, graph.edges, modulePositions, visibleModules]);
+  useDisposeThree([edgeGeometry]);
 
   // Organic living "heaving" breathing motion along golden ratio
   useFrame((clockState) => {

@@ -1,6 +1,8 @@
 import type { VoidDraftCard, VoidLiveQueryRequest } from "@/lib/key-void/void-command-engine";
 import { fetchExpenseSummary } from "@/lib/client/expenses-ai-chat";
 import { fetchBookings, fetchContacts, fetchInvoices, fetchProducts } from "@/lib/client/crm-contacts";
+import { getBusinessById } from "@/lib/client/quotes-identity-services";
+import { formatCurrencyShort, getCurrencySymbol } from "@/lib/currency";
 import { ensureWorkspace, getStoredBusinessId, getStoredToken } from "@/lib/workspace";
 import type { LyricTurn } from "./void-speech.helpers";
 
@@ -37,7 +39,10 @@ export async function executeVoidLiveQuery(
     if (!businessId) businessId = await ensureWorkspace();
     if (!businessId) throw new Error("No active workspace selected.");
 
-    const fmtMoney = (n: number) => `TT$${Math.round(n).toLocaleString("en-TT")}`;
+    const bizRes = await getBusinessById(businessId).catch(() => ({ data: null }));
+    const workspaceCurrency = (bizRes?.data?.currency || "USD").toUpperCase();
+    const currencySymbol = getCurrencySymbol(workspaceCurrency);
+    const fmtMoney = (n: number) => formatCurrencyShort(Math.round(n), workspaceCurrency).replace(/\.00$/, "");
 
     if (query.kind === "mark_invoice_paid_lookup" || query.kind === "overdue_reminder_chain") {
       const [invRes, ctRes] = await Promise.all([
@@ -238,7 +243,7 @@ export async function executeVoidLiveQuery(
           unpaidTotal: unpaid,
           expenses30d: exp30,
           unpaidCount: unpaidRows.length,
-          currency: "TT$",
+          currency: currencySymbol,
         },
         timestamp: Date.now(),
       });

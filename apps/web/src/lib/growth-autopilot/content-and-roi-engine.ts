@@ -242,7 +242,7 @@ export interface ChannelAttributionShare {
   channel: "Meta (FB + IG)" | "Google Search & PMax" | "TikTok" | "Organic & WhatsApp";
   spendCents: number;
   attributedRevenueCents: number;
-  sharePercent: number;
+  attributionSharePct: number;
   roas: number;
 }
 
@@ -324,7 +324,7 @@ export function computeAdRoiFunnel(input: AdRoiFunnelInput): AdRoiFunnelResult {
       channel: row.channel,
       spendCents: row.spendCents,
       attributedRevenueCents: revCents,
-      sharePercent: Math.round(row.weight * 1000) / 10,
+      attributionSharePct: Math.round(row.weight * 1000) / 10,
       roas: row.spendCents > 0 ? Math.round((revCents / row.spendCents) * 100) / 100 : 0,
     };
   });
@@ -332,7 +332,7 @@ export function computeAdRoiFunnel(input: AdRoiFunnelInput): AdRoiFunnelResult {
   const remainder = paidRevenueCents - allocatedCents;
   if (remainder > 0 && channelAttribution.length > 0) {
     const topIdx = channelAttribution.reduce(
-      (best, cur, i, arr) => (cur.sharePercent > arr[best].sharePercent ? i : best),
+      (best, cur, i, arr) => (cur.attributionSharePct > arr[best].attributionSharePct ? i : best),
       0,
     );
     channelAttribution[topIdx].attributedRevenueCents += remainder;

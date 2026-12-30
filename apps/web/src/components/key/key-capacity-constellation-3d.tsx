@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
 import { CameraControls, PerformanceMonitor } from "@react-three/drei";
 import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
@@ -89,6 +90,7 @@ function EnergyConduitArc({
     () => new THREE.TubeGeometry(curve, 18, highlighted ? 0.022 : 0.011, 6, false),
     [curve, highlighted],
   );
+  useDisposeThree([tubeGeo]);
 
   useFrame((clockState) => {
     const t = clockState.clock.getElapsedTime();

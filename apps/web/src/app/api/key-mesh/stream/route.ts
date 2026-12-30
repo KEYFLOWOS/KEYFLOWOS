@@ -1,12 +1,19 @@
-import { keyMeshBus } from "@/lib/key-mesh/server-mesh-bus";
+import { NextResponse } from "next/server";
+import { authorizeFounderRequest } from "@/lib/founder-chamber/founder-gate";
+import { getKeyMeshBus, resolveKeyMeshNamespace } from "@/lib/key-mesh/server-mesh-bus";
 
 export const dynamic = "force-dynamic";
 
 /**
  * Bidirectional Server-Sent Events (SSE) stream for KEY-MESH.
- * Streams live Avatar, UI, Device, and Stimulus updates to every connected device.
+ * Streams live Avatar, UI, Device, and Stimulus updates to authorized Founder devices only.
  */
 export async function GET(req: Request) {
+  const auth = await authorizeFounderRequest(req);
+  if (!auth.authorized) {
+    return NextResponse.json({ error: "KEY-MESH authorization required." }, { status: 403 });
+  }
+  const meshBus = getKeyMeshBus(resolveKeyMeshNamespace(req, auth.via));
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream<Uint8Array>({
@@ -23,11 +30,11 @@ export async function GET(req: Request) {
 
       // Send initial snapshot immediately upon connect
       send("snapshot", {
-        sharedState: keyMeshBus.getSharedState(),
-        devices: keyMeshBus.listActiveDevices(),
+        sharedState: meshBus.getSharedState(),
+        devices: meshBus.listActiveDevices(),
       });
 
-      const unsubscribe = keyMeshBus.subscribe((evt) => {
+      const unsubscribe = meshBus.subscribe((evt) => {
         send("mesh", evt);
       });
 

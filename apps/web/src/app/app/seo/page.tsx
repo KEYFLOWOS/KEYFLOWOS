@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { apiGet, apiPost, apiPatch, apiDelete } from "@/lib/api";
+import { formatCurrencyShort } from "@/lib/currency";
 import { getStoredBusinessId } from "@/lib/workspace";
 
 const SEO_FEATURE_KEY = "nav.workspaces.seo";
@@ -466,7 +467,7 @@ function OverviewTab({ dashboard }: { dashboard: SeoDashboard | null }) {
         <MetricCard label="Organic Clicks" value={traffic.totalClicks.toLocaleString()} />
         <MetricCard label="Impressions" value={traffic.totalImpressions.toLocaleString()} />
         <MetricCard label="Conversions" value={traffic.totalConversions.toLocaleString()} />
-        <MetricCard label="Organic Revenue" value={`TT$${(traffic.totalRevenue ?? 0).toLocaleString()}`} color="text-emerald-400" />
+        <MetricCard label="Organic Revenue" value={formatCurrencyShort(traffic.totalRevenue ?? 0, "USD")} color="text-emerald-400" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4">
@@ -564,7 +565,7 @@ function PagesTab({ pages }: { pages: SeoPage[] }) {
               <td className="px-4 py-3 text-right text-muted-foreground">{(p.ctr * 100).toFixed(1)}%</td>
               <td className="px-4 py-3 text-right text-muted-foreground">{p.avgPosition?.toFixed(1) || "—"}</td>
               <td className="px-4 py-3 text-right text-muted-foreground">{p.conversions}</td>
-              <td className="px-4 py-3 text-right text-emerald-400">TT${(p.revenue ?? 0).toLocaleString()}</td>
+              <td className="px-4 py-3 text-right text-emerald-400">{formatCurrencyShort(p.revenue ?? 0, "USD")}</td>
               <td className="px-4 py-3">
                 <span className={`text-xs px-2 py-1 rounded ${p.indexingStatus === "indexed" ? "bg-emerald-500/10 text-emerald-400" : "bg-muted/50 text-muted-foreground"}`}>
                   {p.indexingStatus}
@@ -818,7 +819,7 @@ function RevenueTab({ revenue }: { revenue: RevenueAttribution | null }) {
         <MetricCard label="Organic Sessions" value={revenue.totalOrganicSessions.toLocaleString()} />
         <MetricCard label="Conversions" value={revenue.totalConversions.toLocaleString()} />
         <MetricCard label="Conversion Rate" value={`${revenue.conversionRate}%`} />
-        <MetricCard label="Total Revenue" value={`TT$${revenue.totalRevenue.toLocaleString()}`} color="text-emerald-400" />
+        <MetricCard label="Total Revenue" value={formatCurrencyShort(revenue.totalRevenue, "USD")} color="text-emerald-400" />
       </div>
 
       <div className="rounded-2xl border border-border bg-card/50 p-4">
@@ -837,7 +838,7 @@ function RevenueTab({ revenue }: { revenue: RevenueAttribution | null }) {
                   )}
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-sm text-emerald-400 font-medium">TT${p.revenue.toLocaleString()}</div>
+                  <div className="text-sm text-emerald-400 font-medium">{formatCurrencyShort(p.revenue, "USD")}</div>
                   <div className="text-xs text-slate-500">{p.conversions} conv · {p.organicSessions} sessions</div>
                 </div>
               </div>

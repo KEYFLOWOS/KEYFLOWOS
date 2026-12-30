@@ -76,6 +76,12 @@ function runDummyHelper(payload: Record<string, unknown>): Promise<Record<string
 }
 
 export async function GET(req: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      { ok: false, error: "Dummy User Sandbox is strictly disabled in production." },
+      { status: 403 },
+    );
+  }
   const auth = await authorizeFounderRequest(req);
   if (!auth.authorized) {
     return NextResponse.json(
@@ -103,6 +109,12 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      { ok: false, error: "Dummy User Sandbox is strictly disabled in production." },
+      { status: 403 },
+    );
+  }
   const auth = await authorizeFounderRequest(req);
   if (!auth.authorized) {
     return NextResponse.json(
@@ -150,6 +162,12 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json(
+      { ok: false, error: "Dummy User Sandbox is strictly disabled in production." },
+      { status: 403 },
+    );
+  }
   const auth = await authorizeFounderRequest(req);
   if (!auth.authorized) {
     return NextResponse.json(

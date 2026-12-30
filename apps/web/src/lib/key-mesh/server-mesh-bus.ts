@@ -76,12 +76,25 @@ export interface KeyMeshExportBundle {
 type BusListener = (event: MeshBusEvent) => void;
 
 const DEVICE_TTL_MS = 120_000; // 2 minutes without heartbeat = offline
-const MESH_STATE_FILE = path.join(os.tmpdir(), "keyflowos-mesh-state.v1.json");
+const MAX_NAMESPACED_BUSES = 64;
 
-class KeyMeshBusSingleton {
+function sanitizeNamespace(raw?: string): string {
+  const cleaned = (raw ?? "default").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 48);
+  return cleaned || "default";
+}
+
+function stateFileForNamespace(namespace: string): string {
+  const safe = sanitizeNamespace(namespace);
+  return safe === "default"
+    ? path.join(os.tmpdir(), "keyflowos-mesh-state.v1.json")
+    : path.join(os.tmpdir(), `keyflowos-mesh-state.${safe}.v1.json`);
+}
+
+export class KeyMeshBusSingleton {
   private readonly devices = new Map<string, MeshConnectedDevice>();
   private readonly listeners = new Set<BusListener>();
   private readonly recentEvents: MeshBusEvent[] = [];
+  private readonly stateFile: string;
   private sharedState: MeshSharedState = {
     version: 1,
     updatedAt: new Date().toISOString(),
@@ -91,14 +104,15 @@ class KeyMeshBusSingleton {
     forgeManifests: [],
   };
 
-  constructor() {
+  constructor(readonly namespace = "default") {
+    this.stateFile = stateFileForNamespace(namespace);
     this.hydrateFromDisk();
   }
 
   private hydrateFromDisk() {
     try {
-      if (!fs.existsSync(MESH_STATE_FILE)) return;
-      const parsed = JSON.parse(fs.readFileSync(MESH_STATE_FILE, "utf8")) as {
+      if (!fs.existsSync(this.stateFile)) return;
+      const parsed = JSON.parse(fs.readFileSync(this.stateFile, "utf8")) as {
         sharedState?: MeshSharedState;
       };
       if (parsed?.sharedState && parsed.sharedState.version === 1) {
@@ -112,9 +126,9 @@ class KeyMeshBusSingleton {
   private persistToDisk() {
     try {
       fs.writeFileSync(
-        MESH_STATE_FILE,
+        this.stateFile,
         JSON.stringify({ sharedState: this.sharedState }),
-        "utf8",
+        { encoding: "utf8", mode: 0o600 },
       );
     } catch {
       // Non-fatal in read-only sandboxes
@@ -289,8 +303,33 @@ class KeyMeshBusSingleton {
   }
 }
 
-const globalKey = "__KEYFLOW_MESH_BUS_SINGLETON__";
-const g = globalThis as unknown as Record<string, KeyMeshBusSingleton | undefined>;
+const globalMapKey = "__KEYFLOW_MESH_BUS_NAMESPACES__";
+const g = globalThis as unknown as Record<string, Map<string, KeyMeshBusSingleton> | undefined>;
+const busRegistry: Map<string, KeyMeshBusSingleton> =
+  g[globalMapKey] ?? (g[globalMapKey] = new Map<string, KeyMeshBusSingleton>());
 
-export const keyMeshBus: KeyMeshBusSingleton =
-  g[globalKey] ?? (g[globalKey] = new KeyMeshBusSingleton());
+/**
+ * Retrieve a tenant-/session-isolated KEY-MESH bus instance by namespace so
+ * devices, shared state, and SSE streams never leak across tenants or actors.
+ */
+export function getKeyMeshBus(namespace = "default"): KeyMeshBusSingleton {
+  const safe = sanitizeNamespace(namespace);
+  const existing = busRegistry.get(safe);
+  if (existing) return existing;
+  if (busRegistry.size >= MAX_NAMESPACED_BUSES) {
+    const oldest = busRegistry.keys().next().value;
+    if (oldest && oldest !== "default") busRegistry.delete(oldest);
+  }
+  const bus = new KeyMeshBusSingleton(safe);
+  busRegistry.set(safe, bus);
+  return bus;
+}
+
+/** Resolve an isolated mesh namespace from an authenticated request + business/actor scope. */
+export function resolveKeyMeshNamespace(req: Request, actorScope?: string): string {
+  const bizHeader = req.headers.get("x-business-id")?.trim();
+  const base = actorScope?.trim() || "founder";
+  return sanitizeNamespace(bizHeader ? `${base}__${bizHeader}` : base);
+}
+
+export const keyMeshBus: KeyMeshBusSingleton = getKeyMeshBus("default");

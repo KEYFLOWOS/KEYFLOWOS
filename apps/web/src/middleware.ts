@@ -31,9 +31,17 @@ function isTokenExpiredOrInvalid(token: string): boolean {
   try {
     const parts = token.split(".");
     if (parts.length !== 3) return true;
+    // Reject empty header, payload, or signature segments.
+    if (!parts[0] || !parts[1] || !parts[2] || parts[2].trim().length === 0) return true;
+    const header = JSON.parse(base64UrlDecode(parts[0])) as Record<string, unknown>;
+    if (!header || typeof header !== "object") return true;
     const payload = JSON.parse(base64UrlDecode(parts[1])) as Record<string, unknown>;
+    if (!payload || typeof payload !== "object") return true;
     if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) return true;
     const now = Math.floor(Date.now() / 1000);
+    if (typeof payload.nbf === "number" && Number.isFinite(payload.nbf) && payload.nbf > now + 60) {
+      return true;
+    }
     return payload.exp < now - 60; // 60 second clock-skew leeway
   } catch (__nfErr) { console.warn(`[middleware] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return true;

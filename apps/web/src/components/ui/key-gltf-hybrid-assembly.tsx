@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { disposeThreeMaterial } from "@/lib/key-avatar/three-gpu-hygiene";
 import type {
   KeyAvatarForgeConfig,
   KeyAvatarPaletteConfig,
@@ -115,6 +116,7 @@ export function KeyGltfHybridAssembly({
           root.traverse((obj) => {
             if (!(obj instanceof THREE.Mesh)) return;
             if (forge.materialMode === "crystal") {
+              disposeThreeMaterial(obj.material);
               obj.material = new THREE.MeshPhysicalMaterial({
                 color: new THREE.Color(palette.dome),
                 emissive: new THREE.Color(palette.secondary),
