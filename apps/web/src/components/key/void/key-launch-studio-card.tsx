@@ -147,14 +147,24 @@ export function KeyLaunchStudioCard({
             </div>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close Launch Studio"
-          className="rounded-lg p-1 text-white/50 hover:bg-white/[0.06] hover:text-white transition-colors"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => onOpenRoute("/app/brand-setup", "Brand & Channels Studio")}
+            className="inline-flex items-center gap-1 rounded-lg border border-teal-400/35 bg-teal-500/12 px-2.5 py-1 text-[11px] font-semibold text-teal-200 hover:bg-teal-500/20 transition-colors"
+          >
+            <span>Full Studio</span>
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Launch Studio"
+            className="rounded-lg p-1 text-white/50 hover:bg-white/[0.06] hover:text-white transition-colors"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {/* Stepper */}
