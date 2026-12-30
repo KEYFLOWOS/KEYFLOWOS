@@ -1,11 +1,16 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../prisma/prisma.service';
 import { EntityResolutionService } from '../entity-resolution.service';
-import { GoogleTokenHelper } from '../../../modules/connect/google-token.helper';
-import { KeyInboxService } from '../../../modules/key-inbox/key-inbox.service';
+import {
+  GOOGLE_TOKEN_PORT,
+  KEY_INBOX_PORT,
+  type GoogleTokenPort,
+  type KeyInboxPort,
+} from '../../ports/platform-ports';
 import type { ConnectorSyncResult, IngestionItemInput } from '../connector.interface';
-import type { CreateInboxMessageInput } from '../../../modules/key-inbox/key-inbox.types';
-import { KEY_INBOX_CHANNELS } from '../../../modules/key-inbox/key-inbox.constants';
+import type { CreateInboxMessageInput } from '../../communications/key-inbox.types';
+import { KEY_INBOX_CHANNELS } from '../../communications/key-inbox.constants';
 
 const GMAIL_API_BASE = 'https://gmail.googleapis.com/gmail/v1/users/me';
 const INBOX_LABEL = 'INBOX';
@@ -72,14 +77,22 @@ interface MessageRef {
 @Injectable()
 export class GmailIngestionService {
   private readonly logger = new Logger(GmailIngestionService.name);
-  private readonly tokenHelper: GoogleTokenHelper;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
-    @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
-  ) {
-    this.tokenHelper = new GoogleTokenHelper(this.prisma);
+    @Inject(KEY_INBOX_PORT) private readonly keyInbox: KeyInboxPort,
+    @Optional() @Inject(GOOGLE_TOKEN_PORT) private readonly tokenPort?: GoogleTokenPort,
+    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+  ) {}
+
+  private resolveTokenPort(): GoogleTokenPort {
+    const resolved =
+      this.tokenPort ?? this.moduleRef?.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
+    if (!resolved) {
+      throw new Error('Google token service unavailable');
+    }
+    return resolved;
   }
 
   async syncInbox(businessId: string): Promise<ConnectorSyncResult> {
@@ -93,7 +106,7 @@ export class GmailIngestionService {
       mailbox = await this.linkedMailboxOf(businessId);
       if (!mailbox) throw new Error('Gmail not connected');
 
-      const accessToken = await this.tokenHelper.getValidAccessToken(businessId, {
+      const accessToken = await this.resolveTokenPort().getValidAccessToken(businessId, {
         access: 'gmailAccessToken',
         refresh: 'gmailRefreshToken',
         expiry: 'gmailTokenExpiry',
@@ -383,7 +396,7 @@ export class GmailIngestionService {
    * pipeline can decide how to route/deduplicate them.
    */
   async collectInboxInputs(businessId: string): Promise<IngestionItemInput[]> {
-    const accessToken = await this.tokenHelper.getValidAccessToken(businessId, {
+    const accessToken = await this.resolveTokenPort().getValidAccessToken(businessId, {
       access: 'gmailAccessToken',
       refresh: 'gmailRefreshToken',
       expiry: 'gmailTokenExpiry',

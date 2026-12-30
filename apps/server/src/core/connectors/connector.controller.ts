@@ -12,7 +12,7 @@ import { assertMemberModuleLevel } from '../auth/member-module-level';
 import { apiLink } from '../config/runtime-urls';
 import { randomBytes } from 'crypto';
 import type { ConnectorType, ConnectorCredentialField } from './connector.interface';
-import { UpdateInboxConfigDto } from '../../modules/ingestion/dto/ingestion-item.dto';
+import { UpdateInboxConfigDto } from './dto/update-inbox-config.dto';
 import { resolveGmailService } from './google-suite.service';
 import { assertGoogleConnectOwner } from './google-suite.controller';
 import { assertMayBindExport } from './connector-exports';

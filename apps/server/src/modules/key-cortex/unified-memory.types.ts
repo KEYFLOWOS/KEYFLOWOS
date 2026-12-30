@@ -22,12 +22,11 @@ export type MemorySourceType =
   | 'ai_execution_log'
   | 'cortex_action_log';
 
-/**
- * MEM-CLASS-READ (P137, D-257): the key under which a retrieved fragment's metadata
- * carries its canonical persisted/provenance classification metadata so the unified
- * reader projection can decide access without re-parsing rendered strings.
- */
-export const MEMORY_CLASS_METADATA_KEY = '__memoryClass';
+import {
+  MEMORY_CLASS_METADATA_KEY,
+  type MemoryReaderContext,
+} from '../../core/memory/memory-class.types';
+export { MEMORY_CLASS_METADATA_KEY, type MemoryReaderContext };
 
 /** Canonical classification metadata attached to a MemoryFragment by retrieval. */
 export interface MemoryClassFragmentMeta {
@@ -44,14 +43,6 @@ export interface MemoryClassFragmentMeta {
   entityId?: string | null;
   type?: string | null;
   sourceEventIds?: readonly string[];
-}
-
-/** Reader scope passed to the unified MEM-CLASS-READ projection. */
-export interface MemoryReaderContext {
-  /** Authenticated member userId in this business, or null for memberless turns / non-members. */
-  reader: string | null;
-  /** Module read-level predicate (`rankOf(memberModuleLevel(membership, mod)) >= LEVEL_RANK.read`). */
-  sight: (module: CanonicalModule) => boolean;
 }
 
 /**
