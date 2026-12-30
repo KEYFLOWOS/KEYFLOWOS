@@ -142,7 +142,11 @@ export function AppHeader({
   // (SWP-KEY-SHELL-SMOKE: a KEY-disabled business never sees the door flash).
   const { enabled: keyEnabled } = useKeyEnabled();
   const showKeyDoor = keyEnabled && !pathname?.startsWith("/app/onboarding");
-  const isOnVoid = pathname === "/app/key/void" || Boolean(pathname?.startsWith("/app/key/void/"));
+  const isOnKeyCenter =
+    pathname === "/app/key/void" ||
+    Boolean(pathname?.startsWith("/app/key/void/")) ||
+    pathname === "/app/key/chat" ||
+    Boolean(pathname?.startsWith("/app/key/chat/"));
 
   useEffect(() => {
     if (!showKeyDoor) return;
@@ -197,12 +201,12 @@ export function AppHeader({
           <span className="hidden sm:block text-sm font-bold tracking-[0.12em] truncate">KEYFLOWOS</span>
         </div>
 
-        {/* KEY Dynamic Command Pill (Ask KEY — opens chat drawer, ⌘J; hidden when already inside KEY Void center) */}
-        {showKeyDoor && !isOnVoid && (
+        {/* Unified KEY Door (Ask KEY / Talk to KEY — opens unified KEY drawer, ⌘J; hidden when already inside KEY center) */}
+        {showKeyDoor && !isOnKeyCenter && (
           <motion.button
             type="button"
             aria-label="Ask KEY"
-            title="Ask KEY (⌘J)"
+            title="Talk to or Ask KEY (⌘J)"
             onClick={() => openKey({ mode: "chat" })}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
@@ -217,7 +221,7 @@ export function AppHeader({
               <div className="absolute inset-0 rounded-full opacity-20 bg-gradient-to-r from-orange-500 via-transparent to-teal-400" />
             )}
             <KeyHologramEntity size={20} state="idle" mood="amber" interactive={false} className="relative z-10 flex-shrink-0" />
-            <span className="md:hidden relative z-10 text-xs font-semibold text-foreground whitespace-nowrap truncate">Ask KEY</span>
+            <span className="md:hidden relative z-10 text-xs font-semibold text-foreground whitespace-nowrap truncate">KEY</span>
             <span className="hidden md:block text-muted-foreground relative z-10 truncate text-left flex-1 text-xs">
               <KEYSearchPlaceholder />
             </span>
@@ -225,18 +229,6 @@ export function AppHeader({
               ⌘J
             </kbd>
           </motion.button>
-        )}
-
-        {/* 1-Tap Return to KEY Center (shown on sm+ whenever away from KEY center so 390px mobile headers stay uncluttered) */}
-        {showKeyDoor && !isOnVoid && (
-          <Link
-            href="/app/key/void"
-            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-teal-400/35 bg-teal-500/12 px-3 py-1.5 min-h-[34px] text-xs font-semibold text-teal-700 dark:text-teal-200 hover:border-orange-400/45 hover:bg-orange-500/12 transition-all shrink-0 whitespace-nowrap"
-            title="Talk to KEY (Alt+V)"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0" aria-hidden="true" />
-            <span>← KEY</span>
-          </Link>
         )}
 
         {/* Command Palette Button */}

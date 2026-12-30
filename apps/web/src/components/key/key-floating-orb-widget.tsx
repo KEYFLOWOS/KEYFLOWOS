@@ -449,20 +449,6 @@ export function KeyFloatingOrbWidget() {
               </p>
             </div>
 
-            {/* 1-Tap Return to KEY Center */}
-            <button
-              type="button"
-              onClick={() => {
-                fireSensory("rune");
-                setOpen(false);
-                router.push("/app/key/void");
-              }}
-              className="w-full mb-2.5 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f97316] via-[#ea580c] to-teal-500 px-3 py-2 text-xs font-semibold text-white shadow-[0_0_24px_-6px_rgba(249,115,22,0.55)] hover:brightness-110 active:scale-[0.98] transition-all"
-            >
-              <span>Talk to KEY</span>
-              <span className="font-mono text-[10px] opacity-80">Alt+V</span>
-            </button>
-
             {/* Functional Organ Quick-Jump Grid (coupled to the 4 Cardinal Sentinels) */}
             <div className="grid grid-cols-2 gap-2 mt-2">
               {(Object.entries(ORGAN_ROUTES) as Array<[Exclude<KeyOrganId, "nucleus">, { label: string; href: string }]>).map(
@@ -554,7 +540,7 @@ export function KeyFloatingOrbWidget() {
                   fireSensory("rune");
                   setOpen(false);
                   if (uiPrefs.navigationMode === "voice-first") {
-                    router.push("/app/key/chat");
+                    router.push("/app/key/void");
                   } else {
                     setConstellationOpen(true);
                   }
@@ -569,7 +555,7 @@ export function KeyFloatingOrbWidget() {
                 onClick={() => {
                   fireSensory("confirm");
                   setOpen(false);
-                  router.push("/app/key/chat");
+                  router.push("/app/key/void");
                 }}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] px-3 py-2.5 text-xs font-semibold text-white hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-orange-500/25"
               >
