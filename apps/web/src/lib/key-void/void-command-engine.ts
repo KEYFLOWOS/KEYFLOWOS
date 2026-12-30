@@ -88,6 +88,9 @@ interface RouteRule {
 }
 
 const ROUTE_RULES: readonly RouteRule[] = [
+  { keywords: /\b(register[\s\w]{0,10}business|legal[\s\w]{0,10}checklist|tax[\s\w]{0,10}reserve|vat[\s\w]{0,10}threshold|bir[\s\w]{0,8}number|ein[\s\w]{0,8}number|llc[\s\w]{0,8}setup)\b/i, label: "Open Legal, Tax & Registration", href: "/app/business-ops?tab=legal", reply: "Opening your Jurisdiction Legal Registration & Monthly Tax Reserve Engine.", tone: "teal" },
+  { keywords: /\b(reorder[\s\w]{0,10}point|wilson[\s\w]{0,6}eoq|stockout|sku[\s\w]{0,10}margin|inventory[\s\w]{0,10}optimizer|low[\s\w]{0,8}stock)\b/i, label: "Open Inventory EOQ & Margins", href: "/app/business-ops?tab=inventory", reply: "Opening your Inventory EOQ, Reorder Point & Gross Margin Optimizer.", tone: "amber" },
+  { keywords: /\b(triage[\s\w]{0,10}inbox|omnichannel[\s\w]{0,10}inbox|unified[\s\w]{0,10}inbox|sla[\s\w]{0,8}queue|reply to leads)\b/i, label: "Open Omnichannel Inbox Triage", href: "/app/business-ops?tab=inbox", reply: "Opening your SLA-Prioritized Omnichannel Inbox Triage Queue.", tone: "teal" },
   { keywords: /\b(business[\s\w]{0,10}readiness|launch[\s\w]{0,10}(?:score|checklist|os)|business[\s\w]{0,10}scoreboard|what should i do next)\b/i, label: "Open 0-100% Business Launch Scoreboard", href: "/app/launch-os?tab=readiness", reply: "Opening your live 0–100% Business Launch Scoreboard with your exact next tap.", tone: "amber" },
   { keywords: /\b(rfm|retention[\s\w]{0,12}autopilot|win[\s-]back[\s\w]{0,10}customers|referral[\s\w]{0,10}autopilot|churn[\s\w]{0,10}risk)\b/i, label: "Open RFM Retention & Win-Back", href: "/app/launch-os?tab=retention", reply: "Opening your RFM Customer Retention, Win-Back & Referral Autopilot.", tone: "teal" },
   { keywords: /\b(no[\s-]show|deposit[\s\w]{0,10}guard|booking[\s\w]{0,10}protection|field[\s\w]{0,8}ops)\b/i, label: "Open Bookings Deposit Guard", href: "/app/launch-os?tab=field-ops", reply: "Opening Bookings No-Show Protection & Exact-Cent Deposit Guard.", tone: "amber" },
@@ -472,6 +475,45 @@ export function evaluateVoidUtterance(
         { label: "30-Day Content & Ads ROI", href: "/app/brand-setup?step=campaigns", tone: "teal" },
         { label: "Receipts, Runway & SaaS Savings", href: "/app/ceo-ops", tone: "amber" },
       ],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(register[\s\w]{0,10}business|legal[\s\w]{0,10}checklist|tax[\s\w]{0,10}reserve|vat[\s\w]{0,10}threshold|bir[\s\w]{0,8}number|ein[\s\w]{0,8}number|llc[\s\w]{0,8}setup)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your Jurisdiction Business Registration Checklist & Monthly Tax Reserve calculator.",
+      portalLinks: [{ label: "Open Legal & Tax Engine", href: "/app/business-ops?tab=legal", tone: "teal" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(reorder[\s\w]{0,10}point|wilson[\s\w]{0,6}eoq|stockout|sku[\s\w]{0,10}margin|inventory[\s\w]{0,10}optimizer|low[\s\w]{0,8}stock)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your Inventory EOQ, Reorder Point & Exact-Cent Gross Margin Optimizer.",
+      portalLinks: [{ label: "Open Inventory EOQ & Margins", href: "/app/business-ops?tab=inventory", tone: "amber" }],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
+  if (/\b(triage[\s\w]{0,10}inbox|omnichannel[\s\w]{0,10}inbox|unified[\s\w]{0,10}inbox|sla[\s\w]{0,8}queue|reply to leads)\b/i.test(input)) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply: "Opening your SLA-Prioritized Omnichannel Inbox Triage Queue so you answer hot leads first.",
+      portalLinks: [{ label: "Open Omnichannel Inbox", href: "/app/business-ops?tab=inbox", tone: "teal" }],
       nextDraft: activeDraft,
       draftMutated: false,
       shouldPushUndo: false,

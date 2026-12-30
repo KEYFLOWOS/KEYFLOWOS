@@ -83,4 +83,10 @@ describe("void-command-engine: questions answer with live data instead of deflec
     expect(evaluateVoidUtterance("open rfm retention autopilot", null).portalLinks[0]?.href).toBe("/app/launch-os?tab=retention");
     expect(evaluateVoidUtterance("protect bookings against no-show", null).portalLinks[0]?.href).toBe("/app/launch-os?tab=field-ops");
   });
+
+  it("routes legal/tax registration, inventory EOQ, and omnichannel inbox triage to /app/business-ops", () => {
+    expect(evaluateVoidUtterance("check my tax reserve and legal checklist", null).portalLinks[0]?.href).toBe("/app/business-ops?tab=legal");
+    expect(evaluateVoidUtterance("check low stock and reorder point", null).portalLinks[0]?.href).toBe("/app/business-ops?tab=inventory");
+    expect(evaluateVoidUtterance("triage inbox for hot leads", null).portalLinks[0]?.href).toBe("/app/business-ops?tab=inbox");
+  });
 });
