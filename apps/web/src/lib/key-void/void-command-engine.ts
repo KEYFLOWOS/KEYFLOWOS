@@ -88,6 +88,7 @@ interface RouteRule {
 }
 
 const ROUTE_RULES: readonly RouteRule[] = [
+  { keywords: /\b(content autopilot|30[\s-]day content|ad roi|ad roas|paid ads roi|conversion loop|capi)\b/i, label: "Open Content Autopilot & Ad ROI", href: "/app/brand-setup?step=campaigns", reply: "Opening your 30-Day Phone Content Autopilot and Live Paid Ads ROI Loop.", tone: "teal" },
   { keywords: /\b(create[\s\w]{0,16}logo|upload[\s\w]{0,16}logo|brand setup|brand kit|branding|google workspace|meta ads|tiktok ads|setup[\s\w]{0,16}social|connect[\s\w]{0,16}google|connect[\s\w]{0,16}social|ads marketing)\b/i, label: "Open Brand & Channels Studio", href: "/app/brand-setup", reply: "Opening your complete Brand, Logo, Google Workspace, Socials, SEO & Ads Setup Studio.", tone: "amber" },
   { keywords: /\b(store|storefront|shop|online store|e-?commerce|merchandising)\b/i, label: "Open Store & Website", href: "/app/store", reply: "Opening your Online Store & Website studio.", tone: "amber" },
   { keywords: /\b(design.*site|website design|brand design|theme|customize.*store)\b/i, label: "Open Website Design", href: "/app/store?tab=design", reply: "Opening Website Design & Brand styling.", tone: "teal" },

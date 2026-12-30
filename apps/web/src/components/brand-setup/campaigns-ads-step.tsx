@@ -1,22 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarPlus, Check, Copy, Loader2, Megaphone, MessageCircle, Sparkles, Target } from "lucide-react";
-import { toast } from "sonner";
-import { createPost } from "@/lib/client/social-playbooks-schedule";
-import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
+import { Check, Copy, Sparkles, Target } from "lucide-react";
 import {
   generateCompleteBrandPacket,
   type BrandSetupDraft,
   type CampaignCadenceId,
-  type GeneratedContentPost,
 } from "@/lib/brand-setup/brand-setup-engine";
+import { ContentAutopilotPanel } from "./content-autopilot-panel";
+import { AdRoiFunnelPanel } from "./ad-roi-funnel-panel";
 import { cn } from "@/lib/utils";
 
 const CADENCE_OPTIONS: ReadonlyArray<{ id: CampaignCadenceId; label: string; desc: string }> = [
-  { id: "3x_week", label: "3× / week", desc: "Steady authority & offers" },
-  { id: "5x_week", label: "5× / week", desc: "Growth engine (Recommended)" },
-  { id: "daily", label: "Daily", desc: "Maximum reach & Reels" },
+  { id: "3x_week", label: "3× / week", desc: "12 posts / month" },
+  { id: "5x_week", label: "5× / week", desc: "20 posts / month (Recommended)" },
+  { id: "daily", label: "Daily", desc: "30 posts / month — max reach" },
 ];
 
 export function CampaignsAdsStep({
@@ -28,10 +26,7 @@ export function CampaignsAdsStep({
   draft: BrandSetupDraft;
   onChange: (patch: Partial<BrandSetupDraft>) => void;
 }) {
-  const [queueingIdx, setQueueingIdx] = useState<number | null>(null);
-  const [queuedIndices, setQueuedIndices] = useState<Set<number>>(new Set());
   const [copiedId, setCopiedId] = useState<string | null>(null);
-
   const origin = typeof window !== "undefined" ? window.location.origin : "https://keyflowos.com";
   const packet = generateCompleteBrandPacket(draft, origin);
 
@@ -40,35 +35,6 @@ export function CampaignsAdsStep({
     setCopiedId(id);
     window.setTimeout(() => setCopiedId((c) => (c === id ? null : c)), 1800);
   };
-
-  const handleQueuePost = async (post: GeneratedContentPost, idx: number) => {
-    if (!businessId) {
-      toast.info("Sign in to queue posts directly into your Social Calendar.");
-      return;
-    }
-    setQueueingIdx(idx);
-    try {
-      const scheduledDate = new Date(Date.now() + (idx + 1) * 24 * 60 * 60 * 1000).toISOString();
-      const res = await createPost({
-        businessId,
-        content: `${post.hook}\n\n${post.caption}`,
-        scheduledFor: scheduledDate,
-      });
-      if (res.error) {
-        toast.error(res.error);
-      } else {
-        setQueuedIndices((prev) => new Set(prev).add(idx));
-        toast.success(`Queued "${post.pillar}" to your Social Calendar.`);
-      }
-    } finally {
-      setQueueingIdx(null);
-    }
-  };
-
-  const waUrl = buildWhatsAppLink({
-    text: packet.contentCalendar[2]?.caption ?? packet.socialBios.whatsappGreeting,
-    country: ownBusinessCountry(),
-  });
 
   return (
     <div className="space-y-6">
@@ -123,84 +89,11 @@ export function CampaignsAdsStep({
         </div>
       </div>
 
-      {/* Ready-to-Publish Content Calendar */}
-      <section className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Megaphone className="h-4 w-4 text-teal-400" />
-              Ready-to-Launch Content Drops (IG, FB, TikTok, WhatsApp &amp; Email)
-            </h3>
-            <p className="text-xs text-neutral-400">
-              Queue straight into your live KEYFLOWOS Social Calendar or launch immediately on WhatsApp.
-            </p>
-          </div>
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 shrink-0"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            Blast on WhatsApp
-          </a>
-        </div>
+      {/* PKT-02: 30-Day Phone Content Autopilot (Media Upload + D-384 Approve + Batch Queue) */}
+      <ContentAutopilotPanel businessId={businessId} draft={draft} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {packet.contentCalendar.map((post, idx) => {
-            const isQueued = queuedIndices.has(idx);
-            const isBusy = queueingIdx === idx;
-            const copyKey = `post-${idx}`;
-            return (
-              <div
-                key={`${post.week}-${post.day}-${post.channel}`}
-                className="rounded-2xl border border-white/[0.09] bg-[#080a10] p-4 flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-teal-400/30 bg-teal-500/12 px-2.5 py-0.5 font-mono text-[10px] text-teal-200">
-                      Wk {post.week} · {post.day} · {post.channel}
-                    </span>
-                    <span className="text-[10px] text-neutral-400">{post.pillar}</span>
-                  </div>
-                  <div className="text-xs font-semibold text-white leading-snug">{post.hook}</div>
-                  <p className="text-xs text-neutral-300 whitespace-pre-line leading-relaxed">{post.caption}</p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={isBusy || isQueued}
-                    onClick={() => void handleQueuePost(post, idx)}
-                    className={cn(
-                      "flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all",
-                      isQueued
-                        ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
-                        : "border-orange-400/40 bg-orange-500/15 text-orange-200 hover:bg-orange-500/25",
-                    )}
-                  >
-                    {isBusy ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : isQueued ? (
-                      <Check className="h-3.5 w-3.5" />
-                    ) : (
-                      <CalendarPlus className="h-3.5 w-3.5" />
-                    )}
-                    {isQueued ? "Queued in Calendar" : "Queue to Calendar"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => copyText(copyKey, `${post.hook}\n\n${post.caption}`)}
-                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3 py-2 text-xs text-neutral-200 hover:border-white/25"
-                  >
-                    {copiedId === copyKey ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* PKT-03: Live Paid Ads & Pixel Conversion ROI Loop (Postgres Exact-Cent + Shapley) */}
+      <AdRoiFunnelPanel businessId={businessId} draft={draft} />
 
       {/* Multi-Platform Paid Ads Blueprints */}
       <section className="space-y-3">

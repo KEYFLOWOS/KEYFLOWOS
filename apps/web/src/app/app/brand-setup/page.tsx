@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { BrandSetupStudioShell } from "@/components/brand-setup/brand-setup-studio-shell";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function BrandSetupPage() {
-  return <BrandSetupStudioShell />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-black" />}>
+      <BrandSetupStudioShell />
+    </Suspense>
+  );
 }
