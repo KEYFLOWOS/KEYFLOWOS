@@ -19,3 +19,6 @@ export * from "./living-memory";
 export * from "./harness";
 export * from "./governance";
 export * from "./agent-harness";
+export * from "./money";
+export * from "./module-vocabulary";
+export * from "./subscription-plans";
