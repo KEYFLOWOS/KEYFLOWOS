@@ -18,3 +18,5 @@ export * from './sync-reconciler';
 export * from './entity-matcher';
 export * from './mobile-share';
 export * from './whatsapp-coexistence';
+export * from './sovereign-rails';
+export { sanitizeSpreadsheetCell } from './financial-ingestion';
