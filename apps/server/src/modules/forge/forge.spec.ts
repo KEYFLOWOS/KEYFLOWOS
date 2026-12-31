@@ -7,7 +7,11 @@ import {
   type ForgeBlueprint,
 } from '@keyflow/shared';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
-import { ForgeService } from './forge.service';
+import {
+  ForgeService,
+  signForgePromotionReceipt,
+  verifyForgePromotionReceipt,
+} from './forge.service';
 
 function makeForgePrisma(archetype: string, complianceMode: 'STANDARD' | 'NON_PHI_PRACTICE') {
   let complianceData: Record<string, unknown> = {
@@ -174,5 +178,63 @@ describe('LC-D59 KEYFLOWOS Forge — Blueprint Compiler, Constitutional Validato
     expect(halted.verdict.admitted).toBe(false);
     expect(halted.repairBudget.decision).toBe('HALT_BUDGET_EXCEEDED');
     expect(halted.repairBudget.code).toBe('FORGE_BUDGET_EXCEEDED');
+  });
+
+  it('signs admitted Forge promotion receipts with HMAC-SHA256 and rejects tampered receipts or wrong secrets', async () => {
+    const prevSecret = process.env.FORGE_RECEIPT_HMAC_SECRET;
+    process.env.FORGE_RECEIPT_HMAC_SECRET = 'forge-attestation-test-secret-32chars!';
+    try {
+      const prisma = makeForgePrisma('GENERAL', 'STANDARD');
+      const nonPhi = new NonPhiBoundaryService();
+      const service = new ForgeService(prisma as never, nonPhi);
+      const bp = listStarterForgeTemplates()[0];
+      const gateIds = [
+        'TSC_STRICT',
+        'UNIT_AND_NEGATIVE_CONTROLS',
+        'ARCH_DAG_02_CYCLES',
+        'D388_TENANT_HARDCODE_CENSUS',
+        'NO_FABRICATED_SCREENS',
+        'NON_PHI_CHECK',
+        'SECRET_SCAN',
+      ] as const;
+      const result = await service.evaluateGates(
+        'biz_1',
+        bp,
+        gateIds.map((gateId) => ({ gateId, passed: true, exitCode: 0, durationMs: 12 })),
+        2,
+        { iterationsUsed: 1, tokensUsed: 1000, spendUsdCentsUsed: 5 },
+        'abcdef123456',
+      );
+      expect(result.promotionReceipt).not.toBeNull();
+      expect(result.attestationSignature).toMatch(/^[0-9a-f]{64}$/);
+      expect(
+        verifyForgePromotionReceipt(
+          result.promotionReceipt!,
+          result.attestationSignature!,
+          process.env.FORGE_RECEIPT_HMAC_SECRET,
+        ),
+      ).toBe(true);
+      // Negative controls: tampered commitSha or wrong secret must fail closed
+      expect(
+        verifyForgePromotionReceipt(
+          { ...result.promotionReceipt!, commitSha: 'deadbeef1234' },
+          result.attestationSignature!,
+          process.env.FORGE_RECEIPT_HMAC_SECRET,
+        ),
+      ).toBe(false);
+      expect(
+        verifyForgePromotionReceipt(
+          result.promotionReceipt!,
+          result.attestationSignature!,
+          'wrong-secret',
+        ),
+      ).toBe(false);
+      expect(
+        signForgePromotionReceipt(result.promotionReceipt!, process.env.FORGE_RECEIPT_HMAC_SECRET),
+      ).toBe(result.attestationSignature);
+    } finally {
+      if (prevSecret === undefined) delete process.env.FORGE_RECEIPT_HMAC_SECRET;
+      else process.env.FORGE_RECEIPT_HMAC_SECRET = prevSecret;
+    }
   });
 });

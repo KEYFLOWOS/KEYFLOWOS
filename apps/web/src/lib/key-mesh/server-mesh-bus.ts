@@ -13,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import type { KeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
 import type { UiPresentationPreferences } from "@/lib/ui-preferences/ui-presentation-store";
+import { RedisMeshStore, resolveMeshRedisUrl } from "./redis-mesh-store";
 
 export type MeshDeviceKind = "phone" | "tablet" | "laptop" | "desktop" | "cloud";
 
@@ -95,6 +96,7 @@ export class KeyMeshBusSingleton {
   private readonly listeners = new Set<BusListener>();
   private readonly recentEvents: MeshBusEvent[] = [];
   private readonly stateFile: string;
+  private readonly redisStore: RedisMeshStore | null;
   private sharedState: MeshSharedState = {
     version: 1,
     updatedAt: new Date().toISOString(),
@@ -104,9 +106,36 @@ export class KeyMeshBusSingleton {
     forgeManifests: [],
   };
 
-  constructor(readonly namespace = "default") {
+  constructor(readonly namespace = "default", redisUrl?: string | null) {
     this.stateFile = stateFileForNamespace(namespace);
+    const effectiveRedisUrl = redisUrl === undefined ? resolveMeshRedisUrl() : redisUrl;
+    this.redisStore = effectiveRedisUrl ? new RedisMeshStore(effectiveRedisUrl, sanitizeNamespace(namespace)) : null;
     this.hydrateFromDisk();
+    if (this.redisStore) {
+      void this.hydrateFromRedis();
+    }
+  }
+
+  /** Hydrates latest shared state from Redis Streams/Snapshot store when configured. */
+  async hydrateFromRedis(): Promise<boolean> {
+    if (!this.redisStore) return false;
+    try {
+      const remote = await this.redisStore.loadState<MeshSharedState>();
+      if (remote && remote.version === 1) {
+        if (!this.sharedState.updatedAt || remote.updatedAt >= this.sharedState.updatedAt) {
+          this.sharedState = remote;
+          this.persistToDisk();
+        }
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  getBackingMode(): "redis-streams" | "local-file" {
+    return this.redisStore ? "redis-streams" : "local-file";
   }
 
   private hydrateFromDisk() {
@@ -132,6 +161,11 @@ export class KeyMeshBusSingleton {
       );
     } catch {
       // Non-fatal in read-only sandboxes
+    }
+    if (this.redisStore) {
+      void this.redisStore.saveState(this.sharedState).catch(() => {
+        // Non-fatal: local state remains consistent when Redis is transiently unreachable
+      });
     }
   }
 
@@ -287,6 +321,11 @@ export class KeyMeshBusSingleton {
       } catch {
         // Ignore broken SSE subscriber
       }
+    }
+    if (this.redisStore) {
+      void this.redisStore.appendAndPublishEvent(event).catch(() => {
+        // Non-fatal: in-process SSE listeners already received the event
+      });
     }
     return event;
   }

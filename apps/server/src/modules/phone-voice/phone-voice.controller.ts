@@ -15,7 +15,10 @@ import type { Request, Response } from 'express';
 import twilio from 'twilio';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
+import { keyDisabled } from '../../core/config/env';
+import { keyDisabledRefusal } from '../ai/model-gateway.service';
 import { OutboundPhoneCallDto } from './dto/outbound-phone-call.dto';
 import { mintPhoneStreamToken, PHONE_STREAM_TOKEN_PARAM } from './phone-voice.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
@@ -88,11 +91,19 @@ export class PhoneVoiceController {
    * and a body businessId that is not a string is refused outright.
    */
   @Post('outbound')
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PublicRateLimitGuard)
+  @PublicRateLimit(15, 60_000)
   async outbound(
     @Body() dto: OutboundPhoneCallDto,
     @GuardedBusinessId() businessId: string | undefined,
   ) {
+    if (keyDisabled()) {
+      throw keyDisabledRefusal();
+    }
+    const speechDisabled = (process.env.SPEECH_MODELS_DISABLED ?? '').trim().toLowerCase();
+    if (speechDisabled === '1' || speechDisabled === 'true') {
+      throw new ServiceUnavailableException('Outbound voice calls are disabled while SPEECH_MODELS_DISABLED is active');
+    }
     const sid = process.env.TWILIO_ACCOUNT_SID;
     const token = process.env.TWILIO_AUTH_TOKEN;
     const from = process.env.TWILIO_PHONE_NUMBER;

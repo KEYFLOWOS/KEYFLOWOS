@@ -18,6 +18,42 @@ from typing import List, Tuple
 
 MAX_SIM_EVENTS = 100_000
 MAX_SIM_SERVERS = 500
+MAX_SIM_REPLICATIONS = 50
+REPLICATION_SEED_STRIDE = 1009
+
+# Student-t critical values t_{0.975, df} for exact 95% confidence intervals (Law 2015, Ch. 9).
+_T_CRIT_95 = {
+    1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571,
+    6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
+    11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131,
+    16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
+    25: 2.060, 30: 2.042, 40: 2.021, 50: 2.009,
+}
+
+
+def _student_t_95(df: int) -> float:
+    if df <= 0:
+        return 0.0
+    if df in _T_CRIT_95:
+        return _T_CRIT_95[df]
+    if df < 25:
+        return 2.086
+    if df < 30:
+        return 2.060
+    if df < 40:
+        return 2.042
+    if df < 50:
+        return 2.021
+    return 1.960
+
+
+def _ci95_half_width(samples: List[float]) -> float:
+    n = len(samples)
+    if n < 2:
+        return 0.0
+    mean = sum(samples) / n
+    variance = sum((x - mean) ** 2 for x in samples) / (n - 1)
+    return _student_t_95(n - 1) * math.sqrt(variance / n)
 
 try:
     import simpy  # type: ignore
@@ -36,6 +72,7 @@ class QueueSimInput:
     mean_service_minutes: float
     max_wait_patience_minutes: float = 45.0
     seed: int = 202612
+    replications: int = 1
 
 
 @dataclass(frozen=True)
@@ -50,6 +87,9 @@ class QueueSimResult:
     server_utilization: float
     abandonment_rate: float
     bottleneck_detected: bool
+    replications: int = 1
+    avg_wait_ci95_half_width: float = 0.0
+    abandonment_rate_ci95_half_width: float = 0.0
 
 
 def _generate_arrivals(
@@ -84,16 +124,7 @@ def _generate_arrivals(
     return events
 
 
-def simulate_operations_queue(params: QueueSimInput) -> QueueSimResult:
-    """
-    Runs a seeded discrete-event multi-server queue simulation with patience abandonment.
-    INV-DES-01: arrivals == served + abandoned + in_queue ALWAYS holds.
-    """
-    if params.servers < 0 or params.servers > MAX_SIM_SERVERS:
-        raise ValueError(f"servers must be between 0 and {MAX_SIM_SERVERS}")
-    if not math.isfinite(params.max_wait_patience_minutes) or params.max_wait_patience_minutes < 0:
-        raise ValueError("max_wait_patience_minutes must be finite and >= 0")
-
+def _simulate_single_replication(params: QueueSimInput) -> QueueSimResult:
     arrivals_list = _generate_arrivals(
         params.horizon_minutes,
         params.arrival_rate_per_hour,
@@ -121,6 +152,65 @@ def simulate_operations_queue(params: QueueSimInput) -> QueueSimResult:
     if HAS_SIMPY and simpy is not None:
         return _simulate_with_simpy(params, arrivals_list)
     return _simulate_with_heapq(params, arrivals_list)
+
+
+def simulate_operations_queue(params: QueueSimInput) -> QueueSimResult:
+    """
+    Runs one or more seeded discrete-event multi-server queue simulations with patience abandonment.
+    INV-DES-01: arrivals == served + abandoned + in_queue ALWAYS holds (per replication & aggregate).
+    When `replications > 1`, computes Student-t 95% confidence interval half-widths (Law 2015, Ch. 9).
+    """
+    if params.servers < 0 or params.servers > MAX_SIM_SERVERS:
+        raise ValueError(f"servers must be between 0 and {MAX_SIM_SERVERS}")
+    if not math.isfinite(params.max_wait_patience_minutes) or params.max_wait_patience_minutes < 0:
+        raise ValueError("max_wait_patience_minutes must be finite and >= 0")
+    if params.replications < 1 or params.replications > MAX_SIM_REPLICATIONS:
+        raise ValueError(f"replications must be between 1 and {MAX_SIM_REPLICATIONS}")
+
+    if params.replications == 1:
+        return _simulate_single_replication(params)
+
+    runs: List[QueueSimResult] = []
+    for rep in range(params.replications):
+        rep_input = QueueSimInput(
+            horizon_minutes=params.horizon_minutes,
+            servers=params.servers,
+            arrival_rate_per_hour=params.arrival_rate_per_hour,
+            mean_service_minutes=params.mean_service_minutes,
+            max_wait_patience_minutes=params.max_wait_patience_minutes,
+            seed=params.seed + rep * REPLICATION_SEED_STRIDE,
+            replications=1,
+        )
+        rep_res = _simulate_single_replication(rep_input)
+        if rep_res.arrivals != rep_res.served + rep_res.abandoned + rep_res.in_queue:
+            raise AssertionError("INV-DES-01 violated inside replication")
+        runs.append(rep_res)
+
+    total_arrivals = sum(r.arrivals for r in runs)
+    total_served = sum(r.served for r in runs)
+    total_abandoned = sum(r.abandoned for r in runs)
+    total_in_queue = sum(r.in_queue for r in runs)
+    avg_waits = [r.avg_wait_minutes for r in runs]
+    abandon_rates = [r.abandonment_rate for r in runs]
+    mean_avg_wait = sum(avg_waits) / len(runs)
+    mean_util = sum(r.server_utilization for r in runs) / len(runs)
+    mean_abandon = sum(abandon_rates) / len(runs)
+
+    return QueueSimResult(
+        backend=runs[0].backend,
+        arrivals=total_arrivals,
+        served=total_served,
+        abandoned=total_abandoned,
+        in_queue=total_in_queue,
+        avg_wait_minutes=round(mean_avg_wait, 3),
+        max_wait_minutes=round(max(r.max_wait_minutes for r in runs), 3),
+        server_utilization=round(mean_util, 4),
+        abandonment_rate=round(mean_abandon, 4),
+        bottleneck_detected=(mean_util >= 0.85 or mean_abandon >= 0.1),
+        replications=params.replications,
+        avg_wait_ci95_half_width=round(_ci95_half_width(avg_waits), 3),
+        abandonment_rate_ci95_half_width=round(_ci95_half_width(abandon_rates), 4),
+    )
 
 
 def _simulate_with_simpy(

@@ -2362,6 +2362,7 @@ export function KeyHologram3D({
       className={`relative shrink-0 select-none overflow-hidden cursor-grab active:cursor-grabbing ${className}`}
     >
       <Canvas
+        frameloop={prefersReducedMotionCached() ? "demand" : "always"}
         dpr={[1, maxDpr]}
         camera={{ position: [0, 0.35, activeConfig.stage.cameraDistance], fov: activeConfig.stage.fov }}
         gl={{ alpha: true, premultipliedAlpha: true, antialias: !degraded, powerPreference: "high-performance" }}

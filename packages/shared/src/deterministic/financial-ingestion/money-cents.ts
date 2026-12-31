@@ -19,6 +19,50 @@ export interface ParseMoneyOptions {
    * Pass ',' for SWIFT MT940 amounts where comma is always the decimal separator.
    */
   readonly decimalSeparator?: '.' | ',';
+  /**
+   * Optional ISO 4217 currency code (e.g. 'TTD', 'USD', 'JPY', 'KWD').
+   * Used by `parseMoneyToMinorUnits` to apply normative 0/2/3 decimal exponents.
+   */
+  readonly currency?: string | null;
+}
+
+/**
+ * Normative ISO 4217 minor-unit decimal exponents for currencies that differ from
+ * the default 2-decimal convention (e.g. TTD, USD, EUR, GBP, JMD, BBD, XCD = 2).
+ */
+export const ISO_4217_MINOR_UNITS: Readonly<Record<string, 0 | 2 | 3>> = Object.freeze({
+  // 0-decimal currencies
+  BIF: 0,
+  CLP: 0,
+  DJF: 0,
+  GNF: 0,
+  ISK: 0,
+  JPY: 0,
+  KMF: 0,
+  KRW: 0,
+  PYG: 0,
+  RWF: 0,
+  UGX: 0,
+  VND: 0,
+  VUV: 0,
+  XAF: 0,
+  XOF: 0,
+  XPF: 0,
+  // 3-decimal currencies
+  BHD: 3,
+  IQD: 3,
+  JOD: 3,
+  KWD: 3,
+  LYD: 3,
+  OMR: 3,
+  TND: 3,
+});
+
+/** Returns the normative ISO 4217 minor-unit exponent (`0`, `2`, or `3`) for a currency code. */
+export function getCurrencyExponent(currency?: string | null): 0 | 2 | 3 {
+  if (!currency) return 2;
+  const code = currency.trim().toUpperCase();
+  return ISO_4217_MINOR_UNITS[code] ?? 2;
 }
 
 function scaleRoundedHalfAway(m: bigint, shift: number): bigint {
@@ -37,10 +81,11 @@ function scaleRoundedHalfAway(m: bigint, shift: number): bigint {
  * Parses a currency/decimal string or finite number into exact integer cents.
  * Returns `null` on blank, malformed, formula-like, or non-finite input.
  */
-export function parseMoneyToCents(
+export function parseMoneyToMinorUnits(
   raw: string | number | null | undefined,
   opts: ParseMoneyOptions = {},
 ): number | null {
+  const exponent = getCurrencyExponent(opts.currency);
   if (raw === null || raw === undefined) return null;
 
   if (typeof raw === 'number') {
@@ -53,9 +98,9 @@ export function parseMoneyToCents(
     if (!/^\d+$/.test(whole)) return null;
     const scale = (exp ? Number(exp) : 0) - (dot < 0 ? 0 : digits.length - dot - 1);
     const m = neg ? -BigInt(whole) : BigInt(whole);
-    const cents = scaleRoundedHalfAway(m, scale + 2);
-    if (cents > MAX_SAFE || cents < -MAX_SAFE) return null;
-    return cents === ZERO ? 0 : Number(cents);
+    const minor = scaleRoundedHalfAway(m, scale + exponent);
+    if (minor > MAX_SAFE || minor < -MAX_SAFE) return null;
+    return minor === ZERO ? 0 : Number(minor);
   }
 
   const trimmed = raw.trim();
@@ -70,7 +115,8 @@ export function parseMoneyToCents(
   // Strip trailing ISO currency code or CR/DR indicator first so formats like
   // "(100.00) DR" or "100.00 DR" normalize cleanly before parentheses/sign parsing.
   let hasDebitSuffix = false;
-  s = s.trimEnd().replace(/(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|CR|DR)$/i, (match) => {
+  const currencyTokenRe = /(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|JPY|KRW|VND|KWD|BHD|OMR|JOD|CR|DR)$/i;
+  s = s.trimEnd().replace(currencyTokenRe, (match) => {
     const token = match.toUpperCase();
     if (token === 'DR') hasDebitSuffix = true;
     return '';
@@ -85,8 +131,9 @@ export function parseMoneyToCents(
   }
 
   // Strip common ISO currency codes and currency symbols (prefix or trailing inside parens).
-  s = s.replace(/^(?:TT\$|US\$|CA\$|AU\$|EC\$|JM\$|BB\$|TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|[$£€])/i, '').trimStart();
-  s = s.trimEnd().replace(/(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|CR|DR)$/i, (match) => {
+  const prefixCurrencyRe = /^(?:TT\$|US\$|CA\$|AU\$|EC\$|JM\$|BB\$|TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|JPY|KRW|VND|KWD|BHD|OMR|JOD|[$£€¥₩])/i;
+  s = s.replace(prefixCurrencyRe, '').trimStart();
+  s = s.trimEnd().replace(currencyTokenRe, (match) => {
     const token = match.toUpperCase();
     if (token === 'DR') hasDebitSuffix = true;
     return '';
@@ -113,7 +160,7 @@ export function parseMoneyToCents(
   }
 
   // Re-strip currency code or symbol if it appeared after the minus sign (e.g. "-TT$120.50", "-USD 64305.68")
-  s = s.replace(/^(?:TT\$|US\$|CA\$|AU\$|EC\$|JM\$|BB\$|TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|[$£€])\s*/i, '');
+  s = s.replace(new RegExp(`${prefixCurrencyRe.source}\\s*`, 'i'), '');
 
   const decimalSep = opts.decimalSeparator ?? '.';
   if (decimalSep === ',') {
@@ -134,9 +181,40 @@ export function parseMoneyToCents(
 
   const combined = BigInt(intPart + fracPart);
   const signed = sign < 0 ? -combined : combined;
-  const cents = scaleRoundedHalfAway(signed, 2 - fracPart.length);
-  if (cents > MAX_SAFE || cents < -MAX_SAFE) return null;
-  return cents === ZERO ? 0 : Number(cents);
+  const minor = scaleRoundedHalfAway(signed, exponent - fracPart.length);
+  if (minor > MAX_SAFE || minor < -MAX_SAFE) return null;
+  return minor === ZERO ? 0 : Number(minor);
+}
+
+/**
+ * Parses a currency/decimal string or finite number into exact integer cents (2-decimal).
+ * Returns `null` on blank, malformed, formula-like, or non-finite input.
+ */
+export function parseMoneyToCents(
+  raw: string | number | null | undefined,
+  opts: ParseMoneyOptions = {},
+): number | null {
+  return parseMoneyToMinorUnits(raw, { ...opts, currency: 'USD' });
+}
+
+/**
+ * Formats exact integer minor units according to ISO 4217 currency precision
+ * (e.g. JPY 1500 -> "1500", USD -125075 -> "-1250.75", KWD 12345 -> "12.345").
+ */
+export function formatMinorUnits(minorUnits: number, currency?: string | null): string {
+  if (!Number.isSafeInteger(minorUnits)) {
+    throw new Error(`INVALID_MINOR_UNITS_VALUE: ${String(minorUnits)}`);
+  }
+  const exponent = getCurrencyExponent(currency);
+  const neg = minorUnits < 0;
+  const abs = Math.abs(minorUnits);
+  if (exponent === 0) {
+    return `${neg ? '-' : ''}${abs}`;
+  }
+  const factor = 10 ** exponent;
+  const whole = Math.floor(abs / factor);
+  const frac = String(abs % factor).padStart(exponent, '0');
+  return `${neg ? '-' : ''}${whole}.${frac}`;
 }
 
 /**
@@ -146,11 +224,7 @@ export function formatCents(cents: number): string {
   if (!Number.isSafeInteger(cents)) {
     throw new Error(`INVALID_CENTS_VALUE: ${String(cents)}`);
   }
-  const neg = cents < 0;
-  const abs = Math.abs(cents);
-  const whole = Math.floor(abs / 100);
-  const frac = String(abs % 100).padStart(2, '0');
-  return `${neg ? '-' : ''}${whole}.${frac}`;
+  return formatMinorUnits(cents, 'USD');
 }
 
 /**

@@ -6,11 +6,14 @@ Zero database access. Zero tenant storage. Pure deterministic mathematical compu
 """
 from __future__ import annotations
 
+import asyncio
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import asynccontextmanager
 import hmac
 import logging
 import os
 from dataclasses import asdict
-from typing import List, Optional
+from typing import Any, Callable, List, Optional, Tuple
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field, model_validator
@@ -43,14 +46,98 @@ def _is_production_env() -> bool:
 
 
 IS_PROD = _is_production_env()
+SOLVER_POOL_WORKERS = max(1, min(int(os.environ.get("COMPUTE_POOL_WORKERS", "2") or "2"), 4))
+SOLVER_MAX_TASKS_PER_CHILD = max(5, int(os.environ.get("COMPUTE_POOL_MAX_TASKS_PER_CHILD", "25") or "25"))
+API_TIMEOUT_PADDING_SECONDS = 3.0
+_executor: Optional[ProcessPoolExecutor] = None
+
+
+def _get_executor() -> ProcessPoolExecutor:
+    global _executor
+    if _executor is None:
+        _executor = ProcessPoolExecutor(
+            max_workers=SOLVER_POOL_WORKERS,
+            max_tasks_per_child=SOLVER_MAX_TASKS_PER_CHILD,
+        )
+    return _executor
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _get_executor()
+    try:
+        yield
+    finally:
+        global _executor
+        if _executor is not None:
+            _executor.shutdown(wait=False, cancel_futures=True)
+            _executor = None
+
 
 app = FastAPI(
     title="KEYFLOWOS Compute Engine",
-    version="1.1.0",
+    version="1.2.0",
+    lifespan=lifespan,
     docs_url=None if IS_PROD else "/docs",
     redoc_url=None if IS_PROD else "/redoc",
     openapi_url=None if IS_PROD else "/openapi.json",
 )
+
+
+# Top-level picklable worker functions for ProcessPoolExecutor isolation
+def _worker_solve_roster(
+    workers: List[RosterWorker], shifts: List[RosterShift], max_seconds: float
+) -> dict:
+    return asdict(solve_staff_roster(workers, shifts, max_seconds=max_seconds))
+
+
+def _worker_solve_vrptw(
+    stops: List[DeliveryStop],
+    travel_matrix: List[List[int]],
+    vehicle_count: int,
+    vehicle_capacity: int,
+    max_seconds: float,
+) -> dict:
+    return asdict(
+        solve_vrptw(
+            stops,
+            travel_matrix,
+            vehicle_count,
+            vehicle_capacity,
+            max_seconds=max_seconds,
+        )
+    )
+
+
+def _worker_simulate_queue(sim_input: QueueSimInput) -> dict:
+    return asdict(simulate_operations_queue(sim_input))
+
+
+def _worker_solve_event_cashflow(plan_input: EventCashflowInput) -> dict:
+    return asdict(solve_event_cashflow_plan(plan_input))
+
+
+async def _run_in_solver_pool(
+    fn: Callable[..., dict],
+    args: Tuple[Any, ...],
+    *,
+    hard_timeout_seconds: float,
+) -> dict:
+    """
+    Executes a CPU-bound solver inside the ProcessPoolExecutor (isolated from the
+    FastAPI event loop & Python GIL) with a hard asyncio.wait_for deadline.
+    Set COMPUTE_ENGINE_IN_PROCESS=1 only in unit tests that patch solver functions.
+    """
+    if os.environ.get("COMPUTE_ENGINE_IN_PROCESS", "").strip() == "1":
+        return await asyncio.wait_for(
+            asyncio.to_thread(fn, *args),
+            timeout=hard_timeout_seconds,
+        )
+    loop = asyncio.get_running_loop()
+    return await asyncio.wait_for(
+        loop.run_in_executor(_get_executor(), fn, *args),
+        timeout=hard_timeout_seconds,
+    )
 
 
 def verify_internal_secret(
@@ -89,6 +176,7 @@ class ShiftDto(BaseModel):
 class RosterRequest(BaseModel):
     workers: List[WorkerDto] = Field(max_length=200)
     shifts: List[ShiftDto] = Field(max_length=200)
+    max_seconds: float = Field(default=5.0, ge=0.1, le=15.0, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def validate_total_seats(self) -> "RosterRequest":
@@ -117,6 +205,7 @@ class VrptwRequest(BaseModel):
     travel_matrix: List[List[int]] = Field(max_length=26)
     vehicle_count: int = Field(ge=1, le=20)
     vehicle_capacity: int = Field(ge=1, le=100_000)
+    max_seconds: float = Field(default=5.0, ge=0.1, le=15.0, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def validate_matrix(self) -> "VrptwRequest":
@@ -139,6 +228,7 @@ class QueueSimRequest(BaseModel):
     mean_service_minutes: float = Field(gt=0, le=1_440, allow_inf_nan=False)
     max_wait_patience_minutes: float = Field(default=45.0, ge=0, le=10_080, allow_inf_nan=False)
     seed: int = Field(default=202612, ge=0, le=2_147_483_647)
+    replications: int = Field(default=1, ge=1, le=50)
 
 
 class CashflowEntryDto(BaseModel):
@@ -195,7 +285,7 @@ def health():
 
 
 @app.post("/v1/optimize/roster", dependencies=[Depends(verify_internal_secret)])
-def optimize_roster(req: RosterRequest):
+async def optimize_roster(req: RosterRequest):
     workers = [
         RosterWorker(
             id=w.id,
@@ -216,7 +306,14 @@ def optimize_roster(req: RosterRequest):
         for s in req.shifts
     ]
     try:
-        return asdict(solve_staff_roster(workers, shifts))
+        return await _run_in_solver_pool(
+            _worker_solve_roster,
+            (workers, shifts, req.max_seconds),
+            hard_timeout_seconds=req.max_seconds + API_TIMEOUT_PADDING_SECONDS,
+        )
+    except asyncio.TimeoutError as exc:
+        logger.warning("Roster solver hit API hard timeout (%.2fs)", req.max_seconds)
+        raise HTTPException(status_code=504, detail="Roster optimization timed out") from exc
     except ValueError as exc:
         logger.warning("Roster validation failed: %s", exc)
         raise HTTPException(status_code=400, detail="Invalid roster optimization parameters") from exc
@@ -226,7 +323,7 @@ def optimize_roster(req: RosterRequest):
 
 
 @app.post("/v1/optimize/vrptw", dependencies=[Depends(verify_internal_secret)])
-def optimize_vrptw(req: VrptwRequest):
+async def optimize_vrptw(req: VrptwRequest):
     stops = [
         DeliveryStop(
             id=s.id,
@@ -238,9 +335,14 @@ def optimize_vrptw(req: VrptwRequest):
         for s in req.stops
     ]
     try:
-        return asdict(
-            solve_vrptw(stops, req.travel_matrix, req.vehicle_count, req.vehicle_capacity)
+        return await _run_in_solver_pool(
+            _worker_solve_vrptw,
+            (stops, req.travel_matrix, req.vehicle_count, req.vehicle_capacity, req.max_seconds),
+            hard_timeout_seconds=req.max_seconds + API_TIMEOUT_PADDING_SECONDS,
         )
+    except asyncio.TimeoutError as exc:
+        logger.warning("VRPTW solver hit API hard timeout (%.2fs)", req.max_seconds)
+        raise HTTPException(status_code=504, detail="VRPTW optimization timed out") from exc
     except ValueError as exc:
         logger.warning("VRPTW validation failed: %s", exc)
         raise HTTPException(status_code=400, detail="Invalid VRPTW parameters") from exc
@@ -250,19 +352,25 @@ def optimize_vrptw(req: VrptwRequest):
 
 
 @app.post("/v1/simulate/queue", dependencies=[Depends(verify_internal_secret)])
-def simulate_queue(req: QueueSimRequest):
+async def simulate_queue(req: QueueSimRequest):
     try:
-        res = simulate_operations_queue(
-            QueueSimInput(
-                horizon_minutes=req.horizon_minutes,
-                servers=req.servers,
-                arrival_rate_per_hour=req.arrival_rate_per_hour,
-                mean_service_minutes=req.mean_service_minutes,
-                max_wait_patience_minutes=req.max_wait_patience_minutes,
-                seed=req.seed,
-            )
+        sim_input = QueueSimInput(
+            horizon_minutes=req.horizon_minutes,
+            servers=req.servers,
+            arrival_rate_per_hour=req.arrival_rate_per_hour,
+            mean_service_minutes=req.mean_service_minutes,
+            max_wait_patience_minutes=req.max_wait_patience_minutes,
+            seed=req.seed,
+            replications=req.replications,
         )
-        return asdict(res)
+        return await _run_in_solver_pool(
+            _worker_simulate_queue,
+            (sim_input,),
+            hard_timeout_seconds=15.0,
+        )
+    except asyncio.TimeoutError as exc:
+        logger.warning("Queue simulation hit API hard timeout")
+        raise HTTPException(status_code=504, detail="Queue simulation timed out") from exc
     except ValueError as exc:
         logger.warning("Queue sim validation failed: %s", exc)
         raise HTTPException(status_code=400, detail="Invalid queue simulation parameters") from exc
@@ -272,7 +380,7 @@ def simulate_queue(req: QueueSimRequest):
 
 
 @app.post("/v1/plan/event-cashflow", dependencies=[Depends(verify_internal_secret)])
-def plan_event_cashflow(req: EventCashflowRequest):
+async def plan_event_cashflow(req: EventCashflowRequest):
     try:
         plan_input = EventCashflowInput(
             horizon_days=req.horizon_days,
@@ -315,7 +423,14 @@ def plan_event_cashflow(req: EventCashflowRequest):
             contingency_bps=req.contingency_bps,
             explicit_budget_cap_cents=req.explicit_budget_cap_cents,
         )
-        return asdict(solve_event_cashflow_plan(plan_input))
+        return await _run_in_solver_pool(
+            _worker_solve_event_cashflow,
+            (plan_input,),
+            hard_timeout_seconds=15.0,
+        )
+    except asyncio.TimeoutError as exc:
+        logger.warning("Event-cashflow solver hit API hard timeout")
+        raise HTTPException(status_code=504, detail="Event-cashflow planning timed out") from exc
     except ValueError as exc:
         logger.warning("Event-cashflow validation failed: %s", exc)
         raise HTTPException(status_code=400, detail="Invalid event-cashflow parameters") from exc

@@ -36,6 +36,7 @@ export interface ComputeVrptwRequest {
   readonly travel_matrix: ReadonlyArray<readonly number[]>;
   readonly vehicle_count: number;
   readonly vehicle_capacity: number;
+  readonly max_seconds?: number;
 }
 
 export interface ComputeVrptwResponse {
@@ -53,6 +54,7 @@ export interface ComputeQueueSimRequest {
   readonly mean_service_minutes: number;
   readonly max_wait_patience_minutes?: number;
   readonly seed?: number;
+  readonly replications?: number;
 }
 
 export interface ComputeQueueSimResponse {
@@ -66,6 +68,9 @@ export interface ComputeQueueSimResponse {
   readonly server_utilization: number;
   readonly abandonment_rate: number;
   readonly bottleneck_detected: boolean;
+  readonly replications?: number;
+  readonly avg_wait_ci95_half_width?: number;
+  readonly abandonment_rate_ci95_half_width?: number;
 }
 
 export interface ComputeCashflowEntry {
@@ -212,6 +217,7 @@ export class ComputeSidecarClient {
   async optimizeRoster(payload: {
     readonly workers: readonly ComputeRosterWorker[];
     readonly shifts: readonly ComputeRosterShift[];
+    readonly max_seconds?: number;
   }): Promise<ComputeRosterResponse> {
     return this.postJson<ComputeRosterResponse>('/v1/optimize/roster', payload);
   }
