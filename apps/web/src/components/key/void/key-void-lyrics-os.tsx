@@ -425,9 +425,13 @@ export function KeyVoidLyricsOS({
         const ctrl = new AbortController();
         neuralAbortRef.current = ctrl;
         try {
+          const authToken = getStoredToken();
           const res = await fetch("/api/key/void-tts", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+            },
             signal: ctrl.signal,
             body: JSON.stringify({ text: clean }),
           });
@@ -636,9 +640,13 @@ export function KeyVoidLyricsOS({
         if (controller.signal.aborted) return;
 
         const currentDraft = activeDraftRef.current;
+        const authToken = getStoredToken();
         const res = await fetch("/api/key/void-local", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+          },
           signal: controller.signal,
           body: JSON.stringify({
             message: clean,
@@ -775,8 +783,10 @@ export function KeyVoidLyricsOS({
         if (controller.signal.aborted || (err instanceof Error && err.name === "AbortError")) {
           return;
         }
-        const fallback =
-          "Local AI took a bit too long — try again or use a direct command like 'how many contacts', 'how's my money?', or 'Invoice Marcus $3,400'.";
+        const isUnauthorized = err instanceof Error && err.message === "HTTP 401";
+        const fallback = isUnauthorized
+          ? "Sign in to your KEYFLOWOS workspace to unlock Local AI answers — or use instant commands like 'setup my business', 'how many contacts', or 'invoice Marcus $3,400'."
+          : "Local AI took a bit too long — try again or use a direct command like 'setup my business', 'how many contacts', 'how's my money?', or 'Invoice Marcus $3,400'.";
         setStreamingText("");
         setTurns((prev) => [
           ...prev,
@@ -785,10 +795,16 @@ export function KeyVoidLyricsOS({
             role: "key",
             text: fallback,
             tier: "code",
-            portalLinks: [
-              { label: "Open Store & Website", href: "/app/store", tone: "teal" },
-              { label: "Open Today", href: "/app/command-center", tone: "amber" },
-            ],
+            portalLinks: isUnauthorized
+              ? [
+                  { label: "Sign In to KEYFLOWOS", href: "/auth/login", tone: "amber" },
+                  { label: "Start Brand & Socials", href: "/app/brand-setup", tone: "teal" },
+                ]
+              : [
+                  { label: "Start Brand & Socials", href: "/app/brand-setup", tone: "amber" },
+                  { label: "Open Store & Website", href: "/app/store", tone: "teal" },
+                  { label: "Open Today", href: "/app/command-center", tone: "amber" },
+                ],
             timestamp: Date.now(),
           },
         ]);
@@ -955,9 +971,13 @@ export function KeyVoidLyricsOS({
               if (chunks.length === 0) return;
               const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
               setTranscribingLocal(true);
+              const authToken = getStoredToken();
               void fetch("/api/key/void-stt", {
                 method: "POST",
-                headers: { "Content-Type": blob.type || "audio/webm" },
+                headers: {
+                  "Content-Type": blob.type || "audio/webm",
+                  ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+                },
                 body: blob,
               })
                 .then((r) => r.json())
@@ -1192,17 +1212,17 @@ export function KeyVoidLyricsOS({
               )}
             />
             {liveKitActive
-              ? "LiveKit · Full-Duplex"
+              ? "LiveKit"
               : listening
                 ? "Listening"
                 : transcribingLocal
-                  ? "Whisper · $0"
+                  ? "Whisper"
                   : thinkingLocal
-                    ? "KEY · Local $0"
+                    ? "Local AI"
                     : savingDraft
-                      ? "Saving to DB"
+                      ? "Saving"
                       : speaking
-                        ? "KEY · Speaking"
+                        ? "Speaking"
                         : "KEY"}
           </span>
         </div>

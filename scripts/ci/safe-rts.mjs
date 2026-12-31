@@ -127,6 +127,8 @@ export function classifyChangedPaths(changedFiles, { eventName = 'pull_request' 
       f.startsWith('docs/') ||
       f.startsWith('architecture/') ||
       f.startsWith('scripts/agent-memory/') ||
+      f.startsWith('scripts/agent-room/') ||
+      f.startsWith('scripts/architecture/') ||
       f.startsWith('scripts/orchestration/') ||
       f.startsWith('scripts/rd/') ||
       f.startsWith('scripts/os/') ||

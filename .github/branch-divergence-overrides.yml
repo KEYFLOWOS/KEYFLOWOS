@@ -63,3 +63,10 @@ overrides:
     reason: "16-Gene Critical Audit Waves 1-5 + R31 HttpOnly BFF/Nonce CSP stacked cleanly on Waves 5-18; merging into main in one verified PR."
     owner: SaCH-PRO
     expires: 2027-02-01
+
+  - branch: milestone/3-agent-room-dag-rts-and-100pct-coverage
+    max_commits: 10
+    max_files: 80
+    reason: "Consolidated Waves 19-23 (Unified Agent Room Bridge, MFAS Cycle Cuts, Safe-RTS, 100% Server Module Coverage & Live E2E Fixes); 1 squashed commit on main."
+    owner: SaCH-PRO
+    expires: 2027-02-01

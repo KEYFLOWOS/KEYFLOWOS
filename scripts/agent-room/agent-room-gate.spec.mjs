@@ -287,4 +287,44 @@ describe('SOVEREIGN AGENT ROOM GATE (Wave 17: A2A + CaMeL + EIP + Graphiti + Mem
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('ROOM-09 (Wave 19 CQRS Unified Bridge): folds WORK-LEDGER.json open owner questions into Decisions Inbox and resolves them via @founder ruling without mutating WORK-LEDGER', () => {
+    const { dir, eventsPath } = makeTempRoom();
+    try {
+      const before = compileAgentRoomState({ eventsPath, includeLegacyBridge: true });
+      assert.ok(before.unifiedSources.workLedgerPresent, 'WORK-LEDGER.json should be detected');
+      assert.ok(before.counts.pendingWorkLedgerDecisions >= 25, 'Should project open WORK-LEDGER owner questions');
+
+      const firstOq = before.decisions.find((d) => d.origin === 'work-ledger');
+      assert.ok(firstOq, 'Expected at least one bridged work-ledger decision');
+
+      appendRoomEvent(
+        {
+          id: 'msg_resolve_oq_test',
+          hlc: createHlc('founder', 1798661200000, 0),
+          timestamp: '2026-12-30T20:10:00.000Z',
+          type: 'founder.decision.recorded',
+          from: '@founder',
+          to: ['@coordinator'],
+          threadId: firstOq.threadId,
+          state: 'submitted',
+          trust: { capability: 'founder-ruling' },
+          summary: `Founder approved recommended default for ${firstOq.id}`,
+          resolution: {
+            decisionId: firstOq.id,
+            choiceId: 'approve-recommended',
+            choiceLabel: 'Approve Recommended Default',
+          },
+        },
+        { eventsPath },
+      );
+
+      const after = compileAgentRoomState({ eventsPath, includeLegacyBridge: true });
+      assert.equal(after.counts.pendingWorkLedgerDecisions, before.counts.pendingWorkLedgerDecisions - 1);
+      const resolved = after.decisions.find((d) => d.id === firstOq.id);
+      assert.equal(resolved?.status, 'resolved');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

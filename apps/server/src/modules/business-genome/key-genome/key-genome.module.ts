@@ -1,4 +1,5 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { GENOME_SIGNAL_PORT } from '../../../core/ports/platform-ports';
 import { PrismaModule } from '../../../core/prisma/prisma.module';
 import { GenomeFactService } from './genome-fact.service';
 import { GenomeEvidenceService } from './genome-evidence.service';
@@ -33,6 +34,7 @@ import { GenomeOutcomeLearningService } from './genome-outcome-learning.service'
 import { GenomeDecayService } from './genome-decay.service';
 import { KeyGenomeService } from './key-genome.service';
 
+@Global()
 @Module({
   imports: [PrismaModule],
   providers: [
@@ -42,6 +44,7 @@ import { KeyGenomeService } from './key-genome.service';
     GenomeModuleReadinessService,
     KeyGenomeBackfillService,
     GenomeSignalService,
+    { provide: GENOME_SIGNAL_PORT, useExisting: GenomeSignalService },
     GenomeRecommendationService,
     GenomeExperimentService,
     KeyGenomeGovernanceService,
@@ -76,6 +79,7 @@ import { KeyGenomeService } from './key-genome.service';
     GenomeModuleReadinessService,
     KeyGenomeBackfillService,
     GenomeSignalService,
+    GENOME_SIGNAL_PORT,
     GenomeRecommendationService,
     GenomeExperimentService,
     KeyGenomeGovernanceService,

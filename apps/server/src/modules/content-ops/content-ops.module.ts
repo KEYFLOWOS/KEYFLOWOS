@@ -4,10 +4,9 @@ import { ContentDeliveryService } from './content-delivery.service';
 import { ContentInvoiceService } from './content-invoice.service';
 import { ContentOpsController } from './content-ops.controller';
 import { GoogleDriveModule } from '../google-drive/google-drive.module';
-import { ApprovalModule } from '../approvals/approval.module';
 
 @Module({
-  imports: [GoogleDriveModule, ApprovalModule],
+  imports: [GoogleDriveModule],
   providers: [ContentRequestService, ContentDeliveryService, ContentInvoiceService],
   controllers: [ContentOpsController],
   exports: [ContentRequestService, ContentDeliveryService, ContentInvoiceService],
